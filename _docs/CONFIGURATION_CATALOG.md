@@ -319,7 +319,8 @@ Defaults are exactly the values of `config/idp.json` `passwordless.otp` (5 per p
 | Import size and rows | platform code | at most 50 MB per file, 300,000 rows, CSV (comma, semicolon or tab) or XLSX first sheet | fixed |
 | Large removal warning | platform code | a full file that withdraws more than 10 percent of current items needs an explicit acknowledgement | 10 percent |
 | Feed page size | contracts | 2,000 items per page, at most 5,000 | 2,000 |
-| `KIOREX_REFERENCE_FEED_URL` | Pharmacy and Lab API env | optional override of the feed base URL; otherwise the origin of `KIOREX_FLAGS_URL` plus `/api/v1/reference/v1` | unset |
+| `KIOREX_REFERENCE_FEED_URL` | Pharmacy and Lab API env, set by the registry (`service-url-registry.yaml`) | the feed base URL (platform API origin + `/api/v1/reference/v1`); without it the origin of `KIOREX_FLAGS_URL` is used | registry |
+| Feed credential | Pharmacy and Lab API env | `KIOREX_PRODUCT_KEY` + `KIOREX_PRODUCT_SECRET` (per product) when set, else the plan-price pair `KIOREX_PLANS_ADMIN_CLIENT_KEY` + `_SECRET`; platform side `KIORLY_PLANS_ADMIN_CLIENT_KEY` + `_SECRET` or a registered product key | the plan-price pair (no new secret) |
 | `REFERENCE_SYNC_INTERVAL_MS` | Pharmacy and Lab API env | how often the product pulls (the on-demand "Update now" is spaced one minute apart) | 900000 (15 minutes) |
 | `CATALOGUE_HIDE_LEGACY_SEED` | Pharmacy API env | `true` hides the synthetic seed rows (`origin LEGACY_SEED`, shown as DEMO) from the catalogue search | unset |
 | Supplier file import | Pharmacy code | at most 5,000 rows per file, own items only | fixed |

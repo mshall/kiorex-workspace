@@ -313,6 +313,7 @@ services:
       OIDC_ISSUER: "{issuer}"
       KIORLY_HOME_ORIGINS: "{url:kiorly.app}"
       KIOREX_WEBHOOK_URL: "{url:kiorex.webhooks}/api/v1/webhooks/pharmacy"
+      KIOREX_REFERENCE_FEED_URL: "{url:kiorex.api}/api/v1/reference/v1"
       AUTH_MODE: "{provider_sign_in}"
       OIDC_PHONE_LINK: "{provider_phone_link}"
   - id: kiorly.labs
@@ -330,6 +331,7 @@ services:
       OIDC_ISSUER: "{issuer}"
       KIORLY_HOME_ORIGINS: "{url:kiorly.app}"
       KIOREX_WEBHOOK_URL: "{url:kiorex.webhooks}/api/v1/webhooks/lab"
+      KIOREX_REFERENCE_FEED_URL: "{url:kiorex.api}/api/v1/reference/v1"
       AUTH_MODE: "{provider_sign_in}"
       OIDC_PHONE_LINK: "{provider_phone_link}"
   - id: kiorly.admin
