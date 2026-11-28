@@ -308,3 +308,18 @@ Defaults are exactly the values of `config/idp.json` `passwordless.otp` (5 per p
 | `kx_roles` values `kiorly_ops`, `kiorly_admin` | Passport `config/idp.json` `claimsMapping.kx_roles.allowed`, `mfaPolicy.requiredForRoles` | the two Kiorly-only roles (ADR-062); MFA mandatory like `ops_admin`; granted only by a `super_admin` at Passport `/account/ops/kiorly-roles` (reason required, audited); a sign-in never holds Kiorex and Kiorly roles | no holder until a super admin grants |
 | `KIORLY_ALLOW` | platform code `apps/api/src/auth/kiorly-roles.ts` (a code rule, not a setting) | the only routes the two Kiorly roles may call; every other route answers `403 FORBIDDEN_ROLE`; a mixed token `403 FORBIDDEN_MIXED_ROLES` | deny by default |
 | Console role access table | ops console `apps/ops/src/lib/roleAccess.ts` (code) | which roles see and may open which console routes, and which dashboard each role lands on (`/home`) | see ADR-062 |
+
+## Reference catalogues (28 Nov 2026, ADR-063)
+
+| Setting | Where | What it does | Default |
+|---|---|---|---|
+| `REFERENCE_FEED_DISABLED` | platform API env | `true` makes `GET /api/v1/reference/v1/*` answer 404 (the products keep their last list) | unset (feed on) |
+| `REFERENCE_ALLOW_TEST_FIXTURE` | platform API env, private test stacks only | allows the licence code `TEST_FIXTURE` (synthetic rows) in an import; always allowed under `NODE_ENV=test`; NEVER set it on a live environment | unset (refused) |
+| Catalogue `exportAllowed` | platform, per catalogue, `PATCH /admin/reference-catalogues/:kind {exportAllowed, reason}` (super admin, audited, reason required) | CSV export of a catalogue | LOINC on, EDA list off until counsel decides |
+| Import size and rows | platform code | at most 50 MB per file, 300,000 rows, CSV (comma, semicolon or tab) or XLSX first sheet | fixed |
+| Large removal warning | platform code | a full file that withdraws more than 10 percent of current items needs an explicit acknowledgement | 10 percent |
+| Feed page size | contracts | 2,000 items per page, at most 5,000 | 2,000 |
+| `KIOREX_REFERENCE_FEED_URL` | Pharmacy and Lab API env | optional override of the feed base URL; otherwise the origin of `KIOREX_FLAGS_URL` plus `/api/v1/reference/v1` | unset |
+| `REFERENCE_SYNC_INTERVAL_MS` | Pharmacy and Lab API env | how often the product pulls (the on-demand "Update now" is spaced one minute apart) | 900000 (15 minutes) |
+| `CATALOGUE_HIDE_LEGACY_SEED` | Pharmacy API env | `true` hides the synthetic seed rows (`origin LEGACY_SEED`, shown as DEMO) from the catalogue search | unset |
+| Supplier file import | Pharmacy code | at most 5,000 rows per file, own items only | fixed |
