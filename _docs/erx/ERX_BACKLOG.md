@@ -40,19 +40,19 @@ Dependencies use item ids. "Repo owner" is the single agent that may edit those 
 ### Phase 0: stop the bleeding (no new architecture; start immediately; all independent)
 | Id | Item | Rows | Repo owner | Size | Depends |
 |---|---|---|---|---|---|
-| P0-1 | Revoke verification tokens on amend and on cancel; write `revokedAt`; show "superseded" in public view; tests | E-23, E-33 | clinics-management (both branches) | S | none |
-| P0-2 | Block signing and `rx.prescribe` for clinicians not VERIFIED for their profession (market-pack option for grace); owner and legacy accounts handled; 403 code `PRACTITIONER_NOT_VERIFIED`; contract test | E-07 | clinics-management | M | none |
+| P0-1 | **[DONE in Clinic code 29 Nov 2026, not deployed; see clinics-management/Docs/ERX_P0_CLINIC.md]** Revoke verification tokens on amend and on cancel; write `revokedAt`; show "superseded" in public view; tests | E-23, E-33 | clinics-management (both branches) | S | none |
+| P0-2 | **[DONE in Clinic code 29 Nov 2026 behind setting erx.require_verified_prescriber (OFF for existing orgs, ENFORCE for new, WARN mode); not deployed]** Block signing and `rx.prescribe` for clinicians not VERIFIED for their profession (market-pack option for grace); owner and legacy accounts handled; 403 code `PRACTITIONER_NOT_VERIFIED`; contract test | E-07 | clinics-management | M | none |
 | P0-3 | Concurrency-safe Rx line balance: conditional update `qtyDispensed + n <= quantity` at completion, row lock on Rx lines at draft, test with parallel dispensings | E-41 | kiorly-pharmacy api | S | none |
-| P0-4 | Fail closed when `RX_VERIFY_HMAC_SECRET` is the dev default outside local; throttle public verify routes in Clinic and Kiorex; add forgery, replay and enumeration tests | E-24, E-27, E-71 | kiorex-platform api (Kiorex side), clinics-management (Clinic side) | S | none |
-| P0-5 | Carry prescriber name and licence number in `PrescriptionIssued` additively (contracts minor), Pharmacy stores them instead of placeholders | E-09 | kiorex-contracts, then clinics-management, then kiorly-pharmacy | M | contract first |
-| P0-6 | Marketplace order Rx lines taken from the shared Rx content when the vault copy has items, not from SKUs | E-48 | kiorly-pharmacy api, kiorex-platform api | M | P0-5 |
+| P0-4 | **[Clinic side DONE 29 Nov 2026 (throttle, uniform 404, access log); Kiorex side open]** Fail closed when `RX_VERIFY_HMAC_SECRET` is the dev default outside local; throttle public verify routes in Clinic and Kiorex; add forgery, replay and enumeration tests | E-24, E-27, E-71 | kiorex-platform api (Kiorex side), clinics-management (Clinic side) | S | none |
+| P0-5 | **Contracts 1.15.0 DONE (tag v1.15.0, vendored in kiorex-platform; Kiorex vault consumes and stores quantity, validity, prescriber); Clinic emit and Pharmacy store pending.** Carry prescriber name and licence number in `PrescriptionIssued` additively (contracts minor), Pharmacy stores them instead of placeholders | E-09 | kiorex-contracts, then clinics-management, then kiorly-pharmacy | M | contract first |
+| P0-6 | **Kiorex side DONE 29 Nov 2026 (order intent carries `prescription.lines`, `validUntil`, `prescriber` from the signed vault copy, additive); Pharmacy must consume them, pending.** Marketplace order Rx lines taken from the shared Rx content when the vault copy has items, not from SKUs | E-48 | kiorly-pharmacy api, kiorex-platform api | M | P0-5 |
 
 ### Phase 1: eRx core, snapshot and signing (foundation)
 | Id | Item | Rows | Repo owner | Size | Depends |
 |---|---|---|---|---|---|
 | P1-1 | ADR "eRx domain, trust levels, registry" (Proposed) and spec freeze of `ErxDocument` v1 fields, states, token | E-01, E-02, E-32 | workspace `_docs/adr` | M | founder D-1..D-5 |
 | P1-2 | `@kiorex/erx-core` v0: canonical JSON, hash, JWS envelope, compact QR payload, lifecycle machine, balance math, golden vectors | E-01, E-16 | new package (owner: erx-core agent) | L | P1-1 |
-| P1-3 | Contracts 1.15.0: `ErxDocument` schema, events `RxIssued` (v2 of PrescriptionIssued, additive), `RxStatusChanged`, `RxClaimed`, `RxDispensed`, `RxClaimReleased`, OpenAPI for registry and verify | E-45 | kiorex-contracts | M | P1-1 |
+| P1-3 | Contracts 1.16.0 (1.15.0 was used by P0-5): `ErxDocument` schema, events `RxIssued` (v2 of PrescriptionIssued, additive), `RxStatusChanged`, `RxClaimed`, `RxDispensed`, `RxClaimReleased`, OpenAPI for registry and verify | E-45 | kiorex-contracts | M | P1-1 |
 | P1-4 | Clinic: `Prescription` aggregate with immutable versions, created at sign; amend creates a new version and supersedes; backfill of existing signed encounters (hash only, trust level L1 "legacy") | E-02, E-17, E-80 | clinics-management | L | P1-2 |
 | P1-5 | Clinic: `RxSigner` adapter (interface), implementations `local-dev` (file key), `aws-kms`, `huawei-kms`; per-market key policy; JWKS endpoint | E-18, E-21, E-73 | clinics-management (adapter) | L | P1-2 |
 | P1-6 | Infra: KMS signing key modules in tofu for aws and huawei (asymmetric, sign only, rotation, key policy). Plan and validate locally only | E-18, E-73 | infra | M | P1-5 interface |

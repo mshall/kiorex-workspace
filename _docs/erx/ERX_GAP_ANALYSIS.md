@@ -93,10 +93,10 @@ Row ids are stable references for the backlog. "Spec" column names the founder-s
 | E-21 | 7 | Offline-verifiable signature (public key or JWKS, no call home) | MS | No signature; verification always hits the issuing host |
 | E-22 | 8 | Clinic QR with opaque random token, hashed at rest, TTL, view count | IC | `rx-verification-token.ts`; `PrescriptionVerificationToken`; TTL from market pack `clinicalConfig.rxVerification.tokenTtlDays` (default 14) |
 | E-23 | 8 | Token revocation | DF | `revokedAt` never written (grep `revokedAt` in `clinics-management/apps/api/src`) |
-| E-24 | 8 | Kiorex HMAC token (`kxrx1`) | DF | `kiorex-platform/apps/api/src/records/rx.ts`: never expires, not pharmacy-bound, dev default secret in `common/config.ts:77` |
+| E-24 | 8 | Kiorex HMAC token (`kxrx1`) | DF | `kiorex-platform/apps/api/src/records/rx.ts`: never expires, not pharmacy-bound, dev default secret in `common/config.ts:77` | **[Kiorex side fixed 29 Nov 2026 (kxrx2: expiry, purpose/pharmacy binding, revocation, fail-closed secret)]**
 | E-25 | 8 | PHI-minimal public verification view | FV | `rx-print.ts` toVerificationView (patient initials only); `cl03-rx-share.integration.test.ts` "verification page shows no more PHI" |
 | E-26 | 8 | One verification endpoint and portal (verify.kiorex.com) usable by any pharmacy | MS | Two endpoints (Clinic public route, Kiorex `/rx/verify`); host absent from `_docs/registry/service-url-registry.yaml` |
-| E-27 | 8 | Rate limiting, enumeration and replay protection on public verify | MS | No throttle on `PublicRxVerifyController` or Kiorex `rx/verify`; no test |
+| E-27 | 8 | Rate limiting, enumeration and replay protection on public verify | MS | No throttle on `PublicRxVerifyController` or Kiorex `rx/verify`; no test | **[Kiorex side fixed 29 Nov 2026 (throttle, uniform answers, access log, tests)]**
 | E-28 | 9 | Patient receives Rx (WhatsApp PDF link with approved template, consent check) | MK | `rx-share.service.ts` sendToPatient; messaging is mock-first (CLAUDE.md); document-header template held until DPO/CMO OD-02 (KX-24) |
 | E-29 | 9 | Patient vault copy with QR in Kiorex app and web | IC | `records/vault.controller.ts`, `apps/web/src/components/PrescriptionCard.tsx`, `pages/RecordDetailPage.tsx`; shows items only when the clinic sent them |
 | E-30 | 9 | Patient consent to share Rx with a pharmacy, revocable | IC | Scope-level `PRESCRIPTIONS` record share (`marketplace/record-share.service.ts`, `RECORD_SHARE_REVOKED`); not per prescription or per pharmacy |
@@ -117,7 +117,7 @@ Row ids are stable references for the backlog. "Spec" column names the founder-s
 | E-45 | 11 | Dispense result returned to the issuer and patient | MS | No event Pharmacy to Clinic; `DispenseCompleted` goes to Kiorex for marketplace orders only |
 | E-46 | 12 | Marketplace order with Rx: validate token, pharmacist validation before acceptance | FV | `kiorex-platform/.../pharmacy.service.ts` createOrder/submit; `kiorly-pharmacy/.../marketplace.service.ts` validatePrescription (KPMKT04); `marketplace.e2e.test.ts` |
 | E-47 | 12 | Rx drives the basket (lines come from the Rx, match to stocked products, availability across pharmacies) | MS | Cart is SKU based with `prescriptionRecordId` attached (`PharmacyCart`); J4 "Rx to nearby stock" not built |
-| E-48 | 12 | Rx lines of a Kiorex order reflect the signed Rx | DF | Marketplace creates Pharmacy `Prescription` lines from the ordered SKUs, not from the Rx (`marketplace.service.ts` ~144-147) |
+| E-48 | 12 | Rx lines of a Kiorex order reflect the signed Rx | DF | Marketplace creates Pharmacy `Prescription` lines from the ordered SKUs, not from the Rx (`marketplace.service.ts` ~144-147) | **[Kiorex side fixed 29 Nov 2026 (intent carries signed lines; Pharmacy consumption pending)]**
 | E-49 | 12 | Controlled medicines never orderable on Kiorex | FV | `pharmacy.service.ts` line 87, Pharmacy ingest reject, stop-ship tests |
 | E-50 | 13 | Pharmacy receives e-Rx by event, idempotent, consent-gated | FV | `rx-dispense.e2e.test.ts` (dedupe, consent token stored as hash) |
 | E-51 | 13 | Standalone Pharmacy can receive an e-Rx without Kiorex | MS | Webhook returns 403 STANDALONE_MODE by design (`rx-suite.e2e.test.ts` last case); only paper, manual, transfer |
