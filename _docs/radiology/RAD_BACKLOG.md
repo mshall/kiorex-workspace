@@ -1,0 +1,71 @@
+# Radiology (Kiorly RM) and Vertical Framework: architecture recommendation and phased backlog
+
+Companion to `RAD_GAP_ANALYSIS.md` (rows G-nn). Date 30 Nov 2026. Sizes: S up to 2 days, M 3 to 5, L 1 to 2 weeks, XL over 2 weeks of one agent. Standing rules for every item: no deploy, no tofu apply, no secrets, no paid cloud or external integration without the founder's go-ahead, synthetic or de-identified data only, never touch Dr Ahmed Shall's live Clinic data, fail-safe defaults, clinical AI stays disabled, never claim device, clinical or regulatory validation that was not done, reuse engines, existing tests keep passing, migrations additive.
+
+## 1. Architecture recommendation
+
+1. **Radiology is its own product repo, `kiorly-radiology`**, same stack and pattern as Lab and Pharmacy (NestJS 12, Prisma 7, PostgreSQL, own database, HMAC REST plus outbox to Kiorex). It holds **one Radiology Engine (KRE)**; standalone, integrated-department and connected modes are configuration (ADR-070, ADR-071). Local git repo created; **not pushed to GitHub** (needs the founder: FD-R01).
+2. **The Vertical Framework (KVF) is a pure TypeScript package** `@kiorly/vertical-framework`: manifest types and validator, controlled registry with dependency order, capability catalogue, operating-mode resolver, marketplace switch resolver with a fixed in-flight policy, scaffold generator, conformance suite. No database, no network, no framework dependency, so Clinic, Lab and Pharmacy can adopt it later by vendored tarball exactly like `@kiorex/contracts`. It is not a microservice (ADR-070).
+3. **Two dimensions, one resolver.** `structure` (INDEPENDENT_ORGANIZATION | INTEGRATED_DEPARTMENT) and `kiorex` (CONNECTED | DISCONNECTED) are inputs to `resolveOperatingMode`; there is no per-mode code path. A department is not a tenant: an integrated department shares the host organisation's patient registry, administration and consolidated billing but keeps department-level permissions and reporting.
+4. **Five separate state machines** (referral, booking, examination, report version, payment) with idempotency keys and optimistic versions; cross-machine rules live in explicit guards, and the payment state is never a clinical gate (ADR-072).
+5. **Referral trust levels**: DIGITAL_ATTESTED (Kiorly-issued, verified credential), MANUALLY_CONFIRMED (staff checked, recorded method), UNVERIFIED_EXTERNAL (paper). A QR is an opaque reference stored hashed; it proves nothing alone: disclosure needs patient identity proof and binds to one centre.
+6. **Imaging data plane separate from the transactional plane (ADR-073).** Vendor-neutral `PacsAdapter` port; Orthanc is the leading Kiorly-managed candidate and OHIF the leading viewer candidate, both subject to the checks in the ADR; provider-managed PACS and manual upload are adapters of the same port. Binaries never enter PostgreSQL. DICOM never exposed to the internet; access through the Edge Gateway (outbound only) or a private endpoint.
+7. **Edge Gateway shares an agent core with the Lab Gateway (Lab L-P1-4)** rather than a second agent; compatibility matrix with validation status SIMULATED, PROTOCOL_TESTED, HARDWARE_VALIDATED; no remote control of devices (ADR-069).
+8. **Alternatives rejected**: separate microservice per capability (violates no-new-service direction); radiology inside Clinic (Clinic is the appointment system of record for clinics, a standalone centre is a different tenant type); building a DICOM server (spec forbids); one generic status enum (spec forbids).
+
+## 2. Phased backlog
+
+Dependencies use ids. Owner means the single agent allowed to edit those paths at one time.
+
+### Phase 0: independently achievable foundation (before any real device or provider)
+
+| Id | Item | Gaps | Size | Depends | Owner | Status |
+|---|---|---|---|---|---|---|
+| R-P0-0 | Gap analysis, ADRs 070 to 073, backlog, founder decisions | all | M | none | docs | **Done 30 Nov 2026** |
+| R-P0-1 | Vertical Framework: registry, manifest validator, capability catalogue, operating modes, marketplace switches, scaffold CLI, conformance, reference scaffold vertical | G-05..G-08, G-03 | L | none | kiorly-radiology | **Built and tested (14 tests)** |
+| R-P0-1b | Radiology domain core: state machines, modalities, referral verification, screening, equipment slot rules, report versioning and signing, critical findings, guards, event contracts, PACS port plus simulator, manifest | G-09..G-11, G-19 | L | R-P0-1 | kiorly-radiology | **Built and tested (29 tests)** |
+| R-P0-2 | Persistence and API: Prisma schema (additive), tenant and org/branch/department model, referral and exam services, RBAC, audit, outbox, idempotency, Postgres exclusion constraint for equipment slots, openapi | G-04, G-09, G-10 | XL | R-P0-1b, FD-R01 | kiorly-radiology | Not started |
+| R-P0-3 | Reporting service: worklists, versions persisted, sealed PDF with verification (reuse Lab v2 design), critical-finding escalation worker with non-push fallback | G-15 | L | R-P0-2 | kiorly-radiology | Not started |
+| R-P0-4 | Booking and resources on the existing Booking engine contracts; equipment status feeds; Clinic referral contract `RadiologyReferralIssued` (new event in `kiorex-contracts`, additive minor version) and Clinic issue side reusing the eRx snapshot/prescriber gate | G-16 | L | R-P0-2, FD-R02 | clinics-management + contracts + kiorly-radiology | Not started |
+| R-P0-5 | PACS: Orthanc adapter against a LOCAL containerised Orthanc with public test datasets only (re-verify version, licence, CVEs first); manual upload; accession and reconcile service; integrity and duplicate handling | G-12 | L | R-P0-2, FD-R04 | kiorly-radiology | Not started |
+| R-P0-6 | Radiologist workspace (web): worklists, viewer embed (OHIF behind a flag, labelled "not for diagnostic use" until FD-R04), report editor, AR/EN RTL | G-15, G-22 | XL | R-P0-3, R-P0-5 | kiorly-radiology web | Not started |
+| R-P0-7 | Reception, technician and manager screens, queue, screening UI, QC workflow | G-09 | L | R-P0-2 | kiorly-radiology web | Not started |
+| R-P0-8 | Pay: radiology charge lines through Kiorex Pay and standalone invoices; refunds; payment never gates clinical state (test already in domain) | G-18 | M | R-P0-2 | kiorly-radiology | Not started |
+| R-P0-9 | Analytics and KPIs: volume, TAT, utilisation, critical acknowledgement time; definitions doc | G-26 | M | R-P0-3 | kiorly-radiology | Not started |
+| R-P0-10 | Kiorex marketplace: imaging service type, provider verification, listing gated on the framework switches (org, branch, department, service), launch-locked flag `kiorex.radiology_bookings` | G-17 | L | R-P0-4, FD-R05 | kiorex-platform | Not started |
+| R-P0-11 | Super Admin vertical config: versioned configuration, maker-checker, rollback | G-23 | L | R-P0-2 | kiorex-platform ops | Not started |
+| R-P0-12 | Security test pack: cross-tenant, IDOR, shared links, unauthorised image and report access, upload malware handling | G-25 | M | R-P0-2.. | kiorly-radiology | Not started |
+| R-P0-13 | E2E for the four operating modes and the clinical flow list (spec 26), regression of Clinic, Pharmacy, Lab | G-27 | L | R-P0-2..8 | e2e | Not started |
+
+### Phase 1
+
+| Id | Item | Size | Depends |
+|---|---|---|---|
+| R-P1-1 | Edge Gateway agent (shared core with Lab L-P1-4), DICOM listener, store-and-forward, mTLS, compatibility matrix | XL | R-P0-5, FD-R06 |
+| R-P1-2 | Teleradiology marketplace and second opinions, peer review | XL | R-P0-3, FD-R07 |
+| R-P1-3 | Insurance engine port implementation, claims | XL | FD-R08 |
+| R-P1-4 | FHIR R4 mapping and conformance tests (ImagingStudy, DiagnosticReport, ServiceRequest, ...), HL7 v2 ORM/ORU adapter | L | R-P0-3 |
+| R-P1-5 | Portable and home imaging via the home-visit orchestration | L | R-P0-4 |
+| R-P1-6 | DICOM Modality Worklist and MPPS, expanded connectors | L | R-P1-1 |
+| R-P1-7 | Lab and Pharmacy cross-vertical links (lab results for contrast screening as references only, prescription requests via the eRx path) | M | R-P0-4 |
+| R-P1-8 | Radiology capacity marketplace, enterprise imaging foundations | L | R-P0-10 |
+| R-P1-9 | Extract the repeated per-product plumbing (flag gate, kernel adapter, outbox, integration auth) into a shared vendored package; adopt KVF in Clinic, Lab, Pharmacy manifests | XL | FD-R09 |
+
+### Phase 2 (validated capabilities only)
+
+Diagnostic imaging AI behind validation and regulator approval (R-P2-1), enterprise imaging networks and federated search (R-P2-2), predictive equipment analytics (R-P2-3), research datasets on de-identified data (R-P2-4), regional model deployment (R-P2-5).
+
+## 3. Critical path and parallel ownership
+
+Critical path: R-P0-2 (persistence and API) then R-P0-3 and R-P0-5 in parallel, then R-P0-6 and R-P0-10, then R-P0-13. The founder decisions FD-R01 (repo and GitHub), FD-R04 (viewer and PACS licensing posture) and FD-R05 (marketplace policy) gate the first real deliverables.
+
+| Area | Single owner while in flight | Must coordinate with |
+|---|---|---|
+| `kiorly-radiology/**` | the radiology agent | none |
+| `kiorex-contracts` radiology events | the radiology agent, one minor release | Lab session and eRx P1 agent (same repo, additive only; pull and rebase) |
+| Clinic referral issue side | the radiology agent, after eRx P1 merges (shares the snapshot/prescriber gate code) | eRx P1 agent |
+| Lab gateway agent core | Laboratory session | Radiology Edge Gateway (R-P1-1) reuses it; do not fork |
+| `kiorex-platform` marketplace and ops | radiology agent, one PR at a time | Lab marketplace unlock work |
+| `_docs/radiology/**` | the radiology agent | none |
+
+Capacity assumption (labelled estimate, not a measurement): a typical imaging study is tens to hundreds of megabytes; storage cost and the Egyptian and Gulf residency position are inputs to FD-R10, so no capacity numbers are asserted here.
