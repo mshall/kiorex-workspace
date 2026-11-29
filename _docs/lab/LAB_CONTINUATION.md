@@ -45,3 +45,22 @@ Built in `clinics-management` (branch `kiorex`, merged to `main` with [skip ci])
 - What the other streams must do: Lab/Kiorex send `sourceRef = Clinic order id` in `LabOrderStatusChanged`, post events to `/marketplace/v1/lab-order-documents/events` and the lab feed to `/directory`; Lab verifies the order (digest, validity, cancel/supersede) before accepting; a contract event for the critical acknowledgement is missing.
 - Tests executed (local, synthetic, DB `kiorly_lab_orders_test` :5433 and `kiorly_e2e_lab`): API unit 1616 pass 0 fail (19 new: snapshot, validity, policy, trend, contract 1.17.0 validation incl. the 8 contract examples); API integration against the real DB 24 new pass (gate OFF/WARN/ENFORCE paths, consent, policy, duplicates, amend/cancel/repeat, 10-way concurrent issue and cancel, parallel amends, immutability and tamper, uniform 404, cross-tenant, inbound events, withdrawal, critical ack, follow-up) plus all 42 existing clinical and nurse-lab integration tests pass (66 total); web unit 239 pass (3 new, EN/AR parity); Playwright on a private stack 7 of 7 pass (unverified doctor blocked, verified doctor issues, status, results, trend, withdrawal, critical ack, follow-up, cancel revokes the check page, Arabic RTL dark, axe clean on the list). `tsc` clean in api and web, eslint clean on new files, migration applies on a fresh database and Prisma reports no drift.
 - Not done: staff app screen (Clinic orders screen does not exist in `kiorly`), telemedicine orders, patient external-order upload, external-doctor intake API, admin UI for gate/policy/mapping, LOINC data, legal signature, order PDF. Nothing deployed or pushed.
+
+---
+## Progress log: Lab programme, stage 2 (kiorly-lab session, 30 Nov 2026)
+All in `kiorly-lab` (main), committed, not pushed, not deployed. Suites last run after the compliance commit: API unit 369 pass, API e2e 307 pass, 0 fail (baseline 351 / 269). Playwright `/verify` spec: 14 pass on a private stack.
+| Item | Status | Where |
+|---|---|---|
+| Contracts 1.17.0 vendored | done | `kiorly-lab/vendor` |
+| 1a LabReportRevoked via outbox, closed reason | done | ADR-080 |
+| 1b maker-checker on revoke (+ policy default, exception flag) | done | ADR-080 |
+| 1c LabStructuredResultsShared on consented vault release | done (needs the vault's consent reference, `vaultConsentToken`) | ADR-080 |
+| 1d Playwright `/verify` spec (found and fixed two 360 px overflows) | done | `apps/web/e2e/verify.spec.ts` |
+| L-P0-4 gateway credential, rotation, expiry, dedupe, unmatched queue, device registry | done (no real device was connected; nothing is HARDWARE_VALIDATED) | ADR-081 |
+| L-P0-6 payment/clinical separation and commission tests | done | `payment-clinical-separation.e2e.test.ts` |
+| L-P0-8 ENTERED_IN_ERROR, measuring range, instrument intervals | done (qualified `>limit` reporting not built) | ADR-082 |
+| L-P0-5 critical fallback | done | ADR-083 |
+| L-P0-7 specimen exception path, global id | done | ADR-084 |
+| L-P0-9 SLI endpoint and KPI definitions | done; targets are unvalidated proposals | ADR-085, `Docs/KPI_DEFINITIONS.md` |
+| L-P0-2, L-P0-3, D-L05 facility verification, policy layer, switches, scenario N | done; platform reviewer screens are not in this repo | ADR-087 |
+Defaults applied from LAB_FOUNDER_DECISIONS: D-L01 (nothing verified without evidence), D-L02 (restricted tests need a referral once a rule exists; no list shipped), D-L05 (three switches, off for standalone), D-L06 (existing critical chain unchanged), D-L10 (HMAC attestation, unchanged).
