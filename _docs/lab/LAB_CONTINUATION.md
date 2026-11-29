@@ -31,3 +31,10 @@ Next by dependency: L-P0-4 (gateway hardening: message dedupe, unmatched queue, 
 
 ## Deployment note for whoever deploys Lab next
 Set `REPORT_ATTESTATION_KEY` (32+ chars, from the secrets manager) and optionally `REPORT_ATTESTATION_KID` first; run `prisma migrate deploy` (additive: one table, one enum, one trigger function). Rollback: the old API ignores the table; the migration is safe to leave in place. Do not deploy without the founder's go-ahead.
+
+
+## Kiorex stream (30 Nov 2026, kiorex-platform, not pushed, not deployed)
+
+Built (commits in kiorex-platform `main`): contracts 1.17.0 vendored; consumers of `LabStructuredResultsShared` and `LabReportRevoked`; Diagnostic Wallet (unit families, trends, family and caregiver access, secure share, PDF, UNVERIFIED uploads, OCR flag off); lab comparison with commission-blind ranking and verified-only accreditation; electronic lab orders (Kiorex telemedicine via Clinic, external doctor intake, claim code); lab fee by origin and settlement lines; web, mobile (EN/AR) and a read-only ops facility queue. Five launch-locked flags, `kiorex.lab_bookings` untouched. Docs: `kiorex-platform/Docs/DIAGNOSTICS_AND_WALLET.md`; ADR-076..079.
+
+Needs from other streams: (1) Kiorly Lab to post facility verification state to `POST /lab/facility-records` (product key `kiorly-lab`; fields in the doc) once L-P0-2 exists; (2) Lab contract addition to `InboundLabOrder`: optional `electronicOrder {labOrderId, version, digestSha256}` so the Lab can verify an order; (3) Lab to send `LabStructuredResultsShared` only with consent evidence, `performingLab`, `method`, `ucumUnit`; (4) optional `turnaroundHours` and `coordinatedWith` per test in the Lab test listing; (5) Clinic to call the telemedicine order endpoint with a verified prescriber.
