@@ -1,0 +1,16 @@
+# ADR-089: Lab Network (partner laboratories, B2B quotation, referral with chain of custody, result return, B2B invoicing, settlement, disputes)
+
+**Status: Implemented in kiorly-lab on 30 Nov 2026 (not deployed).** Backlog L-P1-5, spec scenario I. Behind the B2B referral switch (D-L05).
+
+## Decision
+1. **Partners are tenants** of the same platform. A laboratory invites another by its public code; the invitee must be open to referrals (B2B switch on, facility not suspended, expired or revoked) and answers; an unavailable laboratory is indistinguishable from an unknown one. Every network action needs the switch and a non-blocked facility on **both** sides; turning a switch off stops new actions and deletes nothing.
+2. **Offers and quotation**: a lab publishes B2B offers (price, turnaround). A quotation is an **immutable snapshot** (database trigger) of the partner's offers, valid 7 days, mapping the sender's test code to the partner's.
+3. **Referral order** (`DRAFT, SENT, ACCEPTED, REJECTED, RECEIVED, RETURNED, FAILED, CANCELLED`, pure state machine): created by the sender with the patient's recorded consent (also a database check once sent), specimens identified by their **global id** (ADR-084), optional link to a send-out manifest. The performing lab sees only the minimum patient data; the sender's order ids never reach it. Receipt requires every sender specimen to be scanned by global id; an unsuitable specimen fails the referral (the sender's tests return to pending and the sender recollects through the existing rejection and recollection flow). Receipt creates the performing lab's **own order** (source `NETWORK_REFERRAL`, results channel `LAB_NETWORK`), the sender's global specimen ids go into the receiving chain of custody, and the order then runs the normal flow: QC, dual control, validation, signed report. Identity is attested by the sender and recorded as such.
+4. **Result return**: releasing the receiving order's report on `LAB_NETWORK` stores an append-only `ReceivedResult` at the sender: original value, unit, interval, flag and method, the performing laboratory and branch, and the report's verification reference. It is read-only. The referral becomes RETURNED. Results never go to the patient from the performing lab (no patient consent exists there).
+5. **B2B invoice and settlement**: the performing lab's invoice is issued on return from the quotation lines. The payer reports a payment (bank reference, unique per invoice); only the issuer's confirmation counts. Disputes are raised by the payer and resolved by the issuer with a credit note (never above the disputed amount or the outstanding), or withdrawn. A settlement statement per partner and period shows what each side is owed from confirmed money only. **No Kiorex commission applies** to laboratory-to-laboratory referrals.
+
+## Not done
+The sender's own patient report does not yet merge received results (they are viewable and verifiable, read-only). No payment rail: settlement is by bank transfer reference, confirmed by hand. Tax invoice formatting for B2B is not built (NH-LB-004). Partner discovery beyond an invitation by code (marketplace search) is the Kiorex side.
+
+## Evidence
+`apps/api/test/lab-network.e2e.test.ts` (7 tests, two real laboratories).
