@@ -2,24 +2,27 @@
 
 Updated 30 Nov 2026. Read this first when resuming.
 
-## State
-- Stage 1 done: gap analysis, backlog, founder decisions, ADR-070..073, how-to guide, KVF and the radiology domain core with tests (14 + 29 passing, tsc clean).
-- Repo `kiorex-v2/kiorly-radiology` is a local git repo (branch main), NOT pushed; workspace `.gitignore` lists it like the other product repos.
-- Docs live in the workspace repo `_docs/radiology/` and `_docs/adr/ADR-070..073`.
+## State (30 Nov 2026, after the follow-up pass)
+- Repo `mshall/kiorly-radiology` (private) exists and is pushed. Workspace docs pushed. 103 automated tests green (see RAD_TEST_RESULTS.md), typecheck clean.
+- Built since stage 1: Postgres-backed API (apps/api: RLS, exclusion constraint, outbox, hash-chained audit, referral to report flow, payments mirror, critical findings worker, image-access tokens, HTTP router), Edge Gateway core, FHIR mapping, security/resilience/HTTP e2e suites, traceability matrix, runbook drafts, AI agent mapping, ADR-075.
+- Founder said to proceed on all pending items: recorded in RAD_FOUNDER_DECISIONS (defaults adopted for engineering only).
 
 ## Next (in order)
-1. Founder: FD-R01 (GitHub repo), FD-R04, FD-R05, FD-R02, FD-R03 (see RAD_FOUNDER_DECISIONS.md).
-2. R-P0-2 persistence and API in `kiorly-radiology/apps/api` (copy the Lab module layout; do not edit Lab files). First slice: Prisma schema for tenant, organization, branch, department, referral, booking, exam, report version; services that call the domain package; Postgres exclusion constraint for equipment slots; outbox.
-3. R-P0-4 contract event `RadiologyReferralIssued` in `kiorex-contracts` (additive minor) after the eRx P1 agent's contract release; pull and rebase first.
-4. R-P0-5 local Orthanc container with public test data, after re-verifying version, licence and CVE status.
+1. R-P0-2b NestJS controllers and Prisma mapping over the existing facade; OpenAPI export; Kiorex Passport auth adapter (needs a Passport client: human).
+2. R-P0-4: `RadiologyReferralIssued` and the radiology events in `kiorex-contracts` (additive minor, pull and rebase; coordinate with the eRx P1 and Lab sessions), Clinic issue side reusing the eRx snapshot and prescriber gate.
+3. R-P0-10 Kiorex marketplace side (imaging service type, provider verification, search, booking against the radiology API).
+4. R-P0-6 and R-P0-7 UI: reception, technician, radiologist workspace, super-admin configuration.
+5. R-P0-5 Orthanc adapter against a LOCAL container after the founder confirms the image source and re-verification of version, licence and CVEs.
+6. Extend architecture fitness functions to the live products (needs FD-R09).
 
-## Blockers
-- B-1 Google Drive documentation sync (spec section 29): no Drive write was attempted or made; the repo copy is the only copy. Nothing is claimed as published.
-- B-2 Real equipment, real PACS, clinical staff acceptance, regulatory and privacy assessment per country: external; matrix stays NOT_VALIDATED.
+## Blockers (all external to engineering)
+- B-1 Google Drive sync (no write attempted).
+- B-2 Real equipment, real PACS, clinical staff acceptance, regulatory, privacy and medical-device assessment.
+- B-3 Kiorex Passport client, KMS keys, real PSP, WhatsApp and SMS providers (go-live pass), cloud provisioning and storage cost approval.
+- B-4 Clinical review of screening rule content; Egyptian self-booking allow-list; counsel on referral signatures and funds flow.
 
 ## Coordination notes
-- Lab session owns `kiorly-lab/**` and the Lab gateway core (L-P1-4); radiology reuses, does not fork. No Lab, Pharmacy, Clinic or Kiorex code was changed in stage 1.
-- kiorex-erx-core (untracked at workspace root) belongs to the eRx work; untouched.
+- No Lab, Pharmacy, Clinic or Kiorex code was changed. Lab session owns kiorly-lab and the Lab gateway core. kiorex-erx-core (root, untracked) belongs to eRx work.
 
 ## Verification commands
-`cd kiorly-radiology && npm test` (expects 14 + 29 pass).
+`cd kiorly-radiology && npm install && npm test && npm run typecheck` (needs local Postgres on 5433, user postgres/postgres; creates and drops throwaway databases).

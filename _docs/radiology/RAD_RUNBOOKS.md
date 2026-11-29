@@ -1,0 +1,10 @@
+# Radiology operational runbooks (first drafts; not yet exercised in a drill)
+
+1. **Kiorex unreachable.** Symptom: outbox PENDING grows, dispatch errors. Action: nothing clinical changes (all internal workflows continue); marketplace intake pauses by itself. Backlog drains with backoff when Kiorex returns; DEAD rows (after 8 attempts) need review: fix the cause, set status back to PENDING. Never delete outbox rows.
+2. **PACS or image transfer failing.** Exam shows TRANSFER_FAILED. Check gateway health (`queue.pending`, `lastFlushError`); fix link; use "retry transfer" then re-send the study (duplicates are safe). If the PACS stays down, use manual upload (PDF, JPEG, PNG, DICOM only) so reporting can proceed, and record it.
+3. **Study patient mismatch (STUDY_HOLD).** Never merge automatically. A radiologist or supervisor confirms identity with the patient and modality operator; either correct the study at the source or cancel the exam; the decision is audited.
+4. **Critical finding not acknowledged.** The worker escalates by level; past the last level `manualFallbackRequired` is set: a named person phones the responsible clinician and records the acknowledgement. Notification provider outage never blocks the phone fallback.
+5. **Equipment breakdown.** Report it (machine goes OUT_OF_SERVICE); the system lists affected bookings and exams; reschedule each; inform patients through the notification engine. Only an authorised engineer returns it to IN_SERVICE.
+6. **Suspected tampering.** Verify the audit hash chain for the organisation; a failed chain is a security incident: freeze changes, preserve backups, notify the data protection owner.
+7. **Restore from backup.** Restore into a new database, verify counts and the audit chain, run migrations, then switch connections. The local dump and restore path is tested; a production-scale restore drill is NOT done.
+8. **Change a configuration wrongly.** Roll back to the previous version (`rollback`), which creates a new audited version; entitlements are changed only by Kiorly admins.
