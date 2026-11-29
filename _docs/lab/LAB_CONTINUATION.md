@@ -48,19 +48,38 @@ Built in `clinics-management` (branch `kiorex`, merged to `main` with [skip ci])
 
 ---
 ## Progress log: Lab programme, stage 2 (kiorly-lab session, 30 Nov 2026)
-All in `kiorly-lab` (main), committed, not pushed, not deployed. Suites last run after the compliance commit: API unit 369 pass, API e2e 307 pass, 0 fail (baseline 351 / 269). Playwright `/verify` spec: 14 pass on a private stack.
-| Item | Status | Where |
+All in `kiorly-lab` (main), committed in small commits, not pushed, not deployed. Docs: `kiorly-lab/Docs/LAB_ENGINE.md`, `KPI_DEFINITIONS.md`, `FEATURE_MATRIX.md` section 11, `NEEDS_HUMAN.md` NH-LB-053..062, `openapi.json` (499 paths). ADRs 080 to 090 in `_docs/adr` (allocated with `scripts/adr-new.sh`).
+
+## Test results (executed 30 Nov 2026, local, synthetic data)
+| Suite | Result (baseline) |
+|---|---|
+| API unit (`npm run test:unit`) | 388 pass, 0 fail (351) |
+| API e2e (`npm run test:e2e`) | 342 pass, 0 fail (269) |
+| Web unit (`npm test`) | 101 pass (101) |
+| Playwright `/verify` (private stack, 14 tests: valid, superseded, revoked, unknown, typed code, document check, EN/AR, light/dark, 360 and 1280 px, axe) | 14 pass |
+| Typecheck (api, web), eslint on changed web files, `docs:check`, fresh-database migration chain plus schema diff | clean (only the pre-existing `ReferenceLabTest.searchText` index shows in the diff) |
+
+| Item | Status | ADR |
 |---|---|---|
-| Contracts 1.17.0 vendored | done | `kiorly-lab/vendor` |
-| 1a LabReportRevoked via outbox, closed reason | done | ADR-080 |
-| 1b maker-checker on revoke (+ policy default, exception flag) | done | ADR-080 |
-| 1c LabStructuredResultsShared on consented vault release | done (needs the vault's consent reference, `vaultConsentToken`) | ADR-080 |
-| 1d Playwright `/verify` spec (found and fixed two 360 px overflows) | done | `apps/web/e2e/verify.spec.ts` |
-| L-P0-4 gateway credential, rotation, expiry, dedupe, unmatched queue, device registry | done (no real device was connected; nothing is HARDWARE_VALIDATED) | ADR-081 |
-| L-P0-6 payment/clinical separation and commission tests | done | `payment-clinical-separation.e2e.test.ts` |
-| L-P0-8 ENTERED_IN_ERROR, measuring range, instrument intervals | done (qualified `>limit` reporting not built) | ADR-082 |
-| L-P0-5 critical fallback | done | ADR-083 |
-| L-P0-7 specimen exception path, global id | done | ADR-084 |
-| L-P0-9 SLI endpoint and KPI definitions | done; targets are unvalidated proposals | ADR-085, `Docs/KPI_DEFINITIONS.md` |
-| L-P0-2, L-P0-3, D-L05 facility verification, policy layer, switches, scenario N | done; platform reviewer screens are not in this repo | ADR-087 |
-Defaults applied from LAB_FOUNDER_DECISIONS: D-L01 (nothing verified without evidence), D-L02 (restricted tests need a referral once a rule exists; no list shipped), D-L05 (three switches, off for standalone), D-L06 (existing critical chain unchanged), D-L10 (HMAC attestation, unchanged).
+| Contracts 1.17.0 vendored | done | |
+| 1a to 1d revoke event, maker-checker, structured results, `/verify` browser spec (two real 360 px overflows found and fixed) | done | 080 |
+| L-P0-4 gateway credential, rotation, expiry, message dedupe, unmatched queue, device registry | done, no real device | 081 |
+| L-P0-6 payment/clinical separation, commission eligibility | done (tests) | |
+| L-P0-8 ENTERED_IN_ERROR, measuring range, instrument intervals | done | 082 |
+| L-P0-5 critical fallback | done | 083 |
+| L-P0-7 specimen exceptions, global id | done | 084 |
+| L-P0-9 indicators and KPI definitions | done, targets unvalidated | 085 |
+| L-P0-2, L-P0-3, D-L05 facility verification, policy layer, three switches, scenario N | done | 087 |
+| Electronic lab order intake (lab half), reflex authorisation | done | 088 |
+| L-P1-5 Lab Network | done | 089 |
+| Inventory, quality, deterministic AI assist (+ eval set), consolidated reporting, scheduled export, storefront, inbox model | done (API only) | 090 |
+
+## Pending, and exactly why
+- **Web screens** for network, facility, policy, on-call, storefront, inbox, audits, inventory additions: not built (API and tests only; one release-channel option and locale keys were added).
+- **Other repositories** (not touched): Kiorex vault and Clinic must consume `LabReportRevoked`, issue the vault consent reference, send electronic orders; kiorex-platform ops needs the facility reviewer screens; the shared verify portal (D-L03).
+- **Needs people or paid services**: real analyzer validation and a test instrument (D-L11, NH-LB-053); counsel and QA for verification documents, Egypt rule lists, retention, critical window (D-L01, D-L02, NH-LB-056); pathologist sign-off on measuring ranges and `<`/`>` reporting (NH-LB-054); the critical-result chain (D-L06); models and an AI evaluation set for any model-based assist (D-L08); WhatsApp Business and templates (D-L11); PSP and an inter-lab payment rail (L-P1-7); FHIR mapping layer (L-P1-13, D-L09) not started; central procurement and consolidated accounting (second half of L-P1-11) not started.
+- **Not claimed anywhere**: hardware, clinical or regulatory validation, availability or scalability figures, accreditation, legal signature.
+- Known limit: the sending lab's patient report does not merge received results (they are viewable and verifiable, read-only).
+
+## Deployment note for whoever deploys Lab next
+Everything from stage 1 still applies (`REPORT_ATTESTATION_KEY`). New migrations are additive (see `LAB_ENGINE.md`); the old API ignores them. `AI_ASSIST_ENABLED` stays unset. Do not deploy without the founder's go-ahead.
