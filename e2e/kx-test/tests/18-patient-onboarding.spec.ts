@@ -41,7 +41,7 @@ test.describe.serial('patient entry and onboarding on kx-test', () => {
     await expect(page.getByTestId('sign-in')).toBeVisible(); await expect(page.getByTestId('join-us')).toBeVisible();
     await expect(page.getByTestId('claims')).toContainText('Verified, not just listed'); await expect(page.getByTestId('claims')).toContainText('Real slots'); await expect(page.getByTestId('claims')).toContainText('Know the fee upfront');
     const href = await page.getByTestId('landing-providers').getAttribute('href');
-    expect(href).toBe(`${URLS.site}/#join`); // the lead form lives on the Kiorly site only
+    expect(href).toMatch(new RegExp(`^${URLS.site.replace(/[.]/g, '\\.')}/(en|ar)/#join$`)); // the lead form lives on the Kiorly site only (the link carries the language since 29 Nov 2026)
     const c = await pwRequest.newContext(); const markets = await (await c.get(`${URLS.api}/api/v1/markets?all=true`)).json() as { code: string; live: boolean }[]; await c.dispose();
     const eg = markets.find((m) => m.code === 'EG');
     await expect(page.getByTestId('hero-status')).toContainText(eg?.live ? 'Booking is open in Egypt' : 'Pilot'); // never fake availability
@@ -104,7 +104,7 @@ test.describe.serial('patient entry and onboarding on kx-test', () => {
     await expect(page.getByTestId('for-you')).toContainText('Lab tests'); await expect(page.getByTestId('finish-setup')).toHaveCount(0);
     await page.screenshot({ path: 'test-results/18-home-personalised.png', fullPage: true });
     // a second visit never repeats onboarding
-    await page.goto(`${URLS.patientWeb}/welcome`); await expect(page).toHaveURL(`${URLS.patientWeb}/`);
+    await page.goto(`${URLS.patientWeb}/welcome`); await expect(page).toHaveURL(new RegExp(`^${URLS.patientWeb.replace(/[.]/g, '\\.')}/(en|ar)?/?$`)); // home, with the language prefix since 29 Nov 2026
     // the patient files their own deletion request (account stays tagged for the demo sweep either way)
     await c.dispose(); await ctx.close();
   });
@@ -114,7 +114,7 @@ test.describe.serial('patient entry and onboarding on kx-test', () => {
     await ensureSession(browser, 'patient'); // signs in through Home -> Sign in -> entry page -> Passport when no fresh saved session exists
     const { context, page } = await openAs(browser, 'patient');
     await page.goto(`${URLS.patientWeb}/welcome`);
-    await expect(page).toHaveURL(`${URLS.patientWeb}/`);
+    await expect(page).toHaveURL(new RegExp(`^${URLS.patientWeb.replace(/[.]/g, '\\.')}/(en|ar)?/?$`)); // home, with the language prefix since 29 Nov 2026
     await expect(page.getByTestId('welcome')).toHaveCount(0);
     await expect(page.getByTestId('sign-in')).toHaveCount(0);
     await context.close();

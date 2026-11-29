@@ -90,14 +90,14 @@ test.describe.serial('Passport: create account, sign in, duplicate, Go back', ()
     await page.getByRole('button', { name: 'Go back' }).click();
     // no return_to: kiorex-web is answered with the OAuth cancel (access_denied) and lands on its own entry page with the calm "cancelled" message (PASSPORT_ENTRY_CONTRACT.md)
     await page.waitForURL((u) => u.origin === appOrigin && !u.pathname.startsWith('/auth/callback'), { timeout: 30_000 });
-    expect(new URL(page.url()).host).not.toBe(passportHost); expect(new URL(page.url()).pathname).toBe('/signin');
+    expect(new URL(page.url()).host).not.toBe(passportHost); expect(new URL(page.url()).pathname.replace(/^\/(en|ar)(?=\/|$)/, '')).toBe('/signin'); // language prefix since 29 Nov 2026
     // a return_to on a registered origin is honoured; foreign ones fall back to the same cancel answer, never to the attacker
     for (const [rt, expectPath] of [[`${appOrigin}/search?q=back`, '/search'], ['https://evil.example/steal', '/signin'], ['//evil.example/x', '/signin'], ['javascript:alert(1)', '/signin'], [`${appOrigin}.evil.example/`, '/signin']] as const) {
       const p = await ctx.newPage(); await p.goto(withParam(authUrl, 'return_to', rt)); await p.locator('#phone').waitFor();
       const nav = p.waitForURL((u) => u.host !== passportHost && !u.pathname.startsWith('/auth/callback'), { timeout: 30_000 });
       await p.getByRole('button', { name: 'Go back' }).click(); await nav;
       const u = new URL(p.url());
-      expect(u.origin, `return_to=${rt}`).toBe(appOrigin); expect(u.hostname).not.toContain('evil'); expect(u.pathname).toBe(expectPath);
+      expect(u.origin, `return_to=${rt}`).toBe(appOrigin); expect(u.hostname).not.toContain('evil'); expect(u.pathname.replace(/^\/(en|ar)(?=\/|$)/, '')).toBe(expectPath);
       await p.close();
     }
     await ctx.close();

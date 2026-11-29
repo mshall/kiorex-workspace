@@ -201,3 +201,54 @@ Verification after the cleanup: Passport 49 `DEMO`, 0 `TEST`, 0 `REAL`; platform
 ## 14. What is live on kx-test now
 
 Releases of the containers are unchanged (platform `fb98333`, pharmacy-api `c3496f9`, lab-api `a650127`, passport `65305c1c`; lead limits back to the defaults). New since the start of the pass: patient web (Sign out once), Pharmacy web and Lab web (320 px sign-in), security headers on `clinics.test.kiorly.com`, report-only CSP on every static site. The Egypt gate is still closed, the MFA policy is still OFF, no price was published, the real Clinic organisation was not changed.
+
+## 15. Addendum: live pass after the 29 Nov 2026 releases (QA agent, Sonnet 5.5, 29 Nov 2026, from 21:45 Gulf time)
+
+Scope: the live kx-test after platform `0f53b27`, pharmacy-api `0e49bd7`, lab-api `22f3738`, patient web `581788e`, Kiorly site `9b13ffd` and Clinic main `3890f89a` (live Clinic). Rules kept: `08-mfa-policy` NOT run (it changes the live MFA policy), the real organisation Dr Ahmed Shall never touched (no sign-in, no write), only the tagged throwaway organisation "[TEST] KX E2E Clinic (removable)" and the synthetic demo organisations of the suite's personas, no deploy, no secrets-bag change, no tofu, no limit reset. `KX_E2E_REQUIRE_PRODUCT_PRICES=1` for the whole run (spec 16: the signed Plans round trip is now a real assertion, 9 of 9 pass).
+
+### 15.1 New live specs (41 tests)
+
+| Spec | Tests | Result | What it proves |
+|---|---|---|---|
+| `27-clinic-erx` | 7 | 6 pass, 1 skip | In the throwaway organisation only: a VERIFIED doctor signs a visit with a medication, print gives snapshot v1 with a 12 hex digest and the quantity as entered (`quantitySource PRESCRIBER`), no warnings; the public verify route gives details without PHI (initials, date only, no patient id, MRN, phone, full name), `no-store`, `noindex`, `no-referrer`, the PDF opens, an unknown and a malformed token give the same 404 `RX_NOT_FOUND`; the Clinic web page `/rx/<token>` shows the digest; amend gives status AMENDED, the old QR says SUPERSEDED, print is refused `RX_AMENDED_RESIGN_REQUIRED` until re-signed; re-sign gives v2 with a new digest and two items, the old QR and its PDF stay dead; doctor cancel makes the QR REVOKED and its PDF a 404, print and send answer 409 `RX_CANCELLED`, cancel is idempotent, a reason shorter than 3 characters is 400, the other doctor cannot cancel. The skip is the unverified-doctor gate (see finding F-29-1). |
+| `28-deploy-version-banner` | 11 | 11 pass | `/build-id.json` on the five hosts (patient web, Ops console, Kiorly admin, Pharmacy, Lab): 200 JSON, `no-cache, no-store, must-revalidate`, same id twice, `index.html` revalidated; Clinic marker present. Browser, request intercepted: a newer id shows the banner on all five, Later hides it for that id, a still newer id shows it again, Reload carries `kx_build` and the parameter is removed, the real id and an HTML answer show nothing. |
+| `29-language-urls` | 12 | 12 pass | Patient web and Kiorly site: `/` opens `/ar` for an English and an Arabic browser, the switch goes to `/en` (cookie and localStorage), `/` then opens `/en`, a reload keeps it, back to `/ar`, deep links `/en` and `/ar`, `html lang/dir`, `/fr` is no language of its own; static site pages carry `lang`, `dir`, canonical and `hreflang`. |
+| `30-catalogue-reset-import` | 11 | 11 pass | Pharmacy (owner) and Lab (owner): CSV and a real xlsx (own writer `lib/xlsx.ts`) dry run writes nothing and reports 2 valid rows and 1 refused, apply (invalid rows refused unless skipped, stale hash refused, idempotent replay, key reuse with another file refused), update mode changes a price, the rows are the pharmacy's own (never the shared seed or the national list), reset needs the word (wrong word refused, nothing archived), Lab open orders need an explicit acknowledgement, reset archives only the own rows, kept counts (stock, sales, orders, results, intervals, reference list, shared demo rows) equal before and after, undo restores exactly what was archived, a second undo is 409, a foreign batch id is 404; unauthenticated 401, cashier and technologist 403. |
+
+### 15.2 Existing specs: first run, fixes, re-runs
+
+First run (whole suite without 08, 322 tests): 241 passed, 14 failed, 6 skipped, 61 not run (serial dependents of the failures). After the fixes below and re-runs the only open items are the ones in 15.3.
+
+| Spec | First run | Final | Root cause and action |
+|---|---|---|---|
+| 01, 02, 05, 07, 11, 12, 16, 17, 22, 23, 24, 25 | all pass | all pass | 16 with the price connection required: 9 of 9 |
+| 03 | 10 pass 1 skip | same | skip: booking while the Egypt gate `market.eg.live` is closed |
+| 04-lab-web, 04-pharmacy-web | 3 failed, 14 not run | 8 of 8 and 9 of 9 pass | TEST fixed: since the 29 Nov release the signed-in person is inside the top bar "More" menu (`topbar-more`) and the lab name shows twice (strict locator); the catalogue opens on the National list tab (click "Drugs"); Sign out is inside "More" |
+| 06 | 2 failed, 4 not run | 5 pass, 1 skip | the same "More" menu fix; the PHARMACIST phone-code-only test now skips with a reason because the live MFA policy is ON for the demo pharmacist (F-29-2) |
+| 09 | 4 skip | 4 skip | the old demo TOTP values no longer exist in the rewritten history (by design) |
+| 10 | 8 pass | 8 pass | |
+| 10b, 10c | 2 failed (429), 25 not run | NOT RUN again | the public lead form limits (20 per address per day, 30 invalid per 10 minutes) were used up by spec 10 and the first 10b attempt; they need the temporary compose override (rule 1 of section 26 of the handoff), which is a live-environment change this pass did not make |
+| 13 | 6 pass 1 fail | 7 pass | TEST fixed ("More" menu) |
+| 14 | 5 pass 1 fail, 7 not run | see 15.4 | TEST fixed ("More" menu in three places) |
+| 15 | 4 pass 1 fail, 3 not run | 8 pass | the first failure was an expired ops session (redirect to Passport in the middle of the spec); passed alone with fresh sessions |
+| 18 | 1 fail, 4 not run | 5 pass | TEST fixed: the provider link and the home URL carry the language since 29 Nov (`/en/#join`, `/en/`) |
+| 19 | 1 fail, 4 not run | 7 pass | TEST fixed: `/signin` is now `/en/signin` or `/ar/signin` |
+| 21 | 1 skip | 1 skip | screenshot spec |
+| 26 | 2 fail | 2 fail (product finding) | F-29-3 |
+
+### 15.3 Findings (product or environment, not fixed here)
+
+* **F-29-1 (environment, seed gap, Clinic): the throwaway organisation is in gate mode OFF, not ENFORCE.** `ensureKxE2eOrg` creates the tenant with `prisma.tenant.create` (`clinics-management/apps/api/prisma/kx-e2e-org.seed.ts`, lines 37 to 39), so the column default `OFF` applies; only signup (`signup-provision.service.ts:180`), `kiorex-import.service.ts:82` and platform-admin create (`platform-admin.service.ts:567`) set `ENFORCE`. Evidence: an UNVERIFIED physician created by the owner signed a visit with a medication (finalize 201, no warning). The gate itself is correct (`erx-prescriber-gate.ts`), the seed does not mirror a new organisation. Fix: add `erxRequireVerifiedPrescriber: "ENFORCE"` to the tenant create (and an update for an existing tenant) in the seed, then invoke the seed Lambda `{"kxE2eOrg":"ensure"}` (not done: no deploy), or a platform admin PATCHes `/admin/platform/tenants/:id`. Spec 27 test 1 then turns into the real 403 `PRACTITIONER_NOT_VERIFIED` assertion by itself.
+* **F-29-2 (environment, MFA policy): the live Passport MFA policy is ENABLED** for role `pharmacist` in organisation `org_demo_delta_pharma` (table `mfa_policy` version 9, applied 28 Nov 2026 08:23 UTC, reason "kx-test e2e: demo pharmacists"). The founder decision is OFF by default and `08-mfa-policy` ends with a switch-off, so an earlier run of 08 stopped before its last step. Effect: the demo pharmacist `+201000002004` is asked for TOTP and the OFF-policy path of spec 06 cannot run. Not changed here (08 is forbidden, and the policy change needs maker-checker in the ops console): a human with ops access should propose and approve the switch-off.
+* **F-29-3 (infrastructure, CSP report-only): the new patient web inline language script is not in the policy.** `https://test.kiorex.com/` now carries one inline script (the language bootstrap, 758 bytes, `sha256-MvaStFbYFJOwWKS0/8HF1GgV6TMAH6TLWH8ZuLRLh+I=`) that is missing from `script-src` in `infra/tofu/modules/stack/main.tf:365` (`csp_report_only`, four hashes). Every page of the patient web reports a violation in the console (report-only, nothing is blocked), so spec 26 (the gate for enforcing the CSP) fails on `/`, `/search`, `/services`, `/join`, `/appointments`, `/account`, `/records`, `/preferences`. Fix: add the hash to the list and apply the one policy resource with `-target` (not done: no tofu).
+* **F-29-4 (cosmetic, Clinic): public verify page initials of a tagged name.** A patient named `[TEST] Rx ...` gets the initials `[. R. Z.`; the rule takes the first character of each word (`patientInitials` in `rx-print.ts`). Harmless for real names; noted because the tagged test names show it.
+* **F-29-5 (note, Clinic): the Clinic `build-id.json` carries no `Cache-Control` header** (S3 origin, the CloudFront behaviour disables caching; `x-cache: Miss`), while the five Kiorex hosts send `no-cache, no-store, must-revalidate`. Not a defect today, a browser heuristic could cache it. Spec 28 only requires that no long max-age is sent.
+* **UI note (intended change, tests adapted):** Pharmacy and Lab moved the signed-in person, Theme, Language and Sign out into a top bar "More" menu; the Pharmacy catalogue now opens on a National list tab (empty: the national list is not licensed, so `nationalListItems` is 0).
+
+### 15.4 Rate limits met, and what was not run
+
+* Passport sign-in codes (20 per address per hour): the first full run alone used 18; re-runs were spaced with the Passport SQL count (`e2e/scripts/passport-sql.sh`), one waited for the window. No limit was reset.
+* Lab catalogue limits per lab and hour (apply 10, upload 20, preview 60, reset 3, undo 6; a rejected call counts too): several development runs of spec 30 inside one hour exhausted `apply`; the spec now reports a skip with the retry time instead of failing. Pharmacy reset is 3 per hour.
+* Public lead limits (spec 10b and 10c): see 15.2, NOT RUN.
+* NOT RUN by rule: `08-mfa-policy` (6 tests).
+* Data left in the throwaway organisation and the demo organisations (all tagged): Clinic "[TEST] KX E2E Clinic": a handful of patients and visits `[TEST] Rx E2E ...` (append-only), the seeded doctor's password reset to a random value that is not stored (the owner can set another), the second physician `[TEST] Unverified Rx Doctor` (`unverified.rx@kx-e2e.kiorly.test`); Pharmacy demo: three own items `[TEST] KXE2E Alpha, Beta, Gamma` (the product has no deactivation route); Lab demo: three tests `KXE2E-A, B, C` (switched off again at the end of each run).

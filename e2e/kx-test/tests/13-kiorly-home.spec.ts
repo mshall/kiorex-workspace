@@ -70,6 +70,7 @@ test.describe.serial('Kiorly Home on kx-test', () => {
       await page.waitForURL((u) => u.origin === URLS.lab || u.host === new URL(URLS.passport).host, { timeout: 45_000 });
       if (new URL(page.url()).host === new URL(URLS.passport).host) await passportSignIn(page, { phone: '+201000002005' });
       await page.waitForURL((u) => u.origin === URLS.lab && !u.pathname.startsWith('/login'), { timeout: 60_000 });
+      await page.getByTestId('topbar-more').click(); // the person is shown inside the top bar "More" menu since the 29 Nov 2026 release
       await expect(page.getByText('Omar Technologist')).toBeVisible();
     } finally { await ctx.close(); }
   });

@@ -14,7 +14,8 @@ test.describe.serial('lab web as technologist', () => {
   const api = async (path: string) => { const r = await page.request.get(`${URLS.lab}/api/v1${path}`, { headers: { authorization: `Bearer ${await page.evaluate((k) => localStorage.getItem(k), AUTH_KEY)}` } }); return { status: r.status(), body: await r.json().catch(() => null) as any }; };
 
   test('signed in: shell shows the lab, the persona and /auth/me answers 200', async () => {
-    await page.goto(`${URLS.lab}/`); await expect(page.getByText('Demo Diagnostics (synthetic)')).toBeVisible(); await expect(page.getByText('Omar Technologist')).toBeVisible();
+    await page.goto(`${URLS.lab}/`); await expect(page.getByTestId('header-org-identity').getByText('Demo Diagnostics (synthetic)')).toBeVisible(); await page.getByTestId('topbar-more').click(); // the person moved into the top bar "More" menu (29 Nov 2026); the lab name now shows in the sidebar AND the header
+    await expect(page.getByText('Omar Technologist')).toBeVisible();
     const me = await api('/auth/me'); expect(me.status, JSON.stringify(me.body)).toBe(200);
   });
   test('dashboard loads', async () => { await page.goto(`${URLS.lab}/`); await expect(page.getByText(/quick setup/i).first()).toBeVisible(); await expect(page.getByText(/something went wrong|unexpected error/i)).toHaveCount(0); });
@@ -38,7 +39,7 @@ test.describe.serial('lab web as owner (privileged role)', () => {
   test.beforeAll(async ({ browser }) => { await ensureSession(browser, 'labOwner'); ({ context: ctx, page } = await openAs(browser, 'labOwner')); });
   test.afterAll(async () => { await ctx?.close(); });
   test('owner signs in with phone code + TOTP and the Lab API accepts the session (MFA claim present)', async () => {
-    await page.goto(`${URLS.lab}/`); await expect(page.getByText('Layla Owner')).toBeVisible();
+    await page.goto(`${URLS.lab}/`); await page.getByTestId('topbar-more').click(); await expect(page.getByText('Layla Owner')).toBeVisible();
     const t = await page.evaluate((k) => localStorage.getItem(k), AUTH_KEY);
     const r = await page.request.get(`${URLS.lab}/api/v1/auth/me`, { headers: { authorization: `Bearer ${t}` } }); expect(r.status()).toBe(200);
   });

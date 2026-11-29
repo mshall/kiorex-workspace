@@ -76,6 +76,7 @@ test.describe.serial('dual sign-in on kx-test', () => {
     await openLogin(page, URLS.pharmacy);
     await passwordSignIn(page, PH.staff, PH.staffPw);
     await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 });
+    await page.getByTestId('topbar-more').click(); // the person is inside the top bar "More" menu since the 29 Nov 2026 release
     await expect(page.getByText('Dual Cashier').first()).toBeVisible();
     const t = await page.evaluate(() => localStorage.getItem('kiorly.token')); expect(t).toBeTruthy();
     const me = await page.request.get(`${URLS.pharmacy}/api/v1/auth/me`, { headers: { authorization: `Bearer ${t}` } }); expect(me.status()).toBe(200);
@@ -87,6 +88,7 @@ test.describe.serial('dual sign-in on kx-test', () => {
     await openLogin(page, URLS.lab);
     await passwordSignIn(page, LB.staff, LB.staffPw);
     await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 });
+    await page.getByTestId('topbar-more').click();
     await expect(page.getByText('Dual Technologist').first()).toBeVisible();
     const c = await pwRequest.newContext();
     const a = await c.post(`${URLS.lab}/api/v1/auth/login`, { data: { email: LB.staff, password: 'wrong-password-123' } });
@@ -138,6 +140,7 @@ test.describe.serial('dual sign-in on kx-test', () => {
         await page.getByTestId(`product-${tile}`).click(); await page.locator('#tab-password').click();
         await page.getByTestId('signin-email').fill(email); await page.getByTestId('signin-password').fill(password); await page.getByTestId('signin-submit').click();
         await page.waitForURL((u) => u.origin === host && !u.pathname.startsWith('/login'), { timeout: 45_000 });
+        await page.getByTestId('topbar-more').click(); // the person is inside the top bar "More" menu since the 29 Nov 2026 release
         await expect(page.getByText(/Dual (Cashier|Technologist)/).first()).toBeVisible();
       } finally { await context.close(); }
     });

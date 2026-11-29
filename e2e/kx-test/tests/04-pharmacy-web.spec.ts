@@ -14,7 +14,8 @@ test.describe.serial('pharmacy web as cashier', () => {
   const api = async (path: string) => { const r = await page.request.get(`${URLS.pharmacy}/api/v1${path}`, { headers: { authorization: `Bearer ${await token()}` } }); return { status: r.status(), body: await r.json().catch(() => null) as any }; };
 
   test('signed in: the shell shows the persona and role, and /auth/me answers 200 (no MFA demand for a non-privileged role)', async () => {
-    await page.goto(`${URLS.pharmacy}/`); await expect(page.getByText('Omar Cashier · Cashier')).toBeVisible();
+    await page.goto(`${URLS.pharmacy}/`); await page.getByTestId('topbar-more').click(); // since the 29 Nov 2026 release the signed-in person is shown inside the top bar "More" menu
+    await expect(page.getByText('Omar Cashier · Cashier')).toBeVisible();
     const me = await api('/auth/me'); expect(me.status, JSON.stringify(me.body)).toBe(200); expect(JSON.stringify(me.body)).toContain('CASHIER');
   });
   test('dashboard loads with the setup checklist and no error banner', async () => {
@@ -25,7 +26,8 @@ test.describe.serial('pharmacy web as cashier', () => {
     await page.goto(`${URLS.pharmacy}/customers`); await expect(page.getByText('Hoda Mahmoud (DEMO)')).toBeVisible(); await expect(page.getByText('+201000001001').first()).toBeVisible();
   });
   test('catalogue shows demo drugs with price and substitutes action', async () => {
-    await page.goto(`${URLS.pharmacy}/catalogue`); await expect(page.getByText('Amlorex 5mg')).toBeVisible(); await expect(page.getByText('Price & substitutes').first()).toBeVisible();
+    await page.goto(`${URLS.pharmacy}/catalogue`); await page.getByRole('tab', { name: 'Drugs' }).click(); // the catalogue opens on the National list tab since the 29 Nov 2026 release (empty here: the list is not licensed yet)
+    await expect(page.getByText('Amlorex 5mg')).toBeVisible(); await expect(page.getByText('Price & substitutes').first()).toBeVisible();
   });
   test('inventory page loads', async () => { await page.goto(`${URLS.pharmacy}/inventory`); await expect(page.getByRole('heading', { name: 'Inventory' })).toBeVisible(); });
   test('Growth & links: Kiorex marketplace orders counted and the commission statement section is present', async () => {
@@ -39,7 +41,7 @@ test.describe.serial('pharmacy web as cashier', () => {
     for (const p of ['/marketplace/orders', '/finance/summary', '/staff']) { const r = await api(p); expect([401, 403, 404], `${p} -> ${r.status}`).toContain(r.status); expect(r.status === 200, p).toBe(false); }
   });
   test('sign out returns to the login page', async () => {
-    await page.goto(`${URLS.pharmacy}/`); await page.getByRole('button', { name: 'Sign out' }).click();
+    await page.goto(`${URLS.pharmacy}/`); await page.getByTestId('topbar-more').click(); await page.getByRole('button', { name: 'Sign out' }).click();
     await page.waitForURL(/\/login|passport/, { timeout: 30000 }); dropSession('pharmacyCashier');
   });
 });
