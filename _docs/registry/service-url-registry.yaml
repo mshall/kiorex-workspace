@@ -134,6 +134,7 @@ services:
       KIORLY_BASE_URL: "{url:kiorly.clinics}/marketplace/v1" # 27 Nov 2026: the Clinic web host routes /marketplace/* to its API (signed partner API outside /api/v1), like pharmacies and labs; the gateway form stays planned
       KIORLY_PLANS_ADMIN_PHARMACY_URL: "{url:kiorly.pharmacies}" # 28 Nov 2026: host of the Pharmacy for the signed plan price route (Kiorly admin); the credential pair comes from the secret bag
       KIORLY_PLANS_ADMIN_LAB_URL: "{url:kiorly.labs}" # same for the Lab
+      RX_ORDER_TOKEN_BIND_PHARMACY: "true" # 29 Nov 2026 (eRx P0-6): order tokens are bound to the Pharmacy that the order names; the Pharmacy sends p=<pharmacyId> on verify since kiorly-pharmacy 0e49bd7. Ships in urls/platform.env with every release; set false here to switch it off
   - id: kiorex.admin
     domain: kiorex
     label: admin
