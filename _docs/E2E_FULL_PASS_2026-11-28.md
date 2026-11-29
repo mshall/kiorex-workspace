@@ -229,7 +229,7 @@ First run (whole suite without 08, 322 tests): 241 passed, 14 failed, 6 skipped,
 | 10 | 8 pass | 8 pass | |
 | 10b, 10c | 2 failed (429), 25 not run | NOT RUN again | the public lead form limits (20 per address per day, 30 invalid per 10 minutes) were used up by spec 10 and the first 10b attempt; they need the temporary compose override (rule 1 of section 26 of the handoff), which is a live-environment change this pass did not make |
 | 13 | 6 pass 1 fail | 7 pass | TEST fixed ("More" menu) |
-| 14 | 5 pass 1 fail, 7 not run | see 15.4 | TEST fixed ("More" menu in three places) |
+| 14 | 5 pass 1 fail, 7 not run | 13 pass | TEST fixed ("More" menu in three places); re-run after the Passport window freed |
 | 15 | 4 pass 1 fail, 3 not run | 8 pass | the first failure was an expired ops session (redirect to Passport in the middle of the spec); passed alone with fresh sessions |
 | 18 | 1 fail, 4 not run | 5 pass | TEST fixed: the provider link and the home URL carry the language since 29 Nov (`/en/#join`, `/en/`) |
 | 19 | 1 fail, 4 not run | 7 pass | TEST fixed: `/signin` is now `/en/signin` or `/ar/signin` |
@@ -247,7 +247,7 @@ First run (whole suite without 08, 322 tests): 241 passed, 14 failed, 6 skipped,
 
 ### 15.4 Rate limits met, and what was not run
 
-* Passport sign-in codes (20 per address per hour): the first full run alone used 18; re-runs were spaced with the Passport SQL count (`e2e/scripts/passport-sql.sh`), one waited for the window. No limit was reset.
+* Passport sign-in codes (20 per address per hour): the first full run alone used 18; re-runs were spaced with the Passport SQL count (`e2e/scripts/passport-sql.sh`); spec 14 waited about 50 minutes for the window. No limit was reset.
 * Lab catalogue limits per lab and hour (apply 10, upload 20, preview 60, reset 3, undo 6; a rejected call counts too): several development runs of spec 30 inside one hour exhausted `apply`; the spec now reports a skip with the retry time instead of failing. Pharmacy reset is 3 per hour.
 * Public lead limits (spec 10b and 10c): see 15.2, NOT RUN.
 * NOT RUN by rule: `08-mfa-policy` (6 tests).
