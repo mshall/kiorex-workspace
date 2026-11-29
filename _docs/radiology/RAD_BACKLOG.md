@@ -69,3 +69,23 @@ Critical path: R-P0-2 (persistence and API) then R-P0-3 and R-P0-5 in parallel, 
 | `_docs/radiology/**` | the radiology agent | none |
 
 Capacity assumption (labelled estimate, not a measurement): a typical imaging study is tens to hundreds of megabytes; storage cost and the Egyptian and Gulf residency position are inputs to FD-R10, so no capacity numbers are asserted here.
+
+## 4. Platform (three-layer) programme, from the founder's standardization brief (30 Nov 2026)
+
+Gap summary against the brief (detail in ADR-074 and `_docs/architecture/`): Layer 1 engines exist for Clinics, Pharmacy and Lab, radiology domain core started; Layer 2 KVF built as a package, adopted by no existing vertical yet; Layer 3 capabilities exist per product with the duplication shown in the ownership matrix. Not touched on purpose: working Clinic, Pharmacy, Lab and Kiorex code.
+
+| Id | Item | Size | Depends |
+|---|---|---|---|
+| A-P0-1 | ADR-074, ownership matrix, standards document | S | none | **Done** |
+| A-P0-2 | Architecture fitness functions for the new packages (7 tests, mutation-checked) | S | none | **Done** |
+| A-P0-3 | Extend fitness functions to Clinic, Lab, Pharmacy, Kiorex (module boundaries, no cross-product DB or import, contract and event schema compatibility, tenant-isolation and authorization test presence, ADR-presence check) as CI checks | L | FD-R09 |
+| A-P0-4 | Add the guardrail pointer to workspace `CLAUDE.md` and `AGENTS.md` and each product's agent file | S | none (coordinate edits with other agents) |
+| A-P0-5 | KPI baseline measurement script (see below) | M | none |
+| A-P1-1 | Author KVF manifests for Clinics, Pharmacy and Lab (descriptive, no behaviour change), run conformance against them, map `IntegrationMode` to `kiorex` connectivity | M | FD-R09 |
+| A-P1-2 | One marketplace integration contract shape across Lab, Pharmacy, Radiology (provider onboarding, publication, availability, settlement) | XL | R-P0-10 |
+| A-P1-3 | Shared inventory and equipment contracts; evaluate consolidating the two inventory implementations | XL | A-P1-1 |
+| A-P1-4 | Configuration control plane: versioned config, maker-checker, rollback, audit in Kiorex ops | L | R-P0-11 |
+| A-P1-5 | Shared app shell and dynamic vertical navigation in the staff app | L | A-P1-1 |
+| A-P2-1 | Final independent architecture review after implementation (complexity, SPOFs, cost) | M | all |
+
+**KPI baseline measured so far (30 Nov 2026, only what is evidenced):** verticals with a KVF manifest: 1 real (radiology, BUILD) plus 1 reference (SCAFFOLD), 0 of 3 existing products; architecture rule violations in the new packages: 0 (7 fitness tests); duplicated plumbing per product (non-test lines, Lab / Pharmacy): flags 270 / 237, kernel adapter 180 / 234, outbox 176 / 136, audit 80 / 76; existing modules modified to register the reference vertical: 0 (conformance and registry tests); generated scaffold: 57 lines in 4 files. Not measured and therefore blank: infrastructure cost per organization or vertical, deployment lead time, regression rate, reliability, time to integrate with the marketplace.
