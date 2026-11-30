@@ -456,3 +456,11 @@ What exists: the Kiorly admin screen **Reference catalogues** (import, compariso
 | LG-PID-09 | Kiosk, WhatsApp/SMS/email invites (mock), offline drafts, emergency registration, analytics: BUILT (Clinic). Open: real providers (PG-16), insurance eligibility, returning-patient confirm page (NH-PID-10, PHI risk), outbox events. | Dev | Built; real providers open | |
 | LG-PID-10 | Decide on the Pharmacy commission-statement client sending `X-Kiorly-Client-Secret` on real-mode requests (the passport clients strip it). | CTO | Decide | |
 | LG-PID-11 | Deploy decision for the identity work: Clinic `main` (env wiring for `PATIENT_REG_LINK_KEYS` is in), platform (`HEALTH_PASSPORT_KEYS` is in the bag), add `RM_IDENTITY_KEY` before Radiology is deployed. Nothing deployed yet. | F | Waiting for go-ahead | |
+
+## 16. Founder action items to perform later (added 30 Nov 2026)
+Both need a human sign-in with a password; no agent may enter it. Owner: founder.
+
+| # | Item | Steps | Verify |
+|---|---|---|---|
+| 16.1 | Dr Ahmed's live Clinic prescriber gate: OFF, then WARN, then ENFORCE (`Tenant.erxRequireVerifiedPrescriber`) | Sign in to the Ops console as platform super admin, open organisation "Dr Ahmed Shall", set the prescriber gate to WARN, save. Run for a trial period and review the warnings. Only then set ENFORCE as a separate step. Never change the organisation's data. | Ask Claude to confirm the setting and the Clinic health after each step. |
+| 16.2 | Passport MFA policy for the pharmacist role in org_demo_delta_pharma (enabled, version 9): switch off per the recommendation | In the Ops console open the Passport policy for that role and switch MFA off, with a second approver. | Pharmacist sign-in works without MFA; the audit entry shows both approvers. |
