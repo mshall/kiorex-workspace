@@ -1,6 +1,6 @@
 # Kiorly Healthcare Operating System — Strategic Platform Architecture
 
-Version 1.0, 30 Nov 2026. Status: engineering reference. The decisions in it are Proposed ADRs (ADR-070, 074, 096) awaiting founder signature. Every statement is marked by evidence status:
+Version 1.1, 30 Nov 2026. The Google Docs copy in Drive was published from version 1.0 plus the same-day updates; this repository file is authoritative. Status: engineering reference. The decisions in it are Proposed ADRs (ADR-070, 074, 096) awaiting founder signature. Every statement is marked by evidence status:
 
 - **DONE**: in code and tested.
 - **PARTIAL**: started, with known gaps.
@@ -49,7 +49,7 @@ flowchart TB
 | L1 Dental | `kiorly-radiology/packages/dental-domain`, built by the Dental session (ADR-095) | PARTIAL, BUILD |
 | L2 KVF | `kiorly-radiology/packages/vertical-framework` 1.2.0 | DONE as a library |
 | L2 registry | `kiorex-v2/platform/registry` (all Phase 0 verticals) | DONE |
-| L2 contracts | `kiorex-contracts` 1.19.0 | DONE |
+| L2 contracts | `kiorex-contracts` 1.20.0 (with a compatibility gate against the previous release) | DONE |
 | L3 engines | See the [ownership matrix](CAPABILITY_OWNERSHIP_MATRIX.md) | PARTIAL: duplication recorded as G-01 and G-02 |
 
 ## 3. System context
@@ -194,7 +194,7 @@ It lives inside `kiorly-radiology`, and extracting it to its own repo is PLANNED
 3. **KVF lives inside the Radiology repo.** Two verticals (Radiology and Dental) and the workspace registry now depend on it, so extract it to its own repo and package once Dental's 1.2 work settles.
 4. **Contract diff gate and cycle check: done** (A-P0-3b). The Kiorex platform's 69-file import cluster is the largest coupling hotspot, so break it before extracting any module from that monolith.
 5. **Single points of failure:** the Kiorex control plane is already fail-static (cached snapshot). There is a single host per environment in kx-test by design (cost), with no HA until kx-pro.
-6. **Developer experience:** the registry, conformance and fitness checks run in about 2 s with no dependencies. Keep them that fast.
+6. **Developer experience:** the registry, conformance, fitness and contract checks run in about 4 s with no dependencies. Keep them that fast.
 
 ## 13. Roadmap
 - **A-P0 (done 30 Nov):**

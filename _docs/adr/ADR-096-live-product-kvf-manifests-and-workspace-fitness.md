@@ -26,7 +26,7 @@ ADR-074 enforced the three-layer rules only inside `kiorly-radiology`. Clinic, L
 7. **CI:** `.github/workflows/architecture.yml` runs `platform` tests on every workspace push and nightly, against fresh clones of the product repos. It deploys nothing.
 
 ## Gaps recorded (G-xx)
-- **G-01 Payment provider duplication (highest). Step 1 done 30 Nov:** `@kiorex/pay-contract` 0.2.0 `./psp-vendors`, consumed by Lab (`d6b1cd9`) and Pharmacy (`3e6ed48`), with unit tests unchanged and green. **Open:** Clinic and Kiorex adapters (step 2), and messaging vendors (G-01b). Paymob and Fawry vendor adapters exist in four repos. Lab and Pharmacy hold byte-identical copies of `providers/vendors/{paymob,fawry}.ts`. Direction: one vendored package owned by Kiorly Pay (`@kiorex/pay-contract` or a sibling). The extraction does not change behaviour. FD-R09.
+- **G-01 Payment provider duplication (highest). Step 1 done 30 Nov:** `@kiorex/pay-contract` 0.2.0 `./psp-vendors`, consumed by Lab (`d6b1cd9`) and Pharmacy (`3e6ed48`), with unit tests unchanged and green. **Open:** Clinic and Kiorex adapters (step 2), and messaging vendors (G-01b). As found: Paymob and Fawry vendor adapters existed in four repos, and Lab and Pharmacy held byte-identical copies of `providers/vendors/{paymob,fawry}.ts`.
 - **G-02 Repeated platform plumbing:**
   - Flag snapshot client: 3 copies, 719 lines.
   - Outbox: 4 copies, 543 lines.
@@ -38,7 +38,7 @@ ADR-074 enforced the three-layer rules only inside `kiorly-radiology`. Clinic, L
 - **G-04 Clinic authorizes by role (`@Roles`) only:** it has no fine-grained permission catalogue like Lab and Pharmacy. Its manifest therefore has one permission per tenant role. Direction: introduce a permission catalogue in Clinic behind its tests.
 - **G-05 Lab and Pharmacy master flags are not launch-locked:** `lab.module` and `pharmacy.module` default ON in the catalogue, as ADR-023 says capabilities should. They are gated only by entitlement, and both products are undeployed. The manifests keep them OFF because those products are BUILD. Founder decision on whether to launch-lock them before first deploy.
 - **G-06 Manifests carry no navigation, dashboard widgets or config schemas** for the live products. The staff app and the web front ends still hard-code navigation (A-P1-5).
-- **G-07 (fixed 30 Nov, `kiorly-radiology` `a05d3c4`) Radiology event name mismatch:** the engine emits `CriticalFindingEscalated`, but the published contract is `RadiologyCriticalFindingEscalated`. The outbox relay that maps the name is not built.
+- **G-07 (fixed 30 Nov, `kiorly-radiology` `a05d3c4`) Radiology event name mismatch:** the engine emitted `CriticalFindingEscalated`, but the published contract is `RadiologyCriticalFindingEscalated`. Fixed by emitting the contract name with its required `escalatedAt`, so no relay is needed.
 - **G-08 Entitlement keys in manifests are not yet in the subscription kernel:** `clinic.access`, `lab.access` and `pharmacy.access` are framework keys, and the kernel uses plan codes.
 
 ## Alternatives rejected
@@ -47,4 +47,4 @@ ADR-074 enforced the three-layer rules only inside `kiorly-radiology`. Clinic, L
 - **A runtime registry service:** a bottleneck that breaks brief 5.6. The registry is a library and a test.
 
 ## Consequences
-Every Phase 0 vertical now passes the same four-mode conformance suite, 67 checks each. Drift between a product and its manifest fails CI. The consolidation work is evidence-based and ordered (G-01 first). Nothing in a live product changed.
+Every Phase 0 vertical now passes the same four-mode conformance suite, 67 checks each. Drift between a product and its manifest fails CI. The consolidation work is evidence-based and ordered (G-01 first). The registry, checks and KPI script change no product code. The only product changes are G-01 step 1 (Lab and Pharmacy import the shared vendor formats, behaviour unchanged) and the G-07 fix in Radiology, which is undeployed.
