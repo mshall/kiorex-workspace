@@ -15,7 +15,8 @@
    ],
    "note": "Passport OIDC+SCIM+backchannel logout exist; per-product auth modules duplicated (Lab 1228, Pharmacy 1272 lines); Passport MFA switch is founder-only (guide s16).",
    "finalScore": null,
-   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave"
+   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave",
+   "testEvidence": "not re-run this wave"
   },
   {
    "id": "E02",
@@ -43,7 +44,8 @@
    ],
    "note": "Row-level tenantId everywhere; no cross-product isolation suite; quotas/offboarding not proven.",
    "finalScore": null,
-   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave"
+   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave",
+   "testEvidence": "structural tenant check 6/6 over Clinic, Pharmacy, Lab schemas (not runtime isolation)"
   },
   {
    "id": "E04",
@@ -72,7 +74,8 @@
    ],
    "note": "KVF 1.2.0, 5 verticals + scaffold, 24 registry/fitness tests pass (after this session's snapshot repair).",
    "finalScore": null,
-   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave"
+   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave",
+   "testEvidence": "platform suite 42/42 (registry, fitness R1-R14, contracts compat, extensibility)"
   },
   {
    "id": "E06",
@@ -146,7 +149,8 @@
    ],
    "note": "Engine package 0.1.2, adopted by Clinic; Lab/Pharmacy/Radiology adoption and merge/unmerge review pending (handoff s39).",
    "finalScore": null,
-   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave"
+   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave",
+   "testEvidence": "kiorex-patient-identity vitest 231/231"
   },
   {
    "id": "E11",
@@ -234,7 +238,8 @@
    ],
    "note": "Signing, verify, cancel/supersede, relay built; erx-signing session active; never marketed as legally valid without written confirmation.",
    "finalScore": null,
-   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave"
+   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave",
+   "testEvidence": "kiorex-erx-core vitest 51/51 (signature verify)"
   },
   {
    "id": "E17",
@@ -248,7 +253,8 @@
    ],
    "note": "Lab critical results, corrections, verification v2; radiology reporting BUILD.",
    "finalScore": null,
-   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave"
+   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave",
+   "testEvidence": "radiology PACS failure path test passes; Lab suites not re-run this wave"
   },
   {
    "id": "E18",
@@ -435,7 +441,8 @@
    ],
    "note": "Orchestration, webhooks, breaker, reconcile exist; Paymob/Fawry adapters in 4 repos (G-01); no real provider live (FD-04); never simulate success.",
    "finalScore": null,
-   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave"
+   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave",
+   "testEvidence": "kiorex-pay-contract 40/40; kiorex-platform pay unit 83/83 (7 suites)"
   },
   {
    "id": "E31",
@@ -449,7 +456,8 @@
    ],
    "note": "Ledger module with unit tests in platform; Clinic/Pharmacy/Lab ledger-like code counted 46/46/28 files; single ledger invariants suite not run this session.",
    "finalScore": null,
-   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave"
+   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave",
+   "testEvidence": "kiorex-platform pay ledger unit specs within the 83"
   },
   {
    "id": "E32",
@@ -644,7 +652,8 @@
    ],
    "note": "Versioned contracts + compat gate; Lab HL7/FHIR, radiology DICOM; DICOM server/PACS live integration pending (radiology-pacs-drive session).",
    "finalScore": null,
-   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave"
+   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave",
+   "testEvidence": "kiorex-contracts 511/511; radiology packages 21+29+31+7+6+26+9+84+33 pass"
   },
   {
    "id": "E46",
@@ -657,7 +666,8 @@
    ],
    "note": "Outbox x4 (G-02); inbox/dedupe in Clinic only; DLQ only in Lab; no controlled replay found.",
    "finalScore": null,
-   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave"
+   "evidenceLevel": "file-presence and existing docs; not independently re-tested this wave",
+   "testEvidence": "reference inbox/DLQ/replay contract 7/7 (platform/engines/event-inbox.ts); NOT yet adopted by a product"
   },
   {
    "id": "E47",
@@ -759,6 +769,12 @@
    "initialScoreEstimate": 58,
    "kvfStatus": "BUILD",
    "evidenceLevel": "platform/registry snapshot + KPI baseline"
+  },
+  {
+   "id": "X-HOMECARE",
+   "name": "Home Care PoC (non-production)",
+   "status": "FOUNDATION_ONLY",
+   "testEvidence": "platform extensibility 5/5; 20/30 shared capabilities; 18 lines domain logic; 0 product files changed"
   }
  ]
 }

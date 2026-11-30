@@ -14,3 +14,7 @@ Decisions: no duplicate doc system (phase0 indexes existing docs); scores are es
 Not touched: other sessions' files, any deploy, Dr Ahmed's data.
 
 Resume: read this file, run `cd platform && npm test`, then pick the top unblocked row of GAP_ANALYSIS.
+
+## Update (later 30 Nov 2026): waves W6/W7 partial
+Done: platform suite 42/42 (event-inbox reference, tenancy structural, extensibility PoC), shared-package suites re-run green, TEST_EVIDENCE.md, FINAL_READINESS_REPORT.md (NO-GO unconditional; conditional continuation of the pilot).
+Next: adopt inbox/DLQ in one product (Pharmacy first, additive migration); review WhatsAppContactWindow tenancy; Clinic/Pharmacy/Lab suite re-run; notification/AI/payment mock adapters; restore and load plans.
