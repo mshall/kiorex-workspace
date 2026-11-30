@@ -16,7 +16,8 @@ Status: built, tested and pushed. Nothing deployed, no tofu, no secrets, no paid
 | Suite | Result | Source |
 |---|---|---|
 | Lab API unit / e2e | 412 / 371 pass | session report |
-| Lab web unit / Playwright | 136 / 39 pass | session report |
+| Lab web unit / Playwright | 162 pass after merge (run by me); 39 + 10 Playwright pass (FHIR, procurement, accounting screens) | run by me / session report |
+| Kiorex diagnostics Playwright patient flows | 12/12 on three consecutive runs, no product bug found | session report |
 | Gateway | 172/172 | re-run by me, 30 Nov |
 | Cross-product e2e | 8/8 | session report |
 | Kiorex API integration | 1632 pass, 1 fail, 1 skipped (133 of 135 suites pass) | run by me, 30 Nov |
@@ -28,7 +29,7 @@ Status: built, tested and pushed. Nothing deployed, no tofu, no secrets, no paid
 The one Kiorex failure is `test/records.int.spec.ts` (RC-02): the public Rx verify response now carries `trustLevel: "L1"` and the test expects the old shape. This comes from the eRx stream, not the lab work; the eRx owner should update the test or the response.
 
 ## Known gaps and open items
-- Not run: Kiorex Playwright patient flows; Lab web screens for FHIR and procurement (API only).
+- Added after the first report: Lab web screens for FHIR export (`/fhir-export`), central procurement (`/procurement`) and branch accounting (`/chain-accounting`); Kiorex Playwright patient flows (12 tests).
 - Changes made outside lab scope: Clinic demo seed uses calendar months; `dental` module registered in `module-contexts.ts` to fix a boundary test.
 - Hardware status is SIMULATED or FIXTURE_TESTED only. Needs founder or vendor: real analyzers, PSP, WhatsApp, LOINC data, legal-signature provider, counsel, pathologist and regulator review.
 - Dr Ahmed gate rollout: OFF, then WARN, then ENFORCE as separate explicit steps.
