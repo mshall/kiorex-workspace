@@ -305,9 +305,11 @@ describe('D. Deposit bookings: concurrent checkout, payment after cancel, releas
     const hBefore = await ledgerBalance(`HELD:${apt.clinicId}`);
     expect((await kiorlyEvent(b.id, apt.id, 'COMPLETED')).status).toBe(200); // COMPLETED without a CHECKED_IN first (out of order) still completes the visit
     await waitFor('deposit RELEASED', async () => (await kiorex(t.p1, 'GET', `/bookings/${b.id}`)).body.depositStatus === 'RELEASED', 30_000);
+    const hReleased = await ledgerBalance(`HELD:${apt.clinicId}`); // measured after the release, so an older imbalance on a long-lived dev clinic cannot mask or fake a result
+    expect(hReleased).toBe(hBefore - DEPOSIT);
     const r = await opsRefund(co.body.paymentId, 'refund after release', 5_000);
     expect(r.status, JSON.stringify(r.body)).toBe(409);
-    expect(await ledgerBalance(`HELD:${apt.clinicId}`)).toBeGreaterThanOrEqual(Math.min(0, hBefore));
+    expect(await ledgerBalance(`HELD:${apt.clinicId}`)).toBe(hReleased); // the refused refund moved nothing
     expect((await q('kiorex_platform', `select "refundedMinor" from "PaymentIntent" where id = $1`, [co.body.paymentId]))[0].refundedMinor).toBe(0);
   });
 
