@@ -149,3 +149,10 @@ Small additions that would make the screens complete, for the integration sessio
 8. `GET /policy/rules` and `GET /critical/on-call` show creators and staff by id only: add `createdByName` so the maker-checker screens can say who proposed.
 9. `GET /facility` does not say who submitted (`submittedBy`) or give the reviewers' references; only the history does. A `submittedByName` would help the "who is waiting for whom" text.
 10. `PUT /storefront` rejects going live without terms and tests (`STOREFRONT_INCOMPLETE`). The screen now checks this before sending; keep the code stable.
+
+
+---
+## Section 48 documentation set (30 Nov 2026, docs only)
+Written from code and the notes above; nothing deployed, no claim of hardware, clinical or regulatory validation.
+- `LAB_ARCHITECTURE.md` (Mermaid diagrams) · `LAB_OWNERSHIP_AUTHORITY.md` · `LAB_FHIR_MAPPING.md` (mapping only) · `LAB_REGULATORY_ARCHITECTURE.md` (platform attestation vs legal signature) · `LAB_HARDWARE_MATRIX.md` (SIMULATED only; detail in `LAB_HARDWARE_COMPATIBILITY.md`) · `LAB_READINESS_MATRIX.md` · `LAB_AI_ROADMAP.md`
+- Manuals (EN): `manuals/README.md`, `manuals/STAFF.md`, `manuals/DOCTORS.md`, `manuals/PATIENTS.md`, `manuals/ADMINS.md`
