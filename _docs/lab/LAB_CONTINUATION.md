@@ -167,3 +167,38 @@ App: `kiorly/` (plain "Kiorly", `com.kiorly.app`). Screen `app/(tabs)/(more)/cli
 - **Fail closed:** writes use `api.*` directly, never the offline queue (`mutate`/`enqueue`). Offline disables every write and says nothing was sent or saved; a lost answer says the outcome is unknown and to check the list (issue is idempotent server-side). Reads keep the app's cached copy with a stale marker.
 - **Tests (local, synthetic):** new `lab-orders-logic.test.ts` and `lab-orders-screen.test.tsx`: 49 tests pass (screen 13, logic and strings the rest). Whole app suite 63 suites, 517 tests pass. `tsc --noEmit` clean.
 - **Not covered:** not run on a device or simulator (no visual check of the sheets in RTL/dark beyond component tests); no encounter linkage (orders are created at patient level, `encounterId` omitted); result trend/analyte history endpoints (`/patients/:id/analytes`, `/trend`) and follow-up linking are not surfaced yet; a nurse role sees the list read-only; the doctor-role gate uses the existing `canSignClinical` roles and the server scope `orders.lab_radiology` stays authoritative.
+
+---
+## Gateway enrolment and worklist, FHIR R4 export, central procurement (kiorly-lab/apps/api, 30 Nov 2026)
+Decision record: ADR-093. Local only, not pushed, not deployed, synthetic data. FHIR mapping: `kiorly-lab/Docs/FHIR_MAPPING.md`. Open items: NH-LB-068 to NH-LB-072.
+
+**1. Gateway endpoints the agent already called (L-P0-4 follow-up).** `POST /analyzers/gateway/enrol` (one-time code, single conditional update, new key, instruments of the site returned, one generic 401 for every failure, refused before consumption when the flag is off) and `GET /analyzers/gateway/worklist?instrumentId=` (received specimens at the gateway's site with tests still to run, analyzer codes, opaque patient reference, section filter, 500 cap). Staff side: `POST/GET /analyzers/gateways/:id/enrolment-codes`, `POST .../:codeId/revoke`; revoking a gateway revokes its pending codes. Response shapes match `apps/gateway/src/cloud/client.ts` and its stub.
+`test/gateway-agent.e2e.test.ts` (5 tests) includes the **real gateway agent against the real API** (child process importing `apps/gateway`, no stub): enrol, worklist, simulated device over MLLP, queue, upload, result row in the database, order leaves the worklist.
+
+**2. L-P1-13 FHIR R4 read-only export.** Patient, ServiceRequest, Specimen, Observation, DiagnosticReport, `GET` only, per-organisation switch default OFF (`/fhir-export/settings`), `fhir.read`, tenant and branch scoped, audited by count, released results only, withdrawn results `entered-in-error` without values, no UCUM or profile claim. **Mapping only: not validated, not conformance tested, not certified.**
+
+**3. L-P1-11 second half.** Central procurement (`/procurement/requests`, approve with maker-checker, `/procurement/consolidated`, `/procurement/order` creating one draft purchase order per supplier through the existing inventory service in one transaction) and `GET /reports/accounting-consolidated` (reuses `FinanceService.summary` per branch and total, reconciliation block, unallocated send-out and commission, purchase orders as commitments). Switch default OFF (`/chain-management/settings`). New permissions `procurement.approve` (OWNER, LAB_DIRECTOR, FINANCE) and `fhir.read`.
+
+### Tests run (30 Nov 2026, local database `kiorly_lab_test`)
+| Suite | Result |
+|---|---|
+| `npm run typecheck` (apps/api, after `prisma generate`) | clean |
+| API unit (`test:unit`) | 412 pass, 0 fail (14 new: FHIR mapping 7, procurement rules 5, worklist 2) |
+| API e2e (`test:e2e`, real PostgreSQL, whole suite) | 371 pass, 0 fail, 66 suites (21 new: gateway enrolment, worklist and real agent 5, FHIR 8, central procurement and accounting 8) |
+`apps/gateway` tests and typecheck were not re-run and no gateway file was changed by this work (its `src/main.ts` mode change was already there). The web app, the Clinic and Kiorex were not touched.
+
+### Not done or not verified
+- The agent's request signature headers are sent but not verified by the API (NH-LB-072); no rate limit on the public enrol route.
+- FHIR never went through the HL7 validator or a partner (NH-LB-068); units without UCUM, specimen types without SNOMED (NH-LB-069).
+- No web screens for enrolment codes, procurement, the two switches or the accounting summary; no browser test. No automatic distribution to branches after receipt (existing transfers only); no spending limit on approval (NH-LB-070); the accounting summary is not an audited statement (NH-LB-071).
+- A branch-restricted user was tested for procurement and accounting only; FHIR branch scoping is by the same `labIds` filter but has no restricted-user test.
+- `apps/gateway/src/cloud/client.ts` still labels enrol and worklist "PROPOSED" in comments (and ADR-091 item 9 and `LAB_GATEWAY.md` say the same): update those words when the gateway stream next edits them.
+
+### Web needs from API (for the web session)
+1. Gateway screen: button "Create enrolment code" (`POST /analyzers/gateways/:id/enrolment-codes`, show `code` once with `expiresAt`), list and revoke codes.
+2. Settings: two switches, `/fhir-export/settings` and `/chain-management/settings` (GET `dashboard.read`, PUT `settings.manage`).
+3. Procurement screens: requests (create, submit, cancel), approval queue, consolidated view, "order" button; accounting consolidated report.
+4. Error codes to translate: `ENROL_CODE_INVALID`, `CENTRAL_PROCUREMENT_DISABLED`, `SELF_APPROVAL_NOT_ALLOWED`, `ITEM_HAS_NO_SUPPLIER` (carries `items`), `REQUESTS_NOT_APPROVED`, `NOTHING_TO_ORDER`, `PROCUREMENT_ILLEGAL_TRANSITION`, `PROCUREMENT_REQUEST_NOT_FOUND`, `GATEWAY_REVOKED`, `ENROL_CODE_USED`.
+
+### Commits (local only)
+kiorly-lab: see `git log` (message "feat(lab): gateway enrolment and worklist endpoints ... "); root: ADR-093 and this section.
