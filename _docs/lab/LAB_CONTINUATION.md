@@ -202,3 +202,24 @@ Decision record: ADR-093. Local only, not pushed, not deployed, synthetic data. 
 
 ### Commits (local only)
 kiorly-lab: see `git log` (message "feat(lab): gateway enrolment and worklist endpoints ... "); root: ADR-093 and this section.
+
+---
+## Clinic follow-ups (30 Nov 2026, clinics-management, nothing deployed)
+Closes the five Clinic items the L-P1-1 section listed as not done. Decision: `_docs/adr/ADR-094-clinic-lab-order-followups-telemedicine-outside-orders-pdf.md`. Manual: `clinics-management/Docs/LAB_ORDERS_CLINIC.md` ("Follow-ups"). Human items NH-LBO-8 to 12.
+
+| Item | Where | Result |
+|---|---|---|
+| 1 Telemedicine lab orders | `POST /clinical/lab-orders/telehealth/:appointmentId`; plain draft route tagged and checked the same way; `lab-telehealth.ts` | same snapshot, gate, consent, policy, duplicates; only the visit's doctor or a supervisor; live or 72 h after an attended visit; snapshot `visit` key only for these orders |
+| 2 Patient external-order upload | signed marketplace `POST /marketplace/v1/lab-order-documents/external-uploads`; staff list, document, reject, adopt | stored UNVERIFIED (DB CHECK); no snapshot, token or outbox event; reaches a lab only when a verified Clinic doctor adopts it into a normal draft |
+| 3 External-doctor intake API | `POST /api/v1/public/lab-order-intake/orders`; `LAB_INTAKE_PARTNERS` | HMAC over the raw body, one-time nonce, 5 min skew, per-address failure budget (10 per 10 min), 60 per key per minute, one uniform 401, one-time patient code with one uniform 404, doctor name and licence required and never verified; replay by idempotency key |
+| 4 Admin UI for policy and restricted tests | `/lab-orders/policy`; `GET/POST/DELETE /clinical/lab-orders/policy` | EN/AR, RTL, light/dark, 360 px, axe clean; gate mode shown (platform-set); loosening needs the organisation owner and a reason, audited |
+| 5 Order PDF | `GET /clinical/lab-orders/:id/pdf`; button on the order page | issued snapshot, full SHA-256, version, QR to the check page; token revoked by cancel and amend; never worded as a legal signature; no secret = no PDF |
+
+Deployment notes: additive migration `20270312090000_lab_orders_origin_external_intake` (enums, `ExternalLabOrder`, `ExternalLabClaimCode`, three nullable `ClinicalOrder` columns, one CHECK). New env: `LAB_INTAKE_PARTNERS` (`keyId:secret:tenantId,...`, from the secrets manager), `LAB_PDF_TOKEN_SECRET` (32+ characters; `JWT_SECRET` is the fallback). The upload route has its own 8 MB JSON limit. Rollback: the old API ignores the new tables and columns.
+
+Tests executed (30 Nov 2026, local, synthetic data, private Postgres :5441): new API unit 19 pass; new API integration 28 pass (real DB, repeated 3 times); existing lab and nurse-lab integration 36 pass; web unit string parity 4 pass (1 new); new Playwright spec 4 pass and existing lab spec 7 pass on a private stack; live HTTP smoke 12 checks pass. Full private CI mirror on merged `main` 81ed3c8d (identical tree pushed): web unit 245 pass; API unit 1673 tests, 1671 pass, 0 fail, 2 skipped; API integration 708 tests, 707 pass, 0 fail, 1 skipped; money-coverage 273 pass; golden Playwright 3 pass; typecheck clean; openapi export current. The mirror's first runs found two real problems that were fixed: free-form bodies needed `BoundedObjectPipe`, and `origin/main` 4952e0fa (dental) failed `module-boundaries` until `dental` was registered in `platform/module-contexts.ts` (added in the same push).
+
+Pushed: clinics-management `kiorex` f25291c2, `main` 81ed3c8d (`[skip ci]`).
+
+Interpretation to confirm: "routed to a lab only through the existing external-order path" is implemented as adoption into the normal issue path (the Clinic has no other external path); Kiorex's partner intake is untouched.
+
