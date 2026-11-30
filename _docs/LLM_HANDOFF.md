@@ -463,3 +463,45 @@ Frontend work on top of section 34. **Nothing deployed.** Commits: Clinic `kiore
 - **Platform** (`main` `a78cc0b`, ops UI `5836e2a`): policies `erx.validity_days` (default 14, 1 to 90, GLOBAL/MARKET/ORG) and `erx.min_trust` (STANDARD/CHRONIC, default L2, GLOBAL/MARKET, controlled rejected); **ops_admin and super_admin** may set them (new `opsMayEdit` flag; money policies stay super-admin-only); editors in the ops Market policy screen; `/rx/verify` now answers `trustLevel: "L1"`; also fixed a duplicate DTO class name (`NoteBody`) in rx-relay that failed the OpenAPI naming test. Tests: unit 2113/2114 (the known `public-site/url-policy` failure), integration `erx-policy` 4/4, `openapi-contract`, `rx-relay`, `ops-role-matrix`; ops vitest 460/460.
 - **Pharmacy** (`main` `3234c6c`, `[skip ci]`): `DEFAULT_RX_VALIDITY_DAYS` is 14 (was 30); `Tenant.settings.erxValidityDays` (1 to 90, `PATCH /settings` by `settings.write`, audited `settings.erx_validity`, Settings field EN/AR); optional deploy default `ERX_VALIDITY_DAYS_DEFAULT`; `decideRecheck` takes a trust check (`RX_TRUST_LEVEL_TOO_LOW` 409, fail closed, `ERX_TRUST_ENFORCE`, policy from `ERX_TRUST_POLICY`). Tests: unit 340/340, e2e 307/307, web 106/106.
 - **Not done / for the founder.** (1) Signature storage, the KMS key, JWKS and the sign-off hook are still not built; until they exist keep `ERX_TRUST_ENFORCE` off everywhere (on, it blocks every prescription: Kiorex reports L1 and the default needs L2). (2) The trust policy is edited in three places (Kiorex ops policy, Clinic market pack, Pharmacy `ERX_TRUST_POLICY`); a single source (Clinic and Pharmacy reading the Kiorex policy) is not built. (3) Pharmacy "org ops" means any role granted `settings.write`; the Pharmacy has no platform admin screen, so the platform-level Pharmacy default is the env value. (4) The Clinic validity is now always sent, so an old Pharmacy build treats the issuer's `validUntil` as before; nothing breaks. (5) Existing Pharmacy prescriptions keep their stored `validUntil` (the change applies to new ones). (6) Not deployed: the Clinic `main` push did not trigger CI because of `[skip ci]`; the new column needs a Clinic API deploy.
+
+## 39. Patient identity and onboarding engine (30 Nov 2026; founder master prompt; ADR-097 Proposed)
+**Nothing merged, pushed or deployed.** Audit and plan: `_docs/identity/PATIENT_IDENTITY_GAP_ASSESSMENT.md`; delivery report and capability matrix: `_docs/identity/PATIENT_IDENTITY_DELIVERY_REPORT.md`.
+
+- **`@kiorex/patient-identity` 0.1.1:**
+  - Repo `kiorex-patient-identity/`, local only, with no GitHub remote yet. 227 tests.
+  - Pure TypeScript: Arabic and Latin name keys, the EG adapter (National ID format decode, mobile numbers, governorates, passport) and SA/AE scaffolds.
+  - Explainable matcher: never VERIFIED without a strong identifier. Also FHIR `$match`, blind index and masking, completeness levels L1 to L4 per vertical and workflow, and deterministic speech/OCR/insurance extraction.
+  - Tokens: `kxhp1` passport and `kxrg1` registration links. Also migration planning, minimal-PII events with `assertNoPii`, and relationships.
+  - Synthetic bench of 50k records: 0 false merges, recall 0.96, p95 0.13 ms (`bench/RESULTS.md`).
+- **Worktrees, one per repo, each on its own branch and not merged:**
+
+| Product | Worktree | Branch | Commit |
+|---|---|---|---|
+| Clinic | `kiorex-v2-wid-clinic` | `feat/patient-identity` from `kiorex` | `079ba3d0` |
+| Pharmacy | `kiorex-v2-wid-pharmacy` | `feat/patient-identity` | `9c8586e` |
+| Lab | `kiorex-v2-wid-lab` | `feat/patient-identity` | `ef46cc6` |
+| Radiology | `kiorex-v2-wid-radiology` | `feat/patient-identity` | `917e7fc` |
+| Platform | `kiorex-v2-wid-platform` | `feat/health-passport` | `f28024c` |
+
+  Each repo has its own `Docs/PATIENT_IDENTITY*.md` or `Docs/HEALTH_PASSPORT.md`.
+- **Safety fix in every intake (Clinic Kiorex bookings and Kiorex import, Pharmacy paper Rx and Kiorex orders, Lab upsert, Radiology booking):** a shared phone no longer attaches a different person to an existing chart.
+- **Migrations, all additive:**
+  - Clinic `20270314090000_patient_identity_registration`.
+  - Lab `20270407090000_patient_identity_name_index`.
+  - Radiology `002_patient_identity.sql`, including the exam, booking and study association triggers.
+  - Platform `20270412090000_health_passport`.
+- **Before merging and deploying:**
+  1. Provision the secrets `PATIENT_REG_LINK_KEYS` (Clinic) and `HEALTH_PASSPORT_KEYS` (platform). Both refuse to boot in production without them.
+  2. Radiology additionally needs `RM_IDENTITY_KEY` to accept a national ID.
+  3. Release contracts (four Clinic flags plus identity event schemas). Until then the events go to the audit trail only.
+  4. Clinic web screens are not yet browser-tested (no Playwright).
+  5. Re-run the Clinic openapi conformance in CI.
+- **Not built yet (next):**
+  - The Kiorly side of the Passport: scan the QR in Clinic, Pharmacy, Lab and Radiology, call `/partner/passport/redeem`, then match or create. Radiology has no partner credential kind.
+  - Kiosk mode.
+  - WhatsApp onboarding links (the mock messaging adapter is in place).
+  - Offline registration drafts in the staff app.
+  - Onboarding analytics dashboard.
+  - Real OCR and speech engines. A self-hosted PaddleOCR vs Tesseract benchmark on synthetic ID images, and Whisper hosting on Huawei Egypt, are NEEDS_HUMAN PG-14/PG-15.
+  - Insurance eligibility adapters.
+  - Bulk-migration UI on top of the planner (the Clinic import keeps its own validator).
