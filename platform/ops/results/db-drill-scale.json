@@ -1,0 +1,32 @@
+{
+ "tier": "scale",
+ "params": {
+  "orgs": 10000,
+  "txPerDay": 1000000,
+  "conc": 1000
+ },
+ "seedMs": 10110,
+ "read": {
+  "ops": 2000,
+  "p50ms": 5.25,
+  "p95ms": 25.56,
+  "p99ms": 290.7,
+  "rps": 5291
+ },
+ "writes": {
+  "attempts": 2500,
+  "rowsCreated": 500,
+  "duplicatesRejected": 2000,
+  "duplicatePostings": 0,
+  "p95ms": 33.82,
+  "wps": 10081
+ },
+ "dumpMs": 985,
+ "restoreMs": 4934,
+ "restore": {
+  "before": "1000500/10000/250505000.00",
+  "after": "1000500/10000/250505000.00",
+  "identical": true,
+  "dumpBytes": 14250928
+ }
+}

@@ -1,0 +1,36 @@
+# Regulatory readiness matrix (Gate G), 30 Nov 2026
+
+**Read this first.** This is an engineering document. It separates (1) technical controls that exist in code and were verified, (2) requirements we believe apply, (3) legal interpretation, (4) clinical approval, (5) external certification, (6) licensed partners. **Nothing here is a statement of legal compliance.** Items marked COUNSEL, REGULATOR, CLINICAL or FOUNDER are open actions, not passes. Egypt rows come from the repo's own obligations register (`KX-15_Risk_Compliance_Framework.md` section 02) and the lab, eRx and dental programme docs; Saudi and UAE rows only **name the regimes counsel should review** and interpret none of them. Anything not in the repo is marked "to confirm".
+
+Status key: VERIFIED-TECH (control exists and a test or e2e is on record), BUILT (exists, not independently verified this wave), OPEN-COUNSEL, OPEN-REGULATOR, OPEN-CLINICAL, OPEN-FOUNDER, OPEN-PARTNER, NOT-APPLICABLE-YET.
+
+## 1. Egypt (launch market)
+| Area | Requirement as understood | Technical control | Tech status | Non-technical action | Owner |
+|---|---|---|---|---|---|
+| Personal data (Law 151/2020 per repo register) | DPO, authority registration/licences, breach notice 72 h | Records of processing, breach runbook (`PDPC_DATA_BREACH.md`), consent enforced in code | BUILT; consent paths covered by product tests (not re-run this wave) | DPO appointment, filings, licences | OPEN-COUNSEL / OPEN-FOUNDER |
+| Cross-border transfer / hosting cell | Approval per hosting cell | Tenant-to-cell registry, market immutable (ADR-060) | BUILT | Approval; Egypt production host (Huawei) decision | OPEN-REGULATOR / OPEN-FOUNDER |
+| Health-data consent (processing, marketplace, messaging, AI) | Explicit, withdrawable | Consent engine per product; record-share consent; RADIOLOGY_REFERRALS consent | BUILT | Arabic privacy notice review | OPEN-COUNSEL |
+| Doctor licensing verification | Verify before LIVE | Clinician verification module, manual verification with audit | BUILT | Syndicate verification channel (no API assumed) | OPEN-FOUNDER |
+| Medical advertising | No outcome claims, sponsored labels | Policy + sponsored labels | BUILT (policy) | CMO approval | OPEN-CLINICAL |
+| Electronic prescriptions | Legal validity of e-prescription, signature, controlled drugs, retention | `kiorex-erx-core` signed snapshots (verify 51 tests green), controlled always blocked, fail-closed, 10-year retention floor default | VERIFIED-TECH (library tests) | Written confirmation of legal validity; **never market eRx as integrated or legally valid until received** | OPEN-COUNSEL / OPEN-REGULATOR |
+| Pharmacy dispensing, controlled medicines, online medicine sales | Pharmacist sign-off, controlled log, recall; online sales memo and merchant-of-record decision | Dispensing sign-off, controlled log, recall blocks (Pharmacy modules) | BUILT | Counsel memo before online sales | OPEN-COUNSEL |
+| Laboratory licensing, quality, critical results, report verification | Facility licence, QC, signed/corrected reports | QC enforcement, critical escalation, report verification v2 (ADR-064), facility verification (ADR-087) | BUILT; Lab suites not re-run this wave | Facility licences held by customers; clinical sign-off of rules | OPEN-CLINICAL |
+| Radiology and imaging | Referral integrity, critical findings, no unvalidated diagnostic AI | Radiology engine, hashed referrals, DICOM adapters; radiology suites green (about 250 tests) | VERIFIED-TECH (lab-grade; PACS hardware not validated) | Modality/PACS validation; radiologist sign-off policy | OPEN-CLINICAL / OPEN-PARTNER |
+| Dental | Clinical charting, plan estimates | Dental engine behind flags (default off) | BUILT, flags off | Clinical review before enabling | OPEN-CLINICAL |
+| Payments, wallets, funds flow | Licensed payment arrangements; no unlicensed custody | Pay contract, PSP adapters (mock; real providers not live), no money held; two-way commission visibility | BUILT; pay tests 123 green | Merchant-of-record and licensed-PSP agreements; counsel on settlement and commission (founder funds-flow direction 26 Nov, counsel gate stays) | OPEN-COUNSEL / OPEN-PARTNER |
+| Tax and invoicing | VAT treatment; no tax-authority integration claimed | Kiorly prints payment records only; clinics issue their own fiscal receipts; no-tax-authority tests (ADR-011) | VERIFIED-TECH (guard tests) | Adviser confirmation; e-invoicing is **not** claimed | OPEN-COUNSEL |
+| Consumer protection and refunds | Published refund policy | Automated refunds, e2e 07 historical | BUILT | Policy text review | OPEN-COUNSEL |
+| App stores | Health-app declarations, in-app account deletion | Account deletion in apps | BUILT | Store accounts and declarations | OPEN-FOUNDER |
+| Messaging (SMS/WhatsApp) | Authorised providers, consent | Adapters, consent, templates (mock providers) | BUILT | Real provider contracts (FD-04) | OPEN-PARTNER |
+| AI | Clinical AI never on by default; human approval | Manifest rule forces DISABLED; AI never issues prescriptions | VERIFIED-TECH (validator rejects otherwise) | Clinical safety committee; evaluation harness missing | OPEN-CLINICAL |
+| Security assurance | Pentest, scans, key management | Pentest report 2026-11 (historical); no new scans this wave; KMS modules for eRx written, never applied | BUILT | Independent pentest re-test; SAST/SCA/container scans not run this wave | OPEN-FOUNDER |
+| Retention and deletion | Retention floors, deletion requests | Retention policies in 5 product areas, eRx floor | BUILT | Legal retention periods per record class | OPEN-COUNSEL |
+
+## 2. Saudi Arabia (later; regimes named for counsel, no interpretation)
+Data protection law and its regulator, health-data and cloud-residency rules, drug/device authority (SFDA) for pharmacy and e-prescribing, national health information exchange connectivity, and the health ministry's licensing for digital health providers. **Technical readiness:** residency by data cell (mechanism exists), Arabic/RTL, country as manifest data (mock-country test). **Status for every row: NOT-APPLICABLE-YET, OPEN-COUNSEL, OPEN-REGULATOR.** Cloud: "approved regional cloud" to be named by the founder. No regulated service may be enabled without approval.
+
+## 3. United Arab Emirates (later; regimes named for counsel, no interpretation)
+Federal data protection law, emirate-level health regulators (more than one), the health-information and cybersecurity standards applied to health entities, drug regulator, and payment-services licensing. **Technical readiness:** same as Saudi; UAE hosting is AWS per the architecture direction. **Status for every row: NOT-APPLICABLE-YET, OPEN-COUNSEL, OPEN-REGULATOR.**
+
+## 4. Summary for Gate G
+Gate G (no unsupported compliance claims, restricted capabilities disabled) is **a process gate we can meet on the technical side only**: restricted capabilities (controlled drugs, eRx legal validity claims, commissions, payouts, clinical AI, dental/radiology flags) are disabled or fail-closed by default. It **cannot be marked passed** because every legal interpretation, regulator filing, clinical approval and certification above is outstanding and owned by counsel, the regulator, clinicians or the founder.

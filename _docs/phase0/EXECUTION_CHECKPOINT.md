@@ -18,3 +18,6 @@ Resume: read this file, run `cd platform && npm test`, then pick the top unblock
 ## Update (later 30 Nov 2026): waves W6/W7 partial
 Done: platform suite 42/42 (event-inbox reference, tenancy structural, extensibility PoC), shared-package suites re-run green, TEST_EVIDENCE.md, FINAL_READINESS_REPORT.md (NO-GO unconditional; conditional continuation of the pilot).
 Next: adopt inbox/DLQ in one product (Pharmacy first, additive migration); review WhatsAppContactWindow tenancy; Clinic/Pharmacy/Lab suite re-run; notification/AI/payment mock adapters; restore and load plans.
+
+## Update 3 (30 Nov 2026): Gate F local drills and Gate G matrix
+Done: `GATE_F_LOCAL_RESULTS.md` (three tiers, restore identical, 0 duplicate postings, rollback by restore 5.3 s), `REGULATORY_READINESS_MATRIX.md`, verdict re-issued (unchanged NO-GO unconditional). Next: API-level load on kx-test (needs founder approval), real-environment restore drill, Lab/Clinic DB drills, SAST/SCA scans.

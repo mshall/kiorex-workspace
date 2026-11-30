@@ -1,4 +1,6 @@
-# Phase 0 final readiness report (30 Nov 2026)
+# Phase 0 final readiness report (30 Nov 2026; re-issued after the Gate F and G work)
+
+> **Re-issue:** verdict unchanged, with better evidence. See `GATE_F_LOCAL_RESULTS.md` (restore, rollback, DB-tier load: real, local, synthetic) and `REGULATORY_READINESS_MATRIX.md` (Egypt detailed; Saudi, UAE named for counsel). Gate F: DB tier measured, **not passed** (no real-environment restore, no API-level load). Gate G: technical side met, **not passed** (all legal, regulator and clinical items outstanding).
 
 ## Verdict: **NO-GO** for an unconditional Phase 0 baseline. **CONDITIONAL GO only for continuing the existing Egypt pilot as it stands, with the features below kept disabled.**
 Reason: Gates F and G fail and nothing in this wave contradicts that. Per the brief, no unconditional GO while any gate fails.
@@ -24,8 +26,8 @@ See `engine-inventory.json` and `MATURITY_MATRIX.md`. Final status changed only 
 ## E. Blockers
 | Blocker | Severity | Owner | Launch-blocking | Workaround |
 |---|---|---|---|---|
-| No restore, rollback or launch-capacity load test executed (Gate F) | High | SRE/founder approval for any infra | Yes | none; plans only |
-| No regulatory readiness matrix; eRx legal validity, commissions/funds flow, controlled drugs need counsel (Gate G, D) | High | Counsel | Yes for those features | keep disabled |
+| Restore and rollback proven only on a local DB; no API-level launch-capacity test; RTO/RPO not demonstrated (Gate F) | High | SRE/founder approval to run against kx-test | Yes | local drills in GATE_F_LOCAL_RESULTS.md |
+| Regulatory matrix written but every legal/regulator/clinical row is open; eRx legal validity, commissions/funds flow, controlled drugs need counsel (Gate G, D) | High | Counsel | Yes for those features | keep disabled |
 | Dr Ahmed gate rollout, Passport MFA switch | High | Founder | Yes for the pilot gate | none |
 | Real PSP/SMS/WhatsApp providers (FD-04) | High | Founder | Yes for money/messaging | mocks; never simulate success |
 | No product adopts the inbox/DLQ/replay contract; Lab only has a DLQ | Medium | engineering | No | retries exist per product |
@@ -34,7 +36,7 @@ See `engine-inventory.json` and `MATURITY_MATRIX.md`. Final status changed only 
 | WhatsAppContactWindow phone rows without tenant column | Low-Medium | Clinic | No | review |
 
 ## F. Gates
-A architecture: pass at the level evidenced (registry, fitness). B functional: not re-run (historical e2e only). C security: partial; pentest report is historical, no new scans. D financial integrity: pay/ledger unit tests pass; licensed arrangement unconfirmed: fail. E clinical safety: not re-assessed. F operational: fail. G regulatory: fail (no matrix; restricted capabilities remain disabled).
+A architecture: pass at the level evidenced (registry, fitness). B functional: not re-run (historical e2e only). C security: partial; pentest report is historical, no new scans. D financial integrity: pay/ledger unit tests pass; licensed arrangement unconfirmed: fail. E clinical safety: not re-assessed. F operational: **partial evidence, not passed** (local restore/rollback/DB load recorded; API load, real-environment restore, RTO/RPO unproven). G regulatory: **matrix written, not passed** (restricted capabilities disabled; every legal/regulatory/clinical item is an open owner action).
 
 ## Disabled features to keep off
 Controlled-drug eRx, eRx marketed as legally valid/integrated, commission and revenue sharing, real payouts, clinical AI, Home Care PoC, dental/radiology flags, whatsapp AI receptionist, any real PSP until licensed arrangements are confirmed.

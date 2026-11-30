@@ -1,0 +1,5 @@
+pre-migration snapshot ms: 1005
+N-1 code (old column list) can still insert after expand: rb1
+INSERT 0 1
+rollback by restore ms: 5288
+probe column after rollback (expect 0): 0
