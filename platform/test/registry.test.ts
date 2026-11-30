@@ -15,6 +15,9 @@ const skip = sib.ok ? false : `sibling repos missing: ${sib.missing.join(", ")}`
 /** Flags filed under a product in the catalogue that belong to a SHARED engine (gap G-03, ADR-096). New entries need an ADR. */
 const SHARED_CAPABILITY_FLAGS_FILED_UNDER_CLINIC = new Set([
   "whatsapp_reminders", "instapay", "fawry", "card_payments", "ai_assistant", "growth.provider_links", "growth.provider_marketing_v2",
+  // Patient identity engine (shared package @kiorex/patient-identity, ADR-097): filed under the Clinic product, used by Lab, Pharmacy and Radiology hosts too.
+  "patients.identity_match", "patients.self_registration", "patients.voice_draft", "patients.id_ocr_draft", "patients.kiosk",
+  "patients.whatsapp_onboarding", "patients.offline_drafts", "patients.onboarding_analytics",
 ]);
 
 test("every Phase 0 manifest validates and passes the four-mode conformance suite", { skip }, () => {
