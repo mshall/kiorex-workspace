@@ -2,6 +2,9 @@
 
 > **New to this workspace (human or LLM)? Read `AGENTS.md` and `_docs/LLM_HANDOFF.md` first.**
 
+> ## 🏛️ Three-layer platform architecture: binding for every change (ADR-074, ADR-096, 30 Nov 2026)
+> Vertical domain engines, then the Kiorly Vertical Framework (libraries, manifests and contracts; no runtime hop), then shared platform engines with ONE owner each. Rules R1 to R14: `_docs/architecture/ARCHITECTURE_STANDARDS_AND_GUARDRAILS.md`. Reference: `_docs/architecture/STRATEGIC_PLATFORM_ARCHITECTURE.md`. New verticals: `_docs/architecture/GOLDEN_PATH.md`. Run `cd platform && npm test` before finishing; it fails on cross-product imports, cross-product DB access, `@aws-sdk` outside adapters, tax-authority code, clinical AI on by default, manifest drift and duplicate ADR numbers.
+
 > ## ⛔ NO TAX-AUTHORITY REPORTING — founder decision, reaffirmed 19 Nov 2026 (ADR-011, KX-01, FD-02)
 > **No product in this ecosystem integrates with, submits to, or reports to any tax authority** (no Egyptian ETA e-invoicing/e-receipt, no ZATCA, no FTA, nothing similar — in any market).
 > Clinics, doctors, pharmacies and labs are independent businesses that file their **own** taxes with their **own** systems.

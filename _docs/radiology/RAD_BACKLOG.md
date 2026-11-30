@@ -78,14 +78,16 @@ Gap summary against the brief (detail in ADR-074 and `_docs/architecture/`): Lay
 |---|---|---|---|
 | A-P0-1 | ADR-074, ownership matrix, standards document | S | none | **Done** |
 | A-P0-2 | Architecture fitness functions for the new packages (7 tests, mutation-checked) | S | none | **Done** |
-| A-P0-3 | Extend fitness functions to Clinic, Lab, Pharmacy, Kiorex (module boundaries, no cross-product DB or import, contract and event schema compatibility, tenant-isolation and authorization test presence, ADR-presence check) as CI checks | L | FD-R09 |
-| A-P0-4 | Add the guardrail pointer to workspace `CLAUDE.md` and `AGENTS.md` and each product's agent file | S | none (coordinate edits with other agents) |
-| A-P0-5 | KPI baseline measurement script (see below) | M | none |
-| A-P1-1 | Author KVF manifests for Clinics, Pharmacy and Lab (descriptive, no behaviour change), run conformance against them, map `IntegrationMode` to `kiorex` connectivity | M | FD-R09 |
+| A-P0-3 | Extend fitness functions to Clinic, Lab, Pharmacy, Kiorex (module boundaries, no cross-product DB or import, contract and event schema compatibility, tenant-isolation and authorization test presence, ADR-presence check) as CI checks | L | none (read-only) | **Done** 30 Nov (ADR-096, `platform/test/fitness.test.ts`, CI `architecture.yml`). Left: A-P0-3b, an OpenAPI breaking-change diff gate and product-internal cycle check |
+| A-P0-4 | Add the guardrail pointer to workspace `CLAUDE.md` and `AGENTS.md` and each product's agent file | S | none | **Done** 30 Nov for the workspace root (inherited by every product directory under it) |
+| A-P0-5 | KPI baseline measurement script (see below) | M | none | **Done** 30 Nov: `node platform/kpi/baseline.ts` |
+| A-P1-1 | Author KVF manifests for Clinics, Pharmacy and Lab (descriptive, no behaviour change), run conformance against them, map `IntegrationMode` to `kiorex` connectivity | M | FD-R09 for moving them into product repos | **Done (workspace registry)** 30 Nov: `platform/registry/manifests`, facts read from product sources, KVF 1.1 flag bindings. Moving them into the product repos still needs FD-R09 |
 | A-P1-2 | One marketplace integration contract shape across Lab, Pharmacy, Radiology (provider onboarding, publication, availability, settlement) | XL | R-P0-10 |
 | A-P1-3 | Shared inventory and equipment contracts; evaluate consolidating the two inventory implementations | XL | A-P1-1 |
 | A-P1-4 | Configuration control plane: versioned config, maker-checker, rollback, audit in Kiorex ops | L | R-P0-11 |
 | A-P1-5 | Shared app shell and dynamic vertical navigation in the staff app | L | A-P1-1 |
-| A-P2-1 | Final independent architecture review after implementation (complexity, SPOFs, cost) | M | all |
+| A-P2-1 | Final independent architecture review after implementation (complexity, SPOFs, cost) | M | all | First pass 30 Nov in `STRATEGIC_PLATFORM_ARCHITECTURE.md` section 12 |
+| A-P1-6 | G-01: extract the Paymob and Fawry vendor kit into one Pay-owned package (Lab and Pharmacy copies are byte-identical), no behaviour change | M | FD-R09 |
+| A-P1-7 | Extract KVF from `kiorly-radiology` into its own repo and package (Radiology, Dental and the workspace registry depend on it) | M | Dental KVF 1.2 settled |
 
 **KPI baseline measured so far (30 Nov 2026, only what is evidenced):** verticals with a KVF manifest: 1 real (radiology, BUILD) plus 1 reference (SCAFFOLD), 0 of 3 existing products; architecture rule violations in the new packages: 0 (7 fitness tests); duplicated plumbing per product (non-test lines, Lab / Pharmacy): flags 270 / 237, kernel adapter 180 / 234, outbox 176 / 136, audit 80 / 76; existing modules modified to register the reference vertical: 0 (conformance and registry tests); generated scaffold: 57 lines in 4 files. Not measured and therefore blank: infrastructure cost per organization or vertical, deployment lead time, regression rate, reliability, time to integrate with the marketplace.
