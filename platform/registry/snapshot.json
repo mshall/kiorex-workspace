@@ -367,9 +367,11 @@
     ],
     "flags": [
       "radiology.ai [locked]",
+      "radiology.drive_sync [locked]",
       "radiology.enabled [locked]",
       "radiology.enterprise_imaging [locked]",
       "radiology.marketplace [locked]",
+      "radiology.pacs.dicomweb [locked]",
       "radiology.pacs.managed [locked]",
       "radiology.portable_home [locked]",
       "radiology.teleradiology [locked]"

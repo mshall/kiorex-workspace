@@ -518,3 +518,8 @@ Frontend work on top of section 34. **Nothing deployed.** Commits: Clinic `kiore
 - Local only: `kiorex-identity-ml-eval/` (synthetic datasets regenerate with `npm run setup && npm run data`; sidecar image about 3 GB). No GitHub repo yet.
 - Review item: Pharmacy `commission-statement.service.ts` sends the `X-Kiorly-Client-Secret` header on real-mode requests (`reference-sync.ts` strips it; the passport clients strip it). Not changed.
 - Open: see "Still open" in the delivery report; launch guide section 15 rows LG-PID-05..09.
+
+### Radiology PACS (DICOMweb) and Google Drive export (1 Dec 2026)
+- Built, tested and pushed `[skip ci]`, nothing deployed, both off by default (flags `radiology.pacs.dicomweb`, `radiology.drive_sync`; `RM_DRIVE_MODE=off|mock|real`). Read `_docs/radiology/RAD_PACS_DRIVE_INTEGRATION.md` and ADR-098. Repo `kiorly-radiology` (migration 004, `packages/adapters`, `apps/api`, Integrations tab in `apps/web`).
+- Proven against a real local Orthanc 1.13.1 (`kiorly-radiology/scripts/orthanc-test-env.sh up`): QIDO/WADO/STOW, report attach-back as DICOM SR, TLS and mTLS, timeouts and auth errors, a real C-FIND worklist query, real OHIF rendering. Drive is proven against a mock server only.
+- Needs a human: Google OAuth client id/secret (`KX_SECRET_GOOGLE_CLIENT_ID/SECRET`) and redirect URI, a real test Google account run; a vendor PACS endpoint; a real modality plus the Edge Gateway DICOM listener; KMS-backed secret store (AWS test, Huawei DEW Egypt); `RM_SECRETS_KEY` in the environment bags before any enablement.

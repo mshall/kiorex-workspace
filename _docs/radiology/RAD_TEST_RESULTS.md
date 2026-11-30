@@ -28,3 +28,27 @@ Performance probe (local, indicative only, not a capacity claim): 120 concurrent
 - kiorex-contracts 1.19.0 (five radiology events, additive): 493 of 493 tests pass (25 files); older version-range assertions widened to accept 1.19.
 - Regression, read-only unit suites of the other products (no database, no code changed by this programme): Pharmacy API 335/335, Lab API 398/398, Clinic API 1614 pass, 1 fail, 2 not passed or failed (of 1617) (one DB-dependent test could not connect; see below). Integration/e2e suites of those products were NOT run: they share local databases with parallel sessions.
 - Clinic's one failing unit test ("free-text unresolved items are flagged unavailable in checkRx") is an environment problem, not a regression: it opens a database connection and fails with "SASL: client password must be a string" because this shell has no Clinic DB password. Not investigated further; rerun it with the Clinic's own environment. Kiorex platform unit suite (jest) was started but its result was not captured, so no claim is made for it.
+
+## Pass 4 (1 Dec 2026): PACS (DICOMweb) and Google Drive export
+
+Command: `cd kiorly-radiology && scripts/orthanc-test-env.sh up && npm run typecheck && npm test` (Node 24.15, Postgres 16 on 5433, Orthanc 1.13.1 containers on 18042 and 18043, Chromium via Playwright 1.65, axe-core). Typecheck clean. **All suites green, 0 skipped**:
+
+| Suite | Tests |
+|---|---|
+| vertical-framework | 21 |
+| radiology-domain | 29 |
+| dental-domain | 31 |
+| edge-gateway | 7 |
+| interop-fhir | 6 |
+| radiology-adapters (13 real-Orthanc tests, 9 Drive-mock and protocol tests, 3 DICOM/MWL/MPPS unit tests, plus the earlier 4) | 26 |
+| architecture fitness functions | 9 |
+| radiology-api e2e (earlier 61 + 13 PACS/Drive e2e + 4 web static + 6 browser/axe) | 84 |
+| dental-api | 33 |
+| **Total** | **246** |
+
+Workspace `platform` fitness suite: 24 of 24 (registry snapshot updated for the two new launch-locked flags, reviewed). With the Orthanc container stopped the Orthanc-dependent tests skip (11 pass, 2 skip in the API file; 2 pass, 11 skip in the adapter file) and `KX_REQUIRE_ORTHANC=1` turns that into a failure for a release gate. Browser tests skip without Playwright and `KX_REQUIRE_BROWSER=1` makes that a failure.
+
+What the new tests exercise and what they found: see `RAD_PACS_DRIVE_INTEGRATION.md` section 7. Defects found and fixed while testing: pacs error classification was logged only for network failures, not for HTTP 401/404/5xx; a constructor that let `undefined` options override defaults (the Drive client then had no `fetch`); a mock fault path that did not finalise a file when the answer was lost; the existing header language button had an accessible name that did not match its visible text (axe `label-content-name-mismatch` in Arabic); an input `pattern` that is an invalid regular expression under the browser's `v` flag.
+
+Not run: any real vendor PACS, a real modality, real Google OAuth and Drive, other products' suites (no code of theirs changed).
+

@@ -27,7 +27,7 @@ Dependencies use ids. Owner means the single agent allowed to edit those paths a
 | R-P0-2 | Persistence and API: tenant and org/branch/department model, referral and exam services, RBAC, audit, outbox, idempotency, Postgres exclusion constraint for equipment slots | G-04, G-09, G-10 | XL | R-P0-1b, FD-R01 | kiorly-radiology | **Built and tested locally (40 e2e tests, ADR-075)**; remaining: R-P0-2b NestJS controllers and Prisma mapping, OpenAPI export, Passport auth, healthcare group level |
 | R-P0-3 | Reporting service: worklists, versions persisted, sealed PDF with verification (reuse Lab v2 design), critical-finding escalation worker with non-push fallback | G-15 | L | R-P0-2 | kiorly-radiology | **Partly built**: versions, signing, release, amendment, critical findings with escalation worker and fallback, patient access (tested); remaining: sealed PDF with public verification, templates, peer review, dictation |
 | R-P0-4 | Booking and resources on the existing Booking engine contracts; equipment status feeds; Clinic referral contract `RadiologyReferralIssued` (new event in `kiorex-contracts`, additive minor version) and Clinic issue side reusing the eRx snapshot/prescriber gate | G-16 | L | R-P0-2, FD-R02 | clinics-management + contracts + kiorly-radiology | Not started |
-| R-P0-5 | PACS (port, ingest, reconcile, manual upload **built and tested with a simulator**); remaining: Orthanc adapter against a LOCAL containerised Orthanc with public test datasets only (re-verify version, licence, CVEs first); manual upload; accession and reconcile service; integrity and duplicate handling | G-12 | L | R-P0-2, FD-R04 | kiorly-radiology | Not started |
+| R-P0-5 | **1 Dec 2026: DICOMweb adapter (QIDO/WADO/STOW), per-tenant config by secret reference, TLS/mTLS, viewer launch with read-only proxy, report attach-back as DICOM SR, MWL item builder and MPPS mapping, tested against a real local Orthanc 1.13.1 and OHIF (ADR-098, `RAD_PACS_DRIVE_INTEGRATION.md`).** Earlier: PACS (port, ingest, reconcile, manual upload **built and tested with a simulator**); remaining (superseded where marked): Orthanc adapter against a LOCAL containerised Orthanc with public test datasets only (re-verify version, licence, CVEs first); manual upload; accession and reconcile service; integrity and duplicate handling | G-12 | L | R-P0-2, FD-R04 | kiorly-radiology | Not started |
 | R-P0-6 | Radiologist workspace (web): worklists, viewer embed (OHIF behind a flag, labelled "not for diagnostic use" until FD-R04), report editor, AR/EN RTL | G-15, G-22 | XL | R-P0-3, R-P0-5 | kiorly-radiology web | Not started |
 | R-P0-7 | Reception, technician and manager screens, queue, screening UI, QC workflow | G-09 | L | R-P0-2 | kiorly-radiology web | Not started |
 | R-P0-8 | Pay: payment mirror, cash, online via `PayPort`, deposit, refunds, failure; payment never gates clinical state | G-18 | M | R-P0-2 | kiorly-radiology | **Built and tested against a fake Pay port**; remaining: real Kiorex Pay adapter, reconciliation, commission and settlement, invoices |
@@ -46,7 +46,7 @@ Dependencies use ids. Owner means the single agent allowed to edit those paths a
 | R-P1-3 | Insurance engine port implementation, claims | XL | FD-R08 |
 | R-P1-4 | FHIR R4: **mapping for 4 resources built (shape-checked only)**; remaining: other resources and conformance tests (ImagingStudy, DiagnosticReport, ServiceRequest, ...), HL7 v2 ORM/ORU adapter | L | R-P0-3 |
 | R-P1-5 | Portable and home imaging via the home-visit orchestration | L | R-P0-4 |
-| R-P1-6 | DICOM Modality Worklist and MPPS, expanded connectors | L | R-P1-1 |
+| R-P1-6 | DICOM Modality Worklist and MPPS, expanded connectors. **Pure parts done 1 Dec 2026** (worklist item builder verified by a real C-FIND against Orthanc's worklist SCP; MPPS-to-exam-event mapping); the network SCPs and a real modality remain | L | R-P1-1 |
 | R-P1-7 | Lab and Pharmacy cross-vertical links (lab results for contrast screening as references only, prescription requests via the eRx path) | M | R-P0-4 |
 | R-P1-8 | Radiology capacity marketplace, enterprise imaging foundations | L | R-P0-10 |
 | R-P1-9 | Extract the repeated per-product plumbing (flag gate, kernel adapter, outbox, integration auth) into a shared vendored package; adopt KVF in Clinic, Lab, Pharmacy manifests | XL | FD-R09 |
@@ -93,3 +93,12 @@ Gap summary against the brief (detail in ADR-074 and `_docs/architecture/`): Lay
 | A-P1-7 | Extract KVF from `kiorly-radiology` into its own repo and package (Radiology, Dental and the workspace registry depend on it) | M | Dental KVF 1.2 settled |
 
 **KPI baseline measured so far (30 Nov 2026, only what is evidenced):** verticals with a KVF manifest: 1 real (radiology, BUILD) plus 1 reference (SCAFFOLD), 0 of 3 existing products; architecture rule violations in the new packages: 0 (7 fitness tests); duplicated plumbing per product (non-test lines, Lab / Pharmacy): flags 270 / 237, kernel adapter 180 / 234, outbox 176 / 136, audit 80 / 76; existing modules modified to register the reference vertical: 0 (conformance and registry tests); generated scaffold: 57 lines in 4 files. Not measured and therefore blank: infrastructure cost per organization or vertical, deployment lead time, regression rate, reliability, time to integrate with the marketplace.
+
+## 5. Integrations added 1 Dec 2026
+
+| Id | Item | Status |
+|---|---|---|
+| R-INT-1 | Google Drive export to the tenant's own Drive (consent, `drive.file`, encrypted token by reference, resumable upload, retry, dead-letter, disconnect) | **Built against a mock server and clicked through in a real browser.** Needs the founder's OAuth client id and secret, redirect URI, a real test account run |
+| R-INT-2 | Real vendor PACS qualification (dcm4chee, Sectra, PostDICOM, Huawei/on-premise) | Needs vendor endpoints; DICOMweb is proven against Orthanc only |
+| R-INT-3 | Streaming WADO and ZIP for large studies; Google Picker for choosing an existing folder; sealed-PDF attach-back | Not started |
+| R-INT-4 | KMS-backed `SecretStore` (AWS KMS on test, Huawei DEW in Egypt) | Not started; interface and Postgres store done |
