@@ -101,7 +101,10 @@ Legend: **Done** = implemented and unit tested in this change or already present
 
 - Patient app: `tsc` clean, Jest 42 suites, plus `imaging-erx.test.tsx`.
 - Staff app: `tsc` clean, Jest 65 suites (552 tests), plus `clinic-radiology-erx-registrations.test.ts`.
-- iOS Simulator run (iPhone 17e) of key flows: see the report block at the end of this file.
+- iOS Simulator (iPhone 17e, Debug dev client of the patient app, offline fixtures `EXPO_PUBLIC_MOCK=1`, Arabic RTL): sign-in with Passport (mock session), Services > Imaging card, imaging referrals (ready, booked urgent, replaced), booking flow centre > scan > time > confirm (referral flips to "booked", appointment confirmed), prescription with validity and QR, pharmacy choice > "confirm what is shared" sheet > sent (hand-off "on its way"), cancelled prescription (red banner, no QR, list badge). Screenshots: `_docs/mobile/screenshots-2026-11-30/`.
+- Not run: the staff app on the simulator (every staff screen needs a live Clinic API, and the Clinic stack on this machine is the founder's, which this task must not touch). Its three new screens are covered by 11 screen tests (render, EN and AR, real request bodies, offline refusal, error classification) in `clinic-radiology-erx-registrations-screens.test.tsx`. English and in-app dark mode were not captured on the simulator (the app's theme is a user preference, default light; the theme and RTL suites cover both).
+- Not run: the Playwright suites (`e2e-web` of both apps) need the full local stack with seeded Passport and Clinic data, which belongs to other running sessions.
+- Fixed on the way: dates and numbers showed Arabic-Indic digits on the simulator (Hermes ignores `-u-nu-latn` for dates), against the Western-digits decision; both apps now normalise in `lib/format.ts` (`westernDigits`).
 
 ## Backend gaps this audit found (not app work)
 
