@@ -1,13 +1,13 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { randomUUID, createHmac } from 'node:crypto';
-import { kiorly, staffLogin, q, waitFor, sleep } from '../src/clients.js';
+import { kiorly, kiorex, patientLogin, staffLogin, q, waitFor, sleep } from '../src/clients.js';
 import { pharmacy, pharmacyStaff } from '../src/verticals.js';
-import { KIOREX_API, PHARMACY_API, PH_PARTNER, WEBHOOK_SECRET } from '../src/env.js';
+import { KIOREX_API, PASSPORT, PHARMACY_API, PH_PARTNER, PATIENT_1, WEBHOOK_SECRET } from '../src/env.js';
 
 /**
  * eRx relay, REAL end to end on the private stack (`scripts/rx-relay-stack.sh up`): the real Kiorly Clinic (:3141), a Kiorex API (:4141) and the real Kiorly Pharmacy (:3191), each on its own
- * cloned database of synthetic dev data. Passport is not involved (staff password sign-in; the Kiorex relay needs no patient session).
+ * cloned database of synthetic dev data. Passport is not involved except in the patient-choice test, which signs the patient in with the dev Passport on :4400 and skips when it is not running.
  *   Clinic outbox --signed--> Kiorex /webhooks/kiorly --relay (outbox, retries, dead letter)--signed--> Pharmacy /webhooks/kiorex
  * Nothing here is faked: the events are what the Clinic really emits, the signature is the real partner-webhook scheme, the pharmacy is the real service.
  */
@@ -27,7 +27,7 @@ d('58. eRx relay: Clinic prescription events reach the bound pharmacy (real Clin
   let staff = ''; let owner = ''; let pharmacist = ''; let clinicId = ''; let tenantId = ''; let patientId = ''; let doctorId = '';
   let drugId = ''; let branchId = '';
   const tag = randomUUID().slice(0, 6);
-  const INGREDIENT = 'Paracetamol 500 mg'; // what a free-text Clinic drug travels as (no catalogue ingredient); the stocked product carries the same text so the pharmacy's ingredient safety rule passes
+  const INGREDIENT = 'Paracetamol 500 mg'; // the free text of the Clinic drug. Since 30 Nov 2026 it travels as drugName with an EMPTY activeIngredient (never guessed); the pharmacist identifies the stocked product. Tests that post events by hand still send it as an ingredient.
 
   // ───────── helpers
   const relayRows = (encounterId: string) => q('kiorex_platform', `select id, type, status, "targetKey", attempts, "lastError", outcome, "eventId", "prescriptionId", "envelopeEnc" is not null as held from "RxRelayDelivery" where "encounterId" = $1 order by seq`, [encounterId]);
@@ -45,14 +45,20 @@ d('58. eRx relay: Clinic prescription events reach the bound pharmacy (real Clin
   }
   const finalize = async (encId: string) => { const r = await kiorly(staff, 'POST', `/encounters/${encId}/finalize`); expect(r.status, JSON.stringify(r.body)).toBe(201); };
   const handoff = async (encId: string) => { const r = await kiorly(staff, 'POST', `/encounters/${encId}/prescription/handoff`); expect(r.status, JSON.stringify(r.body)).toBe(201); return r.body; };
-  const bindPharmacy = (encId: string) => q('kiorex_platform', `insert into "RxPharmacyBinding"(id, "clinicId", "encounterId", "registrationId", source, "createdAt") values ($1,$2,$3,$4,'CHOSEN', now()) on conflict do nothing`, [`b_${randomUUID()}`, clinicId, encId, REG]);
+  const bindPharmacy = (encId: string) => q('kiorex_platform', `insert into "RxPharmacyBinding"(id, "clinicId", "encounterId", "registrationId", source, "createdAt") values ($1,$2,$3,$4,'OPS', now()) on conflict do nothing`, [`b_${randomUUID()}`, clinicId, encId, REG]);
   const stack = (cmd: string) => execFileSync(`${ROOT}e2e/scripts/rx-relay-stack.sh`, [cmd], { stdio: 'ignore', timeout: 150_000 });
-  /** A free-text Clinic drug travels as the line's name (no catalogue ingredient), so the pharmacist binds the stocked product to the prescribed line explicitly, as in daily use. */
+  /** A free-text Clinic drug arrives with no ingredient (never guessed): a licensed pharmacist identifies the medicine on the line first, as in daily use. */
+  const identify = async (rxId: string) => {
+    for (const l of (await pharmacy(pharmacist, 'GET', `/prescriptions/${rxId}`)).body?.lines ?? []) {
+      if (l.needsIdentification && !l.drugId) { const r = await pharmacy(pharmacist, 'PUT', `/prescriptions/${rxId}/lines/${l.id}/drug`, { drugId }); expect(r.status, JSON.stringify(r.body)).toBe(200); }
+    }
+  };
   const draft = async (rxId: string) => {
+    await identify(rxId);
     const lines = (await pharmacy(pharmacist, 'GET', `/prescriptions/${rxId}`)).body?.lines ?? [];
     return pharmacy(pharmacist, 'POST', '/dispensings', { prescriptionId: rxId, items: [{ drugId, quantity: 3, ...(lines[0]?.id ? { prescriptionLineId: lines[0].id } : {}) }] });
   };
-  const validate = async (rxId: string) => { const v = await pharmacy(pharmacist, 'POST', `/prescriptions/${rxId}/validate`); expect(v.body.validated, JSON.stringify(v.body)).toBe(true); };
+  const validate = async (rxId: string) => { await identify(rxId); const v = await pharmacy(pharmacist, 'POST', `/prescriptions/${rxId}/validate`); expect(v.body.validated, JSON.stringify(v.body)).toBe(true); };
   /** a signed Kiorly Clinic webhook straight into Kiorex (same scheme the Clinic outbox uses), for the cases a real Clinic cannot be made to produce on demand (a replayed or out-of-order delivery) */
   const clinicWebhook = (type: string, id: string, data: Record<string, unknown>, eventId: string) => {
     const body = JSON.stringify({ eventId, type, aggregateType: 'Prescription', aggregateId: id, target: 'KIOREX', occurredAt: new Date().toISOString(), data });
@@ -200,6 +206,64 @@ d('58. eRx relay: Clinic prescription events reach the bound pharmacy (real Clin
     expect(done.attempts).toBeGreaterThan(2);
     await waitFor('blocked', async () => (await rxRow(enc)).erxState === 'CANCELLED', 20_000);
     const dr = await draft(rx.id); expect(dr.status).toBe(409); expect(dr.body.code).toBe('RX_CANCELLED');
+  });
+
+  it('a free-text Clinic drug reaches the pharmacy WITHOUT a guessed ingredient: the line needs a pharmacist to identify the medicine; validation and dispensing refuse until then', async () => {
+    const enc = await visit('freetext');
+    await prescribe(enc, 'Dr own mix 5% cream'); await finalize(enc); await bindPharmacy(enc); await handoff(enc);
+    const rx = await waitFor('pharmacy holds the Rx', async () => rxRow(enc), 40_000);
+    const line = (await q('kiorly_pharmacy', `select id, "activeIngredient", "needsIdentification", "drugId", "drugName" from "PrescriptionLine" where "prescriptionId" = $1`, [rx.id]))[0];
+    expect(line).toMatchObject({ activeIngredient: null, needsIdentification: true, drugId: null, drugName: 'Dr own mix 5% cream' });
+    const v = await pharmacy(pharmacist, 'POST', `/prescriptions/${rx.id}/validate`);
+    expect(v.body.validated).toBe(false); expect(v.body.issues.some((i: any) => i.code === 'MEDICINE_NOT_IDENTIFIED')).toBe(true);
+    const d = await pharmacy(pharmacist, 'POST', '/dispensings', { prescriptionId: rx.id, items: [{ drugId, quantity: 1, prescriptionLineId: line.id }] });
+    expect(d.status).toBe(409); expect(['MEDICINE_NOT_IDENTIFIED', 'RX_NOT_VALIDATED']).toContain(d.body.code); // either guard refuses; the unvalidated Rx is stopped first
+    await identify(rx.id);
+    await validate(rx.id);
+  });
+
+  it('the PATIENT chooses the pharmacy (real Passport sign-in): eligible list without commission or rank, share confirmation required, the parked prescription is delivered to that pharmacy and branch, and once it is dispensed the choice is locked', async (ctx) => {
+    // needs the dev Passport (cd kiorex-account/apps/dev-idp && npx tsx src/index.ts, port 4400); everything else in this file does not
+    if (!(await fetch(`${PASSPORT}/.well-known/openid-configuration`).then((r) => r.ok).catch(() => false))) return ctx.skip();
+    const login = await patientLogin(PATIENT_1);
+    const enc = await visit('patient-choice');
+    await prescribe(enc); await finalize(enc);
+    await handoff(enc); // the clinic sends it; no pharmacy yet: parked
+    const parked = await waitFor('parked', async () => (await relayRows(enc)).find((r: any) => r.type === 'PrescriptionIssued'), 40_000);
+    expect(parked).toMatchObject({ status: 'PARKED', targetKey: 'UNBOUND' });
+    // the patient's vault copy of that prescription (what PRESCRIPTION_SHARED creates once the account is linked; written directly on the private clone, as the binding is in the tests above)
+    const rec = `kx_rec_e2e_${tag}`;
+    await q('kiorex_platform', `delete from "SharedRecord" where id = $1`, [rec]);
+    await q('kiorex_platform', `insert into "SharedRecord"(id, sub, kind, "clinicId", "sourceRef", status, "signedAt", "createdAt", "updatedAt") values ($1,$2,'PRESCRIPTION',$3,$4,'ACTIVE', now(), now(), now())`, [rec, login.sub, clinicId, enc]);
+    await q('kiorex_platform', `insert into "FlagGateEvidence"("flagKey", "gateId", approver, "approvedOn", "documentUrl", "recordedBy") values ('kiorex.pharmacy_orders','E2E-PRIVATE-CLONE-FIXTURE','e2e fixture', now(),'https://example.test/e2e','E2E') on conflict do nothing`); // private clone only: the launch gate is a human decision, never set on a shared or live database
+    const view = await waitFor('choice view', async () => { const r = await kiorex(login.accessToken, 'GET', `/me/prescriptions/${rec}/pharmacy`); return r.status === 200 && r.body.eligible?.length ? r : undefined; }, 30_000);
+    expect(view.body.chosen).toBeNull();
+    expect(view.body.eligible.length).toBeGreaterThan(0);
+    for (const p of view.body.eligible) expect(Object.keys(p).sort()).toEqual(['deliveryEnabled', 'id', 'name', 'partnerId', 'pickup']);
+    expect(JSON.stringify(view.body)).not.toMatch(/commission|rank|sponsor/i);
+    const target = view.body.eligible.find((p: any) => p.partnerId === REG && p.id === branchId) ?? view.body.eligible.find((p: any) => p.partnerId === REG);
+    expect(target, 'the dev pharmacy is listed').toBeTruthy();
+    const noAck = await kiorex(login.accessToken, 'PUT', `/me/prescriptions/${rec}/pharmacy`, { partnerId: REG, pharmacyId: target.id, acknowledgedShare: false });
+    expect(noAck.status).toBe(400); expect(await rxRow(enc)).toBeUndefined();
+    const put = await kiorex(login.accessToken, 'PUT', `/me/prescriptions/${rec}/pharmacy`, { partnerId: REG, pharmacyId: target.id, acknowledgedShare: true });
+    expect(put.status, JSON.stringify(put.body)).toBe(200); expect(put.body).toMatchObject({ changed: true, released: 1 });
+    const rx = await waitFor('pharmacy holds the Rx', async () => rxRow(enc), 40_000);
+    expect(rx).toMatchObject({ source: 'KIORLY_E_RX', erxState: null });
+    expect((await q('kiorly_pharmacy', `select "branchId" from "Prescription" where id = $1`, [rx.id]))[0].branchId).toBe(target.id); // delivered to the branch the patient picked
+    const sent = await waitFor('Issued SENT', async () => (await relayRows(enc)).find((r: any) => r.type === 'PrescriptionIssued' && r.status === 'SENT'), 40_000);
+    expect(sent).toMatchObject({ targetKey: REG, held: true }); // a patient-chosen hand-off keeps its (encrypted) payload so it can still be moved
+    const mid = await kiorex(login.accessToken, 'GET', `/me/prescriptions/${rec}/pharmacy`);
+    expect(mid.body).toMatchObject({ chosen: { partnerId: REG, handoff: 'DELIVERED' }, canChange: true, changeBlocked: null });
+    // the same choice again changes nothing
+    expect((await kiorex(login.accessToken, 'PUT', `/me/prescriptions/${rec}/pharmacy`, { partnerId: REG, pharmacyId: target.id, acknowledgedShare: true })).body).toMatchObject({ unchanged: true });
+    // the pharmacy dispenses part of it: the real pharmacy now answers "dispensed" to Kiorex and the choice is locked
+    await validate(rx.id);
+    const dr = await draft(rx.id); expect(dr.status, JSON.stringify(dr.body)).toBe(201);
+    const so = await pharmacy(pharmacist, 'POST', `/dispensings/${dr.body.id}/signoff`, {}); expect(so.status, JSON.stringify(so.body)).toBe(201);
+    const done = await pharmacy(owner, 'POST', `/dispensings/${dr.body.id}/complete`, { idempotencyKey: `rxr-${tag}-${Date.now()}`, payments: [{ method: 'CASH', amount: '1000.00' }] });
+    expect(done.status, JSON.stringify(done.body)).toBe(201);
+    const locked = await kiorex(login.accessToken, 'GET', `/me/prescriptions/${rec}/pharmacy`);
+    expect(locked.body).toMatchObject({ canChange: false, changeBlocked: 'RX_ALREADY_DISPENSED' });
   });
 
   it('what is stored at Kiorex holds ids and codes only: no drug lines, patient name or consent token in the receipt or the relay columns', async () => {

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Throw-away PRIVATE stack for 58-erx-relay.e2e.ts (eRx relay, 30 Nov 2026): the REAL Kiorly Clinic (:3141), a Kiorex API (:4141) and the REAL Kiorly Pharmacy (:3191), each on its OWN database
 # cloned from the shared dev ones (kiorly_e2e_rxr, kiorex_e2e_rxr, kiorly_pharmacy_e2e_rxr; all synthetic dev data). Nothing here touches the shared stack's ports (3010, 4000, 3100, 4400), its outbox
-# workers, the founder's checkouts or any live data. Passport is NOT needed: staff sign in with the local password login, Kiorex events are signed webhooks, the relay needs no patient session.
+# workers, the founder's checkouts or any live data. Passport is needed ONLY by the patient-choice test (the dev IdP on :4400 signs the patient in; the test skips without it): staff sign in with the local password login and Kiorex events are signed webhooks.
 # The Kiorex relay polls every 500 ms (RX_RELAY_POLL_INTERVAL_MS) so retries show up in seconds. No push, no deploy; `drop` removes the clones.
 #   scripts/rx-relay-stack.sh up | down | drop | stop-pharmacy | start-pharmacy
 # Then: E2E_KIORLY_URL=http://localhost:3141 E2E_KIOREX_URL=http://localhost:4141 E2E_PHARMACY_URL=http://localhost:3191 E2E_DB_MAP="kiorly=kiorly_e2e_rxr,kiorex_platform=kiorex_e2e_rxr,kiorly_pharmacy=kiorly_pharmacy_e2e_rxr" E2E_RX_RELAY_STACK=1 npx vitest run test/58-erx-relay.e2e.ts
