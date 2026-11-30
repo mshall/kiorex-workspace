@@ -445,9 +445,9 @@ What exists: the Kiorly admin screen **Reference catalogues** (import, compariso
 
 | # | Item | Owner | Status | Blocked by |
 |---|---|---|---|---|
-| LG-PID-01 | Sign or amend ADR-097 (shared pure package, per-tenant registries, no auto-merge, passport-only cross-provider sharing). | F | Decide | |
-| LG-PID-02 | Create the GitHub repo `mshall/kiorex-patient-identity` (private) and push. | F | Open | founder OK |
-| LG-PID-03 | Secrets per environment: `PATIENT_REG_LINK_KEYS` (Clinic), `HEALTH_PASSPORT_KEYS` (platform), `RM_IDENTITY_KEY` (Radiology). Products refuse to boot in production without the first two. | A | Open | before the merge deploys |
+| LG-PID-01 | DONE 30 Nov 2026 (founder: proceed). Was: sign ADR-097 (shared pure package, per-tenant registries, no auto-merge, passport-only cross-provider sharing). | F | Decide | |
+| LG-PID-02 | DONE 30 Nov 2026: `mshall/kiorex-patient-identity` created PUBLIC (founder decision) with CI and tag v0.1.1. | A | Done | |
+| LG-PID-03 | **Secrets: partly DONE 30 Nov 2026 (founder asked the assistant to add them).** `PATIENT_REG_LINK_KEYS` added to the AWS secret `/kx/test/clinic` and `HEALTH_PASSPORT_KEYS` to `/kx/test/platform` (random 256-bit values, one key each; old bags backed up in git-ignored `_private/`, values never printed or committed). Not yet visible to the apps: the platform picks up the bag on its next deploy, and the Clinic needs the key listed in its env wiring (`emit-clinic-config.mjs`, being added) and a deploy. Still to create: pilot and production values (ask first, never carry test values), and `RM_IDENTITY_KEY` for Radiology (not deployed anywhere yet). Both products are being changed so a missing key disables the feature instead of stopping boot. | A | Partly done | deploy go-ahead |
 | LG-PID-04 | Counsel (PDPL Law 151/2020): processing the national ID, health data, hosting and cross-border transfer, no retention of ID images by default, the self-registration consent notice text (placeholder), grant lifetime and fields released by the Passport, full-NID release (`HEALTH_PASSPORT_ALLOW_FULL_NID`, default off). Not claimed compliant. | C | Open | |
 | LG-PID-05 | OCR engine choice: benchmark self-hosted PaddleOCR vs Tesseract on **synthetic** Egyptian ID images; host in Egypt (Huawei). Until then the OCR step is a mock and the text-to-draft step is real. | Dev, A | Open | synthetic image set |
 | LG-PID-06 | Egyptian Arabic speech-to-text model (Whisper variant) self-hosted; until then the transcript step is the stub. | Dev, A | Open | hosting |

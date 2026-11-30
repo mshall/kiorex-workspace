@@ -1,6 +1,6 @@
 # ADR-097: Patient identity engine as a shared pure package, per-product registries
 
-**Status: Proposed (30 Nov 2026).** Needs the founder's signature.
+**Status: Accepted (30 Nov 2026, founder instruction: "Proceed with ADR").** Repo `mshall/kiorex-patient-identity` is PUBLIC (founder decision, to use unlimited GitHub Actions); it holds no secrets and only synthetic test data.
 
 ## Context
 

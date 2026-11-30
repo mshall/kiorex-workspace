@@ -505,3 +505,8 @@ Frontend work on top of section 34. **Nothing deployed.** Commits: Clinic `kiore
   - Real OCR and speech engines. A self-hosted PaddleOCR vs Tesseract benchmark on synthetic ID images, and Whisper hosting on Huawei Egypt, are NEEDS_HUMAN PG-14/PG-15.
   - Insurance eligibility adapters.
   - Bulk-migration UI on top of the planner (the Clinic import keeps its own validator).
+
+### 39b. Identity branches MERGED (30 Nov 2026, founder: "Yes merge them", ADR-097 Accepted)
+- Merged and pushed, all `[skip ci]`, nothing deployed: Clinic `kiorex` (`74868cd4`) and `main` (`bd406c8e`), Pharmacy `main` `3c11bba`, Lab `main` `5df31b8`, Radiology `main` `3ab7958`, Platform `main` `f28024c`. Engine repo is PUBLIC: https://github.com/mshall/kiorex-patient-identity (CI, tag v0.1.1). Founder decision: public to use unlimited Actions; it holds no secrets or real data.
+- Secrets added to kx-test bags (see LG-PID-03). A Clinic `main` deploy now would START but the self-registration key is not wired until the env wiring change lands (agent stream "safe boot").
+- In flight (30 Nov, later entries below when finished): contracts 1.21.0 (events and flags), Clinic kiosk/passport scan/offline/emergency, Clinic WhatsApp invites/analytics/import upgrade/guardian scopes, passport scan in Pharmacy/Lab/Radiology + platform radiology credential, OCR and speech evaluation (`kiorex-identity-ml-eval`, synthetic data only).

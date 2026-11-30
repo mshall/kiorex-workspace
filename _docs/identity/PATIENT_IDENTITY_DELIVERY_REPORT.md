@@ -1,6 +1,6 @@
 # Patient identity and onboarding: delivery report (30 Nov 2026, first iteration)
 
-Only what was built and tested is reported. Nothing has been merged, pushed or deployed. The audit is in `PATIENT_IDENTITY_GAP_ASSESSMENT.md`, and the decision is ADR-097 (Proposed).
+Only what was built and tested is reported. Nothing has been merged, pushed or deployed. The audit is in `PATIENT_IDENTITY_GAP_ASSESSMENT.md`, and the decision is ADR-097 (Accepted).
 
 ## 1. What was built
 
