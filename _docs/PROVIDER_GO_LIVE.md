@@ -53,3 +53,6 @@ Appointment confirmation/reminder/waitlist offer (platform), OTP (Passport), rec
 * `AI_DAILY_TOKEN_BUDGET` is counted per API instance; use a shared counter before scaling out.
 * Push has no HTTP provider in the clinic and platform repos (stays mock).
 * Never run against a real vendor yet; first live test belongs in the pre-launch pass (`_docs/FOUNDER_DECISIONS.md`).
+
+## Channel configuration layer (CHANNEL-CFG, 30 Nov 2026)
+New providers: Stripe (test mode), Kiorex Pay (neutral gateway), SMTP. New per-environment document with secret references (AWS Secrets Manager and Huawei CSMS), sandbox test mode with allow-list, retry plus dead-letter ledger, go-live checklist per provider, ops page `/channels-config`. Design, diagrams and the exact values the founder supplies per provider: `kiorex-platform/Docs/CHANNEL_CONFIGURATION.md`. Still never run against a live vendor.

@@ -94,3 +94,27 @@ Order: sponsored discount, then corporate benefit (a cover share of what is stil
 - *Gate.* In REAL mode (`PAYMENT_MODE=real`) a collection mode or a payout / settlement route runs only when the market's counsel record is APPROVED or APPROVED_WITH_CONDITIONS and lists it. Default NOT_REVIEWED: blocked (`COUNSEL_BLOCKED` on the run, deposits held back with reason on the payout run). Mock is always allowed. A real payout route needs this record in addition to the vendor go-live items (`LG-INT-PAY-3..7`). **A human records the sign-off after counsel's review; nobody sets it APPROVED on counsel's behalf and the code ships no sign-off.**
 - *Disclosure.* Texts are typed by the super admin or counsel; empty = "wording not set". The override reason is shown to the organisation only when `showOverrideReason` is true.
 - *Cash visits and settlement (founder direction, business policy, not legal clearance).* Kiorex pays providers in Egypt by bank transfer to the provider bank account only and never holds or pays out cash. Commission on cash-paid visits is accrued (claim `tender` CASH), visible to both sides and netted in the next settlement or invoiced. The settlement statement shows online collections, cash-visit commission accrued and netted, deductions (commission, refunds, chargebacks; fees apply to Pharmacy and Lab only), net payable, payout bank reference and reconciliation status (matched, unmatched, disputed).
+
+## Stripe (test mode) and Kiorex Pay: added providers (CHANNEL-CFG, 30 Nov 2026)
+
+Configuration of every provider (document, secret references, sandbox and live) is in [CHANNEL_CONFIGURATION.md](CHANNEL_CONFIGURATION.md).
+
+### Stripe {#stripe}
+A TEST-MODE provider for rehearsals (and for a non-EGP market only if the founder decides so). `PAYMENT_ENABLED_PSPS=stripe`, `PAYMENT_ENVIRONMENT=sandbox`, `STRIPE_SECRET_KEY` (`sk_test_` or `rk_test_`), `STRIPE_WEBHOOK_SECRET` (`whsec_`). A live key is refused at boot and by the key-mode guard unless `STRIPE_ALLOW_LIVE=true` is set on purpose. Register the callback `/api/v1/pay/webhooks/stripe` in the Stripe Dashboard in test mode (events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `payment_intent.amount_capturable_updated`, `payment_intent.payment_failed`, `payment_intent.canceled`, `charge.refunded`, `refund.failed`, `charge.dispute.created`, `charge.dispute.closed`). First sandbox payment: use Stripe's test card `4242 4242 4242 4242`; confirm the payment becomes CAPTURED, refund it, and check reconciliation (the event-to-payment mapping relies on the signed `client_reference_id`).
+
+```mermaid
+sequenceDiagram
+  participant K as Kiorex Pay
+  participant S as Stripe (test)
+  participant P as Patient browser
+  K->>S: POST /v1/checkout/sessions (Idempotency-Key checkout:id)
+  S-->>K: session id + hosted URL
+  K-->>P: redirect to the hosted page (card never touches Kiorex)
+  P->>S: pays
+  S->>K: webhook checkout.session.completed (Stripe-Signature t,v1)
+  K->>K: verify HMAC + 300 s window, dedupe event id, amount and currency check
+  K->>S: refund later: POST /v1/refunds (Idempotency-Key refund:id)
+```
+
+### Kiorex Pay gateway {#kiorex-pay}
+The reference implementation of the neutral gateway contract (`payment.mapping.ts`): `KIOREXPAY_API_URL`, `KIOREXPAY_API_KEY`, `KIOREXPAY_WEBHOOK_SECRET` (16+ characters), webhook `/api/v1/pay/webhooks/kiorex_pay` signed with `X-Webhook-Timestamp` + `X-Webhook-Signature`. Funds-flow and licensing questions stay with counsel.

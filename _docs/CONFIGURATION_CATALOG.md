@@ -324,3 +324,22 @@ Defaults are exactly the values of `config/idp.json` `passwordless.otp` (5 per p
 | `REFERENCE_SYNC_INTERVAL_MS` | Pharmacy and Lab API env | how often the product pulls (the on-demand "Update now" is spaced one minute apart) | 900000 (15 minutes) |
 | `CATALOGUE_HIDE_LEGACY_SEED` | Pharmacy API env | `true` hides the synthetic seed rows (`origin LEGACY_SEED`, shown as DEMO) from the catalogue search | unset |
 | Supplier file import | Pharmacy code | at most 5,000 rows per file, own items only | fixed |
+
+## Channel configuration layer (CHANNEL-CFG, 30 Nov 2026)
+
+Per-environment configuration of payments, WhatsApp messages, the WhatsApp assistant, e-mail and SMS: one JSON document per environment (`env/channels/<env>.json`, loaded from `CHANNEL_CONFIG_FILE` or `CHANNEL_CONFIG_JSON`), validated at boot and fail closed, secrets only as references. Full design, diagrams, provider matrix and the founder-values tables: [CHANNEL_CONFIGURATION.md](CHANNEL_CONFIGURATION.md).
+
+| Setting | Where | Values | Notes |
+|---|---|---|---|
+| `channels.<channel>.mode` | the environment document (file in the image / mounted) | `simulated`, `sandbox`, `live` | dev, test, staging: simulated or sandbox; prod: simulated (warning) or live; Stripe has no live. Env policy refuses the rest at boot |
+| `channels.<channel>.order` | document | provider ids (payments: ordered list; others: exactly one primary) | failover providers of messaging stay in `MESSAGING_CHANNELS` (maker-checker) |
+| `channels.<channel>.providers.<id>.<field>` | document | plain settings and secret references | catalogue in `src/channel-config/provider-catalog.ts`; unknown fields, inline secrets and malformed references are refused |
+| `CHANNEL_CONFIG_FILE`, `CHANNEL_CONFIG_JSON`, `CHANNEL_ENV` | deployment | path / JSON / `dev|test|staging|prod` | `CHANNEL_ENV` defaults from `NODE_ENV`; the document must match it |
+| `AWS_REGION`, `HUAWEI_CSMS_PROJECT_ID`, `HUAWEI_REGION`, `HUAWEI_IAM_TOKEN(_FILE)` | deployment | secret-store selection | `aws-sm:` and `huawei-csms:` references need their backend |
+| `<KIND>_TEST_MODE`, `<KIND>_TEST_ALLOWLIST` | derived from `sandbox` (or set by hand) | `true`, comma list | messaging real adapters send only to the allow-list; re-read every send |
+| `DELIVERY_MAX_ATTEMPTS`, `DELIVERY_RETRY_BASE_MS`, `DELIVERY_RETRY_MAX_MS` | deployment | 5, 60000, 21600000 | retry budget before a message becomes a dead letter |
+| `EMAIL_PROVIDER=smtp` + `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_CLIENT_NAME` | deployment (secrets by reference) | starttls (587), tls (465), none (loopback only) | new provider; no delivery webhooks |
+| `PAYMENT_ENABLED_PSPS` now accepts `stripe`, `kiorex_pay` | deployment | | `STRIPE_SECRET_KEY` (sk_test_ only), `STRIPE_WEBHOOK_SECRET`, `STRIPE_ALLOW_LIVE`; `KIOREXPAY_API_URL`, `KIOREXPAY_API_KEY`, `KIOREXPAY_WEBHOOK_SECRET` |
+| `WHATSAPP_WABA_ID` | deployment | numeric | fallback for `channels.WHATSAPP.wabaId`; the maker-checker value wins |
+
+Ops screen: `/channels-config` (status, secret presence, checklist, safe test, dead letters).
