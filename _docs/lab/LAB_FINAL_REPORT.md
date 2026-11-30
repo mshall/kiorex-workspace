@@ -20,17 +20,17 @@ Status: built, tested and pushed. Nothing deployed, no tofu, no secrets, no paid
 | Kiorex diagnostics Playwright patient flows | 12/12 on three consecutive runs, no product bug found | session report |
 | Gateway | 172/172 | re-run by me, 30 Nov |
 | Cross-product e2e | 8/8 | session report |
-| Kiorex API integration | 1632 pass, 1 fail, 1 skipped (133 of 135 suites pass) | run by me, 30 Nov |
+| Kiorex API integration | 1632 pass, 1 fail, 1 skipped on the full run; the one failure was then fixed upstream and `records.int.spec.ts` passes 12/12 | run by me, 30 Nov |
 | Clinic web unit | 245 pass | private mirror |
 | Clinic API unit | 1649: 1647 pass, 2 skipped | private mirror |
 | Clinic API integration | 708: 707 pass, 1 skipped | private mirror |
 | Clinic money-coverage / golden Playwright | 273 / 3 pass | private mirror |
 
-The one Kiorex failure is `test/records.int.spec.ts` (RC-02): the public Rx verify response now carries `trustLevel: "L1"` and the test expects the old shape. This comes from the eRx stream, not the lab work; the eRx owner should update the test or the response.
+The one Kiorex failure (`test/records.int.spec.ts` RC-02, the eRx `trustLevel: "L1"` field) was an eRx-stream test expectation, already updated upstream; the spec now passes 12/12. The rest of the suite was not re-run after that fix.
 
 ## Known gaps and open items
 - Added after the first report: Lab web screens for FHIR export (`/fhir-export`), central procurement (`/procurement`) and branch accounting (`/chain-accounting`); Kiorex Playwright patient flows (12 tests).
 - Changes made outside lab scope: Clinic demo seed uses calendar months; `dental` module registered in `module-contexts.ts` to fix a boundary test.
 - Hardware status is SIMULATED or FIXTURE_TESTED only. Needs founder or vendor: real analyzers, PSP, WhatsApp, LOINC data, legal-signature provider, counsel, pathologist and regulator review.
-- Dr Ahmed gate rollout: OFF, then WARN, then ENFORCE as separate explicit steps.
+- Dr Ahmed gate rollout: OFF, then WARN, then ENFORCE as separate explicit steps, performed by the platform admin; see `LAB_DR_AHMED_GATE_ROLLOUT.md`. Not yet applied.
 - Egypt launch will be on Huawei; infra kept cloud-agnostic.
