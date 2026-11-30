@@ -86,7 +86,7 @@ test("flag drift: every catalogue flag of a product is in its manifest, template
 
 /** Contract events whose producer does not emit them under that name yet (gap G-07, ADR-096). Fix the producer, then delete the entry. */
 const KNOWN_EVENT_GAPS: Record<string, Record<string, string>> = {
-  radiology: { RadiologyCriticalFindingEscalated: "engine emits CriticalFindingEscalated; outbox relay to the contract name not built" },
+  // G-07 (Radiology critical-finding name) fixed 30 Nov 2026: the engine now emits RadiologyCriticalFindingEscalated with escalatedAt.
 };
 
 test("event drift: every integration event a vertical produces in kiorex-contracts is declared in its manifest", { skip }, () => {

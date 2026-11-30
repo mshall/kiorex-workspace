@@ -362,10 +362,10 @@
     ],
     "events": [
       "CriticalFindingAcknowledged@1.0.0",
-      "CriticalFindingEscalated@1.0.0",
       "ImagingQualityCheckCompleted@1.0.0",
       "ImagingStudyReceived@1.0.0",
       "RadiologyAppointmentBooked@1.0.0",
+      "RadiologyCriticalFindingEscalated@1.0.0",
       "RadiologyExaminationCompleted@1.0.0",
       "RadiologyExaminationStarted@1.0.0",
       "RadiologyPatientCheckedIn@1.0.0",

@@ -33,6 +33,8 @@ jobs:
             git clone --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r" || echo "::warning::could not clone $r"
           done
           git clone --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/clinics-management.git" clinics-management
+          # the contract compatibility gate compares HEAD with the previous release tag, so contracts needs its tags
+          git -C kiorex-contracts fetch --quiet --tags --unshallow || git -C kiorex-contracts fetch --quiet --tags
       - uses: actions/setup-node@v7
         with: { node-version: 26 }
       - name: link the Radiology workspace packages (no install scripts)

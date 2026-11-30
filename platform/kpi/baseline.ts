@@ -33,7 +33,9 @@ const REPOS = ["clinics-management", "kiorly-pharmacy", "kiorly-lab", "kiorex-pl
 const caps = PHASE0_MANIFESTS.map((m) => ({ id: m.id, status: m.status, capabilities: m.capabilities.length, of: CAPABILITY_IDS.length, pct: Math.round((100 * m.capabilities.length) / CAPABILITY_IDS.length), conformanceChecks: runConformance(m).checks, permissions: m.permissions.length, flags: m.featureFlags.length, events: m.events.length }));
 
 const dup = Object.entries(FAMILIES).map(([family, re]) => {
-  const hits = REPOS.flatMap((r) => files(join(WORKSPACE, r, "apps", "api", "src")).filter((f) => re.test(f)).map((f) => ({ repo: r, file: relative(WORKSPACE, f), loc: loc(f), hash: norm(f) })));
+  /** A file that only re-exports a shared package is reuse, not an implementation (for example Lab and Pharmacy after G-01). */
+  const reexportOnly = (f: string) => readFileSync(f, "utf8").split("\n").filter((l) => l.trim() && !/^\s*(\/\/|\*|\/\*)/.test(l)).every((l) => /^export \* from ["']@kiorex\//.test(l.trim()));
+  const hits = REPOS.flatMap((r) => files(join(WORKSPACE, r, "apps", "api", "src")).filter((f) => re.test(f) && !reexportOnly(f)).map((f) => ({ repo: r, file: relative(WORKSPACE, f), loc: loc(f), hash: norm(f) })));
   const repos = [...new Set(hits.map((h) => h.repo))];
   const identical = Object.values(hits.reduce<Record<string, string[]>>((a, h) => ((a[h.hash] ??= []).push(h.file), a), {})).filter((g) => g.length > 1);
   return { family, implementations: repos.length, repos, loc: hits.reduce((s, h) => s + h.loc, 0), identicalFileGroups: identical, files: hits.map((h) => `${h.file} (${h.loc})`) };

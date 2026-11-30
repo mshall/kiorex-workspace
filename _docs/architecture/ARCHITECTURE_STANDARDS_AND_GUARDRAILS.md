@@ -18,7 +18,7 @@ Run every workspace check with `cd kiorex-v2/platform && npm test` (about 2 s, n
 | R8 | Payment state never gates clinical state | Domain tests (`canStartExamination`) |
 | R9 | No PHI in events, logs or analytics | Event builder rejects PHI keys; fitness test on contracts |
 | R10 | No tax-authority integration (ADR-011) | `fitness.test.ts` scans every product's runtime source; existing per-repo `no-tax-authority` tests |
-| R11 | Contracts are additive; breaking a published contract needs a founder decision | `kiorex-contracts` tests; `fitness.test.ts` keeps every product on contracts major 1. An OpenAPI breaking-change diff gate is not built (A-P0-3b) |
+| R11 | Contracts are additive; breaking a published contract needs a founder decision | `kiorex-contracts` tests; `fitness.test.ts` keeps every product on contracts major 1. `platform/test/contracts-compat.test.ts` fails on any breaking change against the previous release tag |
 | R12 | Never claim device, clinical or regulatory validation not evidenced; manifests cannot set HARDWARE_VALIDATED | Validator |
 | R13 | Logical layers are not services; extract by the criteria in ADR-074 only | ADR review |
 | R14 | Exceptions to any rule need an ADR | `fitness.test.ts`: ADR numbers unique; known violations are listed by gap id in the tests, so a new one fails. An automatic "significant change without an ADR" check is not built |

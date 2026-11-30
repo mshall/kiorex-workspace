@@ -95,8 +95,8 @@ flowchart LR
 | No relative import escapes a product repo | `fitness.test.ts` | DONE, mutation-checked |
 | No product names another product's database | `fitness.test.ts` | DONE, mutation-checked |
 | `@aws-sdk` only in `src/platform/adapters` | `fitness.test.ts` | DONE, mutation-checked |
-| No import cycles inside packages | radiology `architecture.test.ts` | PARTIAL: KVF packages only. Product-internal cycles are not yet checked |
-| Breaking API or event changes | `kiorex-contracts` tests; majors pinned at 1 (`fitness.test.ts`) | PARTIAL: no OpenAPI diff gate (PLANNED, A-P0-3b) |
+| No import cycles | radiology `architecture.test.ts` (KVF packages: zero); `fitness.test.ts` ratchet per product | DONE as a ratchet (mutation-checked). Baseline files in cycles: Clinic 4, Kiorex platform 69 (one tangled cluster), Passport 2, Lab 0, Pharmacy 0. A count may go down, never up |
+| Breaking API or event changes | `platform/test/contracts-compat.test.ts` compares HEAD with the previous release tag (removed path, method, operationId, schema, property, enum value or event; type change; newly required). Plus per-release `kiorex-contracts` tests; majors pinned at 1 | DONE. 1.18.0 to 1.20.0 is additive |
 
 ## 6. Organisation hierarchy and operating modes
 There are two independent dimensions, resolved by one function, `resolveOperatingMode`:
@@ -129,7 +129,7 @@ flowchart TB
 | Lab order, specimen, result | Lab | Clinic: order reference plus released result share |
 | Imaging exam and report | Radiology | Clinic: referral reference |
 | Dental chart and treatment plan | Dental | Not published yet |
-| Payment, ledger, settlement | Kiorex Pay | Products: payment references. G-01 duplication must be removed |
+| Payment, ledger, settlement | Kiorex Pay; PSP vendor formats in `@kiorex/pay-contract/psp-vendors` (0.2.0) | Products: payment references. Lab and Pharmacy consume the shared vendor formats (G-01 step 1 done); Clinic and Kiorex still have their own |
 | Person identity | Kiorex Passport and `kiorex-patient-identity` | Product registries keep their own records, matched by opaque key |
 
 - Events carry ids, hashes and closed codes, never PHI. Checked for Radiology events (fitness) and for contracts (contract tests).
@@ -164,7 +164,7 @@ It lives inside `kiorly-radiology`, and extracting it to its own repo is PLANNED
 |---|---|
 | Verticals with a validated manifest | 5 of 5 Phase 0 verticals in the registry (Clinic, Pharmacy, Lab, Radiology, Dental), plus the reference vertical; each passes 67 conformance checks |
 | Capabilities consumed (of 30) | Clinic 23, Pharmacy 17, Lab 22, Radiology 25, Dental 29 |
-| Shared capabilities implemented more than once | PSP vendor adapters in 4 repos (329 lines; Lab and Pharmacy byte-identical) |
+| Shared capabilities implemented more than once | PSP vendor adapters: was 4 repos (329 lines), now 2 (Clinic, Kiorex platform; 197 lines) after G-01 step 1 |
 | | Flag client in 3 repos (719 lines) |
 | | Outbox in 4 repos (543 lines) |
 | | Audit in 3 repos (379 lines) |
@@ -189,10 +189,10 @@ It lives inside `kiorly-radiology`, and extracting it to its own repo is PLANNED
 - No renaming of working engines.
 
 **Real problems, in priority order:**
-1. **G-01 payment-provider duplication.** This is the brief's "duplicate payment processing" and carries a security risk: four HMAC verifiers to keep correct. Next step: a no-behaviour-change extraction into one Pay-owned package.
+1. **G-01 payment-provider duplication.** Step 1 is done: Lab and Pharmacy now use `@kiorex/pay-contract/psp-vendors` 0.2.0, with tests unchanged (412 and 340 green). Step 2 is open: Clinic and the Kiorex platform still have their own differently shaped adapters, which need adapter work. Both products are deployed. The messaging vendor copies (WhatsApp, SES, Twilio, push and the AWS signer, byte-identical in Lab and Pharmacy) belong to the Notification engine, as G-01b.
 2. **G-02 plumbing copies.** Each fix has to be made 3 or 4 times. Extract one package at a time.
 3. **KVF lives inside the Radiology repo.** Two verticals (Radiology and Dental) and the workspace registry now depend on it, so extract it to its own repo and package once Dental's 1.2 work settles.
-4. **No OpenAPI breaking-change diff gate** and no product-internal cycle check. Add both to `fitness.test.ts`.
+4. **Contract diff gate and cycle check: done** (A-P0-3b). The Kiorex platform's 69-file import cluster is the largest coupling hotspot, so break it before extracting any module from that monolith.
 5. **Single points of failure:** the Kiorex control plane is already fail-static (cached snapshot). There is a single host per environment in kx-test by design (cost), with no HA until kx-pro.
 6. **Developer experience:** the registry, conformance and fitness checks run in about 2 s with no dependencies. Keep them that fast.
 
@@ -215,6 +215,7 @@ It lives inside `kiorly-radiology`, and extracting it to its own repo is PLANNED
   - shared app shell and dynamic navigation (A-P1-5);
   - KVF extracted to its own repo.
 - **BLOCKED:**
-  - Google Drive publication of these documents (no verified Drive write from this session);
+  - CI: the `WORKSPACE_READ_TOKEN` secret cannot read `kiorly-radiology`, `kiorex-patient-identity` or `kiorex-erx-core`. The founder must add them to the fine-grained token; until then `architecture.yml` fails at checkout;
+  - Editing the existing KX PDFs in Drive: no Docs editor connector, and PDFs are not editable. These documents are published as new Google Docs in `03 — Technical Documents/Kiorly Platform Architecture (three layers, 30 Nov 2026)`;
   - infrastructure apply;
   - clinical and regulatory validation.

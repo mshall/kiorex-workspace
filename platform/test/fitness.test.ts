@@ -164,3 +164,42 @@ test("R11: products pin @kiorex/contracts at major 1 (additive contract policy)"
     }
   }
 });
+
+/**
+ * Import cycles inside each product's runtime code (ADR-096 A-P0-3b): a ratchet, because the first measurement (30 Nov 2026)
+ * found existing cycles. The count of files inside cycles may go down, never up. Lower the number when you break a cycle.
+ * Type-only imports are ignored (they vanish at runtime).
+ */
+const CYCLE_RATCHET: Record<string, number> = { "clinics-management": 4, "kiorex-platform": 69, "kiorex-account": 2, "kiorly-lab": 0, "kiorly-pharmacy": 0 };
+function filesInCycles(repo: string): number {
+  const files = sourcesOf(repo).filter((f) => /\.tsx?$/.test(f)); const set = new Set(files); const g = new Map<string, string[]>();
+  const res = (from: string, i: string) => { const b = resolve(dirname(from), i); for (const c of [b, `${b}.ts`, `${b}.tsx`, join(b, "index.ts"), join(b, "index.tsx")]) if (set.has(c)) return c; return null; };
+  for (const f of files) { const s = readFileSync(f, "utf8").replace(/^\s*import\s+type\s[^;]+;/gm, ""); g.set(f, [...s.matchAll(/(?:from|import)\s+["'](\.[^"']+)["']/g)].map((m) => res(f, m[1] as string)).filter((x): x is string => x !== null)); }
+  let i = 0; let inCycle = 0; const st: string[] = []; const on = new Set<string>(); const ix = new Map<string, number>(); const lo = new Map<string, number>();
+  // iterative Tarjan (recursion overflows on large repos)
+  for (const root of files) {
+    if (ix.has(root)) continue;
+    const work: Array<[string, number]> = [[root, 0]];
+    while (work.length) {
+      const top = work[work.length - 1] as [string, number]; const [v, k] = top;
+      if (k === 0) { ix.set(v, i); lo.set(v, i); i++; st.push(v); on.add(v); }
+      const next = (g.get(v) ?? [])[k];
+      if (next !== undefined) {
+        top[1] = k + 1;
+        if (!ix.has(next)) work.push([next, 0]); else if (on.has(next)) lo.set(v, Math.min(lo.get(v) as number, ix.get(next) as number));
+        continue;
+      }
+      work.pop();
+      if (work.length) { const p = (work[work.length - 1] as [string, number])[0]; lo.set(p, Math.min(lo.get(p) as number, lo.get(v) as number)); }
+      if (lo.get(v) === ix.get(v)) { let n = 0; let w: string; do { w = st.pop() as string; on.delete(w); n++; } while (w !== v); if (n > 1) inCycle += n; }
+    }
+  }
+  return inCycle;
+}
+test("import cycles inside each product do not grow (ratchet)", { skip }, () => {
+  for (const repo of present.filter((r) => r in CYCLE_RATCHET)) {
+    const n = filesInCycles(repo); const max = CYCLE_RATCHET[repo] as number;
+    assert.ok(n <= max, `${repo}: ${n} files in import cycles, ratchet is ${max}: break the new cycle`);
+    if (n < max) console.log(`# ${repo}: ${n} files in cycles, below the ratchet ${max}: lower CYCLE_RATCHET`);
+  }
+});
