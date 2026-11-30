@@ -51,7 +51,7 @@ Dependencies use item ids. "Repo owner" is the single agent that may edit those 
 | Id | Item | Rows | Repo owner | Size | Depends |
 |---|---|---|---|---|---|
 | P1-1 | ADR "eRx domain, trust levels, registry" (Proposed) and spec freeze of `ErxDocument` v1 fields, states, token | E-01, E-02, E-32 | workspace `_docs/adr` | M | founder D-1..D-5 |
-| P1-2 | **[PARTLY DONE 30 Nov 2026: `@kiorex/erx-core` 0.1.0 built (local repo `kiorex-erx-core`, 33 tests): canonical JSON, digest, kxrx2 token, QR payload, lifecycle machine, validity and balance rules, controlled-drug rules, ES256 JWS and RxSigner; consumed by platform and Clinic with no behaviour change; Pharmacy not yet; the `ErxDocument` type and FHIR are not built; repo home D-12 open; not deployed]** `@kiorex/erx-core` v0: canonical JSON, hash, JWS envelope, compact QR payload, lifecycle machine, balance math, golden vectors | E-01, E-16 | new package (owner: erx-core agent) | L | P1-1 |
+| P1-2 | **[PARTLY DONE 30 Nov 2026: `@kiorex/erx-core` 0.1.0 built (local repo `kiorex-erx-core`, 33 tests): canonical JSON, digest, kxrx2 token, QR payload, lifecycle machine, validity and balance rules, controlled-drug rules, ES256 JWS and RxSigner; consumed by platform and Clinic with no behaviour change; Pharmacy not yet; the `ErxDocument` type and FHIR are not built; repo `mshall/kiorex-erx-core` (D-12 decided), 0.2.0 adds the 14 day default, `resolveValidityDays` and the trust policy (`trust.ts`, 39 tests), consumed by Clinic, Platform and Pharmacy; the `ErxDocument` type and FHIR are not built; not deployed]** `@kiorex/erx-core` v0: canonical JSON, hash, JWS envelope, compact QR payload, lifecycle machine, balance math, golden vectors | E-01, E-16 | new package (owner: erx-core agent) | L | P1-1 |
 | P1-3 | **[PARTLY DONE 30 Nov 2026: contracts 1.16.0 tag v1.16.0 adds `PrescriptionCancelled` and `PrescriptionSuperseded` (additive), vendored in platform and pharmacy; `ErxDocument`, registry events and the registry/verify OpenAPI wait for P1-1 and D-1..D-5; no emitter or consumer yet]** Contracts 1.16.0 (1.15.0 was used by P0-5): `ErxDocument` schema, events `RxIssued` (v2 of PrescriptionIssued, additive), `RxStatusChanged`, `RxClaimed`, `RxDispensed`, `RxClaimReleased`, OpenAPI for registry and verify | E-45 | kiorex-contracts | M | P1-1 |
 | P1-4 | Clinic: `Prescription` aggregate with immutable versions, created at sign; amend creates a new version and supersedes; backfill of existing signed encounters (hash only, trust level L1 "legacy") | E-02, E-17, E-80 | clinics-management | L | P1-2 |
 | P1-5 | **[FIRST STEP DONE 30 Nov 2026: `RxSigner` interface, `LocalDevSigner`, `AwsKmsSigner` (injected client) and the `ERX_SIGNER` flag (default off) in erx-core and `clinical/rx-signer.ts`; ADR-066 Proposed; NOT done: signature storage, JWKS endpoint, call from sign-off, Huawei signer; no key created]** Clinic: `RxSigner` adapter (interface), implementations `local-dev` (file key), `aws-kms`, `huawei-kms`; per-market key policy; JWKS endpoint | E-18, E-21, E-73 | clinics-management (adapter) | L | P1-2 |
@@ -159,10 +159,10 @@ The 29.12 list was not in my brief. These tests follow the rules in the scope me
 ## 5. Founder decisions only the founder can make
 
 ERx:
-- D-1 Trust model: which minimum trust level per market and drug class (L1 only for launch, L2 required, L3 for controlled and chronic), and the exact definition of the four levels in the spec.
+- **[DECIDED 30 Nov 2026: recommended default L2 for standard and chronic, controlled blocked, configurable per market and drug class by super admin and ops; enforcement flag off until signatures exist; see ADR-066]** D-1 Trust model: which minimum trust level per market and drug class (L1 only for launch, L2 required, L3 for controlled and chronic), and the exact definition of the four levels in the spec.
 - D-2 Whether to pursue L3 (practitioner-bound signature) and L4 (national or qualified signature) now, and with which regulator or trust-service provider in Egypt, KSA, UAE.
 - D-3 Policy when a practitioner becomes suspended or revoked: do already-issued Rx stay valid, become flagged, or are cancelled.
-- D-4 Prescription validity, refill rules and quantity rules per market (currently hardcoded 30 and 180 days, NEEDS_HUMAN); controlled-drug rules with counsel and CMO.
+- **[DECIDED 30 Nov 2026: default 14 days, configurable 1 to 90 by org admin, org ops, ops and super admin; Pharmacy no longer hardcodes 30; refill and quantity rules still open]** D-4 Prescription validity, refill rules and quantity rules per market (currently hardcoded 30 and 180 days, NEEDS_HUMAN); controlled-drug rules with counsel and CMO.
 - D-5 Whether an Rx may be dispensed in parts at several pharmacies (the registry then arbitrates balances) or only at one pharmacy per fill.
 - D-6 Offline dispensing allowed or not, and for which classes; how double dispense found afterwards is handled and who bears it.
 - D-7 Independent pharmacies on the verification network: free or paid, who may join (licence evidence), liability and data-processing terms (counsel and DPO).
@@ -170,7 +170,7 @@ ERx:
 - D-9 Approve the new host `verify.kiorex.com` (registry yaml, DNS, certificate are founder-owned) or keep `kiorex.com/rx/verify`.
 - D-10 AI-assisted prescribing disclosure and CMO sign-off.
 - D-11 FHIR: which profile and whether export is a launch need or later.
-- D-12 Repo home of `@kiorex/erx-core` (new repo, or inside `kiorex-contracts`).
+- **[DECIDED 30 Nov 2026: its own repo `mshall/kiorex-erx-core`, tag `v0.2.0`]** D-12 Repo home of `@kiorex/erx-core` (new repo, or inside `kiorex-contracts`).
 - D-13 Moving PrescriptionIssued to v2 in place (additive) or a new event name; deprecation window for old tokens already printed and sent.
 - D-17 Whether the registry may retain a hash-only fingerprint of dispensed Rx for regulators and how long (retention, counsel).
 - D-18 Egyptian regulatory position: whether any national e-prescription scheme or EDA rule applies to Kiorly as a software provider, and who obtains that opinion.
