@@ -52,3 +52,26 @@ What the new tests exercise and what they found: see `RAD_PACS_DRIVE_INTEGRATION
 
 Not run: any real vendor PACS, a real modality, real Google OAuth and Drive, other products' suites (no code of theirs changed).
 
+
+## Cross-product regression and end-to-end pass (30 Nov to 1 Dec 2026)
+Run locally on Node 24 with the local Postgres on 5433. Synthetic data only. No deploy, no tofu, no live data.
+
+| Suite | Result |
+|---|---|
+| Clinic mirror, main (07005486) and kiorex (+ seed fix f9a82859) | web 253/253, API unit 1720 pass + 2 skipped, integration 748 pass + 1 skipped, money 273/273, golden E2E green |
+| Pharmacy | unit 360, DB e2e 329 (incl. new expiry-day test), web 112; Playwright 145 default-run pass; catalogue, golden, staff specs pass on a clean DB; reference-list 11/11 with its own config |
+| Lab | API unit 434, DB e2e 385, web 162, gateway 172; Playwright 213 pass on a seeded DB; reference-tests 11/11, signin 31/31 with their own configs |
+| Kiorex platform | integration 1684 pass + 1 skipped (136 suites); web 454, ops 460, widget 13, mobile 352 |
+| Contracts | 505/505 |
+| Radiology (all packages incl. dental API) | 201/201 |
+| Cross-service e2e (private stack, cloned DBs, 60 files) | 558 pass, 0 fail, 55 skipped; 10-resilience 2/2 on the private stack |
+
+Findings and fixes
+- Pharmacy web expiry dashboard counted lots expiring today as expired (mobile and sweep did not). Fixed in kiorly-pharmacy 7c25348 with a regression test that fails without the fix.
+- e2e D5 (refund after release) asserted an absolute balance on a long-lived dev clinic; it now measures after the release. A historical 24 Nov dev booking (forfeited and also refunded, HELD -20000) remains in the dev ledger; the ledger is append-only and was not edited. Whether the underlying double debit is already fixed in the product has not been confirmed.
+- Pharmacy Playwright: the catalogue reset limit (3 per hour by design) is raised for the e2e API server only (a111d52).
+- Environment causes, not code: vendored @kiorex/patient-identity not installed and Prisma clients stale after pulling; shared dev DBs polluted by earlier runs; specs that need their own config, private DB or stack.
+
+Not run
+- Kiorex platform web Playwright (needs its own real stack on :3000), lab-orders, nurse and security stack variants.
+- Real equipment, PACS, clinical, regulatory validation (external).
