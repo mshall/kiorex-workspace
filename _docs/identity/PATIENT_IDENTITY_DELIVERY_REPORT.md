@@ -1,4 +1,4 @@
-# Patient identity and onboarding: delivery report (30 Nov 2026, first iteration)
+# Patient identity and onboarding: delivery report (30 Nov 2026, iteration 2: merged, Phase 1 built)
 
 Only what was built and tested is reported. Nothing has been merged, pushed or deployed. The audit is in `PATIENT_IDENTITY_GAP_ASSESSMENT.md`, and the decision is ADR-097 (Accepted).
 
@@ -68,3 +68,80 @@ The intake safety fix is the most valuable piece. It is small and can ship ahead
 ## 5. Costs
 
 There are no new paid dependencies. Self-hosted OCR and speech will need CPU, or GPU for Whisper, on Huawei Egypt; to be sized after the benchmark. Messaging stays on mock adapters.
+
+
+---
+## Update, iteration 2 (30 Nov 2026, later)
+
+**Merged and pushed, all `[skip ci]`, nothing deployed:** Clinic `kiorex` and `main` `80c9e86e`; Pharmacy `main` `306b050`; Lab `main` `9088cf6`; Radiology `main` `c9d408c`; Platform `main` (passport `9aaf3a0` included); Contracts `main` 1.21.0 `d5ced6e` (tag `v1.21.0`, not published); engine repo https://github.com/mshall/kiorex-patient-identity (PUBLIC, CI green) at 0.1.2.
+
+### Built since iteration 1
+| Area | Where | What |
+|---|---|---|
+| Passport scan, provider side | Clinic, Pharmacy, Lab, Radiology | Mock|real adapter, redeem, approval poll, confirm (create or link, never automatic), reference stored in its own column (not the existing external id). Platform accepts RADIOLOGY and Clinic partner auth; a missing `HEALTH_PASSPORT_KEYS` answers 503 instead of stopping boot. |
+| Kiosk | Clinic | Branch kiosk sessions, new patient, check-in and appointment lookup with two agreeing identifiers, passport scan, queue number, 60 s idle reset, never shows names or candidate counts. |
+| Offline drafts | Clinic web | AES-GCM encrypted drafts (24 h), idempotent sync, a possible match becomes "needs review", never auto-merged. |
+| Emergency registration | Clinic | Never blocks care; reconciliation list; link to a full record by staff. |
+| Invites (WhatsApp/SMS/email) | Clinic | Link only, no PHI in the message (checked three times), fallback chain, 2 reminders, tracking. Mock adapters. |
+| Analytics | Clinic | Aggregate-only endpoint and page; metric definitions in `Docs/PATIENT_ONBOARDING_METRICS.md`. |
+| Import upgrade | Clinic | AR/EN column mapping, engine dry run, review list for possible matches, chunked idempotent commit, rollback only for patients without clinical data. |
+| Guardians / caregivers | Clinic | Roles, scopes with expiry and revoke, booked-by recorded; shared phone never merges. |
+| Collector at dispensing | Pharmacy | Collector or delivery recipient recorded; controlled medicine needs the collector's ID. |
+| Scored duplicates | Lab | Registry duplicates ranked by the engine, with reasons and no values. |
+| Radiology Patients tab | Radiology | Lookup, register, passport scan; study-to-patient guards. |
+| Contracts 1.21.0 | contracts | 15 identity events, 9 flags. RADIOLOGY partner kind deliberately not added. |
+| Safe boot | Clinic, platform | A missing signing key disables the feature instead of stopping the service. |
+| OCR and speech evaluation | `kiorex-identity-ml-eval` (local repo) | See below. |
+
+### OCR and speech evaluation (synthetic data only; read `kiorex-identity-ml-eval/RESULTS.md` before quoting any number)
+- **Datasets:** 340 synthetic ID images, 120 insurance cards, 84 text-to-speech utterances (one Arabic voice, Modern Standard Arabic, so "Egyptian" is Egyptian wording read by that voice). Real cards and real speakers are not represented, so these numbers are an indication, not a launch claim.
+- **ID OCR:** PaddleOCR (Apache-2.0, 13 MB models, CPU) national id exact 87% front / 89% back; name 64%; address 33%; 25% of images contain at least one confidently wrong field (mostly name or address). Tesseract cannot read the Eastern-Arabic digits (0%). EasyOCR was slower and larger with lower accuracy (60-image subset). **Verdict: not good enough for unattended use; fine as a human-confirmed draft, with the national id validated structurally by the engine.**
+- **Speech (faster-whisper small, MIT):** phone 86%, age 82%, locality 44%, name 34.5%; 50% of utterances have at least one confidently wrong field. Names inside Arabic sentences are poor. Two openly available Egyptian fine-tunes produced identical transcripts on this synthetic audio, so no gain could be shown (and none claimed for real speakers).
+- **Selection:** ID and insurance OCR: PaddleOCR mobile detector + Arabic mobile recogniser (server detector as a bigger-instance option). Speech: faster-whisper small, medium as a config switch. One CPU-only 4 vCPU / 6 GB replica is enough; no GPU.
+- **Sidecar and adapter:** built and tested (8/8, no egress, nothing written to disk, logs hold no digits or Arabic text). Not yet connected to the Clinic: the Clinic's text-provider seam carries no image or audio payload, and the upload endpoints (size limits, content sniffing, malware scan) are not built.
+- **Engine finding fixed:** back-side expiry date was 0% because the recogniser drops "/" in dates; engine 0.1.2 reads a compact labelled 8-digit date only when exactly one reading is a real date.
+
+### Test evidence (iteration 2; agents' runs unless marked "re-run")
+| Suite | Result |
+|---|---|
+| Engine | 231 / 231 (re-run), CI green on GitHub, bench: 0 false merges |
+| Clinic merged tree | integration (identity + onboarding) 91 / 91 (re-run), web unit 275 / 275 (re-run), API unit 1,773 pass, 2 skipped, 1 fail (`cl02-rx-safety` needs a seeded database; re-run), typecheck clean, lint 0 errors (re-run), flags drift test against contracts 1.21.0 passes (re-run) |
+| Clinic phase 1A (agent) | Playwright 30 / 30 (kiosk, passport, offline, emergency) |
+| Clinic phase 1B (agent) | Playwright 7 of 8, one self-skipped (no appointment in seed), first-login timeouts under machine load |
+| Pharmacy | unit 360, e2e 328, web 112, Playwright axe 5 |
+| Lab | unit 434, e2e 384 of 385 (the same facility-delivery test also fails on base), web 142, Playwright axe 6 |
+| Radiology | 201 / 201, one-off axe run clean |
+| Platform | passport integration 26 / 26, related integration 126 / 126, unit 2,130 pass + 1 pre-existing `url-policy` failure |
+| Contracts | 505 / 505 |
+
+### Capability matrix, updated
+Key as before. Nothing is "Production-ready and verified": nothing is deployed, the real Kiorex passport client was never run against a live Kiorex, the new screens have had browser checks only on private stacks, and Arabic copy and consent text need human review.
+
+| Capability | Clinic | Pharmacy | Lab | Radiology | Kiorex |
+|---|---|---|---|---|---|
+| Shared engine, safe intake, match API | V | V | V | V | n/a |
+| Match panel in forms | V | V | V | V (new tab) | n/a |
+| NID format check (not government verified) | V | V | V | V | n/a |
+| Registration QR + reception review | X (secret now in bag; needs deploy) | n/a | n/a | n/a | n/a |
+| Passport issue / approve / revoke | n/a | n/a | n/a | n/a | X (secret in bag; needs deploy) |
+| Passport scan, provider side | V (mock) | V (mock) | V (mock) | V (mock) | V (routes) |
+| Kiosk | V | n/a | n/a | n/a | n/a |
+| WhatsApp / SMS / email invites | X (real providers: PG-16) | n/a | n/a | n/a | n/a |
+| Offline drafts | V | n/a | n/a | n/a | n/a |
+| Emergency / provisional | V | n/a | n/a | V (optional sex) | n/a |
+| Voice and ID/insurance text to draft | X (engines mocked; sidecar built, not wired) | n/a | n/a | n/a | n/a |
+| Insurance eligibility | B (no insurer agreement) | B | B | B | n/a |
+| Relationships / guardians / collectors | V | V (collector) | n/a | n/a | V (dependants) |
+| Bulk migration with review and rollback | V | n/a | n/a | n/a | n/a |
+| Analytics | V | n/a | n/a | n/a | n/a |
+| Identity events | X (contracts 1.21.0 released; the Clinic still writes audit entries, outbox wiring not done) | n/a | n/a | n/a | V |
+| Saudi / UAE adapters | scaffold | scaffold | scaffold | scaffold | scaffold |
+| Returning-patient "confirm your details" link | B (would disclose PHI to anyone with the link; NH-PID-10) | n/a | n/a | n/a | n/a |
+
+### Still open (honest list)
+1. Wire real OCR/speech: add upload endpoints (size limits, content sniffing, malware scan), pass the payload through the provider seam, run the sidecar on Huawei Egypt, benchmark on authorised real data.
+2. Clinic identity events through the outbox now that contracts 1.21.0 exists.
+3. Deploys (founder go-ahead): Clinic main, platform; add `RM_IDENTITY_KEY` before Radiology is deployed.
+4. Counsel (PDPL 151/2020), native Arabic review, consent text, real WhatsApp/SMS/email, insurer agreements.
+5. Calibration of matcher thresholds on a representative dataset; load test of the HTTP endpoints (only the in-memory matcher was benchmarked).
+6. Pharmacy commission-statement client sends `X-Kiorly-Client-Secret`; review (see section 39c of the handoff).
