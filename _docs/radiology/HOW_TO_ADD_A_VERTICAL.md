@@ -2,6 +2,8 @@
 
 Audience: engineers and AI coding agents. Framework: `kiorly-radiology/packages/vertical-framework` (KVF 1.0.0). Worked example: `reference/reference-vertical.ts` (Home Physiotherapy, status SCAFFOLD) and the Radiology manifest `packages/radiology-domain/src/manifest.ts`.
 
+**KVF 1.2.0 (30 Nov 2026, ADR-095):** second worked example `packages/dental-domain` (Kiorly Dental, status BUILD), with measured results in `_docs/dental/DENTAL_GOLDEN_PATH_METRICS.md`. New reusable primitives: `state-machine.ts`, `charting.ts` (versioned, sealed chart snapshots and comparison), `plans.ts` (multi-session plans), `work-orders.ts` (external vendor work orders), plus four capabilities. Use them before writing your own. Scaffolds that request `ai-integration` now validate on generation, and internal dependencies use `"*"`.
+
 ## Steps
 
 1. **Pick the id and capabilities.** Kebab-case id. Choose only the capabilities the vertical needs from `CAPABILITY_CATALOGUE` (`src/capabilities.ts`); each entry names the existing engine that owns it. If you need something not in the list, add it to the catalogue with its owner engine; do not build a private copy.
