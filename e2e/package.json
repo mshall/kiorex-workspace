@@ -8,6 +8,7 @@
     "down": "scripts/down.sh",
     "test": "vitest run",
     "test:nurse": "scripts/nurse-lab-stack.sh up && E2E_NURSE_STACK=1 E2E_KIORLY_URL=http://localhost:3012 E2E_KIOREX_URL=http://localhost:4002 E2E_LAB_URL=http://localhost:3202 vitest run test/11-nurse-lab.e2e.ts; rc=$?; scripts/nurse-lab-stack.sh down; exit $rc",
+    "test:lab-orders": "scripts/clinic-clone.sh && scripts/lab-orders-stack.sh up && E2E_LAB_ORDERS_STACK=1 E2E_KIORLY_URL=http://localhost:3014 E2E_KIOREX_URL=http://localhost:4004 E2E_LAB_URL=http://localhost:3204 E2E_DB_MAP=\"kiorly=kiorly_e2e12,kiorex_platform=kiorex_e2e12,kiorly_lab=kiorly_lab_e2e12\" vitest run test/41-lab-orders-cross-product.e2e.ts; rc=$?; scripts/lab-orders-stack.sh drop; exit $rc",
     "test:security": "scripts/sec-stack.sh up --prod && eval \"$(scripts/sec-stack.sh env)\" && vitest run test/30-security.e2e.ts; rc=$?; scripts/sec-stack.sh down; exit $rc",
     "typecheck": "tsc --noEmit"
   },

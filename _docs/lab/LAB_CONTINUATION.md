@@ -83,3 +83,48 @@ All in `kiorly-lab` (main), committed in small commits, not pushed, not deployed
 
 ## Deployment note for whoever deploys Lab next
 Everything from stage 1 still applies (`REPORT_ATTESTATION_KEY`). New migrations are additive (see `LAB_ENGINE.md`); the old API ignores them. `AI_ASSIST_ENABLED` stays unset. Do not deploy without the founder's go-ahead.
+
+
+---
+## Integration stream (30 Nov 2026, integration owner; nothing pushed, nothing deployed)
+Closes the cross-stream gaps the four Wave 1 streams listed. Decision record: `_docs/adr/ADR-092-lab-integration-1180-kiorex-relay-and-gap-closure.md`. Contracts 1.18.0 (additive; tag `v1.18.0`; registry publish deferred) is vendored by kiorly-lab, kiorex-platform and clinics-management. kiorly-pharmacy still vendors 1.16.0 (it consumes no lab event; left alone).
+
+### Gaps closed
+| Gap (from the stream notes) | Where it is closed |
+|---|---|
+| Lab cannot verify an order | `electronicOrder {labOrderId, version, digestSha256}` on `InboundLabOrder`; Lab refuses fail closed: not received, digest or version differs, expired, cancelled, superseded, rejected, already used, tests not ordered. Kiorex hands the lab the issuer's own envelope when the patient books, and refunds on refusal. |
+| Status events lack the Clinic order id | `labOrderId` on `LabOrderStatusChanged`; sent for desk-accepted and booked electronic orders; Kiorex rewrites `sourceRef` to the Clinic order id on the way to the Clinic; the Clinic also matches on `labOrderId`. |
+| Lab results to Kiorex lacked consent evidence | `consentEvidence` on `LabStructuredResultsShared`; the Lab sends values only with it, with `performingLab`, `method` (instrument) and a `ucumUnit` from an allow-list (unknown = omitted). Found by the e2e: Kiorex never sent the vault consent reference, so values never flowed; `vaultConsentToken` added to the inbound order and sent by Kiorex. |
+| `turnaroundHours`, `coordinatedWith` | On `GET /tests` (turnaround from the lab's TAT; coordinated tests declared by the lab, new column). |
+| No critical acknowledgement event or route | Event `LabCriticalAcknowledged` (Clinic, on acknowledgement, in the same transaction, no values or note); Kiorex relays it; Lab `POST /integration/v1/critical-acknowledgements` acknowledges only a matching alert of the same organisation (else 404 and escalation continues). |
+| Lab never posted facility state | Lab outbox event on every decision, delivered to `POST /lab/facility-records` with the product key (retried, never dropped); Kiorex route already existed. A same-millisecond event-id collision that could lose the newer state was found and fixed. |
+| Clinic order events did not reach Kiorex, Lab events did not reach the Clinic | Kiorex stores a Clinic order for a LINKED patient (flag on), forwards lab events to the issuing Clinic's `/marketplace/v1/lab-order-documents/events` without the Kiorex subject, never for an external doctor's order. |
+| Telemedicine endpoint unused | The Clinic calls it for a visit that came from a Kiorex telemedicine booking, with its own order id and the prescriber it verified (best effort, audited; the event path remains the fallback). |
+| Ops facility queue read-only | Maker-checker proposals: one ops user proposes, a different one confirms, the Lab decides (ADR-087) and its refusal is recorded. API only. |
+
+### Test counts (executed 30 Nov 2026, local, synthetic data; baseline -> after)
+| Repo | Suite | Baseline | After |
+|---|---|---|---|
+| kiorex-contracts | `npm test` | 482 | 489 (7 new in `lab-1.18.test.ts`; version-range assertions widened), lint and build clean |
+| kiorly-lab/apps/api | unit | 388 | 398 |
+| | e2e (real database) | 342 (341 on the first baseline run: one pre-existing flake in `tenancy-rbac` audit test, a random id matching `/85/`; green on rerun) | 350 (8 new in `integration-contract-1180.e2e.test.ts`) |
+| | tsc, `docs:check`, openapi regenerated (500 paths) | clean | clean |
+| kiorex-platform/apps/api | unit | 2099 pass, 2 fail on the first run | 2110 pass, 1 fail: `url-policy` (web routes `/:cc/preferences`, `/:cc/invite/:code` added by another stream's uncommitted web work; not this change). The other failure was my own import-boundary violation, fixed. |
+| | integration, narrowed to lab, nurse-lab, diagnostics-orders, webhooks, flag-off contract and the new spec | | 6 suites, 92 pass (10 new in `lab-integration-1180.int.spec.ts`). The other ~127 integration files were NOT run: one file takes minutes on this machine. `diagnostics-wallet.int.spec.ts` has a pre-existing flake (`not.toMatch(/90/)` on base64 ciphertext). |
+| clinics-management/apps/api | unit | 1616 | 1621 (4 new in `kiorex-lab-order-sync.node.test.ts`) |
+| | integration (real DB `kiorly_lab_orders_test`): lab orders, KCV204 hand-off and related | 24 in `lab-orders.integration.test.ts` | 25 there (ack event, `labOrderId` matching), 28 across the three files run |
+| e2e (real Clinic + Kiorex + Lab over HTTP, own databases) | `test/41-lab-orders-cross-product.e2e.ts` | n/a | 8 pass, run three times on a fresh stack (the facility step is one-shot per database) |
+
+### What the e2e covers (spec scenarios B, C, H, I, N where the stack allows)
+Doctor issues in the Clinic; Kiorex stores it for the linked patient; the patient books exactly the ordered test; the Lab verifies and links it and the Clinic learns the lab order id; collection, result, validation, release to KIOREX_VAULT; values in the wallet, PHI-free link in the vault, report and values at the ordering doctor; critical result escalated, acknowledged by the doctor, acknowledged at the lab as `issuer:...` (no value or note in the lab audit); revocation withdraws the wallet record and the Clinic copy; the lab's facility state reaches Kiorex over the signed product-key route (VERIFIED then REVOKED, shown as not verified); a STANDALONE lab writes no outbox rows and resumes when INTEGRATED. Run: `npm run test:lab-orders` in `e2e` (needs Passport: `scripts/up.sh --only=passport`).
+
+### Gaps left, and why
+- **Ops facility decision with two real ops identities** is tested with fakes (10 integration tests) but not on the real stack: the dev IdP has one ops user. No ops screen exists.
+- **Critical alerts reach the ordering doctor only at escalation level 1** (contract minimum); a level-0 event is a safety decision (NH-LB-065).
+- **`kiorex.lab_orders` depends on `kiorex.telemedicine`**, so Clinic-issued orders need both flags (founder decision, ADR-092).
+- **A Clinic order for a patient without a LINKED Kiorex account is not stored in Kiorex** and cannot be booked through Kiorex; the doctor's route for such a patient is the paper or link flow. **A doctor's order reaches a lab only through the patient's booking**: a lab-direct hand-over from the Clinic does not exist.
+- **Telemedicine sync** needs a catalogue code on every test (free text tests are not sent that way) and the Clinic's control-plane credentials; not run against the real stack (the e2e visit is not a telemedicine booking).
+- **Product key for the Lab** must be provisioned (NH-LB-063). **Web screens** for Lab facility, the ops queue and the doctor's critical inbox are not built by this stream. The remaining ~127 Kiorex integration files, Playwright, real devices, real SMS or WhatsApp, a real PSP: not run. Nothing here is clinical, legal or regulatory validation.
+
+### Repos and commits (local only)
+kiorex-contracts `e575525` (tag `v1.18.0`); kiorly-lab `35b5a19`, `044100b`; kiorex-platform `68c7b95`; clinics-management branch `kiorex` `7eb97c29`, merged into `main` `1861857a` with [skip ci] (not pushed); root: ADR-092, e2e stack script and test, this section. Untouched on purpose: the founder's own Clinic checkout and data, `kiorly-lab/apps/web`, `apps/gateway`, other sessions' uncommitted work in kiorex-platform.
