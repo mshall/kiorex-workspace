@@ -339,4 +339,4 @@ Rules: no deploy, no `tofu apply` and no paid resource without the founder; ever
 
 - Architecture standards: `ARCHITECTURE_STANDARDS_AND_GUARDRAILS.md`, `CAPABILITY_OWNERSHIP_MATRIX.md`, `GOLDEN_PATH.md`, `STRATEGIC_PLATFORM_ARCHITECTURE.md` (this folder).
 - Mobile sync diagram: `../mobile/APP_SYNC_MATRIX_2026-11-30.md`.
-- Phase 0 baseline and maturity: `../phase0/README.md`, `../phase0/MATURITY_MATRIX.md`.
+- Phase 0 baseline, maturity and final verdict: `../phase0/README.md`, `../phase0/MATURITY_MATRIX.md`, `../phase0/FINAL_READINESS_REPORT.md` (NO-GO for an unconditional baseline; conditional GO only for the existing pilot).
