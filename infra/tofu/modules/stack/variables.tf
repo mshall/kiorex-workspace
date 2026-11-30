@@ -142,3 +142,17 @@ variable "clinic_distribution_id" {
   default     = ""
   description = "READ-ONLY reference to the live Clinic CloudFront distribution (managed by its own CDK stack). Used only by a data source; never imported, modified or destroyed."
 }
+
+# ---- eRx signing key (ADR-066, backlog P1-6). OFF by default: nothing is created until a human sets enabled = true in an env and applies. One key per market and environment.
+variable "erx_signing" {
+  type = object({
+    enabled                    = bool
+    market                     = optional(string, "EG")
+    account_id                 = optional(string, "")
+    signer_principal_arns      = optional(list(string), [])
+    signer_agency_ids          = optional(list(string), [])
+    break_glass_principal_arns = optional(list(string), [])
+  })
+  default     = { enabled = false }
+  description = "The asymmetric key that signs electronic prescriptions. A paid resource: creating it is a human step. AWS uses signer_principal_arns and account_id, Huawei uses signer_agency_ids."
+}

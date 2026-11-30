@@ -34,3 +34,8 @@ output "clinic_reference" {
   value       = try({ id = data.aws_cloudfront_distribution.clinic[0].id, domain_name = data.aws_cloudfront_distribution.clinic[0].domain_name, status = data.aws_cloudfront_distribution.clinic[0].status, managed_here = false }, null)
 }
 output "legacy_hosts" { value = module.registry.legacy_hosts }
+
+output "erx_signing_config_for_clinic" {
+  description = "Environment values the Clinic needs once a human has applied the eRx signing key (empty while erx_signing.enabled is false)."
+  value       = var.erx_signing.enabled ? (local.is_aws ? module.erx_signing_kms_aws[0].config_for_clinic : module.erx_signing_kms_huawei[0].config_for_clinic) : {}
+}

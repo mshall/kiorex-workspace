@@ -433,3 +433,26 @@ data "aws_cloudfront_distribution" "clinic" {
   count = local.is_aws && var.clinic_distribution_id != "" ? 1 : 0
   id    = var.clinic_distribution_id
 }
+
+# ---------------------------------------------------------------- eRx signing key (OFF unless var.erx_signing.enabled; never applied by agents)
+module "erx_signing_kms_aws" {
+  count                      = local.is_aws && var.erx_signing.enabled ? 1 : 0
+  source                     = "../erx_signing_kms/aws"
+  name_prefix                = local.prefix
+  tags                       = local.all_tags
+  market                     = var.erx_signing.market
+  env                        = var.env_id
+  account_id                 = var.erx_signing.account_id
+  signer_principal_arns      = var.erx_signing.signer_principal_arns
+  break_glass_principal_arns = var.erx_signing.break_glass_principal_arns
+}
+module "erx_signing_kms_huawei" {
+  count                      = local.is_hw && var.erx_signing.enabled ? 1 : 0
+  source                     = "../erx_signing_kms/huawei"
+  name_prefix                = local.prefix
+  tags                       = local.all_tags
+  market                     = var.erx_signing.market
+  env                        = var.env_id
+  signer_agency_ids          = var.erx_signing.signer_agency_ids
+  break_glass_principal_arns = var.erx_signing.break_glass_principal_arns
+}
