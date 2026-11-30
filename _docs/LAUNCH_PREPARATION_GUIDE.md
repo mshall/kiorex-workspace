@@ -464,3 +464,18 @@ Both need a human sign-in with a password; no agent may enter it. Owner: founder
 |---|---|---|---|
 | 16.1 | Dr Ahmed's live Clinic prescriber gate: OFF, then WARN, then ENFORCE (`Tenant.erxRequireVerifiedPrescriber`) | Sign in to the Ops console as platform super admin, open organisation "Dr Ahmed Shall", set the prescriber gate to WARN, save. Run for a trial period and review the warnings. Only then set ENFORCE as a separate step. Never change the organisation's data. | Ask Claude to confirm the setting and the Clinic health after each step. |
 | 16.2 | Passport MFA policy for the pharmacist role in org_demo_delta_pharma (enabled, version 9): switch off per the recommendation | In the Ops console open the Passport policy for that role and switch MFA off, with a second approver. | Pharmacist sign-in works without MFA; the audit entry shows both approvers. |
+
+## 17. Programme status snapshot (added 1 Dec 2026, documentation refresh)
+Read with `architecture/SYSTEM_DIAGRAMS.md`. "Built" means pushed and tested locally; nothing below is deployed or validated live.
+
+| # | Area | State | Needs (owner) |
+|---|---|---|---|
+| 17.1 | eRx signing and verification | BUILT, all flags OFF, no key | Managed KMS key (paid), SDK wiring, enable order per `erx/ERX_SIGNING_RUNBOOK.md`, counsel on legal meaning. Never call it integrated or legally valid (F, counsel) |
+| 17.2 | Lab engine | BUILT; analyzers SIMULATED or FIXTURE_TESTED | Real analyzers, LOINC licence, pathologist and regulator, legal-signature provider, Dr Ahmed gate steps OFF, WARN, ENFORCE (F, vendor, regulator) |
+| 17.3 | Radiology referrals | BUILT, flag OFF | Prescriber gate rollout, counsel on consent text (F) |
+| 17.4 | PACS DICOMweb | FIXTURE_TESTED on local Orthanc, flag OFF | Vendor PACS, real modality, Edge listener, KMS secret store (vendor, F) |
+| 17.5 | Google Drive export | FIXTURE_TESTED on a mock, flag OFF | Google OAuth client, redirect URI, real account run (F) |
+| 17.6 | Provider config layer | BUILT, FIXTURE_TESTED on local mocks | Secret values, sandbox accounts, Meta templates, second-approver real-mode approval, counsel on funds flow (F, vendors) |
+| 17.7 | Identity engine | BUILT and merged, not deployed | Deploy decision, PDPL counsel, OCR and speech hosting, insurance eligibility (F, counsel) |
+| 17.8 | Mobile apps | audited against the backend 30 Nov | Real-device runs, store submission (F) |
+| 17.9 | Environments | kx-test on AWS exists; Huawei Egypt not provisioned | Huawei account and region checks, promotion decision per env (F) |
