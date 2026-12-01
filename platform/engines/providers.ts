@@ -1,0 +1,32 @@
+// External-provider layer (ports, runtime, fixture adapters), extracted from kiorex-platform (ADR-100). Framework-free: HTTP, byte-stream and HTTP/2 transports, the
+// idempotency/audit/replay/OTP stores and the clock are INJECTED; the host supplies real transports and stores. Every adapter is FIXTURE_TESTED, never verified against a real provider.
+export * from "./provider-types.ts";
+export * from "./provider-runtime.ts";
+export * from "./provider-retry.ts";
+export * from "./provider-breaker.ts";
+export * from "./provider-idempotency.ts";
+export * from "./provider-audit.ts";
+export * from "./provider-webhook.ts";
+export * from "./provider-webhook-port.ts";
+export * from "./provider-scenario.ts";
+export * from "./provider-family.ts";
+export * from "./provider-transport.ts";
+export * from "./provider-families.ts";
+export * from "./provider-otp-store.ts";
+export * from "./provider-fixture-transport.ts";
+export * from "./provider-harness.ts";
+export * as apns from "./provider-apns.ts";
+export * as pushSender from "./provider-push-sender.ts";
+export * as sigv4 from "./provider-sigv4.ts";
+export * as mapsAmazon from "./provider-maps-amazon.ts";
+export * as bank from "./provider-bank.ts";
+export * as esign from "./provider-esign.ts";
+export * as nid from "./provider-nid.ts";
+export * as otp from "./provider-otp.ts";
+export * as insurance from "./provider-insurance.ts";
+export * as kyc from "./provider-kyc.ts";
+export * as lab from "./provider-lab.ts";
+export * as malware from "./provider-malware.ts";
+export * as pacs from "./provider-pacs.ts";
+export * as maps from "./provider-maps.ts";
+export * as push from "./provider-push.ts";

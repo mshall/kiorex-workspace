@@ -2,6 +2,8 @@
 
 Repo `kiorex-platform`, branch `prov/adapters` (code in `apps/api/src/providers/**`, catalogue in `apps/api/src/channel-config/provider-catalog.families.ts`). **Every adapter is FIXTURE_TESTED: built to the vendor's documented API shape or the open standard and exercised against recorded fixtures through an injected transport. None has been verified against a real provider.** Nothing is deployed; every family flag is OFF; no credentials exist anywhere (secret REFERENCES only, fake fixture values in tests).
 
+> **Update (1 Dec 2026, ADR-100):** the framework-free parts of this layer now live in `@kiorex/engines` 0.5.0 (`import { providers } from "@kiorex/engines"`): ports and the ten fixture/vendor families (`providers.maps`, `.push`, `.bank`, `.esign`, `.nid`, `.otp`, `.insurance`, `.kyc`, `.lab`, `.malware`, `.pacs`), the runtime (`ProviderRuntime`, `assertLive`, `withRetry`, `CircuitBreaker`, idempotency and replay ports, `sanitizeAudit`, webhook verify), `FixtureTransport`, the legacy push/APNs/SigV4 senders. In `kiorex-platform` what remains is the NestJS adapter: `providers/*.ts` (module, controller, service, config, Prisma stores) and `providers/transports.ts` (real fetch and TCP transports) plus `common/providers/vendors/apns.ts` `nodeHttp2`. The unit specs moved to `platform/test/providers/` (64 tests, node:test). Every other product imports the same code from the package.
+
 ## What the layer is
 
 | Piece | Where | What it does |

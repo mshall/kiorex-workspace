@@ -90,6 +90,7 @@ export function moduleViolations(moduleRoot: string, root: string, opts: { publi
 // ---------------------------------------------------------------------------------------------------- D1
 export interface Fingerprint { engine: string; name: string; hash: string; shape: string; tokens: number }
 const MIN_TOKENS = 40;
+const MIN_SHAPE_TOKENS = 80; // a structure-only match (identifiers erased) needs a body this big to count as a copy, so short generic helpers do not collide
 function loadTs(from: string[]): any { // typescript is a dev dependency of every product; resolved lazily so rules E1/P1/M1 run without it
   for (const base of from) { try { return createRequire(join(base, "noop.js"))("typescript"); } catch { /* try next */ } }
   throw new Error(`typescript not found from: ${from.join(", ")} (rule D1 needs it)`);
@@ -98,7 +99,7 @@ function hashText(s: string): string { return `${s.length.toString(36)}-${[...s]
 /** Every function-like body of a source file, type-erased: exact token hash (names kept) and shape hash (identifiers erased). Bodies under MIN_TOKENS tokens are ignored. */
 export function functionFingerprints(source: string, fileName: string, searchFrom: string[] = [process.cwd()]): Array<{ name: string; hash: string; shape: string; tokens: number }> {
   const ts = loadTs(searchFrom);
-  const js: string = ts.transpileModule(source, { fileName, compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, removeComments: true, verbatimModuleSyntax: false } }).outputText;
+  const js: string = ts.transpileModule(source, { fileName, compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, removeComments: true, verbatimModuleSyntax: false } }).outputText;
   const sf = ts.createSourceFile("x.js", js, ts.ScriptTarget.ES2022, true, ts.ScriptKind.JS);
   const out: Array<{ name: string; hash: string; shape: string; tokens: number }> = [];
   const nameOf = (n: any): string => {
@@ -132,13 +133,13 @@ export function loadFingerprints(file: string): Fingerprint[] { return JSON.pars
 
 export function duplicateViolations(files: string[], root: string, known: Fingerprint[], searchFrom?: string[]): string[] {
   const byHash = new Map<string, Fingerprint>(), byShape = new Map<string, Fingerprint>();
-  for (const k of known) { byHash.set(k.hash, k); byShape.set(k.shape, k); }
+  for (const k of known) { byHash.set(k.hash, k); if (k.tokens >= MIN_SHAPE_TOKENS) byShape.set(k.shape, k); }
   const out: string[] = [];
   for (const f of files) {
     const src = readFileSync(f, "utf8");
     if (!/function|=>|\)\s*\{/.test(src)) continue;
     for (const fp of functionFingerprints(src, f, searchFrom)) {
-      const hit = byHash.get(fp.hash) ?? byShape.get(fp.shape);
+      const hit = byHash.get(fp.hash) ?? (fp.tokens >= MIN_SHAPE_TOKENS ? byShape.get(fp.shape) : undefined);
       if (hit) out.push(`${posix(relative(root, f))}: ${fp.name} repeats engine ${hit.engine}.${hit.name} (${byHash.has(fp.hash) ? "same tokens" : "same structure"}); import it from "@kiorex/engines" instead`);
     }
   }
