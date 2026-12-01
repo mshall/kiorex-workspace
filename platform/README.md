@@ -20,3 +20,24 @@ node kpi/baseline.ts [--json]
 ```
 
 Known violations are listed by name and gap id inside the tests (see ADR-096). A new violation fails. Fix it, or write an ADR with `scripts/adr-new.sh` before you add an exception.
+
+## Reference engines (`engines/`)
+
+Dependency-free, I/O-free contracts and test oracles for the capability engines, tested in `test/reference-engines.test.ts` and `test/event-inbox.test.ts`. A product adopts one by implementing its small store or port; none is wired into a live product yet (status: BUILT and TESTED, NOT ADOPTED).
+
+| File | Engine |
+|---|---|
+| `policy.ts` | E02 Authorization |
+| `config-resolver.ts` | E07 Configuration |
+| `consent.ts` | E19 Consent |
+| `terminology.ts` | E20 Terminology |
+| `pathway.ts` | E21 Care Pathway |
+| `safety-rules.ts` | E22 Clinical Safety |
+| `procurement.ts` | E27 Procurement |
+| `reconcile.ts` | E32 Reconciliation and Settlement |
+| `claims.ts` | E34 Insurance and Claims |
+| `engagement.ts` | E40 CRM and Engagement |
+| `ai-orchestration.ts` | E42 AI Orchestration |
+| `rag.ts` | E43 Knowledge and RAG |
+| `event-inbox.ts` | E46 Event and Messaging |
+| `slo.ts` | E50 Observability |

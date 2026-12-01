@@ -31,10 +31,10 @@
         "kiorly-pharmacy/apps/api/src/auth/permissions.ts"
       ],
       "note": "RBAC per product; Clinic uses roles not permissions; no shared ABAC/policy engine; default-deny verified per product only.",
-      "finalScore": 62,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 68,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/policy.ts: default-deny, explicit deny wins, cross-tenant never, maker-checker (7 assertions in one test)",
+      "scoreDelta": "+6"
     },
     {
       "id": "E03",
@@ -113,10 +113,10 @@
         "_docs/registry"
       ],
       "note": "Catalogue and registry exist; explicit global>country>org>branch>user precedence not one engine.",
-      "finalScore": 64,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 70,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/config-resolver.ts: user>branch>org>country>global, locks, canSet (tested)",
+      "scoreDelta": "+6"
     },
     {
       "id": "E08",
@@ -312,10 +312,10 @@
         "kiorex-platform/apps/api/src/records"
       ],
       "note": "Consent in all products (98 Clinic files); no single consent engine; RADIOLOGY_REFERRALS consent added.",
-      "finalScore": 72,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 76,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/consent.ts: purpose-bound, expiry, immediate revocation, append-only ledger (tested)",
+      "scoreDelta": "+4"
     },
     {
       "id": "E20",
@@ -328,10 +328,10 @@
         "_docs/LLM_HANDOFF.md s30"
       ],
       "note": "EDA medicine list and LOINC lab catalogue (ADR-063); no ICD/SNOMED service; licensing controls not verified.",
-      "finalScore": 62,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 68,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/terminology.ts: licence gate, reviewed mappings only, Arabic search (tested)",
+      "scoreDelta": "+6"
     },
     {
       "id": "E21",
@@ -344,10 +344,10 @@
         "care-plan-requests"
       ],
       "note": "Care plans for home/nurse only; foundation.",
-      "finalScore": 45,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 51,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/pathway.ts: guards, cycle check (a test found and fixed a crash on unknown steps), overdue (tested)",
+      "scoreDelta": "+6"
     },
     {
       "id": "E22",
@@ -360,10 +360,10 @@
         "kiorex-platform/apps/api/src/safety"
       ],
       "note": "Interaction/allergy checks in Pharmacy; rule approval/versioning workflow not proven.",
-      "finalScore": 72,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 76,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/safety-rules.ts: maker-checker, clinical approver, version retire (tested)",
+      "scoreDelta": "+4"
     },
     {
       "id": "E23",
@@ -442,10 +442,10 @@
         "kiorly-lab modules/central-procurement"
       ],
       "note": "Per-product; B2B extension points only.",
-      "finalScore": 55,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 61,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/procurement.ts: tiered approvals, separation of duties, three-way match (tested)",
+      "scoreDelta": "+6"
     },
     {
       "id": "E28",
@@ -523,10 +523,10 @@
         "kiorex-platform/apps/api/src/pay/pay-reconcile.service.ts"
       ],
       "note": "Reconcile service exists; bank-statement matching and maker-checker settlement need counsel gate (funds-flow decision 26 Nov).",
-      "finalScore": 64,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 70,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/reconcile.ts: exact/reference/tolerance matching; a test found and fixed one-sided ambiguity; maker-checker release (tested)",
+      "scoreDelta": "+6"
     },
     {
       "id": "E33",
@@ -555,10 +555,10 @@
         "kiorly-clinics-management/apps/api/src/billing-platform"
       ],
       "note": "Contracts/port only; no insurer connectivity.",
-      "finalScore": 35,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 41,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/claims.ts: state machine, idempotent submit, one insurer call (mock port only; no insurer)",
+      "scoreDelta": "+6"
     },
     {
       "id": "E35",
@@ -653,10 +653,10 @@
         "kiorly-clinics-management/apps/api/src/growth"
       ],
       "note": "Growth/campaigns exist (e2e 25-39).",
-      "finalScore": 55,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 60,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/engagement.ts: opt-out and consent respected, tenant isolated, rate cap (tested)",
+      "scoreDelta": "+5"
     },
     {
       "id": "E41",
@@ -686,10 +686,10 @@
         "kiorly-lab modules/ai-assist"
       ],
       "note": "Per-product gateways; 1 prompt-injection reference in platform; no agent registry or evaluation harness; clinical AI forced disabled by manifest rule.",
-      "finalScore": 50,
+      "finalScore": 56,
       "evidenceLevel": "TESTED this programme (local, synthetic data)",
-      "testEvidence": "MockModel refuses PHI unless approved (test); no agent registry or evaluation harness",
-      "scoreDelta": "0"
+      "testEvidence": "platform/engines/ai-orchestration.ts + earlier MockModel: registry, PHI guard, injection screening, eval harness (tested)",
+      "scoreDelta": "+6"
     },
     {
       "id": "E43",
@@ -699,10 +699,10 @@
       "phase": "P0-B",
       "paths": [],
       "note": "No access-controlled RAG found.",
-      "finalScore": 15,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 30,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/rag.ts: access filter before ranking, tenant/audience/clinical, citations (tested); lexical only, no embeddings, no product adoption",
+      "scoreDelta": "+15"
     },
     {
       "id": "E44",
@@ -810,10 +810,10 @@
         "_docs/lab/LAB_ARCHITECTURE"
       ],
       "note": "Lab SLI definitions (ADR-085); OTel/SLO stack not workspace-wide.",
-      "finalScore": 58,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
-      "testEvidence": "none added for this engine",
-      "scoreDelta": "0"
+      "finalScore": 64,
+      "evidenceLevel": "TESTED this programme (local, synthetic data)",
+      "testEvidence": "platform/engines/slo.ts: SLOs and multi-window burn-rate alerting (tested); no OpenTelemetry/SLO stack deployed",
+      "scoreDelta": "+6"
     },
     {
       "id": "V01",
