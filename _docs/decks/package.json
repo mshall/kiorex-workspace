@@ -1,0 +1,1 @@
+{ "name": "kiorex-decks", "private": true, "version": "1.0.0", "type": "module", "description": "Kiorex and Kiorly presentations (.pptx) built from the handbook", "scripts": { "build": "node build-decks.mjs" }, "dependencies": { "pptxgenjs": "^4.0.1" } }

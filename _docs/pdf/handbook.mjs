@@ -32,20 +32,20 @@ function clean(text) {
 }
 
 fs.mkdirSync(path.join(here, '.compose'), { recursive: true });
-const jobs = manifest.docs.filter((d) => d.code.startsWith('HB-') && (!only || d.code === only));
+const jobs = manifest.docs.filter((d) => (d.handbook || d.compose) && (!only || d.code === only));
 for (const d of jobs) {
   const out = [`# ${d.code} — ${d.title}`, `Revision: Rev 3.0 · Handbook edition, ${today} (supersedes the Rev 2.8 volumes for status; the KX volumes remain the product requirements)`, 'Owner role: Founder office and engineering', 'Audience: Founder, engineering, counsel, operations', `Subtitle: ${d.subtitle}`, 'Tags: Kiorex · Kiorly · Handbook · Status labels: BUILT, FIXTURE_TESTED, SIMULATED, OFF, UNVERIFIED', ''];
-  for (const n of d.handbook) {
-    const f = byNum[n]; if (!f) throw new Error(`handbook ${n} missing`);
-    let t = fs.readFileSync(path.join(hbDir, f), 'utf8');
-    const m = /^# (.+)\n/.exec(t); const title = m ? m[1].trim() : f;
+  const parts = d.handbook ? d.handbook.map((n) => { const f = byNum[n]; if (!f) throw new Error(`handbook ${n} missing`); return [n, path.join(hbDir, f)]; }) : d.compose.map((c, i) => [String(i + 1).padStart(2, '0'), path.join(repo, c)]);
+  for (const [n, file] of parts) {
+    let t = fs.readFileSync(file, 'utf8');
+    const m = /^# (.+)\n/.exec(t); const title = m ? m[1].trim() : path.basename(file);
     t = t.replace(/^# .+\n/, '');
     // drop the italic provenance line only when it is a link list; keep status line
     t = demote(clean(t), 1);
     out.push(`## ${n} ${title}`, '', t.trim(), '');
   }
   fs.writeFileSync(path.join(here, '.compose', `${d.code}.md`), out.join('\n'));
-  console.log(`composed ${d.code} (${d.handbook.join(', ')})`);
+  console.log(`composed ${d.code}`);
 }
 if (args.includes('--compose-only')) process.exit(0);
 const pub = path.join(here, 'published');

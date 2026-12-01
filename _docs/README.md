@@ -21,7 +21,7 @@ Status as of 1 Dec 2026. **Start with the handbook**: twelve numbered documents,
 
 ## PDFs
 
-Current PDFs live in [`pdf/published/`](pdf/published): Executive Overview, Architecture and Engines, Operations and Launch, Security and Compliance, Phase 0 Readiness. Regenerate with `cd _docs/pdf && npm install && node handbook.mjs` (see [pdf/README.md](pdf/README.md)). Check diagrams with `node check-mermaid.mjs _docs`.
+Current PDFs live in [`pdf/published/`](pdf/published): Executive Overview, Architecture and Engines, Operations and Launch, Security and Compliance, Phase 0 Readiness. Regenerate with `cd _docs/pdf && npm install && node handbook.mjs` (see [pdf/README.md](pdf/README.md)). KX volumes (KX-00 to KX-41): `node build.mjs --all --out <dir>`. Four presentations: [decks/](decks). Check diagrams with `node check-mermaid.mjs _docs`.
 
 ## Living documents
 

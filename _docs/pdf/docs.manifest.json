@@ -572,6 +572,110 @@
       "handbook": [
         "10"
       ]
+    },
+    {
+      "code": "KX-35",
+      "file": "KX-35_Laboratory_Engine",
+      "title": "Laboratory Engine",
+      "subtitle": "Architecture, ownership, regulation, gateway and hardware, plus honest status, gaps and decisions.",
+      "family": "lab",
+      "group": "Engines",
+      "sources": [
+        "_docs/pdf/.compose/KX-35.md"
+      ],
+      "compose": [
+        "_docs/lab/LAB_ENGINE.md",
+        "_docs/lab/LAB_STATUS.md"
+      ]
+    },
+    {
+      "code": "KX-36",
+      "file": "KX-36_Radiology_Engine",
+      "title": "Radiology Engine",
+      "subtitle": "RIS, reporting, PACS DICOMweb, Drive export and adding a vertical, plus status and external items.",
+      "family": "clinic",
+      "group": "Engines",
+      "sources": [
+        "_docs/pdf/.compose/KX-36.md"
+      ],
+      "compose": [
+        "_docs/radiology/RAD_PRODUCT_ARCHITECTURE.md",
+        "_docs/radiology/RAD_STATUS.md"
+      ]
+    },
+    {
+      "code": "KX-37",
+      "file": "KX-37_Dental_Engine",
+      "title": "Dental Engine",
+      "subtitle": "Product guide, diagrams and metrics, plus status and gaps (BETA, flags off).",
+      "family": "clinic",
+      "group": "Engines",
+      "sources": [
+        "_docs/pdf/.compose/KX-37.md"
+      ],
+      "compose": [
+        "_docs/dental/DENTAL_PRODUCT_GUIDE.md",
+        "_docs/dental/DENTAL_STATUS.md"
+      ]
+    },
+    {
+      "code": "KX-38",
+      "file": "KX-38_eRx_and_Patient_Identity",
+      "title": "eRx and Patient Identity",
+      "subtitle": "eRx gap analysis, backlog and signing runbook (never integrated or legally valid), and the identity engine.",
+      "family": "platform",
+      "group": "Engines",
+      "sources": [
+        "_docs/pdf/.compose/KX-38.md"
+      ],
+      "compose": [
+        "_docs/erx/ERX_STATUS.md",
+        "_docs/erx/ERX_SIGNING_RUNBOOK.md",
+        "_docs/identity/PATIENT_IDENTITY.md"
+      ]
+    },
+    {
+      "code": "KX-39",
+      "file": "KX-39_Environments_Domains_and_Cost",
+      "title": "Environments, Domains and Cost",
+      "subtitle": "Environment strategy, configuration standard, DNS, pilot, and the kx-test cost right-sizing plan.",
+      "family": "business",
+      "group": "Operations",
+      "sources": [
+        "_docs/pdf/.compose/KX-39.md"
+      ],
+      "compose": [
+        "_docs/environments/ENVIRONMENTS.md",
+        "_docs/environments/KX_TEST_COST_RIGHTSIZING_PLAN.md"
+      ]
+    },
+    {
+      "code": "KX-40",
+      "file": "KX-40_Mobile_Apps_Status",
+      "title": "Mobile Apps",
+      "subtitle": "Status, app sync, risks, store policy and test guides for the staff and patient apps.",
+      "family": "platform",
+      "group": "Product",
+      "sources": [
+        "_docs/pdf/.compose/KX-40.md"
+      ],
+      "compose": [
+        "_docs/mobile/MOBILE_STATUS_AND_TESTING.md"
+      ]
+    },
+    {
+      "code": "KX-41",
+      "file": "KX-41_SEO_Playbook",
+      "title": "SEO Playbook",
+      "subtitle": "Indexing rules, per-surface inventory, measurements and launch checklist.",
+      "family": "business",
+      "group": "Growth",
+      "sources": [
+        "_docs/pdf/.compose/KX-41.md"
+      ],
+      "compose": [
+        "_docs/growth/SEO_PLAYBOOK.md"
+      ]
     }
   ]
 }
