@@ -270,6 +270,8 @@
       "lab.inventory.read",
       "lab.manifests.manage",
       "lab.micro.enter",
+      "lab.ops.inbox.read",
+      "lab.ops.inbox.replay",
       "lab.orders.cancel",
       "lab.orders.create",
       "lab.orders.edit",
