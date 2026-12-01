@@ -79,3 +79,10 @@ Done: `GATE_F_LOCAL_RESULTS.md` (three tiers, restore identical, 0 duplicate pos
 ## Update 10 (1 Dec 2026): per-engine scores issued
 
 `FINAL_ENGINE_SCORES.md` and `finalScore` fields in `engine-inventory.json`. Scores move only with executed evidence (max 4 points); 41 of 50 engines stay at their wave-0 estimate and are labelled so. Clinic deploy to AWS was dispatched on explicit founder instruction (see the deploy note below once finished).
+
+## Update 11 (1 Dec 2026): Clinic deployed to AWS; reference engines built
+
+- **Clinic deploy (executed, founder-authorised 1 Dec 2026):** first dispatch (run 46601570389) stopped at CI: `lab-followups.node.test.ts` passed `undefined` to `labPdfToken`, which falls back to `JWT_SECRET` (set in CI, absent on a laptop). Test fixed (`e07cb2a7`, main and kiorex). Second dispatch (run 46602541338, commit `aa197ff5`): CI test, deploy, post-deploy seed and post-deploy smoke (health + login) all succeeded. Live now includes the AES-GCM fix, non-root container, opt-in DB TLS (off), noindex, and every other commit on main since 29 Nov. Not independently checked from here: live behaviour beyond the pipeline's own smoke test.
+- **Reference engines (BUILT, TESTED, NOT ADOPTED by any product):** `platform/engines/` now holds E02, E07, E19, E20, E21, E22, E27, E32, E34, E40, E42, E43, E46, E50. Platform suite 59/59 (was 46). The tests found two real defects in my own first versions (pathway cycle check crashed on an unknown step; reconciliation matched ambiguously from one side only), both fixed.
+- **Scores re-issued:** 21 of 50 engines TESTED, mean 69.5. Reference engines count for at most +6 until a product adopts them; E43 +15 because it did not exist.
+- **What "complete" still needs, per engine:** adoption into Clinic, Lab, Pharmacy, Radiology or Dental (stores and ports), real providers (FD-04), counsel decisions (Gate G), embeddings and a deployed OpenTelemetry stack (E43, E50), duplicated-code consolidation (G-01..G-08), and the real-environment Gate F tests.
