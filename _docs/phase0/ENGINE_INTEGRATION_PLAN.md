@@ -222,3 +222,19 @@ One commit per engine, additive migrations, flag or permission gated, every new 
 | E47, E45, E15, E30, E38 | not built | not built | **blocked** | E47 needs scanner infrastructure; E45 a vendor PACS and a real stack; E15 a cross-product contract version; E30 and E38 vendor contracts | the outside items |
 
 New permissions for the platform registry snapshot (committed): `radiology.audit.verify`, `radiology.inbox.deliver`, `radiology.inbox.replay`, `radiology.queue.manage`, `radiology.safety.rule.approve`, `dental.audit.verify`, `dental.queue.manage`. New launch-locked flags: `radiology.inbound_inbox`, `radiology.queue`, `radiology.safety.rule_approval`, `dental.queue`. Contract changes needed in `platform/engines`: none found. Two things the shared kit should absorb: the queue ordering rule (priority with aging and a compare-and-set claim) is a candidate engine for Clinic and Lab waiting rooms; the per-resource advisory lock plus 40P01 mapping is a candidate for the scheduling contract (E13).
+
+## Contract requests from Pharmacy (2 Dec 2026, for eng-shared)
+
+Pharmacy is on `@kiorex/engines` 0.2.0 (`6afd66f`): audit chain, inbox runner, stats/SLO, maker-checker (E22 and E24 use `decideMakerChecker`) and policy parity come from the package. Pharmacy will add only thin adapters (tables, routes, permission, OFF-by-default policy). These engines have no contract yet, so Pharmacy has written no code for them:
+
+| ID | Contract wanted (pure logic + port) | Pharmacy adapter once it exists |
+|---|---|---|
+| E06 | Flag evaluation with plan entitlement, dependencies, launch-lock and safety-control refusal, replacing the three product copies (G-03) | Keep `FeatureFlagsService` as the port implementation (snapshot cache) |
+| E33 | Subscription and entitlement adapter contract (G-04) | Existing `subscription` module becomes the port implementation |
+| E44 | Deterministic state-machine runner (states, guards, audit hook) | Order, PO and dispensing status tables |
+| E49 | Report definition + grouping/aggregation contract over a read port | The 32 existing reports registered against it |
+| E23 | Catalogue sync contract (versioned items, tombstones) | Catalogue import/reference sync |
+| E26 | Stock-ledger invariants (Pharmacy and Lab ledgers) | Existing `StockLedger` |
+| E28 | Fulfilment/delivery SLA timer contract | Kiorex order SLA fields |
+| E07 | `configStore.ConfigRunner` exists in 0.3.0: Pharmacy's `config.service.ts` should become its `ConfigStore` adapter once Pharmacy vendors 0.3.0 | Pending the 0.3.0 vendoring by eng-shared |
+
