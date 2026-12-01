@@ -184,3 +184,8 @@ Extracted from `kiorex-platform` `providers/**`: ports and 11 families, runtime,
 ## Update 23 (1 Dec 2026): `@kiorex/engines` 0.6.0
 
 `providers.pushSender`: `PushConfig.extraDataKeys` (and `sanitizePushData(d, extra)`, `PushSender.fcmBody(m, {extraDataKeys})`) lets a product add data keys to the push allow-list (still SAFE_VALUE-checked). Requested by Lab (alertKey, relatedType, relatedId, pushId).
+
+## Update 23 (1 Dec 2026): Radiology and Dental provider wiring (E45, E47, E34, E38)
+
+kiorly-radiology `main` `bbbb6bd`: `@kiorex/engines` 0.5.0 vendored, new `packages/provider-host`, PACS study query (Radiology), upload malware scan (both, fail closed), insurance eligibility and claims (both), push for critical findings (Radiology), all behind launch-locked flags OFF and FIXTURE_TESTED only. Simulated answers never act as real (no payment, claim or delivery is moved by one). Radiology API 190 tests (168 pass, 22 skipped), Dental API 109 (108 pass, 1 skipped), all old suites unchanged with flags off. Nothing deployed (no deploy path). Needs real-provider input: PACS vendor and credentials, scanner service and socket transport, insurer specifications, push credentials. Detail and contract requests: plan file.
+

@@ -398,9 +398,13 @@
       "radiology.pacs.dicomweb [locked]",
       "radiology.pacs.managed [locked]",
       "radiology.portable_home [locked]",
+      "radiology.provider_insurance [locked]",
+      "radiology.provider_pacs [locked]",
+      "radiology.provider_push [locked]",
       "radiology.queue [locked]",
       "radiology.safety.rule_approval [locked]",
-      "radiology.teleradiology [locked]"
+      "radiology.teleradiology [locked]",
+      "radiology.upload_scan [locked]"
     ],
     "events": [
       "CriticalFindingAcknowledged@1.0.0",
@@ -480,8 +484,10 @@
       "dental.marketplace [locked]",
       "dental.messaging [locked]",
       "dental.patient_app [locked]",
+      "dental.provider_insurance [locked]",
       "dental.queue [locked]",
-      "dental.staff_app [on]"
+      "dental.staff_app [on]",
+      "dental.upload_scan [locked]"
     ],
     "events": [
       "DentalAppointmentStateChanged@1.0.0",
