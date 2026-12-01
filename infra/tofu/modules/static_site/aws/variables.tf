@@ -10,6 +10,7 @@ variable "sites" {
     api_service     = string                     # service header the origin routes /api/* on; empty = no /api behavior
     api_paths       = optional(list(string), []) # extra path patterns sent to the same origin (e.g. /marketplace/*)
     rewrite         = optional(string, "spa")    # spa | directory (see the stack services variable)
+    indexable       = optional(bool, false)      # may be indexed (public marketing site). Only honoured when var.noindex is false; every other host always sends X-Robots-Tag noindex
     idp_proxy       = optional(bool, false)      # /idp/* goes to the Passport origin (X-Kx-Service kiorex.passport) with the /idp prefix stripped
   }))
   default     = {}

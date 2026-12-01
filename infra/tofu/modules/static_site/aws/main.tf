@@ -135,6 +135,50 @@ resource "aws_cloudfront_response_headers_policy" "site" {
   }
 }
 
+# Launch environments (var.noindex = false): every host that is NOT marked `indexable` still sends X-Robots-Tag noindex (apps, consoles, Passport, Pay, labs, pharmacies). Test environments use the policy above for all hosts.
+# count is 0 while var.noindex is true, so the test environment plan is unchanged.
+resource "aws_cloudfront_response_headers_policy" "site_noindex" {
+  count = var.noindex ? 0 : 1
+  name  = "${var.name_prefix}-site-noindex"
+  security_headers_config {
+    strict_transport_security {
+      access_control_max_age_sec = 31536000
+      include_subdomains         = false
+      override                   = true
+    }
+    content_type_options { override = true }
+    frame_options {
+      frame_option = "DENY"
+      override     = true
+    }
+    referrer_policy {
+      referrer_policy = "strict-origin-when-cross-origin"
+      override        = true
+    }
+  }
+  dynamic "custom_headers_config" {
+    for_each = [1]
+    content {
+      dynamic "items" {
+        for_each = [1]
+        content {
+          header   = "X-Robots-Tag"
+          value    = "noindex, nofollow"
+          override = true
+        }
+      }
+      dynamic "items" {
+        for_each = var.csp_report_only != "" ? [1] : []
+        content {
+          header   = "Content-Security-Policy-Report-Only"
+          value    = var.csp_report_only
+          override = false
+        }
+      }
+    }
+  }
+}
+
 resource "aws_cloudfront_distribution" "site" {
   for_each            = var.sites
   enabled             = true
@@ -206,7 +250,7 @@ resource "aws_cloudfront_distribution" "site" {
     allowed_methods            = ["GET", "HEAD", "OPTIONS"]
     cached_methods             = ["GET", "HEAD"]
     cache_policy_id            = "658327ea-f89d-4fab-a63d-7e88639e58f6" # AWS managed CachingOptimized
-    response_headers_policy_id = aws_cloudfront_response_headers_policy.site.id
+    response_headers_policy_id = (var.noindex || each.value.indexable) ? aws_cloudfront_response_headers_policy.site.id : one(aws_cloudfront_response_headers_policy.site_noindex[*].id)
     compress                   = true
     function_association {
       event_type   = "viewer-request"

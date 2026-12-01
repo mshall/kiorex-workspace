@@ -54,7 +54,7 @@ resource "huaweicloud_cdn_domain" "site" {
       }
     }
     dynamic "http_response_header" {
-      for_each = var.noindex ? [1] : []
+      for_each = (var.noindex || !each.value.indexable) ? [1] : [] # a host not marked indexable always sends noindex, also in production
       content {
         action = "set"
         name   = "X-Robots-Tag"
