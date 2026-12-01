@@ -1,0 +1,71 @@
+# Engine integration plan (1 Dec 2026)
+
+**Purpose.** Turn the 50 capability engines from scored estimates into fully functional, tested and integrated engines, in launch-risk order. Scores come from `FINAL_ENGINE_SCORES.md`; this file says what is still needed per engine. Effort is in *sessions* (one focused working session each, estimate only).
+
+Tiers: **P0** launch-critical (15 engines), **P1** pilot hardening (25), **P2** scale (10).
+
+**Definition of done for an engine** (all must hold): contract in `platform/engines` with tests; adopted in every product that needs it through `@kiorex/engines` or a documented product adapter; additive migration only; flag or permission gated and OFF until reviewed; unit plus end-to-end tests in each adopting product; verified on kx-test with a signed-in user; documented in the product README and `_docs/phase0`; score re-issued with evidence. An engine blocked on a vendor, counsel or regulator is **not done** until that item is closed.
+
+| Tier | ID | Engine | Score | Evidence | Next integration step | Needs besides code |
+|---|---|---|---|---|---|---|
+| P0 | E01 | Identity/Authentication | 72 | ESTIMATE | Pharmacy/Lab/Clinic auth modules to one contract; enable Passport MFA | Founder switch for MFA; cross-product login e2e |
+| P0 | E02 | Authorization | 68 | TESTED this programme | Adopt policy engine as the single decision point in Pharmacy first (default-deny audit), then Lab; keep Clinic roles and add a parity test | Clinic role model is live: migrate by parity tests only |
+| P0 | E03 | Multi-Tenancy | 72 | TESTED this programme | Cross-product tenant-isolation suite (two tenants, every route class) in Pharmacy and Lab; quotas and offboarding job | None |
+| P0 | E16 | Prescription Engine | 80 | ESTIMATE | eRx: keep OFF until key custody and written legal confirmation | Counsel and regulator; never market as integrated |
+| P0 | E19 | Consent and Data Sharing | 76 | TESTED this programme | Adopt consent engine for new sharing paths; parity tests against existing Clinic consent | Counsel on consent law |
+| P0 | E22 | Clinical Safety | 76 | TESTED this programme | Rule approval and versioning for Pharmacy interaction/allergy rules (maker-checker) | Clinical approvers named |
+| P0 | E30 | Kiorly Pay | 74 | TESTED this programme | Real provider adapters one product at a time, sandbox first; never simulate success | Vendor contracts (FD-04) |
+| P0 | E31 | Financial Ledger | 74 | TESTED this programme | Single ledger invariants suite run against all three ledgers | None |
+| P0 | E32 | Reconciliation and Settlement | 74 | TESTED this programme | Lab reconciliation done; add Pharmacy and platform settlement; bank feed | Counsel gate on funds flow |
+| P0 | E35 | Commission and Revenue Sharing | 66 | ESTIMATE | Stay blocked until counsel and FD-10 | Counsel and founder |
+| P0 | E38 | Notification | 70 | TESTED this programme | Real SMS, email, WhatsApp providers with opt-out and delivery tracking | Vendor contracts (FD-04) |
+| P0 | E46 | Event and Messaging | 74 | TESTED this programme | Inbox and dead-letter in Clinic, Lab, Radiology and the eRx lifecycle where retry matters; controlled replay screen | None |
+| P0 | E47 | Document and Media | 66 | TESTED this programme | Malware scanning for uploads (scanner service), verified | Scanner infrastructure |
+| P0 | E48 | Audit and Compliance | 72 | ESTIMATE | One audit contract; tamper-evident chain verification job in each product | None |
+| P0 | E50 | Observability | 68 | TESTED this programme | SLO endpoints in every product, one alerting rule set, OpenTelemetry on the real stack | Observability stack decision |
+| P1 | E04 | Organization Management | 66 | ESTIMATE | Department and group as first-class (additive tables) | Product decision on hierarchy |
+| P1 | E05 | Module and Vertical Registry | 82 | TESTED this programme | Keep registry and fitness gates in CI of every repo | None |
+| P1 | E06 | Entitlement and Feature Flag | 74 | ESTIMATE | One flag gate package replaces three copies (G-03) | Shared package release |
+| P1 | E07 | Configuration | 70 | TESTED this programme | Config resolver behind org/branch/user settings in Pharmacy and Lab | Settings migration plan |
+| P1 | E08 | Localization | 70 | ESTIMATE | Country tax and terminology packs beyond Egypt | Counsel and market input |
+| P1 | E09 | Provider Onboarding | 80 | ESTIMATE | Keep; add expiry reminders for licences | None |
+| P1 | E10 | Patient Identity | 76 | ESTIMATE | Adopt patient-identity engine in Lab, Pharmacy, Radiology (merge/unmerge review first) | Clinical review of merge rules |
+| P1 | E11 | Patient Management | 68 | ESTIMATE | Shared matching contract only; no merge of registries | None |
+| P1 | E12 | Clinical Records | 74 | ESTIMATE | FHIR export from Clinic (read-only first) | Terminology mapping (E20) |
+| P1 | E13 | Scheduling | 76 | ESTIMATE | Shared room/equipment resource across verticals | Radiology/Dental scheduling design |
+| P1 | E15 | Clinical Order Engine | 64 | ESTIMATE | Generic order reference across Clinic, Lab, Pharmacy, Radiology | Cross-product contract version |
+| P1 | E17 | Diagnostic Results | 82 | ESTIMATE | Radiology reporting to release parity with Lab | Radiology live PACS |
+| P1 | E18 | Referral | 70 | ESTIMATE | Cross-tenant ReferralIssued consumer contract (FD-08) | Consumer contract decision |
+| P1 | E20 | Clinical Terminology | 68 | TESTED this programme | Terminology service with licence gate; ICD/SNOMED only if licensed | Licences |
+| P1 | E21 | Care Pathway | 51 | TESTED this programme | Pathway engine for post-op and chronic care in Clinic (flag OFF) | Clinical content owners |
+| P1 | E24 | Pricing | 72 | ESTIMATE | Price-list approval parity in Clinic | None |
+| P1 | E25 | Commerce Order | 78 | ESTIMATE | Keep; add idempotency e2e under load | Real-env load |
+| P1 | E27 | Procurement | 69 | TESTED this programme | Done in Pharmacy (tiers, match); add Lab central-procurement tiers | Kiorex deploy of Pharmacy |
+| P1 | E29 | Billing and Invoicing | 72 | ESTIMATE | Export-only invoicing; Egypt e-invoice stays not asserted | Counsel and tax authority |
+| P1 | E34 | Insurance and Claims | 41 | TESTED this programme | Insurer connectivity via a signed integration; claims engine behind the port | Insurer contract |
+| P1 | E36 | Marketplace | 82 | ESTIMATE | Keep; marketplace load test | Real-env load |
+| P1 | E37 | Search | 68 | TESTED this programme | Search P95 under 500 ms measured on a real stack | Real-env load |
+| P1 | E40 | CRM and Engagement | 60 | TESTED this programme | Consent-aware campaigns in platform growth module | Provider contracts |
+| P1 | E42 | AI Orchestration | 56 | TESTED this programme | Agent registry and evaluation harness in platform; clinical AI stays disabled | Approved models; clinical sign-off |
+| P1 | E45 | Integration and Interoperability | 72 | ESTIMATE | Live PACS/DICOM and FHIR conformance on a real stack | Vendor PACS |
+| P2 | E14 | Queue Management | 72 | ESTIMATE | Queue in Radiology and Dental | None |
+| P2 | E23 | Catalog | 72 | ESTIMATE | Catalogue sync contract | None |
+| P2 | E26 | Inventory | 70 | ESTIMATE | Consolidate Pharmacy and Lab inventory only if a third consumer appears | Design decision |
+| P2 | E28 | Fulfillment | 70 | ESTIMATE | Delivery SLAs | None |
+| P2 | E33 | Subscription | 80 | ESTIMATE | Consolidate subscription adapters | Shared package release |
+| P2 | E39 | Communication | 60 | ESTIMATE | Unified conversation store | Product decision |
+| P2 | E41 | Ratings and Reputation | 74 | ESTIMATE | Keep | None |
+| P2 | E43 | Knowledge and RAG | 30 | TESTED this programme | Embeddings and a vector index behind the access filter | Embedding provider and DPA |
+| P2 | E44 | Workflow and Business Rules | 70 | ESTIMATE | Keep deterministic state machines per domain | None |
+| P2 | E49 | Reporting and Analytics | 72 | ESTIMATE | Cross-product reporting | Data warehouse decision |
+
+## Order of work
+
+1. **P0 engineering (no outside dependency):** E03 isolation suite, E31 ledger invariants, E46 inbox and replay in real flows, E48 audit verification job, E50 SLO and alerting in every product, E47 scanner (needs infrastructure), E22 rule approval, E02 and E19 adoption with parity tests.
+2. **P0 with an outside dependency (start the outside work now):** E30 and E38 vendor contracts, E16, E32 and E35 counsel items, E01 MFA switch.
+3. **P1** in the order the pilot needs them; **P2** only when a second consumer or the load demands it.
+4. After each engine: deploy to kx-test, verify signed in, re-issue the score.
+
+## Honest scope
+
+Roughly 60 sessions of engineering (estimate) plus the outside items. The outside items (vendors, counsel, regulators, infrastructure) set the launch date, not the code. Nothing in this plan changes the verdict until Gate F (real-environment restore, load, failover) and Gate G (counsel, regulator, clinical) are closed.

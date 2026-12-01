@@ -111,3 +111,7 @@ Done: `GATE_F_LOCAL_RESULTS.md` (three tiers, restore identical, 0 duplicate pos
 - **Result:** all containers healthy after the release; migrations applied (pharmacy `20270420090000_po_approval_tiers`, lab `20270420090000_bank_reconciliation`, platform `20270420090000_dental_link`); `https://test.kiorex.com/api/v1/health/ready` 200 and `https://api.test.kiorex.com/api/v1/health/ready` ready. The platform and Pharmacy containers run as uid 1000 (`node`), so the non-root change is proven on the host. Not checked: the new Pharmacy and Lab routes with a signed-in user on kx-test, and the static sites (not rebuilt; the web UIs did not change).
 - **Not touched:** Clinic RDS, VPC endpoints, Passport, the live Clinic (already at `aa197ff5`). Radiology and Dental have no kx-test deploy path.
 - **Still not done:** a first staging deploy of Pharmacy, Lab and platform through their own `deploy.yml` (creates new paid infrastructure; not needed while kx-test serves them), Gate F real-environment load and failover, Gate G sign-offs.
+
+## Update 15 (1 Dec 2026): engine integration plan
+
+`ENGINE_INTEGRATION_PLAN.md` lists, for every engine, its tier (P0 launch-critical, P1 pilot hardening, P2 scale), the next integration step and what is needed besides code. It exists because finishing and integrating all 50 engines cannot be done in one session and some depend on vendors, counsel and regulators. Founder confirmed on 1 Dec 2026 that "50 agents" means the 50 capability engines, not AI agents.
