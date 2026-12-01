@@ -1,0 +1,83 @@
+{
+ "trivy-fs.json": {
+  "results": 518,
+  "vulnsActiveProducts": 0,
+  "vulnsLegacyOrCdkOut": 894,
+  "misconfigFailsActive": [
+   [
+    "DS-0002 Image user should not be 'root'",
+    16
+   ],
+   [
+    "AWS-0104 A security group rule should not allow unrestricted egress to any IP address.",
+    10
+   ],
+   [
+    "DS-0029 'apt-get' missing '--no-install-recommends'",
+    6
+   ],
+   [
+    "AWS-0132 S3 encryption should use Customer Managed Keys",
+    1
+   ]
+  ],
+  "secretsActive": [
+   [
+    "kiorex-platform/apps/api/src/channel-config/channel-config.unit.spec.ts",
+    5
+   ],
+   [
+    "kiorex-platform/apps/api/src/common/providers/vendors/vendors.unit.spec.ts",
+    2
+   ],
+   [
+    "kiorex-platform/apps/api/src/growth/admin/growth-admin.unit.spec.ts",
+    2
+   ],
+   [
+    "kiorex-platform/apps/api/src/messaging/messaging-config.unit.spec.ts",
+    1
+   ],
+   [
+    "kiorly-radiology/.tmp-orthanc/ca.key",
+    1
+   ],
+   [
+    "kiorly-radiology/.tmp-orthanc/client.key",
+    1
+   ],
+   [
+    "kiorly-radiology/.tmp-orthanc/other.key",
+    1
+   ],
+   [
+    "kiorly-radiology/.tmp-orthanc/server.key",
+    1
+   ],
+   [
+    "kiorly-radiology/.tmp-orthanc/server.pem",
+    1
+   ]
+  ]
+ },
+ "trivy-fs-clinic.json": {
+  "results": 992,
+  "vulnsActiveProducts": 0,
+  "vulnsLegacyOrCdkOut": 5449,
+  "misconfigFailsActive": [
+   [
+    "DS-0002 Image user should not be 'root'",
+    3
+   ],
+   [
+    "DS-0029 'apt-get' missing '--no-install-recommends'",
+    2
+   ],
+   [
+    "AWS-0104 A security group rule should not allow unrestricted egress to any IP address.",
+    2
+   ]
+  ],
+  "secretsActive": []
+ }
+}

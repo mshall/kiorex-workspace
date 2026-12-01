@@ -1,0 +1,2 @@
+{"product":"lab","tables":166,"migrationsApplied":50,"idempotencyUniqueIndexes":3,"dumpMs":131,"restoreMs":1172,"schemaChecksumBefore":"7ceff04d8adf","schemaChecksumAfter":"d36216376118","tablesAfter":166,"schemaIdentical":false}
+{"product":"clinic","tables":259,"migrationsApplied":220,"idempotencyUniqueIndexes":11,"dumpMs":127,"restoreMs":1019,"schemaChecksumBefore":"86cd919899ae","schemaChecksumAfter":"86cd919899ae","tablesAfter":259,"schemaIdentical":true}

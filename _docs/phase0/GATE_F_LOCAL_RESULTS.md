@@ -19,3 +19,30 @@ Snapshot (1.0 s) -> additive migration (new nullable column) -> old-code insert 
 - RTO: restore of a 14 MB database takes 5 s. **This says nothing about production size, network or managed-database restore times;** RTO < 60 min and RPO < 5 min are **not demonstrated**. RPO depends on WAL archiving/point-in-time recovery configuration in the real environment (not tested).
 - **Not measured:** HTTP API P95 < 300 ms (no application layer exercised), search P95 < 500 ms, 100 concurrent real users, availability 99.95%, multi-service restore consistency, Clinic and Lab databases, restore of object storage, failover. Launch-capacity load test through the real APIs on kx-test remains **open** and needs the founder's approval to run against a deployed stack.
 - Gate F verdict: **still not passed.** DB-tier evidence is real; the operational tests the gate names (tested restore of a real environment, rollback of a real deploy, launch-capacity load through the API) are not done.
+
+---
+## Addendum, 1 Dec 2026: API-level load, Clinic and Lab database drills
+
+### Real API under load (local, synthetic)
+Pharmacy API (built `dist`, Node 26) on 127.0.0.1 against a throwaway Postgres with the seeded synthetic demo data (44 drugs, 1 tenant); k6 v2.4.0 on the same laptop; authenticated `GET /catalogue/drugs?q=` (tenant-scoped search read), 45 s each. Script: `platform/ops/api-load.k6.js`; raw: `platform/ops/results/api-load-*.json`.
+
+| Virtual users | Requests | Throughput | P50 | P95 | P99 | Failed | Result |
+|---|---|---|---|---|---|---|---|
+| 100 (launch tier) | 70,231 | 1,558 req/s | 62 ms | **84 ms** | 101 ms | 0.00% | **meets** P95 < 300 ms |
+| 1,000 (growth tier) | 116,449 | 2,564 req/s | 502 ms | 660 ms | 710 ms | **31.4%** | **fails** |
+
+The 1,000-user failures are connection-level (client status 0, no HTTP response), not application errors. One Node process, one laptop that also runs the load generator, DB pool of 10. This is a single-instance, same-host result: it shows where one process saturates, not what a scaled deployment does. The growth tier needs horizontal scaling and a real environment to be tested honestly. **Estimate, not measured:** nothing here predicts production capacity.
+Caveats: one read endpoint only (no writes, no search over a production-size catalogue, 44 drugs); not the Clinic API, which is the product with live data.
+
+### Migrations from scratch + restore, Clinic and Lab (throwaway Postgres, empty schema)
+Raw: `platform/ops/results/product-restore-drills.txt`; script `platform/ops/product-restore-drill.sh`.
+
+| Product | Migrations applied | Tables | Idempotency unique indexes | Dump | Restore | Schema identical after restore |
+|---|---|---|---|---|---|---|
+| Lab | 50 (51 dirs; one is the lock file) | 166 | 3 | 0.13 s | 1.2 s | yes, except one CHECK constraint printed with different (equivalent) parentheses by `pg_dump` |
+| Clinic | 220 | 259 | 11 | 0.13 s | 1.0 s | yes (checksum equal) |
+
+All migrations apply cleanly on an empty database (Clinic in ~3 s, Lab ~1 s). This proves schema restore only. **No data volume was loaded into Clinic or Lab**, so there is no Clinic/Lab restore-time or duplicate-posting measurement at scale. Not run on Dr Ahmed's data or any live stack.
+
+### Gate F after the addendum
+Still **not passed**. Now measured locally: DB tier at three sizes, rollback, API at 100 users, migrations plus schema restore for all three products. Still not done: restore and rollback on a real environment (RTO/RPO), API load at growth tier on a scaled deployment, write-path and Clinic load, availability, failover.

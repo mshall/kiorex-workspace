@@ -1,6 +1,6 @@
 # Phase 0 final readiness report (30 Nov 2026; re-issued after the Gate F and G work)
 
-> **Re-issue:** verdict unchanged, with better evidence. See `GATE_F_LOCAL_RESULTS.md` (restore, rollback, DB-tier load: real, local, synthetic) and `REGULATORY_READINESS_MATRIX.md` (Egypt detailed; Saudi, UAE named for counsel). Gate F: DB tier measured, **not passed** (no real-environment restore, no API-level load). Gate G: technical side met, **not passed** (all legal, regulator and clinical items outstanding).
+> **Re-issue:** verdict unchanged, with better evidence. See `GATE_F_LOCAL_RESULTS.md` (restore, rollback, DB-tier load: real, local, synthetic) and `REGULATORY_READINESS_MATRIX.md` (Egypt detailed; Saudi, UAE named for counsel). Gate F: DB tier, API at 100 users (P95 84 ms, 0% failed) and Clinic/Lab migration+restore measured locally; 1,000 users on one process fails (31% connection errors); **not passed** (no real-environment restore, no scaled load). Gate G: technical side met, **not passed** (all legal, regulator and clinical items outstanding).
 
 ## Verdict: **NO-GO** for an unconditional Phase 0 baseline. **CONDITIONAL GO only for continuing the existing Egypt pilot as it stands, with the features below kept disabled.**
 Reason: Gates F and G fail and nothing in this wave contradicts that. Per the brief, no unconditional GO while any gate fails.
