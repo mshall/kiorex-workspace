@@ -89,3 +89,7 @@ Commit `a587dca` in kiorly-radiology. New read-only `GET /v1/schedule?date=YYYY-
 | Radiology repo, all 9 packages (typecheck + tests) | all pass, 0 skipped |
 
 Nurse (5/5) and lab-orders (8/8) cross-service stack variants also pass. Not covered: drag-to-reschedule calendar, embedded OHIF pane in the editor, real devices.
+
+## 1 Dec 2026 (RIS completion)
+
+See `RAD_COMPLETION_REPORT.md`: kiorly-radiology 290 tests (289 pass, 1 skipped when the runbook is not checked out beside the repo, passes with `RAD_RUNBOOKS_PATH`), staff app 589 Jest tests, all green; browser and axe tests ran (none skipped).
