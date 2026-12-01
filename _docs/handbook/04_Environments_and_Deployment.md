@@ -82,4 +82,4 @@ Pharmacy, Lab and the platform have never been deployed through their own `deplo
 
 ## Do not touch
 
-The Clinic RDS and the one-zone VPC endpoints (out of band, outside OpenTofu); Dr Ahmed's live data; the pilot clinic's prescriber gate rollout and the Passport MFA switch (founder only). No `tofu apply` without the founder's say-so.
+The Clinic RDS and the one-zone VPC endpoints (out of band, outside OpenTofu); the real pilot clinic's live data; the pilot clinic's prescriber gate rollout and the Passport MFA switch (founder only). No `tofu apply` without the founder's say-so.

@@ -263,7 +263,7 @@ flowchart TB
 | Report verification | **BUILT**; HMAC attestation is not a legal signature |
 | FHIR export, central procurement, consolidated accounting | **BUILT**, flags OFF, no certification claimed |
 | Kiorex diagnostics wallet and payments | **SIMULATED** payments; flags launch-locked |
-| Dr Ahmed gate (OFF, then WARN, then ENFORCE) | **NOT APPLIED**; a platform admin performs each step (`lab/LAB_STATUS.md`) |
+| Pilot-clinic prescriber gate (OFF, then WARN, then ENFORCE) | **NOT APPLIED**; a platform admin performs each step (`lab/LAB_STATUS.md`) |
 | Real analyzers, LOINC data licence review, legal-signature provider, pathologist, regulator | **UNVERIFIED** |
 
 ---
@@ -398,7 +398,7 @@ flowchart TB
     ST["Object storage, queue, SMTP, HTTPS only"]
   end
   subgraph AWS["AWS kx-test (test plane, eu-central-1) EXISTS"]
-    A1["Clinic live: one designated real organisation<br/>(Dr Ahmed Shall, do not touch)"]
+    A1["Clinic live: one designated real organisation<br/>(the real pilot organisation, do not touch)"]
     A2["Platform, Passport, Pharmacy, Lab: synthetic data"]
     A3["Secrets Manager, KMS module validated, NOT applied"]
   end

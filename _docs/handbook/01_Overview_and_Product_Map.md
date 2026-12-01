@@ -66,7 +66,7 @@ Shared packages (contracts, erx-core, patient-identity, pay-contract, engines) a
 4. Patient credit and provider credit are separate closed-loop ledgers. No money wallet. Kiorex holds no funds.
 5. eRx is **never** described as integrated with a national system or legally valid. Controlled-drug eRx stays blocked.
 6. No deploy, no `tofu apply`, no AWS change without the founder's explicit say-so. Clinic changes go to both `kiorex` and `main`.
-7. Dr Ahmed's live data is never touched. Secrets never appear in docs, git or chat.
+7. the real pilot clinic's live data is never touched. Secrets never appear in docs, git or chat.
 
 ## Where the programme stands
 
