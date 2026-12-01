@@ -3,6 +3,7 @@ export interface LedgerEntry { id: string; amountMinor: number; reference: strin
 export interface StatementLine { id: string; amountMinor: number; reference: string; date: string }
 export interface Match { ledgerId: string; lineId: string; kind: "EXACT" | "REFERENCE" | "AMOUNT_DATE" }
 export interface Result { matches: Match[]; unmatchedLedger: string[]; unmatchedLines: string[] }
+const norm = (x: string) => x.trim().toLowerCase().replace(/\s+/g, "");
 const dayDiff = (a: string, b: string) => Math.abs(Date.parse(a) - Date.parse(b)) / 86_400_000;
 export function reconcile(ledger: LedgerEntry[], lines: StatementLine[], toleranceDays = 2): Result {
   const L = new Set(ledger.map((x) => x.id)); const S = new Set(lines.map((x) => x.id)); const matches: Match[] = [];
@@ -11,8 +12,8 @@ export function reconcile(ledger: LedgerEntry[], lines: StatementLine[], toleran
       if (ledger.filter((o) => L.has(o.id) && ok(o, hits[0])).length !== 1) continue; // ... also when several ledger rows fit the same line
       matches.push({ ledgerId: l.id, lineId: hits[0].id, kind }); L.delete(l.id); S.delete(hits[0].id); }
   };
-  take("EXACT", (l, s) => l.amountMinor === s.amountMinor && l.reference === s.reference && l.date === s.date);
-  take("REFERENCE", (l, s) => l.amountMinor === s.amountMinor && l.reference === s.reference);
+  take("EXACT", (l, s) => l.amountMinor === s.amountMinor && norm(l.reference) !== "" && norm(l.reference) === norm(s.reference) && l.date === s.date);
+  take("REFERENCE", (l, s) => l.amountMinor === s.amountMinor && norm(l.reference) !== "" && norm(l.reference) === norm(s.reference));
   take("AMOUNT_DATE", (l, s) => l.amountMinor === s.amountMinor && dayDiff(l.date, s.date) <= toleranceDays);
   return { matches, unmatchedLedger: [...L], unmatchedLines: [...S] };
 }

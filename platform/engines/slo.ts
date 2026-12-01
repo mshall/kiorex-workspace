@@ -19,3 +19,12 @@ export const DEFAULT_SLOS: Slo[] = [
   { name: "booking-success", target: 0.995, windowDays: 30 },
   { name: "outbox-delivery-under-5min", target: 0.99, windowDays: 30 },
 ];
+
+/** For a process that keeps only one hour of counts (m5, m30, h1): page on 14.4x over 1 h and 5 min, ticket on 6x over the hour and 30 min. */
+export function evaluateRetained(slo: Slo, w: { m5: Counts; m30: Counts; h1: Counts }): Alert & { burn: { m5: number; m30: number; h1: number } } {
+  const r2 = (n: number) => (Number.isFinite(n) ? Math.round(n * 100) / 100 : n);
+  const burn = { m5: r2(burnRate(slo, w.m5)), m30: r2(burnRate(slo, w.m30)), h1: r2(burnRate(slo, w.h1)) };
+  if (burn.h1 >= 14.4 && burn.m5 >= 14.4) return { severity: "PAGE", reason: "fast burn (14.4x over 1 h and 5 min)", burn };
+  if (burn.h1 >= 6 && burn.m30 >= 6) return { severity: "TICKET", reason: "slow burn (6x over the retained hour and 30 min; a true 6 h window needs the load balancer metrics)", burn };
+  return { severity: "NONE", reason: "within budget", burn };
+}

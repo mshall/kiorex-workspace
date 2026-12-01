@@ -5,14 +5,14 @@ import { resolve, canSet, type Entry } from "../engines/config-resolver.ts";
 import { ConsentLedger } from "../engines/consent.ts";
 import { AgentRegistry, authorize, runEval, looksLikeInjection, type Agent } from "../engines/ai-orchestration.ts";
 import { KnowledgeIndex, type Caller } from "../engines/rag.ts";
-import { burnRate, evaluate, remainingBudget, sli } from "../engines/slo.ts";
+import { burnRate, evaluate, evaluateRetained, remainingBudget, sli } from "../engines/slo.ts";
 import { start, complete, validatePathway, overdue, next, type Pathway } from "../engines/pathway.ts";
 import { RuleBook } from "../engines/safety-rules.ts";
 import { Terminology } from "../engines/terminology.ts";
 import { ClaimDesk, transition, type Claim } from "../engines/claims.ts";
 import { reconcile, approve as approveSettlement, release } from "../engines/reconcile.ts";
 import { planCampaign, type Contact } from "../engines/engagement.ts";
-import { approve as approvePo, threeWayMatch, required, type PO } from "../engines/procurement.ts";
+import { approve as approvePo, matchPurchaseOrder, requiredApprovals, required, type PO } from "../engines/procurement.ts";
 
 // ---- E02
 const S = (o: Partial<Subject> = {}): Subject => ({ id: "u1", tenantId: "t1", roles: ["nurse"], attrs: { branchId: "b1" }, ...o });
@@ -106,6 +106,8 @@ test("E50 burn-rate alerting: page on fast burn, ticket on slow burn, quiet when
   const slow = { good: 99_300, total: 100_000 };
   assert.equal(evaluate(slo, { h1: ok, m5: ok, h6: slow, m30: slow }).severity, "TICKET");
   assert.equal(evaluate(slo, { h1: ok, m5: ok, h6: ok, m30: ok }).severity, "NONE");
+  const rok = { good: 9999, total: 10000 }, rbad = { good: 9800, total: 10000 };
+  assert.equal(evaluateRetained(slo, { m5: rbad, m30: rbad, h1: rbad }).severity, "PAGE"); assert.equal(evaluateRetained(slo, { m5: rok, m30: rbad, h1: rbad }).severity, "TICKET"); assert.equal(evaluateRetained(slo, { m5: rok, m30: rok, h1: rok }).severity, "NONE");
   assert.ok(remainingBudget(slo, ok) > 0.89 && remainingBudget(slo, bad) === 0);
 });
 
@@ -199,8 +201,12 @@ test("E27 procurement: tiered approvals, separation of duties, three-way match",
   assert.throws(() => approvePo(po, "r"), /requester cannot approve/);
   const one = approvePo(po, "a"); assert.equal(one.state, "DRAFT"); assert.throws(() => approvePo(one, "a"), /already approved/);
   const two = approvePo(one, "b"); assert.equal(two.state, "APPROVED");
-  assert.deepEqual(threeWayMatch(two, [{ sku: "gloves", qty: 100, unitMinor: 10_000 }], [{ sku: "gloves", qty: 100, unitMinor: 10_000 }]), { ok: true, problems: [] });
-  const bad = threeWayMatch(two, [{ sku: "gloves", qty: 60, unitMinor: 10_000 }], [{ sku: "gloves", qty: 100, unitMinor: 12_000 }]);
-  assert.equal(bad.ok, false); assert.ok(bad.problems.includes("invoiced gloves more than received")); assert.ok(bad.problems.includes("invoice total exceeds PO total"));
+  const full = [{ id: "gloves", qty: 100, unitMinor: 10_000 }];
+  assert.deepEqual(matchPurchaseOrder(full, [{ invoiceTotalMinor: 1_000_000, lines: full }]), { ok: true, orderedMinor: 1_000_000, receivedMinor: 1_000_000, invoicedMinor: 1_000_000, problems: [] });
+  const bad = matchPurchaseOrder(full, [{ invoiceTotalMinor: 1_300_000, lines: [{ id: "gloves", qty: 120, unitMinor: 11_000 }, { id: "x", qty: 1, unitMinor: 1 }] }]);
+  assert.ok(bad.problems.some((p) => p.kind === "OVER_RECEIVED") && bad.problems.some((p) => p.kind === "NOT_ON_PO") && bad.problems.some((p) => p.kind === "COST_ABOVE_PO"));
+  assert.equal(matchPurchaseOrder(full, []).ok, true); assert.deepEqual(matchPurchaseOrder(full, [{ invoiceTotalMinor: null, lines: full }]).problems.map((p) => p.kind), ["NO_INVOICE"]);
+  assert.equal(matchPurchaseOrder(full, [{ invoiceTotalMinor: 1_000_001, lines: full }]).ok, true); // one minor unit of tolerance
+  assert.equal(requiredApprovals(500_000), 1); assert.equal(requiredApprovals(500_001), 2); assert.equal(requiredApprovals(5_000_001), 3);
   assert.throws(() => required({ ...po, lines: [{ sku: "x", qty: 1.5, unitMinor: 1 }] }));
 });
