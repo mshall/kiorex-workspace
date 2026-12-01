@@ -87,7 +87,7 @@ Naming decisions: module `src/telehealth/`, context `clinical` (like home-visits
 
 ### Commit 9: docs
 - ADR: the repo has no `docs/adr` folder (docs are in `Docs/`; ADRs live in `../_docs/rev23/KX-01_Decision_Log_ADRs.md`, highest used **ADR-038**). Next free number = **ADR-039** (verified by grep: unused anywhere). Create `Docs/adr/ADR-039-telehealth-p2p-webrtc.md` (new folder) and append a row to the KX-01 register (status PROPOSED until the founder signs): P2P, HTTP polling signaling behind an interface, Cloudflare TURN, no recording, Clinic owns session, attendance == check-in.
-- `Docs/TELEHEALTH.md` (runbook: TURN setup, rotation, troubleshooting, WebView notes), README section "Telehealth" in `README.md` (after "Home visits", around L235), `Docs/FEATURE_FLAGS.md`, `Docs/PLANS_AND_ENTITLEMENTS.md`, `Docs/KIOREX_CONNECTOR.md` (new fields/events), `Docs/SUB_PROCESSORS_BY_MARKET.md` + `RECORDS_OF_PROCESSING_EG.md` (Cloudflare as sub-processor: relays encrypted media only; NEEDS_HUMAN legal), `../INTEGRATION.md` (flow A contract notes), CHANGELOG in `../kiorex-contracts`.
+- `Docs/TELEHEALTH.md` (runbook: TURN setup, rotation, troubleshooting, WebView notes), README section "Telehealth" in `LAB_MANUALS.md` (after "Home visits", around L235), `Docs/FEATURE_FLAGS.md`, `Docs/PLANS_AND_ENTITLEMENTS.md`, `Docs/KIOREX_CONNECTOR.md` (new fields/events), `Docs/SUB_PROCESSORS_BY_MARKET.md` + `RECORDS_OF_PROCESSING_EG.md` (Cloudflare as sub-processor: relays encrypted media only; NEEDS_HUMAN legal), `../INTEGRATION.md` (flow A contract notes), CHANGELOG in `../kiorex-contracts`.
 
 ## 4. Encounter auto-creation design
 

@@ -1,5 +1,24 @@
 # Kiorex document PDF builder (`_docs/pdf`)
 
+## Handbook PDFs (current set, Rev 3.0)
+
+Five PDFs are composed from `_docs/handbook/*.md` and built with the design system below: Executive Overview (handbook 01, 07, 11, 12), Architecture and Engines (02, 03), Operations and Launch (04, 08, 09), Security and Compliance (05, 06), Phase 0 Readiness (10). Output: `_docs/pdf/published/` (tracked in git).
+
+```bash
+cd _docs/pdf
+npm install                      # once
+node handbook.mjs                # compose (.compose/HB-0N.md, git-ignored) + build all five
+node handbook.mjs --doc HB-05    # one PDF
+node check-mermaid.mjs _docs     # verify every Mermaid block in the docs renders
+node pages2png.mjs published/<file>.pdf /tmp/pages 900   # QA: per-page PNGs (macOS sips)
+```
+
+Which handbook documents feed which PDF is the `handbook` array of the `HB-0N` entries in `docs.manifest.json`. Rebuild after any handbook change, and after the Phase 0 files change (handbook 10 summarises them). Mermaid colours for pie, bar and gantt charts are set in `assets/enhance.js`.
+
+The older KX volume PDFs (`node build.mjs --all`, output in the git-ignored `out/`) are built from `_docs/rev23` and are not part of the published set.
+
+---
+
 Turns the KX-xx Markdown sources in `_docs/rev23/*.md` (falling back to `_docs/*.md`) into presentable A4 PDFs: gradient cover in the product colour, document-control page, clickable contents with dotted leaders and page numbers, chapter dividers with large numerals, running header and footer ("Page X of Y"), styled tables, callouts, KPI cards, status pills, timelines, flow chips, syntax-highlighted code, Mermaid diagrams as vector SVG, Arabic with correct RTL shaping, landscape pages for very wide tables, PDF bookmarks, tagged PDF and metadata.
 
 The Markdown is never modified. Everything is derived from plain Markdown conventions (below).

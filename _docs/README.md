@@ -1,38 +1,51 @@
-# _docs: reference set and reports
+# Kiorex and Kiorly documentation
 
-Extracts of the Kiorex v2 reference documents: Rev 2.4, 34 volumes KX-00 to KX-33, updated 24 Nov 2026 (KX-11, 16, 20 and 25 keep their earlier revision; the older loose KX-00..KX-22 copies in this folder are Rev 2.2 and are not edited). Some numeric cells were lost in extraction; check the source PDF in Drive when exact numbers matter. Founder decisions win over document wording (see [FOUNDER_DECISIONS.md](FOUNDER_DECISIONS.md)). Back to the [workspace README](../README.md).
+Status as of 1 Dec 2026. **Start with the handbook**: twelve numbered documents, each with diagrams. Five current PDFs are built from it. Everything else is a deeper reference that the handbook points to. Removed or merged files are listed in [DOC_MAP.md](DOC_MAP.md); git history keeps them.
 
-| Group | Documents |
+## Handbook (read these first)
+
+| # | Document | Covers |
+|---|---|---|
+| 01 | [Overview and product map](handbook/01_Overview_and_Product_Map.md) | Products, status vocabulary, hard rules |
+| 02 | [Architecture and diagrams](handbook/02_Architecture_and_Diagrams.md) | Layers, data model, state machines, diagram atlas, standards |
+| 03 | [Engines and verticals](handbook/03_Engines_and_Verticals.md) | Lab, Radiology, Dental, eRx, identity, Pay |
+| 04 | [Environments and deployment](handbook/04_Environments_and_Deployment.md) | kx-test, pilot, prod; AWS and Huawei |
+| 05 | [Security, compliance and regulatory](handbook/05_Security_Compliance_and_Regulatory.md) | Controls, Gate G matrix |
+| 06 | [Provider configs and integrations](handbook/06_Provider_Configs_and_Integrations.md) | Mock to real, channels |
+| 07 | [Mobile apps](handbook/07_Mobile_Apps.md) | Staff and patient apps |
+| 08 | [Operations, runbooks and cost](handbook/08_Operations_Runbooks_and_Cost.md) | Runbook index, cost |
+| 09 | [Launch preparation and founder actions](handbook/09_Launch_Preparation_and_Founder_Actions.md) | Go-live order, who closes what |
+| 10 | [Phase 0 readiness and verdict](handbook/10_Phase0_Readiness_and_Verdict.md) | NO-GO baseline, gates, evidence |
+| 11 | [SEO and growth](handbook/11_SEO_and_Growth.md) | Indexing rules, measurements |
+| 12 | [Decisions index](handbook/12_Decisions_Index.md) | ADR table (generated) |
+
+## PDFs
+
+Current PDFs live in [`pdf/published/`](pdf/published): Executive Overview, Architecture and Engines, Operations and Launch, Security and Compliance, Phase 0 Readiness. Regenerate with `cd _docs/pdf && npm install && node handbook.mjs` (see [pdf/README.md](pdf/README.md)). Check diagrams with `node check-mermaid.mjs _docs`.
+
+## Living documents
+
+| Document | Use |
 |---|---|
-| **Start here** | [KX-00 Master Blueprint](KX-00_Master_Blueprint.md) · [KX-01 Decision Log (ADRs)](KX-01_Decision_Log_ADRs.md) · [KX-22 Repo map and agent hand-off](KX-22_GitHub_Repo_Map_Build_Agent_Handoff.md) |
-| **Product requirements** | [KX-02 Ecosystem BRD](KX-02_Ecosystem_Business_Requirements.md) · [KX-03 Kiorex Marketplace](KX-03_Kiorex_Marketplace_PRD.md) · [KX-04 Passport](KX-04_Kiorex_Account_Identity_PRD.md) · [KX-05 Kiorly Clinic](KX-05_Kiorly_Clinic_PRD.md) · [KX-06 Pharmacy](KX-06_Kiorly_Pharmacy_PRD.md) · [KX-07 Lab](KX-07_Kiorly_Lab_PRD.md) · [KX-23 Nurse](KX-23_Kiorly_Nurse_PRD.md) |
-| **Architecture and platform** | [KX-08 Target architecture](KX-08_Target_Architecture_and_Repositories.md) · [KX-09 Contracts, events, money](KX-09_Integration_Contracts_Events_and_Money_Flows.md) · [KX-10 Platform, DevOps, security](KX-10_Platform_DevOps_Security.md) · [KX-21 AWS hosting](KX-21_AWS_Cloud_Hosting_Infrastructure.md) · [KX-24 Notifications and messaging](KX-24_Notifications_and_Messaging_Architecture.md) · [KX-25 Document storage growth](rev23/KX-25_Document_Storage_Growth_and_Retention.md) · [KX-26 System architecture reference](rev23/KX-26_System_Architecture_Reference.md) |
-| **Growth Engine** (Phase 1 built locally and verified 24 Nov 2026; ADRs Proposed) | [KX-27 Growth PRD](rev23/KX-27_Growth_and_Patient_Acquisition_Engine_PRD.md) · [KX-28 Growth architecture](rev23/KX-28_Growth_Engine_System_Architecture.md) · [KX-29 Egypt acquisition and go-to-market](rev23/KX-29_Patient_Acquisition_and_GTM_Strategy_Egypt.md) · [KX-30 Attribution, referrals, rewards, commission](rev23/KX-30_Attribution_Referrals_Rewards_and_Commission_Architecture.md) · [KX-31 SEO, ASO, organic](rev23/KX-31_SEO_ASO_and_Organic_Growth_Strategy.md) · [KX-32 Growth analytics and unit economics](rev23/KX-32_Growth_Analytics_and_Unit_Economics_Reference.md) · [KX-33 Growth roadmap and agent hand-off](rev23/KX-33_Growth_Engine_Implementation_Roadmap_and_Agent_Handoff.md) · source reports in [growth/](growth) · work packages and as-built notes: [GROWTH_PHASE1_WORK_PACKAGES.md](growth/GROWTH_PHASE1_WORK_PACKAGES.md) (Wave 4: L staff app Growth tab, M end-to-end suites 27 and 28) · test flows: module "Growth" in [test-flow/index.html](test-flow/index.html) |
-| **AI, safety, risk** | [KX-11 AI strategy](KX-11_AI_Strategy_Architecture_Governance.md) · [KX-15 Risk and compliance](KX-15_Risk_Compliance_Framework.md) · [KX-16 Clinical safety](KX-16_Clinical_Safety_Quality.md) |
-| **Business** | [KX-12 Pricing](KX-12_Monetization_Pricing.md) · [KX-13 Financial model](KX-13_Financial_Model_Unit_Economics.md) · [KX-14 GTM](KX-14_GTM_Marketing_Plan.md) · [KX-18 Roadmap](KX-18_Roadmap_Operating_Model.md) · [KX-20 Investor brief](KX-20_Investor_Brief.md) |
-| **Launch and brand** | [KX-17 Clinic launch readiness](KX-17_Kiorly_Clinic_Launch_Readiness.md) · [KX-19 Brand, domains, stores](KX-19_Brand_Domains_Store_Accounts.md) |
-| **Rev 2.3 changes** | [CHANGES_2.2_to_2.3.md](CHANGES_2.2_to_2.3.md) (read its backlog before building) · current extracts in [rev23/](rev23) (the PDF generator reads `rev23/` first; the loose `KX-0x..KX-22` files in this folder are the Rev 2.2 extracts; KX-23 and KX-24 are identical in both places) |
-| **Decisions** | [FOUNDER_DECISIONS.md](FOUNDER_DECISIONS.md) |
-| **Provider go-live** | [PROVIDER_GO_LIVE.md](PROVIDER_GO_LIVE.md) · notification layer: [kiorex-contracts/docs/NOTIFICATION_LAYER.md](../kiorex-contracts/docs/NOTIFICATION_LAYER.md) |
-| **Mobile** | [mobile/](mobile) design pack, ADR-033, device and staff-role reports |
-| **Quality reports** | [COMPLETENESS_MATRIX.md](COMPLETENESS_MATRIX.md) · [FINAL_TEST_REPORT.md](FINAL_TEST_REPORT.md) · [FINAL_VERIFICATION_REPORT.md](FINAL_VERIFICATION_REPORT.md) · [UI_REVIEW.md](UI_REVIEW.md) · screenshots in [ui-review/](ui-review) |
-| **Build queue notes** | [autopilot/](autopilot) |
-| **PDF editions** | `node pdf/build.mjs --all` rebuilds every KX document as a designed PDF into `pdf/out/` (git-ignored); conventions and how to add a document in [pdf/README.md](pdf/README.md) |
+| [LLM_HANDOFF.md](LLM_HANDOFF.md) | Handoff for any engineer or agent: rules, repos, state log |
+| [LAUNCH_PREPARATION_GUIDE.md](LAUNCH_PREPARATION_GUIDE.md) | Authoritative row-by-row list of what is open before launch |
 
-## Update of 23 Nov 2026
-Volumes updated in `rev23/` with a "What changed in this revision (23 Nov 2026)" section: KX-00, 01, 03, 04, 05, 06, 07, 08, 09, 10, 16, 17, 18, 20, 22, 23; new volumes KX-24, KX-25 and KX-26; sections added in KX-05, 10, 12, 15, 21 for storage growth. Left untouched (founder's financials, GTM and brand, or no change needed): KX-02, 11, 12, 13, 14, 15, 19, 21. Markdown conventions for rich PDF rendering: blockquotes starting `> **Note**`, `> **Decision**`, `> **Risk**`, `> **Open question**`, `> **Warning**`; status tables use Done, Open, Planned, Blocked; diagrams are mermaid fences.
+## Deep references
 
-## Update of 24 Nov 2026 (Growth Engine)
-New volumes KX-27 to KX-33 (group "Growth Engine" in the PDF set) and a status-labelled "Growth Engine update (24 Nov 2026)" section appended to KX-00, 01 (ADR-041 to ADR-047 Proposed, FD-21 to FD-27 proposed, Q18 to Q21), 02, 03, 04, 05, 06, 07, 08, 09 (contracts 1.10.0 Proposed), 10, 12, 13 (new section 13: inputs, bottom-up check, scenarios, guardrails), 14, 15, 17, 18, 19 (domain reconciliation), 21, 22, 23, 24 and 26. Every growth statement carries one of the labels As-built, Approved target, Proposed, Roadmap, Open decision, Regulatory dependency (legend in KX-27). Nothing growth-related is implemented unless marked As-built; Phase 1 wave 1 was in progress by other agents when this was written, so a verifying agent must re-check the status tables before the Drive upload. KX-23 and KX-24 loose copies in this folder were re-synchronised with `rev23/`; the other loose `KX-00..KX-22` files remain the older Rev 2.2 extracts and were not edited. Not uploaded to Drive.
-
-## Update of 24 Nov 2026 (Rev 2.4 verification)
-All Growth statements in KX-27 to KX-33 were re-verified against code, migrations, OpenAPI files and tests; Phase 1 is built and tested locally (not deployed), ADR-041 to ADR-047 stay Proposed, ADR-039 (telehealth) was found in `clinics-management/Docs/adr` and registered as Accepted. Volumes with a new "Rev 2.4 as-built update" section: KX-02 to KX-10, KX-12 to KX-15, KX-17 to KX-19, KX-21 to KX-24 and KX-26; KX-00 lists all 34 volumes; KX-01 registers ADR-039 and ADR-040. KX-11, 16, 20 and 25 are unchanged. Also refreshed: `COMPLETENESS_MATRIX.md` (Growth rows), `growth/GROWTH_PHASE1_WORK_PACKAGES.md` (section 13), `LAUNCH_PREPARATION_GUIDE.md` (sections 1 to 12, new items 3.6, 11.16 to 11.23, 12.11 to 12.13). The sync record for the Drive upload step is `DOCS_SYNC_MANIFEST.md`. Not uploaded to Drive by this change.
-
-## Update of 25 Nov 2026 (Rev 2.7, Growth Phases 2 to 4)
-KX-01, 03, 05, 09, 12, 13, 14, 15, 24, 27, 28, 29, 30, 31, 32 and 33 are Rev 2.7: Phases 2 to 4 are built locally and launch-locked (KX-33 section 05), ADR-049 to ADR-057 are registered as Proposed (assistant decision numbered ADR-051, scheme A, confirmed by the founder on 25 Nov 2026), the launch guide section 11 is grouped by owner with a status column, and TEST_GUIDE and `test-flow/index.html` carry flows G12 to G37 (G33 to G37 added by the wave 9 finishing pass: loyalty, partner tabs, credit cards, gap closure, sponsored label). PDFs are rebuilt in `_docs/pdf/out/` and not uploaded; see `DOCS_SYNC_MANIFEST.md`.
-
-## Update of 27 Nov 2026 (environment, DNS and domain standard, ADR-059 Proposed)
-New documents (documentation only; nothing deployed, no DNS or AWS change): ADR [adr/ADR-059](adr/ADR-059-unified-environment-dns-subdomain-and-domain-routing.md) · [environments/ENVIRONMENT_STRATEGY.md](environments/ENVIRONMENT_STRATEGY.md) · [environments/DNS_AND_DOMAIN_ARCHITECTURE.md](environments/DNS_AND_DOMAIN_ARCHITECTURE.md) · [environments/SERVICE_URL_REGISTRY.md](environments/SERVICE_URL_REGISTRY.md) · [environments/PILOT_ENVIRONMENT_STRATEGY.md](environments/PILOT_ENVIRONMENT_STRATEGY.md) · [environments/INTERNATIONAL_DOMAIN_ROUTING.md](environments/INTERNATIONAL_DOMAIN_ROUTING.md) · [environments/ENVIRONMENT_CONFIGURATION_STANDARD.md](environments/ENVIRONMENT_CONFIGURATION_STANDARD.md). Canonical machine-readable host list: [registry/service-url-registry.yaml](registry/service-url-registry.yaml), checked by `node _docs/registry/validate-registry.mjs`. Source brief: [briefs/ENV_DOMAIN_STANDARD_BRIEF.md](briefs/ENV_DOMAIN_STANDARD_BRIEF.md). Environment tags: kx-test = test, kx-pilot = pilot, kx-pro = prod.
-
-## Update of 1 Dec 2026 (documentation refresh and diagram atlas)
-New: [architecture/SYSTEM_DIAGRAMS.md](architecture/SYSTEM_DIAGRAMS.md), eight Mermaid diagrams with a status legend (system overview, eRx with signing and trust levels, Lab flow, Radiology referral with PACS DICOMweb and Drive, provider configuration layer, identity engine, AWS kx-test and Huawei Egypt). Every repository README now ends with a "Status and documentation (1 Dec 2026)" block that labels what is BUILT, FIXTURE_TESTED, SIMULATED, OFF or UNVERIFIED. Current entry points by topic: [lab/LAB_FINAL_REPORT.md](lab/LAB_FINAL_REPORT.md) · [erx/ERX_SIGNING_RUNBOOK.md](erx/ERX_SIGNING_RUNBOOK.md) · [radiology/RAD_PACS_DRIVE_INTEGRATION.md](radiology/RAD_PACS_DRIVE_INTEGRATION.md) · [CHANNEL_CONFIGURATION.md](CHANNEL_CONFIGURATION.md) · [identity/PATIENT_IDENTITY_DELIVERY_REPORT.md](identity/PATIENT_IDENTITY_DELIVERY_REPORT.md) · [mobile/APP_SYNC_MATRIX_2026-11-30.md](mobile/APP_SYNC_MATRIX_2026-11-30.md) · [phase0/README.md](phase0/README.md) · [phase0/FINAL_READINESS_REPORT.md](phase0/FINAL_READINESS_REPORT.md). Documentation only; nothing deployed.
+| Folder | Holds |
+|---|---|
+| [rev23/](rev23) | Product requirement volumes KX-00 to KX-34, PAY-01 and PAY-02 (Rev 2.8) |
+| [adr/](adr) | Architecture decision records ADR-059 onward (earlier ones are in `rev23/KX-01`); numbers via `scripts/adr-new.sh` |
+| [phase0/](phase0) | Phase 0 reports, scores, matrices, inventory (owned by the Phase 0 programme) |
+| [lab/](lab), [radiology/](radiology), [dental/](dental), [erx/](erx), [identity/](identity) | One engine document, one status document, and runbooks or manuals each |
+| [environments/](environments) | Environments, DNS, URL registry, cost right-sizing |
+| [mobile/](mobile) | Mobile design, tier matrix, status and testing |
+| [integrations/](integrations) | Provider go-live and the Passport entry contract (platform runbooks live in `kiorex-platform/Docs`) |
+| [growth/](growth), [research/](research) | Growth engine decisions, SEO playbook, research briefs |
+| [security/](security) | Pentest report, performance, incident record |
+| [design/](design) | Design system, UI/UX review findings |
+| [telehealth/](telehealth) | Telehealth plan |
+| [test-flow/](test-flow) | Test evidence screenshots (not documents) |
+| [guides/](guides) | Generators for the screenshot-based manuals (outputs were removed; regenerate with the capture scripts) |
+| [registry/](registry) | Service URL registry and emit scripts |
+| [pdf/](pdf) | PDF builder, handbook composer, published PDFs |

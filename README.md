@@ -22,6 +22,17 @@ Kiorex (patients) and Kiorly by Kiorex (clinics, pharmacies, labs) built to work
 
 ---
 
+## Documentation and status (1 Dec 2026)
+
+| | |
+|---|---|
+| **Read first** | [Handbook](_docs/README.md): twelve numbered documents with diagrams. PDFs: [Executive Overview, Architecture and Engines, Operations and Launch, Security and Compliance, Phase 0 Readiness](_docs/pdf/published) |
+| **Live** | Clinic on AWS at `aa197ff5` for one real pilot organisation. kx-test (AWS) runs platform, Passport, Pharmacy and Lab on mock providers |
+| **Not deployed** | Radiology, Dental, eRx signing (all flags OFF, no key), identity engine, Huawei Egypt (not provisioned) |
+| **Phase 0 verdict** | **NO-GO** for an unconditional baseline (gates F and G not passed); conditional continuation of the Egypt pilot with restricted features off. [Details](_docs/handbook/10_Phase0_Readiness_and_Verdict.md) |
+| **Never claimed** | eRx is not integrated with a national system and not legally valid; no live PSP, WhatsApp, PACS, analyzer or legal-signature vendor has been used |
+
+
 ## What and why
 
 Kiorex v2 is a healthcare ecosystem for Egypt and the region. **Kiorex** is the patient side: a marketplace to discover verified doctors, book **live slots from each clinic's own schedule**, pay a deposit and keep records, with a super admin that owns every feature flag. **Kiorex Passport** is the shared sign-in. **Kiorly by Kiorex** is the provider SaaS: Kiorly Clinic (built, with a Nurse edition), Kiorly Pharmacy and Kiorly Lab. Every Kiorly product works without Kiorex; when connected, they talk through **versioned contracts, HMAC-signed REST and outbox webhooks**, and never share a database or import each other's source. This folder is the parent that holds the product repos, the reference documents, the brand kit and the cross-product end-to-end tests.
@@ -80,7 +91,7 @@ flowchart TB
 | **Truth rule** | Kiorly Clinic is the only system of record for appointments (ADR-005) |
 | **Reference set** | Rev 2.7 (25 Nov 2026) for the changed volumes (the rest Rev 2.4): 34 volumes KX-00 to KX-33, ADRs 001 to 057 (041 to 057 Proposed), contracts 1.12.0 published (1.12.1 to 1.14.0 unreleased) |
 | **Infra** | OpenTofu only (ADR-028); nothing deployed, no AWS deploy until the founder says so |
-| **Providers** | Mock by default; real SMS, Email, WhatsApp, payments, consent, AI and storage adapters are built and need only URLs and credentials: [_docs/PROVIDER_GO_LIVE.md](_docs/PROVIDER_GO_LIVE.md) |
+| **Providers** | Mock by default; real SMS, Email, WhatsApp, payments, consent, AI and storage adapters are built and need only URLs and credentials: [_docs/integrations/PROVIDER_GO_LIVE.md](_docs/integrations/PROVIDER_GO_LIVE.md) |
 
 ## Environments and domains (27 Nov 2026, ADR-059 Proposed)
 Environment tags **kx-test** (test), **kx-pilot** (pilot), **kx-pro** (prod); host pattern `<service>.<env>.<domain>` (production has no environment label). The canonical host list is `_docs/registry/service-url-registry.yaml`; narrative in `_docs/environments/` and `_docs/adr/ADR-059-unified-environment-dns-subdomain-and-domain-routing.md`. Check it with `node _docs/registry/validate-registry.mjs`. Not deployed: no DNS, certificate or AWS change has been made.
@@ -163,7 +174,7 @@ Every capability ships ON and can be switched OFF at global, market or org scope
 
 ## Screens
 
-Real captures from the apps with synthetic data (English, light). More, including Arabic, dark and phone sizes, are in [`_docs/ui-review/`](_docs/ui-review) and [`_docs/UI_REVIEW.md`](_docs/UI_REVIEW.md).
+Real captures from the apps with synthetic data (English, light). More, including Arabic, dark and phone sizes, are in [`_docs/ui-review/`](_docs/ui-review) and [`_docs/design/UI_UX_REVIEW.md`](_docs/design/UI_UX_REVIEW.md).
 
 | Kiorex patient web | Kiorex Expo app | Kiorex Passport |
 |---|---|---|
@@ -229,7 +240,7 @@ All demo data is synthetic (phones `+20100000xxxx`, e-mails `@demo.kiorex.test`)
 
 > :no_entry: **No tax-authority reporting.** No product integrates with, submits to or reports to any tax authority (no ETA e-invoicing, ZATCA, FTA or similar), in any market (ADR-011, KX-01, FD-02). VAT appears only as a configurable line on Kiorly's own invoices and printed payment records; businesses export CSV/PDF for their accountant. A repo test fails if code references such endpoints.
 
-> :test_tube: **Providers are mocked.** Email, WhatsApp, SMS, push, PSPs (Paymob, Fawry, InstaPay), video, maps, OpenAI run on mock adapters (`MODE=mock`, default) that exercise the same code paths, until every other feature is verified. The real adapters (SMS, Email, WhatsApp, payments, consent, AI, storage) are now built in every product and are switched on by env only: see [_docs/PROVIDER_GO_LIVE.md](_docs/PROVIDER_GO_LIVE.md). Staging first; no real credentials in code.
+> :test_tube: **Providers are mocked.** Email, WhatsApp, SMS, push, PSPs (Paymob, Fawry, InstaPay), video, maps, OpenAI run on mock adapters (`MODE=mock`, default) that exercise the same code paths, until every other feature is verified. The real adapters (SMS, Email, WhatsApp, payments, consent, AI, storage) are now built in every product and are switched on by env only: see [_docs/integrations/PROVIDER_GO_LIVE.md](_docs/integrations/PROVIDER_GO_LIVE.md). Staging first; no real credentials in code.
 
 | Rule | Detail |
 |---|---|
@@ -245,7 +256,7 @@ All demo data is synthetic (phones `+20100000xxxx`, e-mails `@demo.kiorex.test`)
 
 ## Decisions
 
-Open founder and human decisions are in one table: **[_docs/FOUNDER_DECISIONS.md](_docs/FOUNDER_DECISIONS.md)** (FD-01 to FD-20: launch gates, real provider credentials, nurse pricing, branding, AWS, pushes). The software always has a safe default, no launch gate is ever recorded by code, and every repo lists its own items in `Docs/NEEDS_HUMAN.md`.
+Open founder and human decisions: **[handbook 09](_docs/handbook/09_Launch_Preparation_and_Founder_Actions.md)** (map) and **[LAUNCH_PREPARATION_GUIDE.md](_docs/LAUNCH_PREPARATION_GUIDE.md)** (authoritative rows: launch gates, real provider credentials, pricing, branding, AWS). The software always has a safe default, no launch gate is ever recorded by code, and every repo lists its own items in `Docs/NEEDS_HUMAN.md`.
 
 ## Brand
 
@@ -264,7 +275,7 @@ kiorex-v2/
 ├── TEST_GUIDE.md         how to run, seed and test every flow with every test user (DEV ONLY)
 ├── TEST_DATA.md          synthetic QA data index (DEV ONLY)
 ├── _brand/               logo SVGs, tokens, Tailwind preset, RN theme, favicons (README inside)
-├── _docs/                KX-00..KX-23 older extracts, rev23/ (current, KX-00..KX-33), DOCS_SYNC_MANIFEST.md, FOUNDER_DECISIONS.md, UI review, autopilot  (README inside)
+├── _docs/                handbook/ (12 documents), rev23/ (KX volumes), adr/, engine folders, pdf/ (builder and published PDFs); DOC_MAP.md  (README inside)
 ├── docs/                 this README's INDEX and images (assets/)
 ├── e2e/                  cross-service end-to-end suite and stack scripts
 ├── scripts/              seed-all, seed-staging, push-all, ops-sync                          (README inside)
@@ -306,9 +317,8 @@ Nothing is deployed; each repo carries `infra/tofu/` for staging and prod. See K
 | [TEST_GUIDE.md](TEST_GUIDE.md) | Step-by-step test guide: run, seed, URLs, users, flows, expected results |
 | [TEST_DATA.md](TEST_DATA.md) | Synthetic personas and logins |
 | [docs/INDEX.md](docs/INDEX.md) | Index of the workspace docs |
-| [_docs/README.md](_docs/README.md) | Map of the 24 reference volumes and reports |
-| [_docs/FOUNDER_DECISIONS.md](_docs/FOUNDER_DECISIONS.md) | Open human decisions |
-| [_docs/CHANGES_2.2_to_2.3.md](_docs/CHANGES_2.2_to_2.3.md) | What changed in Rev 2.3 |
+| [_docs/README.md](_docs/README.md) | **Documentation index**: 12-document handbook with diagrams, PDFs, references |
+| [_docs/DOC_MAP.md](_docs/DOC_MAP.md) | Where every removed or merged document went |
 | [kiorex-contracts/docs/NOTIFICATION_LAYER.md](kiorex-contracts/docs/NOTIFICATION_LAYER.md) | Shared notification layer above the SMS / Email / WhatsApp / Push / in-app adapters (`@kiorex/contracts/notify`, 1.7.0): intents, templates, routing, consent, status model, migration order |
 | [e2e/README.md](e2e/README.md) | Cross-service E2E scenarios |
 | [scripts/README.md](scripts/README.md) | Seeding and helper scripts |

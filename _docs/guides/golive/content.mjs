@@ -393,7 +393,7 @@ ${table(['Call', 'Role', 'Purpose'], [
 <h2>Where this comes from</h2>
 <ul>
 <li>Kiorex: <code>kiorex-platform/apps/api/src/control-plane</code> (controller, flags service, catalogue), <code>apps/api/src/market</code>, <code>apps/ops/src/pages/FlagsPage.tsx</code>, <code>Docs/NEEDS_HUMAN.md</code> rows 10 and 16, <code>Docs/RUNBOOK.md</code>.</li>
-<li>Kiorly: <code>clinics-management/apps/api/src/markets</code>, <code>apps/web/src/features/platform/platform-markets-tab.tsx</code>, <code>platform/data-cells.json</code>, <code>_docs/environments/INTERNATIONAL_DOMAIN_ROUTING.md</code> (ADR-059: a country is launched by configuration, and Kiorly takes the country from the organisation, not the host).</li>
+<li>Kiorly: <code>clinics-management/apps/api/src/markets</code>, <code>apps/web/src/features/platform/platform-markets-tab.tsx</code>, <code>platform/data-cells.json</code>, <code>_docs/environments/ENVIRONMENTS.md</code> (ADR-059: a country is launched by configuration, and Kiorly takes the country from the organisation, not the host).</li>
 <li>Source of this guide and the capture scripts: <code>_docs/guides/golive/</code> (no secrets). Private stack script: <code>e2e/scripts/golive-stack.sh</code>.</li>
 </ul>
 

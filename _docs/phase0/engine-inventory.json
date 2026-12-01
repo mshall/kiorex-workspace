@@ -126,7 +126,7 @@
       "phase": "P0-A",
       "paths": [
         "apps/web i18n parity tests",
-        "_docs/DESIGN_SYSTEM_KIOREX_KIORLY.md"
+        "_docs/design/DESIGN_SYSTEM.md"
       ],
       "note": "AR/EN+RTL strong; country tax/terminology Egypt-only.",
       "finalScore": 70,
@@ -260,7 +260,7 @@
       "phase": "P0-A",
       "paths": [
         "kiorex-erx-core",
-        "_docs/erx/ERX_BACKLOG.md"
+        "_docs/erx/ERX_STATUS.md"
       ],
       "note": "Signing, verify, cancel/supersede, relay built; erx-signing session active; never marketed as legally valid without written confirmation.",
       "finalScore": 80,

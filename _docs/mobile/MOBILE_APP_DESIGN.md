@@ -1,7 +1,7 @@
 # Kiorly mobile app: design (one app, three product modules, tiered)
 
 > Status: **DESIGN ONLY, 20 Nov 2026** (no feature code written). Supersedes the `kiorly` design (single `mobile_staff_app` entitlement, product-login, upgrade screen).
-> Companion docs: [ADR-033](./ADR-033_One_Kiorly_App_Tiered_Mobile.md) · [FEATURE_TIER_MATRIX.md](./FEATURE_TIER_MATRIX.md) · [RISKS_AND_OPEN_QUESTIONS.md](./RISKS_AND_OPEN_QUESTIONS.md) · [STORE_POLICY_NOTE.md](./STORE_POLICY_NOTE.md) (Apple/Google policy, written separately).
+> Companion docs: [ADR-033](./ADR-033_One_Kiorly_App_Tiered_Mobile.md) · [FEATURE_TIER_MATRIX.md](./FEATURE_TIER_MATRIX.md) · [MOBILE_STATUS_AND_TESTING.md](./RISKS_AND_OPEN_QUESTIONS.md) · [MOBILE_STATUS_AND_TESTING.md](./STORE_POLICY_NOTE.md) (Apple/Google policy, written separately).
 > Everything marked **[verified]** was read in code on this date (paths relative to the workspace root `kiorex-v2/`). Everything marked **[gap]** does not exist yet. Where this design disagrees with an earlier document, the disagreement is flagged in section 0, not silently resolved.
 
 ## 0. Conflicts found while auditing (read first)
@@ -314,7 +314,7 @@ CI runs it in `clinics-management`, `kiorly-pharmacy`, `kiorly-lab` and (registr
 * Locked capabilities appear in a collapsed **"Not included in your organization's current plan"** list inside Work (greyed, lock glyph, no badge colours that imply sale). Tap opens a bottom sheet:
   > **Not included in your organization's current plan.** Your clinic owner can manage plans from the Kiorly web app.
   (AR copy via i18n; "clinic" becomes pharmacy/lab/practice per product and Nurse edition.) No price, no plan name, no tier name, no "Pro", no button, no external link, no QR, no email-us prompt.
-* Owners/admins (server flag `canViewPlanInfo`) see **Me → Plan & billing**: an information screen with the same neutral sentence. It opens nothing payable and contains no link. Whether even a plain-text web address may appear is a store-policy question for [STORE_POLICY_NOTE.md](./STORE_POLICY_NOTE.md); default here is no address.
+* Owners/admins (server flag `canViewPlanInfo`) see **Me → Plan & billing**: an information screen with the same neutral sentence. It opens nothing payable and contains no link. Whether even a plain-text web address may appear is a store-policy question for [MOBILE_STATUS_AND_TESTING.md](./STORE_POLICY_NOTE.md); default here is no address.
 * Android uses the same neutral build by default (`LOCKED_UX=neutral`). A richer Android variant is a build-time setting, not a runtime one, and needs its own policy review.
 * Role-denied or scope-denied capabilities are hidden (not "locked"). Flag-OFF capabilities are hidden.
 * **Lite is never empty**: Work always contains the core tier and Home always shows the safety banner/alerts; the locked list is secondary, never the only content. A test renders each module for a Lite org and asserts at least N available tiles.
@@ -387,9 +387,9 @@ Identity carries no clinical data (ADR-013). Role hints never grant access by th
 Match the web model `AuditService.recordEvent({tenantId, actorId, clinicId, action, resource, resourceId, metadata})` **[verified]**. New mobile events: `mobile.session_started|ended`, `mobile.device_registered|revoked` (exist), `mobile.patient_viewed {via: schedule|search|summary|scan}`, `mobile.patient_searched {queryLength}` (never the text), `mobile.document_viewed`, `mobile.result_approved`, `mobile.rx_signed`, `mobile.alert_acknowledged` (exists), `mobile.entitlement_denied`, `mobile.export`. Each includes `deviceId`, `platform`, `appVersion`. Gap: today `/mobile/schedule|search` and `/patients/:id/summary` reads are not audited (C11) **[gap, M across three products]**; Pharmacy and Lab have audit modules but mobile read coverage was not verified.
 
 ### 9.5 Legal sign-off items that apply to mobile (NEEDS_HUMAN)
-Full ids with how each bites mobile are in [RISKS_AND_OPEN_QUESTIONS.md §3](./RISKS_AND_OPEN_QUESTIONS.md#3-legal-and-clinical-sign-offs-that-apply-to-mobile). Code must name gates, never record them (CLAUDE.md).
+Full ids with how each bites mobile are in [MOBILE_STATUS_AND_TESTING.md §3](./RISKS_AND_OPEN_QUESTIONS.md#3-legal-and-clinical-sign-offs-that-apply-to-mobile). Code must name gates, never record them (CLAUDE.md).
 
-## 10. Store readiness (summary; policy detail in [STORE_POLICY_NOTE.md](./STORE_POLICY_NOTE.md))
+## 10. Store readiness (summary; policy detail in [MOBILE_STATUS_AND_TESTING.md](./STORE_POLICY_NOTE.md))
 * Accounts: one Apple organization account (DUNS) and one Google organization account (KX-19 §04, ADR-018): **NEEDS_HUMAN, do not create**.
 * Privacy labels / Data safety: contact info, health & fitness (patient data viewed by clinicians), user content (notes, scribe audio), identifiers (device id), location (home-visit check-in, coarse), diagnostics; data linked to identity; not used for tracking. Google **Health apps declaration** completed; "healthcare professional tool" positioning.
 * **No diagnosis claims.** AI scribe is *documentation assistance a clinician reviews and signs*: record -> draft -> clinician signs, labelled per `Docs/AI_HONEST_LABELS.md`; never auto-filed.

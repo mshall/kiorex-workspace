@@ -6,9 +6,9 @@ Status: **wave 0 (discovery and baseline) done; waves 1 to 8 not started.** No e
 
 | Brief deliverable | Existing home |
 |---|---|
-| Architecture AS-IS / TO-BE, three-layer model | `_docs/architecture/STRATEGIC_PLATFORM_ARCHITECTURE.md`, `ARCHITECTURE_STANDARDS_AND_GUARDRAILS.md`, `GOLDEN_PATH.md` |
-| Capability ownership and duplication | `_docs/architecture/CAPABILITY_OWNERSHIP_MATRIX.md` (gaps G-01..G-08, ADR-096) |
-| Vertical extension framework (KVF 1.2.0), template and docs | `kiorly-radiology/packages/vertical-framework`, `_docs/radiology/HOW_TO_ADD_A_VERTICAL.md`, scaffold script, reference vertical (Home Physiotherapy SCAFFOLD) |
+| Architecture AS-IS / TO-BE, three-layer model | `_docs/handbook/02_Architecture_and_Diagrams.md`, `02_Architecture_and_Diagrams.md`, `02_Architecture_and_Diagrams.md` |
+| Capability ownership and duplication | `_docs/handbook/02_Architecture_and_Diagrams.md` (gaps G-01..G-08, ADR-096) |
+| Vertical extension framework (KVF 1.2.0), template and docs | `kiorly-radiology/packages/vertical-framework`, `_docs/radiology/RAD_PRODUCT_ARCHITECTURE.md`, scaffold script, reference vertical (Home Physiotherapy SCAFFOLD) |
 | Vertical registry, four-mode conformance, fitness functions R1..R14, import-cycle ratchet, contract compat gate | `platform/` (`npm test`, `node kpi/baseline.ts`) |
 | Event catalogue, flags catalogue, OpenAPI | `kiorex-contracts` (events/index.json, flags/catalogue.json) |
 | Operating modes (standalone, marketplace, department, multi-branch, group, hybrid) | KVF `operating-mode.ts` + registry tests |

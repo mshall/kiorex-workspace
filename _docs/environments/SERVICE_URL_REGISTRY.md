@@ -87,5 +87,5 @@ Notes on the snapshot:
 
 1. Edit the YAML in a branch of the workspace repository; run the validator.
 2. The pull request shows the generated diffs for CORS, redirects and DNS (`--emit`); the founder approves anything that adds a public host, an issuer redirect URI or a DNS record.
-3. Generated files in each product repository are refreshed from the registry (see `ENVIRONMENT_CONFIGURATION_STANDARD.md`). Never edit a generated file by hand.
+3. Generated files in each product repository are refreshed from the registry (see `ENVIRONMENTS.md`). Never edit a generated file by hand.
 4. Never put a secret, credential, account id other than the documented AWS account ids, or an internal IP in the registry.

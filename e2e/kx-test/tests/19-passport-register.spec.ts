@@ -25,7 +25,7 @@ async function toPassport(ctx: BrowserContext, via: 'signin' | 'join' = 'signin'
   await page.goto(`${URLS.patientWeb}/${via === 'join' ? 'join' : ''}`);
   const req = page.waitForRequest((r) => r.url().startsWith(`${URLS.passport}/auth?`), { timeout: 30_000 });
   if (via === 'signin') await page.getByRole('button', { name: /^(Sign in|Log in)$/i }).first().click();
-  await page.getByTestId('entry-continue').click(); // the Kiorex entry page (Sign in | Join us) comes before Passport (PASSPORT_ENTRY_CONTRACT.md)
+  await page.getByTestId('entry-continue').click(); // the Kiorex entry page (Sign in | Join us) comes before Passport (integrations/PASSPORT_ENTRY_CONTRACT.md)
   const authUrl = (await req).url();
   await page.waitForURL((u) => u.host === passportHost && u.pathname.startsWith('/interaction/'), { timeout: 30_000 });
   await page.locator('#phone').waitFor();
@@ -88,7 +88,7 @@ test.describe.serial('Passport: create account, sign in, duplicate, Go back', ()
   test('Go back from the first step returns to the app that sent the person; a hostile return_to is never followed', async ({ browser }) => {
     const ctx = await fresh(browser); const { page, authUrl } = await toPassport(ctx);
     await page.getByRole('button', { name: 'Go back' }).click();
-    // no return_to: kiorex-web is answered with the OAuth cancel (access_denied) and lands on its own entry page with the calm "cancelled" message (PASSPORT_ENTRY_CONTRACT.md)
+    // no return_to: kiorex-web is answered with the OAuth cancel (access_denied) and lands on its own entry page with the calm "cancelled" message (integrations/PASSPORT_ENTRY_CONTRACT.md)
     await page.waitForURL((u) => u.origin === appOrigin && !u.pathname.startsWith('/auth/callback'), { timeout: 30_000 });
     expect(new URL(page.url()).host).not.toBe(passportHost); expect(new URL(page.url()).pathname.replace(/^\/(en|ar)(?=\/|$)/, '')).toBe('/signin'); // language prefix since 29 Nov 2026
     // a return_to on a registered origin is honoured; foreign ones fall back to the same cancel answer, never to the attacker

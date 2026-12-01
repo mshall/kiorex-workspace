@@ -216,7 +216,7 @@ Internal facts trace to mshall/clinics-management @ 6b24a79 (19 Nov 2026) or to 
 
 Scripts (workspace `scripts/`, `e2e/scripts/`): `e2e/scripts/up.sh [--build] [--seed] [--restart]` and `down.sh` start and stop Passport, Clinic, Kiorex, Pharmacy and Lab APIs (by port; never :3000); `scripts/seed-all.sh [--reset]` seeds synthetic demo data in dependency order (Passport, Clinic including Nurse tenants, Pharmacy, Lab, provider sync, Kiorex, and the three staff-app `seed:mobile` seeds), idempotent and refusing production; `scripts/seed-staging.sh --dry-run` prints the AWS staging plan (a human deploys first); `scripts/push-all.sh` pushes only with founder authorization and never touches Clinic `main`; `scripts/ops-sync.mjs` triggers a provider sync. Seed credentials are DEV ONLY and live in `TEST_DATA.md` and each repo's `DEMO_DATA.md`.
 
-Build-agent additions: read `_docs/PROVIDER_GO_LIVE.md`, `kiorex-contracts/docs/NOTIFICATION_LAYER.md` and KX24 before touching messaging; new messaging code goes through `@kiorex/contracts/notify`; staff-app work follows `_docs/mobile/` and never adds prices or upgrade buttons on iOS.
+Build-agent additions: read `_docs/integrations/PROVIDER_GO_LIVE.md`, `kiorex-contracts/docs/NOTIFICATION_LAYER.md` and KX24 before touching messaging; new messaging code goes through `@kiorex/contracts/notify`; staff-app work follows `_docs/mobile/` and never adds prices or upgrade buttons on iOS.
 
 ## What changed in this revision (23 Nov 2026)
 - Added kiorly to the repository map and §13 with repository states, scripts and seeds.
@@ -251,7 +251,7 @@ Rev 2.4 verification (24 Nov 2026): checked against the repositories, with the s
 
 ## Rev 2.8: workspace ownership, repository states, 27 Nov 2026 (ADR-059 Accepted)
 
-The workspace repository (`kiorex-workspace`) owns the canonical URL registry (`_docs/registry/service-url-registry.yaml`, validated by `validate-registry.mjs`), the environment documents in `_docs/environments/`, the OpenTofu tree `infra/tofu` and the PDF builder. Each product repository generates its host configuration from the registry (required changes per repository: `_docs/environments/ENVIRONMENT_STRATEGY.md` section 9). The ADR-038 `config/domains.json` in `kiorex-account` becomes a generated file.
+The workspace repository (`kiorex-workspace`) owns the canonical URL registry (`_docs/registry/service-url-registry.yaml`, validated by `validate-registry.mjs`), the environment documents in `_docs/environments/`, the OpenTofu tree `infra/tofu` and the PDF builder. Each product repository generates its host configuration from the registry (required changes per repository: `_docs/environments/ENVIRONMENTS.md` section 9). The ADR-038 `config/domains.json` in `kiorex-account` becomes a generated file.
 
 > **Status** Deployment, 27 Nov 2026. Only Kiorly Clinic is deployed, on AWS (account 990597228737, eu-central-1, environment kx-test): it was deployed on 24 and 25 Nov 2026 and the deploy of `main` succeeded on 27 Nov 2026. Kiorex, Passport, Pharmacy and Lab are not deployed. Where this volume says "nothing is deployed", it describes the date it was written and those four products.
 

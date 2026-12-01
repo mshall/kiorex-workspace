@@ -15,7 +15,7 @@ Tags: Notification layer · Channel adapters · Consent and PHI guard · Provide
 | STATUS | Built layer: Done in kiorex-platform; Planned elsewhere. Control plane: Proposed |
 | OWNER ROLE | Chief Software Architect |
 | AUDIENCE | Engineering, build agents, operations, DPO / CMO reviewers, technical due diligence |
-| RELATED | KX-01 ADR-034, ADR-035; KX-04 KA-02; KX-08 §12; KX-09 §08; KX-10 §08; KX-16; KX-17; `_docs/PROVIDER_GO_LIVE.md`; `kiorex-contracts/docs/NOTIFICATION_LAYER.md` |
+| RELATED | KX-01 ADR-034, ADR-035; KX-04 KA-02; KX-08 §12; KX-09 §08; KX-10 §08; KX-16; KX-17; `_docs/integrations/PROVIDER_GO_LIVE.md`; `kiorex-contracts/docs/NOTIFICATION_LAYER.md` |
 
 ## Key numbers (verified 23 Nov 2026)
 - **1** shared layer, **0** new services: a TypeScript package, no network hop, no shared database (ADR-034).
@@ -138,7 +138,7 @@ sequenceDiagram
 ## 05 Channel adapters and provider contract
 Every product wraps its existing provider client as a `ChannelAdapter` (`send`, `parseWebhook`, `verify`); push with several devices is sent once per device and succeeds if any device accepts. Below the adapter, each kind follows the same provider contract (ADR-035): port plus `mock` plus `real`, timeouts, retries with backoff on network, timeout, 429 and 5xx (never 4xx), the same `Idempotency-Key` on every retry, error mapping without vendor body, URL, key or recipient, HMAC-SHA256 webhooks over the raw body with 5 min timestamp tolerance, de-duplication, forward-only statuses, fail-fast startup validation (names only), dev-only simulators that answer 404 in production and in real mode, and one mapping file per kind as the only vendor-specific code.
 
-Environment contract (full table in `_docs/PROVIDER_GO_LIVE.md`): `<KIND>_MODE` (`mock` default | `real`), `<KIND>_API_URL`, `<KIND>_API_KEY`, `<KIND>_WEBHOOK_SECRET`, SMS `SMS_SENDER_ID`, EMAIL `EMAIL_FROM`, WhatsApp `WHATSAPP_SENDER_ID` and optional `WHATSAPP_TEMPLATE_MAP`, tuning `<KIND>_TIMEOUT_MS` (default 8000 or 10000), `<KIND>_MAX_RETRIES` (2), `<KIND>_BACKOFF_MS` (300). Legacy switches (`MESSAGING_MODE`, `PSP_MODE`, `MOBILE_PUSH_MODE`, `KIORLY_PROVIDER_MODE_<KIND>`) still work as defaults.
+Environment contract (full table in `_docs/integrations/PROVIDER_GO_LIVE.md`): `<KIND>_MODE` (`mock` default | `real`), `<KIND>_API_URL`, `<KIND>_API_KEY`, `<KIND>_WEBHOOK_SECRET`, SMS `SMS_SENDER_ID`, EMAIL `EMAIL_FROM`, WhatsApp `WHATSAPP_SENDER_ID` and optional `WHATSAPP_TEMPLATE_MAP`, tuning `<KIND>_TIMEOUT_MS` (default 8000 or 10000), `<KIND>_MAX_RETRIES` (2), `<KIND>_BACKOFF_MS` (300). Legacy switches (`MESSAGING_MODE`, `PSP_MODE`, `MOBILE_PUSH_MODE`, `KIORLY_PROVIDER_MODE_<KIND>`) still work as defaults.
 
 ## 06 Provider table per channel
 | Channel | Vendor (decision) | Adapter status | What is needed to go live | Status |
@@ -255,7 +255,7 @@ Open decisions carried from the draft: OD-1 Egyptian SMS vendor (Infobip, Twilio
 | OQ-8 | First live test belongs in the pre-launch staging pass (FD-04) | CEO | Planned |
 
 ## What changed in this revision (23 Nov 2026)
-- New volume. Documents the shared notification layer (`@kiorex/contracts/notify` 1.7.0, adopted in kiorex-platform) and the provider adapter contract that every backend now follows (`_docs/PROVIDER_GO_LIVE.md`).
+- New volume. Documents the shared notification layer (`@kiorex/contracts/notify` 1.7.0, adopted in kiorex-platform) and the provider adapter contract that every backend now follows (`_docs/integrations/PROVIDER_GO_LIVE.md`).
 - Preserves the Drive draft's target control plane as Proposed, renumbers its decision (ADR-034/035) because ADR-033 is the mobile-app decision, and lists every divergence in §02.
 - Not verified: any live vendor delivery, real push delivery, persistence of the dispatch store in production, GitHub visibility of the repos named in the draft.
 

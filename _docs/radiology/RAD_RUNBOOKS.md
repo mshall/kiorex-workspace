@@ -36,7 +36,7 @@ Roll back to the previous version (`rollback`), which creates a new audited vers
 
 ## PACS report attach-back dead-lettered
 
-Integrations tab, "Report attach-back queue": read the code. `PACS_AUTH`: rotate the secret (`PUT /v1/integrations/secrets/:name`), then Retry. `PACS_TLS`: fix the CA or client certificate secret. `NO_STUDY` or `PACS_NOT_FOUND`: the study left the archive; re-send it or run "Find study in the archive". Retry requeues with attempts reset. Details: `RAD_PACS_DRIVE_INTEGRATION.md`.
+Integrations tab, "Report attach-back queue": read the code. `PACS_AUTH`: rotate the secret (`PUT /v1/integrations/secrets/:name`), then Retry. `PACS_TLS`: fix the CA or client certificate secret. `NO_STUDY` or `PACS_NOT_FOUND`: the study left the archive; re-send it or run "Find study in the archive". Retry requeues with attempts reset. Details: `RAD_PRODUCT_ARCHITECTURE.md`.
 
 ## Google Drive exports stuck
 

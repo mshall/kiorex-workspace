@@ -129,7 +129,7 @@ test.describe('booking and throwaway organisation', () => {
   });
   test('throwaway organisation "[TEST] KX E2E Clinic": its owner signs in with the password from Secrets Manager, its provider is LIVE in the Clinic and listed LIVE in the platform (never Dr Ahmed Shall\'s organisation)', async ({ browser }) => {
     const bag = e2eSecrets(); const password = bag.CLINIC_E2E_OWNER_PASSWORD;
-    test.skip(!password, 'CLINIC_E2E_OWNER_PASSWORD is not in the /kx/test/e2e secret: create the throwaway organisation first (see infra/tofu/docs/DEPLOY_LOG_kx-test_clinic_access.md)');
+    test.skip(!password, 'CLINIC_E2E_OWNER_PASSWORD is not in the /kx/test/e2e secret: create the throwaway organisation first (see infra/tofu/docs/DEPLOY_LOG.md)');
     for (const base of [CLINIC, LEGACY]) {
       const c = await pwRequest.newContext();
       try {

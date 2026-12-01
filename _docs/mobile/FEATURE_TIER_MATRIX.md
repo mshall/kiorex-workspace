@@ -1,6 +1,6 @@
 # Feature x product x tier matrix (Kiorly app)
 
-> Audit date 20 Nov 2026. Backend status is from reading the controllers/services in `clinics-management` (branch `kiorex`), `kiorly-pharmacy` (main), `kiorly-lab` (main). Design context: [MOBILE_APP_DESIGN.md](./MOBILE_APP_DESIGN.md) · decision: [ADR-033](./ADR-033_One_Kiorly_App_Tiered_Mobile.md) · unknowns: [RISKS_AND_OPEN_QUESTIONS.md](./RISKS_AND_OPEN_QUESTIONS.md).
+> Audit date 20 Nov 2026. Backend status is from reading the controllers/services in `clinics-management` (branch `kiorex`), `kiorly-pharmacy` (main), `kiorly-lab` (main). Design context: [MOBILE_APP_DESIGN.md](./MOBILE_APP_DESIGN.md) · decision: [ADR-033](./ADR-033_One_Kiorly_App_Tiered_Mobile.md) · unknowns: [MOBILE_STATUS_AND_TESTING.md](./RISKS_AND_OPEN_QUESTIONS.md).
 > **Gaps are listed, not invented.** No endpoint below is proposed unless a row says "new".
 
 ## How to read

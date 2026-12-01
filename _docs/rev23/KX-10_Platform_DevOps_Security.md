@@ -189,7 +189,7 @@ Rev 2.4 verification (24 Nov 2026): checked against the repositories, with the s
 
 ## Rev 2.8: environments, OpenTofu and the provider switch (27 Nov 2026, ADR-059 Accepted)
 
-Environments are `dev`, `test`, `staging`, `pilot` and `prod` (tags kx-test, kx-pilot, kx-pro); only test, pilot and prod are provisioned. Certificates are per environment and domain; a production wildcard never covers a non-production host. Non-production access control is real (invitation-only accounts, edge gate, noindex), not robots.txt alone. CORS and OIDC redirect lists are generated from the registry. Hardcoded production host defaults found in code (platform 23, Clinic 10, Passport 2, staff app 2 on 27 Nov 2026) are tracked in `_docs/environments/DNS_AND_DOMAIN_ARCHITECTURE.md` section 9.
+Environments are `dev`, `test`, `staging`, `pilot` and `prod` (tags kx-test, kx-pilot, kx-pro); only test, pilot and prod are provisioned. Certificates are per environment and domain; a production wildcard never covers a non-production host. Non-production access control is real (invitation-only accounts, edge gate, noindex), not robots.txt alone. CORS and OIDC redirect lists are generated from the registry. Hardcoded production host defaults found in code (platform 23, Clinic 10, Passport 2, staff app 2 on 27 Nov 2026) are tracked in `_docs/environments/ENVIRONMENTS.md` section 9.
 
 > **Status** Deployment, 27 Nov 2026. Only Kiorly Clinic is deployed, on AWS (account 990597228737, eu-central-1, environment kx-test): it was deployed on 24 and 25 Nov 2026 and the deploy of `main` succeeded on 27 Nov 2026. Kiorex, Passport, Pharmacy and Lab are not deployed. Where this volume says "nothing is deployed", it describes the date it was written and those four products.
 

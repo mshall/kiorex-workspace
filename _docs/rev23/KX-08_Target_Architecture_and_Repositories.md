@@ -326,7 +326,7 @@ flowchart LR
 Adoption: kiorex-platform done; Passport, Lab, Pharmacy, Clinic planned in that order.
 
 ### 12.2 Provider adapter contract (ADR-035)
-Every outbound dependency (SMS, Email, WhatsApp, Payment, Push, Storage, Consent, AI) has a port plus `mock` and `real` implementations chosen by `<KIND>_MODE`, with timeouts, retries (never on 4xx), the same idempotency key on every attempt, signed webhooks, fail-fast startup validation and one mapping file per vendor. Details: `_docs/PROVIDER_GO_LIVE.md`. Remaining for go-live is only URLs and credentials, template approvals and PSP onboarding.
+Every outbound dependency (SMS, Email, WhatsApp, Payment, Push, Storage, Consent, AI) has a port plus `mock` and `real` implementations chosen by `<KIND>_MODE`, with timeouts, retries (never on 4xx), the same idempotency key on every attempt, signed webhooks, fail-fast startup validation and one mapping file per vendor. Details: `_docs/integrations/PROVIDER_GO_LIVE.md`. Remaining for go-live is only URLs and credentials, template approvals and PSP onboarding.
 
 ### 12.3 Staff mobile app (ADR-033, Proposed)
 ```mermaid

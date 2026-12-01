@@ -1,6 +1,6 @@
 # eRx signing: what is built, the switches, key rotation and the order to turn things on
 
-Date 30 Nov 2026. Companion to `ADR-066-erx-signing-and-kms.md` (Proposed) and `ERX_BACKLOG.md`. **Everything below is built, tested and OFF by default. No key exists, nothing is deployed, nothing is paid.** A signature is a technical integrity control; nothing here says it is legally valid in any market (counsel decides that).
+Date 30 Nov 2026. Companion to `ADR-066-erx-signing-and-kms.md` (Proposed) and `ERX_STATUS.md`. **Everything below is built, tested and OFF by default. No key exists, nothing is deployed, nothing is paid.** A signature is a technical integrity control; nothing here says it is legally valid in any market (counsel decides that).
 
 ## 1. The chain, end to end
 

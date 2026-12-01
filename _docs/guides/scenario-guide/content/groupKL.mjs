@@ -1,5 +1,5 @@
 import { H, REG, OTP } from './common.mjs';
-export const GROUP_K = { id: 'K', title: 'Mobile apps and deep links', lead: 'Two Expo apps built with the kx-test profile (hosts generated from the URL registry): Kiorex patient (`com.kiorex.app`, `kiorex://`) and Kiorly staff (`com.kiorly.app`, `kiorly://`). Everything external is mock. Full detail: `_docs/guides/MOBILE_TESTING_GUIDE.md`.' };
+export const GROUP_K = { id: 'K', title: 'Mobile apps and deep links', lead: 'Two Expo apps built with the kx-test profile (hosts generated from the URL registry): Kiorex patient (`com.kiorex.app`, `kiorex://`) and Kiorly staff (`com.kiorly.app`, `kiorly://`). Everything external is mock. Full detail: `_docs/mobile/MOBILE_STATUS_AND_TESTING.md`.' };
 export const GROUP_L = { id: 'L', title: 'Security, edge cases, Arabic and error states', lead: 'Controls that must keep working: rate limits, CORS, noindex, signed partner requests, friendly MFA screens, right-to-left layouts and offline behaviour.' };
 export const SK = [
 { id: 'S110', group: 'K', ver: 'docs', apps: ['Patient app', 'Staff app'], title: 'Android: side-load the test APKs',
@@ -52,7 +52,7 @@ export const SK = [
   edge: ['Kill the app during checkout; low connectivity.'],
   check: ['Ops, Messaging: no real push is sent.'],
   related: ['S10', 'S112', 'S123'], shots: ['t-brand-web-ar'],
-  note: 'From `MOBILE_TESTING_GUIDE.md` section 4; the web build was verified end to end by `e2e/kx-test-mobile` (12 tests).' },
+  note: 'From `MOBILE_STATUS_AND_TESTING.md` section 4; the web build was verified end to end by `e2e/kx-test-mobile` (12 tests).' },
 
 { id: 'S114', group: 'K', ver: 'docs', apps: ['Staff app'], title: 'Staff app checklist against kx-test',
   purpose: 'Pick a product tile, sign in with Passport, and test the role-appropriate screens.',
@@ -65,7 +65,7 @@ export const SK = [
   edge: ['Revoked session while the app is open.'],
   check: ['Ops flags `mobile_staff_app`.'],
   related: ['S56', 'S05', 'S34'], shots: [],
-  note: 'From `MOBILE_TESTING_GUIDE.md` section 5; staff app Playwright covered in the 27 Nov report.' },
+  note: 'From `MOBILE_STATUS_AND_TESTING.md` section 5; staff app Playwright covered in the 27 Nov report.' },
 ];
 export const SL = [
 { id: 'S120', group: 'L', ver: 'ran', apps: ['Passport', 'API', 'Kiorly site'], title: 'Rate limits and race conditions',

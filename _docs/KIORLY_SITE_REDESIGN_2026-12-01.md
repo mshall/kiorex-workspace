@@ -12,4 +12,4 @@
 
 **Not done / honest limits.** Arabic copy is functional draft wording and still needs a native review (unchanged rule). The Lighthouse SEO score of 69 is the intentional `noindex` of the test host. Screens in the product tabs are the existing illustrative SVG mock-ups (no real data). The live pane screenshots were taken while the page was still animating in; the verified states are the local ones above plus a live check of the HTML, assets and an empty console.
 
-**Deploy and rollback.** See the 1 Dec 2026 section of `infra/tofu/docs/DEPLOY_LOG_kx-test.md`. Rollback: build the previous account commit `fffe2ea` with `--env test` and sync the same way (old hashed assets were kept in the bucket).
+**Deploy and rollback.** See the 1 Dec 2026 section of `infra/tofu/docs/DEPLOY_LOG.md`. Rollback: build the previous account commit `fffe2ea` with `--env test` and sync the same way (old hashed assets were kept in the bucket).

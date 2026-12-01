@@ -38,7 +38,7 @@ Record the answer here and in the handoff. Never promote data without that answe
 | 2.5 | Universal Links / App Links (GRW-P1-H). **Two associations:** Kiorly staff app on `www.kiorly.com` (`/open/*` only: `/signin/*` was removed from `domains.json` and the AASA template on 24 Nov 2026 so a Passport redirect to the web callback is never captured by the app) and the Kiorex patient app on `kiorex.com` (`/ar|en/<cc>/doctor|clinic/*`, `/r/*`, `/q/*`, `/appointment/*`, `/a/*`). Needs the Apple Developer Team ID and the Play **app-signing** key SHA-256 (Play Console, App signing; not the upload key) for each app id (`com.kiorly.app`, `com.kiorex.app`). Templates: `kiorex-account/config/app-links/*.json` (`*.kiorex.json` for the patient app). The Kiorex API renders the patient files from `APPLE_TEAM_ID` and `ANDROID_SHA256_CERT_FINGERPRINTS` at `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`; the CDN must route `/.well-known/*`, `/r/*`, `/q/*`, `/a/*` and `/appointment/*` of `kiorex.com` to the API (or the public-site role), with **no redirect** and `Content-Type: application/json` for the two files. Set `APP_LINK_HOST`/`STAFF_LINK_HOST` only for staging builds. The associated-domains entitlement and the intent filters are native config: **a new native build (EAS) is required**, they cannot ship over the air. Verify on device: iOS `swcd` diagnostics or tapping a link in Notes; Android `adb shell pm get-app-links com.kiorex.app` shows `verified`. Also set `IOS_APP_STORE_URL` and `ANDROID_PLAY_STORE_URL` for the fallback pages once the listings exist (store accounts are NEEDS_HUMAN, KX-19 section 04), `REGIONAL_API_ENDPOINTS` (JSON per market) and `MIN_APP_VERSION` for `GET /api/v1/bootstrap`. | F | Not production-verifiable without the Team ID and fingerprints |
 | 2.6 | Product CORS allow-lists, OIDC redirect URIs, `PUBLIC_BASE_URL` and `KIORLY_HOME_ORIGINS` per product from the domain table. Production without `KIORLY_HOME_ORIGINS` refuses every handoff. | D | Production config test fails on localhost or unlisted hosts. |
 
-> **27 Nov 2026 (ADR-059, Proposed):** the host list in 2.2 is superseded by `_docs/registry/service-url-registry.yaml` (`passport.`, `clinics.`, `pharmacies.`, `labs.`, `app.`, one `api.` per domain, `<env>` labels, tags kx-test, kx-pilot, kx-pro). Recommended order: sign ADR-059; delegate only the `test` child zones first (two NS records, nothing else changes at the registrars), then the apex zones before pilot. Every DNS, ACM, provisioning and deploy step stays a founder approval: `_docs/environments/ENVIRONMENT_STRATEGY.md` section 10.
+> **27 Nov 2026 (ADR-059, Proposed):** the host list in 2.2 is superseded by `_docs/registry/service-url-registry.yaml` (`passport.`, `clinics.`, `pharmacies.`, `labs.`, `app.`, one `api.` per domain, `<env>` labels, tags kx-test, kx-pilot, kx-pro). Recommended order: sign ADR-059; delegate only the `test` child zones first (two NS records, nothing else changes at the registrars), then the apex zones before pilot. Every DNS, ACM, provisioning and deploy step stays a founder approval: `_docs/environments/ENVIRONMENTS.md` section 10.
 
 ## 3. Secrets and keys (Secrets Manager; values never in code, tfvars or state)
 
@@ -120,7 +120,7 @@ Every provider runs behind a `MODE=mock|real` adapter. Full checklists: `kiorex-
 | 9.5 | Monitoring and alerting: lead alerts, safety alerts, outbox lag, circuit breakers, 5xx and 503 (pool exhaustion) dashboards. | A, D | |
 | 9.6 | Open technical follow-ups: Clinic route-matrix maps verified against live AWS, a per-partner stale session limit for Pharmacy/Lab webs, the Lambda Node 26 move, TS 7 blockers, lint warnings promoted to errors. | D | |
 | 9.7 | Branches: `main` of `clinics-management` deploys to AWS on push (`deploy-aws.yml`). `kiorex` has no automatic deployment. Decide when pushes to `main` may deploy and drop `[skip ci]`. | F | |
-| 9.8 | **DONE 27 Nov 2026: published demo password removed from the live Clinic.** Seed Lambda `PRISMA_SEED_ENSURE_DEMO_PASSWORDS=false`; 31 seeded logins rotated through the Clinic's own change-password route; CI smoke login from the GitHub secrets `SMOKE_LOGIN_EMAIL` / `SMOKE_LOGIN_PASSWORD` (hard failure when unset); published dev marketplace client deactivated. Values: AWS Secrets Manager `/kx/test/clinic-live-accounts` and the git-ignored `_private/DEMO_ACCOUNTS.md`. For pilot and prod: repeat the same posture on day one (no seeded demo accounts at all in prod). Details `infra/tofu/docs/DEPLOY_LOG_kx-test_clinic_access.md`. | D | Founder: sign in once on both Clinic hosts with the new `admin@drahmedshall.com` password from the private register and keep it in the password manager. |
+| 9.8 | **DONE 27 Nov 2026: published demo password removed from the live Clinic.** Seed Lambda `PRISMA_SEED_ENSURE_DEMO_PASSWORDS=false`; 31 seeded logins rotated through the Clinic's own change-password route; CI smoke login from the GitHub secrets `SMOKE_LOGIN_EMAIL` / `SMOKE_LOGIN_PASSWORD` (hard failure when unset); published dev marketplace client deactivated. Values: AWS Secrets Manager `/kx/test/clinic-live-accounts` and the git-ignored `_private/DEMO_ACCOUNTS.md`. For pilot and prod: repeat the same posture on day one (no seeded demo accounts at all in prod). Details `infra/tofu/docs/DEPLOY_LOG.md`. | D | Founder: sign in once on both Clinic hosts with the new `admin@drahmedshall.com` password from the private register and keep it in the password manager. |
 | 9.9 | **DONE 28 Nov 2026: Clinic API egress is a NAT instance (about 8.6 USD per month) instead of the managed gateway (about 41).** Single instance, EC2 recovery alarms, rollback documented in the same log. Before pilot and prod decide again (a managed gateway or one instance per AZ is the production-grade choice). | D, F | |
 | 9.10 | **Throwaway test organisation on the live Clinic ("[TEST] KX E2E Clinic (removable)") and the booking e2e test.** The test books only when the Egypt gate `market.eg.live` is open; a HUMAN records the gate (never code). Remove the organisation on request (`DEMO_DATA.md`, section "Live kx-test removal list"). | F | |
 
@@ -426,7 +426,7 @@ Master runbook: `_docs/INTEGRATION_GO_LIVE_RUNBOOK.md` (companions: `INTEGRATION
 
 ## 14. Reference catalogues: national medicine list and lab tests (added 28 Nov 2026, ADR-063)
 
-What exists: the Kiorly admin screen **Reference catalogues** (import, comparison, second-person approval, rollback, export), a signed feed, and a read-only **National list** (Pharmacy) and **Reference tests** (Lab) tab in every product. The catalogues are EMPTY: nothing is loaded until the steps below. Research, licence verdicts and the draft letters: `_docs/briefs/REFERENCE_CATALOGUES_MOH_RESEARCH_2026-11-28.md`. Owners: F founder, C counsel, A agent, D developer.
+What exists: the Kiorly admin screen **Reference catalogues** (import, comparison, second-person approval, rollback, export), a signed feed, and a read-only **National list** (Pharmacy) and **Reference tests** (Lab) tab in every product. The catalogues are EMPTY: nothing is loaded until the steps below. Research, licence verdicts and the draft letters: `_docs/research/REFERENCE_CATALOGUES_MOH_RESEARCH.md`. Owners: F founder, C counsel, A agent, D developer.
 
 | # | Item | Owner | Status | Blocked by |
 |---|---|---|---|---|
@@ -466,7 +466,7 @@ Both need a human sign-in with a password; no agent may enter it. Owner: founder
 | 16.2 | Passport MFA policy for the pharmacist role in org_demo_delta_pharma (enabled, version 9): switch off per the recommendation | In the Ops console open the Passport policy for that role and switch MFA off, with a second approver. | Pharmacist sign-in works without MFA; the audit entry shows both approvers. |
 
 ## 17. Programme status snapshot (added 1 Dec 2026, documentation refresh)
-Read with `architecture/SYSTEM_DIAGRAMS.md`. "Built" means pushed and tested locally; nothing below is deployed or validated live.
+Read with `handbook/02_Architecture_and_Diagrams.md`. "Built" means pushed and tested locally; nothing below is deployed or validated live.
 
 | # | Area | State | Needs (owner) |
 |---|---|---|---|
@@ -479,11 +479,11 @@ Read with `architecture/SYSTEM_DIAGRAMS.md`. "Built" means pushed and tested loc
 | 17.5 | Google Drive export | FIXTURE_TESTED on a mock, flag OFF | Google OAuth client, redirect URI, real account run (F) |
 | 17.6 | Provider config layer | BUILT, FIXTURE_TESTED on local mocks | Secret values, sandbox accounts, Meta templates, second-approver real-mode approval, counsel on funds flow (F, vendors) |
 | 17.7 | Identity engine | BUILT and merged, not deployed | Deploy decision, PDPL counsel, OCR and speech hosting, insurance eligibility (F, counsel) |
-| 17.8 | Mobile apps | audited 30 Nov; simulator pass 1 Dec (`mobile/APP_SYNC_MATRIX_2026-12-01.md`) | Real-device runs, Android, store submission (F) |
+| 17.8 | Mobile apps | audited 30 Nov; simulator pass 1 Dec (`mobile/MOBILE_STATUS_AND_TESTING.md`) | Real-device runs, Android, store submission (F) |
 | 17.9 | Environments | kx-test on AWS exists; Huawei Egypt not provisioned | Huawei account and region checks, promotion decision per env (F) |
 
 ## 18. Radiology and Dental: what only a human, vendor, regulator or counsel can close (added 1 Dec 2026)
-Both products are built as production products and stay OFF until these close. Owners: **F** founder, **C** counsel, **V** vendor, **R** regulator, **T** engineering team. Detail: `radiology/RAD_EXTERNAL_ITEMS.md`, `dental/DENTAL_COMPLETION_REPORT.md`, atlas section 8.3.
+Both products are built as production products and stay OFF until these close. Owners: **F** founder, **C** counsel, **V** vendor, **R** regulator, **T** engineering team. Detail: `radiology/RAD_STATUS.md`, `dental/DENTAL_STATUS.md`, atlas section 8.3.
 
 | # | Item | Product | Owner |
 |---|---|---|---|

@@ -24,7 +24,7 @@ ERX_SIGNER_KMS_KEY_ID=<key_id output>
 ERX_SIGNER_KID=<a new kid, for example kms-eg-test-2027-01>   # every key gets its own kid; never reuse one
 ERX_JWKS_ENABLED=1  ERX_JWKS_PUBLIC_URL=https://<clinic host>/.well-known/kiorex-erx/jwks.json
 ```
-The pharmacy side lists that URL in `ERX_TRUSTED_JWKS_URLS` and turns on `ERX_SIGNATURE_VERIFY`. `ERX_TRUST_ENFORCE` is switched on last, per market, after the pilot (see `_docs/erx/ERX_BACKLOG.md`).
+The pharmacy side lists that URL in `ERX_TRUSTED_JWKS_URLS` and turns on `ERX_SIGNATURE_VERIFY`. `ERX_TRUST_ENFORCE` is switched on last, per market, after the pilot (see `_docs/erx/ERX_STATUS.md`).
 
 ## Validate and plan
 `scripts/validate-all.sh` validates both modules and both examples (no cloud calls, no credentials).

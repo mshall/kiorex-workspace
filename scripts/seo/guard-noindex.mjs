@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SEO guard: every authenticated or operational web app must ship <meta name="robots" content="noindex, nofollow"> and a public/robots.txt that disallows everything.
-// Indexable surfaces (Kiorly marketing site, marketplace SSR pages) are not listed here: they switch on by environment (see _docs/SEO_PLAYBOOK.md).
+// Indexable surfaces (Kiorly marketing site, marketplace SSR pages) are not listed here: they switch on by environment (see _docs/growth/SEO_PLAYBOOK.md).
 //   node scripts/seo/guard-noindex.mjs        (exit 1 on a miss)
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

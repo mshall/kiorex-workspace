@@ -105,7 +105,7 @@ Logins actually exercised against the running stack: **Passport/Kiorex** Hoda `+
 11. `scripts/seed-all.sh` now runs the Clinic, Pharmacy and Lab Kiorly staff-app seeds (`db:seed:mobile` / `seed:mobile`) in dependency order; ran twice without errors (idempotent).
 12. Lab: one critical alert is now deliberately OPEN (`DEMO-OPEN-ALERT-001`, K 6.9, deadline a year ahead); the other alerts stay ESCALATED / ACKNOWLEDGED.
 13. `admin@kiorly.com`, `superadmin@kiorly.com`, `admin@drahmedshall.com` use the password `demo` (bcrypt-checked), now stated in the Test data tables; all other staff use `Demo@12345`.
-14. `kiorly`: `README.md` now exists; `.env.local` (git-ignored override) now equals `.env.example` (3010 / 3100 / 3200) and the doc explains that `.env.local` wins.
+14. `kiorly`: `LAB_MANUALS.md` now exists; `.env.local` (git-ignored override) now equals `.env.example` (3010 / 3100 / 3200) and the doc explains that `.env.local` wins.
 15. Ops `finance` and `support` are role claims only (documented in the Passport, Kiorex and index docs).
 
 **Still open**
