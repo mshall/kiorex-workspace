@@ -37,6 +37,7 @@ export function parseOru(raw: string): LabResultMessage {
     if (x[0] === 'OBR') sampleId = (x[3] ?? '').split(cs)[0] || (x[2] ?? '').split(cs)[0] || sampleId;
     else if (x[0] === 'OBX') {
       const [code, name] = (x[3] ?? '').split(cs); const st = STATUS[x[11] ?? ''];
+      if (!st && !x[11] && /^(ST|TX|FT)$/.test(x[2] ?? '')) continue; // a free-text comment/note OBX without a result status is not a result: skipped, never fatal for the whole message
       if (!code || !st) throw new ProviderCallError('BAD_RESPONSE');
       results.push({ code, ...(name ? { name } : {}), value: x[5] ?? '', ...(x[6] ? { unit: x[6].split(cs)[0] } : {}), ...(x[7] ? { referenceRange: x[7] } : {}), ...(x[8] ? { abnormalFlag: x[8] } : {}), status: st, observedAt: hl7Time(x[14]) });
     }

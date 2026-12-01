@@ -42,3 +42,12 @@ describe('lab analyser family (FIXTURE_TESTED)', () => {
     expect((await a.sendOrder({ ...i, sampleId: 'S#decline' })).ackCode).toBe('AR'); await expect(a.sendOrder({ ...i, sampleId: 'S#timeout' })).rejects.toMatchObject({ code: 'TIMEOUT' });
   });
 });
+
+describe('ORU comment OBX', () => {
+  const head = 'MSH|^~\\&|SimAnalyzer|LAB|KIORLY|LAB|20261120101500||ORU^R01|MSG0001|P|2.5\rOBR|1||TL2611200003|CBC\r';
+  it('a text OBX with an empty result status is skipped; a numeric OBX with an empty status still rejects the message', () => {
+    const r = parseOru(`${head}OBX|1|NM|HB^Hemoglobin||13.5|g/dL|12.0-15.5|N|||F\rOBX|3|ST|NOTE^Comment||sample ok|||||||F\r`);
+    expect(r.results.map((x) => x.code)).toEqual(['HB']);
+    expect(() => parseOru(`${head}OBX|1|NM|HB^Hemoglobin||13.5|g/dL|12.0-15.5|N\r`)).toThrow();
+  });
+});

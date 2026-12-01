@@ -192,3 +192,7 @@ kiorly-radiology `main` `bbbb6bd`: `@kiorex/engines` 0.5.0 vendored, new `packag
 
 ## Update 24 (1 Dec 2026): Lab provider ports (E32, E45, E47, E38) on engines 0.6.0, pushed
 kiorly-lab main aebf483: four wirings behind OFF switches, fixture only, 9 e2e; push, SigV4 and HMAC copies replaced by the engine; Lab duplicates baseline empty. npm ci and Docker build checked from a clean clone. 461 unit, 474 e2e. A real defect of my own was caught by the full run (schema test: new table lacked orgId) and fixed before the push. Details and real-provider inputs in ENGINE_INTEGRATION_PLAN.md.
+
+## Update 24 (1 Dec 2026): `@kiorex/engines` 0.7.0
+
+`providers.lab.parseOru` skips a free-text (ST/TX/FT) OBX with an empty result status (a comment line) instead of rejecting the whole HL7 message; a numeric OBX without a status still rejects. Requested by Lab (fixture hl7-oru.txt).
