@@ -370,14 +370,19 @@
     "permissions": [
       "radiology.acquire",
       "radiology.admin",
+      "radiology.audit.verify",
       "radiology.equipment.manage",
       "radiology.finance.view",
       "radiology.gateway",
       "radiology.images.view",
+      "radiology.inbox.deliver",
+      "radiology.inbox.replay",
+      "radiology.queue.manage",
       "radiology.referral.issue",
       "radiology.register",
       "radiology.release",
       "radiology.report",
+      "radiology.safety.rule.approve",
       "radiology.screen",
       "radiology.sign",
       "radiology.view"
@@ -387,10 +392,13 @@
       "radiology.drive_sync [locked]",
       "radiology.enabled [locked]",
       "radiology.enterprise_imaging [locked]",
+      "radiology.inbound_inbox [locked]",
       "radiology.marketplace [locked]",
       "radiology.pacs.dicomweb [locked]",
       "radiology.pacs.managed [locked]",
       "radiology.portable_home [locked]",
+      "radiology.queue [locked]",
+      "radiology.safety.rule_approval [locked]",
       "radiology.teleradiology [locked]"
     ],
     "events": [
@@ -445,6 +453,7 @@
     "permissions": [
       "dental.admin",
       "dental.assist",
+      "dental.audit.verify",
       "dental.billing.manage",
       "dental.billing.view",
       "dental.chart",
@@ -455,6 +464,7 @@
       "dental.patient_service",
       "dental.plan",
       "dental.prescribe",
+      "dental.queue.manage",
       "dental.sign",
       "dental.sterilization.manage",
       "dental.treat",
@@ -469,6 +479,7 @@
       "dental.marketplace [locked]",
       "dental.messaging [locked]",
       "dental.patient_app [locked]",
+      "dental.queue [locked]",
       "dental.staff_app [on]"
     ],
     "events": [
