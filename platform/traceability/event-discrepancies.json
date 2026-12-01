@@ -1,0 +1,1307 @@
+{
+ "_audit": {
+  "auditDate": "2026-12-01",
+  "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
+  "commits": {
+   "kiorly-clinic": {
+    "sha": "a299e124",
+    "ref": "origin/main",
+    "localHead": "aa197ff5"
+   },
+   "kiorex-platform": {
+    "sha": "ad2a8091",
+    "ref": "origin/main",
+    "localHead": "f3393250"
+   },
+   "kiorly-pharmacy": {
+    "sha": "242a3532",
+    "ref": "origin/main",
+    "localHead": "6afd66f5"
+   },
+   "kiorly-lab": {
+    "sha": "751ae96d",
+    "ref": "origin/main",
+    "localHead": "751ae96d"
+   },
+   "kiorly-radiology": {
+    "sha": "bbbb6bde",
+    "ref": "origin/main",
+    "localHead": "bbbb6bde"
+   },
+   "kiorex-account": {
+    "sha": "2e158799",
+    "ref": "origin/main",
+    "localHead": "fffe2eac"
+   },
+   "kiorex-erx-core": {
+    "sha": "a48944e4",
+    "ref": "origin/main",
+    "localHead": "4b19d0c1"
+   },
+   "kiorex-patient-identity": {
+    "sha": "47731c47",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "d07e7424",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "baf1debd",
+    "ref": "origin/main",
+    "localHead": "3920036b"
+   },
+   "kiorex-contracts": {
+    "sha": "02be7502",
+    "ref": "origin/main",
+    "localHead": "ec396a65"
+   },
+   "workspace-root": {
+    "sha": "220c223e",
+    "ref": "origin/main",
+    "localHead": "220c223e"
+   }
+  },
+  "labels": [
+   "PLANNED",
+   "BUILT",
+   "FIXTURE_TESTED",
+   "SIMULATED",
+   "LOCAL_E2E_TESTED",
+   "DEPLOYED",
+   "SIGNED_IN_VERIFIED",
+   "ENABLED",
+   "UNVERIFIED",
+   "BLOCKED",
+   "NOT_APPLICABLE"
+  ],
+  "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
+ },
+ "contracts": {
+  "version": "1.25.0",
+  "count": 138,
+  "byStatus": {
+   "emitted": 19,
+   "kiorly-extra": 4,
+   "v2-draft": 115
+  },
+  "byProducer": {
+   "kiorly-clinic": 70,
+   "kiorex": 47,
+   "kiorly-pharmacy": 4,
+   "kiorly-lab": 9,
+   "kiorex-account": 5,
+   "kiorex-control-plane": 1,
+   "kiorly-radiology": 2
+  }
+ },
+ "counts": {
+  "registered-without-consumer": 60,
+  "required-consumer-without-handler": 1,
+  "registered-without-emission-site": 17,
+  "producer-metadata-incomplete": 2,
+  "alias-in-use": 1,
+  "emitted-but-unregistered": 24,
+  "domain-event-local-only-unregistered": 24,
+  "observed-edge-not-in-reference-design": 3
+ },
+ "discrepancies": [
+  {
+   "kind": "registered-without-consumer",
+   "event": "WAITLIST_OFFER",
+   "registryStatus": "emitted",
+   "registryProducer": "kiorly-clinic",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": true,
+   "disposition": {
+    "class": "REQUIRED_CONSUMER_WITHOUT_HANDLER",
+    "rationale": "Registered as emitted by the Clinic (waitlist autofill). The Kiorex webhook route has no case for it and falls to the default IGNORED; Kiorex generates its own WAITLIST_OFFER notification from its own waitlist module (waitlist.service.ts:159). UNVERIFIED whether a Clinic-originated offer reaches the patient."
+   }
+  },
+  {
+   "kind": "required-consumer-without-handler",
+   "event": "WAITLIST_OFFER",
+   "consumers": [
+    "kiorex-platform"
+   ],
+   "disposition": {
+    "class": "REQUIRED_CONSUMER_WITHOUT_HANDLER",
+    "rationale": "Registered as emitted by the Clinic (waitlist autofill). The Kiorex webhook route has no case for it and falls to the default IGNORED; Kiorex generates its own WAITLIST_OFFER notification from its own waitlist module (waitlist.service.ts:159). UNVERIFIED whether a Clinic-originated offer reaches the patient."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "LabOrderCreated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-lab",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "LabReportCorrected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-lab",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": {
+    "class": "REGISTERED_NO_CONSUMER",
+    "rationale": "Lab emits it; the Clinic lab-results handler (clinical/lab-results.service.ts switch) has no case, Kiorex route falls to default IGNORED. A corrected report is not propagated by event."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "LabInvoiceIssued",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-lab",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "LabPaymentRecorded",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-lab",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "subject.deleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex-account",
+   "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "session.revoked",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex-account",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Registered for Passport. Consumers mention session revocation (platform auth.controller, pharmacy passport-sessions.service) but no Passport emit site was found; logout propagation is the OIDC back-channel package. UNVERIFIED which mechanism is authoritative."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "session.revoked",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex-account",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Registered for Passport. Consumers mention session revocation (platform auth.controller, pharmacy passport-sessions.service) but no Passport emit site was found; logout propagation is the OIDC back-channel package. UNVERIFIED which mechanism is authoritative."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "guardian.link.changed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex-account",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "membership.changed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex-account",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "account.merged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex-account",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationOrderShared",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONSUMER_WITHOUT_PRODUCER",
+    "rationale": "Constant defined in Clinic outbox-event-types.ts and acknowledged (IGNORED) by the Kiorex route; no emission site found."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "CommissionAdjusted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PatientConsentUpdated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "AttributionAssigned",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PatientAcquisitionRecorded",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "producer-metadata-incomplete",
+   "event": "ReferralLinkCreated",
+   "registryProducer": "kiorly-clinic",
+   "alsoEmittedBy": [
+    "kiorly-pharmacy",
+    "kiorly-lab"
+   ],
+   "note": "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)"
+  },
+  {
+   "kind": "producer-metadata-incomplete",
+   "event": "ReferralLinkRevoked",
+   "registryProducer": "kiorly-clinic",
+   "alsoEmittedBy": [
+    "kiorly-pharmacy",
+    "kiorly-lab"
+   ],
+   "note": "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)"
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "CampaignCreated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "CampaignStatusChanged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "CampaignBudgetThresholdReached",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "CampaignApprovalDecided",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ReferralCodeIssued",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ReferralRelationshipCreated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ReferralQualified",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ReferralRejected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "RewardIssued",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "RewardRedeemed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "RewardReversed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "RewardExpired",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "RewardHeld",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "AssistantConversationEscalated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "AssistantConversationEscalated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "AssistantBudgetBreakerTripped",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "LifecycleDecisionRecorded",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "LifecycleDecisionRecorded",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "IntegrationRunFailed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ProductAcquisitionFact",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ProductAcquisitionFact",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ProviderVerificationDecided",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "REST_BODY_NOT_EVENT",
+    "rationale": "Code comment in Clinic verification-requests.service: the decision is the body of the signed POST .../provider-verification/requests/{requestRef}/decisions, not an outbox event."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ProviderVerificationDecided",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "REST_BODY_NOT_EVENT",
+    "rationale": "Code comment in Clinic verification-requests.service: the decision is the body of the signed POST .../provider-verification/requests/{requestRef}/decisions, not an outbox event."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "RefundDestinationChosen",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "RewardRestored",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "GoodwillGranted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ProviderCreditGranted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ProviderCreditConsumed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ProviderCreditExpired",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PromotionReviewDecided",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Single mention in kiorex-platform promotion-review.service.ts; no outbox emission found."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PromotionReviewDecided",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Single mention in kiorex-platform promotion-review.service.ts; no outbox emission found."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "CorporateAccountCreated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "CorporateCodeRedeemed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ExperimentStarted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ExperimentStopped",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ExperimentConcluded",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ExperimentSrmDetected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ExperimentShipRequested",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "FraudCaseOpened",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "FraudCaseOpened",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "FraudCaseResolved",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "FraudCaseResolved",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "GrowthRecommendationProposed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "GrowthRecommendationProposed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "GrowthRecommendationDecided",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "GrowthRecommendationDecided",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "GrowthJourneyPublished",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "GrowthJourneyPublished",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "GrowthJourneyKilled",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "GrowthJourneyKilled",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MarketOnboardingStateChanged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MarketOnboardingStateChanged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "SeoQualityGateFailed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "SeoVitalBudgetBreached",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "LoyaltyPointsAccrued",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "LoyaltyPointsConverted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PartnershipCodeRedeemed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PatientIdentityVerified",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Constant only in Clinic outbox-event-types.ts; Kiorex acknowledges the type; no emit call found."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PatientRecordLinked",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Constant only in Clinic outbox-event-types.ts; no emit call found."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PatientConsentRevoked",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Constant only in Clinic outbox-event-types.ts; consent revocation is not published to other products as an event (PatientConsentGranted is). Safety/privacy relevant."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "HealthPassportRedeemed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "alias-in-use",
+   "aliases": {
+    "APPOINTMENT_RESCHEDULED": "RESCHEDULED"
+   },
+   "note": "wire alias preserved; consumers must accept both"
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "auth.password_reset",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/messaging/outbox-event.service.ts:70"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "auth.security_alert",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/messaging/outbox-event.service.ts:70"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "billing.trial_notification",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/messaging/outbox-event.service.ts:70"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "billing.subscription_notice",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/messaging/outbox-event.service.ts:70"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "billing.monthly_statement_ready",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/messaging/outbox-event.service.ts:70"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "billing.price_change_notice",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/plans/price-indexation.service.ts:220"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "billing.price_change_applied",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/plans/price-indexation.service.ts:359"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "rep.owner_welcome",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/sales-reps/sales-reps.service.ts:303"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "staff.invitation",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/users/invitations/invitations.service.ts:147"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "kiorly.commission_collection",
+   "repo": "kiorex-platform",
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/commissions/commission-collection.service.ts:230",
+    "kiorex-platform:apps/api/src/commissions/commission-collection.service.ts:305"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "kiorly.commission_rate",
+   "repo": "kiorex-platform",
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/commissions/commission-rate.service.ts:188",
+    "kiorex-platform:apps/api/src/commissions/commission-rate.service.ts:207",
+    "kiorex-platform:apps/api/src/commissions/commission-rate.service.ts:216"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "pay.refund_credit_expired",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_JOB",
+   "sites": [
+    "kiorex-platform:apps/api/src/growth/rewards/reward-expiry.job.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "nurse_lab.status_push",
+   "repo": "kiorex-platform",
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/lab/nurse-lab-relay.service.ts:177"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "pay.corporate_move",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_JOB",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:367",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:456",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:592"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "pay.order_captured",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_JOB",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:374"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "kiorly.deposit_paid",
+   "repo": "kiorex-platform",
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:377"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "pay.deposit_captured",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_JOB",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:378"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "pay.review_resolved",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_JOB",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:430",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:637"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "pay.refund_requested",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_JOB",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:459",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:506",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:556"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "pay.refund_settled",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_JOB",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:491",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:517",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:846"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "kiorly.payout_recorded",
+   "repo": "kiorex-platform",
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:702"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "kiorly.record_share_consent",
+   "repo": "kiorex-platform",
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/records/records.service.ts:314"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "kiorly.reviews_sync",
+   "repo": "kiorex-platform",
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/trust/trust.service.ts:73"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "LabFacilityRecordUpdated",
+   "repo": "kiorly-lab",
+   "classification": "REST_CONTRACT_NOT_EVENT",
+   "sites": [
+    "kiorly-lab:apps/api/src/modules/compliance/facility.service.ts:35"
+   ]
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "RadiologyReferralCreated",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "RadiologyReferralVerified",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "RadiologyAppointmentBooked",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "RadiologyPatientCheckedIn",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "RadiologyExaminationStarted",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "RadiologyExaminationCompleted",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "ImagingStudyReceived",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "ImagingQualityCheckCompleted",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "RadiologyReportSigned",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "RadiologyReportAmended",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "RadiologyChargeCaptured",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "RadiologyReportShared",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "CriticalFindingAcknowledged",
+   "declaredIn": "kiorly-radiology:packages/radiology-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalExamSigned",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalTreatmentPlanAccepted",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalTreatmentItemCompleted",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalWorkOrderStateChanged",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalSterilizationRecallRaised",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalImagingRequested",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalAppointmentStateChanged",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalConsentSigned",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalInvoiceIssued",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalPaymentRecorded",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "domain-event-local-only-unregistered",
+   "event": "DentalPrescriptionIssued",
+   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "note": "declared in the product domain package, emitted to the product outbox only; no contract and no Kiorex consumer (documented Phase 0 choice)"
+  },
+  {
+   "kind": "observed-edge-not-in-reference-design",
+   "edge": "E09 -> E45",
+   "via": "platform/engines/provider-kyc.ts imports ./provider-webhook"
+  },
+  {
+   "kind": "observed-edge-not-in-reference-design",
+   "edge": "E10 -> E45",
+   "via": "platform/engines/provider-nid.ts imports ./provider-webhook"
+  },
+  {
+   "kind": "observed-edge-not-in-reference-design",
+   "edge": "E28 -> E45",
+   "via": "platform/engines/provider-maps.ts imports ./provider-transport"
+  }
+ ]
+}

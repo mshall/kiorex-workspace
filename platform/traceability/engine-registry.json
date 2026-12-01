@@ -1,0 +1,5180 @@
+{
+ "_audit": {
+  "auditDate": "2026-12-01",
+  "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
+  "commits": {
+   "kiorly-clinic": {
+    "sha": "a299e124",
+    "ref": "origin/main",
+    "localHead": "aa197ff5"
+   },
+   "kiorex-platform": {
+    "sha": "ad2a8091",
+    "ref": "origin/main",
+    "localHead": "f3393250"
+   },
+   "kiorly-pharmacy": {
+    "sha": "242a3532",
+    "ref": "origin/main",
+    "localHead": "6afd66f5"
+   },
+   "kiorly-lab": {
+    "sha": "751ae96d",
+    "ref": "origin/main",
+    "localHead": "751ae96d"
+   },
+   "kiorly-radiology": {
+    "sha": "bbbb6bde",
+    "ref": "origin/main",
+    "localHead": "bbbb6bde"
+   },
+   "kiorex-account": {
+    "sha": "2e158799",
+    "ref": "origin/main",
+    "localHead": "fffe2eac"
+   },
+   "kiorex-erx-core": {
+    "sha": "a48944e4",
+    "ref": "origin/main",
+    "localHead": "4b19d0c1"
+   },
+   "kiorex-patient-identity": {
+    "sha": "47731c47",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "d07e7424",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "baf1debd",
+    "ref": "origin/main",
+    "localHead": "3920036b"
+   },
+   "kiorex-contracts": {
+    "sha": "02be7502",
+    "ref": "origin/main",
+    "localHead": "ec396a65"
+   },
+   "workspace-root": {
+    "sha": "220c223e",
+    "ref": "origin/main",
+    "localHead": "220c223e"
+   }
+  },
+  "labels": [
+   "PLANNED",
+   "BUILT",
+   "FIXTURE_TESTED",
+   "SIMULATED",
+   "LOCAL_E2E_TESTED",
+   "DEPLOYED",
+   "SIGNED_IN_VERIFIED",
+   "ENABLED",
+   "UNVERIFIED",
+   "BLOCKED",
+   "NOT_APPLICABLE"
+  ],
+  "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
+ },
+ "count": 50,
+ "engines": [
+  {
+   "engineId": "E01",
+   "canonicalName": "Identity/Authentication",
+   "owningPackage": "kiorex-account (Passport) for patients and staff federation; per-product session/auth modules",
+   "codePaths": [
+    "kiorex-account/apps/dev-idp",
+    "kiorex-account/packages/unified-login",
+    "kiorly-clinics-management/apps/api/src/auth"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-account/apps/dev-idp",
+     "exists": true
+    },
+    {
+     "path": "kiorex-account/packages/unified-login",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/auth",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/auth (32)",
+     "kiorly-clinic:apps/web/src/features/auth (6)",
+     "kiorly-clinic:apps/api/src/auth/dto (4)",
+     "kiorly-clinic:apps/api/src/patient-onboarding (3)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/passport (9)",
+     "kiorex-platform:apps/api/src/auth (8)",
+     "kiorex-platform:apps/mobile/src/auth (3)",
+     "kiorex-platform:apps/ops/src/auth (3)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/auth (22)",
+     "kiorly-pharmacy:apps/api/src/modules/customers (2)",
+     "kiorly-pharmacy:apps/web/src/lib (2)",
+     "kiorly-pharmacy:apps/web/src/components (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/auth (20)",
+     "kiorly-lab:apps/web/src/features/auth (5)",
+     "kiorly-lab:apps/web/src/lib (2)",
+     "kiorly-lab:apps/api/src/modules/orders (1)"
+    ],
+    "R": [
+     "kiorly-radiology:apps/api/src (2)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-api/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:apps/passport-ui/src/pages (13)",
+     "kiorex-account:packages/otp-sender/src/providers (12)",
+     "kiorex-account:apps/passport-ui/src (10)",
+     "kiorex-account:packages/otp-sender/src (6)"
+    ]
+   },
+   "interfaces": [
+    "OIDC/PKCE",
+    "back-channel logout",
+    "SCIM",
+    "OTP sender"
+   ],
+   "ports": [
+    "OIDC/PKCE",
+    "back-channel logout",
+    "SCIM",
+    "OTP sender"
+   ],
+   "stateOwner": "PP (identities, sessions); per-product staff users",
+   "persistenceBoundary": "Passport store (dev-idp DB); each product keeps its own users/sessions tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 72,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E02",
+    "E03",
+    "E07",
+    "E08"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "subject.deleted",
+    "session.revoked",
+    "guardian.link.changed",
+    "account.merged"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "subject.deleted",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "session.revoked",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "guardian.link.changed",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "account.merged",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "registration"
+   ],
+   "evidence": {
+    "inventoryNote": "Passport OIDC+SCIM+backchannel logout exist; per-product auth modules duplicated (Lab 1228, Pharmacy 1272 lines); Passport MFA switch is founder-only (guide s16).",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E02",
+   "canonicalName": "Authorization",
+   "owningPackage": "per product (RBAC); shared pure policy in @kiorex/engines policy",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/scope-of-practice",
+    "kiorly-lab/apps/api/src/auth/rbac.ts",
+    "kiorly-pharmacy/apps/api/src/auth/permissions.ts"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/scope-of-practice",
+     "exists": true
+    },
+    {
+     "path": "kiorly-lab/apps/api/src/auth/rbac.ts",
+     "exists": true
+    },
+    {
+     "path": "kiorly-pharmacy/apps/api/src/auth/permissions.ts",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/web/src/lib (24)",
+     "kiorly-clinic:apps/api/src/scope-of-practice (10)",
+     "kiorly-clinic:apps/api/src/common (7)",
+     "kiorly-clinic:apps/api/src/assistant (5)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/policy (6)",
+     "kiorex-platform:apps/api/src/growth/policy (5)",
+     "kiorex-platform:apps/api/src/commissions (4)",
+     "kiorex-platform:apps/ops/src/pages (3)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/auth (3)",
+     "kiorly-pharmacy:apps/api/src/modules/admin (1)",
+     "kiorly-pharmacy:apps/api/src/modules/inventory (1)",
+     "kiorly-pharmacy:apps/api/src/providers (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/auth (2)",
+     "kiorly-lab:apps/api/src/modules/compliance (2)",
+     "kiorly-lab:apps/api/src/modules/release (1)",
+     "kiorly-lab:apps/api/src/subscription (1)"
+    ],
+    "PP": [
+     "kiorex-account:apps/dev-idp/src (2)",
+     "kiorex-account:apps/passport-ui/src/pages (1)"
+    ]
+   },
+   "interfaces": [
+    "policy decision function"
+   ],
+   "ports": [
+    "policy decision function"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "roles and grants per product DB",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_PARTIAL",
+   "maturitySnapshot": {
+    "score": 68,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E01",
+    "E03",
+    "E04",
+    "E06"
+   ],
+   "sharedModules": {
+    "names": [
+     "policy"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "all"
+   ],
+   "evidence": {
+    "inventoryNote": "RBAC per product; Clinic uses roles not permissions; no shared ABAC/policy engine; default-deny verified per product only.",
+    "testEvidence": "platform/engines/policy.ts: default-deny, explicit deny wins, cross-tenant never, maker-checker (7 assertions in one test)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E03",
+   "canonicalName": "Multi-Tenancy",
+   "owningPackage": "per product (row-level tenantId); structural sweep in testkit",
+   "codePaths": [
+    "tenantId in 543 Clinic, 356 Pharmacy, 329 Lab non-test files"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "tenantId in 543 Clinic, 356 Pharmacy, 329 Lab non-test files",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/admin/dto (10)",
+     "kiorly-clinic:apps/api/src/markets (3)",
+     "kiorly-clinic:apps/api/prisma (2)",
+     "kiorly-clinic:apps/api/src/admin/data-explorer (2)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/growth (1)",
+     "kiorly-pharmacy:apps/api/src/tenancy (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/growth (1)"
+    ]
+   },
+   "interfaces": [
+    "tenant context",
+    "RLS (radiology/dental)"
+   ],
+   "ports": [
+    "tenant context",
+    "RLS (radiology/dental)"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "tenantId/orgId on every tenant-scoped model (platform tenancy.test.ts audits Clinic, Pharmacy, Lab)",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 72,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E01",
+    "E04"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "all"
+   ],
+   "evidence": {
+    "inventoryNote": "Row-level tenantId everywhere; no cross-product isolation suite; quotas/offboarding not proven.",
+    "testEvidence": "platform tenancy structural test (every Prisma model scoped or on the reviewed GLOBAL list; platform suite 46/46); tenant-scoped idempotency unique indexes present after restore (Clinic 11, Lab 3); concurrent duplicate writes: 0 double postings",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E04",
+   "canonicalName": "Organization Management",
+   "owningPackage": "per product; Passport org registry for federation",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/clinics",
+    "kiorly-clinics-management/apps/api/src/onboarding",
+    "kiorex-platform/apps/api/src/onboarding-import"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/clinics",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/onboarding",
+     "exists": true
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/onboarding-import",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/web/src/features/patients (23)",
+     "kiorly-clinic:apps/web/src/features/clinics (20)",
+     "kiorly-clinic:apps/api/src/patient-onboarding (16)",
+     "kiorly-clinic:apps/api/src/clinics/dto (10)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/web/src/features/nurse (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/partner-onboarding (9)",
+     "kiorex-platform:apps/api/src/onboarding-import/lib (8)",
+     "kiorex-platform:apps/api/src/onboarding-import (6)",
+     "kiorex-platform:apps/ops/src/pages (5)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/common (1)",
+     "kiorly-pharmacy:apps/web/src/pages (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/web/src/features/auth (1)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-api/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:apps/dev-idp/src (2)",
+     "kiorex-account:apps/passport-ui/src/pages (1)"
+    ]
+   },
+   "interfaces": [
+    "SCIM membership"
+   ],
+   "ports": [
+    "SCIM membership"
+   ],
+   "stateOwner": "per product + PP",
+   "persistenceBoundary": "organisation/branch tables per product; departments only as attributes (R-P0-2)",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_PARTIAL",
+   "maturitySnapshot": {
+    "score": 66,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E01",
+    "E03"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "membership.changed",
+    "MarketOnboardingStateChanged"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "membership.changed",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "MarketOnboardingStateChanged",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "registration",
+    "booking"
+   ],
+   "evidence": {
+    "inventoryNote": "Org and branch exist; department/group only as attributes (CAPABILITY_OWNERSHIP R-P0-2).",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E05",
+   "canonicalName": "Module and Vertical Registry",
+   "owningPackage": "kiorly-radiology/packages/vertical-framework (KVF) + platform/registry",
+   "codePaths": [
+    "platform/registry",
+    "kiorly-radiology/packages/vertical-framework"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "platform/registry",
+     "exists": true
+    },
+    {
+     "path": "kiorly-radiology/packages/vertical-framework",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/registry (7)",
+     "kiorly-lab:apps/api/src/modules (1)",
+     "kiorly-lab:apps/api/src/modules/preanalytics (1)",
+     "kiorly-lab:apps/gateway/src/update (1)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/vertical-framework/src (14)",
+     "kiorly-radiology:packages/dental-domain/src (1)",
+     "kiorly-radiology:packages/vertical-framework/reference (1)",
+     "kiorly-radiology:packages/vertical-framework/scripts (1)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/vertical-framework/src (14)",
+     "kiorly-radiology:packages/radiology-domain/src (1)",
+     "kiorly-radiology:packages/vertical-framework/reference (1)",
+     "kiorly-radiology:packages/vertical-framework/scripts (1)"
+    ]
+   },
+   "interfaces": [
+    "VerticalManifest",
+    "capability registry"
+   ],
+   "ports": [
+    "VerticalManifest",
+    "capability registry"
+   ],
+   "stateOwner": "code (manifests)",
+   "persistenceBoundary": "none (manifests in code)",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_MATURE",
+   "maturitySnapshot": {
+    "score": 82,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E04",
+    "E06",
+    "E07"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [],
+   "evidence": {
+    "inventoryNote": "KVF 1.2.0, 5 verticals + scaffold, 24 registry/fitness tests pass (after this session's snapshot repair).",
+    "testEvidence": "registry and fitness tests pass (24; platform suite 46/46)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E06",
+   "canonicalName": "Entitlement and Feature Flag",
+   "owningPackage": "kiorex-contracts flag catalogue + Kiorex control plane; per-product gate (copied 3x, G-03)",
+   "codePaths": [
+    "kiorex-contracts/flags/catalogue.json",
+    "kiorly-clinics-management/apps/api/src/feature-flags",
+    "kiorly-clinics-management/apps/api/src/entitlements"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-contracts/flags/catalogue.json",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/feature-flags",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/entitlements",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/feature-flags (15)",
+     "kiorly-clinic:apps/api/src/entitlements (9)",
+     "kiorly-clinic:apps/web/src/features/flags (4)",
+     "kiorly-clinic:apps/api/src/admin/dto (2)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/feature-flags (7)",
+     "kiorly-pharmacy:apps/api/src/kernel-adapter (1)",
+     "kiorly-pharmacy:apps/api/src/modules/mobile (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/feature-flags (7)",
+     "kiorly-lab:apps/api/src/kernel-adapter (1)",
+     "kiorly-lab:apps/api/src/modules/mobile (1)"
+    ]
+   },
+   "interfaces": [
+    "flag.changed event",
+    "flag evaluator (@kiorex/contracts)"
+   ],
+   "ports": [
+    "flag.changed event",
+    "flag evaluator (@kiorex/contracts)"
+   ],
+   "stateOwner": "KX control plane; per-product cache",
+   "persistenceBoundary": "flag tables in KX; per-org overrides in each product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 74,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E03",
+    "E04",
+    "E07",
+    "E33"
+   ],
+   "sharedModules": {
+    "names": [
+     "flag-gate"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "flag.changed"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "flag.changed",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "all"
+   ],
+   "evidence": {
+    "inventoryNote": "Central catalogue; flag gate copied 3 times (719 lines, G-03).",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E07",
+   "canonicalName": "Configuration",
+   "owningPackage": "@kiorex/engines config-resolver and config-store (shared), product config modules",
+   "codePaths": [
+    "_docs/CONFIGURATION_CATALOG.md",
+    "kiorly-clinics-management/apps/api/src/config",
+    "_docs/registry"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "_docs/CONFIGURATION_CATALOG.md",
+     "exists": false
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/config",
+     "exists": true
+    },
+    {
+     "path": "_docs/registry",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/config (1)",
+     "kiorly-clinic:apps/api/src/markets (1)",
+     "kiorly-clinic:apps/web/src/lib (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/growth/config (5)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/config (4)",
+     "kiorly-pharmacy:apps/api/src/config (2)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/config (4)",
+     "kiorly-lab:apps/api/src/config (3)"
+    ]
+   },
+   "interfaces": [
+    "ConfigStore"
+   ],
+   "ports": [
+    "ConfigStore"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "config tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_PARTIAL",
+   "maturitySnapshot": {
+    "score": 70,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E03",
+    "E04"
+   ],
+   "sharedModules": {
+    "names": [
+     "config-resolver",
+     "config-store"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "all"
+   ],
+   "evidence": {
+    "inventoryNote": "Catalogue and registry exist; explicit global>country>org>branch>user precedence not one engine.",
+    "testEvidence": "platform/engines/config-resolver.ts: user>branch>org>country>global, locks, canSet (tested)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E08",
+   "canonicalName": "Localization",
+   "owningPackage": "per surface (web/mobile i18n bundles)",
+   "codePaths": [
+    "apps/web i18n parity tests",
+    "_docs/design/DESIGN_SYSTEM.md"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "apps/web i18n parity tests",
+     "exists": false
+    },
+    {
+     "path": "_docs/design/DESIGN_SYSTEM.md",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/web/src/features/growth (3)",
+     "kiorly-clinic:apps/web/src/features/kiorex (2)",
+     "kiorly-clinic:apps/web/src/features/patients (2)",
+     "kiorly-clinic:apps/api/src/integrations (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/web/src/i18n (4)",
+     "kiorex-platform:apps/mobile/src/i18n (1)",
+     "kiorex-platform:apps/ops/src/hooks (1)",
+     "kiorex-platform:apps/ops/src/i18n (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/web/src/lib (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/web/src/lib (1)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-web/public/js (1)",
+     "kiorly-radiology:packages/dental-domain/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:apps/kiorly-home/src (1)",
+     "kiorex-account:apps/passport-ui/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "code/bundles",
+   "persistenceBoundary": "none (translation bundles)",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 70,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E07"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "all"
+   ],
+   "evidence": {
+    "inventoryNote": "AR/EN+RTL strong; country tax/terminology Egypt-only.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E09",
+   "canonicalName": "Provider Onboarding",
+   "owningPackage": "kiorex-platform partner-onboarding + Clinic clinician-verification",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/partner-onboarding",
+    "kiorly-clinics-management/apps/api/src/clinician-verification",
+    "kiorly-clinics-management/apps/api/src/onboarding"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/partner-onboarding",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/clinician-verification",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/onboarding",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/clinician-verification (14)",
+     "kiorly-clinic:apps/api/src/clinician-verification/dto (4)",
+     "kiorly-clinic:apps/web/src/features/clinicians (2)",
+     "kiorly-clinic:apps/api/src/providers (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/partner-onboarding (9)",
+     "kiorex-platform:apps/api/src/onboarding-import/lib (8)",
+     "kiorex-platform:apps/api/src/onboarding-import (6)",
+     "kiorex-platform:apps/api/src/onboarding-import/sample (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/gateway/src/cloud (1)"
+    ]
+   },
+   "interfaces": [
+    "kyc.licence port (FIXTURE_TESTED)"
+   ],
+   "ports": [
+    "kyc.licence port (FIXTURE_TESTED)"
+   ],
+   "stateOwner": "KX (requests) and per product (verification state)",
+   "persistenceBoundary": "KX onboarding request tables; Clinic verification table",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_MATURE",
+   "maturitySnapshot": {
+    "score": 80,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E01",
+    "E02",
+    "E04",
+    "E06",
+    "E47",
+    "E48"
+   ],
+   "sharedModules": {
+    "names": [
+     "provider-kyc"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "PROVIDER_PROFILE_UPDATED",
+    "LISTING_STATUS_CHANGED",
+    "ProviderVerificationUpdateRequested",
+    "ProviderVerificationDecided"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "PROVIDER_PROFILE_UPDATED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LISTING_STATUS_CHANGED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ProviderVerificationUpdateRequested",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ProviderVerificationDecided",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "registration"
+   ],
+   "evidence": {
+    "inventoryNote": "Join requests, maker-checker, license verification; manual verification with audit exists.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E10",
+   "canonicalName": "Patient Identity",
+   "owningPackage": "@kiorex/patient-identity (pure matching, tokens, imports)",
+   "codePaths": [
+    "kiorex-patient-identity",
+    "kiorly-clinics-management/apps/api/src/patient-identity",
+    "_docs/identity"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-patient-identity",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/patient-identity",
+     "exists": true
+    },
+    {
+     "path": "_docs/identity",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/patient-identity (30)",
+     "kiorly-clinic:apps/api/src/patient-onboarding (16)",
+     "kiorly-clinic:apps/api/src/patient-identity/dto (5)",
+     "kiorly-clinic:apps/web/src/features/kiosk (5)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/passport (1)",
+     "kiorex-platform:apps/api/src/webhooks (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/customers (2)",
+     "kiorly-pharmacy:apps/api/src/auth (1)",
+     "kiorly-pharmacy:apps/web/src/lib (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/auth (1)",
+     "kiorly-lab:apps/api/src/modules/orders (1)",
+     "kiorly-lab:apps/web/src/lib (1)"
+    ],
+    "R": [
+     "kiorly-radiology:apps/api/src (1)"
+    ]
+   },
+   "interfaces": [
+    "document-text provider",
+    "NID verification port (FIXTURE_TESTED)"
+   ],
+   "ports": [
+    "document-text provider",
+    "NID verification port (FIXTURE_TESTED)"
+   ],
+   "stateOwner": "per product patient registry (matching contract shared)",
+   "persistenceBoundary": "per product; blind-index tokens, never raw identifiers across products",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 76,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E01",
+    "E03",
+    "E11",
+    "E19",
+    "E47"
+   ],
+   "sharedModules": {
+    "names": [
+     "provider-nid"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "PatientRegistrationStarted",
+    "PatientRegistrationCompleted",
+    "PatientRegistrationFailed",
+    "PatientIdentityCreated",
+    "PatientIdentityVerified",
+    "PatientIdentityMatched",
+    "PatientIdentityConflictDetected",
+    "PatientRecordLinked",
+    "PatientIdentityMerged",
+    "PatientMigrationCompleted",
+    "HealthPassportRedeemed"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "PatientRegistrationStarted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientRegistrationCompleted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientRegistrationFailed",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientIdentityCreated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientIdentityVerified",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PatientIdentityMatched",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientIdentityConflictDetected",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientRecordLinked",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PatientIdentityMerged",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientMigrationCompleted",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "HealthPassportRedeemed",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "registration"
+   ],
+   "evidence": {
+    "inventoryNote": "Engine package 0.1.2, adopted by Clinic; Lab/Pharmacy/Radiology adoption and merge/unmerge review pending (handoff s39).",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E11",
+   "canonicalName": "Patient Management",
+   "owningPackage": "per product by design (local patient/customer registries)",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/patients",
+    "kiorly-lab patients",
+    "kiorly-pharmacy customers"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/patients",
+     "exists": true
+    },
+    {
+     "path": "kiorly-lab patients",
+     "exists": false
+    },
+    {
+     "path": "kiorly-pharmacy customers",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/web/src/features/patients (46)",
+     "kiorly-clinic:apps/api/src/patients (17)",
+     "kiorly-clinic:apps/api/src/patients/dto (6)",
+     "kiorly-clinic:apps/api/src/staging (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/patient (5)",
+     "kiorex-platform:apps/api/src/patient/consent (4)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/customers (8)",
+     "kiorly-pharmacy:apps/api/src/modules/pos (1)",
+     "kiorly-pharmacy:apps/web/src/components (1)",
+     "kiorly-pharmacy:apps/web/src/pages (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/web/src/features/patients (2)",
+     "kiorly-lab:apps/api/src/modules/orders (1)",
+     "kiorly-lab:apps/api/src/modules/registry (1)",
+     "kiorly-lab:apps/web/src/components (1)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-api/src (1)",
+     "kiorly-radiology:apps/dental-web/public/js/views (1)",
+     "kiorly-radiology:packages/dental-domain/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "per product patient/customer tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_DUPLICATED",
+   "maturitySnapshot": {
+    "score": 68,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E03",
+    "E10",
+    "E19"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "PatientProfileUpdated",
+    "PatientRelationshipCreated"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "PatientProfileUpdated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientRelationshipCreated",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "registration"
+   ],
+   "evidence": {
+    "inventoryNote": "Per-product registries by design; shared matching contract only.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E12",
+   "canonicalName": "Clinical Records",
+   "owningPackage": "Clinic (EMR); KX record vault; Dental charting",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/clinical",
+    "kiorly-clinics-management/apps/api/src/encounters"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/clinical",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/encounters",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/clinical (62)",
+     "kiorly-clinic:apps/web/src/features/clinical (11)",
+     "kiorly-clinic:apps/web/src/features/encounters (7)",
+     "kiorly-clinic:apps/api/src/encounters/dto (5)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/records (8)",
+     "kiorex-platform:apps/mobile/app/(tabs)/(more) (3)",
+     "kiorex-platform:apps/web/src/components (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/clinical (7)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-web/public/js (1)",
+     "kiorly-radiology:packages/dental-domain/src (1)",
+     "kiorly-radiology:packages/vertical-framework/src (1)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/vertical-framework/src (1)"
+    ]
+   },
+   "interfaces": [
+    "FHIR export (Lab)"
+   ],
+   "ports": [
+    "FHIR export (Lab)"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "Clinic encounter tables; KX vault encrypted",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 74,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E10",
+    "E11",
+    "E19",
+    "E47"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "VISIT_SUMMARY_SHARED",
+    "RECORD_SHARE_REVOKED"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "VISIT_SUMMARY_SHARED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RECORD_SHARE_REVOKED",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "registration",
+    "erx",
+    "lab",
+    "radiology"
+   ],
+   "evidence": {
+    "inventoryNote": "EMR strong; FHIR export absent in Clinic (0 FHIR files); Passport foundation exists.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E13",
+   "canonicalName": "Scheduling",
+   "owningPackage": "Clinic owns clinical appointments (ADR-005); KX orchestrates holds",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/scheduling",
+    "kiorly-clinics-management/apps/api/src/appointments",
+    "kiorly-clinics-management/apps/api/src/home-visits",
+    "kiorex-platform/apps/api/src/booking"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/scheduling",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/appointments",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/home-visits",
+     "exists": true
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/booking",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/home-visits (22)",
+     "kiorly-clinic:apps/api/src/appointments (14)",
+     "kiorly-clinic:apps/api/src/scheduling (12)",
+     "kiorly-clinic:apps/api/src/marketplace (11)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/api/src/home-visits (22)",
+     "kiorly-clinic:apps/api/src/home-visits/maps (3)",
+     "kiorly-clinic:apps/api/src/nurse (1)",
+     "kiorly-clinic:apps/web/src/features/home-visits (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/booking (7)",
+     "kiorex-platform:apps/web/src/components (6)",
+     "kiorex-platform:apps/api/src/waitlist (5)",
+     "kiorex-platform:apps/mobile/app/(tabs)/(more) (4)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/reception (2)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/radiology-domain/src (1)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/dental-domain/src (2)",
+     "kiorly-radiology:apps/dental-api/src (1)"
+    ]
+   },
+   "interfaces": [
+    "HMAC marketplace API",
+    "idempotent hold"
+   ],
+   "ports": [
+    "HMAC marketplace API",
+    "idempotent hold"
+   ],
+   "stateOwner": "C (appointment), KX (booking intent)",
+   "persistenceBoundary": "Clinic appointment/slot tables; KX booking tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 76,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E03",
+    "E04",
+    "E11",
+    "E23",
+    "E44"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "APPOINTMENT_CONFIRMED",
+    "RESCHEDULED",
+    "CANCELLED_BY_CLINIC",
+    "CANCELLED_BY_PATIENT",
+    "CHECKED_IN",
+    "CHECK_IN_REVERTED",
+    "COMPLETED",
+    "NO_SHOW",
+    "SLOTS_CHANGED",
+    "WAITLIST_OFFER",
+    "WAITLIST_OFFER_CREATED",
+    "WAITLIST_OFFER_EXPIRED",
+    "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "APPOINTMENT_CONFIRMED",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "RESCHEDULED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CANCELLED_BY_CLINIC",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "CANCELLED_BY_PATIENT",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "CHECKED_IN",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "CHECK_IN_REVERTED",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "COMPLETED",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "NO_SHOW",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "SLOTS_CHANGED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "WAITLIST_OFFER",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "WAITLIST_OFFER_CREATED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "WAITLIST_OFFER_EXPIRED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "booking",
+    "radiology",
+    "lab"
+   ],
+   "evidence": {
+    "inventoryNote": "Concurrency/holds/waitlist e2e (12,13); no equipment/room shared resource across verticals yet.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E14",
+   "canonicalName": "Queue Management",
+   "owningPackage": "per product",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/front-desk",
+    "kiorly-lab modules/reception"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/front-desk",
+     "exists": true
+    },
+    {
+     "path": "kiorly-lab modules/reception",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/web/src/features/front-desk (11)",
+     "kiorly-clinic:apps/api/src/front-desk (9)",
+     "kiorly-clinic:apps/api/src/front-desk/dto (3)",
+     "kiorly-clinic:apps/api/src/messaging (3)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/ops/src/pages/growth (2)",
+     "kiorex-platform:apps/api/src/growth/fraud (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/web/src/pages (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/reception (7)",
+     "kiorly-lab:apps/web/src/features/reception (2)",
+     "kiorly-lab:apps/gateway/src/queue (1)"
+    ],
+    "R": [
+     "kiorly-radiology:apps/api/src (1)",
+     "kiorly-radiology:packages/edge-gateway/src (1)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-api/src (1)",
+     "kiorly-radiology:packages/edge-gateway/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "queue state per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_MATURE",
+   "maturitySnapshot": {
+    "score": 72,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E11",
+    "E13",
+    "E44"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "booking"
+   ],
+   "evidence": {
+    "inventoryNote": "Front desk queue in Clinic and Lab.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E15",
+   "canonicalName": "Clinical Order Engine",
+   "owningPackage": "per product (three order shapes; generic reference only)",
+   "codePaths": [
+    "Clinic ClinicalOrder",
+    "Lab orders",
+    "Pharmacy prescriptions"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "Clinic ClinicalOrder",
+     "exists": false
+    },
+    {
+     "path": "Lab orders",
+     "exists": false
+    },
+    {
+     "path": "Pharmacy prescriptions",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/clinical (13)",
+     "kiorly-clinic:apps/web/src/features/lab-orders (10)",
+     "kiorly-clinic:apps/api/src/growth (7)",
+     "kiorly-clinic:apps/web/src/features/prescriptions (7)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/api/src/nurse (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/growth/referral (13)",
+     "kiorex-platform:apps/mobile/app/(tabs)/(more) (3)",
+     "kiorex-platform:apps/ops/src/pages/growth (3)",
+     "kiorex-platform:apps/web/src/pages/referral (3)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/prescriptions (13)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/orders (9)",
+     "kiorly-lab:apps/api/src/modules/electronic-orders (4)",
+     "kiorly-lab:apps/web/src/features/orders (3)",
+     "kiorly-lab:apps/api/src/integration (1)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/radiology-domain/src (1)"
+    ]
+   },
+   "interfaces": [
+    "versioned order events"
+   ],
+   "ports": [
+    "versioned order events"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "per product order tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_DUPLICATED",
+   "maturitySnapshot": {
+    "score": 64,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E10",
+    "E12",
+    "E19",
+    "E20",
+    "E22",
+    "E44"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "LabOrderPlaced",
+    "LabOrderIssued",
+    "LabOrderCancelled",
+    "LabOrderSuperseded",
+    "MedicationOrderShared"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "LabOrderPlaced",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LabOrderIssued",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LabOrderCancelled",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LabOrderSuperseded",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "MedicationOrderShared",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "erx",
+    "lab",
+    "radiology"
+   ],
+   "evidence": {
+    "inventoryNote": "Three order shapes; generic order reference only (CAPABILITY_OWNERSHIP). Radiology referral handoff added (contracts 1.19.0).",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E16",
+   "canonicalName": "Prescription Engine",
+   "owningPackage": "@kiorex/erx-core (trust, state, verification primitives); Clinic issues, KX relays, Pharmacy verifies and dispenses",
+   "codePaths": [
+    "kiorex-erx-core",
+    "_docs/erx/ERX_STATUS.md"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-erx-core",
+     "exists": true
+    },
+    {
+     "path": "_docs/erx/ERX_STATUS.md",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/web/src/features/prescriptions (7)",
+     "kiorly-clinic:apps/api/src/clinical (5)",
+     "kiorly-clinic:apps/web/src/lib (4)",
+     "kiorly-clinic:apps/web/src/components (2)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/rx-relay (15)",
+     "kiorex-platform:apps/mobile/src/modules/erx (2)",
+     "kiorex-platform:apps/api/src/common (1)",
+     "kiorex-platform:apps/web/src/components (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/prescriptions (13)",
+     "kiorly-pharmacy:apps/api/src/modules/dispensing (7)",
+     "kiorly-pharmacy:apps/api/src/common (1)"
+    ]
+   },
+   "interfaces": [
+    "signer (KMS adapter, no key)",
+    "trust levels"
+   ],
+   "ports": [
+    "signer (KMS adapter, no key)",
+    "trust levels"
+   ],
+   "stateOwner": "C (prescription), P (dispense), KX (relay, vault copy)",
+   "persistenceBoundary": "Clinic prescription versions; Pharmacy dispense record; KX relay delivery rows",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 80,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E09",
+    "E10",
+    "E12",
+    "E15",
+    "E19",
+    "E20",
+    "E22",
+    "E45",
+    "E47"
+   ],
+   "sharedModules": {
+    "names": [
+     "provider-esign"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "PrescriptionIssued",
+    "PrescriptionCancelled",
+    "PrescriptionSuperseded",
+    "PRESCRIPTION_SHARED",
+    "DispenseCompleted"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "PrescriptionIssued",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PrescriptionCancelled",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PrescriptionSuperseded",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "PRESCRIPTION_SHARED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DispenseCompleted",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "erx"
+   ],
+   "evidence": {
+    "inventoryNote": "Signing, verify, cancel/supersede, relay built; erx-signing session active; never marketed as legally valid without written confirmation.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E17",
+   "canonicalName": "Diagnostic Results",
+   "owningPackage": "Lab (release, corrections, verification v2); Radiology reporting; Clinic receives",
+   "codePaths": [
+    "kiorly-lab modules/critical,release,analysis-qc",
+    "kiorly-radiology/packages/radiology-domain"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-lab modules/critical,release,analysis-qc",
+     "exists": false
+    },
+    {
+     "path": "kiorly-radiology/packages/radiology-domain",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/clinician-verification (14)",
+     "kiorly-clinic:apps/api/src/reports (11)",
+     "kiorly-clinic:apps/api/src/clinician-verification/dto (4)",
+     "kiorly-clinic:apps/api/src/clinical (2)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/api/src/home-visits (2)",
+     "kiorly-clinic:apps/api/src/nurse (1)",
+     "kiorly-clinic:apps/web/src/features/nurse (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/mobile/app/(tabs)/(more) (3)",
+     "kiorex-platform:apps/api/src/growth/corporate (2)",
+     "kiorex-platform:apps/api/src/growth/attribution-models (1)",
+     "kiorex-platform:apps/api/src/growth/campaigns (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/reports (4)",
+     "kiorly-pharmacy:apps/web/src/pages (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/release (8)",
+     "kiorly-lab:apps/api/src/modules/analysis-qc (7)",
+     "kiorly-lab:apps/api/src/modules/critical (4)",
+     "kiorly-lab:apps/web/src/features/release (3)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/radiology-domain/src (1)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-web/public/js/views (1)"
+    ]
+   },
+   "interfaces": [
+    "FHIR read-only",
+    "PACS DICOMweb"
+   ],
+   "ports": [
+    "FHIR read-only",
+    "PACS DICOMweb"
+   ],
+   "stateOwner": "L and R own reports; C and KX hold copies under consent",
+   "persistenceBoundary": "lab report versions; radiology sealed report versions",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_MATURE",
+   "maturitySnapshot": {
+    "score": 82,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E12",
+    "E15",
+    "E19",
+    "E20",
+    "E22",
+    "E47"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "LabResultReleased",
+    "LabReportCorrected",
+    "LabReportRevoked",
+    "LabStructuredResultsShared",
+    "RadiologyReportReleased"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "LabResultReleased",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LabReportCorrected",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LabReportRevoked",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LabStructuredResultsShared",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyReportReleased",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "lab",
+    "radiology"
+   ],
+   "evidence": {
+    "inventoryNote": "Lab critical results, corrections, verification v2; radiology reporting BUILD.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E18",
+   "canonicalName": "Referral",
+   "owningPackage": "Clinic issues; Radiology/Lab receive; KX relays selected-provider",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/marketplace",
+    "kiorex-contracts ReferralIssued"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/marketplace",
+     "exists": true
+    },
+    {
+     "path": "kiorex-contracts ReferralIssued",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/marketplace (59)",
+     "kiorly-clinic:apps/api/src/growth (7)",
+     "kiorly-clinic:apps/api/src/clinical (5)",
+     "kiorly-clinic:apps/web/src/features/radiology-referrals (4)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/growth/referral (13)",
+     "kiorex-platform:apps/api/src/imaging (7)",
+     "kiorex-platform:apps/mobile/app/(tabs)/(more) (6)",
+     "kiorex-platform:apps/ops/src/pages/growth (3)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/marketplace (11)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/lab-network (4)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/dental-domain/src (1)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/radiology-domain/src (1)"
+    ]
+   },
+   "interfaces": [
+    "referral events"
+   ],
+   "ports": [
+    "referral events"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "per product referral tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 70,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E10",
+    "E12",
+    "E15",
+    "E19",
+    "E22",
+    "E45"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "ReferralIssued",
+    "RadiologyReferralIssued",
+    "RadiologyReferralCancelled",
+    "RadiologyReferralSuperseded"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "ReferralIssued",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "RadiologyReferralIssued",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyReferralCancelled",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyReferralSuperseded",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "radiology",
+    "lab"
+   ],
+   "evidence": {
+    "inventoryNote": "Referral events exist; cross-tenant ReferralIssued receive blocked on consumer contract (FD-08).",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E19",
+   "canonicalName": "Consent and Data Sharing",
+   "owningPackage": "no single owner: per-product consent plus shared pure rules (@kiorex/engines consent)",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/compliance",
+    "kiorex-platform/apps/api/src/trust",
+    "kiorex-platform/apps/api/src/records"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/compliance",
+     "exists": true
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/trust",
+     "exists": true
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/records",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/compliance (12)",
+     "kiorly-clinic:apps/web/src/features/patients (3)",
+     "kiorly-clinic:apps/api/src/patients (2)",
+     "kiorly-clinic:apps/api/src/compliance/engine-contracts (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/growth/consent (5)",
+     "kiorex-platform:apps/web/src/components/consent (5)",
+     "kiorex-platform:apps/api/src/patient/consent (4)",
+     "kiorex-platform:apps/api/src/rx-relay (2)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/platform/adapters (2)",
+     "kiorly-pharmacy:apps/api/src/providers (2)",
+     "kiorly-pharmacy:apps/api/src/platform (1)",
+     "kiorly-pharmacy:apps/api/src/providers/mapping (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/compliance (8)",
+     "kiorly-lab:apps/api/src/modules/consent (4)",
+     "kiorly-lab:apps/api/src/integration (1)",
+     "kiorly-lab:apps/web/src/features/lx (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product; KX for patient consent",
+   "persistenceBoundary": "consent tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 76,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E01",
+    "E02",
+    "E03",
+    "E10",
+    "E11"
+   ],
+   "sharedModules": {
+    "names": [
+     "consent"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "PatientConsentUpdated",
+    "PatientConsentGranted",
+    "PatientConsentRevoked"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "PatientConsentUpdated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientConsentGranted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientConsentRevoked",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "registration",
+    "erx",
+    "lab",
+    "radiology"
+   ],
+   "evidence": {
+    "inventoryNote": "Consent in all products (98 Clinic files); no single consent engine; RADIOLOGY_REFERRALS consent added.",
+    "testEvidence": "platform/engines/consent.ts: purpose-bound, expiry, immediate revocation, append-only ledger (tested)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E20",
+   "canonicalName": "Clinical Terminology",
+   "owningPackage": "kiorex-platform reference-catalogue (EDA list, LOINC); shared lookup in @kiorex/engines terminology",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/reference-catalogue",
+    "_docs/LLM_HANDOFF.md s30"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/reference-catalogue",
+     "exists": true
+    },
+    {
+     "path": "_docs/LLM_HANDOFF.md s30",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/prisma (1)",
+     "kiorly-clinic:apps/api/src/clinical (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/reference-catalogue (11)",
+     "kiorex-platform:apps/api/scripts (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/reception (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "KX",
+   "persistenceBoundary": "reference catalogue tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_PARTIAL",
+   "maturitySnapshot": {
+    "score": 68,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E07",
+    "E08",
+    "E23"
+   ],
+   "sharedModules": {
+    "names": [
+     "terminology"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "erx",
+    "lab"
+   ],
+   "evidence": {
+    "inventoryNote": "EDA medicine list and LOINC lab catalogue (ADR-063); no ICD/SNOMED service; licensing controls not verified.",
+    "testEvidence": "platform/engines/terminology.ts: licence gate, reviewed mappings only, Arabic search (tested)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E21",
+   "canonicalName": "Care Pathway",
+   "owningPackage": "Clinic nurse care plans; Dental treatment plans; shared pathway primitives",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/nurse",
+    "care-plan-requests"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/nurse",
+     "exists": true
+    },
+    {
+     "path": "care-plan-requests",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/nurse (3)",
+     "kiorly-clinic:apps/web/src/features/nurse (2)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/api/src/nurse (3)",
+     "kiorly-clinic:apps/web/src/features/nurse (2)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/homecare (1)",
+     "kiorex-platform:apps/mobile/app/(tabs)/(more) (1)",
+     "kiorex-platform:apps/web/src/pages (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/suppliers (1)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/dental-domain/src (2)",
+     "kiorly-radiology:apps/dental-web/public/js/views (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "care plan tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-B",
+   "implementationStatus": "EXISTING_PARTIAL",
+   "maturitySnapshot": {
+    "score": 51,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E12",
+    "E13",
+    "E17",
+    "E22",
+    "E44"
+   ],
+   "sharedModules": {
+    "names": [
+     "pathway"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "CARE_PLAN_SUGGESTED",
+    "CARE_PLAN_CONFIRMED",
+    "CARE_PLAN_ENDED"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "CARE_PLAN_SUGGESTED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CARE_PLAN_CONFIRMED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CARE_PLAN_ENDED",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [],
+   "evidence": {
+    "inventoryNote": "Care plans for home/nurse only; foundation.",
+    "testEvidence": "platform/engines/pathway.ts: guards, cycle check (a test found and fixed a crash on unknown steps), overdue (tested)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E22",
+   "canonicalName": "Clinical Safety",
+   "owningPackage": "per product clinical safety plus shared rule engine (@kiorex/engines safety-rules)",
+   "codePaths": [
+    "kiorly-pharmacy modules/clinical",
+    "kiorex-platform/apps/api/src/safety"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-pharmacy modules/clinical",
+     "exists": false
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/safety",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/clinical (5)",
+     "kiorly-clinic:apps/api/src/home-visits (3)",
+     "kiorly-clinic:apps/api/src/nurse (2)",
+     "kiorly-clinic:apps/web/src/components (2)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/api/src/home-visits (3)",
+     "kiorly-clinic:apps/api/src/nurse (2)",
+     "kiorly-clinic:apps/api/src/field-visit (1)",
+     "kiorly-clinic:apps/web/src/features/nurse (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/safety (5)",
+     "kiorex-platform:apps/api/src/homecare (2)",
+     "kiorex-platform:apps/api/src/ai-gateway/assistant (1)",
+     "kiorex-platform:apps/api/src/control-plane (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/clinical (2)",
+     "kiorly-pharmacy:apps/api/src/modules/prescriptions (2)",
+     "kiorly-pharmacy:apps/api/src/feature-flags (1)",
+     "kiorly-pharmacy:apps/web/src/pages (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/field-safety (6)",
+     "kiorly-lab:apps/api/src/modules/critical (4)",
+     "kiorly-lab:apps/api/src/modules/safety-rules (4)",
+     "kiorly-lab:apps/api/src/feature-flags (1)"
+    ],
+    "R": [
+     "kiorly-radiology:apps/api/src (1)",
+     "kiorly-radiology:packages/radiology-domain/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:apps/dev-idp/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "alerts and rule versions per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 76,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E02",
+    "E10",
+    "E12",
+    "E15",
+    "E17",
+    "E20",
+    "E44"
+   ],
+   "sharedModules": {
+    "names": [
+     "safety-rules"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "SAFETY_ALERT_RAISED",
+    "LabCriticalEscalated",
+    "LabCriticalAcknowledged",
+    "RadiologyCriticalFindingEscalated"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "SAFETY_ALERT_RAISED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LabCriticalEscalated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LabCriticalAcknowledged",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyCriticalFindingEscalated",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "erx",
+    "lab",
+    "radiology"
+   ],
+   "evidence": {
+    "inventoryNote": "Interaction/allergy checks in Pharmacy; rule approval/versioning workflow not proven.",
+    "testEvidence": "platform/engines/safety-rules.ts: maker-checker, clinical approver, version retire (tested)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E23",
+   "canonicalName": "Catalog",
+   "owningPackage": "per product catalogues; KX aggregates listings",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/catalog",
+    "kiorly-lab modules/catalogue",
+    "kiorly-pharmacy modules/catalogue"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/catalog",
+     "exists": true
+    },
+    {
+     "path": "kiorly-lab modules/catalogue",
+     "exists": false
+    },
+    {
+     "path": "kiorly-pharmacy modules/catalogue",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/marketplace (21)",
+     "kiorly-clinic:apps/api/src/messaging (18)",
+     "kiorly-clinic:apps/api/src/clinical (17)",
+     "kiorly-clinic:apps/api/src/nurse (12)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/api/src/nurse (12)",
+     "kiorly-clinic:apps/api/src/home-visits (7)",
+     "kiorly-clinic:apps/api/src/field-visit (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/growth/rewards (12)",
+     "kiorex-platform:apps/api/src/reference-catalogue (11)",
+     "kiorex-platform:apps/api/src/commissions (8)",
+     "kiorex-platform:apps/api/src/catalog (7)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/catalogue (20)",
+     "kiorly-pharmacy:apps/api/src/modules/inventory (8)",
+     "kiorly-pharmacy:apps/api/src/modules/pos (8)",
+     "kiorly-pharmacy:apps/api/src/modules/mobile (6)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/catalogue (13)",
+     "kiorly-lab:apps/api/src/modules/business (7)",
+     "kiorly-lab:apps/web/src/features/catalogue (6)",
+     "kiorly-lab:apps/api/src/integration (5)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-api/src (2)"
+    ],
+    "PP": [
+     "kiorex-account:apps/dev-idp/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "catalogue tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 72,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E04",
+    "E07",
+    "E20"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "booking"
+   ],
+   "evidence": {
+    "inventoryNote": "Per-product catalogues.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E24",
+   "canonicalName": "Pricing",
+   "owningPackage": "per product (plan prices with second approver)",
+   "codePaths": [
+    "plan-prices (Lab, Pharmacy)",
+    "kiorly-clinics-management/apps/api/src/plans"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "plan-prices (Lab, Pharmacy)",
+     "exists": false
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/plans",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/promotions (17)",
+     "kiorly-clinic:apps/api/src/plans (10)",
+     "kiorly-clinic:apps/web/src/features/promotions (8)",
+     "kiorly-clinic:apps/api/src/credits (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/growth/promotions (12)",
+     "kiorex-platform:apps/ops/src/pages/growth (6)",
+     "kiorex-platform:apps/api/src/site-plans (1)",
+     "kiorex-platform:apps/ops/src/api (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/plan-prices (5)",
+     "kiorly-pharmacy:apps/api/src/modules/pos (2)",
+     "kiorly-pharmacy:apps/web/src/pages (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/plan-prices (5)"
+    ],
+    "PP": [
+     "kiorex-account:apps/dev-idp/src (1)",
+     "kiorex-account:scripts/lib (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "price list tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 72,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E02",
+    "E07",
+    "E23"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "booking",
+    "payment"
+   ],
+   "evidence": {
+    "inventoryNote": "Plan prices with second approver (s23); country/branch price lists per product.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E25",
+   "canonicalName": "Commerce Order",
+   "owningPackage": "per product order modules; KX marketplace orders",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/pharmacy",
+    "kiorex-platform/apps/api/src/lab",
+    "kiorex-platform/apps/api/src/channels"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/pharmacy",
+     "exists": true
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/lab",
+     "exists": true
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/channels",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/admin (1)",
+     "kiorly-clinic:apps/web/src/features/admin (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/channels (5)",
+     "kiorex-platform:apps/mobile/app/(tabs)/(more) (1)",
+     "kiorex-platform:apps/mobile/src/lib (1)",
+     "kiorex-platform:apps/ops/src/api (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/marketplace (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/orders (9)",
+     "kiorly-lab:apps/api/src/modules/storefront (3)",
+     "kiorly-lab:apps/web/src/features/orders (3)",
+     "kiorly-lab:apps/api/src/common (2)"
+    ],
+    "PP": [
+     "kiorex-account:packages/otp-sender/src (2)"
+    ]
+   },
+   "interfaces": [
+    "order events"
+   ],
+   "ports": [
+    "order events"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "order tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_MATURE",
+   "maturitySnapshot": {
+    "score": 78,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E23",
+    "E24",
+    "E28",
+    "E29",
+    "E30",
+    "E44"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "OrderReady",
+    "OrderRejected",
+    "LabOrderCreated",
+    "LabOrderStatusChanged"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "OrderReady",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "OrderRejected",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LabOrderCreated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LabOrderStatusChanged",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "erx",
+    "lab",
+    "payment"
+   ],
+   "evidence": {
+    "inventoryNote": "Marketplace orders, refunds, cancel e2e 04,05,07.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E26",
+   "canonicalName": "Inventory",
+   "owningPackage": "Pharmacy and Lab (two implementations, not consolidated by design)",
+   "codePaths": [
+    "kiorly-pharmacy modules/inventory",
+    "kiorly-lab modules/inventory"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-pharmacy modules/inventory",
+     "exists": false
+    },
+    {
+     "path": "kiorly-lab modules/inventory",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/marketplace (4)",
+     "kiorly-clinic:apps/api/src/scheduling (4)",
+     "kiorly-clinic:apps/api/src/staging (3)",
+     "kiorly-clinic:apps/api/prisma (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/ops/src/pages (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/inventory (14)",
+     "kiorly-pharmacy:apps/web/src/pages (1)",
+     "kiorly-pharmacy:apps/web/src/pages/inventory (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/inventory (7)",
+     "kiorly-lab:apps/api/src/modules/reception (1)",
+     "kiorly-lab:apps/web/src/features/inventory (1)",
+     "kiorly-lab:apps/web/src/features/lx (1)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/adapters/src (1)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/adapters/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "stock ledgers per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_DUPLICATED",
+   "maturitySnapshot": {
+    "score": 70,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E03",
+    "E23",
+    "E25"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "erx"
+   ],
+   "evidence": {
+    "inventoryNote": "Two implementations (A-P1-3); not consolidated by design now.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E27",
+   "canonicalName": "Procurement",
+   "owningPackage": "@kiorex/engines procurement (tiers, three-way match); Pharmacy purchasing, Lab central-procurement",
+   "codePaths": [
+    "kiorly-pharmacy modules/purchasing",
+    "kiorly-lab modules/central-procurement"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-pharmacy modules/purchasing",
+     "exists": false
+    },
+    {
+     "path": "kiorly-lab modules/central-procurement",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/purchasing (7)",
+     "kiorly-pharmacy:apps/api/src/modules/suppliers (4)",
+     "kiorly-pharmacy:apps/api/src/modules/catalogue (1)",
+     "kiorly-pharmacy:apps/web/src/pages (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/central-procurement (5)",
+     "kiorly-lab:apps/web/src/features/lx (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "PO tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_PARTIAL",
+   "maturitySnapshot": {
+    "score": 69,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E02",
+    "E24",
+    "E26",
+    "E29"
+   ],
+   "sharedModules": {
+    "names": [
+     "procurement",
+     "maker-checker"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [],
+   "evidence": {
+    "inventoryNote": "Per-product; B2B extension points only.",
+    "testEvidence": "platform/engines/procurement.ts reference (tested) ADOPTED in Pharmacy: three-way match plus PO approval tiers (off by default, new tables, send gate, edit voids approvals); logic from shared @kiorex/engines; Pharmacy unit 376 and e2e 346+3 pass; not deployed",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E28",
+   "canonicalName": "Fulfillment",
+   "owningPackage": "per product; shared @kiorly/field-visit for home visits",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/home-visits",
+    "kiorly-pharmacy modules/marketplace",
+    "kiorex-platform/apps/api/src/homecare"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/home-visits",
+     "exists": true
+    },
+    {
+     "path": "kiorly-pharmacy modules/marketplace",
+     "exists": false
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/homecare",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/home-visits (22)",
+     "kiorly-clinic:packages/field-visit/src (8)",
+     "kiorly-clinic:apps/api/src/field-visit (4)",
+     "kiorly-clinic:apps/api/src/billing/pay (3)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/api/src/home-visits (22)",
+     "kiorly-clinic:packages/field-visit/src (8)",
+     "kiorly-clinic:apps/api/src/field-visit (4)",
+     "kiorly-clinic:apps/api/src/home-visits/maps (3)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/homecare (8)",
+     "kiorex-platform:apps/web/src/components (2)",
+     "kiorex-platform:apps/api/src/commissions (1)",
+     "kiorex-platform:apps/mobile/src/api (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/outbox (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/specimens (8)",
+     "kiorly-lab:apps/api/src/modules/field-safety (6)",
+     "kiorly-lab:apps/web/src/features/specimens (2)",
+     "kiorly-lab:apps/api/src/modules/orders (1)"
+    ],
+    "PP": [
+     "kiorex-account:apps/dev-idp/src (1)"
+    ]
+   },
+   "interfaces": [
+    "maps geocode (FIXTURE_TESTED)"
+   ],
+   "ports": [
+    "maps geocode (FIXTURE_TESTED)"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "visit and delivery tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 70,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E13",
+    "E25",
+    "E26",
+    "E44"
+   ],
+   "sharedModules": {
+    "names": [
+     "provider-maps"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "OrderOutForDelivery",
+    "HOME_VISIT_ASSIGNED",
+    "HOME_VISIT_EN_ROUTE",
+    "HOME_VISIT_ABORTED_UNSAFE"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "OrderOutForDelivery",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "HOME_VISIT_ASSIGNED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "HOME_VISIT_EN_ROUTE",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "HOME_VISIT_ABORTED_UNSAFE",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "erx",
+    "lab"
+   ],
+   "evidence": {
+    "inventoryNote": "Delivery, home collection, field safety.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E29",
+   "canonicalName": "Billing and Invoicing",
+   "owningPackage": "per product (export only, no tax authority, ADR-011)",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/billing",
+    "kiorly-clinics-management/apps/api/src/invoices",
+    "kiorly-lab modules/business"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/billing",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/invoices",
+     "exists": true
+    },
+    {
+     "path": "kiorly-lab modules/business",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/billing-platform (33)",
+     "kiorly-clinic:apps/api/src/billing (27)",
+     "kiorly-clinic:apps/api/src/billing-platform/payment-gateways (10)",
+     "kiorly-clinic:apps/web/src/features/invoices (6)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/commissions (2)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/growth (4)",
+     "kiorly-pharmacy:apps/api/src/modules/pos (1)",
+     "kiorly-pharmacy:apps/api/src/subscription (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/growth (4)",
+     "kiorly-lab:apps/api/src/modules/business (1)",
+     "kiorly-lab:apps/api/src/subscription (1)",
+     "kiorly-lab:apps/web/src/features/billing (1)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-web/public/js/views (1)",
+     "kiorly-radiology:packages/dental-domain/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "invoice tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_DUPLICATED",
+   "maturitySnapshot": {
+    "score": 72,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E24",
+    "E25",
+    "E30",
+    "E31"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "LabInvoiceIssued"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "LabInvoiceIssued",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "payment"
+   ],
+   "evidence": {
+    "inventoryNote": "Per-product invoices; export-only (ADR-011); Egypt e-invoice not asserted (no-tax-authority tests).",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E30",
+   "canonicalName": "Kiorly Pay",
+   "owningPackage": "@kiorex/pay-contract (ports, vendor wire formats) + kiorex-platform pay orchestration",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/pay",
+    "kiorex-pay-contract"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/pay",
+     "exists": true
+    },
+    {
+     "path": "kiorex-pay-contract",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/web/src/features/pay (12)",
+     "kiorly-clinic:apps/api/src/billing/pay (3)",
+     "kiorly-clinic:apps/api/src/billing-platform/payment-gateways (3)",
+     "kiorly-clinic:apps/web/src/features/kiorex (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/pay (28)",
+     "kiorex-platform:apps/api/src/common/providers (1)",
+     "kiorex-platform:apps/ops/src/pages (1)",
+     "kiorex-platform:apps/ops/src/pages/growth (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/platform/adapters (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/adapters (1)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/adapters/src (1)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/adapters/src (1)"
+    ]
+   },
+   "interfaces": [
+    "PSP ports (mock providers)",
+    "webhook verification"
+   ],
+   "ports": [
+    "PSP ports (mock providers)",
+    "webhook verification"
+   ],
+   "stateOwner": "KX (Pay); per product for local payments",
+   "persistenceBoundary": "KX pay tables; Lab/Clinic payment tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 74,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E24",
+    "E29",
+    "E31",
+    "E32",
+    "E45",
+    "E46"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "RefundDestinationChosen"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "RefundDestinationChosen",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "payment",
+    "booking"
+   ],
+   "evidence": {
+    "inventoryNote": "Orchestration, webhooks, breaker, reconcile exist; Paymob/Fawry adapters in 4 repos (G-01); no real provider live (FD-04); never simulate success.",
+    "testEvidence": "MockPayment adapter tests (idempotent replay, decline, org scope); no real provider ever called",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E31",
+   "canonicalName": "Financial Ledger",
+   "owningPackage": "kiorex-platform pay/ledger (platform), Clinic provider credit wallet; separate closed-loop ledgers",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/pay/ledger.ts",
+    "kiorex-platform/apps/api/src/pay/pay-ledger.ts"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/pay/ledger.ts",
+     "exists": true
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/pay/pay-ledger.ts",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/credits (13)",
+     "kiorly-clinic:apps/web/src/features/credits (7)",
+     "kiorly-clinic:apps/api/src/credits/usage-bundles (3)",
+     "kiorly-clinic:apps/api/src/common (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/pay (2)",
+     "kiorex-platform:apps/api/src/commissions (1)",
+     "kiorex-platform:apps/api/src/growth/promotions (1)",
+     "kiorex-platform:apps/api/src/growth/rewards (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/inventory (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "KX (patient credit, pay ledger), C (provider credit)",
+   "persistenceBoundary": "append-only ledger tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 74,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E03",
+    "E25",
+    "E29",
+    "E30",
+    "E48"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "LabPaymentRecorded",
+    "ProviderCreditGranted",
+    "ProviderCreditConsumed",
+    "ProviderCreditExpired"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "LabPaymentRecorded",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ProviderCreditGranted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ProviderCreditConsumed",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ProviderCreditExpired",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "payment"
+   ],
+   "evidence": {
+    "inventoryNote": "Ledger module with unit tests in platform; Clinic/Pharmacy/Lab ledger-like code counted 46/46/28 files; single ledger invariants suite not run this session.",
+    "testEvidence": "2,500 concurrent duplicate-key writes created exactly 500 rows (local Postgres); ledger invariants suite still not run",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E32",
+   "canonicalName": "Reconciliation and Settlement",
+   "owningPackage": "kiorex-platform pay reconcile; shared @kiorex/engines reconcile",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/pay/pay-reconcile.service.ts"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/pay/pay-reconcile.service.ts",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/billing-platform (9)",
+     "kiorly-clinic:apps/api/src/billing (1)",
+     "kiorly-clinic:apps/api/src/credits (1)",
+     "kiorly-clinic:apps/api/src/kiorex (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/commissions (3)",
+     "kiorex-platform:apps/api/src/pay (2)",
+     "kiorex-platform:apps/api/src/common (1)",
+     "kiorex-platform:apps/api/src/growth/rewards (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/business (3)"
+    ]
+   },
+   "interfaces": [
+    "bank feed port (FIXTURE_TESTED)"
+   ],
+   "ports": [
+    "bank feed port (FIXTURE_TESTED)"
+   ],
+   "stateOwner": "KX",
+   "persistenceBoundary": "KX settlement tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_PARTIAL",
+   "maturitySnapshot": {
+    "score": 74,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E02",
+    "E30",
+    "E31",
+    "E45"
+   ],
+   "sharedModules": {
+    "names": [
+     "reconcile",
+     "provider-bank"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "payment"
+   ],
+   "evidence": {
+    "inventoryNote": "Reconcile service exists; bank-statement matching and maker-checker settlement need counsel gate (funds-flow decision 26 Nov).",
+    "testEvidence": "platform/engines/reconcile.ts reference (tested) ADOPTED in Lab as bank reconciliation: CSV import, auto and manual match, exceptions, maker-checker close, audited; matching from shared @kiorex/engines; Lab unit 441 and e2e 387 pass; still no bank feed, no settlement execution, not deployed",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E33",
+   "canonicalName": "Subscription",
+   "owningPackage": "per product subscription kernel (@kiorly/commerce-kernel adapters duplicated Lab/Pharmacy)",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/subscriptions",
+    "kiorly-*/subscription"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/subscriptions",
+     "exists": true
+    },
+    {
+     "path": "kiorly-*/subscription",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/billing-platform (33)",
+     "kiorly-clinic:apps/api/src/subscriptions (28)",
+     "kiorly-clinic:apps/api/src/billing-platform/payment-gateways (10)",
+     "kiorly-clinic:apps/api/src/plans (10)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/api/src/nurse (2)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/site-plans (5)",
+     "kiorex-platform:apps/api/src/homecare (1)",
+     "kiorex-platform:apps/ops/src/api (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/subscription (5)",
+     "kiorly-pharmacy:apps/web/src/features/subscription (3)",
+     "kiorly-pharmacy:apps/api/src/modules/catalogue (1)",
+     "kiorly-pharmacy:apps/api/src/modules/mobile (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/subscription (7)",
+     "kiorly-lab:apps/web/src/features/subscription (4)",
+     "kiorly-lab:apps/api/src/modules/setup (1)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-api/src (1)",
+     "kiorly-radiology:apps/dental-web/public/js/views (1)",
+     "kiorly-radiology:packages/dental-domain/src (1)",
+     "kiorly-radiology:packages/vertical-framework/src (1)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/vertical-framework/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:apps/kiorly-site/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "subscription tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_MATURE",
+   "maturitySnapshot": {
+    "score": 80,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E06",
+    "E24",
+    "E29",
+    "E30"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [],
+   "evidence": {
+    "inventoryNote": "Plans, kernel adapters (duplicated Lab/Pharmacy).",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E34",
+   "canonicalName": "Insurance and Claims",
+   "owningPackage": "@kiorex/engines claims port; Pharmacy claims module (contracts/port only)",
+   "codePaths": [
+    "kiorly-pharmacy modules/claims",
+    "kiorly-clinics-management/apps/api/src/billing-platform"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-pharmacy modules/claims",
+     "exists": false
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/billing-platform",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/billing (4)",
+     "kiorly-clinic:apps/web/src/features/patients (2)",
+     "kiorly-clinic:apps/api/src/kiorex (1)",
+     "kiorly-clinic:apps/api/src/marketplace (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/commissions (1)",
+     "kiorex-platform:apps/api/src/growth/campaigns (1)",
+     "kiorex-platform:apps/api/src/growth/corporate (1)",
+     "kiorex-platform:apps/api/src/growth/experiments (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/claims (1)"
+    ]
+   },
+   "interfaces": [
+    "insurance port (FIXTURE_TESTED)"
+   ],
+   "ports": [
+    "insurance port (FIXTURE_TESTED)"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "claim tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-B",
+   "implementationStatus": "FOUNDATION_ONLY",
+   "maturitySnapshot": {
+    "score": 41,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E10",
+    "E15",
+    "E19",
+    "E29",
+    "E45"
+   ],
+   "sharedModules": {
+    "names": [
+     "claims",
+     "provider-insurance"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [],
+   "evidence": {
+    "inventoryNote": "Contracts/port only; no insurer connectivity.",
+    "testEvidence": "platform/engines/claims.ts: state machine, idempotent submit, one insurer call (mock port only; no insurer)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E35",
+   "canonicalName": "Commission and Revenue Sharing",
+   "owningPackage": "kiorex-platform commissions; Clinic commission-charge and revenue-share",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/commissions",
+    "kiorly-clinics-management/apps/api/src/revenue-share"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/commissions",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/revenue-share",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/kiorex (26)",
+     "kiorly-clinic:apps/api/src/revenue-share (5)",
+     "kiorly-clinic:apps/web/src/features/admin (3)",
+     "kiorly-clinic:apps/api/src/kiorex/dto (2)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/commissions (28)",
+     "kiorex-platform:apps/api/src/growth/attribution-models (13)",
+     "kiorex-platform:apps/ops/src/pages/growth (5)",
+     "kiorex-platform:apps/api/src/growth/attribution (3)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/growth (5)",
+     "kiorly-pharmacy:apps/web/src/features/growth (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/growth (6)",
+     "kiorly-lab:apps/web/src/features/growth (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "KX (claims), C (charges)",
+   "persistenceBoundary": "commission charge and claim ledgers",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "BLOCKED",
+   "maturitySnapshot": {
+    "score": 66,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E24",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E36",
+    "E40"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "COMMISSION_CHARGE_CREATED",
+    "COMMISSION_CHARGE_REVERSED",
+    "COMMISSION_CHARGE_STATUS_CHANGED",
+    "CommissionAdjusted"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "COMMISSION_CHARGE_CREATED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "COMMISSION_CHARGE_REVERSED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "COMMISSION_CHARGE_STATUS_CHANGED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CommissionAdjusted",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "booking",
+    "payment"
+   ],
+   "evidence": {
+    "inventoryNote": "Built; activation blocked by counsel gate and FD-10.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E36",
+   "canonicalName": "Marketplace",
+   "owningPackage": "kiorex-platform (marketplace API, web, apps); Kiorly products expose HMAC REST",
+   "codePaths": [
+    "kiorex-platform apps/api",
+    "kiorex-platform apps/web"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform apps/api",
+     "exists": false
+    },
+    {
+     "path": "kiorex-platform apps/web",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/marketplace (59)",
+     "kiorly-clinic:apps/web/src/features/kiorex (3)",
+     "kiorly-clinic:apps/api/src/integrations (2)",
+     "kiorly-clinic:apps/api/src/messaging (2)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/api/src/home-visits (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/public-site (33)",
+     "kiorex-platform:apps/api/src/widget (16)",
+     "kiorex-platform:apps/widget/src/app (10)",
+     "kiorex-platform:apps/api/src/booking (7)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/marketplace (11)",
+     "kiorly-pharmacy:apps/api/src/providers (2)",
+     "kiorly-pharmacy:apps/api/src/webhooks (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/providers (2)",
+     "kiorly-lab:apps/api/src/integration (1)",
+     "kiorly-lab:apps/api/src/outbox (1)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/dental-domain/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:packages/otp-sender/src (2)",
+     "kiorex-account:packages/otp-sender/src/providers (1)"
+    ]
+   },
+   "interfaces": [
+    "HMAC REST",
+    "outbox webhooks"
+   ],
+   "ports": [
+    "HMAC REST",
+    "outbox webhooks"
+   ],
+   "stateOwner": "KX orchestration only; Kiorly owns operational truth",
+   "persistenceBoundary": "KX booking, order, listing mirror tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_MATURE",
+   "maturitySnapshot": {
+    "score": 82,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E09",
+    "E13",
+    "E23",
+    "E24",
+    "E25",
+    "E30",
+    "E37"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "PrescriptionPharmacyChosen"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "PrescriptionPharmacyChosen",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "booking",
+    "erx",
+    "lab",
+    "radiology"
+   ],
+   "evidence": {
+    "inventoryNote": "Booking golden path e2e 03; Kiorly remains operational source of truth.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E37",
+   "canonicalName": "Search",
+   "owningPackage": "kiorex-platform catalog and public-site",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/catalog",
+    "kiorex-platform/apps/api/src/public-site"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/catalog",
+     "exists": true
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/public-site",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/web/src/components (3)",
+     "kiorly-clinic:apps/api/src/assistant (1)",
+     "kiorly-clinic:apps/web/src/features/clinical (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/public-site (33)",
+     "kiorex-platform:apps/api/src/growth/seo-automation (30)",
+     "kiorex-platform:apps/api/src/catalog (7)",
+     "kiorex-platform:apps/api/src/growth/seo (5)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "KX",
+   "persistenceBoundary": "search index/listing tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 68,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E09",
+    "E23",
+    "E36"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "SeoQualityGateFailed",
+    "SeoVitalBudgetBreached"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "SeoQualityGateFailed",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "SeoVitalBudgetBreached",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "booking"
+   ],
+   "evidence": {
+    "inventoryNote": "Search P95 < 500 ms not measured at scale.",
+    "testEvidence": "GET /catalogue/drugs?q= local k6: 100 users P95 84 ms, 0% failed; 1,000 users P95 660 ms with 31.4% connection failures (single process); not representative of production",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E38",
+   "canonicalName": "Notification",
+   "owningPackage": "@kiorex/contracts notify layer, kiorex-platform messaging hub, per-product senders",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/messaging",
+    "kiorly-clinics-management/apps/api/src/messaging",
+    "_docs/KX-24"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/messaging",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/messaging",
+     "exists": true
+    },
+    {
+     "path": "_docs/KX-24",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/messaging (47)",
+     "kiorly-clinic:apps/api/src/messaging/providers (11)",
+     "kiorly-clinic:apps/api/src/dev-inbox (5)",
+     "kiorly-clinic:apps/api/src/push (3)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/messaging (18)",
+     "kiorex-platform:apps/api/src/common/providers (9)",
+     "kiorex-platform:apps/ops/src/pages/growth (7)",
+     "kiorex-platform:apps/web/src/public/templates (7)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/providers/vendors (3)",
+     "kiorly-pharmacy:apps/api/src/providers/mapping (2)",
+     "kiorly-pharmacy:apps/api/src/providers (2)",
+     "kiorly-pharmacy:apps/api/src/modules/catalogue (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/adapters (3)",
+     "kiorly-lab:apps/api/src/providers/mapping (2)",
+     "kiorly-lab:apps/api/src/providers (2)",
+     "kiorly-lab:apps/api/src/providers/vendors (2)"
+    ],
+    "PP": [
+     "kiorex-account:packages/otp-sender/src/providers (12)",
+     "kiorex-account:packages/otp-sender/src (6)",
+     "kiorex-account:packages/otp-sender/src/providers/vendors (4)",
+     "kiorex-account:apps/dev-idp/src (1)"
+    ]
+   },
+   "interfaces": [
+    "push port (FIXTURE_TESTED)",
+    "mock senders"
+   ],
+   "ports": [
+    "push port (FIXTURE_TESTED)",
+    "mock senders"
+   ],
+   "stateOwner": "per product (MessageLog)",
+   "persistenceBoundary": "message log per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 70,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E07",
+    "E08",
+    "E19",
+    "E45",
+    "E46"
+   ],
+   "sharedModules": {
+    "names": [
+     "provider-push",
+     "provider-apns",
+     "provider-push-sender",
+     "provider-otp"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "registration",
+    "booking",
+    "lab",
+    "payment"
+   ],
+   "evidence": {
+    "inventoryNote": "Adapters/mock; real providers blocked (FD-04).",
+    "testEvidence": "MockNotifier tests (opt-out suppression before send); real providers blocked (FD-04)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E39",
+   "canonicalName": "Communication",
+   "owningPackage": "Clinic messaging and telehealth; KX assistant",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/messaging",
+    "kiorly-clinics-management/apps/api/src/telehealth"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/messaging",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/telehealth",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/telehealth (17)",
+     "kiorly-clinic:apps/web/src/features/telehealth (14)",
+     "kiorly-clinic:apps/api/src/messaging (13)",
+     "kiorly-clinic:apps/api/src/telehealth/turn (3)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/telemedicine (6)",
+     "kiorex-platform:apps/ops/src/pages/growth (6)",
+     "kiorex-platform:apps/api/src/messaging/whatsapp (4)",
+     "kiorex-platform:apps/api/src/common/providers (3)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/providers/mapping (1)",
+     "kiorly-pharmacy:apps/api/src/providers/vendors (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/providers/mapping (1)",
+     "kiorly-lab:apps/api/src/providers/vendors (1)"
+    ],
+    "PP": [
+     "kiorex-account:packages/otp-sender/src/providers (2)",
+     "kiorex-account:packages/otp-sender/src/providers/vendors (1)"
+    ]
+   },
+   "interfaces": [
+    "WhatsApp (mock)",
+    "video (mock)"
+   ],
+   "ports": [
+    "WhatsApp (mock)",
+    "video (mock)"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "conversation tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_PARTIAL",
+   "maturitySnapshot": {
+    "score": 60,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E01",
+    "E19",
+    "E38",
+    "E45"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "AssistantConversationEscalated"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "AssistantConversationEscalated",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [],
+   "evidence": {
+    "inventoryNote": "WhatsApp inbound, telehealth P2P.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E40",
+   "canonicalName": "CRM and Engagement",
+   "owningPackage": "kiorex-platform growth; Clinic growth",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/growth",
+    "kiorex-platform/apps/api/src/engagement",
+    "kiorly-clinics-management/apps/api/src/growth"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/growth",
+     "exists": true
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/engagement",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/growth",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/web/src/features/growth (28)",
+     "kiorly-clinic:apps/api/src/growth/provider-links (21)",
+     "kiorly-clinic:apps/api/src/growth/provider-marketing (14)",
+     "kiorly-clinic:apps/api/src/growth (10)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/ops/src/pages/growth (101)",
+     "kiorex-platform:apps/api/src/growth/fraud (31)",
+     "kiorex-platform:apps/api/src/growth/seo-automation (30)",
+     "kiorex-platform:apps/api/src/growth/lifecycle (27)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/growth (28)",
+     "kiorly-pharmacy:apps/web/src/features/growth (4)",
+     "kiorly-pharmacy:apps/api/src/common (1)",
+     "kiorly-pharmacy:apps/web (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/growth (30)",
+     "kiorly-lab:apps/web/src/features/growth (4)",
+     "kiorly-lab:apps/web (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "KX",
+   "persistenceBoundary": "growth tables (consent-gated)",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-B",
+   "implementationStatus": "FOUNDATION_ONLY",
+   "maturitySnapshot": {
+    "score": 60,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E19",
+    "E36",
+    "E38",
+    "E39",
+    "E49"
+   ],
+   "sharedModules": {
+    "names": [
+     "engagement"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "AttributionAssigned",
+    "PatientAcquisitionRecorded",
+    "ReferralLinkCreated",
+    "ReferralLinkRevoked",
+    "CampaignCreated",
+    "CampaignStatusChanged",
+    "CampaignBudgetThresholdReached",
+    "CampaignApprovalDecided",
+    "ReferralCodeIssued",
+    "ReferralRelationshipCreated",
+    "ReferralQualified",
+    "ReferralRejected",
+    "RewardIssued",
+    "RewardRedeemed",
+    "RewardReversed",
+    "RewardExpired",
+    "RewardHeld",
+    "LifecycleDecisionRecorded",
+    "ProductAcquisitionFact",
+    "RewardRestored",
+    "GoodwillGranted",
+    "PROVIDER_PROMOTION_UPDATED",
+    "PromotionReviewDecided",
+    "SponsoredDiscountReserved",
+    "SponsoredDiscountDebited",
+    "SponsoredDiscountReleased",
+    "SponsoredDiscountReversed",
+    "CorporateAccountCreated",
+    "CorporateCodeRedeemed",
+    "CorporateLeadReferred",
+    "ExperimentStarted",
+    "ExperimentStopped",
+    "ExperimentConcluded",
+    "ExperimentSrmDetected",
+    "ExperimentShipRequested",
+    "FraudCaseOpened",
+    "FraudCaseResolved",
+    "GrowthJourneyPublished",
+    "GrowthJourneyKilled",
+    "LoyaltyPointsAccrued",
+    "LoyaltyPointsConverted",
+    "PartnershipCodeRedeemed"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "AttributionAssigned",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PatientAcquisitionRecorded",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ReferralLinkCreated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ReferralLinkRevoked",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CampaignCreated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CampaignStatusChanged",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CampaignBudgetThresholdReached",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CampaignApprovalDecided",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ReferralCodeIssued",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ReferralRelationshipCreated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ReferralQualified",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ReferralRejected",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RewardIssued",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RewardRedeemed",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RewardReversed",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RewardExpired",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RewardHeld",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LifecycleDecisionRecorded",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "ProductAcquisitionFact",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "RewardRestored",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "GoodwillGranted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PROVIDER_PROMOTION_UPDATED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PromotionReviewDecided",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "SponsoredDiscountReserved",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "SponsoredDiscountDebited",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "SponsoredDiscountReleased",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "SponsoredDiscountReversed",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CorporateAccountCreated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CorporateCodeRedeemed",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CorporateLeadReferred",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ExperimentStarted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ExperimentStopped",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ExperimentConcluded",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ExperimentSrmDetected",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ExperimentShipRequested",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "FraudCaseOpened",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "FraudCaseResolved",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "GrowthJourneyPublished",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "GrowthJourneyKilled",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "LoyaltyPointsAccrued",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "LoyaltyPointsConverted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PartnershipCodeRedeemed",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "booking"
+   ],
+   "evidence": {
+    "inventoryNote": "Growth/campaigns exist (e2e 25-39).",
+    "testEvidence": "platform/engines/engagement.ts: opt-out and consent respected, tenant isolated, rate cap (tested)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E41",
+   "canonicalName": "Ratings and Reputation",
+   "owningPackage": "kiorex-platform trust; Clinic review hooks",
+   "codePaths": [
+    "REVIEW_* events",
+    "kiorex-platform/apps/api/src/engagement"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "REVIEW_* events",
+     "exists": false
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/engagement",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/clinician-verification (2)",
+     "kiorly-clinic:apps/api/src/marketplace (2)",
+     "kiorly-clinic:apps/api/src/clinics/dto (1)",
+     "kiorly-clinic:apps/api/src/messaging (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/trust (5)",
+     "kiorex-platform:apps/ops/src/pages/growth (3)",
+     "kiorex-platform:apps/web/src/components (2)",
+     "kiorex-platform:apps/api/src/growth/fraud (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/web/src/pages (2)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/vertical-framework/src (1)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/vertical-framework/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:apps/kiorly-site/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "KX",
+   "persistenceBoundary": "review tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_MATURE",
+   "maturitySnapshot": {
+    "score": 74,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E09",
+    "E13",
+    "E36"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "REVIEW_INVITATION_ELIGIBLE",
+    "REVIEW_REPLY_POSTED"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "REVIEW_INVITATION_ELIGIBLE",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "REVIEW_REPLY_POSTED",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "booking"
+   ],
+   "evidence": {
+    "inventoryNote": "Verified review invitation and reply events.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E42",
+   "canonicalName": "AI Orchestration",
+   "owningPackage": "per product gateways plus shared orchestration primitives; clinical AI off by default",
+   "codePaths": [
+    "kiorex-platform/apps/api/src/ai-gateway",
+    "kiorly-clinics-management/apps/api/src/clinic-ai",
+    "kiorly-lab modules/ai-assist"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-platform/apps/api/src/ai-gateway",
+     "exists": true
+    },
+    {
+     "path": "kiorly-clinics-management/apps/api/src/clinic-ai",
+     "exists": true
+    },
+    {
+     "path": "kiorly-lab modules/ai-assist",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/assistant (27)",
+     "kiorly-clinic:apps/api/src/clinic-ai (6)",
+     "kiorly-clinic:apps/web/src/features/assistant (3)",
+     "kiorly-clinic:apps/api/src/messaging (2)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/ai-gateway/assistant (31)",
+     "kiorex-platform:apps/api/src/ai-gateway (5)",
+     "kiorex-platform:apps/ops/src/pages/growth (2)",
+     "kiorex-platform:apps/ops/src/api (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/ai-assist (4)"
+    ]
+   },
+   "interfaces": [
+    "model provider (mock)"
+   ],
+   "ports": [
+    "model provider (mock)"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "assistant session/usage tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_PARTIAL",
+   "maturitySnapshot": {
+    "score": 56,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E02",
+    "E06",
+    "E19",
+    "E43",
+    "E45",
+    "E48"
+   ],
+   "sharedModules": {
+    "names": [
+     "ai-orchestration"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "AssistantBudgetBreakerTripped",
+    "GrowthRecommendationProposed",
+    "GrowthRecommendationDecided"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "AssistantBudgetBreakerTripped",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "GrowthRecommendationProposed",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "GrowthRecommendationDecided",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "registration"
+   ],
+   "evidence": {
+    "inventoryNote": "Per-product gateways; 1 prompt-injection reference in platform; no agent registry or evaluation harness; clinical AI forced disabled by manifest rule.",
+    "testEvidence": "platform/engines/ai-orchestration.ts + earlier MockModel: registry, PHI guard, injection screening, eval harness (tested)",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E43",
+   "canonicalName": "Knowledge and RAG",
+   "owningPackage": "reference primitive only (@kiorex/engines rag); no indexed access-controlled RAG found",
+   "codePaths": [],
+   "codePathsExistAtAuditedCommit": [],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/assistant (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/clinical (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "none",
+   "persistenceBoundary": "none",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-B",
+   "implementationStatus": "MISSING",
+   "maturitySnapshot": {
+    "score": 30,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E02",
+    "E19",
+    "E42",
+    "E47"
+   ],
+   "sharedModules": {
+    "names": [
+     "rag"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [],
+   "evidence": {
+    "inventoryNote": "No access-controlled RAG found.",
+    "testEvidence": "platform/engines/rag.ts: access filter before ranking, tenant/audience/clinical, citations (tested); lexical only, no embeddings, no product adoption",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "PLANNED",
+    "note": "reference primitive (@kiorex/engines rag) only; no indexed access-controlled RAG found"
+   }
+  },
+  {
+   "engineId": "E44",
+   "canonicalName": "Workflow and Business Rules",
+   "owningPackage": "per domain state machines (no generic engine, by design); shared maker-checker",
+   "codePaths": [
+    "vertical-framework/state-machine.ts"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "vertical-framework/state-machine.ts",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/plans (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/ops/src/pages/growth (2)",
+     "kiorex-platform:apps/api/src/growth/campaigns (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/auth (2)",
+     "kiorly-pharmacy:apps/api/src/modules/catalogue (2)",
+     "kiorly-pharmacy:apps/api/src/modules/clinical (2)",
+     "kiorly-pharmacy:apps/api/src/modules/purchasing (2)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/business (2)",
+     "kiorly-lab:apps/api/src/modules/inventory (1)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/radiology-domain/src (2)",
+     "kiorly-radiology:packages/vertical-framework/src (1)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/vertical-framework/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "state columns per aggregate",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 70,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E02",
+    "E03",
+    "E07",
+    "E48"
+   ],
+   "sharedModules": {
+    "names": [
+     "maker-checker"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "all"
+   ],
+   "evidence": {
+    "inventoryNote": "Deterministic state machines per domain; no generic engine, by design.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E45",
+   "canonicalName": "Integration and Interoperability",
+   "owningPackage": "kiorex-contracts (versioned APIs); @kiorex/engines provider runtime; Lab FHIR/HL7; Radiology DICOM/PACS",
+   "codePaths": [
+    "kiorex-contracts",
+    "kiorly-lab modules/fhir,analyzers,integration",
+    "kiorly-radiology/packages/interop-fhir,adapters"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorex-contracts",
+     "exists": true
+    },
+    {
+     "path": "kiorly-lab modules/fhir,analyzers,integration",
+     "exists": false
+    },
+    {
+     "path": "kiorly-radiology/packages/interop-fhir,adapters",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/integrations (22)",
+     "kiorly-clinic:apps/api/src/messaging/providers (11)",
+     "kiorly-clinic:apps/api/src/providers/ai (8)",
+     "kiorly-clinic:apps/api/src/platform/adapters (6)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/common/providers (31)",
+     "kiorex-platform:apps/api/src/platform/adapters (14)",
+     "kiorex-platform:apps/api/src/growth/integrations (10)",
+     "kiorex-platform:apps/api/src/providers (7)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/providers (20)",
+     "kiorly-pharmacy:apps/api/src/platform/adapters (8)",
+     "kiorly-pharmacy:apps/api/src/providers/mapping (8)",
+     "kiorly-pharmacy:apps/api/src/providers/vendors (7)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/integration (16)",
+     "kiorly-lab:apps/api/src/providers (14)",
+     "kiorly-lab:apps/api/src/modules/analyzers (8)",
+     "kiorly-lab:apps/api/src/adapters (6)"
+    ],
+    "R": [
+     "kiorly-radiology:packages/adapters/src (11)",
+     "kiorly-radiology:packages/edge-gateway/src (3)",
+     "kiorly-radiology:apps/api/src (2)",
+     "kiorly-radiology:apps/web/public (1)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/adapters/src (11)",
+     "kiorly-radiology:packages/edge-gateway/src (3)",
+     "kiorly-radiology:packages/interop-fhir/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:packages/otp-sender/src/providers (12)",
+     "kiorex-account:packages/otp-sender/src/providers/vendors (4)",
+     "kiorex-account:scripts/adapters (1)"
+    ]
+   },
+   "interfaces": [
+    "provider families (maps, push, malware, nid, otp, esign, kyc, insurance, pacs, lab, bank)"
+   ],
+   "ports": [
+    "provider families (maps, push, malware, nid, otp, esign, kyc, insurance, pacs, lab, bank)"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "integration run tables per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 72,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E01",
+    "E03",
+    "E07",
+    "E19",
+    "E46"
+   ],
+   "sharedModules": {
+    "names": [
+     "provider-runtime",
+     "provider-harness",
+     "provider-pacs",
+     "provider-lab",
+     "provider-transport",
+     "provider-webhook",
+     "providers"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [
+    "IntegrationRunFailed"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "IntegrationRunFailed",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
+   "intendedFlows": [
+    "lab",
+    "radiology"
+   ],
+   "evidence": {
+    "inventoryNote": "Versioned contracts + compat gate; Lab HL7/FHIR, radiology DICOM; DICOM server/PACS live integration pending (radiology-pacs-drive session).",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E46",
+   "canonicalName": "Event and Messaging",
+   "owningPackage": "per-product transactional outbox (4 copies, G-02); shared @kiorex/engines event-inbox and inbox-runner",
+   "codePaths": [
+    "outbox in 4 repos (543 lines)"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "outbox in 4 repos (543 lines)",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/messaging (10)",
+     "kiorly-clinic:apps/api/src/dev-inbox (5)",
+     "kiorly-clinic:apps/api/src/admin (1)",
+     "kiorly-clinic:apps/api/src/clinical (1)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/web/src/features/nurse (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/webhooks (5)",
+     "kiorex-platform:apps/api/src/outbox (3)",
+     "kiorex-platform:apps/api/src/channel-config (2)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/outbox (5)",
+     "kiorly-pharmacy:apps/api/src/webhooks (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/outbox (4)",
+     "kiorly-lab:apps/api/src/modules/inbox (3)",
+     "kiorly-lab:apps/api/src/inbound (2)",
+     "kiorly-lab:apps/web/src/features/lx (1)"
+    ],
+    "R": [
+     "kiorly-radiology:apps/api/src (2)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-api/src (1)"
+    ]
+   },
+   "interfaces": [
+    "HMAC signed delivery"
+   ],
+   "ports": [
+    "HMAC signed delivery"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "OutboxEvent per product; WebhookReceipt (KX) inbox",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 74,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E03",
+    "E45",
+    "E48",
+    "E50"
+   ],
+   "sharedModules": {
+    "names": [
+     "event-inbox",
+     "inbox-runner"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "all"
+   ],
+   "evidence": {
+    "inventoryNote": "Outbox x4 (G-02); inbox/dedupe in Clinic only; DLQ only in Lab; no controlled replay found.",
+    "testEvidence": "Pharmacy inbox + DLQ + org-scoped replay, 4 real-Postgres tests incl. 10 concurrent duplicates -> effect once; no business flow calls it yet",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E47",
+   "canonicalName": "Document and Media",
+   "owningPackage": "per product storage modules; malware scan port (FIXTURE_TESTED)",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/storage"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/storage",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/web/src/components (10)",
+     "kiorly-clinic:apps/api/src/storage/processing (8)",
+     "kiorly-clinic:apps/web/src/lib (5)",
+     "kiorly-clinic:apps/api/src/storage (4)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/records (1)",
+     "kiorex-platform:apps/mobile/src/lib (1)",
+     "kiorex-platform:apps/web/src/hooks (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/providers (2)",
+     "kiorly-pharmacy:apps/api/src/platform/adapters (1)",
+     "kiorly-pharmacy:apps/api/src/providers/mapping (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/preanalytics (2)",
+     "kiorly-lab:apps/api/src/adapters (1)",
+     "kiorly-lab:apps/api/src/provider-ports (1)",
+     "kiorly-lab:apps/gateway/src/cloud (1)"
+    ],
+    "R": [
+     "kiorly-radiology:apps/api/src (1)"
+    ],
+    "D": [
+     "kiorly-radiology:packages/dental-domain/src (1)"
+    ]
+   },
+   "interfaces": [
+    "malware scan port",
+    "object store adapter"
+   ],
+   "ports": [
+    "malware scan port",
+    "object store adapter"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "object storage + metadata tables",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 66,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E02",
+    "E03",
+    "E19",
+    "E45",
+    "E48"
+   ],
+   "sharedModules": {
+    "names": [
+     "provider-malware"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "registration",
+    "lab",
+    "radiology"
+   ],
+   "evidence": {
+    "inventoryNote": "Malware scanning not verified.",
+    "testEvidence": "AES-GCM auth-tag length fixed in 6 places with regression test (tamper detection); malware scanning still unverified",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E48",
+   "canonicalName": "Audit and Compliance",
+   "owningPackage": "per product audit (copied 3x); shared @kiorex/engines audit-chain adopted by Pharmacy, Lab, Radiology",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/audit",
+    "kiorly-*/audit"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/audit",
+     "exists": true
+    },
+    {
+     "path": "kiorly-*/audit",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/audit (13)",
+     "kiorly-clinic:apps/api/src/common (2)",
+     "kiorly-clinic:apps/api/src/platform/adapters (2)",
+     "kiorly-clinic:apps/api/scripts (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/scripts (1)",
+     "kiorex-platform:apps/api/src/ai-gateway/assistant (1)",
+     "kiorex-platform:apps/api/src/public-site (1)",
+     "kiorex-platform:apps/api/src/widget (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/audit (4)",
+     "kiorly-pharmacy:apps/web/src/pages (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/audit (5)"
+    ],
+    "R": [
+     "kiorly-radiology:apps/api/src (1)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-api/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:apps/dev-idp/src (1)"
+    ]
+   },
+   "interfaces": [
+    "AuditStore"
+   ],
+   "ports": [
+    "AuditStore"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "append-only audit tables with hash chain where adopted",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 72,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E01",
+    "E02",
+    "E03",
+    "E46"
+   ],
+   "sharedModules": {
+    "names": [
+     "audit-chain",
+     "provider-audit"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "all"
+   ],
+   "evidence": {
+    "inventoryNote": "Hash-chain/tamper terms in 4-6 files per product; audit copied 3 times.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E49",
+   "canonicalName": "Reporting and Analytics",
+   "owningPackage": "per product reporting; KX analytics (k=10 floor)",
+   "codePaths": [
+    "kiorly-clinics-management/apps/api/src/reports",
+    "kiorly-lab modules/analytics",
+    "kiorex-platform/apps/api/src/analytics"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-clinics-management/apps/api/src/reports",
+     "exists": true
+    },
+    {
+     "path": "kiorly-lab modules/analytics",
+     "exists": false
+    },
+    {
+     "path": "kiorex-platform/apps/api/src/analytics",
+     "exists": true
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/reports (11)",
+     "kiorly-clinic:apps/api/src/dashboard (4)",
+     "kiorly-clinic:apps/api/src/patient-identity (3)",
+     "kiorly-clinic:apps/web/src/features/dashboard (2)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/growth/analytics (12)",
+     "kiorex-platform:apps/ops/src/pages/dashboards (6)",
+     "kiorex-platform:apps/api/src/analytics (4)",
+     "kiorex-platform:apps/ops/src/pages/growth-analytics (3)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/reports (4)",
+     "kiorly-pharmacy:apps/api/src/modules/dashboard (1)",
+     "kiorly-pharmacy:apps/api/src/modules/growth (1)",
+     "kiorly-pharmacy:apps/api/src/modules/inventory (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/preanalytics (6)",
+     "kiorly-lab:apps/api/src/modules/analytics (4)",
+     "kiorly-lab:apps/api/src/modules/growth (1)",
+     "kiorly-lab:apps/api/src/modules/observability (1)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-api/src (1)"
+    ]
+   },
+   "interfaces": [],
+   "ports": [],
+   "stateOwner": "per product",
+   "persistenceBoundary": "reporting views per product",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_ENHANCEMENT_REQUIRED",
+   "maturitySnapshot": {
+    "score": 72,
+    "evidenceClass": "ESTIMATE (code presence + existing docs); not independently re-tested"
+   },
+   "referenceDependencies": [
+    "E03",
+    "E19",
+    "E31",
+    "E46"
+   ],
+   "sharedModules": {
+    "names": [],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [],
+   "evidence": {
+    "inventoryNote": "Per-product.",
+    "testEvidence": "none added for this engine",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  },
+  {
+   "engineId": "E50",
+   "canonicalName": "Observability",
+   "owningPackage": "per product health endpoints; shared slo and request-stats (Pharmacy, Lab, Radiology, Clinic slo)",
+   "codePaths": [
+    "kiorly-lab modules/observability",
+    "_docs/lab/LAB_ARCHITECTURE"
+   ],
+   "codePathsExistAtAuditedCommit": [
+    {
+     "path": "kiorly-lab modules/observability",
+     "exists": false
+    },
+    {
+     "path": "_docs/lab/LAB_ARCHITECTURE",
+     "exists": false
+    }
+   ],
+   "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/telehealth (17)",
+     "kiorly-clinic:apps/web/src/features/telehealth (14)",
+     "kiorly-clinic:apps/api/src/observability (8)",
+     "kiorly-clinic:apps/api/src/observability/slo (5)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/ops/src/lib (4)",
+     "kiorex-platform:apps/web/src/components (4)",
+     "kiorex-platform:apps/api/src/health (3)",
+     "kiorex-platform:apps/api/src/growth/analytics (2)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/observability (3)",
+     "kiorly-pharmacy:apps/api/src/health (2)",
+     "kiorly-pharmacy:apps/api/src/modules/growth (1)"
+    ],
+    "L": [
+     "kiorly-lab:apps/api/src/modules/observability (8)",
+     "kiorly-lab:apps/api/src/health (2)",
+     "kiorly-lab:apps/api/src/modules/growth (1)",
+     "kiorly-lab:apps/api/src/modules/reception (1)"
+    ],
+    "D": [
+     "kiorly-radiology:apps/dental-api/src (1)"
+    ]
+   },
+   "interfaces": [
+    "/health",
+    "SLO report"
+   ],
+   "ports": [
+    "/health",
+    "SLO report"
+   ],
+   "stateOwner": "per product",
+   "persistenceBoundary": "in-process stats; no workspace-wide OTel stack",
+   "owner": "NEEDS_HUMAN (no named engineer owner is recorded in the repository)",
+   "phase": "P0-A",
+   "implementationStatus": "EXISTING_PARTIAL",
+   "maturitySnapshot": {
+    "score": 68,
+    "evidenceClass": "TESTED this programme (local, synthetic data)"
+   },
+   "referenceDependencies": [
+    "E07",
+    "E46",
+    "E48"
+   ],
+   "sharedModules": {
+    "names": [
+     "slo",
+     "request-stats"
+    ],
+    "package": "@kiorex/engines",
+    "sourceVersion": "0.7.0"
+   },
+   "eventsOwned": [],
+   "eventsEmitsEvidence": [],
+   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "intendedFlows": [
+    "all"
+   ],
+   "evidence": {
+    "inventoryNote": "Lab SLI definitions (ADR-085); OTel/SLO stack not workspace-wide.",
+    "testEvidence": "platform/engines/slo.ts reference (tested) + ADOPTED in Lab as GET ops/slo from process-local stats (2 tests, Lab 438/438); fleet availability and OpenTelemetry stack still missing; not deployed",
+    "scanConfidence": "PATH_SIGNATURE (static; counts include noise)"
+   },
+   "labels": {
+    "implementation": "BUILT"
+   }
+  }
+ ]
+}

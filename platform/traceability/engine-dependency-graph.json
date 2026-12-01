@@ -1,0 +1,2570 @@
+{
+ "_audit": {
+  "auditDate": "2026-12-01",
+  "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
+  "commits": {
+   "kiorly-clinic": {
+    "sha": "a299e124",
+    "ref": "origin/main",
+    "localHead": "aa197ff5"
+   },
+   "kiorex-platform": {
+    "sha": "ad2a8091",
+    "ref": "origin/main",
+    "localHead": "f3393250"
+   },
+   "kiorly-pharmacy": {
+    "sha": "242a3532",
+    "ref": "origin/main",
+    "localHead": "6afd66f5"
+   },
+   "kiorly-lab": {
+    "sha": "751ae96d",
+    "ref": "origin/main",
+    "localHead": "751ae96d"
+   },
+   "kiorly-radiology": {
+    "sha": "bbbb6bde",
+    "ref": "origin/main",
+    "localHead": "bbbb6bde"
+   },
+   "kiorex-account": {
+    "sha": "2e158799",
+    "ref": "origin/main",
+    "localHead": "fffe2eac"
+   },
+   "kiorex-erx-core": {
+    "sha": "a48944e4",
+    "ref": "origin/main",
+    "localHead": "4b19d0c1"
+   },
+   "kiorex-patient-identity": {
+    "sha": "47731c47",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "d07e7424",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "baf1debd",
+    "ref": "origin/main",
+    "localHead": "3920036b"
+   },
+   "kiorex-contracts": {
+    "sha": "02be7502",
+    "ref": "origin/main",
+    "localHead": "ec396a65"
+   },
+   "workspace-root": {
+    "sha": "220c223e",
+    "ref": "origin/main",
+    "localHead": "220c223e"
+   }
+  },
+  "labels": [
+   "PLANNED",
+   "BUILT",
+   "FIXTURE_TESTED",
+   "SIMULATED",
+   "LOCAL_E2E_TESTED",
+   "DEPLOYED",
+   "SIGNED_IN_VERIFIED",
+   "ENABLED",
+   "UNVERIFIED",
+   "BLOCKED",
+   "NOT_APPLICABLE"
+  ],
+  "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
+ },
+ "nodes": [
+  "E01",
+  "E02",
+  "E03",
+  "E04",
+  "E05",
+  "E06",
+  "E07",
+  "E08",
+  "E09",
+  "E10",
+  "E11",
+  "E12",
+  "E13",
+  "E14",
+  "E15",
+  "E16",
+  "E17",
+  "E18",
+  "E19",
+  "E20",
+  "E21",
+  "E22",
+  "E23",
+  "E24",
+  "E25",
+  "E26",
+  "E27",
+  "E28",
+  "E29",
+  "E30",
+  "E31",
+  "E32",
+  "E33",
+  "E34",
+  "E35",
+  "E36",
+  "E37",
+  "E38",
+  "E39",
+  "E40",
+  "E41",
+  "E42",
+  "E43",
+  "E44",
+  "E45",
+  "E46",
+  "E47",
+  "E48",
+  "E49",
+  "E50"
+ ],
+ "edges": [
+  {
+   "sourceEngine": "E01",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E01 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E01",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E01 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E01",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E01 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E01",
+   "targetEngine": "E08",
+   "edgeType": "depends",
+   "direction": "E01 -> E08",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E02",
+   "targetEngine": "E01",
+   "edgeType": "depends",
+   "direction": "E02 -> E01",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E02",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E02 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E02",
+   "targetEngine": "E04",
+   "edgeType": "depends",
+   "direction": "E02 -> E04",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E02",
+   "targetEngine": "E06",
+   "edgeType": "depends",
+   "direction": "E02 -> E06",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E03",
+   "targetEngine": "E01",
+   "edgeType": "depends",
+   "direction": "E03 -> E01",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E03",
+   "targetEngine": "E04",
+   "edgeType": "depends",
+   "direction": "E03 -> E04",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E04",
+   "targetEngine": "E01",
+   "edgeType": "depends",
+   "direction": "E04 -> E01",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E04",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E04 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E05",
+   "targetEngine": "E04",
+   "edgeType": "depends",
+   "direction": "E05 -> E04",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E05",
+   "targetEngine": "E06",
+   "edgeType": "depends",
+   "direction": "E05 -> E06",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E05",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E05 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E06",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E06 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E06",
+   "targetEngine": "E04",
+   "edgeType": "depends",
+   "direction": "E06 -> E04",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E06",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E06 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E06",
+   "targetEngine": "E33",
+   "edgeType": "depends",
+   "direction": "E06 -> E33",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E07",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E07 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E07",
+   "targetEngine": "E04",
+   "edgeType": "depends",
+   "direction": "E07 -> E04",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E08",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E08 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E09",
+   "targetEngine": "E01",
+   "edgeType": "depends",
+   "direction": "E09 -> E01",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E09",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E09 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E09",
+   "targetEngine": "E04",
+   "edgeType": "depends",
+   "direction": "E09 -> E04",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E09",
+   "targetEngine": "E06",
+   "edgeType": "depends",
+   "direction": "E09 -> E06",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E09",
+   "targetEngine": "E47",
+   "edgeType": "depends",
+   "direction": "E09 -> E47",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E09",
+   "targetEngine": "E48",
+   "edgeType": "depends",
+   "direction": "E09 -> E48",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E10",
+   "targetEngine": "E01",
+   "edgeType": "depends",
+   "direction": "E10 -> E01",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E10",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E10 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E10",
+   "targetEngine": "E11",
+   "edgeType": "depends",
+   "direction": "E10 -> E11",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E10",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E10 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E10",
+   "targetEngine": "E47",
+   "edgeType": "depends",
+   "direction": "E10 -> E47",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E11",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E11 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E11",
+   "targetEngine": "E10",
+   "edgeType": "depends",
+   "direction": "E11 -> E10",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E11",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E11 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E12",
+   "targetEngine": "E10",
+   "edgeType": "depends",
+   "direction": "E12 -> E10",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E12",
+   "targetEngine": "E11",
+   "edgeType": "depends",
+   "direction": "E12 -> E11",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E12",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E12 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E12",
+   "targetEngine": "E47",
+   "edgeType": "depends",
+   "direction": "E12 -> E47",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E13",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E13 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E13",
+   "targetEngine": "E04",
+   "edgeType": "depends",
+   "direction": "E13 -> E04",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E13",
+   "targetEngine": "E11",
+   "edgeType": "depends",
+   "direction": "E13 -> E11",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E13",
+   "targetEngine": "E23",
+   "edgeType": "depends",
+   "direction": "E13 -> E23",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E13",
+   "targetEngine": "E44",
+   "edgeType": "depends",
+   "direction": "E13 -> E44",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E14",
+   "targetEngine": "E11",
+   "edgeType": "depends",
+   "direction": "E14 -> E11",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E14",
+   "targetEngine": "E13",
+   "edgeType": "depends",
+   "direction": "E14 -> E13",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E14",
+   "targetEngine": "E44",
+   "edgeType": "depends",
+   "direction": "E14 -> E44",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E15",
+   "targetEngine": "E10",
+   "edgeType": "depends",
+   "direction": "E15 -> E10",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E15",
+   "targetEngine": "E12",
+   "edgeType": "depends",
+   "direction": "E15 -> E12",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E15",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E15 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E15",
+   "targetEngine": "E20",
+   "edgeType": "depends",
+   "direction": "E15 -> E20",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E15",
+   "targetEngine": "E22",
+   "edgeType": "depends",
+   "direction": "E15 -> E22",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E15",
+   "targetEngine": "E44",
+   "edgeType": "depends",
+   "direction": "E15 -> E44",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E16",
+   "targetEngine": "E09",
+   "edgeType": "depends",
+   "direction": "E16 -> E09",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E16",
+   "targetEngine": "E10",
+   "edgeType": "depends",
+   "direction": "E16 -> E10",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E16",
+   "targetEngine": "E12",
+   "edgeType": "depends",
+   "direction": "E16 -> E12",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E16",
+   "targetEngine": "E15",
+   "edgeType": "depends",
+   "direction": "E16 -> E15",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E16",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E16 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E16",
+   "targetEngine": "E20",
+   "edgeType": "depends",
+   "direction": "E16 -> E20",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E16",
+   "targetEngine": "E22",
+   "edgeType": "depends",
+   "direction": "E16 -> E22",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E16",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E16 -> E45",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E16",
+   "targetEngine": "E47",
+   "edgeType": "depends",
+   "direction": "E16 -> E47",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E17",
+   "targetEngine": "E12",
+   "edgeType": "depends",
+   "direction": "E17 -> E12",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E17",
+   "targetEngine": "E15",
+   "edgeType": "depends",
+   "direction": "E17 -> E15",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E17",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E17 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E17",
+   "targetEngine": "E20",
+   "edgeType": "depends",
+   "direction": "E17 -> E20",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E17",
+   "targetEngine": "E22",
+   "edgeType": "depends",
+   "direction": "E17 -> E22",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E17",
+   "targetEngine": "E47",
+   "edgeType": "depends",
+   "direction": "E17 -> E47",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E18",
+   "targetEngine": "E10",
+   "edgeType": "depends",
+   "direction": "E18 -> E10",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E18",
+   "targetEngine": "E12",
+   "edgeType": "depends",
+   "direction": "E18 -> E12",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E18",
+   "targetEngine": "E15",
+   "edgeType": "depends",
+   "direction": "E18 -> E15",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E18",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E18 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E18",
+   "targetEngine": "E22",
+   "edgeType": "depends",
+   "direction": "E18 -> E22",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E18",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E18 -> E45",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E19",
+   "targetEngine": "E01",
+   "edgeType": "depends",
+   "direction": "E19 -> E01",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E19",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E19 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E19",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E19 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E19",
+   "targetEngine": "E10",
+   "edgeType": "depends",
+   "direction": "E19 -> E10",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E19",
+   "targetEngine": "E11",
+   "edgeType": "depends",
+   "direction": "E19 -> E11",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E20",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E20 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E20",
+   "targetEngine": "E08",
+   "edgeType": "depends",
+   "direction": "E20 -> E08",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E20",
+   "targetEngine": "E23",
+   "edgeType": "depends",
+   "direction": "E20 -> E23",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E21",
+   "targetEngine": "E12",
+   "edgeType": "depends",
+   "direction": "E21 -> E12",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E21",
+   "targetEngine": "E13",
+   "edgeType": "depends",
+   "direction": "E21 -> E13",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E21",
+   "targetEngine": "E17",
+   "edgeType": "depends",
+   "direction": "E21 -> E17",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E21",
+   "targetEngine": "E22",
+   "edgeType": "depends",
+   "direction": "E21 -> E22",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E21",
+   "targetEngine": "E44",
+   "edgeType": "depends",
+   "direction": "E21 -> E44",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E22",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E22 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E22",
+   "targetEngine": "E10",
+   "edgeType": "depends",
+   "direction": "E22 -> E10",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E22",
+   "targetEngine": "E12",
+   "edgeType": "depends",
+   "direction": "E22 -> E12",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E22",
+   "targetEngine": "E15",
+   "edgeType": "depends",
+   "direction": "E22 -> E15",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E22",
+   "targetEngine": "E17",
+   "edgeType": "depends",
+   "direction": "E22 -> E17",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E22",
+   "targetEngine": "E20",
+   "edgeType": "depends",
+   "direction": "E22 -> E20",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E22",
+   "targetEngine": "E44",
+   "edgeType": "depends",
+   "direction": "E22 -> E44",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E23",
+   "targetEngine": "E04",
+   "edgeType": "depends",
+   "direction": "E23 -> E04",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E23",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E23 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E23",
+   "targetEngine": "E20",
+   "edgeType": "depends",
+   "direction": "E23 -> E20",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E24",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E24 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E24",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E24 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E24",
+   "targetEngine": "E23",
+   "edgeType": "depends",
+   "direction": "E24 -> E23",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E25",
+   "targetEngine": "E23",
+   "edgeType": "depends",
+   "direction": "E25 -> E23",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E25",
+   "targetEngine": "E24",
+   "edgeType": "depends",
+   "direction": "E25 -> E24",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E25",
+   "targetEngine": "E28",
+   "edgeType": "depends",
+   "direction": "E25 -> E28",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E25",
+   "targetEngine": "E29",
+   "edgeType": "depends",
+   "direction": "E25 -> E29",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E25",
+   "targetEngine": "E30",
+   "edgeType": "depends",
+   "direction": "E25 -> E30",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E25",
+   "targetEngine": "E44",
+   "edgeType": "depends",
+   "direction": "E25 -> E44",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E26",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E26 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E26",
+   "targetEngine": "E23",
+   "edgeType": "depends",
+   "direction": "E26 -> E23",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E26",
+   "targetEngine": "E25",
+   "edgeType": "depends",
+   "direction": "E26 -> E25",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E27",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E27 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E27",
+   "targetEngine": "E24",
+   "edgeType": "depends",
+   "direction": "E27 -> E24",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E27",
+   "targetEngine": "E26",
+   "edgeType": "depends",
+   "direction": "E27 -> E26",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E27",
+   "targetEngine": "E29",
+   "edgeType": "depends",
+   "direction": "E27 -> E29",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E28",
+   "targetEngine": "E13",
+   "edgeType": "depends",
+   "direction": "E28 -> E13",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E28",
+   "targetEngine": "E25",
+   "edgeType": "depends",
+   "direction": "E28 -> E25",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E28",
+   "targetEngine": "E26",
+   "edgeType": "depends",
+   "direction": "E28 -> E26",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E28",
+   "targetEngine": "E44",
+   "edgeType": "depends",
+   "direction": "E28 -> E44",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E29",
+   "targetEngine": "E24",
+   "edgeType": "depends",
+   "direction": "E29 -> E24",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E29",
+   "targetEngine": "E25",
+   "edgeType": "depends",
+   "direction": "E29 -> E25",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E29",
+   "targetEngine": "E30",
+   "edgeType": "depends",
+   "direction": "E29 -> E30",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E29",
+   "targetEngine": "E31",
+   "edgeType": "depends",
+   "direction": "E29 -> E31",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E30",
+   "targetEngine": "E24",
+   "edgeType": "depends",
+   "direction": "E30 -> E24",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E30",
+   "targetEngine": "E29",
+   "edgeType": "depends",
+   "direction": "E30 -> E29",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E30",
+   "targetEngine": "E31",
+   "edgeType": "depends",
+   "direction": "E30 -> E31",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E30",
+   "targetEngine": "E32",
+   "edgeType": "depends",
+   "direction": "E30 -> E32",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E30",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E30 -> E45",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E30",
+   "targetEngine": "E46",
+   "edgeType": "depends",
+   "direction": "E30 -> E46",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E31",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E31 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E31",
+   "targetEngine": "E25",
+   "edgeType": "depends",
+   "direction": "E31 -> E25",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E31",
+   "targetEngine": "E29",
+   "edgeType": "depends",
+   "direction": "E31 -> E29",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E31",
+   "targetEngine": "E30",
+   "edgeType": "depends",
+   "direction": "E31 -> E30",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E31",
+   "targetEngine": "E48",
+   "edgeType": "depends",
+   "direction": "E31 -> E48",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E32",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E32 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E32",
+   "targetEngine": "E30",
+   "edgeType": "depends",
+   "direction": "E32 -> E30",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E32",
+   "targetEngine": "E31",
+   "edgeType": "depends",
+   "direction": "E32 -> E31",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E32",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E32 -> E45",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E33",
+   "targetEngine": "E06",
+   "edgeType": "depends",
+   "direction": "E33 -> E06",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E33",
+   "targetEngine": "E24",
+   "edgeType": "depends",
+   "direction": "E33 -> E24",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E33",
+   "targetEngine": "E29",
+   "edgeType": "depends",
+   "direction": "E33 -> E29",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E33",
+   "targetEngine": "E30",
+   "edgeType": "depends",
+   "direction": "E33 -> E30",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E34",
+   "targetEngine": "E10",
+   "edgeType": "depends",
+   "direction": "E34 -> E10",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E34",
+   "targetEngine": "E15",
+   "edgeType": "depends",
+   "direction": "E34 -> E15",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E34",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E34 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E34",
+   "targetEngine": "E29",
+   "edgeType": "depends",
+   "direction": "E34 -> E29",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E34",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E34 -> E45",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E35",
+   "targetEngine": "E24",
+   "edgeType": "depends",
+   "direction": "E35 -> E24",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E35",
+   "targetEngine": "E29",
+   "edgeType": "depends",
+   "direction": "E35 -> E29",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E35",
+   "targetEngine": "E30",
+   "edgeType": "depends",
+   "direction": "E35 -> E30",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E35",
+   "targetEngine": "E31",
+   "edgeType": "depends",
+   "direction": "E35 -> E31",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E35",
+   "targetEngine": "E32",
+   "edgeType": "depends",
+   "direction": "E35 -> E32",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E35",
+   "targetEngine": "E36",
+   "edgeType": "depends",
+   "direction": "E35 -> E36",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E35",
+   "targetEngine": "E40",
+   "edgeType": "depends",
+   "direction": "E35 -> E40",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E36",
+   "targetEngine": "E09",
+   "edgeType": "depends",
+   "direction": "E36 -> E09",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E36",
+   "targetEngine": "E13",
+   "edgeType": "depends",
+   "direction": "E36 -> E13",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E36",
+   "targetEngine": "E23",
+   "edgeType": "depends",
+   "direction": "E36 -> E23",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E36",
+   "targetEngine": "E24",
+   "edgeType": "depends",
+   "direction": "E36 -> E24",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E36",
+   "targetEngine": "E25",
+   "edgeType": "depends",
+   "direction": "E36 -> E25",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E36",
+   "targetEngine": "E30",
+   "edgeType": "depends",
+   "direction": "E36 -> E30",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E36",
+   "targetEngine": "E37",
+   "edgeType": "depends",
+   "direction": "E36 -> E37",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E37",
+   "targetEngine": "E09",
+   "edgeType": "depends",
+   "direction": "E37 -> E09",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E37",
+   "targetEngine": "E23",
+   "edgeType": "depends",
+   "direction": "E37 -> E23",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E37",
+   "targetEngine": "E36",
+   "edgeType": "depends",
+   "direction": "E37 -> E36",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E38",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E38 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E38",
+   "targetEngine": "E08",
+   "edgeType": "depends",
+   "direction": "E38 -> E08",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E38",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E38 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E38",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E38 -> E45",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E38",
+   "targetEngine": "E46",
+   "edgeType": "depends",
+   "direction": "E38 -> E46",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E39",
+   "targetEngine": "E01",
+   "edgeType": "depends",
+   "direction": "E39 -> E01",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E39",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E39 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E39",
+   "targetEngine": "E38",
+   "edgeType": "depends",
+   "direction": "E39 -> E38",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E39",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E39 -> E45",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E40",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E40 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E40",
+   "targetEngine": "E36",
+   "edgeType": "depends",
+   "direction": "E40 -> E36",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E40",
+   "targetEngine": "E38",
+   "edgeType": "depends",
+   "direction": "E40 -> E38",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E40",
+   "targetEngine": "E39",
+   "edgeType": "depends",
+   "direction": "E40 -> E39",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E40",
+   "targetEngine": "E49",
+   "edgeType": "depends",
+   "direction": "E40 -> E49",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E41",
+   "targetEngine": "E09",
+   "edgeType": "depends",
+   "direction": "E41 -> E09",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E41",
+   "targetEngine": "E13",
+   "edgeType": "depends",
+   "direction": "E41 -> E13",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E41",
+   "targetEngine": "E36",
+   "edgeType": "depends",
+   "direction": "E41 -> E36",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E42",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E42 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E42",
+   "targetEngine": "E06",
+   "edgeType": "depends",
+   "direction": "E42 -> E06",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E42",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E42 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E42",
+   "targetEngine": "E43",
+   "edgeType": "depends",
+   "direction": "E42 -> E43",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E42",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E42 -> E45",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E42",
+   "targetEngine": "E48",
+   "edgeType": "depends",
+   "direction": "E42 -> E48",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E43",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E43 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E43",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E43 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E43",
+   "targetEngine": "E42",
+   "edgeType": "depends",
+   "direction": "E43 -> E42",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E43",
+   "targetEngine": "E47",
+   "edgeType": "depends",
+   "direction": "E43 -> E47",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E44",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E44 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E44",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E44 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E44",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E44 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E44",
+   "targetEngine": "E48",
+   "edgeType": "depends",
+   "direction": "E44 -> E48",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E01",
+   "edgeType": "depends",
+   "direction": "E45 -> E01",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E45 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E45 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E45 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E46",
+   "edgeType": "depends",
+   "direction": "E45 -> E46",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E46",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E46 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E46",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E46 -> E45",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E46",
+   "targetEngine": "E48",
+   "edgeType": "depends",
+   "direction": "E46 -> E48",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E46",
+   "targetEngine": "E50",
+   "edgeType": "depends",
+   "direction": "E46 -> E50",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E47",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E47 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E47",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E47 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E47",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E47 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E47",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E47 -> E45",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E47",
+   "targetEngine": "E48",
+   "edgeType": "depends",
+   "direction": "E47 -> E48",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E48",
+   "targetEngine": "E01",
+   "edgeType": "depends",
+   "direction": "E48 -> E01",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E48",
+   "targetEngine": "E02",
+   "edgeType": "depends",
+   "direction": "E48 -> E02",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E48",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E48 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E48",
+   "targetEngine": "E46",
+   "edgeType": "depends",
+   "direction": "E48 -> E46",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E49",
+   "targetEngine": "E03",
+   "edgeType": "depends",
+   "direction": "E49 -> E03",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E49",
+   "targetEngine": "E19",
+   "edgeType": "depends",
+   "direction": "E49 -> E19",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E49",
+   "targetEngine": "E31",
+   "edgeType": "depends",
+   "direction": "E49 -> E31",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E49",
+   "targetEngine": "E46",
+   "edgeType": "depends",
+   "direction": "E49 -> E46",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E50",
+   "targetEngine": "E07",
+   "edgeType": "depends",
+   "direction": "E50 -> E07",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E50",
+   "targetEngine": "E46",
+   "edgeType": "depends",
+   "direction": "E50 -> E46",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E50",
+   "targetEngine": "E48",
+   "edgeType": "depends",
+   "direction": "E50 -> E48",
+   "contract": "reference design (master prompt section 4), not a literal import",
+   "rationale": "declared reference dependency",
+   "verified": "REFERENCE_ONLY"
+  },
+  {
+   "sourceEngine": "E09",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E09 -> E45",
+   "contract": "platform/engines/provider-kyc.ts imports ./provider-webhook",
+   "rationale": "shared-module import",
+   "verified": "STATIC_IMPORT"
+  },
+  {
+   "sourceEngine": "E10",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E10 -> E45",
+   "contract": "platform/engines/provider-nid.ts imports ./provider-webhook",
+   "rationale": "shared-module import",
+   "verified": "STATIC_IMPORT"
+  },
+  {
+   "sourceEngine": "E16",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E16 -> E45",
+   "contract": "platform/engines/provider-esign.ts imports ./provider-webhook",
+   "rationale": "shared-module import",
+   "verified": "STATIC_IMPORT"
+  },
+  {
+   "sourceEngine": "E28",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E28 -> E45",
+   "contract": "platform/engines/provider-maps.ts imports ./provider-transport",
+   "rationale": "shared-module import",
+   "verified": "STATIC_IMPORT"
+  },
+  {
+   "sourceEngine": "E32",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E32 -> E45",
+   "contract": "platform/engines/provider-bank.ts imports ./provider-transport",
+   "rationale": "shared-module import",
+   "verified": "STATIC_IMPORT"
+  },
+  {
+   "sourceEngine": "E34",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E34 -> E45",
+   "contract": "platform/engines/provider-insurance.ts imports ./provider-transport",
+   "rationale": "shared-module import",
+   "verified": "STATIC_IMPORT"
+  },
+  {
+   "sourceEngine": "E38",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E38 -> E45",
+   "contract": "platform/engines/provider-otp.ts imports ./provider-transport",
+   "rationale": "shared-module import",
+   "verified": "STATIC_IMPORT"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E48",
+   "edgeType": "depends",
+   "direction": "E45 -> E48",
+   "contract": "platform/engines/providers.ts imports ./provider-audit",
+   "rationale": "aggregator import: providers.ts registers the provider families (not a runtime dependency of the engine on E45 logic)",
+   "verified": "STATIC_IMPORT_AGGREGATOR"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E38",
+   "edgeType": "depends",
+   "direction": "E45 -> E38",
+   "contract": "platform/engines/providers.ts imports ./provider-push",
+   "rationale": "aggregator import: providers.ts registers the provider families (not a runtime dependency of the engine on E45 logic)",
+   "verified": "STATIC_IMPORT_AGGREGATOR"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E32",
+   "edgeType": "depends",
+   "direction": "E45 -> E32",
+   "contract": "platform/engines/providers.ts imports ./provider-bank",
+   "rationale": "aggregator import: providers.ts registers the provider families (not a runtime dependency of the engine on E45 logic)",
+   "verified": "STATIC_IMPORT_AGGREGATOR"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E16",
+   "edgeType": "depends",
+   "direction": "E45 -> E16",
+   "contract": "platform/engines/providers.ts imports ./provider-esign",
+   "rationale": "aggregator import: providers.ts registers the provider families (not a runtime dependency of the engine on E45 logic)",
+   "verified": "STATIC_IMPORT_AGGREGATOR"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E10",
+   "edgeType": "depends",
+   "direction": "E45 -> E10",
+   "contract": "platform/engines/providers.ts imports ./provider-nid",
+   "rationale": "aggregator import: providers.ts registers the provider families (not a runtime dependency of the engine on E45 logic)",
+   "verified": "STATIC_IMPORT_AGGREGATOR"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E34",
+   "edgeType": "depends",
+   "direction": "E45 -> E34",
+   "contract": "platform/engines/providers.ts imports ./provider-insurance",
+   "rationale": "aggregator import: providers.ts registers the provider families (not a runtime dependency of the engine on E45 logic)",
+   "verified": "STATIC_IMPORT_AGGREGATOR"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E09",
+   "edgeType": "depends",
+   "direction": "E45 -> E09",
+   "contract": "platform/engines/providers.ts imports ./provider-kyc",
+   "rationale": "aggregator import: providers.ts registers the provider families (not a runtime dependency of the engine on E45 logic)",
+   "verified": "STATIC_IMPORT_AGGREGATOR"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E47",
+   "edgeType": "depends",
+   "direction": "E45 -> E47",
+   "contract": "platform/engines/providers.ts imports ./provider-malware",
+   "rationale": "aggregator import: providers.ts registers the provider families (not a runtime dependency of the engine on E45 logic)",
+   "verified": "STATIC_IMPORT_AGGREGATOR"
+  },
+  {
+   "sourceEngine": "E45",
+   "targetEngine": "E28",
+   "edgeType": "depends",
+   "direction": "E45 -> E28",
+   "contract": "platform/engines/providers.ts imports ./provider-maps",
+   "rationale": "aggregator import: providers.ts registers the provider families (not a runtime dependency of the engine on E45 logic)",
+   "verified": "STATIC_IMPORT_AGGREGATOR"
+  },
+  {
+   "sourceEngine": "E47",
+   "targetEngine": "E45",
+   "edgeType": "depends",
+   "direction": "E47 -> E45",
+   "contract": "platform/engines/provider-malware.ts imports ./provider-transport",
+   "rationale": "shared-module import",
+   "verified": "STATIC_IMPORT"
+  }
+ ],
+ "referenceEdgeCount": 219,
+ "observedEdgeCount": 17,
+ "cycles": {
+  "referenceDesignEngineCycles": [
+   [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E06",
+    "E07",
+    "E08",
+    "E10",
+    "E11",
+    "E13",
+    "E19",
+    "E20",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E44",
+    "E45",
+    "E46",
+    "E47",
+    "E48",
+    "E50"
+   ],
+   [
+    "E15",
+    "E17",
+    "E22"
+   ],
+   [
+    "E36",
+    "E37"
+   ],
+   [
+    "E42",
+    "E43"
+   ]
+  ],
+  "observedSharedModuleEngineCycles": [
+   [
+    "E09",
+    "E10",
+    "E16",
+    "E28",
+    "E32",
+    "E34",
+    "E38",
+    "E45",
+    "E47"
+   ]
+  ],
+  "packageCyclesRuntime": [],
+  "packageCyclesIncludingDev": [],
+  "engineModuleImportCycles": [],
+  "radiologyFamilyPackageCycles": []
+ },
+ "cycleNote": "Business workflows interact bidirectionally, so reference-design engine cycles are expected and are NOT package cycles. The gate that matters (and that the fitness check enforces) is zero PACKAGE and MODULE cycles.",
+ "packageGraph": {
+  "packages": 44,
+  "runtimeEdges": [
+   {
+    "from": "api",
+    "to": "@kiorly/field-visit",
+    "repo": "kiorly-clinic"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/pay-contract",
+    "repo": "kiorly-clinic"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/erx-core",
+    "repo": "kiorly-clinic"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/patient-identity",
+    "repo": "kiorly-clinic"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/engines",
+    "repo": "kiorly-clinic"
+   },
+   {
+    "from": "@kiorex/api",
+    "to": "@kiorex/contracts",
+    "repo": "kiorex-platform"
+   },
+   {
+    "from": "@kiorex/api",
+    "to": "@kiorex/engines",
+    "repo": "kiorex-platform"
+   },
+   {
+    "from": "@kiorex/api",
+    "to": "@kiorex/erx-core",
+    "repo": "kiorex-platform"
+   },
+   {
+    "from": "@kiorex/api",
+    "to": "@kiorex/patient-identity",
+    "repo": "kiorex-platform"
+   },
+   {
+    "from": "@kiorex/api",
+    "to": "@kiorex/pay-contract",
+    "repo": "kiorex-platform"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/contracts",
+    "repo": "kiorly-pharmacy"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/engines",
+    "repo": "kiorly-pharmacy"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/erx-core",
+    "repo": "kiorly-pharmacy"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/patient-identity",
+    "repo": "kiorly-pharmacy"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/pay-contract",
+    "repo": "kiorly-pharmacy"
+   },
+   {
+    "from": "api",
+    "to": "@kiorly/pharmacy-shared",
+    "repo": "kiorly-pharmacy"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/contracts",
+    "repo": "kiorly-lab"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/engines",
+    "repo": "kiorly-lab"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/patient-identity",
+    "repo": "kiorly-lab"
+   },
+   {
+    "from": "api",
+    "to": "@kiorex/pay-contract",
+    "repo": "kiorly-lab"
+   },
+   {
+    "from": "api",
+    "to": "@kiorly/field-visit",
+    "repo": "kiorly-lab"
+   },
+   {
+    "from": "api",
+    "to": "@kiorly/lab-shared",
+    "repo": "kiorly-lab"
+   },
+   {
+    "from": "@kiorly/radiology-api",
+    "to": "@kiorex/engines",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/radiology-api",
+    "to": "@kiorex/patient-identity",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/radiology-api",
+    "to": "@kiorly/provider-host",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/radiology-api",
+    "to": "@kiorly/radiology-adapters",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/radiology-api",
+    "to": "@kiorly/radiology-domain",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/radiology-api",
+    "to": "@kiorly/vertical-framework",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/dental-api",
+    "to": "@kiorex/engines",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/dental-api",
+    "to": "@kiorly/dental-domain",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/dental-api",
+    "to": "@kiorly/provider-host",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/dental-api",
+    "to": "@kiorly/vertical-framework",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/radiology-adapters",
+    "to": "@kiorly/radiology-domain",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/dental-domain",
+    "to": "@kiorly/vertical-framework",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/provider-host",
+    "to": "@kiorex/engines",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorly/radiology-domain",
+    "to": "@kiorly/vertical-framework",
+    "repo": "kiorly-radiology"
+   },
+   {
+    "from": "@kiorex/dev-idp",
+    "to": "@kiorex/backchannel",
+    "repo": "kiorex-account"
+   },
+   {
+    "from": "@kiorex/dev-idp",
+    "to": "@kiorex/otp-sender",
+    "repo": "kiorex-account"
+   },
+   {
+    "from": "@kiorly/app",
+    "to": "@kiorly/field-visit",
+    "repo": "kiorly-staff-app"
+   }
+  ],
+  "devEdges": [],
+  "repoToSharedPackage": [
+   "kiorex-account->@kiorex/backchannel",
+   "kiorex-account->@kiorex/otp-sender",
+   "kiorex-platform->@kiorex/contracts",
+   "kiorex-platform->@kiorex/engines",
+   "kiorex-platform->@kiorex/erx-core",
+   "kiorex-platform->@kiorex/patient-identity",
+   "kiorex-platform->@kiorex/pay-contract",
+   "kiorly-clinic->@kiorex/engines",
+   "kiorly-clinic->@kiorex/erx-core",
+   "kiorly-clinic->@kiorex/patient-identity",
+   "kiorly-clinic->@kiorex/pay-contract",
+   "kiorly-lab->@kiorex/contracts",
+   "kiorly-lab->@kiorex/engines",
+   "kiorly-lab->@kiorex/patient-identity",
+   "kiorly-lab->@kiorex/pay-contract",
+   "kiorly-pharmacy->@kiorex/contracts",
+   "kiorly-pharmacy->@kiorex/engines",
+   "kiorly-pharmacy->@kiorex/erx-core",
+   "kiorly-pharmacy->@kiorex/patient-identity",
+   "kiorly-pharmacy->@kiorex/pay-contract",
+   "kiorly-radiology->@kiorex/engines",
+   "kiorly-radiology->@kiorex/patient-identity"
+  ],
+  "engineModuleGraph": {
+   "modules": 51,
+   "edges": 124
+  },
+  "radiologyFamilyEdges": [
+   [
+    "adapters",
+    "radiology-domain"
+   ],
+   [
+    "dental-domain",
+    "vertical-framework"
+   ],
+   [
+    "radiology-domain",
+    "vertical-framework"
+   ]
+  ]
+ }
+}

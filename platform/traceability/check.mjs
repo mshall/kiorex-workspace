@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+// Architecture fitness check for the engine / event / flow traceability registries (additive, flag-free, no network, no dependencies).
+//   node platform/traceability/check.mjs          -> exit 1 on any violation
+// It fails when:
+//   R1 an engine E01..E50 is missing from the Phase 0 inventory or from any of the registries
+//   R2 a registered event (contracts index on disk) is missing from the producer/consumer/contract registries, or has no owner engine
+//   R3 an emitted-but-unregistered name has no documented classification
+//   R4 a wire-live event has no consumer handler and is not in the ratchet baseline (new violation)
+//   R5 a registered event has no emission site and is not in the ratchet baseline (new violation)
+//   R6 a package or module cycle exists (live recompute of platform/engines imports; recorded package graph)
+//   R7 the committed registries are stale against the contracts index or the inventory on disk
+// The baseline (fitness-baseline.json) is a RATCHET of the present, documented state with gap ids. It may only shrink: an entry that
+// is no longer a violation must be removed (the check fails on a stale baseline entry), and a new violation fails. It is not a waiver.
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { tarjan } from "./lib/graph.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const WS = join(HERE, "../..");
+const j = (p) => JSON.parse(readFileSync(p, "utf8"));
+
+
+export function runChecks({ live = true, data = null } = {}) {
+  const reg = (n) => data?.[n] ?? j(join(HERE, n));
+  const failures = [], notes = [];
+  const fail = (rule, msg) => failures.push(`${rule}: ${msg}`);
+  const engines = reg("engine-registry.json"), prod = reg("engine-product-map.json"), ready = reg("engine-readiness-matrix.json"), graph = reg("engine-dependency-graph.json");
+  const producers = reg("event-producer-registry.json"), consumers = reg("event-consumer-registry.json"), matrix = reg("event-contract-matrix.json"), flows = reg("user-flow-registry.json"), e2e = reg("e2e-coverage-matrix.json");
+  const baseline = reg("fitness-baseline.json");
+  const wanted = Array.from({ length: 50 }, (_, i) => `E${String(i + 1).padStart(2, "0")}`);
+
+  // R1 engines
+  const invPath = join(WS, "_docs/phase0/engine-inventory.json");
+  const inv = existsSync(invPath) ? j(invPath).engines.map((e) => e.id) : null;
+  for (const id of wanted) {
+    if (inv && !inv.includes(id)) fail("R1", `${id} missing from _docs/phase0/engine-inventory.json`);
+    if (!engines.engines.some((e) => e.engineId === id)) fail("R1", `${id} missing from engine-registry.json`);
+    if (!ready.engines.some((e) => e.engineId === id)) fail("R1", `${id} missing from engine-readiness-matrix.json`);
+    const rows = prod.rows.filter((r) => r.engineId === id);
+    if (rows.length !== 8) fail("R1", `${id} has ${rows.length} product rows in engine-product-map.json (expected 8)`);
+    if (!graph.nodes.includes(id)) fail("R1", `${id} missing from engine-dependency-graph.json`);
+  }
+  for (const e of engines.engines) { if (!wanted.includes(e.engineId)) fail("R1", `registry has unknown engine ${e.engineId}`); if (!e.owner) fail("R1", `${e.engineId} has no owner field (use NEEDS_HUMAN rather than empty)`); }
+  const LABELS = new Set(ready._audit.labels);
+  for (const e of ready.engines) for (const [k, v] of Object.entries(e.dimensions)) { const label = typeof v === "string" ? v : v?.label; if (label && !LABELS.has(label)) fail("R1", `${e.engineId} dimension ${k} uses unknown label ${label}`); }
+  for (const r of prod.rows) if (r.adoptionStatus === "BUILT" && !(r.adapterPath?.length)) fail("R1", `${r.engineId}/${r.productId} says BUILT with no adapter path`);
+
+  // R2 events vs contracts index on disk
+  const idxPath = [join(WS, "kiorex-contracts/events/index.json")].find(existsSync);
+  const names = (r) => new Set(r.events.map((e) => e.eventType));
+  const regNames = names(producers);
+  for (const [label, r] of [["consumer", consumers], ["contract-matrix", matrix]]) { const n = names(r); for (const t of regNames) if (!n.has(t)) fail("R2", `${t} missing from event-${label}-registry`); }
+  if (idxPath && live) {
+    const idx = j(idxPath).events.map((e) => e.type);
+    for (const t of idx) if (!regNames.has(t)) fail("R7", `contracts index has ${t} but the registries do not (rerun platform/traceability/build.mjs)`);
+    for (const t of regNames) if (!idx.includes(t)) fail("R7", `registries list ${t} but the contracts index on disk does not`);
+    const dup = idx.filter((t, i) => idx.indexOf(t) !== i); for (const t of dup) fail("R2", `duplicate event name ${t} in contracts index`);
+    const files = new Set(readdirSync(join(WS, "kiorex-contracts/events")).filter((f) => f.endsWith(".schema.json")).map((f) => f.replace(".schema.json", "")));
+    for (const e of j(idxPath).events) if (!files.has(e.file ?? e.type)) fail("R2", `${e.type} has no schema file`);
+  } else notes.push("contracts index not on disk: live R2/R7 skipped");
+  for (const e of producers.events) if (!e.ownerEngine) fail("R2", `${e.eventType} has no owner engine`);
+  if (inv && live) { const invNow = j(invPath).engines.filter((e) => /^E\d\d$/.test(e.id)).map((e) => `${e.id}:${e.name}`).sort().join("|"); const regNow = engines.engines.map((e) => `${e.engineId}:${e.canonicalName}`).sort().join("|"); if (invNow !== regNow) fail("R7", "engine names differ from the inventory (rerun build.mjs)"); }
+
+  // R3 unregistered emissions
+  for (const u of producers.unregisteredEmitted) if (!u.noise && /UNCLASSIFIED/.test(u.classification)) fail("R3", `${u.repo} emits unregistered ${u.type} with no documented classification`);
+
+  // R4 required consumer without handler, R5 no emission (ratchet)
+  const miss = new Set(consumers.events.filter((e) => e.requiredConsumerMissing?.length).map((e) => e.eventType));
+  for (const t of miss) if (!baseline.requiredConsumerWithoutHandler.includes(t)) fail("R4", `${t} is wire-live with no Kiorex handler and is not in fitness-baseline.json`);
+  for (const t of baseline.requiredConsumerWithoutHandler) if (!miss.has(t)) fail("R4", `stale baseline entry ${t}: no longer a violation, remove it from fitness-baseline.json`);
+  const noEmit = new Set(producers.events.filter((e) => e.emissionStatus === "NO_EMISSION_SITE_FOUND").map((e) => e.eventType));
+  for (const t of noEmit) if (!baseline.registeredWithoutEmissionSite.includes(t)) fail("R5", `${t} is registered with no emission site and is not in fitness-baseline.json`);
+  for (const t of baseline.registeredWithoutEmissionSite) if (!noEmit.has(t)) fail("R5", `stale baseline entry ${t}: it now has an emission site, remove it from fitness-baseline.json`);
+
+  // R6 cycles
+  const c = graph.cycles;
+  for (const k of ["packageCyclesRuntime", "packageCyclesIncludingDev", "engineModuleImportCycles", "radiologyFamilyPackageCycles"]) if ((c[k] ?? []).length) fail("R6", `${k}: ${JSON.stringify(c[k])}`);
+  const engDir = join(WS, "platform/engines");
+  if (live && existsSync(engDir)) {
+    const mods = readdirSync(engDir).filter((f) => f.endsWith(".ts")).map((f) => f.replace(/\.ts$/, ""));
+    const edges = [];
+    for (const m of mods) for (const x of readFileSync(join(engDir, m + ".ts"), "utf8").matchAll(/from\s+["']\.\/([\w-]+)(?:\.ts)?["']/g)) if (x[1] !== m) edges.push([m, x[1]]);
+    for (const cyc of tarjan(mods, edges)) fail("R6", `import cycle among platform/engines modules: ${cyc.join(" <-> ")}`);
+  }
+  // flows sanity: every stage endpoint resolved, every flow event registered
+  for (const f of flows.flows) for (const s of f.stages) { for (const ep of s.endpoints) if (!ep.resolved) fail("R2", `${f.flowId}/${s.id} endpoint ${ep.method} ${ep.path} did not resolve`); for (const ev of s.events) if (!regNames.has(ev)) fail("R2", `${f.flowId}/${s.id} names unregistered event ${ev}`); }
+  if (flows.flows.length !== 6) fail("R2", `expected six flows, found ${flows.flows.length}`);
+  if (!e2e.scenarios.length) fail("R2", "e2e-coverage-matrix has no scenarios");
+  notes.push(`engines ${engines.engines.length}/50, events ${producers.events.length}, flows ${flows.flows.length}, baseline: ${baseline.requiredConsumerWithoutHandler.length} required-consumer, ${baseline.registeredWithoutEmissionSite.length} no-emission`);
+  return { failures, notes };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const { failures, notes } = runChecks({ live: true });
+  for (const n of notes) console.log("note:", n);
+  if (failures.length) { console.error(`FAIL (${failures.length})`); for (const f of failures) console.error(" -", f); process.exit(1); }
+  console.log("traceability fitness: OK");
+}

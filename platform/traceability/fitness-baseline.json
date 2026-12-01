@@ -1,0 +1,29 @@
+{
+ "_comment": "RATCHET of the documented present state (not a waiver). Entries may only be removed, never added without an approved ADR; each links to a gap in gap-list.json.",
+ "requiredConsumerWithoutHandler": [
+  "WAITLIST_OFFER"
+ ],
+ "registeredWithoutEmissionSite": [
+  "AssistantConversationEscalated",
+  "FraudCaseOpened",
+  "FraudCaseResolved",
+  "GrowthJourneyKilled",
+  "GrowthJourneyPublished",
+  "GrowthRecommendationDecided",
+  "GrowthRecommendationProposed",
+  "LifecycleDecisionRecorded",
+  "MarketOnboardingStateChanged",
+  "MedicationOrderShared",
+  "PatientConsentRevoked",
+  "PatientIdentityVerified",
+  "PatientRecordLinked",
+  "ProductAcquisitionFact",
+  "PromotionReviewDecided",
+  "ProviderVerificationDecided",
+  "session.revoked"
+ ],
+ "gapRefs": {
+  "requiredConsumerWithoutHandler": "G-P0-03",
+  "registeredWithoutEmissionSite": "G-P1-02 (PatientConsentRevoked also G-P0-02)"
+ }
+}

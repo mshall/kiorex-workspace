@@ -1,0 +1,569 @@
+{
+ "_audit": {
+  "auditDate": "2026-12-01",
+  "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
+  "commits": {
+   "kiorly-clinic": {
+    "sha": "a299e124",
+    "ref": "origin/main",
+    "localHead": "aa197ff5"
+   },
+   "kiorex-platform": {
+    "sha": "ad2a8091",
+    "ref": "origin/main",
+    "localHead": "f3393250"
+   },
+   "kiorly-pharmacy": {
+    "sha": "242a3532",
+    "ref": "origin/main",
+    "localHead": "6afd66f5"
+   },
+   "kiorly-lab": {
+    "sha": "751ae96d",
+    "ref": "origin/main",
+    "localHead": "751ae96d"
+   },
+   "kiorly-radiology": {
+    "sha": "bbbb6bde",
+    "ref": "origin/main",
+    "localHead": "bbbb6bde"
+   },
+   "kiorex-account": {
+    "sha": "2e158799",
+    "ref": "origin/main",
+    "localHead": "fffe2eac"
+   },
+   "kiorex-erx-core": {
+    "sha": "a48944e4",
+    "ref": "origin/main",
+    "localHead": "4b19d0c1"
+   },
+   "kiorex-patient-identity": {
+    "sha": "47731c47",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "d07e7424",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "baf1debd",
+    "ref": "origin/main",
+    "localHead": "3920036b"
+   },
+   "kiorex-contracts": {
+    "sha": "02be7502",
+    "ref": "origin/main",
+    "localHead": "ec396a65"
+   },
+   "workspace-root": {
+    "sha": "220c223e",
+    "ref": "origin/main",
+    "localHead": "220c223e"
+   }
+  },
+  "labels": [
+   "PLANNED",
+   "BUILT",
+   "FIXTURE_TESTED",
+   "SIMULATED",
+   "LOCAL_E2E_TESTED",
+   "DEPLOYED",
+   "SIGNED_IN_VERIFIED",
+   "ENABLED",
+   "UNVERIFIED",
+   "BLOCKED",
+   "NOT_APPLICABLE"
+  ],
+  "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
+ },
+ "note": "Rows point to scenario files that exist at the audited commit. This audit executed none of them; lastKnownResult is a documentation reference, not a result of this session.",
+ "scenarios": [
+  {
+   "flow": "F1-registration",
+   "mode": "marketplace-linked",
+   "scenario": "Passport phone-OTP login and Kiorex session",
+   "testPath": [
+    "e2e/test/01-passport.e2e.ts",
+    "e2e/test/20-staff-passport.e2e.ts",
+    "e2e/test/43-edge-identity.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/01-passport.e2e.ts:8",
+    "e2e/test/01-passport.e2e.ts:9",
+    "e2e/test/01-passport.e2e.ts:15"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F1-registration",
+   "mode": "standalone",
+   "scenario": "edge identity cases",
+   "testPath": [
+    "e2e/test/43-edge-identity.e2e.ts",
+    "e2e/test/47-edge-import.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/43-edge-identity.e2e.ts:19",
+    "e2e/test/43-edge-identity.e2e.ts:20",
+    "e2e/test/43-edge-identity.e2e.ts:31"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F2-appointment-booking",
+   "mode": "marketplace",
+   "scenario": "hold, confirm, webhook CONFIRMED, slot race",
+   "testPath": [
+    "e2e/test/03-booking-golden.e2e.ts",
+    "e2e/test/41-edge-booking.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/03-booking-golden.e2e.ts:6",
+    "e2e/test/03-booking-golden.e2e.ts:10",
+    "e2e/test/03-booking-golden.e2e.ts:44"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F2-appointment-booking",
+   "mode": "marketplace",
+   "scenario": "lifecycle: check-in, completed, review invitation",
+   "testPath": [
+    "e2e/test/06-lifecycle-review.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/06-lifecycle-review.e2e.ts:9",
+    "e2e/test/06-lifecycle-review.e2e.ts:27",
+    "e2e/test/06-lifecycle-review.e2e.ts:36"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F2-appointment-booking",
+   "mode": "marketplace",
+   "scenario": "cancellation and refund",
+   "testPath": [
+    "e2e/test/07-cancellation-refund.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/07-cancellation-refund.e2e.ts:6",
+    "e2e/test/07-cancellation-refund.e2e.ts:25",
+    "e2e/test/07-cancellation-refund.e2e.ts:42"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F2-appointment-booking",
+   "mode": "marketplace",
+   "scenario": "waitlist autofill",
+   "testPath": [
+    "e2e/test/12-waitlist.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/12-waitlist.e2e.ts:10",
+    "e2e/test/12-waitlist.e2e.ts:46",
+    "e2e/test/12-waitlist.e2e.ts:54"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F2-appointment-booking",
+   "mode": "marketplace",
+   "scenario": "Kiorly outage and recovery",
+   "testPath": [
+    "e2e/test/10-resilience.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/10-resilience.e2e.ts:12",
+    "e2e/test/10-resilience.e2e.ts:24",
+    "e2e/test/10-resilience.e2e.ts:44"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F2-appointment-booking",
+   "mode": "standalone",
+   "scenario": "Kiorex flags off, safety controls refused",
+   "testPath": [
+    "e2e/test/08-flags.e2e.ts",
+    "e2e/test/22-standalone-connect.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/08-flags.e2e.ts:6",
+    "e2e/test/08-flags.e2e.ts:21",
+    "e2e/test/08-flags.e2e.ts:28"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F2-appointment-booking",
+   "mode": "marketplace",
+   "scenario": "home visits (HOME slots, unsafe abort holds deposit)",
+   "testPath": [
+    "e2e/test/13-home-visit.e2e.ts",
+    "e2e/test/14-care-plan.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/13-home-visit.e2e.ts:15",
+    "e2e/test/13-home-visit.e2e.ts:63",
+    "e2e/test/13-home-visit.e2e.ts:72"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F3-erx",
+   "mode": "marketplace",
+   "scenario": "Clinic eRx relay to the chosen pharmacy",
+   "testPath": [
+    "e2e/test/58-erx-relay.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/58-erx-relay.e2e.ts:94",
+    "e2e/test/58-erx-relay.e2e.ts:109",
+    "e2e/test/58-erx-relay.e2e.ts:120"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F3-erx",
+   "mode": "marketplace",
+   "scenario": "pharmacy order lifecycle",
+   "testPath": [
+    "e2e/test/04-pharmacy.e2e.ts",
+    "e2e/test/23-multi-partner-routing.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/04-pharmacy.e2e.ts:16",
+    "e2e/test/04-pharmacy.e2e.ts:62",
+    "e2e/test/04-pharmacy.e2e.ts:72"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F3-erx",
+   "mode": "standalone",
+   "scenario": "staff mobile pharmacy: Rx validate, FEFO dispense, controlled dispense",
+   "testPath": [
+    "e2e/test/17-staff-mobile-pharmacy.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/17-staff-mobile-pharmacy.e2e.ts:10",
+    "e2e/test/17-staff-mobile-pharmacy.e2e.ts:87",
+    "e2e/test/17-staff-mobile-pharmacy.e2e.ts:88"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F4-lab",
+   "mode": "marketplace",
+   "scenario": "lab order, results and release",
+   "testPath": [
+    "e2e/test/05-lab.e2e.ts",
+    "e2e/test/41-lab-orders-cross-product.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/05-lab.e2e.ts:13",
+    "e2e/test/05-lab.e2e.ts:54",
+    "e2e/test/05-lab.e2e.ts:72"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F4-lab",
+   "mode": "marketplace",
+   "scenario": "nurse sample custody",
+   "testPath": [
+    "e2e/test/11-nurse-lab.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/11-nurse-lab.e2e.ts:56",
+    "e2e/test/11-nurse-lab.e2e.ts:68",
+    "e2e/test/11-nurse-lab.e2e.ts:89"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F4-lab",
+   "mode": "standalone",
+   "scenario": "staff mobile lab",
+   "testPath": [
+    "e2e/test/18-staff-mobile-lab.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/18-staff-mobile-lab.e2e.ts:41",
+    "e2e/test/18-staff-mobile-lab.e2e.ts:63",
+    "e2e/test/18-staff-mobile-lab.e2e.ts:82"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F5-radiology",
+   "mode": "marketplace",
+   "scenario": "radiology referral to report (cross-product)",
+   "testPath": [
+    "e2e/test/44-edge-vertical.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/44-edge-vertical.e2e.ts:55",
+    "e2e/test/44-edge-vertical.e2e.ts:56",
+    "e2e/test/44-edge-vertical.e2e.ts:74"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F6-payment",
+   "mode": "marketplace",
+   "scenario": "edge money cases",
+   "testPath": [
+    "e2e/test/40-edge-money.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/40-edge-money.e2e.ts:21",
+    "e2e/test/40-edge-money.e2e.ts:22",
+    "e2e/test/40-edge-money.e2e.ts:33"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F6-payment",
+   "mode": "marketplace",
+   "scenario": "credit ledgers and redteam",
+   "testPath": [
+    "e2e/test/50-credit-ledgers.e2e.ts",
+    "e2e/test/52-redteam-credit.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/50-credit-ledgers.e2e.ts:20",
+    "e2e/test/50-credit-ledgers.e2e.ts:50",
+    "e2e/test/50-credit-ledgers.e2e.ts:51"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F6-payment",
+   "mode": "marketplace",
+   "scenario": "commission statement chain",
+   "testPath": [
+    "e2e/test/39b-corporate-pay.e2e.ts",
+    "e2e/test/57-commission-statement-chain.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/39b-corporate-pay.e2e.ts:39",
+    "e2e/test/39b-corporate-pay.e2e.ts:49",
+    "e2e/test/39b-corporate-pay.e2e.ts:55"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  },
+  {
+   "flow": "F6-payment",
+   "mode": "marketplace",
+   "scenario": "cross-product with the real Clinic",
+   "testPath": [
+    "e2e/test/40-cross-product-real-clinic.e2e.ts"
+   ],
+   "titlePointers": [
+    "e2e/test/40-cross-product-real-clinic.e2e.ts:36",
+    "e2e/test/40-cross-product-real-clinic.e2e.ts:46",
+    "e2e/test/40-cross-product-real-clinic.e2e.ts:58"
+   ],
+   "result": "NOT_RUN_BY_THIS_AUDIT",
+   "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
+   "runTimestamp": null,
+   "commit": "220c223e",
+   "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
+   "flags": "see flow flags",
+   "evidenceLabel": "UNVERIFIED"
+  }
+ ],
+ "flowFailureCoverage": [
+  {
+   "flow": "F1-registration",
+   "failureScenarios": 8,
+   "withCandidatePointer": 8,
+   "withoutCandidate": [],
+   "reviewedAsRelevant": 0
+  },
+  {
+   "flow": "F2-appointment-booking",
+   "failureScenarios": 12,
+   "withCandidatePointer": 12,
+   "withoutCandidate": [],
+   "reviewedAsRelevant": 0
+  },
+  {
+   "flow": "F3-erx",
+   "failureScenarios": 11,
+   "withCandidatePointer": 11,
+   "withoutCandidate": [],
+   "reviewedAsRelevant": 0
+  },
+  {
+   "flow": "F4-lab",
+   "failureScenarios": 11,
+   "withCandidatePointer": 11,
+   "withoutCandidate": [],
+   "reviewedAsRelevant": 0
+  },
+  {
+   "flow": "F5-radiology",
+   "failureScenarios": 10,
+   "withCandidatePointer": 10,
+   "withoutCandidate": [],
+   "reviewedAsRelevant": 0
+  },
+  {
+   "flow": "F6-payment",
+   "failureScenarios": 12,
+   "withCandidatePointer": 12,
+   "withoutCandidate": [],
+   "reviewedAsRelevant": 0
+  }
+ ],
+ "packageSuites": [
+  {
+   "suite": "platform governance (registry, fitness R1-R14, import-cycle ratchet, contracts compat, tenancy, event inbox, extensibility)",
+   "documented": "42/42 pass on 30 Nov 2026 (P0 TEST_EVIDENCE)"
+  },
+  {
+   "suite": "kiorex-contracts vitest",
+   "documented": "511/511 (29 files)"
+  },
+  {
+   "suite": "kiorex-erx-core",
+   "documented": "51/51"
+  },
+  {
+   "suite": "kiorex-patient-identity",
+   "documented": "231/231"
+  },
+  {
+   "suite": "kiorex-pay-contract",
+   "documented": "40/40"
+  },
+  {
+   "suite": "kiorex-platform API unit src/pay",
+   "documented": "83/83 (7 suites)"
+  },
+  {
+   "suite": "kiorly-radiology workspace (9 groups)",
+   "documented": "all 9 groups pass"
+  }
+ ]
+}

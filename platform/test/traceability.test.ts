@@ -1,0 +1,70 @@
+// Engine / event / flow traceability fitness (additive, flag-free). The check lives in platform/traceability/check.mjs;
+// this suite runs it on the committed registries and proves it FAILS on each class of violation (mutation tests on in-memory copies).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { runChecks } from "../traceability/check.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const T = join(HERE, "../traceability");
+const NAMES = ["engine-registry", "engine-product-map", "engine-readiness-matrix", "engine-dependency-graph", "event-producer-registry", "event-consumer-registry", "event-contract-matrix", "user-flow-registry", "e2e-coverage-matrix", "fitness-baseline"].map((n) => `${n}.json`);
+const load = () => Object.fromEntries(NAMES.map((n) => [n, JSON.parse(readFileSync(join(T, n), "utf8"))]));
+const failed = (data: any, rule: string) => runChecks({ live: false, data }).failures.some((f: string) => f.startsWith(rule + ":"));
+
+test("committed registries pass the traceability fitness check (live against the contracts index and inventory)", () => {
+  const { failures } = runChecks({ live: true });
+  assert.deepEqual(failures, []);
+});
+test("all fifty engines are present in every registry with eight product rows each", () => {
+  const d = load();
+  assert.equal(d["engine-registry.json"].engines.length, 50);
+  assert.equal(d["engine-product-map.json"].rows.length, 400);
+  assert.equal(d["engine-readiness-matrix.json"].engines.length, 50);
+});
+test("R1 fails when an engine is missing from the registry", () => {
+  const d = load(); d["engine-registry.json"].engines = d["engine-registry.json"].engines.filter((e: any) => e.engineId !== "E27");
+  assert.ok(failed(d, "R1"));
+});
+test("R1 fails on an unknown status label", () => {
+  const d = load(); d["engine-readiness-matrix.json"].engines[0].dimensions.build = "DONE";
+  assert.ok(failed(d, "R1"));
+});
+test("R2 fails when a registered event is missing from the consumer registry", () => {
+  const d = load(); d["event-consumer-registry.json"].events.pop();
+  assert.ok(failed(d, "R2"));
+});
+test("R2 fails when an event has no owner engine", () => {
+  const d = load(); d["event-producer-registry.json"].events[3].ownerEngine = null;
+  assert.ok(failed(d, "R2"));
+});
+test("R3 fails when an emitted-but-unregistered name has no classification", () => {
+  const d = load(); d["event-producer-registry.json"].unregisteredEmitted.push({ type: "NewThing", repo: "kiorly-lab", noise: false, classification: "UNCLASSIFIED_NEEDS_REVIEW" });
+  assert.ok(failed(d, "R3"));
+});
+test("R4 fails on a new wire-live event with no Kiorex handler", () => {
+  const d = load(); const e = d["event-consumer-registry.json"].events.find((x: any) => x.eventType === "COMPLETED"); e.requiredConsumerMissing = ["kiorex-platform"];
+  assert.ok(failed(d, "R4"));
+});
+test("R4 fails on a stale baseline entry (a fixed violation must be removed from the ratchet)", () => {
+  const d = load(); d["fitness-baseline.json"].requiredConsumerWithoutHandler.push("COMPLETED");
+  assert.ok(failed(d, "R4"));
+});
+test("R5 fails when a registered event loses its emission site", () => {
+  const d = load(); d["event-producer-registry.json"].events.find((x: any) => x.eventType === "PrescriptionIssued").emissionStatus = "NO_EMISSION_SITE_FOUND";
+  assert.ok(failed(d, "R5"));
+});
+test("R6 fails when a package cycle is recorded", () => {
+  const d = load(); d["engine-dependency-graph.json"].cycles.packageCyclesRuntime = [["@kiorex/a", "@kiorex/b"]];
+  assert.ok(failed(d, "R6"));
+});
+test("flows: six flows, every stage endpoint resolved to a source location", () => {
+  const d = load(); const f = d["user-flow-registry.json"].flows;
+  assert.equal(f.length, 6);
+  for (const x of f) for (const s of x.stages) for (const ep of s.endpoints) assert.ok(ep.resolved && ep.source, `${x.flowId}/${s.id} ${ep.method} ${ep.path}`);
+});
+test("independent status dimensions: nothing is SIGNED_IN_VERIFIED or LOCAL_E2E_TESTED without evidence", () => {
+  const d = load();
+  for (const e of d["engine-readiness-matrix.json"].engines) { assert.notEqual(e.dimensions.signedInVerified, "SIGNED_IN_VERIFIED", e.engineId); assert.notEqual(e.dimensions.e2e, "LOCAL_E2E_TESTED", e.engineId); }
+});

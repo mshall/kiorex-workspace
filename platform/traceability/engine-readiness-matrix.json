@@ -1,0 +1,2820 @@
+{
+ "_audit": {
+  "auditDate": "2026-12-01",
+  "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
+  "commits": {
+   "kiorly-clinic": {
+    "sha": "a299e124",
+    "ref": "origin/main",
+    "localHead": "aa197ff5"
+   },
+   "kiorex-platform": {
+    "sha": "ad2a8091",
+    "ref": "origin/main",
+    "localHead": "f3393250"
+   },
+   "kiorly-pharmacy": {
+    "sha": "242a3532",
+    "ref": "origin/main",
+    "localHead": "6afd66f5"
+   },
+   "kiorly-lab": {
+    "sha": "751ae96d",
+    "ref": "origin/main",
+    "localHead": "751ae96d"
+   },
+   "kiorly-radiology": {
+    "sha": "bbbb6bde",
+    "ref": "origin/main",
+    "localHead": "bbbb6bde"
+   },
+   "kiorex-account": {
+    "sha": "2e158799",
+    "ref": "origin/main",
+    "localHead": "fffe2eac"
+   },
+   "kiorex-erx-core": {
+    "sha": "a48944e4",
+    "ref": "origin/main",
+    "localHead": "4b19d0c1"
+   },
+   "kiorex-patient-identity": {
+    "sha": "47731c47",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "d07e7424",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "baf1debd",
+    "ref": "origin/main",
+    "localHead": "3920036b"
+   },
+   "kiorex-contracts": {
+    "sha": "02be7502",
+    "ref": "origin/main",
+    "localHead": "ec396a65"
+   },
+   "workspace-root": {
+    "sha": "220c223e",
+    "ref": "origin/main",
+    "localHead": "220c223e"
+   }
+  },
+  "labels": [
+   "PLANNED",
+   "BUILT",
+   "FIXTURE_TESTED",
+   "SIMULATED",
+   "LOCAL_E2E_TESTED",
+   "DEPLOYED",
+   "SIGNED_IN_VERIFIED",
+   "ENABLED",
+   "UNVERIFIED",
+   "BLOCKED",
+   "NOT_APPLICABLE"
+  ],
+  "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
+ },
+ "dimensionsNote": "Independent dimensions, never collapsed. build/adoption are static code findings; tests uses the Phase 0 inventory evidence class (the audit ran no product suite); deployment counts only products the handbook records as deployed (kx-test or live Clinic) and never states a deployed SHA unless the DEPLOY_LOG gives one; signedInVerified is UNVERIFIED everywhere because this audit signed in nowhere.",
+ "engines": [
+  {
+   "engineId": "E01",
+   "name": "Identity/Authentication",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "R",
+      "KX",
+      "PP"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 88,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX",
+     "PP"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "BLOCKED"
+   },
+   "blockers": [
+    "Passport MFA policy switch is founder-only (launch guide s16)",
+    "per-product auth modules duplicated (inventory note)"
+   ],
+   "nextAction": "Decide MFA policy; plan one shared session/authn adapter after Phase 0",
+   "snapshotMaturity": 72,
+   "notes": null
+  },
+  {
+   "engineId": "E02",
+   "name": "Authorization",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX",
+      "PP"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 66,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX",
+     "PP"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "no shared ABAC/policy engine; Clinic roles not permissions"
+   ],
+   "nextAction": "Adopt @kiorex/engines policy in Clinic behind a parity test",
+   "snapshotMaturity": 68,
+   "notes": "Clinic authorises by role, Pharmacy/Lab by permission; shared pure policy is adopted in Pharmacy, Lab and Radiology only"
+  },
+  {
+   "engineId": "E03",
+   "name": "Multi-Tenancy",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 10,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "WhatsAppContactWindow has no tenant column; OtpChallenge pre-auth; cross-tenant B2B tables need their own authorisation tests (TEST_EVIDENCE)"
+   ],
+   "nextAction": "Close the three tenancy findings, add Radiology/Dental to the structural sweep",
+   "snapshotMaturity": 72,
+   "notes": "platform tenancy.test.ts audits Clinic, Pharmacy, Lab models; Radiology/Dental use Postgres RLS per package tests"
+  },
+  {
+   "engineId": "E04",
+   "name": "Organization Management",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "KX",
+      "PP"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "L",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 41,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "KX",
+     "PP"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 66,
+   "notes": null
+  },
+  {
+   "engineId": "E05",
+   "name": "Module and Vertical Registry",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "L",
+      "R",
+      "D"
+     ],
+     "requiredProducts": [
+      "C",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "C",
+      "P",
+      "KX"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 6,
+     "ranByThisAudit": false
+    },
+    "e2e": "NOT_APPLICABLE",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "L"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 82,
+   "notes": null
+  },
+  {
+   "engineId": "E06",
+   "name": "Entitlement and Feature Flag",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 17,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "flag gate copied three times (G-03)"
+   ],
+   "nextAction": "Adopt shared flag-gate in Clinic and Pharmacy (Lab adopted)",
+   "snapshotMaturity": 74,
+   "notes": null
+  },
+  {
+   "engineId": "E07",
+   "name": "Configuration",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 6,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 70,
+   "notes": null
+  },
+  {
+   "engineId": "E08",
+   "name": "Localization",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "P",
+      "L",
+      "R"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 17,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "KX",
+     "PP"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 70,
+   "notes": null
+  },
+  {
+   "engineId": "E09",
+   "name": "Provider Onboarding",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "P",
+      "L",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 16,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "BLOCKED",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "licence verification vendor or EMS/EDA/MOH access (PROVIDER_WIRING)"
+   ],
+   "nextAction": "Keep manual maker-checker verification; vendor selection is a founder item",
+   "snapshotMaturity": 80,
+   "notes": null
+  },
+  {
+   "engineId": "E10",
+   "name": "Patient Identity",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 23,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "SIMULATED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "BLOCKED",
+    "legal": "BLOCKED",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "PDPL counsel",
+    "licensed NID verification partner",
+    "OCR and speech hosting (handbook 03)"
+   ],
+   "nextAction": "Pharmacy/Lab/Radiology adoption of matching and merge/unmerge review (handoff s39)",
+   "snapshotMaturity": 76,
+   "notes": null
+  },
+  {
+   "engineId": "E11",
+   "name": "Patient Management",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "D",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "R"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 16,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 68,
+   "notes": null
+  },
+  {
+   "engineId": "E12",
+   "name": "Clinical Records",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "D",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "L",
+      "R"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 46,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "UNVERIFIED",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "Clinic FHIR export absent"
+   ],
+   "nextAction": "Scope Clinic FHIR read export after Lab pattern",
+   "snapshotMaturity": 74,
+   "notes": null
+  },
+  {
+   "engineId": "E13",
+   "name": "Scheduling",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "N",
+      "L",
+      "D",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "R"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 48,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "N",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 76,
+   "notes": null
+  },
+  {
+   "engineId": "E14",
+   "name": "Queue Management",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "L",
+      "R",
+      "D"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "L",
+      "R",
+      "D",
+      "P"
+     ],
+     "missingProducts": [
+      "N",
+      "P"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 14,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "L"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 72,
+   "notes": null
+  },
+  {
+   "engineId": "E15",
+   "name": "Clinical Order Engine",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 35,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 64,
+   "notes": null
+  },
+  {
+   "engineId": "E16",
+   "name": "Prescription Engine",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "D",
+      "P",
+      "KX"
+     ],
+     "missingProducts": [
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 38,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "BLOCKED",
+    "clinical": "BLOCKED",
+    "vendor": "BLOCKED",
+    "legal": "BLOCKED",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "managed KMS key (paid) and SDK wiring",
+    "counsel on legal meaning of signature",
+    "controlled drugs blocked by design",
+    "all eRx flags OFF, no key (handbook 03)"
+   ],
+   "nextAction": "Founder: approve key custody and counsel engagement; until then label HMAC attestation only",
+   "snapshotMaturity": 80,
+   "notes": "Never call eRx integrated or legally valid"
+  },
+  {
+   "engineId": "E17",
+   "name": "Diagnostic Results",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 37,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "BLOCKED",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "pathologist and regulator review (Lab)",
+    "radiologist sign-off policy (Radiology)"
+   ],
+   "nextAction": "Clinical sign-off policy before any enablement",
+   "snapshotMaturity": 82,
+   "notes": null
+  },
+  {
+   "engineId": "E18",
+   "name": "Referral",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 59,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 70,
+   "notes": null
+  },
+  {
+   "engineId": "E19",
+   "name": "Consent and Data Sharing",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 27,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "BLOCKED",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "no single consent engine; PatientConsentRevoked has no emission site",
+    "PDPL counsel"
+   ],
+   "nextAction": "Emit consent change events from Clinic and prove revocation across relay paths",
+   "snapshotMaturity": 76,
+   "notes": null
+  },
+  {
+   "engineId": "E20",
+   "name": "Clinical Terminology",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "P",
+      "L",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 8,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "BLOCKED",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "LOINC licence controls not verified (handbook 03)",
+    "no ICD/SNOMED service"
+   ],
+   "nextAction": "Confirm licences before shipping coded terminologies",
+   "snapshotMaturity": 68,
+   "notes": null
+  },
+  {
+   "engineId": "E21",
+   "name": "Care Pathway",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "N",
+      "D",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 4,
+     "ranByThisAudit": false
+    },
+    "e2e": "NOT_APPLICABLE",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "N",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "UNVERIFIED",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "care plans only for home/nurse; foundation"
+   ],
+   "nextAction": "Dental treatment plan and Clinic care plan share the pathway primitive",
+   "snapshotMaturity": 51,
+   "notes": null
+  },
+  {
+   "engineId": "E22",
+   "name": "Clinical Safety",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 25,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "N",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "BLOCKED",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "rule approval and versioning workflow not proven in Clinic; Pharmacy rule approval OFF"
+   ],
+   "nextAction": "Clinical review of rule sets, then enable rule approval workflow",
+   "snapshotMaturity": 76,
+   "notes": null
+  },
+  {
+   "engineId": "E23",
+   "name": "Catalog",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "D",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "R",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 28,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "N",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 72,
+   "notes": null
+  },
+  {
+   "engineId": "E24",
+   "name": "Pricing",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX",
+      "PP"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 24,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX",
+     "PP"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 72,
+   "notes": null
+  },
+  {
+   "engineId": "E25",
+   "name": "Commerce Order",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "P",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 6,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 78,
+   "notes": null
+  },
+  {
+   "engineId": "E26",
+   "name": "Inventory",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "P",
+      "L",
+      "C"
+     ],
+     "requiredProducts": [
+      "P",
+      "L",
+      "C",
+      "D",
+      "R"
+     ],
+     "missingProducts": [
+      "D",
+      "R"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 14,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "P",
+     "L",
+     "C"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 70,
+   "notes": "Pharmacy and Lab implement stock independently by design (A-P1-3)"
+  },
+  {
+   "engineId": "E27",
+   "name": "Procurement",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "P",
+      "L"
+     ],
+     "requiredProducts": [
+      "P",
+      "L",
+      "C",
+      "D",
+      "R"
+     ],
+     "missingProducts": [
+      "C",
+      "D",
+      "R"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 6,
+     "ranByThisAudit": false
+    },
+    "e2e": "NOT_APPLICABLE",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "P",
+     "L"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 69,
+   "notes": "PO approval tiers off by default (handbook 03)"
+  },
+  {
+   "engineId": "E28",
+   "name": "Fulfillment",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "N",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "P",
+      "N",
+      "L",
+      "KX"
+     ],
+     "missingProducts": [
+      "P"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 20,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "N",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 70,
+   "notes": null
+  },
+  {
+   "engineId": "E29",
+   "name": "Billing and Invoicing",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "D",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "R"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 55,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 72,
+   "notes": null
+  },
+  {
+   "engineId": "E30",
+   "name": "Kiorly Pay",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "P",
+      "L",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 13,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "SIMULATED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "BLOCKED",
+    "legal": "BLOCKED",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "licensed PSP agreements",
+    "counsel on funds flow (founder direction 26 Nov 2026)",
+    "Paymob/Fawry adapters in 4 repos (G-01)"
+   ],
+   "nextAction": "Real-provider pass in staging first; never simulate success in a real environment",
+   "snapshotMaturity": 74,
+   "notes": null
+  },
+  {
+   "engineId": "E31",
+   "name": "Financial Ledger",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "P",
+      "L",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 17,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "BLOCKED",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "single ledger invariants suite across products not run (Gate D not passed)"
+   ],
+   "nextAction": "Run the shared ledger invariants suite over Clinic, Pharmacy and Lab",
+   "snapshotMaturity": 74,
+   "notes": null
+  },
+  {
+   "engineId": "E32",
+   "name": "Reconciliation and Settlement",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "P",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 7,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "BLOCKED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "BLOCKED",
+    "legal": "BLOCKED",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "bank AIS/camt.053 agreement and consent",
+    "counsel gate for maker-checker settlement"
+   ],
+   "nextAction": "Keep file import path; bank feed stays fixture-only",
+   "snapshotMaturity": 74,
+   "notes": null
+  },
+  {
+   "engineId": "E33",
+   "name": "Subscription",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "D",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "R"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 52,
+     "ranByThisAudit": false
+    },
+    "e2e": "NOT_APPLICABLE",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "N",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 80,
+   "notes": "kernel adapters duplicated in Lab and Pharmacy"
+  },
+  {
+   "engineId": "E34",
+   "name": "Insurance and Claims",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "P",
+      "L",
+      "R",
+      "D",
+      "N",
+      "KX"
+     ],
+     "missingProducts": [
+      "P",
+      "L",
+      "R",
+      "D",
+      "N"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 7,
+     "ranByThisAudit": false
+    },
+    "e2e": "NOT_APPLICABLE",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "BLOCKED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "BLOCKED",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "no insurer connectivity; port and contracts only (FOUNDATION_ONLY)"
+   ],
+   "nextAction": "Founder: insurer partner selection",
+   "snapshotMaturity": 41,
+   "notes": null
+  },
+  {
+   "engineId": "E35",
+   "name": "Commission and Revenue Sharing",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 55,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "BLOCKED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "BLOCKED",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "counsel gate and FD-10 (inventory)"
+   ],
+   "nextAction": "Counsel review of commission collection before any live charge",
+   "snapshotMaturity": 66,
+   "notes": null
+  },
+  {
+   "engineId": "E36",
+   "name": "Marketplace",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "KX",
+      "C",
+      "P",
+      "L"
+     ],
+     "requiredProducts": [
+      "KX",
+      "C",
+      "P",
+      "L",
+      "R",
+      "D"
+     ],
+     "missingProducts": [
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 84,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "KX",
+     "C",
+     "P",
+     "L"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 82,
+   "notes": "Kiorly remains operational source of truth"
+  },
+  {
+   "engineId": "E37",
+   "name": "Search",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "KX"
+     ],
+     "requiredProducts": [
+      "KX"
+     ],
+     "missingProducts": [],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 29,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 68,
+   "notes": null
+  },
+  {
+   "engineId": "E38",
+   "name": "Notification",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX",
+      "PP"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 56,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX",
+     "PP"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "SIMULATED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "BLOCKED",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "real SMS/WhatsApp/email/push providers (FD-04); FCM/APNs credentials"
+   ],
+   "nextAction": "Real-provider pass in staging; push port is FIXTURE_TESTED",
+   "snapshotMaturity": 70,
+   "notes": null
+  },
+  {
+   "engineId": "E39",
+   "name": "Communication",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "KX",
+      "C",
+      "P",
+      "L"
+     ],
+     "requiredProducts": [
+      "KX",
+      "C",
+      "N",
+      "P",
+      "L"
+     ],
+     "missingProducts": [
+      "N"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 21,
+     "ranByThisAudit": false
+    },
+    "e2e": "NOT_APPLICABLE",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "KX",
+     "C",
+     "P",
+     "L"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "SIMULATED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "BLOCKED",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "WhatsApp and video providers mocked"
+   ],
+   "nextAction": "Real provider wiring in the dedicated pass",
+   "snapshotMaturity": 60,
+   "notes": null
+  },
+  {
+   "engineId": "E40",
+   "name": "CRM and Engagement",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "KX",
+      "C",
+      "P",
+      "L"
+     ],
+     "requiredProducts": [
+      "KX",
+      "C",
+      "P",
+      "L"
+     ],
+     "missingProducts": [],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 214,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "KX",
+     "C",
+     "P",
+     "L"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "BLOCKED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "BLOCKED",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "marketing launch-locked until counsel signs; every growth money/messaging feature launch-locked (CLAUDE.md growth block)"
+   ],
+   "nextAction": "Counsel gates",
+   "snapshotMaturity": 60,
+   "notes": null
+  },
+  {
+   "engineId": "E41",
+   "name": "Ratings and Reputation",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "KX",
+      "C"
+     ],
+     "requiredProducts": [
+      "KX",
+      "C"
+     ],
+     "missingProducts": [],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 12,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "KX",
+     "C"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 74,
+   "notes": null
+  },
+  {
+   "engineId": "E42",
+   "name": "AI Orchestration",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "KX",
+      "C",
+      "L"
+     ],
+     "requiredProducts": [
+      "KX",
+      "C",
+      "L",
+      "P",
+      "R",
+      "D"
+     ],
+     "missingProducts": [
+      "P",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 27,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "KX",
+     "C",
+     "L"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "SIMULATED",
+    "clinical": "BLOCKED",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "clinical AI forced OFF by manifest rule; no agent registry or evaluation harness"
+   ],
+   "nextAction": "Evaluation harness before any clinical assistant",
+   "snapshotMaturity": 56,
+   "notes": null
+  },
+  {
+   "engineId": "E43",
+   "name": "Knowledge and RAG",
+   "dimensions": {
+    "build": "PLANNED",
+    "adoption": {
+     "label": "PLANNED",
+     "adoptedProducts": [],
+     "requiredProducts": [
+      "KX",
+      "C",
+      "L",
+      "P",
+      "R",
+      "D"
+     ],
+     "missingProducts": [
+      "KX",
+      "C",
+      "L",
+      "P",
+      "R",
+      "D"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 0,
+     "ranByThisAudit": false
+    },
+    "e2e": "NOT_APPLICABLE",
+    "deployment": "NOT_APPLICABLE",
+    "deployedIn": [],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "PLANNED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "no indexed, access-controlled RAG; only the reference primitive (@kiorex/engines rag)"
+   ],
+   "nextAction": "Founder decision on whether a RAG engine is in scope for launch",
+   "snapshotMaturity": 30,
+   "notes": null
+  },
+  {
+   "engineId": "E44",
+   "name": "Workflow and Business Rules",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "P",
+      "L",
+      "R",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "C",
+      "N",
+      "D",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 12,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 70,
+   "notes": null
+  },
+  {
+   "engineId": "E45",
+   "name": "Integration and Interoperability",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 222,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX",
+     "PP"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "SIMULATED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "BLOCKED",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "PACS vendor, modality/Edge listener, analyzer hardware validation",
+    "Google OAuth client for Drive export"
+   ],
+   "nextAction": "Hardware and vendor evidence before enabling any DICOM or analyzer path",
+   "snapshotMaturity": 72,
+   "notes": null
+  },
+  {
+   "engineId": "E46",
+   "name": "Event and Messaging",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "R",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "D",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 17,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "no single replay authorisation path"
+   ],
+   "nextAction": "Unify outbox on the shared runner after Phase 0",
+   "snapshotMaturity": 74,
+   "notes": "outbox copied in 4 repos (G-02); shared event-inbox and inbox-runner adopted by Pharmacy, Lab, Radiology; Clinic uses its own inbox; DLQ and replay exist in Lab, Radiology (DEAD status) and Kiorex rx-relay replay"
+  },
+  {
+   "engineId": "E47",
+   "name": "Document and Media",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 13,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "SIMULATED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "BLOCKED",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [
+    "malware scanner (clamd) not deployed; port FIXTURE_TESTED; upload scanning wired only behind KX_WIRE_MALWARE (OFF)"
+   ],
+   "nextAction": "Deploy scanner and enable behind flag after review",
+   "snapshotMaturity": 66,
+   "notes": null
+  },
+  {
+   "engineId": "E48",
+   "name": "Audit and Compliance",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 12,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Adopt shared audit-chain in Clinic and Kiorex",
+   "snapshotMaturity": 72,
+   "notes": "audit copied three times; shared audit-chain adopted by Pharmacy, Lab, Radiology (imports found)"
+  },
+  {
+   "engineId": "E49",
+   "name": "Reporting and Analytics",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "UNVERIFIED",
+    "testBasis": {
+     "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
+     "testFilesFoundStatic": 24,
+     "ranByThisAudit": false
+    },
+    "e2e": "NOT_APPLICABLE",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "UNVERIFIED"
+   },
+   "blockers": [],
+   "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
+   "snapshotMaturity": 72,
+   "notes": null
+  },
+  {
+   "engineId": "E50",
+   "name": "Observability",
+   "dimensions": {
+    "build": "BUILT",
+    "adoption": {
+     "label": "BUILT",
+     "adoptedProducts": [
+      "C",
+      "P",
+      "L",
+      "KX"
+     ],
+     "requiredProducts": [
+      "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
+     ],
+     "missingProducts": [
+      "N",
+      "R",
+      "D",
+      "PP"
+     ],
+     "basis": "PATH_SIGNATURE"
+    },
+    "tests": "FIXTURE_TESTED",
+    "testBasis": {
+     "inventoryEvidence": "TESTED this programme (local, synthetic data)",
+     "testFilesFoundStatic": 38,
+     "ranByThisAudit": false
+    },
+    "e2e": "UNVERIFIED",
+    "deployment": "DEPLOYED",
+    "deployedIn": [
+     "C",
+     "P",
+     "L",
+     "KX"
+    ],
+    "signedInVerified": "UNVERIFIED",
+    "activation": "UNVERIFIED",
+    "clinical": "NOT_APPLICABLE",
+    "vendor": "NOT_APPLICABLE",
+    "legal": "NOT_APPLICABLE",
+    "ops": "BLOCKED"
+   },
+   "blockers": [
+    "no workspace-wide OTel or SLO stack; Gate F operations not passed"
+   ],
+   "nextAction": "SRE decision on telemetry stack for kx-pro",
+   "snapshotMaturity": 68,
+   "notes": null
+  }
+ ]
+}
