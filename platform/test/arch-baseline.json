@@ -25,8 +25,7 @@
    "apps/api/src/modules/prescriptions/safety/rx-safety-engine.ts: prescriptions -> clinical/dose (not a public surface of clinical)",
    "apps/api/src/modules/prescriptions/safety/rx-safety-engine.ts: prescriptions -> clinical/knowledge (not a public surface of clinical)"
   ],
-  "duplicates": [
-  ]
+  "duplicates": []
  },
  "kiorly-lab": {
   "engineImports": [],
@@ -50,6 +49,7 @@
   ],
   "duplicates": [
    "apps/api/src/modules/observability/api-stats.ts: (anonymous) repeats engine request-stats.(anonymous) (same tokens); import it from \"@kiorex/engines\" instead",
+   "apps/api/src/modules/observability/api-stats.ts: latencyCounts repeats engine request-stats.latencyCounts (same tokens); import it from \"@kiorex/engines\" instead",
    "apps/api/src/modules/observability/api-stats.ts: pct repeats engine request-stats.pct (same tokens); import it from \"@kiorex/engines\" instead",
    "apps/api/src/modules/observability/api-stats.ts: record repeats engine request-stats.record (same tokens); import it from \"@kiorex/engines\" instead",
    "apps/api/src/modules/observability/api-stats.ts: routeClass repeats engine request-stats.routeClass (same tokens); import it from \"@kiorex/engines\" instead",

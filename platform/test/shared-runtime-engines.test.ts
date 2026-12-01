@@ -156,3 +156,26 @@ test("config runner: registered keys only, validation, lock check, scope check, 
   assert.deepEqual(await cfg.unset(u, "a.n", "branch", "b1"), { removed: 1 }); assert.deepEqual(await cfg.unset(u, "a.n", "branch", "b1"), { removed: 0 });
   assert.deepEqual(log, ["config.set", "config.set", "config.unset"]);
 });
+
+import * as fg from "../engines/flag-gate.ts";
+test("flag gate: layers, dependency, launch lock, expiry, missing snapshot defaults, safety controls, unknown keys, entitlement keys", () => {
+  const defs = [{ key: "m", dependsOn: [], launchLocked: false }, { key: "child", dependsOn: ["m"], launchLocked: false }, { key: "locked", dependsOn: [], launchLocked: true }];
+  const snap = (flags: fg.SnapshotFlag[]): fg.FlagSnapshot => ({ product: "p", version: 1, generatedAt: "x", flags });
+  assert.deepEqual(fg.evaluate(null, defs, "child"), { key: "child", enabled: true });
+  assert.deepEqual(fg.evaluate(null, defs, "locked"), { key: "locked", enabled: false, scope: "launch-locked" });
+  assert.equal(fg.evaluate(snap([{ key: "locked", gateSatisfied: true }]), defs, "locked").enabled, true);
+  assert.equal(fg.evaluate(snap([{ key: "m", values: { global: "OFF" } }]), defs, "m").scope, "global");
+  assert.equal(fg.evaluate(snap([{ key: "m", values: { global: "OFF" } }]), defs, "child").scope, "dependency");
+  assert.equal(fg.evaluate(snap([{ key: "m", values: { markets: { EG: "OFF" } } }]), defs, "m", { market: "EG" }).scope, "market");
+  assert.equal(fg.evaluate(snap([{ key: "m", values: { markets: { EG: "OFF" } } }]), defs, "m", { market: "SA" }).enabled, true);
+  assert.equal(fg.evaluate(snap([{ key: "m", values: { orgs: { o1: "OFF" } } }]), defs, "m", { orgId: "o1" }).scope, "org");
+  assert.equal(fg.evaluate(snap([{ key: "m", values: { orgs: { o1: "OFF" } } }]), defs, "m", { orgId: "o2" }).enabled, true);
+  assert.equal(fg.evaluate(snap([{ key: "m", values: { global: "OFF" }, expiresAt: "2000-01-01T00:00:00Z" }]), defs, "m").enabled, true, "expired override");
+  assert.equal(fg.evaluate(snap([{ key: "m", values: { global: "OFF" }, expiresAt: "2000-01-01T00:00:00Z" }]), defs, "m", {}, { now: () => 0 }).enabled, false);
+  assert.throws(() => fg.evaluate(null, defs, "safety.x"), fg.SafetyControlNotAFlagError);
+  assert.throws(() => fg.evaluate(null, defs, "m", {}, { safetyKeys: ["m"] }), fg.SafetyControlNotAFlagError);
+  assert.throws(() => fg.evaluate(null, defs, "nope"), /Unknown flag key/);
+  assert.equal(fg.evaluateEntitlement(snap([{ key: "e", values: { global: "OFF" } }]), ["e"], "e").scope, "global");
+  assert.throws(() => fg.evaluateEntitlement(null, ["e"], "x"));
+  assert.equal(fg.isEnabled(null, defs, "m"), true);
+});

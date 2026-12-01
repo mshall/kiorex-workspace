@@ -164,3 +164,7 @@ kiorly-radiology `main` `ce086d5` (pushed, `[skip ci]`, nothing deployed; Radiol
 
 ## Update 22 (1 Dec 2026): Lab, E44, E24, E49 built; E06, E10, E32 reasons written
 Lab branch `p0-lab-engines2`: E44 state-machine suite (unit properties plus out-of-order refusals through the routes), E24 price-list approval (policy OFF, makerChecker, additive tables, `price.approve`), E49 reporting integrity (found and fixed: a lab-restricted user could widen any report to another lab with `?labId=`). E06 blocked on a flag-gate engine (requested from eng-shared, API proposed); E10 waits on clinical review of merge rules; E32 extensions behind the counsel gate. Throwaway DB variables set in every run.
+
+## Update 21 (1 Dec 2026): `@kiorex/engines` 0.4.0, E06 flag gate
+
+New engine `flagGate` (`evaluate`, `evaluateEntitlement`, `isEnabled`, `SafetyControlNotAFlagError`, snapshot types): global AND market AND org AND every dependency, launch-locked OFF until its gate is satisfied, missing snapshot falls back to the definitions, safety controls never flags. Snapshot fetch, persistence and the `@RequiresFlag` guard stay in the product. Test in `platform/test/shared-runtime-engines.test.ts` (13). Pharmacy has a near-identical `evaluate` and should adopt it too.
