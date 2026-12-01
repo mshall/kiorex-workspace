@@ -75,3 +75,17 @@ Findings and fixes
 Not run
 - Kiorex platform web Playwright (needs its own real stack on :3000), lab-orders, nurse and security stack variants.
 - Real equipment, PACS, clinical, regulatory validation (external).
+
+
+## Schedule tab and report layouts (1 Dec 2026)
+
+Commit `a587dca` in kiorly-radiology. New read-only `GET /v1/schedule?date=YYYY-MM-DD` (permission `radiology.view`, department-scoped, returns opaque ids and times only, no patient data), a Schedule tab and empty-heading report layouts in the web app.
+
+| Check | Result |
+|---|---|
+| API: ordered day rows, other day empty, other organisation sees nothing, no patient key in the body, bad date 400, no token 401 | 2/2 pass |
+| Browser: day grid, empty day, Arabic switch (RTL), layout adds headings only and no findings text, no CSP violation | pass |
+| axe-core WCAG 2.1 A/AA + best practice on the Schedule and Radiologist tabs: light EN, dark EN, light AR, dark AR, 375px phone | 5/5, zero violations, no horizontal scroll |
+| Radiology repo, all 9 packages (typecheck + tests) | all pass, 0 skipped |
+
+Nurse (5/5) and lab-orders (8/8) cross-service stack variants also pass. Not covered: drag-to-reschedule calendar, embedded OHIF pane in the editor, real devices.
