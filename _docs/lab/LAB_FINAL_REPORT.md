@@ -20,13 +20,13 @@ Status: built, tested and pushed. Nothing deployed, no tofu, no secrets, no paid
 | Kiorex diagnostics Playwright patient flows | 12/12 on three consecutive runs, no product bug found | session report |
 | Gateway | 172/172 | re-run by me, 30 Nov |
 | Cross-product e2e | 8/8 | session report |
-| Kiorex API integration | 1632 pass, 1 fail, 1 skipped on the full run; the one failure was then fixed upstream and `records.int.spec.ts` passes 12/12 | run by me, 30 Nov |
+| Kiorex API integration | Full re-run on `kiorex-platform` 1329cc8: 1684 pass, 0 fail, 1 skipped (136 of 137 suites pass, 1 skipped) | run by me, 30 Nov |
 | Clinic web unit | 245 pass | private mirror |
 | Clinic API unit | 1649: 1647 pass, 2 skipped | private mirror |
 | Clinic API integration | 708: 707 pass, 1 skipped | private mirror |
 | Clinic money-coverage / golden Playwright | 273 / 3 pass | private mirror |
 
-The one Kiorex failure (`test/records.int.spec.ts` RC-02, the eRx `trustLevel: "L1"` field) was an eRx-stream test expectation, already updated upstream; the spec now passes 12/12. The rest of the suite was not re-run after that fix.
+Earlier in the day one eRx-owned expectation failed (RC-02, `trustLevel: "L1"`); it was fixed upstream and the full suite now passes.
 
 ## Known gaps and open items
 - Added after the first report: Lab web screens for FHIR export (`/fhir-export`), central procurement (`/procurement`) and branch accounting (`/chain-accounting`); Kiorex Playwright patient flows (12 tests).
