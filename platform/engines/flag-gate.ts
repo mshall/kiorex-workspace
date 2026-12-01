@@ -16,22 +16,25 @@ export class SafetyControlNotAFlagError extends Error {
 }
 export const isSafetyControlKey = (key: string, safetyKeys: readonly string[] = []): boolean => key.startsWith("safety.") || safetyKeys.includes(key);
 
+// Market codes compare case-insensitively on both sides (the contract does; an exact compare would skip an OFF written as "EG" for a context "eg" and fail open).
+const marketOff = (markets: Record<string, Switch> | undefined, market: string): boolean => Object.entries(markets ?? {}).some(([m, v]) => m.toUpperCase() === market.toUpperCase() && v === "OFF");
 function layers(key: string, v: SnapshotFlag["values"], ctx: FlagContext): FlagDecision {
   if (v?.global === "OFF") return { key, enabled: false, scope: "global" };
-  if (ctx.market && v?.markets?.[ctx.market] === "OFF") return { key, enabled: false, scope: "market" };
+  if (ctx.market && marketOff(v?.markets, ctx.market)) return { key, enabled: false, scope: "market" };
   if (ctx.orgId && v?.orgs?.[ctx.orgId] === "OFF") return { key, enabled: false, scope: "org" };
   return { key, enabled: true };
 }
 
-export function evaluate(snapshot: FlagSnapshot | null | undefined, definitions: readonly FlagDefinition[], key: string, ctx: FlagContext = {}, opts: GateOptions = {}): FlagDecision {
+export function evaluate(snapshot: FlagSnapshot | null | undefined, definitions: readonly FlagDefinition[], key: string, ctx: FlagContext = {}, opts: GateOptions = {}, path: readonly string[] = []): FlagDecision {
   if (isSafetyControlKey(key, opts.safetyKeys)) throw new SafetyControlNotAFlagError(key);
+  if (path.includes(key)) return { key, enabled: false, scope: "dependency" }; // a dependency cycle fails closed
   const def = definitions.find((f) => f.key === key);
   if (!def) throw new Error(`Unknown flag key "${key}"`);
-  for (const dep of def.dependsOn) if (!evaluate(snapshot, definitions, dep, ctx, opts).enabled) return { key, enabled: false, scope: "dependency" };
+  for (const dep of def.dependsOn) if (!evaluate(snapshot, definitions, dep, ctx, opts, [...path, key]).enabled) return { key, enabled: false, scope: "dependency" };
   const row = snapshot?.flags.find((f) => f.key === key);
   const launchLocked = row?.launchLocked ?? def.launchLocked;
   if (launchLocked && !(row?.gateSatisfied ?? false)) return { key, enabled: false, scope: "launch-locked" };
-  if (row?.expiresAt && Date.parse(row.expiresAt) < (opts.now ?? Date.now)()) return { key, enabled: true }; // an expired override no longer restricts
+  if (row?.expiresAt && Date.parse(row.expiresAt) <= (opts.now ?? Date.now)()) return { key, enabled: true }; // an expired override no longer restricts
   return layers(key, row?.values, ctx);
 }
 
