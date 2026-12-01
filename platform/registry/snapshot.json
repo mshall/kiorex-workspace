@@ -185,6 +185,7 @@
       "pharmacy.pos.sell",
       "pharmacy.pos.shift",
       "pharmacy.prescriber.manage",
+      "pharmacy.price.approve",
       "pharmacy.price.write",
       "pharmacy.promo.manage",
       "pharmacy.recall.manage",
