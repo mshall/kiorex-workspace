@@ -26,15 +26,6 @@
    "apps/api/src/modules/prescriptions/safety/rx-safety-engine.ts: prescriptions -> clinical/knowledge (not a public surface of clinical)"
   ],
   "duplicates": [
-   "apps/api/src/audit/audit-chain.ts: canonicalRow repeats engine audit-chain.canonicalRow (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/audit/audit-chain.ts: chainOver repeats engine audit-chain.chainOver (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/audit/audit-chain.ts: chainStep repeats engine audit-chain.chainStep (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/audit/audit-chain.ts: stableJson repeats engine audit-chain.stableJson (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/modules/observability/api-stats.ts: (anonymous) repeats engine request-stats.(anonymous) (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/modules/observability/api-stats.ts: pct repeats engine request-stats.pct (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/modules/observability/api-stats.ts: record repeats engine request-stats.record (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/modules/observability/api-stats.ts: routeClass repeats engine request-stats.routeClass (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/modules/observability/api-stats.ts: summary repeats engine request-stats.summary (same tokens); import it from \"@kiorex/engines\" instead"
   ]
  },
  "kiorly-lab": {

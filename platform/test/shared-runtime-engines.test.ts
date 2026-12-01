@@ -6,6 +6,7 @@ import { InboxRunner, MemoryInboxRunnerStore } from "../engines/inbox-runner.ts"
 import { defaultRetry } from "../engines/event-inbox.ts";
 import { ApiStats, availabilityReport, pct } from "../engines/request-stats.ts";
 import { decideMakerChecker } from "../engines/maker-checker.ts";
+import { ConfigError, ConfigRunner, type StoredEntry } from "../engines/config-store.ts";
 import { parityMismatches, policiesFromRoles, decide } from "../engines/policy.ts";
 
 const row = (n: number, over: Partial<ChainRow> = {}): ChainRow => ({ id: `id${n}`, orgId: "o1", actorId: "u1", action: "sale.void", entityType: "Sale", entityId: `s${n}`, meta: { b: 2, a: { y: 1, x: [1, 2] } }, at: new Date(1_700_000_000_000 + n * 1000), ...over });
@@ -62,7 +63,7 @@ test("inbox runner.run: apply once, duplicate re-run reports DUPLICATE, failures
   advance(120_000); assert.equal((await runner.run(ev("f"), boom)).outcome, "DEAD_LETTERED");
   assert.equal((await runner.run(ev("f"), async () => 1)).outcome, "DEAD_LETTERED", "only a replay revives a dead event");
   await assert.rejects(runner.run(ev("p"), async () => { throw new Error("422"); }, { passThrough: () => true }), /422/);
-  assert.equal(await store.find("c", "p"), null);
+  assert.equal(await store.find("o1", "c", "p"), null);
 });
 test("inbox runner.deliver: handler and claim are atomic; duplicates apply once; failure rolls back; duplicate error maps to DUPLICATE_IGNORED", async () => {
   const { runner, store } = mkRunner(2); let effects = 0;
@@ -70,7 +71,7 @@ test("inbox runner.deliver: handler and claim are atomic; duplicates apply once;
   assert.equal(await runner.deliver(ev("d"), async () => { effects++; }), "DUPLICATE_IGNORED");
   assert.equal(effects, 1);
   assert.equal(await runner.deliver(ev("e"), async () => { throw new Error("x"); }), "RETRY_SCHEDULED");
-  assert.equal((await store.find("c", "e"))?.state, "FAILED");
+  assert.equal((await store.find("o1", "c", "e"))?.state, "FAILED");
   store.isDuplicateError = (e) => (e as { code?: string }).code === "P2002";
   assert.equal(await runner.deliver(ev("g"), async () => { throw Object.assign(new Error("dup"), { code: "P2002" }); }), "DUPLICATE_IGNORED");
 });
@@ -80,7 +81,7 @@ test("inbox runner.replayAndApply: only DEAD rows of the same org are reset and 
   assert.equal((await runner.run(ev("x"), async () => { throw new Error("down"); })).outcome, "DEAD_LETTERED");
   assert.equal((await runner.replayAndApply("o2", "c", ["x"])).reset, 0, "another org cannot replay");
   assert.deepEqual((await runner.replayAndApply("o1", "c", ["x"])).results, [{ eventId: "x", outcome: "DEAD_LETTERED" }]);
-  ok = true; store.rows.set("c\u0000x", { ...(await store.find("c", "x"))!, state: "DEAD" });
+  ok = true; store.rows.set("c\u0000x", { ...(await store.find("o1", "c", "x"))!, state: "DEAD" });
   assert.deepEqual((await runner.replayAndApply("o1", "c", ["x"])).results, [{ eventId: "x", outcome: "APPLIED" }]);
   assert.deepEqual((await runner.replayAndApply("o1", "nobody", ["x"])).results, [{ eventId: "x", outcome: "NO_CONSUMER" }]);
 });
@@ -110,4 +111,48 @@ test("policy parity helper: a faithful role table has no mismatches; an engine t
   const wrong = policiesFromRoles({ OWNER: ["a", "b"], CASHIER: ["a", "b"] });
   assert.ok(parityMismatches(roles, ["a", "b"], wrong).some((m) => m.startsWith("CASHIER b")));
   assert.equal(decide(policiesFromRoles(roles), { id: "x", tenantId: "t1", roles: ["OWNER"], attrs: {} }, "a", { type: "t", tenantId: "t2" }).allowed, false);
+});
+
+test("request stats: latencyCounts is the sampled share of requests at or under a threshold, within the window", () => {
+  const s = new ApiStats(); const now = Date.now();
+  for (const ms of [10, 20, 30, 400, 900]) s.record("GET", "/api/v1/a", 200, ms, now);
+  s.record("GET", "/api/v1/b", 200, 5000, now);
+  assert.deepEqual(s.latencyCounts((k) => k === "GET /a", 500, 60, now), { good: 4, total: 5 });
+  assert.deepEqual(s.latencyCounts(() => true, 500, 60, now), { good: 4, total: 6 });
+  assert.deepEqual(s.latencyCounts(() => true, 500, 60, now + 2 * 3_600_000), { good: 0, total: 0 });
+});
+class Rejection extends Error { status = 422; }
+test("inbox runner: a permanent business rejection is rethrown and records nothing (deliver and run); onPermanent dead dead-letters at once; onDead hook fires", async () => {
+  const dead: string[] = []; let t = Date.now(); const store = new MemoryInboxRunnerStore();
+  const runner = new InboxRunner(store, { retry: { ...defaultRetry(() => 0.5), maxAttempts: 5 }, now: () => new Date(t), permanent: (e) => e instanceof Rejection, onDead: async (e, i) => { dead.push(`${e.eventId}:${i.permanent}`); } });
+  const bad = async () => { throw new Rejection("422"); };
+  await assert.rejects(runner.deliver(ev("p1"), bad), /422/); assert.equal(await store.find("o1", "c", "p1"), null);
+  await assert.rejects(runner.run(ev("p2"), bad), /422/); assert.equal(await store.find("o1", "c", "p2"), null);
+  assert.equal(await runner.deliver(ev("p3"), bad, { onPermanent: "dead" }), "DEAD_LETTERED"); assert.equal((await store.find("o1", "c", "p3"))?.state, "DEAD");
+  assert.deepEqual(dead, ["p3:true"]);
+  const d = await runner.deliverDetailed(ev("ok"), async () => "res"); assert.deepEqual([d.outcome, d.result, d.attempts], ["APPLIED", "res", 1]);
+  const f = await runner.deliverDetailed(ev("tr"), async () => { throw new Error("db down"); }); assert.equal(f.outcome, "RETRY_SCHEDULED"); assert.ok(f.nextAttemptAt);
+  // replay: a transient row fails permanently on replay -> dead at once
+  store.rows.set("c\u0000r", { orgId: "o1", consumer: "c", eventId: "r", eventType: "X", state: "DEAD", attempts: 5, nextAttemptAt: new Date(), lastError: "x", payload: {} });
+  runner.register("c", async () => { throw new Rejection("gone"); });
+  assert.deepEqual((await runner.replayAndApply("o1", "c", ["r"])).results, [{ eventId: "r", outcome: "DEAD_LETTERED" }]); assert.ok(dead.includes("r:true"));
+});
+test("config runner: registered keys only, validation, lock check, scope check, audit hook, unset", async () => {
+  const keys = [{ key: "a.n", type: "number" as const, default: 5, min: 1, max: 10, note: "" }, { key: "a.s", type: "string" as const, default: "", maxLength: 3, note: "" }, { key: "a.lock", type: "boolean" as const, default: true, locked: true, note: "" }];
+  const rows: Array<StoredEntry & { id: string }> = []; const log: string[] = [];
+  const store = { entries: async (o: string, k?: string) => rows.filter((r) => r.orgId === o && (!k || r.key === k)), upsert: async (e: StoredEntry & { actorId: string }) => { const i = rows.findIndex((r) => r.orgId === e.orgId && r.key === e.key && r.level === e.level && r.scope === e.scope); const row = { ...e, id: `id${rows.length}` }; if (i >= 0) rows[i] = row; else rows.push(row); return { id: row.id, lock: e.lock }; }, remove: async (o: string, k: string, l: string, sc: string) => { const n = rows.length; const keep = rows.filter((r) => !(r.orgId === o && r.key === k && r.level === l && r.scope === sc)); rows.length = 0; rows.push(...keep); return n - keep.length; }, scopeExists: async (_o: string, _l: string, scope: string) => scope !== "ghost" };
+  const cfg = new ConfigRunner(store, keys, async (r) => { log.push(r.action); }); const u = { orgId: "o1", userId: "u1" };
+  const kind = async (p: Promise<unknown>) => { try { await p; return "ok"; } catch (e) { return (e as ConfigError).kind; } };
+  assert.equal((await cfg.resolve("o1", "a.n", {})).value, 5);
+  assert.equal(await kind(cfg.resolve("o1", "nope", {})), "UNKNOWN_KEY");
+  assert.equal(await kind(cfg.set(u, { key: "a.n", level: "org", value: 99 })), "INVALID_VALUE");
+  assert.equal(await kind(cfg.set(u, { key: "a.s", level: "org", value: "toolong" })), "INVALID_VALUE");
+  assert.equal(await kind(cfg.set(u, { key: "a.n", level: "branch", value: 3 })), "BRANCH_REQUIRED");
+  assert.equal(await kind(cfg.set(u, { key: "a.n", level: "branch", branchId: "ghost", value: 3 })), "SCOPE_NOT_FOUND");
+  assert.equal(await kind(cfg.set(u, { key: "a.lock", level: "org", value: false })), "LOCKED");
+  await cfg.set(u, { key: "a.n", level: "org", value: 7 }); await cfg.set(u, { key: "a.n", level: "branch", branchId: "b1", value: 2 });
+  assert.equal((await cfg.resolve("o1", "a.n", { branchId: "b1" })).value, 2); assert.equal((await cfg.resolve("o1", "a.n", {})).value, 7);
+  assert.equal((await cfg.resolve("o2", "a.n", {})).value, 5, "another org sees only the default");
+  assert.deepEqual(await cfg.unset(u, "a.n", "branch", "b1"), { removed: 1 }); assert.deepEqual(await cfg.unset(u, "a.n", "branch", "b1"), { removed: 0 });
+  assert.deepEqual(log, ["config.set", "config.set", "config.unset"]);
 });
