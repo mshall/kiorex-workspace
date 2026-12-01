@@ -180,3 +180,7 @@ kiorly-lab main 38512a3: E50 (api-stats.ts deleted), E46 (inbox runner adapter),
 
 Extracted from `kiorex-platform` `providers/**`: ports and 11 families, runtime, retry, breaker, idempotency, replay, audit sanitiser, webhook verify, never-report-sandbox-as-live guard, `FixtureTransport` and test harness, plus the APNs/FCM/Expo push sender, SigV4 and Amazon geocode helpers (`providers` namespace, 25 engine files). Stores, real transports (fetch with the SSRF guard, TCP, node:http2) and `PushSender` defaults stay in the host. `kiorex-platform` now consumes it through a vendored tarball: the unit specs moved to `platform/test/providers` (64), platform unit 2241 pass (2 pre-existing failures in this checkout: `url-policy`, and `patient-identity-events` caused by the older contracts tarball in the copied node_modules), `provider-adapters.int.spec.ts` 9 pass, `npm run lint` clean. The duplicate detector now also lists the real copies of the same push/SigV4 code in Clinic, Lab and Pharmacy (baselined, to be replaced by the package).
 
+
+## Update 23 (1 Dec 2026): `@kiorex/engines` 0.6.0
+
+`providers.pushSender`: `PushConfig.extraDataKeys` (and `sanitizePushData(d, extra)`, `PushSender.fcmBody(m, {extraDataKeys})`) lets a product add data keys to the push allow-list (still SAFE_VALUE-checked). Requested by Lab (alertKey, relatedType, relatedId, pushId).

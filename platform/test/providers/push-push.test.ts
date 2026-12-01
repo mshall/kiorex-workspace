@@ -42,3 +42,20 @@ describe('push family (FIXTURE_TESTED)', () => {
     expect(await a.send({ ...base, token: 'x#decline' })).toEqual({ accepted: false, invalidToken: true });
   });
 });
+
+import { sanitizePushData } from '../../engines/provider-push-sender.ts';
+describe('push data allow-list extension', () => {
+  it('extra keys pass only when listed and only with a safe value', () => {
+    const d = { alertKey: 'crit_abc123', relatedId: 'x y', pushId: 'p-1', kind: 'k', secret: 'nope' };
+    expect(sanitizePushData(d)).toEqual({ kind: 'k' });
+    expect(sanitizePushData(d, ['alertKey', 'relatedId', 'pushId'])).toEqual({ alertKey: 'crit_abc123', pushId: 'p-1', kind: 'k' });
+  });
+});
+import { PushSender } from '../../engines/provider-push-sender.ts';
+describe('fcmBody with extraDataKeys', () => {
+  it('lets a product key through only when configured', () => {
+    const m = { token: 't', title: 'a', body: 'b', data: { alertKey: 'crit_9', kind: 'k' } };
+    expect((PushSender.fcmBody(m).message as { data: Record<string, string> }).data).toEqual({ kind: 'k' });
+    expect((PushSender.fcmBody(m, { extraDataKeys: ['alertKey'] }).message as { data: Record<string, string> }).data).toEqual({ alertKey: 'crit_9', kind: 'k' });
+  });
+});

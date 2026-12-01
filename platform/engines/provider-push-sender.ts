@@ -10,7 +10,7 @@ import { apnsConfigFromEnv, apnsProblems, ApnsSender, isApnsToken } from "./prov
  */
 export interface PushMessage { token: string; title: string; body: string; data?: Record<string, unknown>; channelId?: string; /** app icon badge (iOS aps.badge, Android notification_count, Expo badge) */ badge?: number; ttlSeconds?: number; collapseId?: string; /** FCM only: validate the request without delivering (connection check) */ validateOnly?: boolean }
 export interface PushOutcome { ok: boolean; providerRef?: string; error?: string; /** token is dead (uninstalled / expired): the caller must revoke it */ invalidToken?: boolean; retryable?: boolean; authFailed?: boolean }
-export interface PushConfig { fcmServiceAccountJson?: string; fcmProjectId?: string; expoAccessToken?: string; androidChannelId?: string; fcmBase?: string; oauthUrl?: string; expoUrl?: string; timeoutMs?: number; apns?: import("./provider-apns.ts").ApnsConfig; http2?: import("./provider-apns.ts").Http2Request; ttlSeconds?: number }
+export interface PushConfig { fcmServiceAccountJson?: string; fcmProjectId?: string; expoAccessToken?: string; androidChannelId?: string; fcmBase?: string; oauthUrl?: string; expoUrl?: string; timeoutMs?: number; apns?: import("./provider-apns.ts").ApnsConfig; http2?: import("./provider-apns.ts").Http2Request; ttlSeconds?: number; /** Product-specific data keys allowed through the sanitiser in addition to PUSH_DATA_KEYS (e.g. Lab: alertKey, relatedType, relatedId, pushId). */ extraDataKeys?: readonly string[] }
 
 /**
  * Push data is an allow-list of IDS and a deep link, never health content: the title and body are PHI-scanned upstream (notification layer), the data keys here are closed.
@@ -18,9 +18,10 @@ export interface PushConfig { fcmServiceAccountJson?: string; fcmProjectId?: str
  */
 export const PUSH_DATA_KEYS = ['deepLink', 'templateId', 'kind', 'template', 'bookingId', 'appointmentId', 'orderId', 'pharmacyOrderId', 'labBookingId', 'sessionId', 'resultId', 'recordId', 'campaignId'] as const;
 const SAFE_VALUE = /^[A-Za-z0-9_:/.#?=&%@+-]{1,256}$/;
-export function sanitizePushData(d: Record<string, unknown> | undefined): Record<string, string> {
+/** `extra`: per-product additions to the allow-list (PushConfig.extraDataKeys); values still must pass SAFE_VALUE, so no free text ever travels. */
+export function sanitizePushData(d: Record<string, unknown> | undefined, extra: readonly string[] = []): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const k of PUSH_DATA_KEYS) { const v = d?.[k]; if (typeof v === 'string' && SAFE_VALUE.test(v)) out[k] = v; }
+  for (const k of [...PUSH_DATA_KEYS, ...extra]) { const v = d?.[k]; if (typeof v === 'string' && SAFE_VALUE.test(v)) out[k] = v; }
   return out;
 }
 const DEEP_PATH = /^(appointment|invite|r|q|pharmacy\/order|lab\/booking|results|telemedicine|visit|vault|orders)(\/[A-Za-z0-9_-]{1,64})?$/;
@@ -99,8 +100,8 @@ export class PushSender {
   }
 
   /** The exact FCM v1 request body. No `topic`, no `condition`: delivery is always to ONE device token (no segment or health-based targeting, ever). */
-  static fcmBody(m: PushMessage, defaults: { androidChannelId?: string; ttlSeconds?: number } = {}): { message: Record<string, unknown>; validate_only?: boolean } {
-    const data = sanitizePushData(m.data); const ttl = m.ttlSeconds ?? defaults.ttlSeconds ?? 86_400;
+  static fcmBody(m: PushMessage, defaults: { androidChannelId?: string; ttlSeconds?: number; extraDataKeys?: readonly string[] } = {}): { message: Record<string, unknown>; validate_only?: boolean } {
+    const data = sanitizePushData(m.data, defaults.extraDataKeys); const ttl = m.ttlSeconds ?? defaults.ttlSeconds ?? 86_400;
     const message = {
       token: m.token, notification: { title: m.title, body: m.body }, data: { ...stringify(data) },
       android: { priority: 'HIGH', ttl: `${ttl}s`, ...(m.collapseId ? { collapse_key: m.collapseId.slice(0, 64) } : {}), notification: { channel_id: m.channelId ?? defaults.androidChannelId ?? 'default', ...(typeof m.badge === 'number' ? { notification_count: Math.max(0, Math.floor(m.badge)) } : {}) } },
@@ -116,7 +117,7 @@ export class PushSender {
     let token: string;
     try { token = await this.fcmAccessToken(sa); } catch (e) { return { ok: false, error: (e as Error).message.slice(0, 60) }; }
     const project = this.cfg.fcmProjectId || sa.project_id;
-    const body = PushSender.fcmBody(m, { androidChannelId: this.cfg.androidChannelId, ttlSeconds: this.cfg.ttlSeconds });
+    const body = PushSender.fcmBody(m, { androidChannelId: this.cfg.androidChannelId, ttlSeconds: this.cfg.ttlSeconds, extraDataKeys: this.cfg.extraDataKeys });
     const r = await this.http(`${this.cfg.fcmBase ?? 'https://fcm.googleapis.com'}/v1/projects/${encodeURIComponent(project)}/messages:send`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(body) });
     if (r.status === 200 && typeof r.json?.name === 'string') return { ok: true, providerRef: r.json.name };
     if (r.status === 401) this.accessToken = undefined;
@@ -127,7 +128,7 @@ export class PushSender {
 
   async sendExpo(m: PushMessage): Promise<PushOutcome> {
     if (isSilent(m)) return { ok: false, error: 'PUSH_SILENT_REFUSED' };
-    const r = await this.http(this.cfg.expoUrl ?? 'https://exp.host/--/api/v2/push/send', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json', ...(this.cfg.expoAccessToken ? { authorization: `Bearer ${this.cfg.expoAccessToken}` } : {}) }, body: JSON.stringify([{ to: m.token, title: m.title, body: m.body, data: sanitizePushData(m.data), sound: 'default', priority: 'high', ttl: m.ttlSeconds ?? this.cfg.ttlSeconds ?? 86_400, ...(typeof m.badge === 'number' ? { badge: Math.max(0, Math.floor(m.badge)) } : {}), channelId: m.channelId ?? this.cfg.androidChannelId ?? 'default' }]) });
+    const r = await this.http(this.cfg.expoUrl ?? 'https://exp.host/--/api/v2/push/send', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json', ...(this.cfg.expoAccessToken ? { authorization: `Bearer ${this.cfg.expoAccessToken}` } : {}) }, body: JSON.stringify([{ to: m.token, title: m.title, body: m.body, data: sanitizePushData(m.data, this.cfg.extraDataKeys), sound: 'default', priority: 'high', ttl: m.ttlSeconds ?? this.cfg.ttlSeconds ?? 86_400, ...(typeof m.badge === 'number' ? { badge: Math.max(0, Math.floor(m.badge)) } : {}), channelId: m.channelId ?? this.cfg.androidChannelId ?? 'default' }]) });
     const t = r.json?.data?.[0];
     if (r.status === 200 && t?.status === 'ok') return { ok: true, providerRef: String(t.id ?? 'expo') };
     const err = String(t?.details?.error ?? r.json?.errors?.[0]?.code ?? r.status);
@@ -155,7 +156,7 @@ export class PushSender {
     if (!this.cfg.apns || apnsProblems(this.cfg.apns).length) return { ok: false, error: 'PUSH_APNS_NOT_CONFIGURED', authFailed: true }; // never mistaken for a dead token: the token stays
     if (!this.cfg.http2) return { ok: false, error: 'PUSH_HTTP2_NOT_INJECTED', authFailed: true }; // the host injects the HTTP/2 client (node:http2 is I/O)
     this.apns ??= new ApnsSender(this.cfg.apns, this.cfg.http2, this.now);
-    return this.apns.send({ token: m.token, title: m.title, body: m.body, data: sanitizePushData(m.data), badge: m.badge, ttlSeconds: m.ttlSeconds ?? this.cfg.ttlSeconds, collapseId: m.collapseId });
+    return this.apns.send({ token: m.token, title: m.title, body: m.body, data: sanitizePushData(m.data, this.cfg.extraDataKeys), badge: m.badge, ttlSeconds: m.ttlSeconds ?? this.cfg.ttlSeconds, collapseId: m.collapseId });
   }
 
   /** Routing by token shape: Expo token -> Expo; 64+ hex characters (a native iOS device token) -> APNs; anything else -> FCM. */
