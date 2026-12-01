@@ -189,3 +189,6 @@ Extracted from `kiorex-platform` `providers/**`: ports and 11 families, runtime,
 
 kiorly-radiology `main` `bbbb6bd`: `@kiorex/engines` 0.5.0 vendored, new `packages/provider-host`, PACS study query (Radiology), upload malware scan (both, fail closed), insurance eligibility and claims (both), push for critical findings (Radiology), all behind launch-locked flags OFF and FIXTURE_TESTED only. Simulated answers never act as real (no payment, claim or delivery is moved by one). Radiology API 190 tests (168 pass, 22 skipped), Dental API 109 (108 pass, 1 skipped), all old suites unchanged with flags off. Nothing deployed (no deploy path). Needs real-provider input: PACS vendor and credentials, scanner service and socket transport, insurer specifications, push credentials. Detail and contract requests: plan file.
 
+
+## Update 24 (1 Dec 2026): Lab provider ports (E32, E45, E47, E38) on engines 0.6.0, pushed
+kiorly-lab main aebf483: four wirings behind OFF switches, fixture only, 9 e2e; push, SigV4 and HMAC copies replaced by the engine; Lab duplicates baseline empty. npm ci and Docker build checked from a clean clone. 461 unit, 474 e2e. A real defect of my own was caught by the full run (schema test: new table lacked orgId) and fixed before the push. Details and real-provider inputs in ENGINE_INTEGRATION_PLAN.md.
