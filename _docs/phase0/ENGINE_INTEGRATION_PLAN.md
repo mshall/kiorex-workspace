@@ -185,11 +185,15 @@ Run on a private throwaway Postgres (Docker, port 55488); `npx tsc --noEmit` cle
 | E27 | Built, policy OFF, **partial** | `po-approval.e2e.test.ts` (5): tiers by PO total from the engine `procurement.requiredApprovals` (default 1/2/3 approvers at 5,000 / 50,000 EGP), `makerChecker` keeps the creator out, send blocked until satisfied, one approval per person, org-scoped. Additive tables `PoApprovalPolicy`, `PurchaseOrderApproval`; permission `po.approve` (finance, owner, director); routes under `/inventory` | no UI; kx-test; Lab central-procurement requests carry no money value, so tiers apply at the PO, not the request |
 | E22 | Done by the first Lab session (`46d2da6`); my duplicate dropped | | |
 
-**Blocked on a contract change (not done; written here because `platform/engines` is not mine to edit):**
-- **E50**: Lab `ApiStats.latencyCounts(match, thresholdMs, windowMin, now)` (good/total of retained latency samples, used by the per-route-class latency SLO in `slo-state.service.ts`) is not in `requestStats.ApiStats`. Add it to the engine, then Lab can delete `modules/observability/api-stats.ts` and use the engine class (all other Lab methods exist in the engine). Until then `api-stats.ts` stays and the duplicate detector baseline keeps it.
-- **E46**: `inboxRunner.InboxRunner.deliver` has no `passThrough`: Lab must rethrow a business rejection (HTTP 4xx from the handler) unchanged to the sender and record nothing, and an operator replay must dead-letter a permanent rejection immediately. The engine records every handler error as a failed attempt. Also `InboxStore.find(consumer, eventId)` has no `orgId` (Lab's unique key is org, consumer, event); an adapter bound to one org per runner works but the port should take the org. Add `deliver(..., { passThrough })`, `replayAndApply` with the same rule, and `find(orgId, consumer, eventId)`; then Lab's `src/inbound/inbound-inbox.service.ts` becomes an adapter.
-- **E07**: Pharmacy and Lab would each carry an identical ~100-line config service (registered keys, validate, set, unset, lock check, audit) around `configResolver`, and nothing reads it yet. Ask the engine owner for a `ConfigStore` port runner (`resolve`, `set` with lock check, `unset`) in `@kiorex/engines`; Lab then adds only the table and the key list. Not built in Lab until then. Needs the settings migration plan from the plan table.
-- **E06 (blocked on a contract, requested from eng-shared)**: `@kiorex/engines` has no flag-evaluation module; Lab's `FeatureFlagsService.evaluate` (global AND market AND org AND dependencies, launch-locked defaults OFF, missing snapshot falls back to code defaults, safety-control keys never flags) is the copy that three products carry. Proposed pure API `flagGate.evaluate(snapshot, definitions, key, { orgId, market })`; snapshot fetch, `FlagSnapshotCache` and the `@RequiresFlag` guard stay in the product. Lab's `feature-flags.node.test.ts` becomes the parity test once it exists. Nothing to adapt until then.
+**Contract requests answered; Lab adopted `@kiorex/engines` 0.3.0 and 0.4.0 (vendor tarball 0.4.0, lockfile updated):**
+
+| ID | Lab status | Evidence | Open for done |
+|---|---|---|---|
+| E50 | On the shared `requestStats`, **partial** | `modules/observability/api-stats.ts` deleted, only `process-stats.ts` (the instance) stays; `requestStats.ApiStats.latencyCounts` is the engine's; observability unit and e2e (14) green; duplicate detector: Lab duplicates baseline emptied | alert delivery, OpenTelemetry (stack decision); kx-test |
+| E46 | On the shared `inboxRunner`, **partial**, flag OFF | `src/inbound/inbound-inbox.service.ts` is `PrismaInboxStore` + the permanent-answer rule (HTTP below 500 rethrown, nothing recorded) + dead-letter audit hook; claim, backoff, dead letter and replay logic deleted; `inbox.e2e.test.ts` (6) and electronic-order e2e green unchanged apart from the backoff import | Clinic and Radiology; no replay screen; kx-test |
+| E07 | Built on `configStore.ConfigRunner`, **partial**, nothing reads it | additive `ConfigEntry`; `/config` (keys, resolve, set, unset; `settings.manage` to write); four registered keys, one locked (medical validation); `config-layers.e2e.test.ts` (4): precedence, locks, typed and bounded values, isolation, audit | a feature must opt in by key; settings migration plan |
+| E06 | On the shared `flagGate`, **partial** | `FeatureFlagsService.evaluate` and `evaluateEntitlement` call the engine; snapshot types and the safety-control error are the engine's; the existing `feature-flags.node.test.ts` (parity) and `flags-off.e2e.test.ts` green | other products; shared guard |
+
 - **E10 (waits on clinical review of merge rules, by design)**: adopting the patient-identity engine means choosing merge and unmerge rules for patients, which the plan marks as needing clinical review first. Not built.
 - **E32 extensions**: platform settlement and bank feed sit behind the funds-flow counsel gate. Lab's own reconciliation is already built (earlier commit). Not built.
 
@@ -248,3 +252,20 @@ Pharmacy is on `@kiorex/engines` 0.2.0 (`6afd66f`): audit chain, inbox runner, s
 | E28 | Fulfilment/delivery SLA timer contract | Kiorex order SLA fields |
 | E07 | `configStore.ConfigRunner` exists in 0.3.0: Pharmacy's `config.service.ts` should become its `ConfigStore` adapter once Pharmacy vendors 0.3.0 | Pending the 0.3.0 vendoring by eng-shared |
 
+
+## Provider adapter evidence (1 Dec 2026, kiorex-platform `prov/adapters`)
+
+Full write-up, config keys, flags and the exact outside inputs: `PROVIDER_ADAPTERS.md`. Status for every row is **BUILT, FIXTURE_TESTED, flags OFF, never verified against a real provider**; no engine calls a port yet.
+
+| Engine | Built behind a port | Tests (this session) | Still needs from outside |
+|---|---|---|---|
+| E30 Pay | Paymob, Fawry, card, InstaPay, Stripe test mode, Kiorex Pay already in `src/pay` (not rebuilt); now visible on the provider ops page as a bridged channel | 292 existing unit tests across pay, messaging, channel-config, common/providers pass | vendor contracts and sandbox payments (FD-04), funds-flow counsel gate |
+| E38 / E39 | SMS, email, WhatsApp already in `src/messaging`; push (FCM v1, Expo, APNs) built now over the shared runtime | push 4 | vendor accounts, templates, sender ids, Apple and Firebase credentials |
+| E16 (support) | e-signature: DocuSign v2.1, CSC API v2, fixture; results always `legalValidity: NOT_ASSESSED` | esign 4 | counsel decision per document class; a licensed trust service provider. eRx unchanged: OFF, never described as integrated |
+| E01 / E10 | Egyptian NID structure check plus contract-defined partner adapter with signed webhook; OTP via Twilio Verify and a Kiorex-generated hashed-code adapter | identity 8 | NID partner contract, sandbox, allow-list, counsel lawful basis; Verify service or live SMS channel |
+| E09 | KYC (Onfido-style) and licence registry (contract-defined); recommendations only, ops decides | kyc 4 | KYC vendor account; registry agreement |
+| E34 | insurance eligibility and claims on FHIR R4 | insurance 5 | each insurer's specification, contract, sandbox |
+| E45 | PACS (DICOMweb QIDO/STOW, Orthanc), lab analysers (HL7 v2 MLLP, ASTM) | pacs 5, lab 5 | real PACS on a private link; analyser vendor specifications; MLLP/ASTM listener process |
+| E47 | malware scanning (clamd INSTREAM, VirusTotal hash lookup), fail closed | malware 4 | clamd service; upload path not yet calling the port |
+| E32 | bank feeds (Berlin Group XS2A, camt.053 and MT940 files) | bank 6 | bank onboarding or file delivery; SFTP client; counsel gate for settlement |
+| shared | runtime (retry, breaker, idempotency, audit, provenance, webhook signatures), config extension, ops API, 6 additive tables | core and config 18; integration 9 (real app and Postgres) | nothing |

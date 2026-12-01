@@ -47,14 +47,7 @@
    "apps/api/src/modules/storefront/storefront.service.ts: storefront -> compliance/policy.rules (not a public surface of compliance)",
    "apps/api/src/modules/storefront/storefront.service.ts: storefront -> compliance/policy.rules (not a public surface of compliance)"
   ],
-  "duplicates": [
-   "apps/api/src/modules/observability/api-stats.ts: (anonymous) repeats engine request-stats.(anonymous) (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/modules/observability/api-stats.ts: latencyCounts repeats engine request-stats.latencyCounts (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/modules/observability/api-stats.ts: pct repeats engine request-stats.pct (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/modules/observability/api-stats.ts: record repeats engine request-stats.record (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/modules/observability/api-stats.ts: routeClass repeats engine request-stats.routeClass (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/modules/observability/api-stats.ts: summary repeats engine request-stats.summary (same tokens); import it from \"@kiorex/engines\" instead"
-  ]
+  "duplicates": []
  },
  "clinics-management": {
   "engineImports": [],
