@@ -2,9 +2,9 @@
 
 **How to read this.** A score is a 0-100 maturity estimate for the engine as it exists today, not a go-live decision. Only engines with an executed test or measurement in this programme are labelled TESTED; every other score is the wave-0 assessor ESTIMATE, carried over unchanged because no new evidence exists. Nothing here was verified in a real environment, so no engine is marked complete.
 
-Engines: 50. TESTED: 21 (E02, E03, E05, E07, E19, E20, E21, E22, E27, E30, E31, E32, E34, E37, E38, E40, E42, E43, E46, E47, E50). ESTIMATE only: 29. Mean score, all engines: 69.5. Mean, TESTED engines: 65.3.
+Engines: 50. TESTED: 21 (E02, E03, E05, E07, E19, E20, E21, E22, E27, E30, E31, E32, E34, E37, E38, E40, E42, E43, E46, E47, E50). ESTIMATE only: 29. Mean score, all engines: 69.7. Mean, TESTED engines: 65.7.
 
-Rules used: (1) a score moves only with an executed test or measurement: up to 4 points for a hardening or measurement; up to 6 for a reference engine that is built and tested but not yet adopted by any product; 15 for an engine that did not exist at all (E43); (2) a gap that is a legal, regulator, vendor or real-environment item caps the score, code cannot offset it; (3) duplicated code (G-01..G-08) is not consolidated, so duplicated engines keep their wave-0 score.
+Rules used: (1) a score moves only with an executed test or measurement: up to 4 points for a hardening or measurement; up to 6 for a reference engine that is built and tested but not yet adopted by any product, and up to 10 once a product adopts part of it with its own tests (E27, E50); 15 for an engine that did not exist at all (E43); (2) a gap that is a legal, regulator, vendor or real-environment item caps the score, code cannot offset it; (3) duplicated code (G-01..G-08) is not consolidated, so duplicated engines keep their wave-0 score.
 
 | ID | Engine | Status | Wave-0 | Final | Delta | Evidence level | Evidence | Main gap |
 |---|---|---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@ Rules used: (1) a score moves only with an executed test or measurement: up to 4
 | E24 | Pricing | EXISTING_ENHANCEMENT_REQUIRED | 72 | 72 | 0 | ESTIMATE | none added for this engine | Plan prices with second approver (s23); country/branch price lists per product. |
 | E25 | Commerce Order | EXISTING_MATURE | 78 | 78 | 0 | ESTIMATE | none added for this engine | Marketplace orders, refunds, cancel e2e 04,05,07. |
 | E26 | Inventory | EXISTING_DUPLICATED | 70 | 70 | 0 | ESTIMATE | none added for this engine | Two implementations (A-P1-3); not consolidated by design now. |
-| E27 | Procurement | EXISTING_PARTIAL | 55 | 61 | +6 | TESTED this programme | platform/engines/procurement.ts: tiered approvals, separation of duties, three-way match (tested) | Per-product; B2B extension points only. |
+| E27 | Procurement | EXISTING_PARTIAL | 55 | 65 | +10 | TESTED this programme | platform/engines/procurement.ts reference (tested) + ADOPTED in Pharmacy as read-only GET purchase-orders/:id/match (4 unit tests, Pharmacy 372/372); approval tiers not y | Per-product; B2B extension points only. |
 | E28 | Fulfillment | EXISTING_ENHANCEMENT_REQUIRED | 70 | 70 | 0 | ESTIMATE | none added for this engine | Delivery, home collection, field safety. |
 | E29 | Billing and Invoicing | EXISTING_DUPLICATED | 72 | 72 | 0 | ESTIMATE | none added for this engine | Per-product invoices; export-only (ADR-011); Egypt e-invoice not asserted (no-tax-authority tests). |
 | E30 | Kiorly Pay | EXISTING_ENHANCEMENT_REQUIRED | 74 | 74 | 0 | TESTED this programme | MockPayment adapter tests (idempotent replay, decline, org scope); no real provider ever called | Orchestration, webhooks, breaker, reconcile exist; Paymob/Fawry adapters in 4 repos (G-01); no real provider live (FD-04); never simulate success. |
@@ -57,7 +57,7 @@ Rules used: (1) a score moves only with an executed test or measurement: up to 4
 | E47 | Document and Media | EXISTING_ENHANCEMENT_REQUIRED | 66 | 66 | 0 | TESTED this programme | AES-GCM auth-tag length fixed in 6 places with regression test (tamper detection); malware scanning still unverified | Malware scanning not verified. |
 | E48 | Audit and Compliance | EXISTING_ENHANCEMENT_REQUIRED | 72 | 72 | 0 | ESTIMATE | none added for this engine | Hash-chain/tamper terms in 4-6 files per product; audit copied 3 times. |
 | E49 | Reporting and Analytics | EXISTING_ENHANCEMENT_REQUIRED | 72 | 72 | 0 | ESTIMATE | none added for this engine | Per-product. |
-| E50 | Observability | EXISTING_PARTIAL | 58 | 64 | +6 | TESTED this programme | platform/engines/slo.ts: SLOs and multi-window burn-rate alerting (tested); no OpenTelemetry/SLO stack deployed | Lab SLI definitions (ADR-085); OTel/SLO stack not workspace-wide. |
+| E50 | Observability | EXISTING_PARTIAL | 58 | 68 | +10 | TESTED this programme | platform/engines/slo.ts reference (tested) + ADOPTED in Lab as GET ops/slo from process-local stats (2 tests, Lab 438/438); fleet availability and OpenTelemetry stack sti | Lab SLI definitions (ADR-085); OTel/SLO stack not workspace-wide. |
 | V01 | Clinic | EXISTING_MATURE | 85 | 85 | 0 | ESTIMATE | Pharmacy 366/366, Lab API 434/434, gateway 174/174 unit suites (V02, V03); others not run |  |
 | V02 | Pharmacy | EXISTING_MATURE | 78 | 78 | 0 | ESTIMATE | Pharmacy 366/366, Lab API 434/434, gateway 174/174 unit suites (V02, V03); others not run |  |
 | V03 | Laboratory | EXISTING_MATURE | 82 | 82 | 0 | ESTIMATE | Pharmacy 366/366, Lab API 434/434, gateway 174/174 unit suites (V02, V03); others not run |  |

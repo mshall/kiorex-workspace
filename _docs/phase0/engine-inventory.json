@@ -442,10 +442,10 @@
         "kiorly-lab modules/central-procurement"
       ],
       "note": "Per-product; B2B extension points only.",
-      "finalScore": 61,
+      "finalScore": 65,
       "evidenceLevel": "TESTED this programme (local, synthetic data)",
-      "testEvidence": "platform/engines/procurement.ts: tiered approvals, separation of duties, three-way match (tested)",
-      "scoreDelta": "+6"
+      "testEvidence": "platform/engines/procurement.ts reference (tested) + ADOPTED in Pharmacy as read-only GET purchase-orders/:id/match (4 unit tests, Pharmacy 372/372); approval tiers not yet adopted; not deployed",
+      "scoreDelta": "+10"
     },
     {
       "id": "E28",
@@ -810,10 +810,10 @@
         "_docs/lab/LAB_ARCHITECTURE"
       ],
       "note": "Lab SLI definitions (ADR-085); OTel/SLO stack not workspace-wide.",
-      "finalScore": 64,
+      "finalScore": 68,
       "evidenceLevel": "TESTED this programme (local, synthetic data)",
-      "testEvidence": "platform/engines/slo.ts: SLOs and multi-window burn-rate alerting (tested); no OpenTelemetry/SLO stack deployed",
-      "scoreDelta": "+6"
+      "testEvidence": "platform/engines/slo.ts reference (tested) + ADOPTED in Lab as GET ops/slo from process-local stats (2 tests, Lab 438/438); fleet availability and OpenTelemetry stack still missing; not deployed",
+      "scoreDelta": "+10"
     },
     {
       "id": "V01",
