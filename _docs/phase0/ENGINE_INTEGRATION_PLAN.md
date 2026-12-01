@@ -69,3 +69,20 @@ Tiers: **P0** launch-critical (15 engines), **P1** pilot hardening (25), **P2** 
 ## Honest scope
 
 Roughly 60 sessions of engineering (estimate) plus the outside items. The outside items (vendors, counsel, regulators, infrastructure) set the launch date, not the code. Nothing in this plan changes the verdict until Gate F (real-environment restore, load, failover) and Gate G (counsel, regulator, clinical) are closed.
+
+## Pharmacy adoption evidence (1 Dec 2026, pharmacy `main`, local only)
+
+Seven P0 engines were worked in Kiorly Pharmacy, one commit each, with the Pharmacy unit suite at 399 and the full e2e suite at 378, `tsc` clean, on a throwaway Postgres. **Against the definition of done, none is complete**: nothing is deployed to kx-test or verified signed in, and the other products and scores are untouched. Status per engine:
+
+| ID | Pharmacy status | Evidence | Still open for done |
+|---|---|---|---|
+| E03 | Suite done, **partial** (Pharmacy only) | `tenant-isolation-sweep.e2e.test.ts`: every OpenAPI route called by a second tenant, ids and markers of the first never appear, no row changes, machine API included; two 500s found and fixed | Lab and Clinic suites; quotas and offboarding job; kx-test run |
+| E31 | Suite done, **partial** (Pharmacy only) | `ledger-invariants.e2e.test.ts`, 11 tests incl. fast-check; concurrent void and return race found and fixed | Lab and Clinic ledgers; kx-test run |
+| E22 | Built, flag-equivalent OFF, **partial** | per-org policy, `ClinicalRuleVersion`, `safety.rule.approve`; 3 e2e + 6 unit (engine parity) | Scope is tenant rules only (built-in and global are product-governed); an existing tenant's rules stop firing when the policy is switched on until versions are approved, so switch on only with named approvers; no UI; clinical sign-off |
+| E46 | Built for Kiorex order intake, **partial** | `inbound-inbox.e2e.test.ts` (3), existing inbox tests (4, need `INBOX_TEST_DATABASE_URL`); `/ops/inbox`, replay with `inbox.replay` and audit | Clinic, Lab, Radiology; eRx lifecycle left as is (unique indexes already dedupe); no replay screen; no background retry worker (retry is the sender's re-delivery) |
+| E48 | Built, **partial** | `AuditChainCheckpoint`, seal and verify, 5 unit + 5 e2e incl. tamper cases | Scheduled seal; verifier in Clinic, Lab, Radiology; a transaction older than the margin could still false-alarm |
+| E50 | Built, **partial** | `GET /ops/slo`, stats middleware, 2 e2e + unit | Alert delivery, one rule set, OpenTelemetry (stack decision); other products |
+| E02 | Parity tests done, **partial** | `policy-parity.node.test.ts` (7), `route-policy-coverage.e2e.test.ts`; 41 signed-in-only routes pinned | The policy engine is not the decision point (live RBAC kept); Lab parity; service-level checks of the 41 not re-audited |
+
+New permissions in the platform registry snapshot: `pharmacy.safety.rule.approve`, `pharmacy.inbox.replay`, `pharmacy.audit.verify`. New launch-locked flag: `pharmacy.inbound_inbox`. Contract changes needed in `platform/engines`: none found.
+

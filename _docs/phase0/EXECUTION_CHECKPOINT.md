@@ -115,3 +115,8 @@ Done: `GATE_F_LOCAL_RESULTS.md` (three tiers, restore identical, 0 duplicate pos
 ## Update 15 (1 Dec 2026): engine integration plan
 
 `ENGINE_INTEGRATION_PLAN.md` lists, for every engine, its tier (P0 launch-critical, P1 pilot hardening, P2 scale), the next integration step and what is needed besides code. It exists because finishing and integrating all 50 engines cannot be done in one session and some depend on vendors, counsel and regulators. Founder confirmed on 1 Dec 2026 that "50 agents" means the 50 capability engines, not AI agents.
+
+## Update 16 (1 Dec 2026): seven P0 engines worked in Pharmacy
+
+Pharmacy `main` (commits after `edb52c8`): E03 isolation sweep over all ~370 routes, E31 money-path invariants, E22 rule approval (per-org policy, OFF), E46 inbox for Kiorex orders (launch-locked flag, OFF) with audited replay, E48 audit hash-chain seal and verify, E50 `GET /ops/slo`, E02 parity tests. Pharmacy unit 399, e2e 378, `tsc` clean, all on a throwaway Postgres (never :5433, never a live DB). Real defects found by the new suites and fixed: concurrent void and return of one sale double-restocked and double-refunded; two routes answered 500 on malformed input. Additive migrations: `safety_rule_approval`, `audit_chain_checkpoint`. Registry snapshot gained three Pharmacy permissions (the Lab session's own permissions were deliberately left out of that commit). **Not done:** nothing deployed or verified on kx-test, other products untouched, no scores re-issued. Per-engine detail in the evidence section of `ENGINE_INTEGRATION_PLAN.md`.
+
