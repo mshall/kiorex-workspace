@@ -256,6 +256,8 @@
       "lab.catalogue.write",
       "lab.collection.manage",
       "lab.collection.perform",
+      "lab.consent.manage",
+      "lab.consent.read",
       "lab.critical.ack",
       "lab.critical.configure",
       "lab.critical.read",
