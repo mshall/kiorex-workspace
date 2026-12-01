@@ -442,10 +442,10 @@
         "kiorly-lab modules/central-procurement"
       ],
       "note": "Per-product; B2B extension points only.",
-      "finalScore": 65,
+      "finalScore": 69,
       "evidenceLevel": "TESTED this programme (local, synthetic data)",
-      "testEvidence": "platform/engines/procurement.ts reference (tested) + ADOPTED in Pharmacy as read-only GET purchase-orders/:id/match (4 unit tests, Pharmacy 372/372); approval tiers not yet adopted; not deployed",
-      "scoreDelta": "+10"
+      "testEvidence": "platform/engines/procurement.ts reference (tested) ADOPTED in Pharmacy: three-way match plus PO approval tiers (off by default, new tables, send gate, edit voids approvals); logic from shared @kiorex/engines; Pharmacy unit 376 and e2e 346+3 pass; not deployed",
+      "scoreDelta": "+14"
     },
     {
       "id": "E28",
@@ -523,10 +523,10 @@
         "kiorex-platform/apps/api/src/pay/pay-reconcile.service.ts"
       ],
       "note": "Reconcile service exists; bank-statement matching and maker-checker settlement need counsel gate (funds-flow decision 26 Nov).",
-      "finalScore": 70,
+      "finalScore": 74,
       "evidenceLevel": "TESTED this programme (local, synthetic data)",
-      "testEvidence": "platform/engines/reconcile.ts: exact/reference/tolerance matching; a test found and fixed one-sided ambiguity; maker-checker release (tested)",
-      "scoreDelta": "+6"
+      "testEvidence": "platform/engines/reconcile.ts reference (tested) ADOPTED in Lab as bank reconciliation: CSV import, auto and manual match, exceptions, maker-checker close, audited; matching from shared @kiorex/engines; Lab unit 441 and e2e 387 pass; still no bank feed, no settlement execution, not deployed",
+      "scoreDelta": "+10"
     },
     {
       "id": "E33",
