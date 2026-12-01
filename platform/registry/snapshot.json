@@ -163,6 +163,7 @@
       "pharmacy.expense.write",
       "pharmacy.finance.read",
       "pharmacy.forecast.read",
+      "pharmacy.inbox.replay",
       "pharmacy.inventory.adjust",
       "pharmacy.inventory.count",
       "pharmacy.inventory.count.approve",
