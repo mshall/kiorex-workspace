@@ -285,6 +285,7 @@
       "lab.patients.read",
       "lab.patients.write",
       "lab.po.approve",
+      "lab.price.approve",
       "lab.procurement.approve",
       "lab.qc.clear_block",
       "lab.qc.read",

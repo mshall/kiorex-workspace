@@ -161,3 +161,6 @@ kiorly-radiology `main` `ce086d5` (pushed, `[skip ci]`, nothing deployed; Radiol
 
 `requestStats.ApiStats.latencyCounts`; `inboxRunner` now keys `find(orgId, consumer, eventId)`, `applyOnce` returns `{status, result}`, `deliver`/`run` take `permanent` (rethrow unchanged, record nothing) with `onPermanent: "dead"` for replay and an `onDead` hook, plus `deliverDetailed`; new engine `configStore` (`ConfigRunner` over a `ConfigStore` port, `ConfigError` kinds). Port changes are breaking for 0.2.0 adapters (Pharmacy updated). Tests in `platform/test/shared-runtime-engines.test.ts` (12).
 
+
+## Update 22 (1 Dec 2026): Lab, E44, E24, E49 built; E06, E10, E32 reasons written
+Lab branch `p0-lab-engines2`: E44 state-machine suite (unit properties plus out-of-order refusals through the routes), E24 price-list approval (policy OFF, makerChecker, additive tables, `price.approve`), E49 reporting integrity (found and fixed: a lab-restricted user could widen any report to another lab with `?labId=`). E06 blocked on a flag-gate engine (requested from eng-shared, API proposed); E10 waits on clinical review of merge rules; E32 extensions behind the counsel gate. Throwaway DB variables set in every run.
