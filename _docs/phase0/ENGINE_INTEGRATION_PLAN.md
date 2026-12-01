@@ -119,3 +119,39 @@ Seven P0 engines worked in the Clinic, one commit each, all additive and OFF by 
 | E50 | Built, flag OFF, **partial** | `GET /platform/observability/slo` (+`/metrics`), stats middleware, per-class burn-rate via shared `@kiorex/engines` 0.1.1 (vendored tarball and lockfile), `SLO_STATS_ENABLED`; 9 unit tests; live server smoke with the flag on | Alert delivery (logged as `SloBurn` only); process-local, cleared on restart; targets unvalidated by load; OpenTelemetry; kx-test |
 
 New env flags (Clinic, all unset = identical behaviour): `INBOUND_DLQ_ENABLED`, `AUDIT_INTEGRITY_ENABLED`, `SLO_STATS_ENABLED`. Details: Clinic `Docs/PHASE0_ENGINES.md`. Contract changes needed in `platform/engines`: none.
+
+## Clinic adoption evidence, session "quizzical-pike" (1 Dec 2026, local only, nothing pushed or deployed)
+
+Clinic branch `claude/quizzical-pike-0049cf` (based on `main` 233e720a, prepared for `main`, **not pushed**) and the same six commits cherry-picked onto local `kiorex` (**not pushed**). All commits carry `[skip ci]`. Companion work by session p0-clinic (E03, E31, E46, E48, E19, E02, E50) is separate and not repeated here. Verified on a throwaway Postgres 17 (port 55491, removed afterwards), never :5433 and never a live DB. `npx tsc --noEmit` clean; full Clinic unit suite 1826 pass, 0 fail (after the fitness-gate fix); the new Postgres suites 31 pass.
+
+| ID | Status | What exists | Evidence | Still open for done |
+|---|---|---|---|---|
+| E21 | **Built, partial** | Tables `CarePathway`, `CarePathwayInstance` (additive), service and `/care-pathways/*` routes, engine contract copied byte for byte (`pathway.engine.ts`, SHA pinned and compared with the platform file) | 9 tests (5 unit, 4 Postgres): guards, version pinning, tenant isolation, flag OFF = 404 and no rows | `CARE_PATHWAY_ENABLED` OFF; no UI; no clinical pathway content (content owners); not on kx-test; a copy of the contract, not the shared package |
+| E12 | **Built, partial** | Read-only `GET /fhir/r4/patients/:id/bundle` (Patient, AllergyIntolerance, Encounter, Condition, MedicationRequest), `FHIR_EXPORT_ENABLED` OFF | 7 unit + 4 Postgres: finalized encounters only, no national id, role gate, registry scope, 404 across tenants, audited | Not run through the official HL7 validator; no SNOMED/RxNorm (E20 licences); no search, no write; not on kx-test |
+| E24 | **Parity done, partial** | `e24-price-approval-parity.integration.test.ts`, live code untouched | 6 Postgres tests. No E24 contract exists in `platform/engines`, so the reference is the Clinic's own maker-checker rule. **Divergences pinned:** the Clinic web platform path and clinic service prices publish with no approval record | Decision whether to extend maker-checker to those two paths |
+| E44 | **Suite done, partial** | `e44-state-machines.node.test.ts` over subscription and operation machines (every pair, full subscription matrix pinned) | 12 tests | Other Clinic status flows (appointment, clinical order, invoice) are not machine-checked |
+| E49 | **Integrity suite done, partial** | `e49-reporting-integrity.integration.test.ts` | 5 Postgres tests. **Finding G1 (real, not fixed):** a branch manager or clinic admin with no clinic assignment sees the whole organisation's revenue in P&L (empty scope is treated as unrestricted; the patient registry returns nothing for an empty scope) | Founder decision on G1; cross-product reporting needs the warehouse decision |
+
+Not touched by this session: E02, E03, E19, E31, E46, E48, E50 (p0-clinic). Scores not re-issued. Nothing deployed; the `main` push deploys to the live Clinic and needs the founder's go.
+
+## Shared runtime engines and architecture fitness (1 Dec 2026, ADR-100)
+
+Founder decision: each vertical is a strict, loosely coupled modular monolith and **no engine code is repeated** across verticals or modules. `@kiorex/engines` 0.2.0 now holds the reusable runtime code the Pharmacy P0 work had copied locally, each as pure logic plus a small port the product implements.
+
+| Extracted from Pharmacy | Engine and import | Port the product implements | Pharmacy now |
+|---|---|---|---|
+| `audit/audit-chain.ts` and the seal/verify loops (E48) | `auditChain` (`sealAudit`, `verifyAudit`, `chainStep`, `GENESIS`) | `AuditStore` | copy deleted; 60-line Prisma store |
+| `outbox/inbox.service.ts` run/deliver/replayAndApply (E46) | `inboxRunner.InboxRunner` | `InboxStore<Tx>` | copy deleted; Prisma store, same public methods |
+| `modules/observability/api-stats.ts`, `slo.ts` (E50, copied from Lab) | `requestStats` (`ApiStats`, `availabilityReport`) | none | copies deleted; controller is one line |
+| `clinical/safety-rule-approval.ts`, price approval self-check (E22, E24) | `makerChecker.decideMakerChecker` | none | both call the engine |
+| policy parity loop (E02) | `policy.policiesFromRoles`, `policy.parityMismatches` | none | parity test calls it |
+| tenant-isolation sweep, route-policy audit, ledger invariants (E03, E02, E31) | `@kiorex/engines/testkit`: `tenantSweep`, `routePolicy`, `ledger` | fixtures and a bound `Caller` per actor | the three suites keep only fixtures |
+
+**Fitness rules** (`platform/testkit/arch-fitness.ts`, run in `platform` for every product and in each product repo): E1 engines import only engines and `node:crypto`; P1 products import engines only through the index; M1 modules talk through public surfaces only; D1 no function repeats an engine function (token hash and identifier-erased structure hash). Existing violations are named in `platform/test/arch-baseline.json` and `apps/api/arch-baseline.json` (ratchet: new ones fail, fixed ones must leave the list).
+
+**Still duplicated, and why**
+- **G-02 plumbing** (flag snapshot client 3 copies, outbox 4, audit write path 3, subscription kernel adapter 2): not extracted here. Each is tied to a product's own tables and live flows and needs its own port design and parity tests; the audit write path is the next candidate (adopt `auditChain` for Clinic, Lab, Radiology verification first). D1 will flag any copy once its engine exists.
+- **Lab `api-stats.ts`** (5 functions, listed in the baseline) and Lab `slo.ts`: Lab adopts `requestStats`; session eng-lab was told.
+- **Clinic, Lab, Radiology** have no audit verifier or inbox runner yet: they adopt, not copy.
+- **M1 deep imports:** Pharmacy 22, Lab 16, Clinic 436 (flat layout; services import controllers and helpers of other modules). Listed, not fixed: each fix touches live code and needs its own tests.
+- **G-01** (payment provider) was closed earlier by `@kiorex/pay-contract`; **G-03 to G-08** are flag, permission and manifest gaps, not repeated code, and are unchanged by this work.

@@ -1,11 +1,17 @@
 {
   "name": "@kiorex/engines",
-  "version": "0.1.1",
-  "description": "Kiorex capability-engine contracts (policy, config, consent, terminology, pathway, safety rules, procurement, reconciliation, claims, engagement, AI orchestration, retrieval, SLO, event inbox). Pure, dependency-free, no I/O. Source of truth: ../platform/engines.",
+  "version": "0.2.0",
+  "description": "Kiorex capability-engine contracts and runtimes (policy, config, consent, terminology, pathway, safety rules, procurement, reconciliation, claims, engagement, AI orchestration, retrieval, SLO, event inbox, audit hash chain, inbox runner, request stats, maker-checker) plus a fixtures-only test kit (@kiorex/engines/testkit: tenant-isolation sweep, route-policy audit, ledger invariants, architecture fitness). Dependency-free, no framework, no I/O. Source of truth: ../platform/engines and ../platform/testkit.",
   "license": "UNLICENSED",
   "private": true,
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist"],
-  "scripts": { "build": "node build.mjs", "pack:vendor": "npm run build && npm pack --pack-destination ." }
+  "files": [
+    "dist",
+    "testkit"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "pack:vendor": "npm run build && npm pack --pack-destination ."
+  }
 }

@@ -22,3 +22,19 @@ export function decide(policies: Policy[], s: Subject, action: string, r: Resour
   const allow = hits.find((p) => p.effect === "ALLOW"); if (allow) return { allowed: true, reason: "allowed", policyId: allow.id };
   return { allowed: false, reason: "default deny: no policy matched" };
 }
+
+/** Parity helper: turn a product's own role -> permission table into one ALLOW policy per role (same-tenant only), so the live check and the engine can be compared. */
+export function policiesFromRoles(roles: Record<string, Iterable<string>>): Policy[] {
+  return Object.keys(roles).map((r) => ({ id: `rbac:${r}`, effect: "ALLOW" as const, roles: [r], actions: [...roles[r]!], resourceTypes: ["*"], conditions: ["SAME_TENANT" as const] }));
+}
+/** Every (role, permission) pair where the engine's decision differs from the live check. Empty means parity. Also proves cross-tenant denial and default deny. */
+export function parityMismatches(roles: Record<string, ReadonlySet<string>>, permissions: readonly string[], policies: Policy[] = policiesFromRoles(roles)): string[] {
+  const out: string[] = []; const sub = (role: string, tenantId = "t1"): Subject => ({ id: `u-${role}`, tenantId, roles: [role], attrs: {} });
+  const res = (tenantId = "t1"): Resource => ({ type: "any", tenantId });
+  for (const r of Object.keys(roles)) for (const p of permissions) {
+    if (decide(policies, sub(r), p, res()).allowed !== roles[r]!.has(p)) out.push(`${r} ${p}: engine and live check disagree`);
+    if (decide(policies, sub(r, "t1"), p, res("t2")).allowed) out.push(`${r} ${p}: cross-tenant allowed`);
+  }
+  for (const r of Object.keys(roles)) if (decide(policies, sub(r), "made.up.permission", res()).allowed) out.push(`${r}: unknown permission allowed`);
+  return out;
+}
