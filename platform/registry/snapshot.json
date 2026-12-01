@@ -244,6 +244,7 @@
       "lab.analyzers.ingest",
       "lab.appointments.manage",
       "lab.audit.read",
+      "lab.audit.verify",
       "lab.billing.cashclose",
       "lab.billing.invoice",
       "lab.billing.payment",
