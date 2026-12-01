@@ -1,6 +1,6 @@
 # Kiorex and Kiorly system diagrams (atlas, 1 Dec 2026)
 
-One place for the seven diagrams people ask for most. Each diagram names its source documents; the source documents win if they disagree with this page. Mermaid renders on GitHub and in the PDF pipeline (`_docs/pdf`).
+One place for the eight diagrams people ask for most. Each diagram names its source documents; the source documents win if they disagree with this page. Mermaid renders on GitHub and in the PDF pipeline (`_docs/pdf`).
 
 **Nothing here is deployed by this page, and nothing here claims a vendor, regulator or legal approval.** Every box carries one of the status labels below.
 
@@ -216,7 +216,7 @@ flowchart LR
 | Google Drive export | **FIXTURE_TESTED** against a mock server only; flag `radiology.drive_sync` **OFF**, `RM_DRIVE_MODE=off|mock|real` |
 | Real Google OAuth client and a real account run | **UNVERIFIED** (needs a human) |
 | Vendor PACS, real modality and Edge DICOM listener, KMS-backed secret store | **UNVERIFIED** / **NOT BUILT** |
-| Dental | engine **BUILT**, `dental.*` flags **OFF** |
+| Dental | production-shaped product **BUILT** (BETA manifest, flags **OFF**), see section 8 |
 
 ---
 
@@ -335,8 +335,85 @@ Rules: no deploy, no `tofu apply` and no paid resource without the founder; ever
 
 ---
 
+## 8. Radiology and Dental as production products, and the patient results path
+
+Radiology (RM) and Dental (DM) are built as production products, not experiments: a Postgres-backed API with row level security, audit, idempotency and fail-closed production mode, a web workspace (EN and AR, light and dark, axe-checked), a staff app module, and a patient-app path. They stay behind flags that default OFF because the founder's Phase 0 verdict is NO-GO (gates F and G not passed) and because the items in the table below need a vendor, a regulator or counsel. "Production product" here describes the build; it is not a launch approval and nothing is deployed.
+
+Each product has the full diagram set (architecture, sequence, state machines, ER, deployment, swimlane) in its own document; every block was rendered with the Mermaid CLI on 1 Dec 2026 to check that it parses:
+
+| Product | Diagram set | Product guide |
+|---|---|---|
+| Radiology | `../radiology/RAD_PRODUCT_ARCHITECTURE.md` (7 diagrams) | `../radiology/RAD_RUNBOOKS.md`, `../radiology/RAD_COMPLETION_REPORT.md` |
+| Dental | `../dental/DENTAL_DIAGRAMS.md` (8 diagrams) | `../dental/DENTAL_PRODUCT_GUIDE.md`, `../dental/DENTAL_COMPLETION_REPORT.md` |
+
+### 8.1 Where each product reaches people
+
+```mermaid
+flowchart TB
+  subgraph STAFF["Staff: Kiorly web and Kiorly app"]
+    RW["Radiology web console"]
+    DW["Dental web workspace"]
+    SA["Kiorly staff app: Radiology and Dental products"]
+  end
+  subgraph APIS["Product APIs (Postgres, RLS, audit)"]
+    RA["kiorly-radiology API"]
+    DA["kiorly-dental API"]
+  end
+  subgraph PAT["Patients: Kiorex"]
+    KX["Kiorex API"]
+    PA["Kiorex patient app"]
+  end
+  CLN["Kiorly Clinic (referrals, system of record)"]
+  RW --> RA
+  DW --> DA
+  SA --> RA
+  SA --> DA
+  CLN -- "RadiologyReferralIssued and friends" --> KX
+  PA --> KX
+  KX -- "bookings and results (MOCK port today)" --> RA
+  KX -- "dental plan, visits, recalls (stub-tested adapter)" --> DA
+  DA -- "imaging request (simulated port)" --> RA
+```
+
+### 8.2 Patient results: read-through, nothing stored on Kiorex
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant P as Patient app
+  participant K as Kiorex API
+  participant R as Radiology API
+  P->>K: list my reports
+  K->>R: per-centre patient token, list
+  R-->>K: released and corrected reports (this patient only)
+  K-->>P: list, unreachable centres named
+  P->>K: open report, viewer link or share
+  K->>R: same call, same patient
+  R-->>K: sealed document, study token or share link
+  K-->>P: document, https viewer link, expiring share link
+  Note over K: audit row with ids only, no report text is stored
+```
+
+### 8.3 What still depends on a vendor, a regulator or counsel
+
+| Product | Item | Owner |
+|---|---|---|
+| Both | Kiorex Passport client for production sign-in (staff and patients); until then a dev sign-in exists outside production only | Founder, Passport owner |
+| Both | Gate evidence in the control plane (Radiology marketplace gate, Dental GDN1 clinical safety review, GDN2 marketplace) | Founder, dental lead, counsel |
+| Both | Real messaging provider and templates | Founder |
+| Both | Penetration test, clinical safety case, native-speaker review of Arabic clinical wording | Founder, clinicians |
+| Radiology | Vendor PACS, real modality and Edge DICOM listener, viewer classification for diagnostic use, legal e-signature, Google OAuth client, Arabic PDF font, payments and insurance | Vendor, regulator, counsel (`../radiology/RAD_EXTERNAL_ITEMS.md` E-1 to E-14) |
+| Radiology | Real adapter behind the Kiorex patient results proxy (the proxy ships with a mock port), routing of `RadiologyReportReleased` | Platform team, Passport owner (E-8) |
+| Dental | Consent form wording approved by counsel per clinic, guardian-consent age, record retention, sharing with the patient app | Counsel |
+| Dental | Perio thresholds, maximum image age, each clinic's sterilization policy | Dental lead, infection-control officer |
+| Dental | Clinic eRx hand-off adapter, real imaging adapter to Radiology, hosting and deploy | Clinic team, radiology team, deploy session |
+
+Sources: `../mobile/APP_SYNC_MATRIX_2026-12-01.md` (simulator evidence), `../radiology/RAD_COMPLETION_REPORT.md`, `../dental/DENTAL_COMPLETION_REPORT.md`.
+
+---
+
 ## Related
 
 - Architecture standards: `ARCHITECTURE_STANDARDS_AND_GUARDRAILS.md`, `CAPABILITY_OWNERSHIP_MATRIX.md`, `GOLDEN_PATH.md`, `STRATEGIC_PLATFORM_ARCHITECTURE.md` (this folder).
-- Mobile sync diagram: `../mobile/APP_SYNC_MATRIX_2026-11-30.md`.
+- Mobile sync diagram: `../mobile/APP_SYNC_MATRIX_2026-11-30.md`; simulator pass of 1 Dec: `../mobile/APP_SYNC_MATRIX_2026-12-01.md`.
 - Phase 0 baseline, maturity and final verdict: `../phase0/README.md`, `../phase0/MATURITY_MATRIX.md`, `../phase0/FINAL_READINESS_REPORT.md` (NO-GO for an unconditional baseline; conditional GO only for the existing pilot).

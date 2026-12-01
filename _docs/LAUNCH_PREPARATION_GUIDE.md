@@ -473,9 +473,29 @@ Read with `architecture/SYSTEM_DIAGRAMS.md`. "Built" means pushed and tested loc
 | 17.1 | eRx signing and verification | BUILT, all flags OFF, no key | Managed KMS key (paid), SDK wiring, enable order per `erx/ERX_SIGNING_RUNBOOK.md`, counsel on legal meaning. Never call it integrated or legally valid (F, counsel) |
 | 17.2 | Lab engine | BUILT; analyzers SIMULATED or FIXTURE_TESTED | Real analyzers, LOINC licence, pathologist and regulator, legal-signature provider, Dr Ahmed gate steps OFF, WARN, ENFORCE (F, vendor, regulator) |
 | 17.3 | Radiology referrals | BUILT, flag OFF | Prescriber gate rollout, counsel on consent text (F) |
+| 17.3a | Radiology as a product (RIS, reporting, sealed reports, web console, staff app, patient results proxy and screens) | BUILT, flags OFF, MOCK port behind the patient proxy | See section 18 |
+| 17.3b | Dental as a product (engine, API, web workspace, staff app, patient plan and visits) | BUILT, BETA manifest, `dental.*` flags OFF | See section 18 |
 | 17.4 | PACS DICOMweb | FIXTURE_TESTED on local Orthanc, flag OFF | Vendor PACS, real modality, Edge listener, KMS secret store (vendor, F) |
 | 17.5 | Google Drive export | FIXTURE_TESTED on a mock, flag OFF | Google OAuth client, redirect URI, real account run (F) |
 | 17.6 | Provider config layer | BUILT, FIXTURE_TESTED on local mocks | Secret values, sandbox accounts, Meta templates, second-approver real-mode approval, counsel on funds flow (F, vendors) |
 | 17.7 | Identity engine | BUILT and merged, not deployed | Deploy decision, PDPL counsel, OCR and speech hosting, insurance eligibility (F, counsel) |
-| 17.8 | Mobile apps | audited against the backend 30 Nov | Real-device runs, store submission (F) |
+| 17.8 | Mobile apps | audited 30 Nov; simulator pass 1 Dec (`mobile/APP_SYNC_MATRIX_2026-12-01.md`) | Real-device runs, Android, store submission (F) |
 | 17.9 | Environments | kx-test on AWS exists; Huawei Egypt not provisioned | Huawei account and region checks, promotion decision per env (F) |
+
+## 18. Radiology and Dental: what only a human, vendor, regulator or counsel can close (added 1 Dec 2026)
+Both products are built as production products and stay OFF until these close. Owners: **F** founder, **C** counsel, **V** vendor, **R** regulator, **T** engineering team. Detail: `radiology/RAD_EXTERNAL_ITEMS.md`, `dental/DENTAL_COMPLETION_REPORT.md`, atlas section 8.3.
+
+| # | Item | Product | Owner |
+|---|---|---|---|
+| 18.1 | Register the Kiorex Passport client (staff and patients); production sign-in replaces the dev sign-in; per-centre and per-clinic service credentials | Both | F, T |
+| 18.2 | Record gate evidence in the control plane: Radiology marketplace gate (FD-R05, FD-R03 allow-list), Dental GDN1 (clinical safety review by a credentialed dentist) and GDN2 (marketplace, dental board) | Both | F, C |
+| 18.3 | Vendor PACS, a real modality and the Edge DICOM listener for a joint test day | Radiology | V |
+| 18.4 | Viewer classification (review versus diagnostic use) and the legal meaning of the report seal (e-signature) | Radiology | R, C |
+| 18.5 | Google OAuth client and a real account run for Drive export; KMS, `RM_SECRETS_KEY`, `RM_IDENTITY_KEY` | Radiology | F |
+| 18.6 | Real adapter behind the Kiorex patient results proxy, routing of `RadiologyReportReleased`, one decision on which product sends the report-ready push | Radiology | T, F |
+| 18.7 | Consent form wording per clinic, guardian-consent age, retention and deletion rules, sharing with the patient app | Dental | C |
+| 18.8 | Perio thresholds, maximum image age, each clinic's sterilization policy | Dental | Dental lead |
+| 18.9 | Messaging provider and templates; payments and insurance; Clinic eRx hand-off adapter | Both | F, V, C |
+| 18.10 | Penetration test, clinical safety case, native-speaker clinical review of Arabic text | Both | F |
+| 18.11 | Hosting: deploy topology, object store, backups, scheduler, Prometheus scrape (deploy session; AWS test, Huawei Egypt for production per the environment rule) | Both | F |
+| 18.12 | Real-device and Android runs, store submission, the iOS 27 large-title check on the remaining patient screens | Apps | F, T |

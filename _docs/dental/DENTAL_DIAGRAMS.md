@@ -73,7 +73,7 @@ sequenceDiagram
   FD->>API: record payment (idempotent key)
   API->>DB: invoice PAID, item payment PAID, emit DentalPaymentRecorded
   FD->>API: claim (manual): submit, approve, settle
-  Note over API: nothing is sent to an insurer; the clinic records the answer
+  Note over API: nothing is sent to an insurer, the clinic records the answer
 ```
 
 ## 3. State machines

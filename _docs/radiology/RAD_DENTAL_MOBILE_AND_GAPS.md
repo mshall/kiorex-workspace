@@ -1,5 +1,8 @@
 # Radiology and Dental: mobile coverage and the "world class" gap list (1 Dec 2026)
 
+> **Update 1 Dec 2026 (completion pass).** Superseded where it disagrees: the patient app now has Radiology results (list, report, verification code, viewer link, share, EN/AR RTL) on a read-through platform proxy, tested with a mock port (jest 382 in the patient app, 27 platform tests for imaging). The Dental patient plan, visits, recalls and "ask for a visit" screens were built by the Dental completion (`../dental/DENTAL_COMPLETION_REPORT.md`). The staff app's Dental screens were re-pointed to the Dental API. Both apps were run on the iOS simulator against the local Radiology and Dental APIs (staff) and in fixture mode (patient): `../mobile/APP_SYNC_MATRIX_2026-12-01.md`. The rows below are the 1 Dec morning state.
+
+
 Honest status. BUILT means code and tests exist in the repo; nothing here is deployed, and nothing has been validated with real devices, real PACS or real clinicians.
 
 ## Mobile coverage today

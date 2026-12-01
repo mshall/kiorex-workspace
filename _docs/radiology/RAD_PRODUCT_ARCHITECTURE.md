@@ -246,15 +246,45 @@ flowchart LR
 | Critical results escalate and never silently end | `escalationTick`, worker | `resilience.e2e`, `ris.e2e` KPIs |
 | Accessible in EN and AR (RTL), light and dark, phone | `apps/web/public` | `web-ris.e2e`, `web-schedule.e2e`, `web-axe.e2e` (axe-core) |
 
-## 8. Patient app: released reports and images (specification for the Kiorex platform side)
+## 8. Patient app: released reports and images (BUILT 1 Dec 2026, mock port only)
 
-Built in Radiology (all tested): `GET /v1/me/reports/list` (released and superseded reports of the signed-in patient), `GET /v1/me/reports/:id` (sealed document as data, whether images are available), `GET /v1/me/reports/:id/document` (printable sealed HTML), `POST /v1/me/reports/:id/images` (a five-minute, study-bound, read-only image token, only when the centre set `release_policy.patientImages`), `POST /v1/me/reports/:id/share` (the patient shares with a referrer or another party; consent is recorded). A patient token carries `role=PATIENT` and `patientKey`; every query is scoped to that key and tenant, and a report that is not released answers 404.
+Radiology side (all tested): `GET /v1/me/reports/list`, `GET /v1/me/reports/:id`, `GET /v1/me/reports/:id/document`, `POST /v1/me/reports/:id/images` (five-minute, study-bound, read-only token, only when the centre set `release_policy.patientImages`), `POST /v1/me/reports/:id/share`. A patient token carries `role=PATIENT` and `patientKey`; every query is scoped to that key and tenant; an unreleased report answers 404.
 
-Not built (needs the Kiorex platform and patient app, see `RAD_EXTERNAL_ITEMS.md` E-8):
+Kiorex platform side (`kiorex-platform`, commit `d8bc4bd` on main, `apps/api/src/imaging`): a **read-through proxy**. Report content is never stored, only ids and an audit row (no clinical text) are written.
 
-1. Route `RadiologyReportReleased` (fields: `reportId`, `versionNo`, `organizationId`, `patientKey`) in the platform webhook, store a pointer for linked patients only, and push "your report is ready" (the Radiology API already queues its own notification to `pt-<patientKey>`; the platform decides which one the patient sees to avoid doubles).
-2. A platform proxy `GET /me/imaging/reports` and `GET /me/imaging/reports/:id` that calls the Radiology API with the patient's per-centre token (token exchange through Passport) and never stores report content.
-3. Patient app screens: results list (centre, date, modality, status), report view (sealed document, share button, verification code), images button that opens the viewer URL from the image token, EN/AR with RTL, empty and error states.
+| Route | Behaviour |
+|---|---|
+| `GET /me/imaging/reports` | Released and corrected reports across the centres where the patient has a non-cancelled booking. One unreachable centre is listed in `unavailable`, the others still show |
+| `GET /me/imaging/reports/:facilityId/:reportId` | The sealed document as data plus `imagesAvailable`. A centre the patient never booked at, another patient's report and an unreleased report all answer the same 404 |
+| `POST .../images` | Viewer link from the centre; only `https` links are passed on; `forReviewOnly: true`; `409 IMAGES_NOT_OFFERED` when the centre does not offer images |
+| `POST .../share` | Audience `REFERRER` or `THIRD_PARTY`, 1 to 168 hours, consent recorded by the centre, link returned once |
+
+Patient app (`kiorex-platform/apps/mobile`): Imaging, My results (list, newest first, corrected reports marked), report view (impression, findings, technique, signer, public verification code, Arabic documents right to left, corrected-report warning, viewer button, share sheet), EN and AR. Run on the iOS simulator in fixture mode on 1 Dec 2026 (`_docs/mobile/APP_SYNC_MATRIX_2026-12-01.md`).
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant P as Patient app
+  participant K as Kiorex API (proxy)
+  participant R as Radiology API (centre)
+  P->>K: GET /me/imaging/reports
+  K->>K: centres = patient's non-cancelled imaging bookings
+  loop each centre
+    K->>R: GET /v1/me/reports/list (patient token for that centre)
+    R-->>K: released and superseded reports of this patient only
+  end
+  K-->>P: items plus unavailable list (nothing stored)
+  P->>K: GET /me/imaging/reports/{facility}/{report}
+  K->>R: GET /v1/me/reports/{id}
+  R-->>K: sealed document, imagesAvailable
+  K-->>P: document (audit row with ids only)
+  P->>K: POST .../images
+  K->>R: POST /v1/me/reports/{id}/images
+  R-->>K: five minute study token
+  K-->>P: https viewer link, for review only
+```
+
+Not built (needs a human or another team, see `RAD_EXTERNAL_ITEMS.md` E-8): the real adapter (the platform ships a MOCK port only), per-centre patient credential through Passport (E-5), routing of `RadiologyReportReleased` from a signed Radiology source, and the single decision on which product sends the "your report is ready" push.
 
 ## 9. HTTP surface added by the RIS completion (all behind the same authentication and RBAC)
 
