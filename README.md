@@ -93,10 +93,25 @@ Environment tags **kx-test** (test), **kx-pilot** (pilot), **kx-pro** (prod); ho
 | **kiorex-platform** | Kiorex API, patient web, Expo app, ops console, Kiorex Pay, control plane | [mshall/kiorex-platform](https://github.com/mshall/kiorex-platform) | `main` | :white_check_mark: built, pre-launch | [GitHub](https://github.com/mshall/kiorex-platform#readme) |
 | **kiorex-account** | Kiorex Passport: IdP config-as-code, dev OIDC provider, OTP sender | [mshall/kiorex-account](https://github.com/mshall/kiorex-account) | `main` | :white_check_mark: dev complete | [GitHub](https://github.com/mshall/kiorex-account#readme) |
 | **kiorly-clinic** (dir `clinics-management`) | Kiorly Clinic and Nurse edition; owns appointments; marketplace API + outbox | [mshall/clinics-management](https://github.com/mshall/clinics-management) | **`kiorex`** (never `main`) | :white_check_mark: built | [GitHub](https://github.com/mshall/clinics-management/tree/kiorex#readme) |
-| **kiorly-pharmacy** | Pharmacy SaaS, Kiorex machine API | [mshall/kiorly-pharmacy](https://github.com/mshall/kiorly-pharmacy) | `main` | :construction: in progress | [GitHub](https://github.com/mshall/kiorly-pharmacy#readme) |
-| **kiorly-lab** | Lab SaaS, Kiorex machine API, nurse sample custody | [mshall/kiorly-lab](https://github.com/mshall/kiorly-lab) | `main` | :construction: in progress | [GitHub](https://github.com/mshall/kiorly-lab#readme) |
+| **kiorly-pharmacy** | Pharmacy SaaS, Kiorex machine API | [mshall/kiorly-pharmacy](https://github.com/mshall/kiorly-pharmacy) | `main` | :construction: in progress; on kx-test (1 Dec 2026) | [GitHub](https://github.com/mshall/kiorly-pharmacy#readme) |
+| **kiorly-lab** | Lab SaaS, Kiorex machine API, nurse sample custody | [mshall/kiorly-lab](https://github.com/mshall/kiorly-lab) | `main` | :construction: in progress; on kx-test (1 Dec 2026) | [GitHub](https://github.com/mshall/kiorly-lab#readme) |
 | **kiorly** (app name **Kiorly**; repo being renamed to `kiorly`) | Mobile + web staff app (clinic, nurse, pharmacy, lab modules; role-scoped; Lite upgrade slice) | `mshall/kiorly` (private) | n/a | :white_check_mark: running, e2e per role | Expo web :8082 |
 | **kiorex-workspace** (this folder) | Coordination: docs, brand, e2e, scripts | [mshall/kiorex-workspace](https://github.com/mshall/kiorex-workspace) | `main` | :white_check_mark: | you are here |
+
+## Production-readiness programme (Phase 0, 1 Dec 2026)
+
+The baseline assessment of all 50 capability engines and 5 verticals lives in `_docs/phase0/`:
+
+| Document | What it is |
+|---|---|
+| [FINAL_READINESS_REPORT.md](_docs/phase0/FINAL_READINESS_REPORT.md) | Gates A to G and the verdict (NO-GO for an unconditional baseline; the existing Egypt pilot continues conditionally) |
+| [FINAL_ENGINE_SCORES.md](_docs/phase0/FINAL_ENGINE_SCORES.md) | Per-engine scores; 21 of 50 TESTED, the rest labelled estimates |
+| [MATURITY_MATRIX.md](_docs/phase0/MATURITY_MATRIX.md), [GAP_ANALYSIS.md](_docs/phase0/GAP_ANALYSIS.md) | Wave-0 inventory and gaps |
+| [GATE_F_LOCAL_RESULTS.md](_docs/phase0/GATE_F_LOCAL_RESULTS.md) | Restore, rollback and load measurements (local and kx-test) |
+| [REGULATORY_READINESS_MATRIX.md](_docs/phase0/REGULATORY_READINESS_MATRIX.md) | Gate G: counsel, regulator and clinical items (owner actions, not passed) |
+| [EXECUTION_CHECKPOINT.md](_docs/phase0/EXECUTION_CHECKPOINT.md) | Running log, updates 1 to 14 |
+
+Shared engine code: `platform/engines` (single source, tested by `platform/test`) is built into the package `@kiorex/engines` by `kiorex-engines/` and vendored into Pharmacy and Lab (ADR-099). Environments: the Clinic is live on AWS (commit `aa197ff5`, deployed 1 Dec 2026); kx-test runs the platform, Pharmacy and Lab at the 1 Dec 2026 heads. Pharmacy, Lab and the platform have no other environment.
 
 Kiorly Nurse is an **edition of Kiorly Clinic** (`Organization.edition = CLINIC | NURSE`, ADR-031), not a separate repo. `_legacy/*` holds the 2025 repos as read-only references (ADR-026). The product repos are separate nested git repos and are git-ignored by this workspace repo.
 

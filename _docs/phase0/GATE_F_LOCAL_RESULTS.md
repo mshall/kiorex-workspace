@@ -46,3 +46,13 @@ All migrations apply cleanly on an empty database (Clinic in ~3 s, Lab ~1 s). Th
 
 ### Gate F after the addendum
 Still **not passed**. Now measured locally: DB tier at three sizes, rollback, API at 100 users, migrations plus schema restore for all three products. Still not done: restore and rollback on a real environment (RTO/RPO), API load at growth tier on a scaled deployment, write-path and Clinic load, availability, failover.
+
+## Addendum 2: kx-test host (1 Dec 2026, real AWS test environment, small test data)
+
+| Check | Result | Reading |
+|---|---|---|
+| Restore of the pre-deploy dumps into a scratch database on the kx-test Postgres | pharmacy 3.0 s, lab 5.0 s, platform 6.3 s; zero errors; table counts match the live databases except the tables added by the migrations applied after the dump (3, 3, 1) | Proves the dumps restore; **not** an RTO or RPO for production data volumes |
+| Release of platform, Pharmacy and Lab with additive migrations | applied by SSM in about a minute; all containers healthy; migrations recorded | Forward path proven on the test host |
+| `deploy.sh test --rollback` | reported "deploy applied", host stayed on the new tags | **Rollback unproven**; cause not found; investigate before relying on it |
+| New routes after release | 401 without a login (registered and protected) | Not exercised with a signed-in user |
+| Load, failover, availability | not run on kx-test | Still open |
