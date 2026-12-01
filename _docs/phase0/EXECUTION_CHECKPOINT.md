@@ -21,3 +21,11 @@ Next: adopt inbox/DLQ in one product (Pharmacy first, additive migration); revie
 
 ## Update 3 (30 Nov 2026): Gate F local drills and Gate G matrix
 Done: `GATE_F_LOCAL_RESULTS.md` (three tiers, restore identical, 0 duplicate postings, rollback by restore 5.3 s), `REGULATORY_READINESS_MATRIX.md`, verdict re-issued (unchanged NO-GO unconditional). Next: API-level load on kx-test (needs founder approval), real-environment restore drill, Lab/Clinic DB drills, SAST/SCA scans.
+
+## Update 4 (1 Dec 2026): scans, mock adapters, tenancy finding
+
+- **SCA (executed):** `npm audit --omit=dev` on clinics-management, kiorly-pharmacy, kiorly-lab, kiorex-erx-core, kiorex-platform and kiorex-patient-identity reported 0 known vulnerabilities in each. This covers npm dependencies only, as known to the registry on the run date. It is not SAST, not a container scan and not a penetration test; those remain open (semgrep, gitleaks and trivy are not installed here).
+- **Secret pattern grep (executed):** AWS key, `sk_live_`, private-key block and Slack token patterns across the tracked tree: one hit, a deliberate negative-test fixture in `e2e/test/28-growth-platform-journeys.e2e.ts` (asserts raw secrets are refused). This is a pattern check, not a full secret scan.
+- **Mock providers (executed):** `platform/poc/mock-adapters.ts` (payment, notification, model ports) with 4 tests: idempotent replay never double-charges and is org-scoped, declines and invalid amounts handled, opt-out suppressed before send, PHI refused unless the model is approved. Platform suite is now 46/46.
+- **Tenancy test caught a new model:** `ErxSigningKey` (eRx signing, ADR-066) has no tenant column. Reviewed: it holds public JWKs and status only, published through the platform JWKS, so it is added to the reviewed GLOBAL list with a comment. This shows the structural test works as a gate for new models.
+- **Still open:** SAST, container scan, API-level load, real-environment restore, Clinic and Lab DB drills, inbox adoption in a product, WhatsAppContactWindow tenancy review.
