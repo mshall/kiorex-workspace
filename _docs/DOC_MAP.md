@@ -172,6 +172,19 @@ Written 1 Dec 2026 with the documentation consolidation. Paths are relative to t
 
 - `_docs/test-flow/` (706 evidence screenshots plus 13 notes), `_docs/mobile/screenshots-*`, `_docs/radiology/img/`, `_docs/guides/shared`, and the capture and build scripts in `_docs/guides/golive` and `_docs/guides/scenario-guide` (their generated PDFs, HTML and screenshot inputs were removed; regenerate with the capture scripts when a live stack is available).
 
-## Repositories
+## Repositories (1 Dec 2026, second pass)
 
-See the "Docs" section of each repository README. Product repositories keep their `Docs/` folders because code, tests and CI read many of those files by path; a slim README with a documentation index and status block was added instead. Duplicated copies of platform documents that lived in this workspace were removed in favour of `kiorex-platform/Docs/`.
+Product repositories keep Docs files that code, tests or CI read by path (for example `check-docs.mjs`, `CHANNEL_CONFIGURATION.md`, `RAD_RUNBOOKS.md`, integration-registry runbooks). Unreferenced duplicates were merged into themed files, the README was reduced to a landing page with a status block (full text in `Docs/OVERVIEW.md`), and links were fixed. Doc checks run: Pharmacy and Lab `scripts/check-docs.mjs`, staff app `check-store-limits.mjs`, Clinic no-tax-authority doc assertions.
+
+| Repo | Doc files before | After | What changed |
+|---|---|---|---|
+| clinics-management | 162 | 163 | README slim, full text in `Docs/PROJECT_OVERVIEW.md` |
+| kiorex-platform | 64 | 51 | 18 files merged into `ARCHITECTURE`, `PRODUCT_AREAS`, `OPERATIONS`, `TESTING`; README slim; `OVERVIEW.md` |
+| kiorly-lab | 34 | 25 | 13 merged into `PRODUCT_AREAS`, `OPERATIONS`, `TESTING`; README slim |
+| kiorly-pharmacy | 25 | 20 | 9 merged likewise; README slim |
+| kiorex-account (Passport and sites) | 25 | 19 | 8 merged into `IDENTITY`, `TESTING` |
+| kiorly (staff app) | 21 | 17 | 7 merged into `ARCHITECTURE`, `STORE`, `TESTING` |
+| kiorex-contracts | 12 | 10 | test guide and upgrade notes merged into `USAGE` |
+| kiorly-radiology, kiorex-erx-core, kiorex-patient-identity, kiorex-pay-contract | 9, 1, 2, 1 | unchanged | already small; status blocks present |
+
+Not reduced to 3 to 6 files: files referenced from source comments, tests, CI or `.cursor` rules were deliberately kept (`API.md`, `NEEDS_HUMAN.md`, runbooks, `TEST_DATA.md`, `GROWTH.md`, `PROVIDERS.md`, ADR folders). Changing those means editing code references and is a separate, riskier change.
