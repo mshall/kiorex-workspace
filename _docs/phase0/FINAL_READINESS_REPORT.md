@@ -43,3 +43,7 @@ Controlled-drug eRx, eRx marketed as legally valid/integrated, commission and re
 
 ## Not done (wave 1-8 items deliberately left, with reason)
 Waves 1 to 5 engine-by-engine verification and consolidation, load tests at all tiers, restore drill, diagrams (docs session owns them), regulatory matrix, threat model, mock payment/notification/AI adapters, Clinic and Pharmacy/Lab suites re-run. Left because each needs either infrastructure approval, counsel, or a separate multi-day change; none was faked.
+
+## Per-engine scores
+
+Issued 1 Dec 2026 in `FINAL_ENGINE_SCORES.md`: 50 engines, mean 67.9; 9 engines TESTED this programme (local, synthetic), 41 carried over as wave-0 ESTIMATES. No engine is marked complete and the verdict above is unchanged.
