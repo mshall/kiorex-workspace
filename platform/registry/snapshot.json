@@ -144,6 +144,7 @@
     "status": "BUILD",
     "permissions": [
       "pharmacy.audit.read",
+      "pharmacy.audit.verify",
       "pharmacy.catalogue.read",
       "pharmacy.catalogue.reset",
       "pharmacy.catalogue.write",
