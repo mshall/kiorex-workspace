@@ -194,6 +194,7 @@
       "pharmacy.rx.transfer",
       "pharmacy.rx.validate",
       "pharmacy.safety.kb.manage",
+      "pharmacy.safety.rule.approve",
       "pharmacy.settings.read",
       "pharmacy.settings.write",
       "pharmacy.staff.manage",
