@@ -39,13 +39,13 @@ Screenshots: `screenshots-2026-12-01/` (all Arabic RTL, iPhone 17e).
 
 | # | Finding | Found by | Action |
 |---|---|---|---|
-| 1 | **Staff app: every Radiology and Dental sign-in failed** and the screen said "wrong e-mail or password". After login the app registered a device at `/mobile/devices`, a route those APIs do not have (404), and the sign-in screen maps 404 to "invalid credentials". Jest mocked the route away | SIM-LIVE | **Fixed** (`kiorly` `7b7b63e`): Radiology and Dental sessions skip device registration; 3 new tests. The misleading 404 mapping on the sign-in screen is unchanged (follow-up) |
+| 1 | **Staff app: every Radiology and Dental sign-in failed** and the screen said "wrong e-mail or password". After login the app registered a device at `/mobile/devices`, a route those APIs do not have (404), and the sign-in screen maps 404 to "invalid credentials". Jest mocked the route away | SIM-LIVE | **Fixed** (`kiorly` `7b7b63e`): Radiology and Dental sessions skip device registration; 3 new tests. A 404 at sign-in now says the organisation or service was not found (JEST only) |
 | 2 | Staff app: the Dental odontogram showed only 14 of 32 teeth, in two horizontal scroll rows with no scroll indicator | SIM-LIVE | **Fixed**: a wrapped grid, all four quadrants visible |
 | 3 | Radiology demo seed assigned reports to `demo-radiologist` while the dev sign-in is `dev-radiologist`, so the phone worklist was empty | SIM-LIVE | **Fixed** in the seed (`kiorly-radiology` `769a5b2`) |
-| 4 | Patient app: on iOS 27 the large header title covered the first ~270 pt of the Imaging screen (hint, referral-only banner, the new My results button). The 30 Nov screenshot shows the same | SIM-FIXTURE | **Fixed** for Imaging (plain title). The other large-title screens (`services`, `settings/*`, Dental care) very likely have the same problem and were NOT checked: follow-up |
-| 5 | Staff app Radiology home shows Clinic quick actions ("search patients, medicines and orders") that have no Radiology backend | SIM-LIVE | Not fixed (follow-up) |
-| 6 | Dev sign-in label mixes English role names into an Arabic sentence (bidi order garbled). Dev build only | SIM-LIVE | Not fixed |
-| 7 | In an Arabic UI an English report body is right-aligned (the text component overrides the alignment) | SIM-FIXTURE | Not fixed (cosmetic) |
+| 4 | Patient app: on iOS 27 the large header title covered the first ~270 pt of the Imaging screen (hint, referral-only banner, the new My results button). The 30 Nov screenshot shows the same | SIM-FIXTURE | **Fixed** for all 18 large-title screens of the (more) stack (plain titles); SIM-FIXTURE check on Imaging and Services (`patient-services-plain-title-ar.png`), the others JEST-only |
+| 5 | Staff app Radiology home shows Clinic quick actions ("search patients, medicines and orders") that have no Radiology backend | SIM-LIVE | **Fixed** (1 Dec, later): Clinic search and scan buttons are hidden on a Radiology- or Dental-only home. JEST only |
+| 6 | Dev sign-in label mixes English role names into an Arabic sentence (bidi order garbled). Dev build only | SIM-LIVE | **Fixed**: Latin role names isolated in the Arabic labels (JEST only) |
+| 7 | In an Arabic UI an English report body is right-aligned (the text component overrides the alignment) | SIM-FIXTURE | **Fixed**: documents use automatic text alignment (JEST only) |
 
 Simulator driving notes: two taps sent back to back drop the second one, and typing before a field has focus triggers the dev menu shortcuts. Screenshots taken straight after an action can show the previous frame.
 
