@@ -2,6 +2,8 @@
 
 Kiorly DM is the fifth Phase 0 vertical, built as one Kiorly Dental Engine (KDE) on the three-layer model.
 
+**Update 1 Dec 2026:** the follow-ups below were built; see `DENTAL_COMPLETION_REPORT.md`, `DENTAL_PRODUCT_GUIDE.md` and `DENTAL_DIAGRAMS.md`. This report stays as the record of Phase 0.
+
 Related documents: [Gap analysis](DENTAL_GAP_ANALYSIS.md), [Golden-path metrics](DENTAL_GOLDEN_PATH_METRICS.md), and ADR-095 (placement and KVF 1.2.0).
 
 ## Status legend
