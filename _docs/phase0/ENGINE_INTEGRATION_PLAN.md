@@ -86,3 +86,20 @@ Seven P0 engines were worked in Kiorly Pharmacy, one commit each, with the Pharm
 
 New permissions in the platform registry snapshot: `pharmacy.safety.rule.approve`, `pharmacy.inbox.replay`, `pharmacy.audit.verify`. New launch-locked flag: `pharmacy.inbound_inbox`. Contract changes needed in `platform/engines`: none found.
 
+## Pharmacy P1/P2 batch and kx-test deploy (1 Dec 2026)
+
+Commits on Pharmacy `main` up to `47d2696`; unit 399, e2e 389, `tsc` clean. Deployed to kx-test as `pharmacy-api:47d2696` (pre-deploy dump `/srv/kx/backups/pharmacy-pre-p1ph-20261201T104945Z.dump`; other products' tags unchanged; container healthy, all migrations through `config_entries` applied, `/health/ready` 200, new routes answer 401 without a token). **Not verified signed in**: no kx-test staff credentials were available to this session, so no engine is "done" by the definition.
+
+| ID | Pharmacy status | Evidence | Open |
+|---|---|---|---|
+| E24 Pricing | **Built, partial** | price-approval policy (OFF), `PriceChangeRequest`, `price.approve`; 3 e2e | Clinic parity; signed-in check |
+| E25 Commerce order | **Tests done, partial** | `idempotency-load.e2e.test.ts` (3) | Real-environment load |
+| E07 Configuration | **Built, partial** | `ConfigEntry`, `/config/*`, 3 e2e; nothing consumes the 4 keys yet | Move real settings behind it; Lab |
+| E19 Consent | **Parity test only, partial** | `consent-parity.e2e.test.ts` (2) | New sharing paths (none exist); counsel on consent law |
+| E10, E11 | Already on `@kiorex/patient-identity` (vendored, earlier work); not re-verified here | | Merge-rule clinical review |
+| E06, E23, E26, E28, E33, E44, E49 | **Not started** | There is no contract in `platform/engines` or `@kiorex/engines` for these; inventing product-local ones would add to the G-01..G-08 duplicates | Contract design in the engines session first (E06 and E33 are the shared-package consolidations G-03 and the subscription adapter) |
+| E47 | **BLOCKED** | Needs scanner infrastructure | Scanner service |
+| E16, E30, E32, E35, E38, E34, E36, E37, E45, E43, E42, E40, E29, E08, E09 | **BLOCKED** (vendor, counsel, regulator or real-environment items) | | See the table above |
+
+New permission: `pharmacy.price.approve` (snapshot updated with that line only). Contract changes needed in `platform/engines`: none for the built items; the "not started" engines need contracts first.
+
