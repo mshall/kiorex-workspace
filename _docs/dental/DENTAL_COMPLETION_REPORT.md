@@ -10,7 +10,7 @@ Scope: close every gap in `radiology/RAD_DENTAL_MOBILE_AND_GAPS.md` and the "big
 | kiorex-contracts | main | `ec396a6` (tag `v1.25.0`, local, as with earlier tags) | flags: three new, two relaxed (see guide) |
 | kiorly (staff app) | main | `057671a` | Dental working screens, Clinic-fronted stubs removed |
 | kiorex-platform | main | `2495007` | patient dental care module, mobile screen, flag catalogue, migration `20270420090000_dental_link` |
-| kiorex-v2 (workspace) | main | `bec3c21` | docs and registry snapshot |
+| kiorex-v2 (workspace) | main | `bec3c21`, `8338470` | docs and registry snapshot |
 
 Clinic (`clinics-management`) was **not** changed: no Clinic code was needed (the staff app now talks to the Dental API, and the Dental API stands alone). Clinic and Kiorex still carry the six Phase 0 dental flag definitions locally; the Kiorex copy was updated, the Clinic copy was not (follow-up: vendor contracts 1.25.0 there; it changes nothing at runtime because the flags default off).
 
