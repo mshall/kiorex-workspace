@@ -4,64 +4,64 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "a299e124",
+    "sha": "9095940a",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "ad2a8091",
+    "sha": "3e9fdfa5",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "242a3532",
+    "sha": "d73f630e",
     "ref": "origin/main",
-    "localHead": "6afd66f5"
+    "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "751ae96d",
+    "sha": "4a344b97",
     "ref": "origin/main",
-    "localHead": "751ae96d"
+    "localHead": "4a344b97"
    },
    "kiorly-radiology": {
-    "sha": "bbbb6bde",
+    "sha": "a6ee3c92",
     "ref": "origin/main",
-    "localHead": "bbbb6bde"
+    "localHead": "aaa1d94d"
    },
    "kiorex-account": {
-    "sha": "2e158799",
+    "sha": "3ecfe0cd",
     "ref": "origin/main",
     "localHead": "fffe2eac"
    },
    "kiorex-erx-core": {
-    "sha": "a48944e4",
+    "sha": "5a36f7db",
     "ref": "origin/main",
-    "localHead": "4b19d0c1"
+    "localHead": "5a36f7db"
    },
    "kiorex-patient-identity": {
-    "sha": "47731c47",
+    "sha": "104865c8",
     "ref": "origin/main",
     "localHead": "957a246a"
    },
    "kiorex-pay-contract": {
-    "sha": "d07e7424",
+    "sha": "243b3d1b",
     "ref": "origin/main",
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "baf1debd",
+    "sha": "3a7d876a",
     "ref": "origin/main",
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "02be7502",
+    "sha": "b9d4fd58",
     "ref": "origin/main",
-    "localHead": "ec396a65"
+    "localHead": "f659a65d"
    },
    "workspace-root": {
-    "sha": "220c223e",
+    "sha": "a762e21c",
     "ref": "origin/main",
-    "localHead": "220c223e"
+    "localHead": "a762e21c"
    }
   },
   "labels": [
@@ -81,28 +81,29 @@
  },
  "contracts": {
   "path": "kiorex-contracts",
-  "version": "1.25.0",
+  "version": "1.29.0",
   "git": {
-   "head": "02be7502ebce1062bc130a4226a440d4e7211a64",
-   "short": "02be7502",
+   "head": "b9d4fd5842aad9d2be44d19d3ec796f81535d1d9",
+   "short": "b9d4fd58",
    "branch": "origin/main",
-   "localHead": "ec396a65",
+   "localHead": "f659a65d",
    "source": "remote-tip snapshot (git archive)"
   },
-  "indexCount": 138,
+  "indexCount": 171,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 115
+   "v2-draft": 148
   },
   "byProducer": {
-   "kiorly-clinic": 70,
-   "kiorex": 47,
+   "kiorly-clinic": 74,
+   "kiorex": 51,
    "kiorly-pharmacy": 4,
    "kiorly-lab": 9,
    "kiorex-account": 5,
    "kiorex-control-plane": 1,
-   "kiorly-radiology": 2
+   "kiorly-radiology": 26,
+   "kiorly-products": 1
   },
   "aliases": {
    "APPOINTMENT_RESCHEDULED": "RESCHEDULED"
@@ -878,7 +879,9 @@
     "hasExample": true
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
-   "actualConsumers": [],
+   "actualConsumers": [
+    "kiorex-platform:HANDLED"
+   ],
    "expectedConsumerEngines": [
     "E14",
     "E29",
@@ -1272,6 +1275,7 @@
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [
     "kiorly-clinic:HANDLER_STATIC",
+    "kiorly-lab:HANDLER_STATIC",
     "kiorex-platform:HANDLED"
    ],
    "expectedConsumerEngines": [
@@ -1663,7 +1667,9 @@
     "hasExample": true
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
-   "actualConsumers": [],
+   "actualConsumers": [
+    "kiorly-clinic:HANDLER_STATIC"
+   ],
    "expectedConsumerEngines": [
     "E12",
     "E19",
@@ -3010,7 +3016,7 @@
     "strictness": "open",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E38",
@@ -3251,7 +3257,7 @@
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [
-    "kiorex-platform:ACK_ONLY"
+    "kiorex-platform:HANDLED"
    ],
    "expectedConsumerEngines": [
     "E14",
@@ -3290,7 +3296,7 @@
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [
-    "kiorex-platform:ACK_ONLY"
+    "kiorex-platform:HANDLED"
    ],
    "expectedConsumerEngines": [
     "E14",
@@ -4066,7 +4072,7 @@
     "strictness": "open",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E24",
@@ -4102,7 +4108,7 @@
     "strictness": "open",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E24",
@@ -4138,7 +4144,7 @@
     "strictness": "open",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E40",
@@ -4171,7 +4177,7 @@
     "strictness": "open",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E40",
@@ -4204,7 +4210,7 @@
     "strictness": "open",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E24",
@@ -4240,7 +4246,7 @@
     "strictness": "open",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E24",
@@ -4276,7 +4282,7 @@
     "strictness": "open",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E02",
@@ -4648,6 +4654,658 @@
    ]
   },
   {
+   "eventType": "RadiologyReferralCreated",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReferral",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RadiologyReferralCreated.schema.json",
+    "title": "RadiologyReferralCreated",
+    "propertyCount": 6,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "RadiologyReferralVerified",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReferral",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RadiologyReferralVerified.schema.json",
+    "title": "RadiologyReferralVerified",
+    "propertyCount": 5,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "RadiologyAppointmentBooked",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyBooking",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RadiologyAppointmentBooked.schema.json",
+    "title": "RadiologyAppointmentBooked",
+    "propertyCount": 7,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "RadiologyPatientCheckedIn",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyBooking",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RadiologyPatientCheckedIn.schema.json",
+    "title": "RadiologyPatientCheckedIn",
+    "propertyCount": 5,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "RadiologyExaminationStarted",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyExam",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RadiologyExaminationStarted.schema.json",
+    "title": "RadiologyExaminationStarted",
+    "propertyCount": 6,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "RadiologyExaminationCompleted",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyExam",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RadiologyExaminationCompleted.schema.json",
+    "title": "RadiologyExaminationCompleted",
+    "propertyCount": 5,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "ImagingStudyReceived",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyExam",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/ImagingStudyReceived.schema.json",
+    "title": "ImagingStudyReceived",
+    "propertyCount": 6,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "ImagingQualityCheckCompleted",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyExam",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/ImagingQualityCheckCompleted.schema.json",
+    "title": "ImagingQualityCheckCompleted",
+    "propertyCount": 5,
+    "fieldsFlaggedForPrivacyReview": [
+     "result"
+    ],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "REVIEW: result",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "RadiologyReportSigned",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReport",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RadiologyReportSigned.schema.json",
+    "title": "RadiologyReportSigned",
+    "propertyCount": 6,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "RadiologyReportAmended",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReport",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RadiologyReportAmended.schema.json",
+    "title": "RadiologyReportAmended",
+    "propertyCount": 6,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "RadiologyChargeCaptured",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyExam",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RadiologyChargeCaptured.schema.json",
+    "title": "RadiologyChargeCaptured",
+    "propertyCount": 6,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "RadiologyReportShared",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReport",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RadiologyReportShared.schema.json",
+    "title": "RadiologyReportShared",
+    "propertyCount": 6,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "CriticalFindingAcknowledged",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReport",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/CriticalFindingAcknowledged.schema.json",
+    "title": "CriticalFindingAcknowledged",
+    "propertyCount": 6,
+    "fieldsFlaggedForPrivacyReview": [
+     "findingId"
+    ],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "REVIEW: findingId",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalExamSigned",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalExam",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalExamSigned.schema.json",
+    "title": "DentalExamSigned",
+    "propertyCount": 8,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalTreatmentPlanAccepted",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalTreatmentPlan",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalTreatmentPlanAccepted.schema.json",
+    "title": "DentalTreatmentPlanAccepted",
+    "propertyCount": 7,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalTreatmentItemCompleted",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalTreatmentPlan",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalTreatmentItemCompleted.schema.json",
+    "title": "DentalTreatmentItemCompleted",
+    "propertyCount": 6,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalWorkOrderStateChanged",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalWorkOrder",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalWorkOrderStateChanged.schema.json",
+    "title": "DentalWorkOrderStateChanged",
+    "propertyCount": 6,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalSterilizationRecallRaised",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalSterilizationCycle",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalSterilizationRecallRaised.schema.json",
+    "title": "DentalSterilizationRecallRaised",
+    "propertyCount": 7,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalImagingRequested",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalImagingRequest",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalImagingRequested.schema.json",
+    "title": "DentalImagingRequested",
+    "propertyCount": 7,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalAppointmentStateChanged",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalAppointment",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalAppointmentStateChanged.schema.json",
+    "title": "DentalAppointmentStateChanged",
+    "propertyCount": 7,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalConsentSigned",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalConsent",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalConsentSigned.schema.json",
+    "title": "DentalConsentSigned",
+    "propertyCount": 7,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalInvoiceIssued",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalInvoice",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalInvoiceIssued.schema.json",
+    "title": "DentalInvoiceIssued",
+    "propertyCount": 7,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalPaymentRecorded",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalInvoice",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalPaymentRecorded.schema.json",
+    "title": "DentalPaymentRecorded",
+    "propertyCount": 8,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DentalPrescriptionIssued",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalPrescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DentalPrescriptionIssued.schema.json",
+    "title": "DentalPrescriptionIssued",
+    "propertyCount": 5,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
    "eventType": "PatientRegistrationStarted",
    "aliases": [],
    "ownerEngine": "E10",
@@ -4664,9 +5322,7 @@
     "hasExample": true
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
-   "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
-   ],
+   "actualConsumers": [],
    "expectedConsumerEngines": [
     "E11",
     "E12",
@@ -4700,9 +5356,7 @@
     "hasExample": true
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
-   "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
-   ],
+   "actualConsumers": [],
    "expectedConsumerEngines": [
     "E11",
     "E12",
@@ -4736,9 +5390,7 @@
     "hasExample": true
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
-   "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
-   ],
+   "actualConsumers": [],
    "expectedConsumerEngines": [
     "E11",
     "E12",
@@ -4772,9 +5424,7 @@
     "hasExample": true
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
-   "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
-   ],
+   "actualConsumers": [],
    "expectedConsumerEngines": [
     "E11",
     "E12",
@@ -4807,10 +5457,8 @@
     "strictness": "closed (additionalProperties:false somewhere)",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
-   "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
-   ],
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
    "expectedConsumerEngines": [
     "E11",
     "E12",
@@ -4844,9 +5492,7 @@
     "hasExample": true
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
-   "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
-   ],
+   "actualConsumers": [],
    "expectedConsumerEngines": [
     "E11",
     "E12",
@@ -4880,9 +5526,7 @@
     "hasExample": true
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
-   "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
-   ],
+   "actualConsumers": [],
    "expectedConsumerEngines": [
     "E11",
     "E12",
@@ -4916,9 +5560,7 @@
     "hasExample": true
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
-   "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
-   ],
+   "actualConsumers": [],
    "expectedConsumerEngines": [
     "E10",
     "E12",
@@ -4949,10 +5591,8 @@
     "strictness": "closed (additionalProperties:false somewhere)",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
-   "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
-   ],
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
    "expectedConsumerEngines": [
     "E11",
     "E12",
@@ -4987,7 +5627,7 @@
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
+    "kiorex-platform:HANDLED"
    ],
    "expectedConsumerEngines": [
     "E11",
@@ -5023,7 +5663,7 @@
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
+    "kiorex-platform:HANDLED"
    ],
    "expectedConsumerEngines": [
     "E10",
@@ -5063,9 +5703,10 @@
     "strictness": "closed (additionalProperties:false somewhere)",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
+    "kiorex-platform:HANDLER_STATIC",
+    "kiorex-platform:HANDLED"
    ],
    "expectedConsumerEngines": [
     "E10",
@@ -5106,9 +5747,7 @@
     "hasExample": true
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
-   "actualConsumers": [
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
-   ],
+   "actualConsumers": [],
    "expectedConsumerEngines": [
     "E10",
     "E12",
@@ -5141,8 +5780,7 @@
    },
    "actualProducerStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "actualConsumers": [
-    "kiorly-clinic:HANDLER_STATIC",
-    "kiorex-platform:ACK_ONLY_CONTRACT_VALIDATED"
+    "kiorly-clinic:HANDLER_STATIC"
    ],
    "expectedConsumerEngines": [
     "E11",
@@ -5185,6 +5823,266 @@
     "E38",
     "E49"
    ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "CommunicationRequested",
+   "aliases": [],
+   "ownerEngine": "E38",
+   "registryProducer": "kiorly-products",
+   "contractStatus": "v2-draft",
+   "aggregateType": "CommunicationRequest",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/CommunicationRequested.schema.json",
+    "title": "CommunicationRequested",
+    "propertyCount": 27,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "CommunicationDelivered",
+   "aliases": [],
+   "ownerEngine": "E38",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Communication",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/CommunicationDelivered.schema.json",
+    "title": "CommunicationDelivered",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "CommunicationRead",
+   "aliases": [],
+   "ownerEngine": "E38",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Communication",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/CommunicationRead.schema.json",
+    "title": "CommunicationRead",
+    "propertyCount": 11,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "CommunicationFailed",
+   "aliases": [],
+   "ownerEngine": "E38",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Communication",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/CommunicationFailed.schema.json",
+    "title": "CommunicationFailed",
+    "propertyCount": 15,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "CommunicationOptOutRecorded",
+   "aliases": [],
+   "ownerEngine": "E19",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "CommunicationPreference",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/CommunicationOptOutRecorded.schema.json",
+    "title": "CommunicationOptOutRecorded",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E10",
+    "E11",
+    "E12",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E38",
+    "E40",
+    "E42",
+    "E47"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "telehealth.session.created",
+   "aliases": [],
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "TelehealthSession",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/telehealth.session.created.schema.json",
+    "title": "telehealth.session.created",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "telehealth.session.started",
+   "aliases": [],
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "TelehealthSession",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/telehealth.session.started.schema.json",
+    "title": "telehealth.session.started",
+    "propertyCount": 10,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "telehealth.session.ended",
+   "aliases": [],
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "TelehealthSession",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/telehealth.session.ended.schema.json",
+    "title": "telehealth.session.ended",
+    "propertyCount": 12,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "telehealth.session.missed",
+   "aliases": [],
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "TelehealthSession",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/telehealth.session.missed.schema.json",
+    "title": "telehealth.session.missed",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
    "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
    "wireLive": false,

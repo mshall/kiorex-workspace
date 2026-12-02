@@ -4,64 +4,64 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "a299e124",
+    "sha": "9095940a",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "ad2a8091",
+    "sha": "3e9fdfa5",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "242a3532",
+    "sha": "d73f630e",
     "ref": "origin/main",
-    "localHead": "6afd66f5"
+    "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "751ae96d",
+    "sha": "4a344b97",
     "ref": "origin/main",
-    "localHead": "751ae96d"
+    "localHead": "4a344b97"
    },
    "kiorly-radiology": {
-    "sha": "bbbb6bde",
+    "sha": "a6ee3c92",
     "ref": "origin/main",
-    "localHead": "bbbb6bde"
+    "localHead": "aaa1d94d"
    },
    "kiorex-account": {
-    "sha": "2e158799",
+    "sha": "3ecfe0cd",
     "ref": "origin/main",
     "localHead": "fffe2eac"
    },
    "kiorex-erx-core": {
-    "sha": "a48944e4",
+    "sha": "5a36f7db",
     "ref": "origin/main",
-    "localHead": "4b19d0c1"
+    "localHead": "5a36f7db"
    },
    "kiorex-patient-identity": {
-    "sha": "47731c47",
+    "sha": "104865c8",
     "ref": "origin/main",
     "localHead": "957a246a"
    },
    "kiorex-pay-contract": {
-    "sha": "d07e7424",
+    "sha": "243b3d1b",
     "ref": "origin/main",
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "baf1debd",
+    "sha": "3a7d876a",
     "ref": "origin/main",
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "02be7502",
+    "sha": "b9d4fd58",
     "ref": "origin/main",
-    "localHead": "ec396a65"
+    "localHead": "f659a65d"
    },
    "workspace-root": {
-    "sha": "220c223e",
+    "sha": "a762e21c",
     "ref": "origin/main",
-    "localHead": "220c223e"
+    "localHead": "a762e21c"
    }
   },
   "labels": [
@@ -79,11 +79,11 @@
   ],
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
- "count": 138,
+ "count": 171,
  "route": {
   "source": "kiorex-platform apps/api/src/webhooks/webhooks.service.ts route()",
-  "handledCases": 45,
-  "ackOnlyCases": 19,
+  "handledCases": 51,
+  "ackOnlyCases": 3,
   "bookingEvents": [
    "APPOINTMENT_CONFIRMED",
    "RESCHEDULED",
@@ -381,7 +381,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:85 case 'SLOTS_CHANGED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:86 case 'SLOTS_CHANGED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -414,7 +414,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:89 case 'PROVIDER_PROFILE_UPDATED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:90 case 'PROVIDER_PROFILE_UPDATED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -442,7 +442,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:89 case 'LISTING_STATUS_CHANGED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:90 case 'LISTING_STATUS_CHANGED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -484,7 +484,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:182 case 'COMMISSION_CHARGE_CREATED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:183 case 'COMMISSION_CHARGE_CREATED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -534,7 +534,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:182 case 'COMMISSION_CHARGE_REVERSED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:183 case 'COMMISSION_CHARGE_REVERSED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -563,7 +563,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:180 case 'COMMISSION_CHARGE_STATUS_CHANGED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:181 case 'COMMISSION_CHARGE_STATUS_CHANGED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -592,7 +592,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:102 case 'REVIEW_INVITATION_ELIGIBLE'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:103 case 'REVIEW_INVITATION_ELIGIBLE'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -620,7 +620,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:103 case 'REVIEW_REPLY_POSTED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:104 case 'REVIEW_REPLY_POSTED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -716,7 +716,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:104 case 'VISIT_SUMMARY_SHARED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:105 case 'VISIT_SUMMARY_SHARED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -766,7 +766,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:104 case 'PRESCRIPTION_SHARED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:105 case 'PRESCRIPTION_SHARED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -804,7 +804,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:104 case 'RECORD_SHARE_REVOKED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:105 case 'RECORD_SHARE_REVOKED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -830,10 +830,15 @@
    "requiredConsumers": [
     "kiorex-platform"
    ],
-   "consumers": [],
-   "requiredConsumerMissing": [
-    "kiorex-platform"
+   "consumers": [
+    {
+     "consumerProduct": "kiorex-platform",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:211 case 'WAITLIST_OFFER'",
+     "disposition": "HANDLED",
+     "verification": "STATIC_READ"
+    }
    ],
+   "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E14",
     "E29",
@@ -844,8 +849,8 @@
     "E40",
     "E41"
    ],
-   "inboxDedupe": "UNVERIFIED",
-   "failureHandling": "UNVERIFIED",
+   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
+   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
    "disposition": {
     "class": "REQUIRED_CONSUMER_WITHOUT_HANDLER",
     "rationale": "Registered as emitted by the Clinic (waitlist autofill). The Kiorex webhook route has no case for it and falls to the default IGNORED; Kiorex generates its own WAITLIST_OFFER notification from its own waitlist module (waitlist.service.ts:159). UNVERIFIED whether a Clinic-originated offer reaches the patient."
@@ -871,21 +876,28 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/rx-relay/rx-relay.core.ts:50",
+     "handler": "apps/api/src/rx-relay/rx-relay.core.ts:41",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/rx-relay/rx-relay.core.ts:51",
+     "handler": "apps/api/src/rx-relay/rx-relay.core.ts:53",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/rx-relay/rx-relay.core.ts:68",
+     "handler": "apps/api/src/rx-relay/rx-relay.core.ts:54",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorex-platform",
+     "handler": "apps/api/src/rx-relay/rx-relay.core.ts:71",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -913,14 +925,21 @@
     },
     {
      "consumerProduct": "kiorly-pharmacy",
-     "handler": "apps/api/src/webhooks/kiorex-webhook.controller.ts:47",
+     "handler": "apps/api/src/webhooks/kiorex-webhook.controller.ts:80",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-pharmacy",
+     "handler": "apps/api/src/webhooks/kiorex-webhook.controller.ts:86",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:110 case 'PrescriptionIssued'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:111 case 'PrescriptionIssued'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -963,21 +982,28 @@
     },
     {
      "consumerProduct": "kiorly-pharmacy",
-     "handler": "apps/api/src/modules/prescriptions/prescriptions.service.ts:210",
+     "handler": "apps/api/src/modules/prescriptions/prescriptions.service.ts:218",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
     },
     {
      "consumerProduct": "kiorly-pharmacy",
-     "handler": "apps/api/src/webhooks/kiorex-webhook.controller.ts:41",
+     "handler": "apps/api/src/webhooks/kiorex-webhook.controller.ts:53",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-pharmacy",
+     "handler": "apps/api/src/webhooks/kiorex-webhook.controller.ts:80",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:114 case 'PrescriptionCancelled'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:115 case 'PrescriptionCancelled'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1033,14 +1059,21 @@
    "consumers": [
     {
      "consumerProduct": "kiorly-pharmacy",
-     "handler": "apps/api/src/webhooks/kiorex-webhook.controller.ts:41",
+     "handler": "apps/api/src/webhooks/kiorex-webhook.controller.ts:53",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-pharmacy",
+     "handler": "apps/api/src/webhooks/kiorex-webhook.controller.ts:80",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:114 case 'PrescriptionSuperseded'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:115 case 'PrescriptionSuperseded'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1085,7 +1118,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:120 case 'LabOrderPlaced'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:121 case 'LabOrderPlaced'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1127,7 +1160,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:173 case 'OrderReady'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:174 case 'OrderReady'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1163,7 +1196,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:173 case 'OrderOutForDelivery'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:174 case 'OrderOutForDelivery'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1204,7 +1237,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:173 case 'DispenseCompleted'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:174 case 'DispenseCompleted'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1240,7 +1273,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:173 case 'OrderRejected'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:174 case 'OrderRejected'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1275,8 +1308,15 @@
      "verification": "STATIC_GREP"
     },
     {
+     "consumerProduct": "kiorly-lab",
+     "handler": "apps/api/src/outbox/outbox.service.ts:102",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:124 case 'LabResultReleased'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:125 case 'LabResultReleased'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1311,7 +1351,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:137 case 'LabReportRevoked'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:138 case 'LabReportRevoked'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1353,7 +1393,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:169 case 'LabOrderIssued'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:170 case 'LabOrderIssued'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1402,7 +1442,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:169 case 'LabOrderCancelled'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:170 case 'LabOrderCancelled'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1437,7 +1477,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:169 case 'LabOrderSuperseded'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:170 case 'LabOrderSuperseded'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1479,7 +1519,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:131 case 'LabStructuredResultsShared'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:132 case 'LabStructuredResultsShared'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1543,7 +1583,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:142 case 'LabOrderStatusChanged'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:143 case 'LabOrderStatusChanged'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1579,7 +1619,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:149 case 'LabCriticalEscalated'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:150 case 'LabCriticalEscalated'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1613,7 +1653,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:153 case 'LabCriticalAcknowledged'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:154 case 'LabCriticalAcknowledged'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1637,7 +1677,15 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabReport",
    "requiredConsumers": [],
-   "consumers": [],
+   "consumers": [
+    {
+     "consumerProduct": "kiorly-clinic",
+     "handler": "apps/api/src/clinical/lab-results.service.ts:84",
+     "form": "case",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    }
+   ],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E12",
@@ -1965,7 +2013,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:97 case 'SAFETY_ALERT_RAISED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:98 case 'SAFETY_ALERT_RAISED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -1992,7 +2040,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:98 case 'CARE_PLAN_CONFIRMED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:99 case 'CARE_PLAN_CONFIRMED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -2026,7 +2074,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:100 case 'CARE_PLAN_SUGGESTED' returns IGNORED",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:101 case 'CARE_PLAN_SUGGESTED' returns IGNORED",
      "disposition": "ACK_ONLY",
      "verification": "STATIC_READ"
     }
@@ -2053,7 +2101,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:99 case 'CARE_PLAN_ENDED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:100 case 'CARE_PLAN_ENDED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -2080,7 +2128,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:101 case 'ReferralIssued' returns IGNORED",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:102 case 'ReferralIssued' returns IGNORED",
      "disposition": "ACK_ONLY",
      "verification": "STATIC_READ"
     }
@@ -2107,7 +2155,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:101 case 'MedicationOrderShared' returns IGNORED",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:102 case 'MedicationOrderShared' returns IGNORED",
      "disposition": "ACK_ONLY",
      "verification": "STATIC_READ"
     }
@@ -2252,7 +2300,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:188 case 'ReferralLinkCreated'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:189 case 'ReferralLinkCreated'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -2282,7 +2330,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:190 case 'ReferralLinkRevoked'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:191 case 'ReferralLinkRevoked'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -2724,7 +2772,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:192 case 'ProviderVerificationUpdateRequested'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:193 case 'ProviderVerificationUpdateRequested'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -2772,8 +2820,8 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:207 case 'WAITLIST_OFFER_CREATED' returns IGNORED",
-     "disposition": "ACK_ONLY",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:211 case 'WAITLIST_OFFER_CREATED'",
+     "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
    ],
@@ -2803,8 +2851,8 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:207 case 'WAITLIST_OFFER_EXPIRED' returns IGNORED",
-     "disposition": "ACK_ONLY",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:214 case 'WAITLIST_OFFER_EXPIRED'",
+     "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
    ],
@@ -2959,7 +3007,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:194 case 'PROVIDER_PROMOTION_UPDATED'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:195 case 'PROVIDER_PROMOTION_UPDATED'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3015,7 +3063,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:199 case 'SponsoredDiscountReserved'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:200 case 'SponsoredDiscountReserved'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3052,7 +3100,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:199 case 'SponsoredDiscountDebited'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:200 case 'SponsoredDiscountDebited'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3089,7 +3137,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:199 case 'SponsoredDiscountReleased'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:200 case 'SponsoredDiscountReleased'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3126,7 +3174,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:199 case 'SponsoredDiscountReversed'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:200 case 'SponsoredDiscountReversed'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3202,7 +3250,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:201 case 'CorporateLeadReferred'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:202 case 'CorporateLeadReferred'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3636,7 +3684,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:157 case 'RadiologyReferralIssued'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:158 case 'RadiologyReferralIssued'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3677,7 +3725,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:157 case 'RadiologyReferralCancelled'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:158 case 'RadiologyReferralCancelled'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3704,7 +3752,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:157 case 'RadiologyReferralSuperseded'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:158 case 'RadiologyReferralSuperseded'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3731,7 +3779,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:161 case 'RadiologyReportReleased'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:162 case 'RadiologyReportReleased'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3759,7 +3807,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:166 case 'RadiologyCriticalFindingEscalated'",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:167 case 'RadiologyCriticalFindingEscalated'",
      "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
@@ -3776,6 +3824,342 @@
    "disposition": null
   },
   {
+   "eventType": "RadiologyReferralCreated",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReferral",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "RadiologyReferralVerified",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReferral",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "RadiologyAppointmentBooked",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyBooking",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "RadiologyPatientCheckedIn",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyBooking",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "RadiologyExaminationStarted",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyExam",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "RadiologyExaminationCompleted",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyExam",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "ImagingStudyReceived",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyExam",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "ImagingQualityCheckCompleted",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyExam",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "RadiologyReportSigned",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReport",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "RadiologyReportAmended",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReport",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "RadiologyChargeCaptured",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyExam",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "RadiologyReportShared",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReport",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "CriticalFindingAcknowledged",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "RadiologyReport",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalExamSigned",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalExam",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalTreatmentPlanAccepted",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalTreatmentPlan",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalTreatmentItemCompleted",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalTreatmentPlan",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalWorkOrderStateChanged",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalWorkOrder",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalSterilizationRecallRaised",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalSterilizationCycle",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalImagingRequested",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalImagingRequest",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalAppointmentStateChanged",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalAppointment",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalConsentSigned",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalConsent",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalInvoiceIssued",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalInvoice",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalPaymentRecorded",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalInvoice",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "DentalPrescriptionIssued",
+   "aliases": [],
+   "registryProducer": "kiorly-radiology",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DentalPrescription",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
    "eventType": "PatientRegistrationStarted",
    "aliases": [],
    "ownerEngine": "E10",
@@ -3783,14 +4167,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientRegistration",
    "requiredConsumers": [],
-   "consumers": [
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientRegistrationStarted' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
-    }
-   ],
+   "consumers": [],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E11",
@@ -3799,8 +4176,8 @@
     "E38",
     "E49"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": null
   },
   {
@@ -3811,14 +4188,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientRegistration",
    "requiredConsumers": [],
-   "consumers": [
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientRegistrationCompleted' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
-    }
-   ],
+   "consumers": [],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E11",
@@ -3827,8 +4197,8 @@
     "E38",
     "E49"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": null
   },
   {
@@ -3839,14 +4209,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientRegistration",
    "requiredConsumers": [],
-   "consumers": [
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientRegistrationFailed' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
-    }
-   ],
+   "consumers": [],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E11",
@@ -3855,8 +4218,8 @@
     "E38",
     "E49"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": null
   },
   {
@@ -3867,14 +4230,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "requiredConsumers": [],
-   "consumers": [
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientIdentityCreated' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
-    }
-   ],
+   "consumers": [],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E11",
@@ -3883,8 +4239,8 @@
     "E38",
     "E49"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": null
   },
   {
@@ -3895,14 +4251,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "requiredConsumers": [],
-   "consumers": [
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientIdentityVerified' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
-    }
-   ],
+   "consumers": [],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E11",
@@ -3911,8 +4260,8 @@
     "E38",
     "E49"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": {
     "class": "CONTRACT_WITHOUT_EMISSION",
     "rationale": "Constant only in Clinic outbox-event-types.ts; Kiorex acknowledges the type; no emit call found."
@@ -3926,14 +4275,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "requiredConsumers": [],
-   "consumers": [
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientIdentityMatched' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
-    }
-   ],
+   "consumers": [],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E11",
@@ -3942,8 +4284,8 @@
     "E38",
     "E49"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": null
   },
   {
@@ -3954,14 +4296,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "requiredConsumers": [],
-   "consumers": [
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientIdentityConflictDetected' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
-    }
-   ],
+   "consumers": [],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E11",
@@ -3970,8 +4305,8 @@
     "E38",
     "E49"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": null
   },
   {
@@ -3982,22 +4317,15 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "requiredConsumers": [],
-   "consumers": [
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientProfileUpdated' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
-    }
-   ],
+   "consumers": [],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E10",
     "E12",
     "E19"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": null
   },
   {
@@ -4008,14 +4336,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "requiredConsumers": [],
-   "consumers": [
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientRecordLinked' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
-    }
-   ],
+   "consumers": [],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E11",
@@ -4024,8 +4345,8 @@
     "E38",
     "E49"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": {
     "class": "CONTRACT_WITHOUT_EMISSION",
     "rationale": "Constant only in Clinic outbox-event-types.ts; no emit call found."
@@ -4042,8 +4363,8 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientIdentityMerged' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:205 case 'PatientIdentityMerged'",
+     "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
    ],
@@ -4070,8 +4391,8 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientConsentGranted' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:207 case 'PatientConsentGranted'",
+     "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
    ],
@@ -4104,8 +4425,22 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientConsentRevoked' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
+     "handler": "apps/api/src/patient/identity-link-events.service.ts:67",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorex-platform",
+     "handler": "apps/api/src/patient/identity-link-events.service.ts:71",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorex-platform",
+     "handler": "apps/api/src/webhooks/webhooks.service.ts:207 case 'PatientConsentRevoked'",
+     "disposition": "HANDLED",
      "verification": "STATIC_READ"
     }
    ],
@@ -4138,22 +4473,15 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "requiredConsumers": [],
-   "consumers": [
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientRelationshipCreated' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
-    }
-   ],
+   "consumers": [],
    "requiredConsumerMissing": [],
    "expectedConsumerEngines": [
     "E10",
     "E12",
     "E19"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": null
   },
   {
@@ -4171,12 +4499,6 @@
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
-    },
-    {
-     "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/webhooks/webhooks.service.ts:203 case 'PatientMigrationCompleted' returns IGNORED",
-     "disposition": "ACK_ONLY_CONTRACT_VALIDATED",
-     "verification": "STATIC_READ"
     }
    ],
    "requiredConsumerMissing": [],
@@ -4187,8 +4509,8 @@
     "E38",
     "E49"
    ],
-   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
-   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
    "disposition": null
   },
   {
@@ -4208,6 +4530,149 @@
     "E38",
     "E49"
    ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "CommunicationRequested",
+   "aliases": [],
+   "ownerEngine": "E38",
+   "registryProducer": "kiorly-products",
+   "contractStatus": "v2-draft",
+   "aggregateType": "CommunicationRequest",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "CommunicationDelivered",
+   "aliases": [],
+   "ownerEngine": "E38",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Communication",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "CommunicationRead",
+   "aliases": [],
+   "ownerEngine": "E38",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Communication",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "CommunicationFailed",
+   "aliases": [],
+   "ownerEngine": "E38",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Communication",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "CommunicationOptOutRecorded",
+   "aliases": [],
+   "ownerEngine": "E19",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "CommunicationPreference",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E10",
+    "E11",
+    "E12",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E38",
+    "E40",
+    "E42",
+    "E47"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "telehealth.session.created",
+   "aliases": [],
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "TelehealthSession",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "telehealth.session.started",
+   "aliases": [],
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "TelehealthSession",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "telehealth.session.ended",
+   "aliases": [],
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "TelehealthSession",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "telehealth.session.missed",
+   "aliases": [],
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "TelehealthSession",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
    "inboxDedupe": "UNVERIFIED",
    "failureHandling": "UNVERIFIED",
    "disposition": null

@@ -4,64 +4,64 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "a299e124",
+    "sha": "9095940a",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "ad2a8091",
+    "sha": "3e9fdfa5",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "242a3532",
+    "sha": "d73f630e",
     "ref": "origin/main",
-    "localHead": "6afd66f5"
+    "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "751ae96d",
+    "sha": "4a344b97",
     "ref": "origin/main",
-    "localHead": "751ae96d"
+    "localHead": "4a344b97"
    },
    "kiorly-radiology": {
-    "sha": "bbbb6bde",
+    "sha": "a6ee3c92",
     "ref": "origin/main",
-    "localHead": "bbbb6bde"
+    "localHead": "aaa1d94d"
    },
    "kiorex-account": {
-    "sha": "2e158799",
+    "sha": "3ecfe0cd",
     "ref": "origin/main",
     "localHead": "fffe2eac"
    },
    "kiorex-erx-core": {
-    "sha": "a48944e4",
+    "sha": "5a36f7db",
     "ref": "origin/main",
-    "localHead": "4b19d0c1"
+    "localHead": "5a36f7db"
    },
    "kiorex-patient-identity": {
-    "sha": "47731c47",
+    "sha": "104865c8",
     "ref": "origin/main",
     "localHead": "957a246a"
    },
    "kiorex-pay-contract": {
-    "sha": "d07e7424",
+    "sha": "243b3d1b",
     "ref": "origin/main",
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "baf1debd",
+    "sha": "3a7d876a",
     "ref": "origin/main",
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "02be7502",
+    "sha": "b9d4fd58",
     "ref": "origin/main",
-    "localHead": "ec396a65"
+    "localHead": "f659a65d"
    },
    "workspace-root": {
-    "sha": "220c223e",
+    "sha": "a762e21c",
     "ref": "origin/main",
-    "localHead": "220c223e"
+    "localHead": "a762e21c"
    }
   },
   "labels": [
@@ -115,7 +115,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 88,
+     "testFilesFoundStatic": 89,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -176,7 +176,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 66,
+     "testFilesFoundStatic": 67,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -236,7 +236,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 10,
+     "testFilesFoundStatic": 11,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -400,7 +400,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 17,
+     "testFilesFoundStatic": 20,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -624,7 +624,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 23,
+     "testFilesFoundStatic": 24,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -683,7 +683,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 16,
+     "testFilesFoundStatic": 17,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -736,7 +736,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 46,
+     "testFilesFoundStatic": 51,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -789,7 +789,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 48,
+     "testFilesFoundStatic": 52,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -842,7 +842,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 14,
+     "testFilesFoundStatic": 15,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -895,7 +895,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 35,
+     "testFilesFoundStatic": 37,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -944,7 +944,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 38,
+     "testFilesFoundStatic": 43,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -999,7 +999,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 37,
+     "testFilesFoundStatic": 39,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1054,7 +1054,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 59,
+     "testFilesFoundStatic": 62,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1110,7 +1110,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 27,
+     "testFilesFoundStatic": 28,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1217,7 +1217,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 4,
+     "testFilesFoundStatic": 6,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -1391,7 +1391,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 24,
+     "testFilesFoundStatic": 26,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1497,7 +1497,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 14,
+     "testFilesFoundStatic": 15,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1594,7 +1594,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 20,
+     "testFilesFoundStatic": 21,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1648,7 +1648,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 55,
+     "testFilesFoundStatic": 58,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1872,7 +1872,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 52,
+     "testFilesFoundStatic": 55,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -1928,7 +1928,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 7,
+     "testFilesFoundStatic": 12,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -2038,7 +2038,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 84,
+     "testFilesFoundStatic": 86,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2134,7 +2134,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 56,
+     "testFilesFoundStatic": 59,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2284,7 +2284,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 12,
+     "testFilesFoundStatic": 13,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2442,7 +2442,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 12,
+     "testFilesFoundStatic": 14,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2498,7 +2498,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 222,
+     "testFilesFoundStatic": 247,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2537,6 +2537,7 @@
       "P",
       "L",
       "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -2551,7 +2552,6 @@
      ],
      "missingProducts": [
       "N",
-      "D",
       "PP"
      ],
      "basis": "PATH_SIGNATURE"
@@ -2559,7 +2559,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 17,
+     "testFilesFoundStatic": 22,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2618,7 +2618,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 13,
+     "testFilesFoundStatic": 14,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2734,7 +2734,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 24,
+     "testFilesFoundStatic": 25,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",

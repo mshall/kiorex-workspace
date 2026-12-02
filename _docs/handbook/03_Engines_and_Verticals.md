@@ -88,18 +88,18 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 
 | Repo | Commit | Local checkout was |
 |---|---|---|
-| kiorly-clinic | `a299e124` | `aa197ff5` |
-| kiorex-platform | `ad2a8091` | `f3393250` |
-| kiorly-pharmacy | `242a3532` | `6afd66f5` |
-| kiorly-lab | `751ae96d` | `751ae96d` |
-| kiorly-radiology | `bbbb6bde` | `bbbb6bde` |
-| kiorex-account | `2e158799` | `fffe2eac` |
-| kiorex-erx-core | `a48944e4` | `4b19d0c1` |
-| kiorex-patient-identity | `47731c47` | `957a246a` |
-| kiorex-pay-contract | `d07e7424` | `578d8fba` |
-| kiorly-staff-app | `baf1debd` | `3920036b` |
-| kiorex-contracts | `02be7502` | `ec396a65` |
-| workspace-root | `220c223e` | `220c223e` |
+| kiorly-clinic | `9095940a` | `aa197ff5` |
+| kiorex-platform | `3e9fdfa5` | `f3393250` |
+| kiorly-pharmacy | `d73f630e` | `b25a7e66` |
+| kiorly-lab | `4a344b97` | `4a344b97` |
+| kiorly-radiology | `a6ee3c92` | `aaa1d94d` |
+| kiorex-account | `3ecfe0cd` | `fffe2eac` |
+| kiorex-erx-core | `5a36f7db` | `5a36f7db` |
+| kiorex-patient-identity | `104865c8` | `957a246a` |
+| kiorex-pay-contract | `243b3d1b` | `578d8fba` |
+| kiorly-staff-app | `3a7d876a` | `3920036b` |
+| kiorex-contracts | `b9d4fd58` | `f659a65d` |
+| workspace-root | `a762e21c` | `a762e21c` |
 
 ### What is in the registries
 
@@ -161,7 +161,7 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E35 | Commission and Revenue Sharing | B | ? | B | B | ? | ? | B | - | none |
 | E36 | Marketplace | B | b | B | B | ? | ? | B | b | none |
 | E37 | Search | b | . | - | - | - | - | B | - | none |
-| E38 | Notification | B | ? | B | B | ? | ? | B | B | provider-push, provider-apns, provider-push-sender, provider-otp |
+| E38 | Notification | B | ? | B | B | ? | ? | B | B | comms-client, provider-push, provider-apns, provider-push-sender, provider-otp |
 | E39 | Communication | B | ? | B | B | - | - | B | b | none |
 | E40 | CRM and Engagement | B | . | B | B | - | - | B | - | engagement |
 | E41 | Ratings and Reputation | B | . | b | - | . | . | B | . | none |
@@ -169,31 +169,31 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E43 | Knowledge and RAG | ? | . | ? | ? | ? | ? | ? | - | rag |
 | E44 | Workflow and Business Rules | ? | ? | B | B | B | ? | B | ? | maker-checker |
 | E45 | Integration and Interoperability | B | ? | B | B | B | B | B | B | provider-runtime, provider-harness, provider-pacs, provider-lab, provider-transport, provider-webhook, providers |
-| E46 | Event and Messaging | B | B | B | B | B | ? | B | ? | event-inbox, inbox-runner |
+| E46 | Event and Messaging | B | B | B | B | B | B | B | ? | event-inbox, inbox-runner |
 | E47 | Document and Media | B | ? | B | B | ? | ? | B | ? | provider-malware |
 | E48 | Audit and Compliance | B | ? | B | B | ? | ? | B | ? | audit-chain, provider-audit |
 | E49 | Reporting and Analytics | B | ? | B | B | ? | ? | B | ? | none |
 | E50 | Observability | B | ? | B | B | ? | ? | B | ? | slo, request-stats |
 
-Pinned shared packages (`@kiorex/engines` source is 0.7.0): kiorly-clinic 0.1.1, kiorex-platform 0.5.0, kiorly-pharmacy 0.3.0, kiorly-lab 0.7.0, kiorly-radiology 0.5.0. Contracts pins: kiorex-platform 1.21.0, kiorly-pharmacy 1.21.0, kiorly-lab 1.21.0 (index on disk is 1.25.0). 199 of 400 engine-product cells are BUILT.
+Pinned shared packages (`@kiorex/engines` source is 0.9.0): kiorly-clinic 0.8.0, kiorex-platform 0.8.0, kiorly-pharmacy 0.8.0, kiorly-lab 0.8.0, kiorly-radiology 0.8.0. Contracts pins: kiorly-clinic 1.29.0, kiorex-platform 1.26.0, kiorly-pharmacy 1.25.0, kiorly-lab 1.27.0, kiorly-radiology 1.26.0 (index on disk is 1.29.0). 200 of 400 engine-product cells are BUILT.
 
 ### Dependencies and cycles
 
-Reference design: 219 declared engine edges; observed from shared-module imports: 17. **Package cycles: 0 runtime, 0 including dev. Module import cycles inside `@kiorex/engines`: 0. Radiology-family package cycles: 0.** 44 workspace packages were read. Business-level cycles in the reference design (4 component(s)) are expected because workflows run both ways; they are not package cycles. Three observed shared-module edges are not in the reference design (E09 to E45, E10 to E45, E28 to E45, all through the shared webhook and transport helpers); the `providers.ts` aggregator edges are listed as aggregator imports.
+Reference design: 219 declared engine edges; observed from shared-module imports: 17. **Package cycles: 0 runtime, 0 including dev. Module import cycles inside `@kiorex/engines`: 0. Radiology-family package cycles: 0.** 43 workspace packages were read. Business-level cycles in the reference design (4 component(s)) are expected because workflows run both ways; they are not package cycles. Three observed shared-module edges are not in the reference design (E09 to E45, E10 to E45, E28 to E45, all through the shared webhook and transport helpers); the `providers.ts` aggregator edges are listed as aggregator imports.
 
 ### Events: registered vs real
 
-Contracts `1.25.0` index on disk: **138 events** (19 emitted, 4 kiorly-extra, 115 v2-draft); producers by registry metadata: kiorly-clinic 70, kiorex 47, kiorly-pharmacy 4, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 2. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
+Contracts `1.29.0` index on disk: **171 events** (19 emitted, 4 kiorly-extra, 148 v2-draft); producers by registry metadata: kiorly-clinic 74, kiorex 51, kiorly-pharmacy 4, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 26, kiorly-products 1. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
 
-Emission evidence in source: 11 EMITTED_VIA_CONSTANT_OR_MAPPER, 110 EMITTED_DIRECT_SITE, 17 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 45 case groups and acknowledges 19 without behaviour (default for anything else is IGNORED).
+Emission evidence in source: 11 EMITTED_VIA_CONSTANT_OR_MAPPER, 149 EMITTED_DIRECT_SITE, 11 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 51 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
 
 | Discrepancy | Count | Examples and meaning |
 |---|---|---|
-| Registered, no emission site found | 17 | `session.revoked`, `MedicationOrderShared`, `AssistantConversationEscalated`, `LifecycleDecisionRecorded`, `ProductAcquisitionFact`, `ProviderVerificationDecided`, and 11 more. Includes `PatientConsentRevoked` (consent revocation is not published, G-P0-02). |
-| Required consumer without handler | 1 | `WAITLIST_OFFER`: Clinic-originated waitlist offers fall to the default IGNORED (G-P0-03). |
-| Registered, no consumer at all | 60 | 59 are v2-draft (no consumer required yet); includes `LabReportCorrected`, which the Clinic handler does not switch on (G-P0-01). |
+| Registered, no emission site found | 11 | `session.revoked`, `MedicationOrderShared`, `LifecycleDecisionRecorded`, `ProductAcquisitionFact`, `ProviderVerificationDecided`, `PromotionReviewDecided`, and 5 more. Includes `PatientConsentRevoked` (consent revocation is not published, G-P0-02). |
+| Required consumer without handler | 0 | : Clinic-originated waitlist offers fall to the default IGNORED (G-P0-03). |
+| Registered, no consumer at all | 101 | 59 are v2-draft (no consumer required yet); includes `LabReportCorrected`, which the Clinic handler does not switch on (G-P0-01). |
 | Emitted but unregistered | 24 | Clinic internal notification topics (9), Kiorex outbox jobs that are signed REST commands (`kiorly.*`, `nurse_lab.*`) or internal (`pay.*`), and `LabFacilityRecordUpdated` (signed REST, not an event). All classified. |
-| Domain events local only, unregistered | 24 | Radiology 13 and Dental 11 domain events live in the product outbox by design (no Kiorex consumer). |
+| Domain events local only, unregistered | 0 | Radiology 13 and Dental 11 domain events live in the product outbox by design (no Kiorex consumer). |
 | Producer metadata incomplete | 2 | `ReferralLinkCreated`, `ReferralLinkRevoked`: Pharmacy and Lab also emit them, the index names only the Clinic. |
 | Duplicate, orphan or missing schema | 0 | none |
 
@@ -818,7 +818,7 @@ Dimensions are independent and never averaged. `tests` uses the Phase 0 evidence
 | E43 Knowledge and RAG | PLANNED | 0/6 | FIXTURE_TESTED | NOT_APPLICABLE | PLANNED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no indexed, access-controlled RAG; only the reference primitive (@kiorex/engines rag) |
 | E44 Workflow and Business Rules | BUILT | 4/8 | UNVERIFIED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
 | E45 Integration and Interoperability | BUILT | 7/8 | UNVERIFIED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | PACS vendor, modality/Edge listener, analyzer hardware validation; Google OAuth client for Drive export |
-| E46 Event and Messaging | BUILT | 5/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no single replay authorisation path |
+| E46 Event and Messaging | BUILT | 6/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no single replay authorisation path |
 | E47 Document and Media | BUILT | 4/8 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | malware scanner (clamd) not deployed; port FIXTURE_TESTED; upload scanning wired only behind KX_WIRE_MALWARE (OFF) |
 | E48 Audit and Compliance | BUILT | 4/8 | UNVERIFIED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
 | E49 Reporting and Analytics | BUILT | 4/8 | UNVERIFIED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
