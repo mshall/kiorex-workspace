@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { createHash, createHmac, randomUUID } from 'node:crypto';
 import { opsLogin, q, waitFor } from '../../src/clients.js';
-import { recordDevGate, setFlag } from '../../src/verticals.js';
+import { recordDevGate, setFlag, waitPartnerFlags, lab, labStaff, pharmacy, pharmacyStaff } from '../../src/verticals.js';
+import { execFileSync } from 'node:child_process';
 import { FLAGS_SECRET } from '../../src/env.js';
 import { KIOREX_API } from '../../src/env.js';
 import { XP } from '../../src/xp.js';
@@ -27,6 +28,12 @@ function signedReq(key: string, method: string, path: string, body?: unknown, fi
 const reminder = (org: string, key = `xp-${randomUUID()}`, product = 'clinic') => ({ idempotencyKey: key, orgId: org, purpose: 'APPOINTMENT_REMINDER', templateKey: `${product}.appointment_reminder`, locale: 'en',
   recipient: { ref: `pat_xp_${key.slice(-6)}`, kind: 'PATIENT', phone: '+201000000555' }, variables: { org: 'XP Synthetic Clinic', date: '2026-12-20', time: '10:00' }, consent: { basis: 'TRANSACTIONAL' }, dryRun: true });
 let HUB = false; let CLINIC_HUB = false;
+/** run-unique synthetic values: F9 proves none of them appears in a log line or an event payload of the run */
+const RUN = randomUUID().slice(0, 6);
+const uniqPhone = () => `+20105${String(Math.floor(Math.random() * 1e7)).padStart(7, '0')}`;
+const SENSITIVE: string[] = [];
+const dev = (method: string, path: string, body?: unknown) => fetch(`${KIOREX_API}/dev/messaging${path}`, { method, headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
+const attempts = (cid: string) => q('kiorex_platform', `select channel, status, "messageLogId" from "CommunicationAttempt" where "communicationId" = $1 order by "attemptNo"`, [cid]);
 describe.skipIf(!XP)('xp-08 ADR-101 single communication layer (brief F)', () => {
   beforeAll(async () => {
     const r = await fetch(`${KIOREX_API}/comms/v1/purposes`).catch(() => null);
@@ -43,24 +50,144 @@ describe.skipIf(!XP)('xp-08 ADR-101 single communication layer (brief F)', () =>
   it('probe: is the hub ingress (/comms/v1) built on this Kiorex tip?', () => { expect(typeof HUB).toBe('boolean'); });
   // pending on ADR-101 part A remainder or product adoption (comms-architecture, 2 Dec 2026): reported as SKIPPED, never as a pass
 const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeout fallback, OptOutRecorded fan-out, async path or product adoption not built]`, () => undefined);
-  pending('F1 OTP via Passport: WhatsApp fails, SMS delivers, exactly one CommunicationDelivered');
-  pending('F4 hub down 10 minutes: Lab and Pharmacy keep working, rows queue, each is delivered once after recovery, OTP rows expire unsent');
-  pending('F5 Lab critical value with the hub down: the local dashboard alert and escalation proceed (local-first safety rule)');
-  pending('F6 STOP reply on WhatsApp: suppressed in the hub, CommunicationOptOutRecorded reaches the Clinic, next marketing SUPPRESSED, next reminder still sent');
+  it('F1 OTP: the WhatsApp attempt FAILS, the hub falls back to SMS, SMS is delivered, and exactly one CommunicationDelivered is produced', async (ctx) => {
+    if (!HUB) return ctx.skip();
+    const phone = uniqPhone(), code = String(100000 + Math.floor(Math.random() * 899999)); SENSITIVE.push(phone, code);
+    const body = { idempotencyKey: `xp-otp-${randomUUID()}`, orgId: ORG_A, purpose: 'OTP', templateKey: 'clinic.otp', locale: 'en', recipient: { ref: `pat_xp_otp_${RUN}`, kind: 'PATIENT', phone }, variables: { code }, consent: { basis: 'SECURITY' } };
+    const r = await signedReq(KEYS.clinic, 'POST', '/requests', body).send();
+    expect([200, 201, 202], JSON.stringify(r.body)).toContain(r.status);
+    const cid = r.body.communicationId;
+    const wa = await waitFor('WhatsApp attempt', async () => (await attempts(cid)).find((a: any) => a.channel === 'WHATSAPP' && a.messageLogId), 30_000);
+    const f = await dev('POST', '/webhook-simulate', { id: wa.messageLogId, state: 'FAILED' }); // signed provider status webhook through the real verified path
+    expect(f.status, JSON.stringify(f.body)).toBe(200);
+    const sms = await waitFor('SMS attempt after the failure (step-timeout fallback)', async () => (await attempts(cid)).find((a: any) => a.channel === 'SMS' && a.messageLogId), 120_000, 2000);
+    expect((await dev('POST', '/webhook-simulate', { id: sms.messageLogId, state: 'DELIVERED' })).status).toBe(200);
+    await waitFor('communication DELIVERED', async () => (await q('kiorex_platform', `select state from "Communication" where id = $1`, [cid]))[0]?.state === 'DELIVERED', 90_000, 2000);
+    const delivered = await q('kiorex_platform', `select 1 from "OutboxEvent" where payload::text like $1 and payload::text like '%CommunicationDelivered%'`, [`%${cid}%`]);
+    expect(delivered.length, 'exactly one CommunicationDelivered for the communication').toBe(1);
+    expect((await attempts(cid)).filter((a: any) => a.channel === 'SMS')).toHaveLength(1);
+  });
+  async function hubDownSetup() {
+    const ROOT = new URL('../../..', import.meta.url).pathname;
+    const stack = (cmd: string) => execFileSync(`${ROOT}e2e/scripts/xp-stack.sh`, [cmd, 'kiorex'], { stdio: 'ignore', timeout: 240_000 });
+    const ops = (await opsLogin()).accessToken;
+    for (const f of ['lab.comms_via_hub', 'pharmacy.comms_via_hub']) { await recordDevGate(ops, f); await setFlag(ops, f, 'ON'); }
+    await waitPartnerFlags().catch(() => undefined);
+    const labOrg = (await q('kiorly_lab', `select id from "Tenant" where slug = 'demo-lab'`))[0].id;
+    const phOrg = (await q('kiorly_pharmacy', `select id from "Tenant" order by "createdAt" limit 1`))[0].id;
+    const ownerPhone = uniqPhone(); SENSITIVE.push(ownerPhone);
+    await q('kiorly_lab', `insert into "ConfigEntry"(id, "orgId", key, value, level, scope, "updatedAt") values ($1,$2,'comms_hub.mode','"primary"'::jsonb,'org',$2, now()) on conflict do nothing`, [`xp_cfg_${RUN}`, labOrg]).catch(async () => q('kiorly_lab', `update "ConfigEntry" set value = '"primary"'::jsonb where "orgId" = $1 and key = 'comms_hub.mode'`, [labOrg]));
+    await q('kiorly_pharmacy', `update "Tenant" set settings = coalesce(settings, '{}'::jsonb) || jsonb_build_object('commsHub', jsonb_build_object('mode','primary'), 'ownerPhone', $2::text, 'shiftVarianceThreshold', '1.00') where id = $1`, [phOrg, ownerPhone]);
+    for (const [product, org] of [['kiorly-lab', labOrg], ['kiorly-pharmacy', phOrg]]) await q('kiorex_platform', `insert into "CommsProductConfig"(product, "orgIds", "updatedAt") values ($1, array[$2], now()) on conflict (product) do update set "orgIds" = array(select distinct unnest("CommsProductConfig"."orgIds" || array[$2]))`, [product, org]);
+    const [owner, reception, tech, director] = await Promise.all((['owner', 'reception', 'tech', 'director'] as const).map(labStaff));
+    const code = `XPC${randomUUID().slice(0, 6)}`.toUpperCase();
+    expect((await lab(owner, 'POST', '/catalogue/tests', { code, nameEn: `XP Glucose ${code}`, specimenType: 'blood', price: 120, analyteCodes: ['GLU'] })).status).toBe(201);
+    const bench = (await lab(tech, 'GET', '/instruments')).body.find((i: any) => i.kind === 'MANUAL_BENCH').id;
+    // a synthetic on-call contact (the demo seed has none): who a critical value is announced to (ADR-083 fallback roster)
+    const onCallPhone = uniqPhone(); SENSITIVE.push(onCallPhone);
+    const oc = await lab(director, 'POST', '/critical/on-call', { name: 'XP On-call Synthetic', roleLabel: 'Duty pathologist', phone: onCallPhone, channels: ['SMS'], level: 0 });
+    expect([200, 201], JSON.stringify(oc.body)).toContain(oc.status);
+    const phOwner = await pharmacyStaff('owner');
+    return { stack, labOrg, phOrg, owner, reception, tech, director, code, bench, phOwner };
+  }
+  it('F4 hub DOWN: the Pharmacy keeps working (a shift closed with a variance answers at once) and queues its staff alert; after the restart it is delivered exactly once', async (ctx) => {
+    if (!HUB) return ctx.skip();
+    const { stack, labOrg, phOrg, owner, reception, tech, director, code, bench, phOwner } = await hubDownSetup(); void owner; void labOrg; void phOrg; void code; void bench; void phOwner; void reception; void tech; void director;
+    const before = Number((await q('kiorly_pharmacy', `select count(*)::int n from "CommsOutbox"`))[0].n);
+    let queued: [string, string, string][] = [];
+    stack('stop');
+    try {
+      // Pharmacy: a shift closed with a variance above the threshold
+      const branchId = (await q('kiorly_pharmacy', `select id from "Branch" where "orgId" = $1 order by "createdAt" limit 1`, [phOrg]))[0].id;
+      const cur = await pharmacy(phOwner, 'GET', `/pos/shifts/current?branchId=${branchId}`);
+      if (cur.status === 200 && cur.body?.id) await pharmacy(phOwner, 'POST', `/pos/shifts/${cur.body.id}/close`, { countedCash: '0.00' });
+      const sh = await pharmacy(phOwner, 'POST', '/pos/shifts/open', { openingFloat: '200.00', branchId }); expect(sh.status, JSON.stringify(sh.body)).toBe(201);
+      const t1 = Date.now();
+      const cl = await pharmacy(phOwner, 'POST', `/pos/shifts/${sh.body.id}/close`, { countedCash: '50.00' });
+      expect(cl.status, JSON.stringify(cl.body)).toBeLessThan(300); expect(cl.body.varianceAlert).toBe(true);
+      expect(Date.now() - t1).toBeLessThan(5000);
+      await new Promise((r) => setTimeout(r, 4000));
+      const rows = await q('kiorly_pharmacy', `select id, "idempotencyKey", state from "CommsOutbox" order by "createdAt" desc limit $1`, [Math.max(0, Number((await q('kiorly_pharmacy', `select count(*)::int n from "CommsOutbox"`))[0].n) - before)]);
+      expect(rows.length, 'the Pharmacy queued its variance alert for the hub').toBeGreaterThan(0);
+      for (const r of rows) expect(r.state, 'nothing is lost or marked sent while the hub is down').toBe('PENDING');
+      queued = rows.map((r: any) => ['kiorly_pharmacy', r.id, r.idempotencyKey]);
+    } finally { stack('start'); }
+    for (const [db, id, key] of queued) {
+      await q(db, `update "CommsOutbox" set "nextAttemptAt" = now() where id = $1 and state = 'PENDING'`, [id]); // skip the remaining backoff of the hub-down attempts (time only, no state change)
+      await waitFor(`${db} row delivered after the restart`, async () => (await q(db, `select state from "CommsOutbox" where id = $1`, [id]))[0]?.state === 'SENT', 120_000, 2000);
+      expect(Number((await q('kiorex_platform', `select count(*)::int n from "Communication" where "idempotencyKey" = $1`, [key]))[0].n), `${key} delivered exactly once`).toBe(1);
+    }
+  });
+  it.skip('F4b OTP rows queued while the hub is down expire unsent [PENDING: no product queues OTP through its comms outbox today (Lab REPORT_OTP maps to ACCOUNT_SECURITY); OTP goes through Passport]', () => undefined);
+  it('F5 Lab critical value with the hub DOWN: the alert row and its escalation proceed and no request waits on the hub; the Lab queues the SAFETY_ALERT; after the restart it is delivered exactly once', async (ctx) => {
+    if (!HUB) return ctx.skip();
+    const { stack, labOrg, phOrg, owner, reception, tech, director, code, bench, phOwner } = await hubDownSetup(); void owner; void labOrg; void phOrg; void code; void bench; void phOwner; void reception; void tech; void director;
+    const before = Number((await q('kiorly_lab', `select count(*)::int n from "CommsOutbox"`))[0].n);
+    let queued: [string, string, string][] = [];
+    stack('stop');
+    try {
+      // Lab: a walk-in order (no Kiorex needed) with a critical glucose
+      const o = await lab(reception, 'POST', '/orders', { patient: { fullName: `XP HubDown ${RUN}`, dateOfBirth: '1990-01-01', sex: 'F', phone: uniqPhone() }, testCodes: [code], priority: 'ROUTINE' });
+      expect(o.status, JSON.stringify(o.body)).toBeLessThan(300);
+      const order = (await lab(reception, 'GET', `/orders/${o.body.id}`)).body;
+      await lab(reception, 'POST', `/orders/${o.body.id}/verify-identity`, { identifiersChecked: ['dateOfBirth', 'phone'] });
+      for (const sp of order.specimens as { id: string; barcode: string }[]) for (const [act, tok] of [['collect', reception], ['receive', tech], ['process', tech]] as const) { const r = await lab(tok, 'POST', `/specimens/${sp.id}/${act}`, { scannedBarcode: sp.barcode }); expect(r.status, `${act}: ${JSON.stringify(r.body)}`).toBe(201); }
+      const glu = (await q('kiorly_lab', `select id from "Analyte" where code = 'GLU' and "orgId" = $1`, [labOrg]))[0].id;
+      for (const m of ((await lab(tech, 'GET', '/qc/materials')).body as any[]).filter((x) => x.analyteId === glu)) await lab(tech, 'POST', '/qc/runs', { instrumentId: bench, materialId: m.id, value: Number(m.targetMean) });
+      const item = (await lab(tech, 'GET', `/orders/${o.body.id}`)).body.items[0];
+      const t0 = Date.now();
+      const res = await lab(tech, 'POST', '/results', { orderItemId: item.id, analyteId: glu, instrumentId: bench, value: 650 });
+      expect(res.status, JSON.stringify(res.body)).toBe(201);
+      expect(Date.now() - t0, 'the critical result is not held up by the stopped hub').toBeLessThan(5000);
+      const alert = (await q('kiorly_lab', `select id, status from "CriticalAlert" where "resultId" = $1`, [res.body.id]))[0];
+      expect(alert?.status, 'the dashboard alert exists while the hub is down').toBe('OPEN');
+      expect((await lab(director, 'POST', `/critical-alerts/${alert.id}/escalate-now`)).status).toBeLessThan(300);
+      expect(Number((await q('kiorly_lab', `select "escalationLevel" l from "CriticalAlert" where id = $1`, [alert.id]))[0].l), 'escalation proceeds without the hub').toBeGreaterThanOrEqual(1);
+      await new Promise((r) => setTimeout(r, 4000));
+      const rows = await q('kiorly_lab', `select id, "idempotencyKey", state from "CommsOutbox" order by "createdAt" desc limit $1`, [Math.max(0, Number((await q('kiorly_lab', `select count(*)::int n from "CommsOutbox"`))[0].n) - before)]);
+      expect(rows.length, 'the Lab queued its critical notification for the hub').toBeGreaterThan(0);
+      for (const r of rows) expect(r.state, 'nothing is lost or marked sent while the hub is down').toBe('PENDING');
+      queued = rows.map((r: any) => ['kiorly_lab', r.id, r.idempotencyKey]);
+    } finally { stack('start'); }
+    for (const [db, id, key] of queued) {
+      await q(db, `update "CommsOutbox" set "nextAttemptAt" = now() where id = $1 and state = 'PENDING'`, [id]); // skip the remaining backoff of the hub-down attempts (time only, no state change)
+      await waitFor(`${db} row delivered after the restart`, async () => (await q(db, `select state from "CommsOutbox" where id = $1`, [id]))[0]?.state === 'SENT', 120_000, 2000);
+      expect(Number((await q('kiorex_platform', `select count(*)::int n from "Communication" where "idempotencyKey" = $1`, [key]))[0].n), `${key} delivered exactly once`).toBe(1);
+    }
+  });
+  it('F6 STOP on WhatsApp: the hub suppresses the number, CommunicationOptOutRecorded reaches the Clinic, the next REVIEW_INVITATION is SUPPRESSED, the next APPOINTMENT_REMINDER still goes', async (ctx) => {
+    if (!HUB || !CLINIC_HUB) return ctx.skip();
+    const phone = uniqPhone(); SENSITIVE.push(phone);
+    const ops = (await opsLogin()).accessToken;
+    await fetch(`${KIOREX_API}/admin/comms/products/kiorly-clinic`, { method: 'PUT', headers: { 'content-type': 'application/json', authorization: `Bearer ${ops}` }, body: JSON.stringify({ callbackUrl: 'http://localhost:4952/api/v1/webhooks/kiorex/communications', callbackSecretRef: 'env:XP_COMMS_CALLBACK_SECRET' }) });
+    const { tid, id, pid } = await clinicTenant('PRIMARY', phone); // the Clinic messages this number through the hub first (the fan-out reaches products that messaged it)
+    await waitFor('Clinic reminder sent by the hub', async () => (await q('kiorly', `select state from "CommsOutbox" where "tenantId" = $1`, [tid]))[0]?.state === 'SENT', 90_000);
+    const stop = await dev('POST', '/inbound', { channel: 'WHATSAPP', from: phone, text: 'STOP' });
+    expect(stop.status, JSON.stringify(stop.body)).toBe(200);
+    await waitFor('opt-out reaches the Clinic', async () => (await q('kiorly', `select 1 from "CommsInboundEvent" where "tenantId" = $1 and type = 'CommunicationOptOutRecorded'`, [tid])).length > 0, 90_000, 2000);
+    const ask = (purpose: string, templateKey: string, variables: Record<string, string>, basis: string) => signedReq(KEYS.clinic, 'POST', '/requests', { idempotencyKey: `xp-f6-${randomUUID()}`, orgId: tid, purpose, templateKey, locale: 'en', recipient: { ref: pid, kind: 'PATIENT', phone }, variables, consent: { basis } }).send();
+    const mk = await ask('REVIEW_INVITATION', 'clinic.review_invitation', { org: 'XP Synthetic Clinic' }, 'OPTED_IN');
+    expect([200, 201, 202], JSON.stringify(mk.body)).toContain(mk.status);
+    expect(JSON.stringify(mk.body)).toMatch(/SUPPRESSED/);
+    const rm = await ask('APPOINTMENT_REMINDER', 'clinic.appointment_reminder', { org: 'XP Synthetic Clinic', date: '2026-12-20', time: '10:00' }, 'TRANSACTIONAL');
+    expect([200, 201, 202], JSON.stringify(rm.body)).toContain(rm.status);
+    expect(JSON.stringify(rm.body)).not.toMatch(/SUPPRESSED/);
+    void id;
+  });
   // F2/F3: the REAL Clinic worker (clinic.comms_via_hub ON and KIOREX_COMMS_* set on this private stack only) on a synthetic tenant of the private database
-  async function clinicTenant(mode: 'SHADOW' | 'PRIMARY') {
+  async function clinicTenant(mode: 'SHADOW' | 'PRIMARY', phone = '+201055512345') {
     // a synthetic tenant with its own clinic, clinician, patient and a real appointment (a reminder's date and time come from the appointment)
     const base = (await q('kiorly', `select t."deploymentCell", t."marketId", u."passwordHash" from "Tenant" t join "User" u on u."tenantId" = t.id where u.email = 'kxdev.mona.fahmy@kiorly.dev'`))[0];
     const sfx = randomUUID().slice(0, 6), tid = `xp_comms_t_${mode.toLowerCase()}_${sfx}`, cid = `xp_comms_c_${sfx}`, uid = `xp_comms_u_${sfx}`, pid = `xp_comms_p_${sfx}`, aid = `xp_comms_a_${sfx}`;
     await q('kiorly', `insert into "Tenant"(id, name, "deploymentCell", "marketId", "commsHubMode", "updatedAt") values ($1, $2, $3, $4, $5, now())`, [tid, `XP comms ${mode}`, base.deploymentCell, base.marketId, mode]);
     await q('kiorly', `insert into "Clinic"(id, "tenantId", "nameEn", "nameAr", country, city, "addressEn", "addressAr", "locationUrl", phone, email, "licenseNumber", "updatedAt") values ($1,$2,'XP Synthetic Clinic','عيادة اختبار','EG','Cairo','1 Test St','١ شارع الاختبار','https://example.invalid/map','+201000000777','xp-clinic@example.invalid',$3, now())`, [cid, tid, `XP-LIC-${sfx}`]);
     await q('kiorly', `insert into "User"(id, "tenantId", email, "passwordHash", "displayName", role, "updatedAt") values ($1,$2,$3,$4,'Dr XP Synthetic','PHYSICIAN', now())`, [uid, tid, `xp.comms.${sfx}@example.invalid`, base.passwordHash]);
-    await q('kiorly', `insert into "Patient"(id, "tenantId", mrn, "firstNameEn", "lastNameEn", gender, phone, "updatedAt") values ($1,$2,$3,'Hub','Synthetic','F','+201055512345', now())`, [pid, tid, `XPC-${sfx}`]);
+    await q('kiorly', `insert into "Patient"(id, "tenantId", mrn, "firstNameEn", "lastNameEn", gender, phone, "updatedAt") values ($1,$2,$3,'Hub','Synthetic','F',$4, now())`, [pid, tid, `XPC-${sfx}`, phone]);
     await q('kiorly', `insert into "Appointment"(id, "tenantId", "clinicId", "patientId", "clinicianId", "startsAt", "endsAt", status, "updatedAt") values ($1,$2,$3,$4,$5, now() + interval '2 days', now() + interval '2 days 30 minutes', 'CONFIRMED', now())`, [aid, tid, cid, pid, uid]);
     await q('kiorex_platform', `insert into "CommsProductConfig"(product, "orgIds", "updatedAt") values ('kiorly-clinic', array[$1], now()) on conflict (product) do update set "orgIds" = array(select distinct unnest("CommsProductConfig"."orgIds" || array[$1]))`, [tid]);
     const id = `xp_om_${randomUUID().slice(0, 12)}`;
-    await q('kiorly', `insert into "OutboundMessage"(id, "tenantId", "patientId", "appointmentId", channel, "templateKey", "toPhone", body, "variablesJson", status) values ($1,$2,$3,$4,'WHATSAPP','appointment_reminder_whatsapp','+201055512345','synthetic', '{}'::jsonb, 'QUEUED')`, [id, tid, pid, aid]);
-    return { tid, id };
+    await q('kiorly', `insert into "OutboundMessage"(id, "tenantId", "patientId", "appointmentId", channel, "templateKey", "toPhone", body, "variablesJson", status) values ($1,$2,$3,$4,'WHATSAPP','appointment_reminder_whatsapp',$5,'synthetic', '{}'::jsonb, 'QUEUED')`, [id, tid, pid, aid, phone]);
+    return { tid, id, pid };
   }
   const hubRows = (key: string) => q('kiorex_platform', `select id, "dryRun", state from "Communication" where "idempotencyKey" = $1`, [key]);
   it('F2 Clinic reminder in SHADOW mode: one legacy send, the hub gets one dry run (nothing sent by the hub), the comparison is kept on the Clinic row, nothing queued', async (ctx) => {
@@ -116,5 +243,19 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
     const stale = await signedReq(KEYS.clinic, 'POST', '/requests', reminder(ORG_A), { ts: String(Date.now() - 10 * 60_000), nonce: randomUUID() }).send();
     expect(stale.status).toBe(401);
   });
-  pending('F9 no PHI: logs and events of the run carry no phone number, e-mail address, token or variable value');
+  it('F9 no PHI: no log line of any service and no Kiorex event, audit row or communication column of this run carries the run\'s phone numbers, OTP code or variable values', async (ctx) => {
+    if (!HUB || !SENSITIVE.length) return ctx.skip();
+    const { readFileSync, readdirSync } = await import('node:fs');
+    const logDir = new URL('../../../.e2e/logs/', import.meta.url).pathname;
+    const logs = readdirSync(logDir).filter((f) => /^xp-(clinic|kiorex|pharmacy|lab|radiology|passport)\.log$/.test(f)).map((f) => [f, readFileSync(logDir + f, 'utf8')] as const);
+    expect(logs.length).toBeGreaterThan(0);
+    const tables = [
+      ['kiorex_platform', `select payload::text t from "OutboxEvent"`], ['kiorex_platform', `select metadata::text t from "AuditLog" where action like 'comms.%'`],
+      ['kiorex_platform', `select concat_ws('|', "recipientRef", "templateKey", "failureCode") t from "Communication"`], ['kiorly', `select concat_ws('|', type, "eventId") t from "CommsInboundEvent"`],
+    ] as const;
+    const rows: string[] = []; for (const [db, sql] of tables) rows.push(...(await q(db, sql)).map((r: any) => String(r.t)));
+    const hits: string[] = [];
+    for (const v of SENSITIVE) { for (const [f, t] of logs) if (t.includes(v)) hits.push(`${f}: ${v.slice(0, 5)}…`); if (rows.some((r) => r.includes(v))) hits.push(`db: ${v.slice(0, 5)}…`); }
+    expect(hits, 'PHI or secret values found').toEqual([]);
+  });
 });
