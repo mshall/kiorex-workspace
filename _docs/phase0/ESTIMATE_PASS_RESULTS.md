@@ -93,3 +93,16 @@ Known limits: free-text drugs on no list are not detected by the Clinic (needs t
 - **Pharmacy e2e on 9b4c6bf (with the E16 change): 396 of 396 pass**, 0 failed, 0 skipped (after `npm install` for the newer engines tarball; before it every test failed with "sigv4 undefined", a stale install, not a code defect).
 - **kiorex-platform full integration run (150 suites, private DB, 1928 s, ad2a809 plus others' commits arriving mid-run): 144 suites passed, 5 failed, 1 skipped; 1733 tests passed, 13 failed, 1 skipped.** The 5 failures: `public-site` (sitemap test hard-codes lastmod 2026-11: test defect, from 1 Dec); `growth-cohorts` (flaky: passes on rerun); `messaging-real` and `channel-config` (stale install after a rebase: pass after `npm install`, 36 of 36 with demo-data excluded); `demo-data` (fails on a reused database because a row from an earlier run survives; not re-verified on a fresh database). Unit suite: 2257 pass, 1 old failure (`url-policy`).
 - E24 price-publish race test: not committed (fixture error); copy in the session notes folder. Not claimed.
+
+## Round 3 (2 Dec 2026): races, duplicates and isolation
+| Engine | Result | Evidence |
+|---|---|---|
+| E24 | defect fixed | publish race red (versions 1,2,3,4,4,4,4,4) then green; Clinic kiorex 35246d55, main fcdceea3; `PRICE_PUBLISH_LOCK=off` restores old behaviour |
+| E33 | defect fixed | 7 of 8 parallel dunning runs threw an invalid status transition (red), green after re-reading stored status; kiorex 9096a4dd, main 5d6b4440. Renewal run was already covered by an 8-parallel test |
+| E17 | no defect | Lab: 6 parallel signings = 1 version, 6 parallel releases = 1 record, cross-lab 404 (3 tests) |
+| E11, E12 | no defect | Clinic service-level isolation and authorization, 4 tests (kiorex 7c1ae412, main 732efe3e) |
+| E35, E15, E39 | no new test | existing: revenue-share engine unit tests, commission intake 8-parallel test, lab orders parallel test, outbox delivery unit tests; no new race test written; activation stays off |
+| E04 E09 E36 E41 E49 E01 E08 E10 E18 E23 E28 E44 E45 E48 | no new test | covered by the all-routes isolation sweeps (Clinic 927 routes, Pharmacy, Lab) and existing suites only; explicit per-engine tests not written in this pass |
+| platform tests | fixed | `public-site` sitemap test no longer hard-codes November (kiorex-platform 4a39eb1); `demo-data` and `public-site` pass 35/35 on a fresh database (the demo-data failure was a reused-database artefact) |
+
+Still failing and not mine: platform unit `url-policy` (robots Disallow misses `/:cc/preferences`, `/:cc/invite/:code`: needs a robots change in the web app), Passport `mfa-policy` Arabic RTL axe check.
