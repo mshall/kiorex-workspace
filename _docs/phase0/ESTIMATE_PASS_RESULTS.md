@@ -68,3 +68,23 @@ Clinic groups are file globs per engine (`clinic-eng.sh`, run on a299e124 before
 | E49 | 11/11 | 9/9 | 3/3 | 18/18 | - |
 
 Not separately run per engine (covered only by the whole-suite baselines): **E04 beyond Clinic**, **E08, E09, E11, E12, E18, E41, E49 in Pharmacy/Lab and the Kiorex platform** (E36/E41/E25/E39 on the platform ran in the 20-suite subset only). E10 also has the 231-test patient-identity package. **Engines still lacking evidence**: E08 country tax/terminology beyond Egypt (no other market pack exists), E12 FHIR export (none in Clinic), E15 cross-vertical order (three shapes, no shared test), E35 activation (blocked by counsel gate FD-10), E39 real WhatsApp/telehealth providers (FD-04 vendor), E45 live PACS/DICOM, E48 cross-product chain parity (different algorithms), E49 at scale and any real-environment proof (Gate F). Scores of these stay capped.
+
+## Round 2 (2 Dec 2026): E16 controlled-drug P0 and follow-ups
+| Place | Change | Red then green | Commit |
+|---|---|---|---|
+| Clinic (issue) | `EncountersService.finalize` refuses CONTROLLED_NOT_PERMITTED before any other gate: catalogue `DrugProduct.controlledSchedule` (additive nullable column, migration `20270318110000`) or market deny list `clinicalConfig.erxControlledIngredients`; no flag, no setting lifts it; dataset import maps `controlledSchedule` | `e16-controlled-block.integration.test.ts`: 3 of 4 failed first, 4/4 after; pure guard tests in `e16-erx-claims.node.test.ts` | kiorex 2203892a, main 921976a9 |
+| Pharmacy (intake, validate, line choice, dispense) | inbound PrescriptionIssued with a controlled item or a scheduled catalogue ingredient: 422 CONTROLLED_NOT_PERMITTED, nothing stored; validate, setLineDrug and dispense also refuse for KIORLY_E_RX; not behind ERX_TRUST_ENFORCE | `test/e16-controlled-erx.e2e.test.ts`: 3 of 4 failed first, 4/4 after; old `erx-signature` test updated (a controlled eRx is now refused at intake) | 9b4c6bf |
+| Platform relay | `parseRxEvent` rejects a PrescriptionIssued with a controlled item | `rx-relay-controlled.unit.spec.ts`: 4 failed first, 5/5 after; unit suite 2257 pass, only the old url-policy failure | 9f43e6c |
+| erx-core | rules locked by `controlled-p0.test.ts` (no code change; rules were already right) | 3/3 | 5a36f7d |
+| Engines package | the E06 fix already ships in `@kiorex/engines` 0.8.0 (published by another session); Lab adopted 0.8.0: typecheck clean, unit 464, flags/providers/audit e2e 34/34 | n/a | Lab 9ddb84a |
+
+Clinic after round 2: unit 1834 (1832 pass, 2 skipped); clinical + encounters + marketplace integration 207 (206 pass, 1 skipped). Pharmacy unit 398 (397 pass, 1 skipped). Pharmacy full e2e: first run 395/396 (the one failure was the superseded erx-signature expectation, since updated); a confirming rerun and the kiorex-platform 150-suite integration run were still in progress when this was written and are **not claimed**.
+
+Known limits: free-text drugs on no list are not detected by the Clinic (needs the regulator drug list: founder/regulator action); Clinic verification of an already-issued legacy snapshot is unchanged.
+
+### How to rerun on a private DB (gotchas)
+- Postgres containers on 127.0.0.1 only (`postgres:16-alpine`, port 55610; Passport needs a second one on 5433 with DB `kiorex_account`). Never point at the live Clinic.
+- Clinic: `DATABASE_URL=.../clinic_t JWT_SECRET=... CI=true NODE_ENV=test PDPC_EGYPT_LAUNCH_GATE_BYPASS=1 ALLOW_DEMO_SEED=true SEED_PILOT_TENANTS=true`, then `prisma migrate deploy`, `db:seed`, `db:seed:demo`, `db:seed:mobile` (integration tests need the seeded organisations), then `npm run test:unit|test:integration -w api`. Migration folders are named 2027xxxx: new ones must sort after `20270318100000`.
+- Pharmacy/Lab: `TEST_DATABASE_URL` on a fresh DB; Lab needs `JWT_SECRET` UNSET and `KIOREX_FLAGS_URL=http://localhost:4000/api/v1/control/v1/flags/snapshot` for two files; use `npm run db:test:prepare` first.
+- kiorex-platform: `TEST_DATABASE_URL`, `NODE_OPTIONS=--experimental-vm-modules`, `jest --selectProjects integration --runInBand` (150 suites, long; keep the machine awake). After a fast-forward run `npm install` (vendored tarballs change) and restore `package-lock.json` before rebasing.
+- Do not clone the workspace repo for edits (very slow); commit docs from the shared checkout touching only your own files; others leave dirty files there.
