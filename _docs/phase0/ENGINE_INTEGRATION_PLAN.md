@@ -297,3 +297,12 @@ Vendored 0.6.0 (file name, `package.json`, lock integrity updated; `npm ci --ign
 Push sender swap: with 0.6.0 `extraDataKeys` Lab keeps `alertKey`, `relatedType`, `relatedId`, `pushId`; the engine's closed data allow-list now also applies to Lab, so any other data key (for example a name) is no longer sent. Native iOS device tokens (64+ hex) now route to APNs, which needs the APNs key and an http2 client; before they were sent to FCM. Real push delivery was never verified in either version.
 
 Update: Lab is on engines 0.7.0 (parseOru skips a status-less ST/TX/FT OBX; a numeric OBX with no status still rejects); suites 461 unit, 474 of 474 e2e.
+
+## E16 e-signature in the rx relay: NOT WIRED (2 Dec 2026)
+
+The provider-port wiring (see `PROVIDER_WIRING.md`) covers maps, KYC licence advice, upload scanning, bank feed, national-ID check and push. The e-signature port (`esign`: DocuSign, CSC) is **not** wired into the eRx relay. Reason: the relay (`rx-relay.service.ts`) only forwards the Clinic's already signed prescription events to the pharmacy; there is no step in Kiorex where a signature is produced, so wiring one would invent a product behaviour and risk implying legal validity (every adapter result carries `legalValidity: NOT_ASSESSED`; the eRx stays OFF and is never described as integrated or legally valid). Needed first: a product decision on what is signed, by whom, for which document class, and counsel's view on the acceptable signature type. Nothing was changed in the relay.
+
+## Pharmacy on `@kiorex/engines` 0.7.0 (2 Dec 2026)
+
+Pharmacy `main` `80dcd74` vendors 0.7.0 (`vendor/kiorex-engines-0.7.0.tgz`, 0.3.0 removed) and takes the push sender (`providers.pushSender`), SigV4 signer (`providers.sigv4`) and webhook signature check (`providers.verifySignature`, replacing a local constant-time compare that the duplicate detector flagged) from the package; `providers/vendors/push.ts` and `sigv4.ts` are deleted. Behaviour change worth knowing: the shared push sender keeps only a closed list of id-like data keys, so Pharmacy passes its own id keys (`discrepancyId`, `alertId`, `lotId`, `rxId`, `requestId`, `featureKey`, `role`) as `extraDataKeys`; any other key, and any free text, is dropped (tested). Checked: `tsc` clean, unit 397 passed (1 skipped, needs a database variable), e2e 392 passed on a throwaway Postgres, Docker API image builds and resolves the package, `platform` suite 180 passed. Pharmacy had no push or SigV4 entries left in `arch-baseline.json` to clear. Not deployed.
+
