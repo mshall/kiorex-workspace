@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# Cross-product (xp) PRIVATE synthetic stack, 2 Dec 2026: Passport, Kiorly Clinic, Kiorex, Kiorly Pharmacy, Kiorly Lab and Kiorly Radiology, each built from a
+# THROW-AWAY clone of its repository's ORIGIN tip (never a product agent's working tree, never the founder's checkouts), each on its OWN FRESH database
+# (`xp_*`: empty, migrated, then the products' own synthetic demo seeds; no clone of a dev database, so no data of anyone else's run, of kx-test or of the
+# live Clinic can be in it). Nothing on the shared stack (:3010 :4000 :4400 :3100 :3200), on :3000 :5173 :5175 or on another private stack is touched.
+#
+#   scripts/xp-stack.sh src             clone or fast-forward .e2e/xp-src/<repo> to origin/<branch> of each local checkout (fetches origin first), npm ci when the lockfile changed,
+#                                       build; writes .e2e/xp-src/manifest.json (repo, ref, sha) for the run report. XP_REF_<REPO>=<sha|ref> pins one repo (e.g. XP_REF_KIOREX_PLATFORM=4a39eb17).
+#   scripts/xp-stack.sh up              fresh databases, migrate, seed, wire every stored URL to the private ports, start all six services, wait until ready
+#   scripts/xp-stack.sh env             the environment the xp suite needs (eval it)
+#   scripts/xp-stack.sh stop <svc> | start <svc>    one service (clinic kiorex pharmacy lab radiology passport): used by the outage tests
+#   scripts/xp-stack.sh down            stop everything this script started;   drop   down + drop the xp_* databases (sources are kept)
+# Ports: PORT_BASE (default 4950): Passport +0, fake upstream +1, Clinic +2, Kiorex +3, Pharmacy +4, Lab +5, Radiology +6.
+# Whole run:  scripts/xp-run.sh  (src, up, suites, report, down)
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; LOGS="$ROOT/.e2e/logs"; PIDS="$ROOT/.e2e/pids"; SRC="$ROOT/.e2e/xp-src"; mkdir -p "$LOGS" "$PIDS" "$SRC"
+export PATH="$HOME/.local/node-26/node-v26.13.1-darwin-arm64/bin:/Users/postgres/bin:$PATH" PGPASSWORD=postgres
+TAG=xp; PORT_BASE=${PORT_BASE:-4950}
+P_PASSPORT=$PORT_BASE; P_UPSTREAM=$((PORT_BASE+1)); P_CLINIC=$((PORT_BASE+2)); P_KIOREX=$((PORT_BASE+3)); P_PHARMACY=$((PORT_BASE+4)); P_LAB=$((PORT_BASE+5)); P_RAD=$((PORT_BASE+6))
+ALL_PORTS="$P_PASSPORT $P_UPSTREAM $P_CLINIC $P_KIOREX $P_PHARMACY $P_LAB $P_RAD"
+for p in $ALL_PORTS; do case $p in 3000|5173|5175|3010|4000|4400|3100|3200) echo "refusing shared port $p"; exit 3;; esac; done
+# its OWN Postgres cluster (never the shared :5433 one): .e2e/xp-pgdata on XP_PG_PORT (default 5499), trust auth on 127.0.0.1 only
+XP_PG_PORT=${XP_PG_PORT:-5499}; XP_PGDATA="$ROOT/.e2e/xp-pgdata"
+PSQL="psql -q -h 127.0.0.1 -p $XP_PG_PORT -U postgres"
+DB() { echo "postgresql://postgres:postgres@127.0.0.1:$XP_PG_PORT/$1?schema=public&connection_limit=6"; }
+ensure_pg() {
+  [ -f "$XP_PGDATA/PG_VERSION" ] || initdb -D "$XP_PGDATA" -U postgres --auth=trust -E UTF8 --locale=C >/dev/null
+  pg_ctl -D "$XP_PGDATA" status >/dev/null 2>&1 || pg_ctl -D "$XP_PGDATA" -l "$LOGS/$TAG-postgres.log" -o "-p $XP_PG_PORT -c listen_addresses=127.0.0.1 -c max_connections=400 -c fsync=off" -w start >/dev/null
+}
+DBS="kiorly kiorex_platform kiorly_pharmacy kiorly_lab kiorex_account kiorly_radiology"
+IDP_CFG="$ROOT/.e2e/$TAG-idp.json"
+port_pid() { lsof -nP -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1 || true; }
+fail() { echo "!! $1 FAILED, last lines of $2:" >&2; tail -40 "$2" >&2; exit 1; }
+# repo dir under kiorex-v2 | branch on origin | clone name
+REPOS="clinics-management:kiorex kiorex-platform:main kiorly-pharmacy:main kiorly-lab:main kiorly-radiology:main kiorex-account:main"
+S() { echo "$SRC/$1"; }
+
+# synthetic secrets of this private stack only (no real credential exists anywhere in it)
+RAD_ENV="KIOREX_PASSPORT_MODE=real KIOREX_BASE_URL=http://localhost:$P_KIOREX KIOREX_PARTNER_CLIENT_KEY=kx_rad_xp_dev KIOREX_PARTNER_CLIENT_SECRET=xp_rad_webhook_secret_0123456789abcdef RM_KIOREX_WEBHOOK_URL=http://localhost:$P_KIOREX/api/v1/webhooks/radiology RM_KIOREX_CLIENT_KEY=kx_rad_xp_dev KX_SECRET_RADIOLOGY_WEBHOOK=xp_rad_webhook_secret_0123456789abcdef RM_OUTBOX_INTERVAL_MS=1000 RM_MODE=simulated RM_TOKEN_SECRET=xp_rm_token_secret_0123456789abcdef RM_ATTESTATION_SECRET=xp_rm_attest_secret_0123456789ab RM_IMAGE_SECRET=xp_rm_image_secret_0123456789abcd RM_IDENTITY_KEY=xp_rm_identity_key_0123456789 RM_SECRETS_KEY=eHBfcm1fc2VjcmV0c19rZXlfMzJfYnl0ZXNfbG9uZyE= RM_WORKERS=off RM_INBOX_TICK=off"
+# each service first reads its committed .env.example (development defaults, no real secret), then the explicit env of its command line wins
+start() { local name=$1 cwd=$2; shift 2; (cd "$cwd" && { [ -f .env.example ] && { set -a; . ./.env.example; set +a; } || true; } && exec nohup "$@" >> "$LOGS/$TAG-$name.log" 2>&1) & echo $! > "$PIDS/$TAG-$name.pid"; }
+wait_ready() { for i in $(seq 1 150); do curl -fs -m3 "$2" >/dev/null 2>&1 && { echo "$1 ready"; return 0; }; sleep 1; done; echo "$1 NOT ready - see $LOGS/$TAG-$1.log"; return 1; }
+
+start_svc() {
+  case $1 in
+  passport) start passport "$(S kiorex-account)/apps/dev-idp" env NODE_ENV=development PORT=$P_PASSPORT KX_FAKE_UPSTREAM_PORT=$P_UPSTREAM KX_IDP_CONFIG="$IDP_CFG" DATABASE_URL="$(DB ${TAG}_kiorex_account)" npx tsx src/index.ts
+    wait_ready passport "http://localhost:$P_PASSPORT/.well-known/openid-configuration" ;;
+  clinic) start clinic "$(S clinics-management)/apps/api" env NODE_ENV=development SIGNIN_DEFAULT_METHOD=PASSWORD PORT=$P_CLINIC OUTBOX_POLL_INTERVAL_MS=1000 APP_WEB_URL=http://localhost:5174 DATABASE_URL="$(DB ${TAG}_kiorly)" \
+      KIOREX_OUTBOX_WEBHOOK_URL="http://localhost:$P_KIOREX/api/v1/webhooks/kiorly" KIOREX_OUTBOX_WEBHOOK_SECRET=kx_dev_webhook_secret \
+      KIOREX_CONTROL_PLANE_URL="http://localhost:$P_KIOREX" KIOREX_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIOREX_FLAGS_SECRET=ff_dev_secret_change_me \
+      KIOREX_OIDC_ISSUER="http://localhost:$P_PASSPORT" KIOREX_PASSPORT_MODE=real PATIENT_IDENTITY_EVENTS_OUTBOX=on node --enable-source-maps dist/src/main.js
+    wait_ready clinic "http://localhost:$P_CLINIC/api/v1/health/ready" ;;
+  kiorex) start kiorex "$(S kiorex-platform)/apps/api" env NODE_ENV=development PORT=$P_KIOREX OUTBOX_POLL_INTERVAL_MS=1000 RX_RELAY_POLL_INTERVAL_MS=500 DATABASE_URL="$(DB ${TAG}_kiorex_platform)" JOBS_ENABLED=true PSP_MODE=sandbox-fake MESSAGING_MODE=log AI_PROVIDER=fake \
+      IMPORT_TARGET_MODE=kiorly SANDBOX_PAYMENTS_ALLOWED=true OIDC_ISSUER="http://localhost:$P_PASSPORT" KIORLY_BASE_URL="http://localhost:$P_CLINIC/marketplace/v1" \
+      KIORLY_PHARMACY_BASE_URL="http://localhost:$P_PHARMACY" KIORLY_LAB_BASE_URL="http://localhost:$P_LAB" KIOREX_PAY_LINK_BASE_URL="http://localhost:$P_KIOREX/api/v1/pay/links" PUBLIC_BASE_URL="http://localhost:$P_KIOREX" \
+      node --enable-source-maps dist/main.js
+    wait_ready kiorex "http://localhost:$P_KIOREX/api/v1/health/ready" ;;
+  pharmacy) start pharmacy "$(S kiorly-pharmacy)/apps/api" env NODE_ENV=development PORT=$P_PHARMACY DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" AUTH_MODE=local AUTH_ACCEPT_PASSPORT=true OIDC_ISSUER="http://localhost:$P_PASSPORT" \
+      KIOREX_PRODUCT_KEY=ff_kiorly-pharmacy_dev SIGNIN_DEFAULT_METHOD=PASSWORD SIGNIN_RATE_PER_IP_PER_MINUTE=100000 $PARTNER_ENV node --enable-source-maps dist/main.js
+    wait_ready pharmacy "http://localhost:$P_PHARMACY/api/v1/health/ready" ;;
+  lab) start lab "$(S kiorly-lab)/apps/api" env NODE_ENV=development PORT=$P_LAB PUBLIC_BASE_URL=http://localhost:5193 DATABASE_URL="$(DB ${TAG}_kiorly_lab)" AUTH_MODE=dev AUTH_ACCEPT_PASSPORT=true KIOREX_OIDC_ISSUER="http://localhost:$P_PASSPORT" \
+      KIOREX_PRODUCT_KEY=ff_kiorly-lab_dev KIOREX_WEBHOOK_URL="http://localhost:$P_KIOREX/api/v1/webhooks/kiorly" SIGNIN_DEFAULT_METHOD=PASSWORD $PARTNER_ENV node --enable-source-maps dist/main.js
+    wait_ready lab "http://localhost:$P_LAB/api/v1/health/ready" ;;
+  radiology) start radiology "$(S kiorly-radiology)/apps/api" env NODE_ENV=development PORT=$P_RAD DATABASE_URL="$(DB ${TAG}_kiorly_radiology)" RM_PUBLIC_BASE_URL="http://localhost:$P_RAD" $RAD_ENV node src/main.ts
+    wait_ready radiology "http://localhost:$P_RAD/v1/auth/dev-orgs" ;;
+  *) echo "unknown service $1"; exit 2 ;;
+  esac
+}
+port_of() { case $1 in passport) echo $P_PASSPORT;; clinic) echo $P_CLINIC;; kiorex) echo $P_KIOREX;; pharmacy) echo $P_PHARMACY;; lab) echo $P_LAB;; radiology) echo $P_RAD;; esac; }
+stop_svc() { local p pid; p=$(port_of "$1"); pid=$(port_pid "$p"); [ -z "$pid" ] && return 0; kill "$pid" 2>/dev/null || true; for i in $(seq 1 20); do [ -z "$(port_pid "$p")" ] && return 0; sleep 0.5; done; kill -9 "$pid" 2>/dev/null || true; }
+PARTNER_ENV="KIOREX_MODE=real KIOREX_BASE_URL=http://localhost:$P_KIOREX FLAGS_POLL_ENABLED=true FLAGS_POLL_INTERVAL_MS=1500 KIOREX_FLAGS_URL=http://localhost:$P_KIOREX/api/v1/control/v1/flags/snapshot KIOREX_PRODUCT_SECRET=ff_dev_secret_change_me OUTBOX_POLL_INTERVAL_MS=1000"
+
+case "${1:-}" in
+  env)
+    cat <<EOF
+export E2E_PASSPORT_URL=http://localhost:$P_PASSPORT E2E_KIORLY_URL=http://localhost:$P_CLINIC E2E_KIOREX_URL=http://localhost:$P_KIOREX E2E_PHARMACY_URL=http://localhost:$P_PHARMACY E2E_LAB_URL=http://localhost:$P_LAB E2E_RADIOLOGY_URL=http://localhost:$P_RAD
+export E2E_DB_MAP=kiorex_platform=${TAG}_kiorex_platform,kiorly=${TAG}_kiorly,kiorly_pharmacy=${TAG}_kiorly_pharmacy,kiorly_lab=${TAG}_kiorly_lab,kiorex_account=${TAG}_kiorex_account,kiorly_radiology=${TAG}_kiorly_radiology
+export KX_LOCAL_TOTP_FILE=$SRC/kiorex-account/.local/totp-secrets.json E2E_PG_PORT=$XP_PG_PORT E2E_PASSPORT_LOG=$LOGS/$TAG-passport.log E2E_OPS_CACHE=$ROOT/e2e/.cache/ops-login-$TAG.json E2E_XP_STACK=1 E2E_STACK_SCRIPT=xp-stack.sh E2E_XP_MANIFEST=$SRC/manifest.json
+export PATH="$HOME/.local/node-26/node-v26.13.1-darwin-arm64/bin:\$PATH"
+EOF
+    exit 0 ;;
+  stop) stop_svc "${2:?service}"; exit 0 ;;
+  start) [ -n "$(port_pid "$(port_of "${2:?service}")")" ] && exit 0; start_svc "$2"; exit 0 ;;
+  down)
+    for f in "$PIDS"/$TAG-*.pid; do [ -f "$f" ] && kill "$(cat "$f")" 2>/dev/null || true; rm -f "$f"; done
+    for p in $ALL_PORTS; do pid=$(port_pid $p); [ -n "$pid" ] && { kill "$pid" 2>/dev/null || true; }; done; sleep 2
+    for p in $ALL_PORTS; do pid=$(port_pid $p); [ -n "$pid" ] && kill -9 "$pid" 2>/dev/null || true; done
+    rm -f "$ROOT/e2e/.cache/ops-login-$TAG.json"; exit 0 ;;
+  drop) "$0" down; pg_ctl -D "$XP_PGDATA" status >/dev/null 2>&1 && { for d in $DBS; do $PSQL -d postgres -c "drop database if exists ${TAG}_$d" 2>/dev/null || true; done; pg_ctl -D "$XP_PGDATA" -m fast stop >/dev/null; }; rm -f "$IDP_CFG"; exit 0 ;;
+  src)
+    echo '{ "createdAt": "'"$(date -u +%FT%TZ)"'", "repos": [' > "$SRC/manifest.json.tmp"; first=1
+    for spec in $REPOS; do
+      repo=${spec%%:*}; br=${spec##*:}; local_repo="$ROOT/$repo"; dst="$(S $repo)"
+      git -C "$local_repo" fetch -q origin "$br" 2>/dev/null || echo "warn: fetch $repo failed, using the last fetched origin/$br"
+      var="XP_REF_$(echo "$repo" | tr 'a-z-' 'A-Z_')"; ref="${!var:-refs/remotes/origin/$br}"
+      sha=$(git -C "$local_repo" rev-parse "$ref^{commit}")
+      [ -d "$dst/.git" ] || { git clone -q --no-hardlinks --no-checkout "$local_repo" "$dst"; git -C "$dst" remote remove origin; }
+      before=$(git -C "$dst" rev-parse -q --verify HEAD:package-lock.json 2>/dev/null || echo none)
+      git -C "$dst" fetch -q "$local_repo" "$sha" && git -C "$dst" checkout -q --detach -f "$sha" && git -C "$dst" clean -qfdx -e node_modules -e dist -e '*/node_modules' >/dev/null
+      after=$(git -C "$dst" rev-parse HEAD:package-lock.json)
+      if [ "$before" != "$after" ] || [ ! -d "$dst/node_modules" ]; then echo "npm ci $repo"; (cd "$dst" && npm ci --no-audit --no-fund --ignore-scripts) > "$LOGS/$TAG-npm-$repo.log" 2>&1 || fail "npm ci $repo" "$LOGS/$TAG-npm-$repo.log"; fi
+      [ $first = 1 ] && first=0 || echo ',' >> "$SRC/manifest.json.tmp"
+      printf '{ "repo": "%s", "ref": "%s", "sha": "%s", "subject": %s }' "$repo" "$ref" "$sha" "$(git -C "$dst" log -1 --format=%s | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(JSON.stringify(s.trim())))')" >> "$SRC/manifest.json.tmp"
+    done
+    echo '] }' >> "$SRC/manifest.json.tmp"; mv "$SRC/manifest.json.tmp" "$SRC/manifest.json"
+    # builds (inside the throw-away clones only; prisma generate only needs a syntactically valid URL)
+    export DATABASE_URL="$(DB ${TAG}_kiorly)"
+    (cd "$(S clinics-management)" && npm run build -w @kiorly/field-visit && cd apps/api && npx prisma generate && npx nest build) > "$LOGS/$TAG-build-clinic.log" 2>&1 || fail "clinic build" "$LOGS/$TAG-build-clinic.log"
+    (cd "$(S kiorex-platform)/apps/api" && npx prisma generate && npm run build) > "$LOGS/$TAG-build-kiorex.log" 2>&1 || fail "kiorex build" "$LOGS/$TAG-build-kiorex.log"
+    (cd "$(S kiorly-pharmacy)/apps/api" && npx prisma generate && npm run build) > "$LOGS/$TAG-build-pharmacy.log" 2>&1 || fail "pharmacy build" "$LOGS/$TAG-build-pharmacy.log"
+    (cd "$(S kiorly-lab)/apps/api" && npx prisma generate && npm run build) > "$LOGS/$TAG-build-lab.log" 2>&1 || fail "lab build" "$LOGS/$TAG-build-lab.log"
+    cat "$SRC/manifest.json"; exit 0 ;;
+  up) ;;
+  *) echo "usage: $0 src | up | env | stop <svc> | start <svc> | down | drop"; exit 2 ;;
+esac
+
+[ -f "$SRC/manifest.json" ] || { echo "run '$0 src' first"; exit 1; }
+for p in $ALL_PORTS; do [ -n "$(port_pid $p)" ] && { echo "port $p busy - run '$0 down' first"; exit 1; }; done
+
+ensure_pg
+# ---- 1. FRESH databases: empty, migrated, then the products' own synthetic seeds (idempotent; demo passwords only on this private stack)
+for d in $DBS; do $PSQL -d postgres -c "drop database if exists ${TAG}_$d" -c "create database ${TAG}_$d" >/dev/null; done
+(cd "$(S kiorex-platform)/apps/api" && set -a && . ./.env.example && set +a && DATABASE_URL="$(DB ${TAG}_kiorex_platform)" npx prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorex_platform)" npx ts-node --transpile-only prisma/seed.ts) > "$LOGS/$TAG-seed-kiorex.log" 2>&1 || fail "kiorex migrate/seed" "$LOGS/$TAG-seed-kiorex.log"
+(cd "$(S clinics-management)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly)" npx prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorly)" PRISMA_SEED_ENSURE_DEMO_PASSWORDS=true npx tsx prisma/seed.ts) > "$LOGS/$TAG-seed-clinic.log" 2>&1 || fail "clinic migrate/seed" "$LOGS/$TAG-seed-clinic.log"
+(cd "$(S kiorly-pharmacy)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" npx prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" KIOREX_BASE_URL=http://localhost:$P_KIOREX DEMO_SEED_ALLOWED=true node --require @swc-node/register prisma/seed.ts) > "$LOGS/$TAG-seed-pharmacy.log" 2>&1 || fail "pharmacy migrate/seed" "$LOGS/$TAG-seed-pharmacy.log"
+(cd "$(S kiorly-lab)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly_lab)" npx prisma migrate deploy && DEMO_SEED_ALLOWED=true KIORLY_ENV=local KIOREX_BASE_URL=http://localhost:$P_KIOREX DATABASE_URL="$(DB ${TAG}_kiorly_lab)" npx tsx src/seed/seed.ts) > "$LOGS/$TAG-seed-lab.log" 2>&1 || fail "lab migrate/seed" "$LOGS/$TAG-seed-lab.log"
+# every stored URL points at the private ports (the Kiorex seed writes the shared default ports into the dev partner registrations)
+$PSQL -d ${TAG}_kiorex_platform -c "update \"PartnerRegistration\" set \"baseUrl\" = case when kind = 'PHARMACY' then 'http://localhost:$P_PHARMACY' when kind in ('LAB','LAB_NURSE') then 'http://localhost:$P_LAB' else \"baseUrl\" end" \
+  -c "update \"ProductRegistration\" set \"webhookUrl\" = 'http://localhost:$P_CLINIC/api/v1/feature-flags/kiorex/changed' where product = 'kiorly-clinic'" >/dev/null 2>&1 || true
+$PSQL -d ${TAG}_kiorly_pharmacy -c "update \"IntegrationClient\" set \"kiorexBaseUrl\" = 'http://localhost:$P_KIOREX' where \"kiorexBaseUrl\" like 'http://localhost:%'" >/dev/null 2>&1 || true
+$PSQL -d ${TAG}_kiorly_lab -c "update \"IntegrationClient\" set \"kiorexBaseUrl\" = 'http://localhost:$P_KIOREX' where \"kiorexBaseUrl\" like 'http://localhost:%'" >/dev/null 2>&1 || true
+
+# ---- 2. private Passport: committed idp.json with every local URL moved to the private ports
+sed -e "s#localhost:3010#localhost:$P_CLINIC#g" -e "s#localhost:3100#localhost:$P_PHARMACY#g" -e "s#localhost:3200#localhost:$P_LAB#g" -e "s#localhost:4000#localhost:$P_KIOREX#g" -e "s#localhost:4400#localhost:$P_PASSPORT#g" -e "s#localhost:4401#localhost:$P_UPSTREAM#g" "$(S kiorex-account)/config/idp.json" > "$IDP_CFG"
+
+# ---- 3. start (Radiology migrates its own schema on boot; the xp suite onboards its own synthetic imaging centre through the API)
+for s in passport kiorex clinic pharmacy lab radiology; do start_svc $s; done
+echo "xp stack: passport :$P_PASSPORT clinic :$P_CLINIC kiorex :$P_KIOREX pharmacy :$P_PHARMACY lab :$P_LAB radiology :$P_RAD (sources: $SRC/manifest.json)"

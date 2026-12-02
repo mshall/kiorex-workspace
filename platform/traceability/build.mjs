@@ -279,4 +279,16 @@ write("gap-list.json", { note: "Prioritised from this audit's evidence. P0 = blo
 writeFileSync(join(OUT, "evidence/discrepancies.json"), JSON.stringify({ count: discrepancies.length, discrepancies }, null, 1) + "\n");
 const byKind = {}; for (const d of discrepancies) byKind[d.kind] = (byKind[d.kind] ?? 0) + 1;
 write("event-discrepancies.json", { contracts: { version: E.contracts.version, count: index.length, byStatus: E.contracts.byStatus, byProducer: E.contracts.byProducer }, counts: byKind, discrepancies });
+// ---------- runtime results of the cross-product harness (e2e/scripts/xp-run.sh): merged so a regeneration never drops or invents them
+{
+  const { loadXpResults, mergeXpRun } = await import("./lib/xp-results.mjs");
+  const run = loadXpResults(OUT);
+  if (run) {
+    const rd = (n) => JSON.parse(readFileSync(join(OUT, n), "utf8"));
+    const e2eM = rd("e2e-coverage-matrix.json"), rdM = rd("engine-readiness-matrix.json");
+    mergeXpRun(e2eM, rdM, rd("user-flow-registry.json"), run);
+    writeFileSync(join(OUT, "e2e-coverage-matrix.json"), JSON.stringify(e2eM, null, 1) + "\n");
+    writeFileSync(join(OUT, "engine-readiness-matrix.json"), JSON.stringify(rdM, null, 1) + "\n");
+  }
+}
 console.log("built", { engines: registry.length, productRows: productMap.length, events: events.length, flows: flows.length, discrepancies: byKind });

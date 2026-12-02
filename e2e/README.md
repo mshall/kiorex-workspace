@@ -64,3 +64,20 @@ Notes
 
 
 **30-security on its own PRIVATE production-mode stack.** `npm run test:security` (= `scripts/sec-stack.sh up --prod`, `eval "$(scripts/sec-stack.sh env)"`, `vitest run test/30-security.e2e.ts`, `sec-stack.sh down`): Clinic :4301, Kiorex :4300, Pharmacy :4302, Lab :4303 and a private Passport :4304 (own `sec_kiorex_account` clone, `KX_IDP_CONFIG` copy of `idp.json` re-pointed to these ports), every build in `dist-sec`, current migrations and the Kiorex seed applied to the clones. It reads and writes nothing on the shared stack (:3010 :4000 :4400 :3100 :3200). `scripts/svc.sh` refuses to touch the shared Clinic unless `SVC_ALLOW_SHARED=1` is set by hand (with `E2E_FULL_STACK` it delegates to the private stack).
+
+## Cross-product harness (xp, 2 Dec 2026): the six master flows across every product, on a private synthetic stack
+
+`scripts/xp-run.sh` (or step by step: `scripts/xp-stack.sh src | up | env | stop <svc> | start <svc> | down | drop`) builds Passport, Kiorly Clinic, Kiorex, Kiorly Pharmacy, Kiorly Lab and Kiorly Radiology from THROW-AWAY clones of each repository's **origin tip** (`.e2e/xp-src/`, `XP_REF_<REPO>=<sha>` pins one), starts its **own Postgres cluster** on :5499 (`.e2e/xp-pgdata`) with **fresh** databases migrated and seeded only by the products' synthetic demo seeds, and runs the services on :4950-:4956. It never touches the shared stack, the shared :5433 cluster, kx-test, the live Clinic or the founder's checkouts, and the suites refuse to run anywhere else (`requireXpStack`, `XP` gate in `src/xp.ts`).
+
+| File | Flow | What it adds to the legacy suites |
+|---|---|---|
+| xp-00-bootstrap | all | private ports and Postgres, source manifest, ops (TOTP) and patient sign-in through the private Passport, provider sync |
+| xp-01-registration | F1 | QR self-registration, idempotent resubmit, duplicate person sent to human review (never auto-merged), parallel accept race, reject, events to Kiorex without PHI, cross-tenant refusal, Health Passport redeemed through the real signed Kiorex route, token replay refused |
+| xp-03-erx | F3 | E16 controlled block at Clinic, Kiorex relay and Pharmacy; cancel/amend race; dispense/cancel race; single dispense and quantity bound |
+| xp-04-lab-correction | F4 | released result corrected, v2 released: correction must reach the Kiorex wallet and the ordering Clinic (G-P0-01) |
+| xp-05-radiology | F5 | Clinic referral -> Kiorex -> Radiology inbox (dedupe, tombstone), RIS until the PACS boundary, Kiorex radiology consumer; transport gaps asserted as FINDING / BLOCKED, harness-carried hops labelled HARNESS_BRIDGED |
+| xp-06-payment | F6 | deposit capture (parallel completes), release on visit completion, payout once and recorded at the Clinic, settlement import idempotent, reconciliation, callback never arrives, Gate D invariants |
+| xp-07-failure-injection | cross | stale, forged, tampered, malformed and unknown events; replayed nonce; Clinic stopped during confirm; consent revoked before and after hand-off (G-P0-02); cross-tenant on Clinic, Kiorex and Radiology |
+| xp-99-invariants | F6, all | Gate D sweep over the whole run (Kiorex ledger, Clinic deposits, Pharmacy stock), no dead outbox rows, one receipt per event id, no synthetic name or phone stored at Kiorex |
+
+Legacy suites run unchanged on the same stack (after the xp suites, because 41's last test revokes the lab facility): 01-passport, 03-booking-golden, 07-cancellation-refund, 40-edge-money, 41-lab-orders-cross-product, 58-erx-relay. `xp/report.mjs` writes `platform/traceability/xp-run-results.json` (run id, commits, configuration, every test with its status) and merges it into `e2e-coverage-matrix.json` and `engine-readiness-matrix.json`; `node platform/traceability/check.mjs` (R10) fails if the matrices disagree with that run or claim a pass with failed or skipped tests.

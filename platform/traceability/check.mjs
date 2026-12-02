@@ -9,12 +9,17 @@
 //   R5 a registered event has no emission site and is not in the ratchet baseline (new violation)
 //   R6 a package or module cycle exists (live recompute of platform/engines imports; recorded package graph)
 //   R7 the committed registries are stale against the contracts index or the inventory on disk
+//   R8 an emitted-but-unregistered event name (not noise) is new against the ratchet (fitness-baseline.json unregisteredEmitted), or a ratchet entry is stale
+//   R9 contract pin drift regresses: a product's @kiorex/contracts pin is older than its ratchet entry, a product is missing from the ratchet, or a pin is newer than the index
+//   R10 runtime e2e results are inconsistent: the matrix's xpRun is not the committed xp-run-results.json run, a flow label disagrees with its tests, or a scenario claims
+//       LOCAL_E2E_TESTED with failed or skipped tests (a skipped or failed test is never a pass)
 // The baseline (fitness-baseline.json) is a RATCHET of the present, documented state with gap ids. It may only shrink: an entry that
 // is no longer a violation must be removed (the check fails on a stale baseline entry), and a new violation fails. It is not a waiver.
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tarjan } from "./lib/graph.mjs";
+import { flowVerdicts } from "./lib/xp-results.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WS = join(HERE, "../..");
@@ -83,6 +88,39 @@ export function runChecks({ live = true, data = null } = {}) {
     for (const m of mods) for (const x of readFileSync(join(engDir, m + ".ts"), "utf8").matchAll(/from\s+["']\.\/([\w-]+)(?:\.ts)?["']/g)) if (x[1] !== m) edges.push([m, x[1]]);
     for (const cyc of tarjan(mods, edges)) fail("R6", `import cycle among platform/engines modules: ${cyc.join(" <-> ")}`);
   }
+  // R8 unregistered emitted events: ratchet
+  if (baseline.unregisteredEmitted) {
+    const now = new Set(producers.unregisteredEmitted.filter((u) => !u.noise).map((u) => `${u.repo}:${u.type}`));
+    for (const k of now) if (!baseline.unregisteredEmitted.includes(k)) fail("R8", `${k} is emitted but not registered in kiorex-contracts and not in the fitness-baseline ratchet (register it or record an ADR)`);
+    for (const k of baseline.unregisteredEmitted) if (!now.has(k)) fail("R8", `stale baseline entry ${k}: it is registered or no longer emitted, remove it from fitness-baseline.json`);
+  }
+  // R9 contract pin drift: ratchet per product (a pin may move forward, never back)
+  if (baseline.contractPins) {
+    const ver = (s) => (String(s ?? "").match(/(\d+)\.(\d+)\.(\d+)/) ?? []).slice(1).map(Number);
+    const cmp = (a, b) => { for (let i = 0; i < 3; i++) { if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) - (b[i] ?? 0); } return 0; };
+    const idxVer = idxPath ? ver(j(idxPath).version) : null;
+    for (const [product, deps] of Object.entries(prod.pinned ?? {})) {
+      const pin = deps?.["@kiorex/contracts"]; if (!pin) continue;
+      const v = ver(pin); const base = baseline.contractPins[product];
+      if (!base) { fail("R9", `${product} pins @kiorex/contracts ${v.join(".")} and has no ratchet entry in fitness-baseline.json contractPins`); continue; }
+      if (cmp(v, ver(base)) < 0) fail("R9", `${product} contracts pin went BACK from ${base} to ${v.join(".")}`);
+      if (idxVer?.length && cmp(v, idxVer) > 0) fail("R9", `${product} pins contracts ${v.join(".")}, newer than the index on disk ${idxVer.join(".")}`);
+      if (idxVer?.length && cmp(v, idxVer) < 0) notes.push(`contracts pin drift: ${product} ${v.join(".")} < index ${idxVer.join(".")}`);
+    }
+  }
+  // R10 runtime results integrity
+  const xpPath = join(HERE, "xp-run-results.json");
+  const run = data ? data["xp-run-results.json"] ?? null : existsSync(xpPath) ? j(xpPath) : null;
+  if (run) {
+    if (e2e.xpRun?.runId !== run.runId) fail("R10", `e2e-coverage-matrix xpRun (${e2e.xpRun?.runId ?? "none"}) is not the committed run ${run.runId} (rerun e2e/xp/report.mjs or build.mjs)`);
+    const t = run.totals; if (t.tests !== t.passed + t.failed + t.skipped || t.tests !== run.tests.length) fail("R10", "xp-run-results totals do not add up");
+    const fv = flowVerdicts(run);
+    for (const [f, x] of Object.entries(fv)) if (e2e.xpRun && e2e.xpRun.flows?.[f]?.label !== x.label) fail("R10", `${f} is labelled ${e2e.xpRun.flows?.[f]?.label} in the matrix but ${x.label} by its tests`);
+    for (const s of e2e.scenarios) if (s.evidenceLabel === "LOCAL_E2E_TESTED" && (!s.runtime || s.runtime.failed || s.runtime.skipped)) fail("R10", `${s.flow} "${s.scenario}" claims LOCAL_E2E_TESTED without a clean runtime row`);
+    for (const e of ready.engines) { const c = e.dimensions.crossProductE2E; if (c && c.label === "LOCAL_E2E_TESTED" && c.flowsNotPassed?.length) fail("R10", `${e.engineId} crossProductE2E claims LOCAL_E2E_TESTED with flows not passed`); }
+    notes.push(`xp run ${run.runId}: ${t.passed}/${t.tests} passed, ${t.failed} failed, ${t.skipped} skipped`);
+  }
+
   // flows sanity: every stage endpoint resolved, every flow event registered
   for (const f of flows.flows) for (const s of f.stages) { for (const ep of s.endpoints) if (!ep.resolved) fail("R2", `${f.flowId}/${s.id} endpoint ${ep.method} ${ep.path} did not resolve`); for (const ev of s.events) if (!regNames.has(ev)) fail("R2", `${f.flowId}/${s.id} names unregistered event ${ev}`); }
   if (flows.flows.length !== 6) fail("R2", `expected six flows, found ${flows.flows.length}`);

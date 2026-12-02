@@ -2,7 +2,7 @@
 // this suite runs it on the committed registries and proves it FAILS on each class of violation (mutation tests on in-memory copies).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runChecks } from "../traceability/check.mjs";
@@ -10,7 +10,7 @@ import { runChecks } from "../traceability/check.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const T = join(HERE, "../traceability");
 const NAMES = ["engine-registry", "engine-product-map", "engine-readiness-matrix", "engine-dependency-graph", "event-producer-registry", "event-consumer-registry", "event-contract-matrix", "user-flow-registry", "e2e-coverage-matrix", "fitness-baseline"].map((n) => `${n}.json`);
-const load = () => Object.fromEntries(NAMES.map((n) => [n, JSON.parse(readFileSync(join(T, n), "utf8"))]));
+const load = () => ({ ...Object.fromEntries(NAMES.map((n) => [n, JSON.parse(readFileSync(join(T, n), "utf8"))])), ...(existsSync(join(T, "xp-run-results.json")) ? { "xp-run-results.json": JSON.parse(readFileSync(join(T, "xp-run-results.json"), "utf8")) } : {}) });
 const failed = (data: any, rule: string) => runChecks({ live: false, data }).failures.some((f: string) => f.startsWith(rule + ":"));
 
 test("committed registries pass the traceability fitness check (live against the contracts index and inventory)", () => {
@@ -67,4 +67,24 @@ test("flows: six flows, every stage endpoint resolved to a source location", () 
 test("independent status dimensions: nothing is SIGNED_IN_VERIFIED or LOCAL_E2E_TESTED without evidence", () => {
   const d = load();
   for (const e of d["engine-readiness-matrix.json"].engines) { assert.notEqual(e.dimensions.signedInVerified, "SIGNED_IN_VERIFIED", e.engineId); assert.notEqual(e.dimensions.e2e, "LOCAL_E2E_TESTED", e.engineId); }
+});
+
+test("R8 fails on a NEW emitted-but-unregistered event (ratchet), and on a stale ratchet entry", () => {
+  const d = load(); d["event-producer-registry.json"].unregisteredEmitted.push({ type: "BrandNewTopic", repo: "kiorly-lab", noise: false, classification: "LOCAL_TOPIC (documented)" });
+  assert.ok(failed(d, "R8"));
+  const d2 = load(); d2["fitness-baseline.json"].unregisteredEmitted.push("kiorly-lab:GoneTopic");
+  assert.ok(failed(d2, "R8"));
+});
+test("R9 fails when a product's contracts pin goes back, or a product has no pin ratchet", () => {
+  const d = load(); const [prod] = Object.keys(d["fitness-baseline.json"].contractPins); d["engine-product-map.json"].pinned[prod]["@kiorex/contracts"] = "file:../../vendor/kiorex-contracts-1.0.0.tgz";
+  assert.ok(failed(d, "R9"));
+  const d2 = load(); delete d2["fitness-baseline.json"].contractPins[prod];
+  assert.ok(failed(d2, "R9"));
+});
+test("R10 fails when a scenario claims LOCAL_E2E_TESTED with a failed or skipped runtime row, or a flow label disagrees with its tests", { skip: !existsSync(join(T, "xp-run-results.json")) }, () => {
+  const d = load(); const s = d["e2e-coverage-matrix.json"].scenarios.find((x: any) => x.runtime) ?? d["e2e-coverage-matrix.json"].scenarios[0];
+  s.evidenceLabel = "LOCAL_E2E_TESTED"; s.runtime = { ...(s.runtime ?? {}), failed: 1, skipped: 0 };
+  assert.ok(failed(d, "R10"));
+  const d2 = load(); d2["xp-run-results.json"].tests.find((t: any) => t.flows.includes("F1-registration")).status = "skipped"; d2["xp-run-results.json"].totals.passed--; d2["xp-run-results.json"].totals.skipped++;
+  if (d2["e2e-coverage-matrix.json"].xpRun?.flows["F1-registration"].label === "LOCAL_E2E_TESTED") assert.ok(failed(d2, "R10"));
 });

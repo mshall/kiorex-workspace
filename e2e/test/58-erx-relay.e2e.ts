@@ -11,7 +11,9 @@ import { KIOREX_API, PASSPORT, PHARMACY_API, PH_PARTNER, PATIENT_1, WEBHOOK_SECR
  *   Clinic outbox --signed--> Kiorex /webhooks/kiorly --relay (outbox, retries, dead letter)--signed--> Pharmacy /webhooks/kiorex
  * Nothing here is faked: the events are what the Clinic really emits, the signature is the real partner-webhook scheme, the pharmacy is the real service.
  */
-const STACK = !!process.env.E2E_RX_RELAY_STACK && !!process.env.E2E_KIOREX_URL?.includes(':4141');
+// also runs on the cross-product harness (scripts/xp-stack.sh: private ports 4950-4956, its own Postgres); never on the shared stack
+const XP_STACK = !!process.env.E2E_XP_STACK && !!process.env.E2E_KIOREX_URL?.includes(':4953');
+const STACK = (!!process.env.E2E_RX_RELAY_STACK && !!process.env.E2E_KIOREX_URL?.includes(':4141')) || XP_STACK;
 const d = STACK ? describe : describe.skip; // never against the shared stack: it does not carry this build
 const ROOT = new URL('../..', import.meta.url).pathname;
 const REG = 'pr_pharmacy_dev';
@@ -46,7 +48,7 @@ d('58. eRx relay: Clinic prescription events reach the bound pharmacy (real Clin
   const finalize = async (encId: string) => { const r = await kiorly(staff, 'POST', `/encounters/${encId}/finalize`); expect(r.status, JSON.stringify(r.body)).toBe(201); };
   const handoff = async (encId: string) => { const r = await kiorly(staff, 'POST', `/encounters/${encId}/prescription/handoff`); expect(r.status, JSON.stringify(r.body)).toBe(201); return r.body; };
   const bindPharmacy = (encId: string) => q('kiorex_platform', `insert into "RxPharmacyBinding"(id, "clinicId", "encounterId", "registrationId", source, "createdAt") values ($1,$2,$3,$4,'OPS', now()) on conflict do nothing`, [`b_${randomUUID()}`, clinicId, encId, REG]);
-  const stack = (cmd: string) => execFileSync(`${ROOT}e2e/scripts/rx-relay-stack.sh`, [cmd], { stdio: 'ignore', timeout: 150_000 });
+  const stack = (cmd: string) => XP_STACK ? execFileSync(`${ROOT}e2e/scripts/xp-stack.sh`, [cmd.replace('-pharmacy', ''), 'pharmacy'], { stdio: 'ignore', timeout: 150_000 }) : execFileSync(`${ROOT}e2e/scripts/rx-relay-stack.sh`, [cmd], { stdio: 'ignore', timeout: 150_000 });
   /** A free-text Clinic drug arrives with no ingredient (never guessed): a licensed pharmacist identifies the medicine on the line first, as in daily use. */
   const identify = async (rxId: string) => {
     for (const l of (await pharmacy(pharmacist, 'GET', `/prescriptions/${rxId}`)).body?.lines ?? []) {
