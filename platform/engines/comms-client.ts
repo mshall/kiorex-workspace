@@ -1,4 +1,4 @@
-// E38/E39 single communication layer, product side (ADR-101; wire contract @kiorex/contracts 1.28.0 openapi/kiorex-communications.v1.openapi.json).
+// E38/E39 single communication layer, product side (ADR-101; wire contract @kiorex/contracts 1.28.0, SUPPLIER_ORDER since 1.32.0 openapi/kiorex-communications.v1.openapi.json).
 // Every product calls the Kiorex MessagingHub through THIS client instead of its own SMS / WhatsApp / e-mail / push sender:
 //   - signCommsRequest: the existing product-key HMAC (byte-identical to signControlPlaneRequest in @kiorex/contracts; no new crypto, the secret is never sent),
 //   - CommsClient: one signed call with a bounded in-request retry (full jitter) behind a circuit breaker, mapped to three outcomes (accepted | rejected | retry),
@@ -12,7 +12,7 @@ import { CircuitBreaker } from "./provider-breaker.ts";
 import { fullJitterDelay } from "./provider-retry.ts";
 import { ProviderCallError } from "./provider-types.ts";
 
-export const COMMS_CONTRACT_VERSION = "1.28.0";
+export const COMMS_CONTRACT_VERSION = "1.32.0";
 export const COMMS_PATHS = {
   requests: "/api/v1/comms/v1/requests",
   request: (id: string) => `/api/v1/comms/v1/requests/${encodeURIComponent(id)}`,
@@ -37,7 +37,7 @@ export const PURPOSE_RUNTIME: Readonly<Record<string, { ttlSeconds: number; loca
   PAYMENT_REMINDER: { ttlSeconds: 259200, localFallbackRequired: false }, REPORT_DELIVERY: { ttlSeconds: 604800, localFallbackRequired: false },
   RECALL_REMINDER: { ttlSeconds: 604800, localFallbackRequired: false }, FAMILY_UPDATE: { ttlSeconds: 86400, localFallbackRequired: false },
   CONVERSATIONAL_REPLY: { ttlSeconds: 600, localFallbackRequired: false }, REVIEW_INVITATION: { ttlSeconds: 604800, localFallbackRequired: false },
-  MARKETING: { ttlSeconds: 604800, localFallbackRequired: false },
+  SUPPLIER_ORDER: { ttlSeconds: 604800, localFallbackRequired: false }, MARKETING: { ttlSeconds: 604800, localFallbackRequired: false },
 };
 
 /** The request body (CommunicationRequest in the contract). Kept structural so products pass what the contract allows; the hub validates fully. */

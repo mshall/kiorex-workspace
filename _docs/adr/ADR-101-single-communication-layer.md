@@ -76,7 +76,7 @@ These realise the master prompt's E38 candidates `NotificationDelivered` and `No
 
 ## Purpose catalogue and routing policy
 
-The catalogue (`COMMS_PURPOSES`, 19 purposes) fixes, per purpose, the **class**, the **default fallback chain**, quiet-hours behaviour, the default expiry, the consent basis, the products allowed to use it and whether a local fallback is mandatory. Configuration may narrow a chain per market or organisation; it never widens one.
+The catalogue (`COMMS_PURPOSES`, 20 purposes since contracts 1.32.0) fixes, per purpose, the **class**, the **default fallback chain**, quiet-hours behaviour, the default expiry, the consent basis, the products allowed to use it and whether a local fallback is mandatory. Configuration may narrow a chain per market or organisation; it never widens one.
 
 | Purpose | Class | Default chain | Quiet hours | Expiry | Consent |
 |---|---|---|---|---|---|
@@ -96,6 +96,7 @@ The catalogue (`COMMS_PURPOSES`, 19 purposes) fixes, per purpose, the **class**,
 | RECALL_REMINDER | REMINDER | WhatsApp, SMS | respect | 7 days | **opt-in** |
 | FAMILY_UPDATE | TRANSACTIONAL | WhatsApp, SMS, e-mail | respect | 24 h | **opt-in** (patient-authorised) |
 | CONVERSATIONAL_REPLY | TRANSACTIONAL | WhatsApp | bypass | 10 min | transactional, open window only |
+| SUPPLIER_ORDER (added in contracts 1.32.0) | TRANSACTIONAL | e-mail, WhatsApp | respect | 7 days | transactional; business contacts only (purchase orders, quotations, dental lab work orders) |
 | REVIEW_INVITATION, MARKETING | MARKETING | one channel | respect | 7 days | **opt-in per channel**, never fails over |
 
 **Routing engine in the hub** (built on the existing `sendWithFailover`, `providerOrder`, `RateBudget`, `BackoffGate` and the notify-layer `NotificationService`), evaluated in this order for every request:

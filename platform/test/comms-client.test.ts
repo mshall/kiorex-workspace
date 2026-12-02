@@ -42,8 +42,8 @@ test("purpose runtime table equals the contracts catalogue (ttl, local fallback)
   assert.deepEqual(Object.keys(PURPOSE_RUNTIME).sort(), c.COMMS_PURPOSES.map((p: { code: string }) => p.code).sort());
   for (const p of c.COMMS_PURPOSES) assert.deepEqual(PURPOSE_RUNTIME[p.code], { ttlSeconds: p.ttlSeconds, localFallbackRequired: p.localFallbackRequired }, p.code);
   const [maj, min] = JSON.parse(readFileSync(join(CONTRACTS, "package.json"), "utf8")).version.split(".").map(Number);
-  assert.ok(maj > 1 || (maj === 1 && min >= 28), "contracts carry the communications contract (>= 1.28.0)");
-  assert.equal(COMMS_CONTRACT_VERSION, "1.28.0");
+  assert.ok(maj > 1 || (maj === 1 && min >= 32), "contracts carry the communications contract with SUPPLIER_ORDER (>= 1.32.0)");
+  assert.equal(COMMS_CONTRACT_VERSION, "1.32.0");
 });
 
 test("send: Idempotency-Key header equals the body key; 202/200 map to accepted, 4xx to rejected, 429/5xx/stale/nonce/network to retry", async () => {

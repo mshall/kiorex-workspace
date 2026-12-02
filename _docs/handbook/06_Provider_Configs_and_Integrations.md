@@ -195,9 +195,10 @@ flowchart LR
 | SAFETY_ALERT | push, SMS, WhatsApp | local alert first, mandatory |
 | RECEIPT | e-mail, WhatsApp | |
 | RECALL_REMINDER, FAMILY_UPDATE | WhatsApp, SMS | opt-in |
+| SUPPLIER_ORDER | e-mail, WhatsApp | purchase orders and quotations to suppliers, dental lab work orders (contracts 1.32.0) |
 | MARKETING, REVIEW_INVITATION | one channel | opt-in per channel, never falls back |
 
-Full catalogue (19 purposes, with consent basis, quiet-hours rule and allowed products): `COMMS_PURPOSES` in `@kiorex/contracts`.
+Full catalogue (20 purposes, with consent basis, quiet-hours rule and allowed products): `COMMS_PURPOSES` in `@kiorex/contracts`.
 
 ## Real-Provider Readiness Pack (2 Dec 2026)
 
