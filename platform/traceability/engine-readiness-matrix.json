@@ -132,7 +132,17 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "BLOCKED"
+    "ops": "BLOCKED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "Passport MFA policy switch is founder-only (launch guide s16)",
@@ -193,7 +203,21 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "no shared ABAC/policy engine; Clinic roles not permissions"
@@ -250,7 +274,21 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "WhatsAppContactWindow has no tenant column; OtpChallenge pre-auth; cross-tenant B2B tables need their own authorisation tests (TEST_EVIDENCE)"
@@ -309,7 +347,16 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -359,7 +406,13 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "NOT_APPLICABLE",
+     "flowsPassed": [],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -415,7 +468,19 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "flag gate copied three times (G-03)"
@@ -474,7 +539,20 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -530,7 +608,16 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -583,7 +670,18 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "BLOCKED",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F2-appointment-booking",
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "licence verification vendor or EMS/EDA/MOH access (PROVIDER_WIRING)"
@@ -640,7 +738,20 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "BLOCKED",
     "legal": "BLOCKED",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "PDPL counsel",
@@ -699,7 +810,20 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -750,7 +874,18 @@
     "clinical": "UNVERIFIED",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "Clinic FHIR export absent"
@@ -805,7 +940,18 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F2-appointment-booking"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -856,7 +1002,17 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F2-appointment-booking"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -911,7 +1067,18 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -959,7 +1126,15 @@
     "clinical": "BLOCKED",
     "vendor": "BLOCKED",
     "legal": "BLOCKED",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F3-erx"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "managed KMS key (paid) and SDK wiring",
@@ -1014,7 +1189,16 @@
     "clinical": "BLOCKED",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "pathologist and regulator review (Lab)",
@@ -1069,7 +1253,16 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -1126,7 +1319,19 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "BLOCKED",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "no single consent engine; PatientConsentRevoked has no emission site",
@@ -1182,7 +1387,18 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "BLOCKED",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "LOINC licence controls not verified (handbook 03)",
@@ -1232,7 +1448,13 @@
     "clinical": "UNVERIFIED",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "NOT_APPLICABLE",
+     "flowsPassed": [],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "care plans only for home/nurse; foundation"
@@ -1290,7 +1512,18 @@
     "clinical": "BLOCKED",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "rule approval and versioning workflow not proven in Clinic; Pharmacy rule approval OFF"
@@ -1350,7 +1583,19 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F2-appointment-booking",
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -1408,7 +1653,20 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -1462,7 +1720,19 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -1512,7 +1782,17 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -1561,7 +1841,15 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -1609,7 +1897,17 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -1664,7 +1962,19 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -1717,7 +2027,17 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "BLOCKED",
     "legal": "BLOCKED",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "licensed PSP agreements",
@@ -1774,7 +2094,17 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "BLOCKED",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "single ledger invariants suite across products not run (Gate D not passed)"
@@ -1830,7 +2160,15 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "BLOCKED",
     "legal": "BLOCKED",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F6-payment"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "bank AIS/camt.053 agreement and consent",
@@ -1889,7 +2227,15 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F6-payment"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -1943,7 +2289,15 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "BLOCKED",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F6-payment"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "no insurer connectivity; port and contracts only (FOUNDATION_ONLY)"
@@ -2000,7 +2354,16 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "BLOCKED",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F2-appointment-booking",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "counsel gate and FD-10 (inventory)"
@@ -2055,7 +2418,18 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F2-appointment-booking",
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -2094,7 +2468,17 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F2-appointment-booking"
+     ],
+     "flowsNotPassed": [
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -2152,7 +2536,21 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "BLOCKED",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "real SMS/WhatsApp/email/push providers (FD-04); FCM/APNs credentials"
@@ -2205,7 +2603,13 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "BLOCKED",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "NOT_APPLICABLE",
+     "flowsPassed": [],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "WhatsApp and video providers mocked"
@@ -2255,7 +2659,15 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "BLOCKED",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F2-appointment-booking"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "marketing launch-locked until counsel signs; every growth money/messaging feature launch-locked (CLAUDE.md growth block)"
@@ -2299,7 +2711,15 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F2-appointment-booking"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -2351,7 +2771,15 @@
     "clinical": "BLOCKED",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F1-registration"
+     ],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "clinical AI forced OFF by manifest rule; no agent registry or evaluation harness"
@@ -2400,7 +2828,13 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "NOT_APPLICABLE",
+     "flowsPassed": [],
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "no indexed, access-controlled RAG; only the reference primitive (@kiorex/engines rag)"
@@ -2458,7 +2892,21 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -2516,7 +2964,21 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "BLOCKED",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "PACS vendor, modality/Edge listener, analyzer hardware validation",
@@ -2576,7 +3038,21 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "no single replay authorisation path"
@@ -2635,7 +3111,19 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "BLOCKED",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F3-erx"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "malware scanner (clamd) not deployed; port FIXTURE_TESTED; upload scanning wired only behind KX_WIRE_MALWARE (OFF)"
@@ -2694,7 +3182,21 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Adopt shared audit-chain in Clinic and Kiorex",
@@ -2751,7 +3253,21 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "UNVERIFIED"
+    "ops": "UNVERIFIED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [],
    "nextAction": "Run the engine's own suites in an isolated stack and record result, commit and timestamp",
@@ -2808,7 +3324,21 @@
     "clinical": "NOT_APPLICABLE",
     "vendor": "NOT_APPLICABLE",
     "legal": "NOT_APPLICABLE",
-    "ops": "BLOCKED"
+    "ops": "BLOCKED",
+    "crossProductE2E": {
+     "label": "UNVERIFIED",
+     "flowsPassed": [
+      "F1-registration",
+      "F2-appointment-booking",
+      "F3-erx",
+      "F6-payment"
+     ],
+     "flowsNotPassed": [
+      "F4-lab:UNVERIFIED",
+      "F5-radiology:UNVERIFIED"
+     ],
+     "runId": "xp-2026-12-02T14-07-08-184Z"
+    }
    },
    "blockers": [
     "no workspace-wide OTel or SLO stack; Gate F operations not passed"
