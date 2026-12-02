@@ -96,7 +96,7 @@
     "test: release, correct, assert Clinic shows corrected version and the old one marked superseded"
    ],
    "effort": "M (3-5 days)",
-   "evidence": "event-consumer-registry LabReportCorrected; clinical/lab-results.service.ts switch"
+   "evidence": "event-consumer-registry LabReportCorrected; clinical/lab-results.service.ts switch | Producer side LOCAL_E2E_TESTED 2 Dec 2026 (kiorly-lab 4a344b9): Lab publishes the five report events via the outbox to Kiorex and, opt-in LAB_CLINIC_EVENTS=on, signed to the ordering Clinic; per-order ordering, DLQ, audited replay; tests g-p0-01-lab-events.e2e, closure-flow.e2e. Consumer side (Clinic LabReportCorrected case, Kiorex forward) still open."
   },
   {
    "id": "G-P0-02",
