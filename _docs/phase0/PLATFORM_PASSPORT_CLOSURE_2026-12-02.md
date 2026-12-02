@@ -36,12 +36,12 @@ Scope: `kiorex-platform` (API, web, ops, patient app) and `kiorex-account` (Pass
 | E46/E48/E06 | ADR-103 items above |
 | E49 cohorts | overlapping rollups no longer collide (advisory lock; red first) |
 
-Full platform integration run before the last fixes: 156 suites, 1776 pass, 2 fail (both fixed afterwards: records date time bomb, cohort race). The run after all changes is recorded in the session hand-over note.
+Full platform integration run before the last fixes: 156 suites, 1776 pass, 2 fail (both fixed afterwards: records date time bomb, cohort race). Run at `e53d960c` (after the fixes, the lab correction and ADR-101 brief A steps 1 to 7) on a fresh private database: **159 suites passed, 1 skipped; 1800 tests passed, 0 failed.** Commits after it (`6c50851b`, `d06fb7b8`: contracts 1.33.0, catalogue parity, product callback route, sender profiles) ran their own suites, not a full rerun.
 
 ## What cannot be closed here, and why
 
 - **G-XP-01 Kiorex to Radiology HTTP hop:** Radiology exposes `/v1/inbound/events` and patient-token report reads, but (1) there is no centre-facing facility, slot and booking API for Kiorex, (2) no Passport service identity that Radiology accepts as its `SERVICE` principal (client credentials or token exchange), (3) no mapping from an imaging facility to its RADIOLOGY partner registration. These are contract and identity decisions across three repos; building an adapter now would invent an interface.
-- **ADR-101 brief A remainder:** template maker-checker table and ops editing, sender profiles, ingress rate budget (429), step-timeout fallback without a delivery receipt, `CommunicationOptOutRecorded` fan-out, inbound reply routing, the async `CommunicationRequested` path with `recipientLookup`, the ops Communications page, Radiology and Dental product keys (`Docs/CHANNEL_CONFIGURATION.md` 11a).
+- **ADR-101 brief A:** built and pushed after the first version of this report (product keys, opt-out fan-out, step timeouts, 429 budgets, async path with recipient lookup, reply routing, template and sender maker-checker, ops page, product callback route with secret references, contracts 1.33.0 catalogue parity, sender profiles applied). Remaining: per-message provider cost, a scheduled audit seal, per-purpose provider order inside a channel (`Docs/CHANNEL_CONFIGURATION.md` 11a).
 - **Gate D across products, gates F and G:** other products' ledgers; restore and rollback drills on the real deploy path; counsel and regulator items (founder).
 - **Deployment and signed-in verification:** not allowed in this pass; every engine stays below DEPLOYED.
 - **Real providers:** all channels stay mock or log; switching needs vendor accounts and the founder's approval.
