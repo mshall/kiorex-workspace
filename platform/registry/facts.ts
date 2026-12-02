@@ -9,7 +9,7 @@ const read = (...p: string[]) => readFileSync(path(...p), "utf8");
 const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
 
 export interface CatalogueFlag { key: string; product: string; launchLocked: boolean; dependsOn?: string[]; class: string; keyPattern?: string }
-export interface IndexedEvent { type: string; producer: string; status: string; aggregateType?: string }
+export interface IndexedEvent { type: string; aliases?: string[]; producer: string; status: string; aggregateType?: string }
 
 export function siblingsPresent(): { ok: boolean; missing: string[] } {
   const need = ["kiorex-contracts/flags/catalogue.json", "kiorex-contracts/events/index.json", "kiorly-lab/apps/api/src/auth/rbac.ts", "kiorly-pharmacy/apps/api/src/auth/permissions.ts", "clinics-management/apps/api/prisma/schema.prisma"];

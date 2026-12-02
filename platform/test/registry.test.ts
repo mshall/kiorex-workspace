@@ -1,6 +1,7 @@
 // Phase 0 vertical registry (ADR-074, ADR-096). Every vertical is registered through the same KVF registry and must pass
 // the conformance suite for the four operating modes. Facts are read from product sources, so drift fails here.
 import test from "node:test";
+import { manifestEventName } from "../registry/manifests/common.ts";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -99,8 +100,9 @@ test("event drift: every integration event a vertical produces in kiorex-contrac
     const declared = new Set(m.events.map((e) => e.name));
     const gaps = KNOWN_EVENT_GAPS[m.id] ?? {};
     for (const e of indexedEvents().filter((x) => x.producer === key)) {
-      if (gaps[e.type]) { assert.ok(!declared.has(e.type), `${m.id}: ${e.type} is now declared: delete its KNOWN_EVENT_GAPS entry`); continue; }
-      assert.ok(declared.has(e.type), `${m.id}: produces ${e.type} but the manifest does not declare it`);
+      const name = manifestEventName(e); // the type, or its PascalCase alias for a dotted wire name (contracts 1.31.0)
+      if (gaps[e.type]) { assert.ok(!declared.has(name), `${m.id}: ${e.type} is now declared: delete its KNOWN_EVENT_GAPS entry`); continue; }
+      assert.ok(declared.has(name), `${m.id}: produces ${e.type} but the manifest does not declare it`);
     }
   }
 });
