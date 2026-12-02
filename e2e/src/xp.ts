@@ -87,3 +87,22 @@ export async function pharmacyInvariants(): Promise<Violation[]> {
   if (t.has('StockLot')) for (const r of await q('kiorly_pharmacy', `select id, "qtyOnHand", "qtyReserved" from "StockLot" where "qtyOnHand" < 0 or "qtyReserved" < 0 or "qtyReserved" > "qtyOnHand"`)) v.push({ invariant: 'P1-no-negative-or-overreserved-stock', detail: `${r.id} onHand ${r.qtyOnHand} reserved ${r.qtyReserved}` });
   return v;
 }
+
+/**
+ * Gate D for the Kiorly Clinic ledgers (2 Dec 2026), read-only. Provider credit: CreditWallet.balance against its signed CreditLedgerEntry amounts and its open grant
+ * lots, reservations never above the balance, usage units never negative. Desk money: a payment's allocations add up to its total, refunds never exceed what was paid,
+ * one payment per idempotency key. A violation list; empty = pass.
+ */
+export async function clinicLedgerInvariants(): Promise<Violation[]> {
+  const v: Violation[] = [];
+  for (const r of await q('kiorly', `select id, balance from "CreditWallet" where balance < 0`)) v.push({ invariant: 'CL1-no-negative-wallet', detail: `${r.id} ${r.balance}` });
+  for (const r of await q('kiorly', `select w.id, w.balance, coalesce(sum(e.amount),0) s from "CreditWallet" w left join "CreditLedgerEntry" e on e."walletId" = w.id group by w.id, w.balance having w.balance <> coalesce(sum(e.amount),0)`)) v.push({ invariant: 'CL2-ledger-sums-to-balance', detail: `${r.id} balance ${r.balance} ledger ${r.s}` });
+  for (const r of await q('kiorly', `select w.id, w.balance, coalesce(sum(e.remaining) filter (where e.type = 'GRANT' and e.remaining > 0),0) s from "CreditWallet" w left join "CreditLedgerEntry" e on e."walletId" = w.id group by w.id, w.balance having w.balance <> coalesce(sum(e.remaining) filter (where e.type = 'GRANT' and e.remaining > 0),0)`)) v.push({ invariant: 'CL3-open-lots-equal-balance', detail: `${r.id} balance ${r.balance} lots ${r.s}` });
+  for (const r of await q('kiorly', `select w.id, w.balance, sum(r.amount) held from "CreditWallet" w join "CreditReservation" r on r."walletId" = w.id and r.state = 'RESERVED' group by w.id, w.balance having sum(r.amount) > w.balance`)) v.push({ invariant: 'CL4-reservations-within-balance', detail: `${r.id} held ${r.held} balance ${r.balance}` });
+  for (const r of await q('kiorly', `select "tenantId", unit, sum(delta) s from "UsageUnitLedger" group by 1,2 having sum(delta) < 0`)) v.push({ invariant: 'CL5-no-negative-usage-units', detail: `${r.tenantId} ${r.unit} ${r.s}` });
+  for (const r of await q('kiorly', `select p.id, p."totalAmount", coalesce(sum(a.amount),0) s from "BillingPayment" p left join "BillingPaymentAllocation" a on a."paymentId" = p.id group by p.id, p."totalAmount" having coalesce(sum(a.amount),0) > p."totalAmount"`)) v.push({ invariant: 'CL6-allocations-within-payment', detail: `${r.id} total ${r.totalAmount} allocated ${r.s}` });
+  for (const r of await q('kiorly', `select p.id, p."totalAmount", sum(f.amount) s from "BillingPayment" p join "BillingRefund" f on f."paymentId" = p.id and f.status in ('COMPLETED','APPROVED','PENDING') group by p.id, p."totalAmount" having sum(f.amount) > p."totalAmount"`)) v.push({ invariant: 'CL7-refunds-within-payment', detail: `${r.id} paid ${r.totalAmount} refunded ${r.s}` });
+  for (const r of await q('kiorly', `select "tenantId", "idempotencyKeyHash", count(*)::int n from "BillingPayment" where "idempotencyKeyHash" is not null group by 1,2 having count(*) > 1`)) v.push({ invariant: 'CL8-one-payment-per-idempotency-key', detail: `${r.tenantId} x${r.n}` });
+  for (const r of await q('kiorly', `select id from "BillingRefund" where amount <= 0`)) v.push({ invariant: 'CL9-refund-positive', detail: r.id });
+  return v;
+}

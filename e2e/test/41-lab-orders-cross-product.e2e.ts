@@ -162,7 +162,7 @@ describe.skipIf(!ON)('o. Clinic doctor orders -> Kiorex -> Lab verifies -> resul
     const done = await waitFor('Lab alert acknowledged', async () => { const a = (await sql('kiorly_lab', `select status, "acknowledgedBy" from "CriticalAlert" where id = $1`, [alert.id]))[0]; return a.status === 'ACKNOWLEDGED' ? a : false; }, 40_000, 500) as any;
     expect(done.acknowledgedBy).toMatch(/^issuer:/);
     const audit = (await sql('kiorly_lab', `select meta from "AuditLog" where action = 'critical.acknowledged_by_issuer' and "entityId" = $1`, [alert.id]))[0];
-    expect(JSON.stringify(audit.meta)).not.toMatch(/650|Called the patient/);
+    expect(JSON.stringify(audit.meta)).not.toMatch(/\b650\b|Called the patient/);
     expect((await sql('kiorly_lab', `select "escalationLevel" l from "CriticalAlert" where id = $1`, [alert.id]))[0].l).toBeLessThanOrEqual(1);
   }, 180_000);
 

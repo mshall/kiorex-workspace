@@ -90,7 +90,7 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
     const phOwner = await pharmacyStaff('owner');
     return { stack, labOrg, phOrg, owner, reception, tech, director, code, bench, phOwner };
   }
-  it('F4 hub DOWN: the Pharmacy keeps working (a shift closed with a variance answers at once) and queues its staff alert; after the restart it is delivered exactly once', async (ctx) => {
+  it('F4 hub DOWN: the Pharmacy keeps working; a WhatsApp staff alert (shift variance) is outside the STAFF_ALERT hub chain, so the existing sender delivers it and nothing waits for or queues to the hub (kiorly-pharmacy 7e57730)', async (ctx) => {
     if (!HUB) return ctx.skip();
     const { stack, labOrg, phOrg, owner, reception, tech, director, code, bench, phOwner } = await hubDownSetup(); void owner; void labOrg; void phOrg; void code; void bench; void phOwner; void reception; void tech; void director;
     const before = Number((await q('kiorly_pharmacy', `select count(*)::int n from "CommsOutbox"`))[0].n);
@@ -107,13 +107,12 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
       expect(cl.status, JSON.stringify(cl.body)).toBeLessThan(300); expect(cl.body.varianceAlert).toBe(true);
       expect(Date.now() - t1).toBeLessThan(5000);
       await new Promise((r) => setTimeout(r, 4000));
-      const rows = await q('kiorly_pharmacy', `select id, "idempotencyKey", state from "CommsOutbox" order by "createdAt" desc limit $1`, [Math.max(0, Number((await q('kiorly_pharmacy', `select count(*)::int n from "CommsOutbox"`))[0].n) - before)]);
-      expect(rows.length, 'the Pharmacy queued its variance alert for the hub').toBeGreaterThan(0);
-      for (const r of rows) expect(r.state, 'nothing is lost or marked sent while the hub is down').toBe('PENDING');
-      queued = rows.map((r: any) => ['kiorly_pharmacy', r.id, r.idempotencyKey]);
+      const n = (await q('kiorly_pharmacy', `select status, error from "Notification" where template = 'shift.variance' order by "createdAt" desc limit 1`))[0];
+      expect(n?.status, JSON.stringify(n)).toBe('SENT');
+      expect(Number((await q('kiorly_pharmacy', `select count(*)::int n from "CommsOutbox"`))[0].n), 'no hub row for a channel outside the purpose chain').toBe(before);
     } finally { stack('start'); }
     for (const [db, id, key] of queued) {
-      await q(db, `update "CommsOutbox" set "nextAttemptAt" = now() where id = $1 and state = 'PENDING'`, [id]); // skip the remaining backoff of the hub-down attempts (time only, no state change)
+      await q(db, `update "CommsOutbox" set "nextAttemptAt" = (now() at time zone 'utc') where id = $1 and state = 'PENDING'`, [id]); // skip the remaining backoff of the hub-down attempts (time only, no state change)
       await waitFor(`${db} row delivered after the restart`, async () => (await q(db, `select state from "CommsOutbox" where id = $1`, [id]))[0]?.state === 'SENT', 120_000, 2000);
       expect(Number((await q('kiorex_platform', `select count(*)::int n from "Communication" where "idempotencyKey" = $1`, [key]))[0].n), `${key} delivered exactly once`).toBe(1);
     }
@@ -150,7 +149,7 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
       queued = rows.map((r: any) => ['kiorly_lab', r.id, r.idempotencyKey]);
     } finally { stack('start'); }
     for (const [db, id, key] of queued) {
-      await q(db, `update "CommsOutbox" set "nextAttemptAt" = now() where id = $1 and state = 'PENDING'`, [id]); // skip the remaining backoff of the hub-down attempts (time only, no state change)
+      await q(db, `update "CommsOutbox" set "nextAttemptAt" = (now() at time zone 'utc') where id = $1 and state = 'PENDING'`, [id]); // skip the remaining backoff of the hub-down attempts (time only, no state change)
       await waitFor(`${db} row delivered after the restart`, async () => (await q(db, `select state from "CommsOutbox" where id = $1`, [id]))[0]?.state === 'SENT', 120_000, 2000);
       expect(Number((await q('kiorex_platform', `select count(*)::int n from "Communication" where "idempotencyKey" = $1`, [key]))[0].n), `${key} delivered exactly once`).toBe(1);
     }
