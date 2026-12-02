@@ -57,7 +57,7 @@ start_svc() {
   clinic) start clinic "$(S clinics-management)/apps/api" env NODE_ENV=$MODE_ENV $PROD_CLINIC SIGNIN_DEFAULT_METHOD=$CLINIC_SIGNIN PORT=$P_CLINIC OUTBOX_POLL_INTERVAL_MS=1000 APP_WEB_URL=http://localhost:5174 DATABASE_URL="$(DB ${TAG}_kiorly)" \
       KIOREX_OUTBOX_WEBHOOK_URL="http://localhost:$P_KIOREX/api/v1/webhooks/kiorly" KIOREX_OUTBOX_WEBHOOK_SECRET=kx_dev_webhook_secret \
       KIOREX_CONTROL_PLANE_URL="http://localhost:$P_KIOREX" KIOREX_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIOREX_FLAGS_SECRET=ff_dev_secret_change_me \
-      KIOREX_OIDC_ISSUER="http://localhost:$P_PASSPORT" KIOREX_PASSPORT_MODE=real PATIENT_IDENTITY_EVENTS_OUTBOX=on node --enable-source-maps dist/src/main.js
+      KIOREX_OIDC_ISSUER="http://localhost:$P_PASSPORT" KIOREX_PASSPORT_MODE=real PATIENT_IDENTITY_EVENTS_OUTBOX=on KIOREX_COMMS_URL=http://localhost:$P_KIOREX KIOREX_COMMS_SECRET=ff_dev_secret_change_me KIOREX_COMMS_PRODUCT_KEY=ff_kiorly-clinic_dev KIOREX_COMMS_CALLBACK_SECRET=xp_comms_callback_secret_0123456789abcdef node --enable-source-maps dist/src/main.js
     wait_ready clinic "http://localhost:$P_CLINIC/api/v1/health/$HEALTH" ;;
   kiorex) start kiorex "$(S kiorex-platform)/apps/api" env NODE_ENV=$MODE_ENV $PROD_KIOREX PORT=$P_KIOREX OUTBOX_POLL_INTERVAL_MS=1000 RX_RELAY_POLL_INTERVAL_MS=500 DATABASE_URL="$(DB ${TAG}_kiorex_platform)" JOBS_ENABLED=true PSP_MODE=sandbox-fake MESSAGING_MODE=log AI_PROVIDER=fake \
       IMPORT_TARGET_MODE=kiorly SANDBOX_PAYMENTS_ALLOWED=true OIDC_ISSUER="http://localhost:$P_PASSPORT" KIORLY_BASE_URL="http://localhost:$P_CLINIC/marketplace/v1" \

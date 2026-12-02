@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { createHash, createHmac, randomUUID } from 'node:crypto';
-import { opsLogin, q } from '../../src/clients.js';
+import { opsLogin, q, waitFor } from '../../src/clients.js';
 import { recordDevGate, setFlag } from '../../src/verticals.js';
 import { FLAGS_SECRET } from '../../src/env.js';
 import { KIOREX_API } from '../../src/env.js';
@@ -26,26 +26,60 @@ function signedReq(key: string, method: string, path: string, body?: unknown, fi
 }
 const reminder = (org: string, key = `xp-${randomUUID()}`, product = 'clinic') => ({ idempotencyKey: key, orgId: org, purpose: 'APPOINTMENT_REMINDER', templateKey: `${product}.appointment_reminder`, locale: 'en',
   recipient: { ref: `pat_xp_${key.slice(-6)}`, kind: 'PATIENT', phone: '+201000000555' }, variables: { orgName: 'XP Synthetic Clinic', date: '2026-12-20', time: '10:00' }, consent: { basis: 'TRANSACTIONAL' }, dryRun: true });
-let HUB = false;
+let HUB = false; let CLINIC_HUB = false;
 describe.skipIf(!XP)('xp-08 ADR-101 single communication layer (brief F)', () => {
   beforeAll(async () => {
     const r = await fetch(`${KIOREX_API}/comms/v1/purposes`).catch(() => null);
     HUB = !!r && r.status !== 404;
     if (!HUB) return;
+    CLINIC_HUB = true;
     // private database only: the launch-locked ingress flag ON with DEV-ONLY gate evidence, and the two product keys bound to one organisation each
     const ops = (await opsLogin()).accessToken;
     await recordDevGate(ops, 'kiorex.comms_ingress'); await setFlag(ops, 'kiorex.comms_ingress', 'ON');
+    // the Clinic flag (launch-locked, parent kiorex.comms_ingress): private stack only; reaches the Clinic through the control-plane snapshot
+    try { await recordDevGate(ops, 'clinic.comms_via_hub'); await setFlag(ops, 'clinic.comms_via_hub', 'ON'); } catch { CLINIC_HUB = false; }
     for (const [product, org] of [['kiorly-clinic', ORG_A], ['kiorly-pharmacy', ORG_B]]) await q('kiorex_platform', `insert into "CommsProductConfig"(product, "orgIds", "updatedAt") values ($1, array[$2], now()) on conflict (product) do update set "orgIds" = array(select distinct unnest("CommsProductConfig"."orgIds" || array[$2]))`, [product, org]);
   });
   it('probe: is the hub ingress (/comms/v1) built on this Kiorex tip?', () => { expect(typeof HUB).toBe('boolean'); });
   // pending on ADR-101 part A remainder or product adoption (comms-architecture, 2 Dec 2026): reported as SKIPPED, never as a pass
 const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeout fallback, OptOutRecorded fan-out, async path or product adoption not built]`, () => undefined);
   pending('F1 OTP via Passport: WhatsApp fails, SMS delivers, exactly one CommunicationDelivered');
-  pending('F2 Clinic reminder in SHADOW mode: one legacy send, zero hub sends, one parity record');
-  pending('F3 Clinic reminder in PRIMARY mode: the hub sends once and the status callback updates the Clinic row');
   pending('F4 hub down 10 minutes: Lab and Pharmacy keep working, rows queue, each is delivered once after recovery, OTP rows expire unsent');
   pending('F5 Lab critical value with the hub down: the local dashboard alert and escalation proceed (local-first safety rule)');
   pending('F6 STOP reply on WhatsApp: suppressed in the hub, CommunicationOptOutRecorded reaches the Clinic, next marketing SUPPRESSED, next reminder still sent');
+  // F2/F3: the REAL Clinic worker (clinic.comms_via_hub ON and KIOREX_COMMS_* set on this private stack only) on a synthetic tenant of the private database
+  async function clinicTenant(mode: 'SHADOW' | 'PRIMARY') {
+    const base = (await q('kiorly', `select t.id, t."deploymentCell", t."marketId" from "Tenant" t join "User" u on u."tenantId" = t.id where u.email = 'kxdev.mona.fahmy@kiorly.dev'`))[0];
+    const tid = `xp_comms_t_${mode.toLowerCase()}_${randomUUID().slice(0, 6)}`;
+    await q('kiorly', `insert into "Tenant"(id, name, "deploymentCell", "marketId", "commsHubMode", "updatedAt") values ($1, $2, $3, $4, $5, now())`, [tid, `XP comms ${mode}`, base.deploymentCell, base.marketId, mode]);
+    const pid = `xp_comms_p_${randomUUID().slice(0, 8)}`;
+    await q('kiorly', `insert into "Patient"(id, "tenantId", mrn, "firstNameEn", "lastNameEn", gender, phone, "updatedAt") values ($1,$2,$3,'Hub','Synthetic','F','+201055512345', now())`, [pid, tid, `XPC-${pid.slice(-6)}`]);
+    await q('kiorex_platform', `insert into "CommsProductConfig"(product, "orgIds", "updatedAt") values ('kiorly-clinic', array[$1], now()) on conflict (product) do update set "orgIds" = array(select distinct unnest("CommsProductConfig"."orgIds" || array[$1]))`, [tid]);
+    const id = `xp_om_${randomUUID().slice(0, 12)}`;
+    await q('kiorly', `insert into "OutboundMessage"(id, "tenantId", "patientId", channel, "templateKey", "toPhone", body, "variablesJson", status) values ($1,$2,$3,'WHATSAPP','appointment_reminder_whatsapp','+201055512345','synthetic', '{"time":"10:00"}'::jsonb, 'QUEUED')`, [id, tid, pid]);
+    return { tid, id };
+  }
+  const hubRows = (key: string) => q('kiorex_platform', `select id, "dryRun", state from "Communication" where "idempotencyKey" = $1`, [key]);
+  it('F2 Clinic reminder in SHADOW mode: one legacy send, the hub gets one dry run (nothing sent by the hub), the comparison is kept on the Clinic row, nothing queued', async (ctx) => {
+    if (!HUB || !CLINIC_HUB) return ctx.skip();
+    const { tid, id } = await clinicTenant('SHADOW');
+    const row = await waitFor('Clinic sent it (legacy)', async () => { const r = (await q('kiorly', `select status, metadata from "OutboundMessage" where id = $1`, [id]))[0]; return r?.status === 'SENT' ? r : undefined; }, 60_000);
+    expect(row.metadata?.commsShadow, JSON.stringify(row.metadata)).toBeTruthy();
+    const h = await waitFor('hub dry run', async () => { const r = await hubRows(`clinic.om.${id}`); return r.length ? r : undefined; }, 30_000);
+    expect(h).toHaveLength(1); expect(h[0].dryRun).toBe(true);
+    expect(Number((await q('kiorly', `select count(*)::int n from "CommsOutbox" where "tenantId" = $1`, [tid]))[0].n)).toBe(0);
+  });
+  it('F3 Clinic reminder in PRIMARY mode: the legacy sender is not called, the Clinic outbox hands it to the hub once, the hub accepts it with the Clinic key (status callback: see note)', async (ctx) => {
+    if (!HUB || !CLINIC_HUB) return ctx.skip();
+    const { tid, id } = await clinicTenant('PRIMARY');
+    const om = await waitFor('handed off', async () => { const r = (await q('kiorly', `select status from "OutboundMessage" where id = $1`, [id]))[0]; return r?.status === 'HANDED_OFF' ? r : undefined; }, 60_000);
+    expect(om.status).toBe('HANDED_OFF');
+    const ob = await waitFor('Clinic outbox SENT', async () => { const r = (await q('kiorly', `select state, "communicationId", "idempotencyKey" from "CommsOutbox" where "tenantId" = $1`, [tid]))[0]; return r?.state === 'SENT' ? r : undefined; }, 90_000);
+    expect(ob.idempotencyKey).toBe(`clinic.om.${id}`);
+    const h = await hubRows(`clinic.om.${id}`);
+    expect(h).toHaveLength(1); expect(h[0].dryRun).toBe(false); expect(h[0].id).toBe(ob.communicationId);
+    // NOTE: the hub's status callback to the Clinic needs CommsProductConfig.callbackUrl and an encrypted callbackSecretEnc; no ops route sets them yet, so the callback leg is not exercised here
+  });
   it('F7 tenant isolation: a product key cannot read or cancel another product\'s communication, cannot send for an unbound organisation, and cannot use another product\'s template', async (ctx) => {
     if (!HUB) return ctx.skip();
     const a = await signedReq(KEYS.clinic, 'POST', '/requests', reminder(ORG_A)).send();
