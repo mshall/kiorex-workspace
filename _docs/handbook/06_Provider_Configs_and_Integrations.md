@@ -326,6 +326,69 @@ sequenceDiagram
 
 Proven on the private stack with `sandbox-fake` and `log` messaging (see `xp-run-results.json` for the run id, commits and counts): a deposit is captured once even when the checkout is completed twice in parallel; the capture, release and payout post balanced ledger transactions; the payout is recorded once at the Clinic; a settlement file imported twice is one file; reconciliation reports an unknown PSP line and no ledger discrepancy; a payment whose callback never arrives is never marked paid; Gate D invariants hold over everything the run wrote. **Not provable without the vendors:** real signature formats, real delivery receipts, real template approval behaviour, real settlement file layouts, real timeouts and rate limits, real costs. Those stay UNVERIFIED until step 11 of the checklist.
 
+## Counsel pack: data processing by the communication and payment layers (2 Dec 2026)
+
+> **Warning** For counsel review, not legal advice. This section states what the software does and what we propose to ask providers for. It draws no legal conclusion. Every statement about law (Egypt's Personal Data Protection Law No. 151 of 2020 and its executive regulations, cross-border transfer, licensing) is a question for counsel. No provider account exists yet and no real provider has been called, so provider facts below are taken from the providers' public positioning and must be confirmed against the signed terms.
+
+**Why now.** Under ADR-101 the Kiorex platform sends every SMS, WhatsApp message, e-mail and push notification on behalf of every Kiorly product, including clinics, pharmacies, labs and radiology centres that are not on the Kiorex marketplace. Kiorex therefore handles their patients' and staff's contact data for delivery. Payments already run through Kiorex for marketplace bookings. Counsel needs to confirm the roles (controller, processor, sub-processor) and the contract chain before any real provider is switched on.
+
+### What the hub sends and stores, per provider family
+
+| Provider family | Personal data sent to the provider | Personal data the hub stores, and for how long | Data location (to confirm) |
+|---|---|---|---|
+| WhatsApp (Meta Cloud API) | Recipient phone number; rendered message from an approved template (organisation name, appointment date and time, first name if the template uses it, an opaque link); never results, diagnoses or drug names. Patients may reply with free text, which Meta carries to us. | Recipient address encrypted until 7 days after the message is final, then purged; keyed hash of the number kept for opt-out; status rows 13 months; inbound reply text forwarded to the sending product only, not kept in the hub after forwarding (real mode stores no message bodies) | Meta global infrastructure; outside Egypt |
+| SMS (local aggregator; Twilio as second provider) | Phone number; rendered text as above; sender ID | Same as WhatsApp | Aggregator: Egypt (to confirm per vendor); Twilio: United States and other regions |
+| E-mail (Amazon SES; SMTP relay as fallback) | E-mail address; subject and body from the template; for marketing only, an unsubscribe link carrying a keyed hash, not the address | Same; hard bounces and complaints add the address hash to the suppression list | AWS region of the account (kx-test is Frankfurt); the planned Egypt production cloud (Huawei) has no equivalent service, so e-mail is likely to stay cross-border |
+| Push (Firebase Cloud Messaging, Apple Push Notification service, Expo) | Device token; title and body from the template; opaque ids for the deep link | Device tokens stay in each product; the hub keeps them only inside the request and purges them after 7 days; dead tokens are reported back by opaque device id | Google, Apple, Expo: global, mostly United States |
+| Stripe (test mode only today) | Opaque Kiorex payment id and amount; the payer enters card and billing details on Stripe's hosted page, so card data never reaches Kiorex | Payment id, amount, status, provider reference; no card number | United States and EU (Stripe's entities to confirm) |
+| Paymob | Opaque payment id and amount; billing fields are fixed placeholders (no patient name, e-mail or phone is sent); card entered on Paymob's hosted page | As Stripe | Egypt (to confirm) |
+| Fawry | Opaque payment id (merchant reference), amount, optional opaque customer profile id; card tokenised in Fawry's hosted fields | As Stripe | Egypt (to confirm) |
+| Kiorex Pay licensed partners (not yet chosen) | Payment instructions with opaque ids and amounts; for provider payouts, the provider business's bank account details | Ledger entries (amounts, ids); provider bank details per the payout set-up | Depends on the partner |
+
+Retention summary (built as described, to be confirmed by counsel as adequate): contact points and template variables are purged 7 days after a communication is final (OTP variables at provider acceptance) in the hub and in every product's outbox (Clinic 1461c1a4 on main and d3e3cb29 on kiorex, Pharmacy f7dede3, Lab daac001, Radiology and Dental 3985cd4); keyed address hashes for opt-out are kept until the opt-out is lifted; status, audit and usage rows (ids, codes, counts, no content) are kept 13 months. Logs and events never contain a phone number, e-mail address, token or message text.
+
+### Sub-processors and data flows
+
+```mermaid
+flowchart LR
+  T["Kiorly tenant (clinic, pharmacy, lab, radiology, dental)<br/>controller of its patients' data (to confirm)"] -->|"contact data + template variables<br/>signed request"| K["Kiorex platform hub<br/>processor for delivery (to confirm)"]
+  K --> M["Meta (WhatsApp)"]
+  K --> S["SMS aggregator / Twilio"]
+  K --> E["Amazon SES"]
+  K --> P["FCM / APNs / Expo"]
+  K --> H[("Kiorex hosting<br/>AWS Frankfurt today; Huawei Egypt planned")]
+  PT["Patient paying online"] -->|"card on hosted page"| PSP["Stripe / Paymob / Fawry"]
+  K -->|"opaque payment id, amount"| PSP
+  K -->|"payout instructions"| LP["Kiorex Pay licensed partner"]
+```
+
+### Clauses to request in each provider DPA (and in the Kiorly tenant terms)
+
+- **Purpose limitation:** the provider processes the data only to deliver the message or payment, not for its own marketing, profiling or model training.
+- **Sub-processor notice:** a current list, advance notice of changes, and a right to object.
+- **Breach notice:** notification without undue delay with a fixed maximum (counsel to set the hours that Law 151/2020 and its regulations require), with the facts we need to notify the regulator and data subjects.
+- **Deletion:** deletion or return at the end of the service and on request; confirmation of the provider's own retention of message content and delivery logs (Meta, SMS operators, SES, push services each keep logs).
+- **Audit:** audit reports (SOC 2, ISO 27001) and a right to audit or to receive answers to a security questionnaire.
+- **Transfer safeguards:** where data leaves Egypt, the mechanism the law accepts (licence or permit from the data protection centre, contractual safeguards, or another basis counsel identifies), and the provider's cooperation with it.
+- **Confidentiality and security:** staff confidentiality, encryption in transit and at rest, access control.
+- **Assistance:** help with data subject requests and with any impact assessment.
+- For the **Kiorly tenant terms:** Kiorex's role in delivery, the list of Kiorex sub-processors above, the retention above, and the tenant's duty to hold a lawful basis and consent for each message purpose.
+
+### Questions for counsel
+
+1. Under Law 151/2020, is each Kiorly tenant the controller of its patients' contact data and Kiorex its processor for message delivery, or is Kiorex a controller for any part (for example the cross-tenant opt-out list, or marketplace patients)?
+2. Do clinics, pharmacies, labs and radiology centres need their own licence or registration with the Personal Data Protection Centre, and does Kiorex need one as a processor, as a controller, or both? Do contact details sent with a health-related purpose (an appointment reminder, a "result ready" notice) count as sensitive personal data, given that no clinical content is sent?
+3. Which transfers in the table leave Egypt (Meta, Twilio, SES, FCM, APNs, Expo, Stripe, AWS Frankfurt hosting), and what does each need: a licence or permit, specific contractual clauses, consent, or something else? Does moving production hosting to Huawei Egypt change the answer when the message providers are still abroad?
+4. Is the retention above adequate and defensible (7-day purge of contact data, keyed hashes kept for opt-out until lifted, 13 months for status and audit rows with no content)?
+5. What breach-notification time and content must Kiorex commit to towards tenants, and tenants towards the regulator and patients?
+6. Is the consent model sound: the tenant asserts the basis per message; transactional messages (reminders, confirmations, receipts) are sent without marketing opt-in and honour opt-outs; marketing, recalls and family updates need opt-in; a STOP reply in the hub is shared with every product that messaged the patient for that organisation?
+7. May Kiorex share a patient's opt-out across Kiorly products of the same organisation, and across organisations (it does not do the latter today)?
+8. For payments: is Kiorex, as orchestration that never holds card data or funds, outside any payment licensing requirement in Egypt, and what must the licensed Kiorex Pay partner's agreement contain? (This repeats the open funds-flow question on the counsel list.)
+9. Is a data processing agreement with each provider enough, or do Meta's, Google's, Apple's and Amazon's standard terms (which are not negotiable) need an additional assessment?
+10. What must the patient-facing privacy notice and the Kiorly tenant terms say about these providers and transfers?
+
+Owner: founder, with counsel. Status: **NEEDS_HUMAN**. The founder action is listed in handbook 09 and `_docs/LAUNCH_PREPARATION_GUIDE.md`.
+
 ## Contracts
 
 `@kiorex/contracts` carries versioned events, flags and the OpenAPI documents (events, flags catalogue, notification layer, org import). Radiology referral handoff arrived in contracts 1.19.0; the single communication layer (communications OpenAPI, purpose catalogue, five Communication* events, six launch-locked flags) in 1.28.0. Consumers install vendored tarballs; the registry publish is deferred.

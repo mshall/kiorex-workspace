@@ -59,6 +59,7 @@ flowchart TB
 | 6 | Company e-mail: Google Workspace trial ends 11 Dec 2026; cancel before then to avoid the annual commitment, or keep it | Commitment |
 | 7 | Ask carry-over or separate before each environment promotion | Founder rule |
 | 8 | Counsel instructions on each OPEN-COUNSEL row of handbook 05 | Legal |
+| 9 | Send the data-processing counsel pack (handbook 06, "Counsel pack: data processing by the communication and payment layers"; PDF `Kiorex_Kiorly_06_Counsel_Pack_Data_Processing.pdf` in the Drive folder "Kiorex v2") to counsel; collect answers to its ten questions and the DPA clause list before any real messaging or payment provider is switched on (ADR-101). For counsel review, not legal advice | Legal; contracts with Meta, SMS operators, AWS, Google, Apple, Expo, PSPs |
 
 ## Programme status (1 Dec 2026)
 

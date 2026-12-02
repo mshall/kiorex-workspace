@@ -2,6 +2,8 @@
 //   cd _docs/pdf && node handbook.mjs            # compose + build all five into ./published
 //   node handbook.mjs --compose-only             # only write .compose/HB-0N.md
 //   node handbook.mjs --doc HB-03                # one PDF
+//   Entries with `section: {file, heading}` (e.g. HB-06C, the counsel pack) are built from ONE `## ` section of a handbook file; its `### ` headings become chapters;
+//   `revision`, `owner` and `audience` in the manifest entry replace the handbook defaults. They are built without full-page dividers.
 // The handbook Markdown is never modified. Relative file links are reduced to their text (they do not work in a PDF).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,8 +34,19 @@ function clean(text) {
 }
 
 fs.mkdirSync(path.join(here, '.compose'), { recursive: true });
-const jobs = manifest.docs.filter((d) => (d.handbook || d.compose) && (!only || d.code === only));
-for (const d of jobs) {
+const jobs = manifest.docs.filter((d) => (d.handbook || d.compose || d.section) && (!only || d.code === only));
+for (const d of jobs.filter((x) => x.section)) {
+  const t = fs.readFileSync(path.join(repo, d.section.file), 'utf8');
+  const a = t.indexOf(d.section.heading); if (a < 0) throw new Error(`${d.code}: heading not found in ${d.section.file}`);
+  const b = t.indexOf('\n## ', a + d.section.heading.length);
+  const body = clean(t.slice(t.indexOf('\n', a) + 1, b < 0 ? undefined : b));
+  const [intro, ...chapters] = body.split(/\n### /);
+  const out = [`# ${d.code} — ${d.title}`, `Revision: ${d.revision ?? `Rev 1.0 · ${today}`}`, `Owner role: ${d.owner ?? 'Founder'}. Audience: ${d.audience ?? 'Founder'}.`, `Subtitle: ${d.subtitle}`, '', `## 01 ${d.introTitle ?? 'Purpose and status'}`, '', intro.trim(), ''];
+  chapters.forEach((c, i) => { const nl = c.indexOf('\n'); out.push(`## ${String(i + 2).padStart(2, '0')} ${c.slice(0, nl).trim()}`, '', c.slice(nl + 1).trim(), ''); });
+  fs.writeFileSync(path.join(here, '.compose', `${d.code}.md`), out.join('\n'));
+  console.log(`composed ${d.code}`);
+}
+for (const d of jobs.filter((x) => !x.section)) {
   const out = [`# ${d.code} — ${d.title}`, `Revision: Rev 3.0 · Handbook edition, ${today} (supersedes the Rev 2.8 volumes for status; the KX volumes remain the product requirements)`, 'Owner role: Founder office and engineering', 'Audience: Founder, engineering, counsel, operations', `Subtitle: ${d.subtitle}`, 'Tags: Kiorex · Kiorly · Handbook · Status labels: BUILT, FIXTURE_TESTED, SIMULATED, OFF, UNVERIFIED', ''];
   const parts = d.handbook ? d.handbook.map((n) => { const f = byNum[n]; if (!f) throw new Error(`handbook ${n} missing`); return [n, path.join(hbDir, f)]; }) : d.compose.map((c, i) => [String(i + 1).padStart(2, '0'), path.join(repo, c)]);
   for (const [n, file] of parts) {
@@ -49,5 +62,8 @@ for (const d of jobs) {
 }
 if (args.includes('--compose-only')) process.exit(0);
 const pub = path.join(here, 'published');
-const r = spawnSync('node', ['build.mjs', '--doc', jobs.map((j) => j.code).join(','), '--out', pub], { cwd: here, stdio: 'inherit' });
-process.exit(r.status ?? 1);
+const full = jobs.filter((j) => !j.section); const sections = jobs.filter((j) => j.section);
+let status = 0;
+if (full.length) status ||= spawnSync('node', ['build.mjs', '--doc', full.map((j) => j.code).join(','), '--out', pub], { cwd: here, stdio: 'inherit' }).status ?? 1;
+if (sections.length) status ||= spawnSync('node', ['build.mjs', '--doc', sections.map((j) => j.code).join(','), '--out', pub, '--no-dividers'], { cwd: here, stdio: 'inherit' }).status ?? 1;
+process.exit(status);

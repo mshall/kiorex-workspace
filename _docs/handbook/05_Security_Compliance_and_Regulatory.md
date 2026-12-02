@@ -55,6 +55,7 @@ Status key: VERIFIED-TECH, BUILT, OPEN-COUNSEL, OPEN-REGULATOR, OPEN-CLINICAL, O
 | Payments, wallets, funds flow | BUILT; 123 pay tests green; no money held | Licensed-PSP agreements; counsel on settlement and commission |
 | Tax and invoicing | VERIFIED-TECH guard tests; e-invoicing **not claimed** | Adviser confirmation |
 | Messaging | BUILT on mock providers | Real provider contracts (FD-04) |
+| Data processing for message delivery and payments (ADR-101: Kiorex delivers for every Kiorly tenant) | BUILT: 7-day recipient purge in the hub and every product outbox, no content in logs or events | OPEN-COUNSEL: controller and processor roles, cross-border transfers, provider DPAs; ten questions in the handbook 06 counsel pack (counsel, founder) |
 | AI | VERIFIED-TECH: manifest forces DISABLED; AI never issues prescriptions | Clinical safety committee; evaluation harness missing |
 | Security assurance | BUILT; no new scans this wave | Independent pentest, SAST, SCA, container scans (founder) |
 | Retention and deletion | BUILT in five product areas | Legal retention periods (counsel) |

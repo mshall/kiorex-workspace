@@ -676,6 +676,24 @@
       "compose": [
         "_docs/growth/SEO_PLAYBOOK.md"
       ]
+    },
+    {
+      "code": "HB-06C",
+      "file": "Kiorex_Kiorly_06_Counsel_Pack_Data_Processing",
+      "title": "Counsel Pack: Data Processing by the Communication and Payment Layers",
+      "subtitle": "What personal data the Kiorex hub and payment layer send and keep, where it goes, and what we need counsel to confirm. For counsel review, not legal advice.",
+      "family": "platform",
+      "group": "Handbook",
+      "sources": [
+        "_docs/pdf/.compose/HB-06C.md"
+      ],
+      "section": {
+        "file": "_docs/handbook/06_Provider_Configs_and_Integrations.md",
+        "heading": "## Counsel pack: data processing by the communication and payment layers"
+      },
+      "revision": "Rev 1.0 · 2 December 2026 · Draft for counsel review, not legal advice",
+      "owner": "Founder",
+      "audience": "External counsel"
     }
   ]
 }
