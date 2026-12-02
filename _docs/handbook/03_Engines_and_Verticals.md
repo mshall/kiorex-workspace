@@ -89,7 +89,7 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | Repo | Commit | Local checkout was |
 |---|---|---|
 | kiorly-clinic | `04a0c79e` | `aa197ff5` |
-| kiorex-platform | `01d0436b` | `f3393250` |
+| kiorex-platform | `dc6fe692` | `f3393250` |
 | kiorly-pharmacy | `f7dede33` | `b25a7e66` |
 | kiorly-lab | `daac0016` | `daac0016` |
 | kiorly-radiology | `4a120018` | `aaa1d94d` |
@@ -99,7 +99,7 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | kiorex-pay-contract | `243b3d1b` | `578d8fba` |
 | kiorly-staff-app | `176de92c` | `3920036b` |
 | kiorex-contracts | `7ea588d3` | `b9d4fd58` |
-| workspace-root | `03604f03` | `ef4ab906` |
+| workspace-root | `aebc1d41` | `aebc1d41` |
 
 ### What is in the registries
 
@@ -175,7 +175,7 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E49 | Reporting and Analytics | B | ? | B | B | ? | ? | B | ? | none |
 | E50 | Observability | B | ? | B | B | ? | ? | B | ? | slo, request-stats |
 
-Pinned shared packages (`@kiorex/engines` source is 0.9.0): kiorly-clinic 0.9.0, kiorex-platform 0.8.0, kiorly-pharmacy 0.9.0, kiorly-lab 0.9.0, kiorly-radiology 0.9.0. Contracts pins: kiorly-clinic 1.29.0, kiorex-platform 1.26.0, kiorly-pharmacy 1.29.0, kiorly-lab 1.29.0, kiorly-radiology 1.29.0 (index on disk is 1.30.0). 201 of 400 engine-product cells are BUILT.
+Pinned shared packages (`@kiorex/engines` source is 0.9.0): kiorly-clinic 0.9.0, kiorex-platform 0.9.0, kiorly-pharmacy 0.9.0, kiorly-lab 0.9.0, kiorly-radiology 0.9.0. Contracts pins: kiorly-clinic 1.29.0, kiorex-platform 1.29.0, kiorly-pharmacy 1.29.0, kiorly-lab 1.29.0, kiorly-radiology 1.29.0 (index on disk is 1.30.0). 201 of 400 engine-product cells are BUILT.
 
 ### Dependencies and cycles
 
@@ -185,11 +185,11 @@ Reference design: 219 declared engine edges; observed from shared-module imports
 
 Contracts `1.30.0` index on disk: **171 events** (19 emitted, 4 kiorly-extra, 148 v2-draft); producers by registry metadata: kiorly-clinic 74, kiorex 51, kiorly-pharmacy 4, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 15, kiorly-dental 11, kiorly-products 1. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
 
-Emission evidence in source: 11 EMITTED_VIA_CONSTANT_OR_MAPPER, 149 EMITTED_DIRECT_SITE, 11 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 51 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
+Emission evidence in source: 11 EMITTED_VIA_CONSTANT_OR_MAPPER, 152 EMITTED_DIRECT_SITE, 8 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 51 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
 
 | Discrepancy | Count | Examples and meaning |
 |---|---|---|
-| Registered, no emission site found | 11 | `session.revoked`, `MedicationOrderShared`, `LifecycleDecisionRecorded`, `ProductAcquisitionFact`, `ProviderVerificationDecided`, `PromotionReviewDecided`, and 5 more. Includes `PatientConsentRevoked` (consent revocation is not published, G-P0-02). |
+| Registered, no emission site found | 8 | `session.revoked`, `MedicationOrderShared`, `LifecycleDecisionRecorded`, `ProductAcquisitionFact`, `ProviderVerificationDecided`, `PromotionReviewDecided`, and 2 more. Includes `PatientConsentRevoked` (consent revocation is not published, G-P0-02). |
 | Required consumer without handler | 0 | : Clinic-originated waitlist offers fall to the default IGNORED (G-P0-03). |
 | Registered, no consumer at all | 97 | 59 are v2-draft (no consumer required yet); includes `LabReportCorrected`, which the Clinic handler does not switch on (G-P0-01). |
 | Emitted but unregistered | 25 | Clinic internal notification topics (9), Kiorex outbox jobs that are signed REST commands (`kiorly.*`, `nurse_lab.*`) or internal (`pay.*`), and `LabFacilityRecordUpdated` (signed REST, not an event). All classified. |

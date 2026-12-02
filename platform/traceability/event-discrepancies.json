@@ -9,7 +9,7 @@
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "01d0436b",
+    "sha": "dc6fe692",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -59,9 +59,9 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "03604f03",
+    "sha": "aebc1d41",
     "ref": "origin/main",
-    "localHead": "ef4ab906"
+    "localHead": "aebc1d41"
    }
   },
   "labels": [
@@ -101,7 +101,7 @@
  },
  "counts": {
   "registered-without-consumer": 97,
-  "registered-without-emission-site": 11,
+  "registered-without-emission-site": 8,
   "producer-metadata-incomplete": 2,
   "alias-in-use": 1,
   "emitted-but-unregistered": 25,
@@ -1080,30 +1080,6 @@
   },
   {
    "kind": "registered-without-emission-site",
-   "event": "CommunicationDelivered",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "otherRepos": [],
-   "disposition": null
-  },
-  {
-   "kind": "registered-without-emission-site",
-   "event": "CommunicationRead",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "otherRepos": [],
-   "disposition": null
-  },
-  {
-   "kind": "registered-without-emission-site",
-   "event": "CommunicationFailed",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "otherRepos": [],
-   "disposition": null
-  },
-  {
-   "kind": "registered-without-emission-site",
    "event": "CommunicationOptOutRecorded",
    "registryStatus": "v2-draft",
    "registryProducer": "kiorex",
@@ -1257,6 +1233,15 @@
   },
   {
    "kind": "emitted-but-unregistered",
+   "event": "comms.status_callback",
+   "repo": "kiorex-platform",
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:180"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
    "event": "pay.refund_credit_expired",
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
@@ -1269,15 +1254,6 @@
    "event": "nurse_lab.status_push",
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
-   "sites": [
-    "kiorex-platform:apps/api/src/lab/nurse-lab-relay.service.ts:177"
-   ]
-  },
-  {
-   "kind": "emitted-but-unregistered",
-   "event": "PUSH",
-   "repo": "kiorex-platform",
-   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
    "sites": [
     "kiorex-platform:apps/api/src/lab/nurse-lab-relay.service.ts:177"
    ]

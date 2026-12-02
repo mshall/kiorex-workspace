@@ -79,13 +79,16 @@ function splitTop(args) {
   return out;
 }
 /** resolve a token (literal, ident, A.B.C, ternary) to candidate event names */
-function resolveToken(tok) {
+function resolveToken(tok, fileText) {
   const out = new Set();
   const t = tok.trim();
   for (const m of t.matchAll(/(['"`])([A-Za-z][A-Za-z0-9_.-]{2,80})\1/g)) out.add(m[2]);
   if (!out.size) {
     const idm = t.match(/^(?:[A-Za-z_$][\w$]*\.)*([A-Za-z_$][\w$]*)(?:\s+as\s+\w+)?$/);
-    if (idm && constMap.has(idm[1])) for (const v of constMap.get(idm[1])) out.add(v);
+    // a constant declared in the same file wins over same-named identifiers elsewhere (e.g. `const PUSH = 'nurse_lab.status_push'` vs a channel map key PUSH: 'PUSH')
+    const local = idm && fileText ? fileText.match(new RegExp(`\\b(?:const|let|var)\\s+${idm[1].replace(/\$/g, '\\$')}\\s*=\\s*(['"\`])([A-Za-z][A-Za-z0-9_.-]{2,80})\\1`)) : null;
+    if (local) out.add(local[2]);
+    else if (idm && constMap.has(idm[1])) for (const v of constMap.get(idm[1])) out.add(v);
   }
   return [...out];
 }
@@ -107,7 +110,7 @@ for (const f of files) {
       const parts = splitTop(args);
       let cands = [];
       const tm = args.match(/\btype\s*:\s*([^,}\n]+)/);
-      if (tm) cands = resolveToken(tm[1]);
+      if (tm) cands = resolveToken(tm[1], f.text);
       if (!cands.length) for (const p of parts.slice(0, 3)) { const c = resolveToken(p); if (c.length && /^[A-Za-z][A-Za-z0-9_.]*$/.test(c[0]) && (known.has(c[0]) || /[A-Z]/.test(c[0]))) { cands = c; break; } }
       for (const type of cands) {
         producers.push({ type, registered: known.has(type), repo: f.repo, rel: f.rel, line: lineOf(f.text, m.index), method: m[1] });

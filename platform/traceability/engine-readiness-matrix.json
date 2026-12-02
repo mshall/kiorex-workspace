@@ -9,7 +9,7 @@
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "01d0436b",
+    "sha": "dc6fe692",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -59,9 +59,9 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "03604f03",
+    "sha": "aebc1d41",
     "ref": "origin/main",
-    "localHead": "ef4ab906"
+    "localHead": "aebc1d41"
    }
   },
   "labels": [

@@ -9,7 +9,7 @@
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "01d0436b",
+    "sha": "dc6fe692",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -59,9 +59,9 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "03604f03",
+    "sha": "aebc1d41",
     "ref": "origin/main",
-    "localHead": "ef4ab906"
+    "localHead": "aebc1d41"
    }
   },
   "labels": [
@@ -113,8 +113,8 @@
  "count": 171,
  "byEmissionStatus": {
   "EMITTED_VIA_CONSTANT_OR_MAPPER": 11,
-  "EMITTED_DIRECT_SITE": 149,
-  "NO_EMISSION_SITE_FOUND": 11
+  "EMITTED_DIRECT_SITE": 152,
+  "NO_EMISSION_SITE_FOUND": 8
  },
  "events": [
   {
@@ -1330,8 +1330,8 @@
    "constantOrMapperSites": [
     "kiorex-platform:apps/api/prisma/demo/seed-demo.ts:18",
     "kiorex-platform:apps/api/prisma/seed.ts:7",
-    "kiorex-platform:apps/api/src/growth/attribution/attribution.service.ts:6",
-    "kiorex-platform:apps/api/src/growth/attribution/attribution.service.ts:6"
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:11",
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:11"
    ],
    "otherReposMentioningEmission": [
     "kiorly-clinic",
@@ -3849,13 +3849,17 @@
    "schemaRef": "kiorex-contracts/events/CommunicationDelivered.schema.json",
    "contractVersion": "1.30.0",
    "productProducerRepo": "kiorex-platform",
-   "emissionStatus": "NO_EMISSION_SITE_FOUND",
-   "sites": [],
+   "emissionStatus": "EMITTED_DIRECT_SITE",
+   "sites": [
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:248"
+   ],
    "constantOrMapperSites": [],
-   "otherReposMentioningEmission": [],
-   "transactionBoundary": "UNVERIFIED",
+   "otherReposMentioningEmission": [
+    "kiorly-clinic"
+   ],
+   "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
    "disposition": null,
-   "evidenceLevel": "UNVERIFIED"
+   "evidenceLevel": "BUILT"
   },
   {
    "eventType": "CommunicationRead",
@@ -3867,13 +3871,17 @@
    "schemaRef": "kiorex-contracts/events/CommunicationRead.schema.json",
    "contractVersion": "1.30.0",
    "productProducerRepo": "kiorex-platform",
-   "emissionStatus": "NO_EMISSION_SITE_FOUND",
-   "sites": [],
+   "emissionStatus": "EMITTED_DIRECT_SITE",
+   "sites": [
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:248"
+   ],
    "constantOrMapperSites": [],
-   "otherReposMentioningEmission": [],
-   "transactionBoundary": "UNVERIFIED",
+   "otherReposMentioningEmission": [
+    "kiorly-clinic"
+   ],
+   "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
    "disposition": null,
-   "evidenceLevel": "UNVERIFIED"
+   "evidenceLevel": "BUILT"
   },
   {
    "eventType": "CommunicationFailed",
@@ -3885,13 +3893,17 @@
    "schemaRef": "kiorex-contracts/events/CommunicationFailed.schema.json",
    "contractVersion": "1.30.0",
    "productProducerRepo": "kiorex-platform",
-   "emissionStatus": "NO_EMISSION_SITE_FOUND",
-   "sites": [],
+   "emissionStatus": "EMITTED_DIRECT_SITE",
+   "sites": [
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:248"
+   ],
    "constantOrMapperSites": [],
-   "otherReposMentioningEmission": [],
-   "transactionBoundary": "UNVERIFIED",
+   "otherReposMentioningEmission": [
+    "kiorly-clinic"
+   ],
+   "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
    "disposition": null,
-   "evidenceLevel": "UNVERIFIED"
+   "evidenceLevel": "BUILT"
   },
   {
    "eventType": "CommunicationOptOutRecorded",
@@ -4542,6 +4554,15 @@
    "rationale": "Kiorex outbox job pushing commission rates (marketplace/v1/commission-rates)."
   },
   {
+   "type": "comms.status_callback",
+   "repo": "kiorex-platform",
+   "sites": [
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:180"
+   ],
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "rationale": "ADR-101 hub: the platform outbox delivers the registered CommunicationDelivered/Read/Failed envelopes to the requesting product over signed REST (signWebhook); the job name is not an event."
+  },
+  {
    "type": "CorporateAccount",
    "repo": "kiorex-platform",
    "sites": [
@@ -4561,16 +4582,6 @@
    "rationale": "Kiorex-internal pay outbox job."
   },
   {
-   "type": "push",
-   "repo": "kiorex-platform",
-   "sites": [
-    "kiorex-platform:apps/api/src/lab/nurse-lab-relay.service.ts:177"
-   ],
-   "noise": true,
-   "classification": "NOT_AN_EVENT_NAME (value matched near an enqueue call: status, action, aggregate or hook label)",
-   "rationale": null
-  },
-  {
    "type": "nurse_lab.status_push",
    "repo": "kiorex-platform",
    "sites": [
@@ -4578,15 +4589,6 @@
    ],
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "rationale": "Kiorex outbox job -> Clinic POST /marketplace/v1/lab-orders/:orderId/status."
-  },
-  {
-   "type": "PUSH",
-   "repo": "kiorex-platform",
-   "sites": [
-    "kiorex-platform:apps/api/src/lab/nurse-lab-relay.service.ts:177"
-   ],
-   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
-   "rationale": null
   },
   {
    "type": "pay.corporate_move",

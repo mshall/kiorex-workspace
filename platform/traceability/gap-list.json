@@ -9,7 +9,7 @@
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "01d0436b",
+    "sha": "dc6fe692",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -59,9 +59,9 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "03604f03",
+    "sha": "aebc1d41",
     "ref": "origin/main",
-    "localHead": "ef4ab906"
+    "localHead": "aebc1d41"
    }
   },
   "labels": [
@@ -129,6 +129,7 @@
     "e2e 12-waitlist exercises the Clinic-originated path"
    ],
    "effort": "S (1-2 days)",
+   "progress": "CLOSED on the Kiorex side 2 Dec 2026 (kiorex-platform 5ba53421, 3af7ee03): signed route, eventId and offerId dedupe, scope check, E38 notice, accept/decline through the Clinic, behind KIORLY_WAITLIST_OFFERS_INBOUND (OFF); 10 integration tests, private-stack e2e. Workspace e2e 12-waitlist not yet extended (cross-product harness owner).",
    "evidence": "required-consumer-without-handler"
   },
   {
@@ -147,6 +148,7 @@
     "regulatory matrix items closed or accepted by counsel in writing"
    ],
    "effort": "L (multi-week, external dependencies)",
+   "progress": "Kiorex part of gate D: financial-invariants suite for the Kiorex Pay ledger (kiorex-platform 8619b3c2, 3 seeds x 30 ops + positive control, green). Clinic, Pharmacy and Lab ledgers, gates F and G remain.",
    "evidence": "P0 GATE_F_LOCAL_RESULTS, REGULATORY_READINESS_MATRIX"
   },
   {
@@ -163,6 +165,7 @@
     "contracts-compat test fails when a pin lags more than one minor"
    ],
    "effort": "S-M (2-4 days)",
+   "progress": "kiorex-platform pins contracts 1.29.0 (index tip) since 2 Dec 2026 (e97e087d, f135ccd2); clients regenerated. Other products: their owners.",
    "evidence": "engine-product-map pinned. 2 Dec 2026: Radiology and Dental pin @kiorex/contracts at the current index (vendored tarball) and validate every emitted event against it in tests (KX_CONTRACT_STRICT) | Clinic pins @kiorex/contracts 1.29.0 (vendored) with byte-identical schema copies and a pin/drift test, 2 Dec 2026."
   },
   {
@@ -179,6 +182,7 @@
     "fitness check passes with no UNCLASSIFIED disposition"
    ],
    "effort": "M (1 week triage, then per-event)",
+   "progress": "Kiorex-owned: 7 INTERNAL events now emitted at their decision points (kiorex-platform 3e9fdfa5); remaining: ProductAcquisitionFact, PromotionReviewDecided, ProviderVerificationDecided travel as signed REST bodies (documented), LifecycleDecisionRecorded has no aggregation job (contract-only), session.revoked is the OIDC back-channel logout token event (kiorex-account packages/backchannel, tested), MedicationOrderShared Clinic-owned.",
    "evidence": "event-discrepancies registered-without-emission-site | Clinic 2 Dec 2026: PatientConsentRevoked, PatientIdentityVerified (LIVE partner MATCH only) and PatientRecordLinked emitted with tests; MedicationOrderShared documented-future."
   },
   {
@@ -211,6 +215,7 @@
     "arch-baseline numbers drop"
    ],
    "effort": "L",
+   "progress": "Kiorex: shared inboxRunner and auditChain adopted, flag-gate parity test instead of a copy (ADR-103, kiorex-platform 26b16a1f).",
    "evidence": "engine-readiness E46, E48, E06"
   },
   {
@@ -228,6 +233,7 @@
     "failure-injection tests (duplicate, delayed, out-of-order) per flow"
    ],
    "effort": "L",
+   "progress": "Kiorex: inbound DLQ with scoped, audited super-admin replay on the shared inbox runner (KX_INBOUND_DLQ_ENABLED, OFF), ADR-103.",
    "evidence": "event-consumer-registry inboxDedupe. 2 Dec 2026: Radiology and Dental both run the shared inboxRunner over one SQL store (vertical-framework SqlInboxStore) with DLQ and audited, permissioned replay inbound and outbound; duplicate, out-of-order, cancel/supersede races and revoked consent tested"
   },
   {
@@ -260,6 +266,7 @@
     "flow F1 as-built converges to intended"
    ],
    "effort": "L",
+   "progress": "Kiorex: merge and MARKETPLACE_SHARING consent behaviour, other 11 events not consumed (ADR-102, kiorex-platform bedc6a61). Adoption by Pharmacy, Lab, Radiology remains with their owners.",
    "evidence": "flow F1 differences"
   },
   {

@@ -9,7 +9,7 @@
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "01d0436b",
+    "sha": "dc6fe692",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -59,9 +59,9 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "03604f03",
+    "sha": "aebc1d41",
     "ref": "origin/main",
-    "localHead": "ef4ab906"
+    "localHead": "aebc1d41"
    }
   },
   "labels": [
@@ -2414,7 +2414,7 @@
      "testPointers": [
       "kiorex-platform:apps/api/src/webhooks/patient-identity-events.unit.spec.ts:37 \"a payload that carries PII (extra fields) fails the contract and is NOT stored\"",
       "kiorex-platform:apps/api/test/commission-policy.int.spec.ts:47 \"ships NO sign-off and NO wording: NOT_REVIEWED, every real-money gate blocked with a reaso\"",
-      "kiorex-platform:apps/api/test/dental-care.int.spec.ts:51 \"unlinking is not behind the flag (always possible) and nothing is read through a revoked l\""
+      "kiorex-platform:apps/api/test/comms-ingress.int.spec.ts:34 \"flag OFF (default): 403 COMMS_DISABLED, nothing stored or sent\""
      ],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",

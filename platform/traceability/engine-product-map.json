@@ -9,7 +9,7 @@
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "01d0436b",
+    "sha": "dc6fe692",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -59,9 +59,9 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "03604f03",
+    "sha": "aebc1d41",
     "ref": "origin/main",
-    "localHead": "ef4ab906"
+    "localHead": "aebc1d41"
    }
   },
   "labels": [
@@ -99,8 +99,8 @@
    "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.29.0.tgz"
   },
   "kiorex-platform": {
-   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.26.0.tgz",
-   "@kiorex/engines": "file:../../vendor/kiorex-engines-0.8.0.tgz",
+   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.29.0.tgz",
+   "@kiorex/engines": "file:../../vendor/kiorex-engines-0.9.0.tgz",
    "@kiorex/erx-core": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
    "@kiorex/pay-contract": "file:../../vendor/kiorex-pay-contract-0.1.0.tgz"
@@ -4872,7 +4872,7 @@
    "productName": "Kiorex marketplace",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "216 source file(s) match the engine signature",
+   "adoptionBasis": "217 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
     "kiorex-platform:apps/api/src/growth/rewards",
@@ -4885,7 +4885,7 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 208,
+    "sourceFiles": 209,
     "uiFiles": 8,
     "testFiles": 9,
     "testSample": [
@@ -7955,7 +7955,7 @@
    "productName": "Kiorex marketplace",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "65 source file(s) match the engine signature",
+   "adoptionBasis": "66 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
     "kiorex-platform:apps/api/src/messaging",
@@ -7968,7 +7968,7 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 41,
+    "sourceFiles": 42,
     "uiFiles": 24,
     "testFiles": 20,
     "testSample": [
@@ -9422,7 +9422,7 @@
    "sharedEngineImports": [
     "providers"
    ],
-   "version": "@kiorex/engines 0.8.0; @kiorex/contracts 1.26.0",
+   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.29.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
@@ -9659,7 +9659,7 @@
    "sharedEngineImports": [
     "inboxRunner"
    ],
-   "version": "@kiorex/engines 0.8.0; @kiorex/contracts 1.26.0",
+   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.29.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
@@ -10092,7 +10092,7 @@
    "sharedEngineImports": [
     "auditChain"
    ],
-   "version": "@kiorex/engines 0.8.0",
+   "version": "@kiorex/engines 0.9.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
