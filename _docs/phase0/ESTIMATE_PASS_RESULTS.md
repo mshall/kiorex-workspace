@@ -1,0 +1,70 @@
+# Estimate-only engines: real test pass (1-2 Dec 2026)
+
+Scope: the 29 engines that were ESTIMATE-only (E01 E04 E06 E08 E09 E10 E11 E12 E13 E14 E15 E16 E17 E18 E23 E24 E25 E26 E28 E29 E33 E35 E36 E39 E41 E44 E45 E48 E49; list verified against the scores file). Everything ran on **private synthetic databases** (Docker Postgres 16 on 127.0.0.1:55610 and :5433, created for this pass, seeded with the products' own synthetic seeds). The live Clinic stack and Dr Ahmed's data were never touched. Nothing deployed, no tofu apply, no real credentials, no real provider.
+
+## Baselines (clean checkouts of origin at the SHA shown)
+| Suite | Command | Result |
+|---|---|---|
+| Clinic API unit (main a299e124) | `npm run test:unit -w api` | 1826 tests, 1824 pass, 0 fail, 2 skipped |
+| Clinic API integration (a299e124, seeded DB) | `npm run test:integration -w api` | 1122 tests, 1121 pass, 0 fail, 1 skipped |
+| Clinic unit after this pass (a4f0d6ae) | same | 1832 tests, 1830 pass, 0 fail, 2 skipped (+6 new) |
+| Pharmacy (1a64da1+) unit / e2e | `npm run test:unit`, `npm run test:e2e` | 395 (394 pass, 1 skipped) / 389 pass |
+| Lab unit (after fix) / e2e | same, with `TEST_DATABASE_URL` | 464 pass / 474 run, 472 pass, **2 fail = environment**: `integration-contract-1180` needs `KIOREX_FLAGS_URL`, `tenancy-rbac` needs `JWT_SECRET` unset; both files re-run with the right env: 15/15 pass |
+| Workspace `platform` (6ef14c1) | `npm test` | 159/159 (151 + 8 new) |
+| kiorex-contracts (990c4a9) | `npm test` | 513/513 (+2 new) |
+| kiorex-patient-identity / erx-core | `npm test` | 231/231, 51/51 |
+| Passport (kiorex-account 2e15879) | `npm run test` with DB on :5433 | 518 pass, **1 fail** (`mfa-policy.test.tsx` Arabic RTL axe check), 10 skipped |
+| kiorex-platform API unit (ad2a809) | `npm run test:unit` | 2252 pass, **1 fail** (`public-site/url-policy`: robots Disallow misses `/:cc/preferences`, `/:cc/invite/:code`), 3 skipped |
+| kiorex-platform API integration, subset of 20 suites (booking, catalog, commission*, consent, engagement, messaging, home-visits, public-site, site-plans, whatsapp-booking, growth-referral, channel-config) | `jest --selectProjects integration --runInBand --testPathPatterns ...` | 260 pass, **1 fail** (`public-site` sitemap test hard-codes `lastmod` 2026-11; fails from 1 Dec: a test defect, not a product defect). The full 110-suite run was abandoned after the laptop slept (timeouts); **not claimed**. |
+
+Failed or skipped tests are not passes and are listed above; the three non-environment failures (Passport a11y, platform url-policy, platform sitemap date) belong to other sessions' areas and were not touched.
+
+## Defects found by the new tests (all fixed, additive, kill-switched, both Clinic branches)
+| ID | Engine | Defect (red evidence) | Fix | Commits |
+|---|---|---|---|---|
+| E29-G1 | E29 | 6 of 8 parallel invoice requests for one clinic failed on the `(clinicId, invoiceNumber)` unique index (read-then-insert number) | retry on P2002 with the next number | Clinic kiorex 9258632e, main a4f0d6ae |
+| E13-G1 | E13 | 10 parallel front-desk bookings of one clinician slot stored 10 appointments (conflict check outside the transaction, no DB constraint) | per-clinician advisory lock and re-check in the booking transaction; `APPOINTMENT_BOOKING_LOCK=off` restores old behaviour | same commits |
+| E14-G1 | E14 | 12 simultaneous check-ins got tickets 1 (x10) and 2 (x2) (MAX+1, no lock) | per-clinic advisory lock in `nextQueueTicket`; `QUEUE_TICKET_LOCK=off` | kiorex e128ab27, main ec58aec6 |
+| E06-G1 | E06 | shared flag gate compared market codes case-sensitively (an OFF for `EG` ignored for context `eg`: **fail-open**), overflowed the stack on a dependency cycle, treated `expiresAt == now` as live | fixed in `platform/engines/flag-gate.ts` (8 tests); Lab normalises the market locally. `@kiorex/engines` package **not rebuilt or re-versioned** (owner decision) | workspace 6ef14c1, Lab a6df4fb |
+
+Findings not fixed (no invented data or policy):
+- **E16-G1**: controlled-drug eRx is blocked only inside the pure trust policy, and only when `ERX_TRUST_ENFORCE` is on; the sign path passes `drugClass: "STANDARD"` and the drug catalogue has no controlled flag, so a controlled drug is not detected at issue time. Needs a classified catalogue (a Egypt regulator list; do not invent). eRx legal validity stays unclaimed (new test proves no output claims it).
+- **E19/E46/E48 PHI**: 20 of 141 event schemas declare PHI-like fields (care plans, home visits, lab order/results shared, prescriptions, referral, verification notes). Most are consent-bound "shared" events by design; the list is now a ratchet (`kiorex-contracts/test/phi-events-baseline.json`) and each needs a documented consent/purpose review. Not a compliance claim.
+- E48 exists three ways (Clinic day digests over (createdAt,id); Pharmacy and Lab checkpoint chain from `@kiorex/engines`). Edit, delete and back-dated insert are detected in all three (Clinic e48 20 tests, Pharmacy audit-chain 5, Lab audit-integrity 9, all green); they do not share an algorithm.
+
+## Per-engine evidence (counts are pass/total from the runs above; unit + integration/e2e per product)
+Clinic groups are file globs per engine (`clinic-eng.sh`, run on a299e124 before the new tests, so new files are in the "new tests" column); a file can serve more than one engine.
+
+| Engine | Clinic unit | Clinic integration | Pharmacy e2e | Lab e2e | New tests |
+|---|---|---|---|---|---|
+| E01 | 50/50 | 22/22 | 18/18 | 27/27 | - |
+| E04 | 33/33 | 8/8 | - | - | - |
+| E06 | 214/214 | 8/8 | 12/12 | 14/14 | parity matrices Clinic 1,764 + Lab 8,640 + Pharmacy 8,640; platform 8 |
+| E08 | 70/70 | 33/33 | - | - | - |
+| E09 | 31/31 | 23/23 | - | - | - |
+| E10 | 76/76 | 97/97 | 27/27 | 18/18 | - |
+| E11 | 22/22 | 3/3 | - | - | - |
+| E12 | 18/18 | 11/11 | - | - | - |
+| E13 | 48/48 | 38/38 | - | - | 4 |
+| E14 | 5/5 | - | - | - | 2 |
+| E15 | 23/23 | 43/43 | 18/18 | 19/19 | - |
+| E16 | 46/46 | 36/36 | 44/44 | - | 5 |
+| E17 | 36/36 | 36/36 | - | 53/53 | - |
+| E18 | 11/11 | 19/20 (1 skipped) | - | - | - |
+| E23 | 3/3 | 5/5 | 25/25 | 28/28 | - |
+| E24 | 13/13 | 6/6 | 12/12 | 14/14 | - |
+| E25 | 7/7 | 23/23 | - | 32/32 | 5 |
+| E26 | - | - | 22/22 | 10/10 | 3 (Pharmacy) |
+| E28 | 56/56 | 44/44 | 33/33 | 30/30 | - |
+| E29 | 30/30 | 43/43 | 34/34 | - | 7 |
+| E33 | 24/24 | 21/21 | 6/6 | 5/5 | - |
+| E35 | 77/77 | 48/48 | 8/8 | 8/8 | - |
+| E36 | 88/90 (2 skipped) | 76/77 (1 skipped) | 21/21 | 18/18 | - |
+| E39 | 36/36 | 25/25 | - | 11/11 | - |
+| E41 | 4/4 | 4/4 | - | - | - |
+| E44 | 26/26 | 1/1 | 6/6 | 3/3 | - |
+| E45 | 39/41 (2 skipped) | 8/8 | 11/11 | 43/43 | - |
+| E48 | 26/26 | 17/17 | 5/5 | 9/9 | - |
+| E49 | 11/11 | 9/9 | 3/3 | 18/18 | - |
+
+Not separately run per engine (covered only by the whole-suite baselines): **E04 beyond Clinic**, **E08, E09, E11, E12, E18, E41, E49 in Pharmacy/Lab and the Kiorex platform** (E36/E41/E25/E39 on the platform ran in the 20-suite subset only). E10 also has the 231-test patient-identity package. **Engines still lacking evidence**: E08 country tax/terminology beyond Egypt (no other market pack exists), E12 FHIR export (none in Clinic), E15 cross-vertical order (three shapes, no shared test), E35 activation (blocked by counsel gate FD-10), E39 real WhatsApp/telehealth providers (FD-04 vendor), E45 live PACS/DICOM, E48 cross-product chain parity (different algorithms), E49 at scale and any real-environment proof (Gate F). Scores of these stay capped.

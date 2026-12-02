@@ -18,3 +18,6 @@
 - `platform/poc/home-care.ts` + `test/extensibility.test.ts` (sixth vertical): 20 of 30 shared capabilities consumed (67%, measured); 18 lines of domain logic (coverage, assignment); product files changed 0; never available (SCAFFOLD). **The 80% reuse target is not claimed:** no UI, API or database was built for the PoC.
 - Mock country ZZ: all six manifests resolve unavailable with reason `COUNTRY_NOT_SUPPORTED`; widening `countries` is data-only. The live market wizard path was proved earlier by e2e 38 (market ZY), not re-run here.
 - Mock payment, notification and AI-model adapters: **not built this wave.** Existing mock providers (FD-04) and `kiorex-pay-contract` psp-vendors are the evidence of the adapter pattern; a new provider test is open.
+
+## Estimate-only engines pass, 1-2 Dec 2026
+Full detail, commands, counts, failures and skips: `ESTIMATE_PASS_RESULTS.md`. Summary: Clinic unit 1832 (1830 pass, 2 skipped) and integration 1122 (1121 pass, 1 skipped) on private Postgres; Pharmacy 394+389; Lab 464 + 472/474 (2 environment-dependent, pass with env); platform 159; contracts 513; Passport 518/519; kiorex-platform unit 2251/2252 and a 20-suite integration subset 260/261. Four defects found and fixed (E29, E13, E14, E06), one finding left open (E16 controlled-drug classification), PHI-like event fields now a ratchet.
