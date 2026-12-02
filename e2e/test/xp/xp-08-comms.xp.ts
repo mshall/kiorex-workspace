@@ -25,7 +25,7 @@ function signedReq(key: string, method: string, path: string, body?: unknown, fi
   return { send: () => fetch(url, { method, headers, body: raw || undefined }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) })), ts, nonce };
 }
 const reminder = (org: string, key = `xp-${randomUUID()}`, product = 'clinic') => ({ idempotencyKey: key, orgId: org, purpose: 'APPOINTMENT_REMINDER', templateKey: `${product}.appointment_reminder`, locale: 'en',
-  recipient: { ref: `pat_xp_${key.slice(-6)}`, kind: 'PATIENT', phone: '+201000000555' }, variables: { orgName: 'XP Synthetic Clinic', date: '2026-12-20', time: '10:00' }, consent: { basis: 'TRANSACTIONAL' }, dryRun: true });
+  recipient: { ref: `pat_xp_${key.slice(-6)}`, kind: 'PATIENT', phone: '+201000000555' }, variables: { org: 'XP Synthetic Clinic', date: '2026-12-20', time: '10:00' }, consent: { basis: 'TRANSACTIONAL' }, dryRun: true });
 let HUB = false; let CLINIC_HUB = false;
 describe.skipIf(!XP)('xp-08 ADR-101 single communication layer (brief F)', () => {
   beforeAll(async () => {
