@@ -59,7 +59,7 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "0053efac",
+    "sha": "03604f03",
     "ref": "origin/main",
     "localHead": "ef4ab906"
    }
@@ -100,7 +100,6 @@
   }
  },
  "counts": {
-  "event-without-owner-engine": 4,
   "registered-without-consumer": 97,
   "registered-without-emission-site": 11,
   "producer-metadata-incomplete": 2,
@@ -109,22 +108,6 @@
   "observed-edge-not-in-reference-design": 3
  },
  "discrepancies": [
-  {
-   "kind": "event-without-owner-engine",
-   "event": "telehealth.session.created"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "telehealth.session.started"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "telehealth.session.ended"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "telehealth.session.missed"
-  },
   {
    "kind": "registered-without-consumer",
    "event": "LabOrderCreated",
@@ -219,7 +202,7 @@
    "otherRepos": [],
    "disposition": {
     "class": "CONSUMER_WITHOUT_PRODUCER",
-    "rationale": "Constant defined in Clinic outbox-event-types.ts and acknowledged (IGNORED) by the Kiorex route; no emission site found."
+    "rationale": "Documented-future (Clinic closure 2 Dec 2026): the cross-tenant doctor-to-Nurse medication order share through Kiorex is not built; Nurse MAR administers against in-tenant doctor orders. Constant kept; no emission until that flow exists."
    }
   },
   {
@@ -1022,10 +1005,7 @@
    "registryProducer": "kiorly-clinic",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
-   "disposition": {
-    "class": "CONTRACT_WITHOUT_EMISSION",
-    "rationale": "Constant only in Clinic outbox-event-types.ts; Kiorex acknowledges the type; no emit call found."
-   }
+   "disposition": null
   },
   {
    "kind": "registered-without-consumer",
@@ -1061,10 +1041,7 @@
    "registryProducer": "kiorly-clinic",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
-   "disposition": {
-    "class": "CONTRACT_WITHOUT_EMISSION",
-    "rationale": "Constant only in Clinic outbox-event-types.ts; no emit call found."
-   }
+   "disposition": null
   },
   {
    "kind": "registered-without-consumer",

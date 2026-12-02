@@ -59,7 +59,7 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "0053efac",
+    "sha": "03604f03",
     "ref": "origin/main",
     "localHead": "ef4ab906"
    }
@@ -6178,6 +6178,7 @@
   {
    "eventType": "telehealth.session.created",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
@@ -6192,7 +6193,11 @@
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
-   "expectedConsumerEngines": [],
+   "expectedConsumerEngines": [
+    "E38",
+    "E40",
+    "E42"
+   ],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
    "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
    "wireLive": false,
@@ -6205,6 +6210,7 @@
   {
    "eventType": "telehealth.session.started",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
@@ -6219,7 +6225,11 @@
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
-   "expectedConsumerEngines": [],
+   "expectedConsumerEngines": [
+    "E38",
+    "E40",
+    "E42"
+   ],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
    "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
    "wireLive": false,
@@ -6232,6 +6242,7 @@
   {
    "eventType": "telehealth.session.ended",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
@@ -6246,7 +6257,11 @@
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
-   "expectedConsumerEngines": [],
+   "expectedConsumerEngines": [
+    "E38",
+    "E40",
+    "E42"
+   ],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
    "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
    "wireLive": false,
@@ -6259,6 +6274,7 @@
   {
    "eventType": "telehealth.session.missed",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
@@ -6273,7 +6289,11 @@
    },
    "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
-   "expectedConsumerEngines": [],
+   "expectedConsumerEngines": [
+    "E38",
+    "E40",
+    "E42"
+   ],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
    "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
    "wireLive": false,

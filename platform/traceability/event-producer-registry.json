@@ -59,7 +59,7 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "0053efac",
+    "sha": "03604f03",
     "ref": "origin/main",
     "localHead": "ef4ab906"
    }
@@ -1146,7 +1146,7 @@
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
    "disposition": {
     "class": "REGISTERED_NO_CONSUMER",
-    "rationale": "Lab emits it; the Clinic lab-results handler (clinical/lab-results.service.ts switch) has no case, Kiorex route falls to default IGNORED. A corrected report is not propagated by event."
+    "rationale": "Clinic consumes it since 2 Dec 2026 (G-P0-01: older versions SUPERSEDED, clinician notified; signed marketplace endpoint and the Lab direct path both tested). Kiorex route forwarding is still owed by the platform."
    },
    "evidenceLevel": "BUILT"
   },
@@ -1558,7 +1558,7 @@
    "transactionBoundary": "UNVERIFIED",
    "disposition": {
     "class": "CONSUMER_WITHOUT_PRODUCER",
-    "rationale": "Constant defined in Clinic outbox-event-types.ts and acknowledged (IGNORED) by the Kiorex route; no emission site found."
+    "rationale": "Documented-future (Clinic closure 2 Dec 2026): the cross-tenant doctor-to-Nurse medication order share through Kiorex is not built; Nurse MAR administers against in-tenant doctor orders. Constant kept; no emission until that flow exists."
    },
    "evidenceLevel": "UNVERIFIED"
   },
@@ -3608,10 +3608,7 @@
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
-   "disposition": {
-    "class": "CONTRACT_WITHOUT_EMISSION",
-    "rationale": "Constant only in Clinic outbox-event-types.ts; Kiorex acknowledges the type; no emit call found."
-   },
+   "disposition": null,
    "evidenceLevel": "BUILT"
   },
   {
@@ -3691,10 +3688,7 @@
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
-   "disposition": {
-    "class": "CONTRACT_WITHOUT_EMISSION",
-    "rationale": "Constant only in Clinic outbox-event-types.ts; no emit call found."
-   },
+   "disposition": null,
    "evidenceLevel": "BUILT"
   },
   {
@@ -3760,10 +3754,7 @@
     "kiorex-platform"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
-   "disposition": {
-    "class": "CONTRACT_WITHOUT_EMISSION",
-    "rationale": "Constant only in Clinic outbox-event-types.ts; consent revocation is not published to other products as an event (PatientConsentGranted is). Safety/privacy relevant."
-   },
+   "disposition": null,
    "evidenceLevel": "BUILT"
   },
   {
@@ -3923,6 +3914,7 @@
   {
    "eventType": "telehealth.session.created",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
@@ -3951,6 +3943,7 @@
   {
    "eventType": "telehealth.session.started",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
@@ -3979,6 +3972,7 @@
   {
    "eventType": "telehealth.session.ended",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
@@ -4007,6 +4001,7 @@
   {
    "eventType": "telehealth.session.missed",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",

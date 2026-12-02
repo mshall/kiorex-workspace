@@ -59,7 +59,7 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "0053efac",
+    "sha": "03604f03",
     "ref": "origin/main",
     "localHead": "ef4ab906"
    }
@@ -4110,9 +4110,29 @@
     "sourceVersion": "0.9.0"
    },
    "eventsOwned": [
+    "telehealth.session.created",
+    "telehealth.session.started",
+    "telehealth.session.ended",
+    "telehealth.session.missed",
     "AssistantConversationEscalated"
    ],
    "eventsEmitsEvidence": [
+    {
+     "event": "telehealth.session.created",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "telehealth.session.started",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "telehealth.session.ended",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "telehealth.session.missed",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
     {
      "event": "AssistantConversationEscalated",
      "emission": "EMITTED_DIRECT_SITE"

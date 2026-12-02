@@ -99,7 +99,7 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | kiorex-pay-contract | `243b3d1b` | `578d8fba` |
 | kiorly-staff-app | `176de92c` | `3920036b` |
 | kiorex-contracts | `7ea588d3` | `b9d4fd58` |
-| workspace-root | `0053efac` | `ef4ab906` |
+| workspace-root | `03604f03` | `ef4ab906` |
 
 ### What is in the registries
 

@@ -59,7 +59,7 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "0053efac",
+    "sha": "03604f03",
     "ref": "origin/main",
     "localHead": "ef4ab906"
    }
@@ -96,7 +96,7 @@
     "test: release, correct, assert Clinic shows corrected version and the old one marked superseded"
    ],
    "effort": "M (3-5 days)",
-   "evidence": "event-consumer-registry LabReportCorrected; clinical/lab-results.service.ts switch | Producer side LOCAL_E2E_TESTED 2 Dec 2026 (kiorly-lab 4a344b9): Lab publishes the five report events via the outbox to Kiorex and, opt-in LAB_CLINIC_EVENTS=on, signed to the ordering Clinic; per-order ordering, DLQ, audited replay; tests g-p0-01-lab-events.e2e, closure-flow.e2e. Consumer side (Clinic LabReportCorrected case, Kiorex forward) still open."
+   "evidence": "event-consumer-registry LabReportCorrected; clinical/lab-results.service.ts switch | Producer side LOCAL_E2E_TESTED 2 Dec 2026 (kiorly-lab 4a344b9): Lab publishes the five report events via the outbox to Kiorex and, opt-in LAB_CLINIC_EVENTS=on, signed to the ordering Clinic; per-order ordering, DLQ, audited replay; tests g-p0-01-lab-events.e2e, closure-flow.e2e. Consumer side (Clinic LabReportCorrected case, Kiorex forward) still open. | Consumer side Clinic LOCAL_E2E_TESTED 2 Dec 2026 (clinics-management kiorex/main): LabReportCorrected handled on the signed endpoint, Lab per-version reportIds handled, older versions SUPERSEDED (additive), clinician push LAB_REPORT_CORRECTED once, out-of-order cases; tests g-p0-01-lab-correction.integration (7, red then green), web e2e close-clinic-g-p0 (EN/AR RTL UI and the Lab direct signKiorlyRequest envelope). Kiorex route forward still open."
   },
   {
    "id": "G-P0-02",
@@ -113,7 +113,7 @@
     "revoked-consent negative test per flows F1, F3, F4, F5"
    ],
    "effort": "L (2-3 weeks incl. propagation tests)",
-   "evidence": "event-discrepancies registered-without-emission-site; flows F1 and F5 failure paths. 2 Dec 2026: Radiology and Dental CONSUMERS built and LOCAL_E2E_TESTED (kiorly-radiology a6ee3c9: announced referrals tombstoned, shares to others revoked, Dental patient-app link revoked; marketing/analytics ignored); the Clinic producer is still open"
+   "evidence": "event-discrepancies registered-without-emission-site; flows F1 and F5 failure paths. 2 Dec 2026: Radiology and Dental CONSUMERS built and LOCAL_E2E_TESTED (kiorly-radiology a6ee3c9: announced referrals tombstoned, shares to others revoked, Dental patient-app link revoked; marketing/analytics ignored); the Clinic producer is still open | Clinic side LOCAL_E2E_TESTED 2 Dec 2026: PatientConsentGranted/Revoked on every consent state change in the same transaction (record-share, purpose and messaging consents; opaque ids, assertNoPii, schema-validated); revocation cancels queued governed shares (outbox CANCELLED) and the dispatcher re-checks the grant; staff revocation works with clinic.record_share_patient_app OFF (was 403). Tests g-p0-02-consent-events.integration (7, red then green), e2e close-clinic-g-p0. Consumers (Kiorex, Lab, Radiology, Pharmacy) acting on Revoked still open."
   },
   {
    "id": "G-P0-03",
@@ -163,7 +163,7 @@
     "contracts-compat test fails when a pin lags more than one minor"
    ],
    "effort": "S-M (2-4 days)",
-   "evidence": "engine-product-map pinned. 2 Dec 2026: Radiology and Dental pin @kiorex/contracts at the current index (vendored tarball) and validate every emitted event against it in tests (KX_CONTRACT_STRICT)"
+   "evidence": "engine-product-map pinned. 2 Dec 2026: Radiology and Dental pin @kiorex/contracts at the current index (vendored tarball) and validate every emitted event against it in tests (KX_CONTRACT_STRICT) | Clinic pins @kiorex/contracts 1.29.0 (vendored) with byte-identical schema copies and a pin/drift test, 2 Dec 2026."
   },
   {
    "id": "G-P1-02",
@@ -179,7 +179,7 @@
     "fitness check passes with no UNCLASSIFIED disposition"
    ],
    "effort": "M (1 week triage, then per-event)",
-   "evidence": "event-discrepancies registered-without-emission-site"
+   "evidence": "event-discrepancies registered-without-emission-site | Clinic 2 Dec 2026: PatientConsentRevoked, PatientIdentityVerified (LIVE partner MATCH only) and PatientRecordLinked emitted with tests; MedicationOrderShared documented-future."
   },
   {
    "id": "G-P1-03",
@@ -195,7 +195,7 @@
     "local-only domain events documented as local in a registry file"
    ],
    "effort": "S-M",
-   "evidence": "event-producer-registry unregisteredEmitted, localDomainEvents. 2 Dec 2026: Radiology 13 and Dental 11 registered in contracts 1.26.0 under their wire names, with privacy class and scope in events/classification.json (Radiology/Dental part closed)"
+   "evidence": "event-producer-registry unregisteredEmitted, localDomainEvents. 2 Dec 2026: Radiology 13 and Dental 11 registered in contracts 1.26.0 under their wire names, with privacy class and scope in events/classification.json (Radiology/Dental part closed) | Clinic telehealth.session.* registered in contracts 1.29.0 under their wire names."
   },
   {
    "id": "G-P1-04",

@@ -59,7 +59,7 @@
     "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "0053efac",
+    "sha": "03604f03",
     "ref": "origin/main",
     "localHead": "ef4ab906"
    }
@@ -1698,7 +1698,7 @@
    "failureHandling": "UNVERIFIED",
    "disposition": {
     "class": "REGISTERED_NO_CONSUMER",
-    "rationale": "Lab emits it; the Clinic lab-results handler (clinical/lab-results.service.ts switch) has no case, Kiorex route falls to default IGNORED. A corrected report is not propagated by event."
+    "rationale": "Clinic consumes it since 2 Dec 2026 (G-P0-01: older versions SUPERSEDED, clinician notified; signed marketplace endpoint and the Lab direct path both tested). Kiorex route forwarding is still owed by the platform."
    }
   },
   {
@@ -2172,7 +2172,7 @@
    "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
    "disposition": {
     "class": "CONSUMER_WITHOUT_PRODUCER",
-    "rationale": "Constant defined in Clinic outbox-event-types.ts and acknowledged (IGNORED) by the Kiorex route; no emission site found."
+    "rationale": "Documented-future (Clinic closure 2 Dec 2026): the cross-tenant doctor-to-Nurse medication order share through Kiorex is not built; Nurse MAR administers against in-tenant doctor orders. Constant kept; no emission until that flow exists."
    }
   },
   {
@@ -4464,10 +4464,7 @@
    ],
    "inboxDedupe": "UNVERIFIED",
    "failureHandling": "UNVERIFIED",
-   "disposition": {
-    "class": "CONTRACT_WITHOUT_EMISSION",
-    "rationale": "Constant only in Clinic outbox-event-types.ts; Kiorex acknowledges the type; no emit call found."
-   }
+   "disposition": null
   },
   {
    "eventType": "PatientIdentityMatched",
@@ -4549,10 +4546,7 @@
    ],
    "inboxDedupe": "UNVERIFIED",
    "failureHandling": "UNVERIFIED",
-   "disposition": {
-    "class": "CONTRACT_WITHOUT_EMISSION",
-    "rationale": "Constant only in Clinic outbox-event-types.ts; no emit call found."
-   }
+   "disposition": null
   },
   {
    "eventType": "PatientIdentityMerged",
@@ -4662,10 +4656,7 @@
    ],
    "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
    "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
-   "disposition": {
-    "class": "CONTRACT_WITHOUT_EMISSION",
-    "rationale": "Constant only in Clinic outbox-event-types.ts; consent revocation is not published to other products as an event (PatientConsentGranted is). Safety/privacy relevant."
-   }
+   "disposition": null
   },
   {
    "eventType": "PatientRelationshipCreated",
@@ -4914,13 +4905,18 @@
   {
    "eventType": "telehealth.session.created",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
    "requiredConsumers": [],
    "consumers": [],
    "requiredConsumerMissing": [],
-   "expectedConsumerEngines": [],
+   "expectedConsumerEngines": [
+    "E38",
+    "E40",
+    "E42"
+   ],
    "inboxDedupe": "UNVERIFIED",
    "failureHandling": "UNVERIFIED",
    "disposition": null
@@ -4928,13 +4924,18 @@
   {
    "eventType": "telehealth.session.started",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
    "requiredConsumers": [],
    "consumers": [],
    "requiredConsumerMissing": [],
-   "expectedConsumerEngines": [],
+   "expectedConsumerEngines": [
+    "E38",
+    "E40",
+    "E42"
+   ],
    "inboxDedupe": "UNVERIFIED",
    "failureHandling": "UNVERIFIED",
    "disposition": null
@@ -4942,13 +4943,18 @@
   {
    "eventType": "telehealth.session.ended",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
    "requiredConsumers": [],
    "consumers": [],
    "requiredConsumerMissing": [],
-   "expectedConsumerEngines": [],
+   "expectedConsumerEngines": [
+    "E38",
+    "E40",
+    "E42"
+   ],
    "inboxDedupe": "UNVERIFIED",
    "failureHandling": "UNVERIFIED",
    "disposition": null
@@ -4956,13 +4962,18 @@
   {
    "eventType": "telehealth.session.missed",
    "aliases": [],
+   "ownerEngine": "E39",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
    "requiredConsumers": [],
    "consumers": [],
    "requiredConsumerMissing": [],
-   "expectedConsumerEngines": [],
+   "expectedConsumerEngines": [
+    "E38",
+    "E40",
+    "E42"
+   ],
    "inboxDedupe": "UNVERIFIED",
    "failureHandling": "UNVERIFIED",
    "disposition": null
