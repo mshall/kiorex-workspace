@@ -106,3 +106,26 @@ Known limits: free-text drugs on no list are not detected by the Clinic (needs t
 | platform tests | fixed | `public-site` sitemap test no longer hard-codes November (kiorex-platform 4a39eb1); `demo-data` and `public-site` pass 35/35 on a fresh database (the demo-data failure was a reused-database artefact) |
 
 Still failing and not mine: platform unit `url-policy` (robots Disallow misses `/:cc/preferences`, `/:cc/invite/:code`: needs a robots change in the web app), Passport `mfa-policy` Arabic RTL axe check.
+
+## Round 4 (2 Dec 2026): last groups, final per-engine position
+New defects fixed (red then green, kill switches, additive): **E01** refresh-token reuse (15 of 24 parallel uses minted live sessions); **E39/E46** outbox double delivery in Clinic, Lab and Pharmacy (up to 4x per event). New passing tests without a defect: **E04** branch scope, **E41** reviews isolation.
+
+| Engine | Position | Why / where |
+|---|---|---|
+| E15 | existing suites only | Lab `electronic-orders`/`lab-network` and Clinic `cl06`/`lab-orders` (parallel create tested in `lab-orders.integration`); three order shapes, no shared engine to test: needs the design decision (G-xx) |
+| E35 | existing suites only | engine unit tests (`mn02`), commission intake 8-parallel (`cr10`), Lab/Pharmacy statement e2e; activation is counsel-gated, no new test written, activation stays OFF |
+| E08 | existing suites only | markets/tax-pack tests (70 unit + 33 integration); only Egypt exists, so no second-country behaviour is testable |
+| E09 | existing suites only | verification flow tests (31 + 23); decision race not written |
+| E10 | existing + package | patient-identity package 231 and Clinic 76 + 97 |
+| E18 | existing suites | radiology-referral integration covers tenant isolation, idempotent issue, duplicates, amend, cancel |
+| E23 | existing suites only | catalogue tests (Clinic 3+5, Lab 28, Pharmacy 25) |
+| E28 | existing suites only | home-visit and nurse flows (56 + 44) |
+| E36 | existing suites only | marketplace booking incl. parallel booking (`kx04`) |
+| E44 | other session | `common/e44-state-machines.node.test.ts` (written by the traceability session; executed in the Clinic unit run) |
+| E45 | existing suites only | contract compat tests and gateway suites; live PACS/DICOM cannot be tested locally |
+| E48 | existing + other session | tamper tests in all three products; no cross-product algorithm parity (different algorithms by design) |
+| E49 | other session | `reports/e49-reporting-integrity.integration.test.ts` (P&L equals ledger, tenant isolation) |
+| E12 | other session + mine | `fhir/e12-fhir-export` (written by another session) plus my isolation tests |
+| E15 E35 E09 E36 E23 E28 E45 E08 E10 | not newly tested | no new engine-level test written here; the all-routes isolation sweeps (Clinic 927 routes, Pharmacy, Lab) cover cross-tenant read, write, list and id guessing for their routes |
+
+Cannot be tested locally (written reasons): real WhatsApp/SMS/email/payment providers (E39, E30), live PACS/DICOM server (E45), second country packs (E08), national eRx and legal validity (E16), scaled load, restore and failover (all engines, Gate F), counsel-gated commission activation (E35).
