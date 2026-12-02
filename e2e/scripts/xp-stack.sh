@@ -137,8 +137,9 @@ for d in $DBS; do $PSQL -d postgres -c "drop database if exists ${TAG}_$d" -c "c
 # every stored URL points at the private ports (the Kiorex seed writes the shared default ports into the dev partner registrations)
 $PSQL -d ${TAG}_kiorex_platform -c "update \"PartnerRegistration\" set \"baseUrl\" = case when kind = 'PHARMACY' then 'http://localhost:$P_PHARMACY' when kind in ('LAB','LAB_NURSE') then 'http://localhost:$P_LAB' else \"baseUrl\" end" \
   -c "update \"ProductRegistration\" set \"webhookUrl\" = 'http://localhost:$P_CLINIC/api/v1/feature-flags/kiorex/changed' where product = 'kiorly-clinic'" >/dev/null 2>&1 || true
-# results must not depend on the time of day: the seeded ACTIVE messaging configuration gets an empty quiet window (start = end, which the hub treats as "never quiet") on this private database only; quiet-hours scheduling is unit-tested in the platform
-$PSQL -d ${TAG}_kiorex_platform -c "set session_replication_role = replica; update \"GrowthConfigVersion\" set payload = jsonb_set(jsonb_set(payload, '{quietHours,start}', '\"00:00\"'::jsonb), '{quietHours,end}', '\"00:00\"'::jsonb), ticket = 'XP-PRIVATE-STACK-FIXTURE', \"approvedBy\" = 'xp-private-stack-fixture (not a human approval)', \"approvedAt\" = now() where kind = 'MESSAGING_CHANNELS' and status = 'ACTIVE' and payload ? 'quietHours'" >/dev/null 2>&1 || true
+# results must not depend on the time of day: on this private database only, an ACTIVE MESSAGING_CHANNELS version (labelled fixture, "not a human approval") with an empty quiet
+# window (start = end, which the hub reads as "never quiet"); the rest of the payload comes from the code defaults. Quiet-hours scheduling is unit-tested in the platform.
+$PSQL -d ${TAG}_kiorex_platform -c "set session_replication_role = replica; insert into \"GrowthConfigVersion\"(id, kind, scope, \"scopeId\", version, status, payload, \"schemaVersion\", \"effectiveFrom\", \"createdBy\", \"createdAt\", \"approvedBy\", \"approvedAt\", ticket, reason, checksum) values ('xp_msg_quiet_fixture', 'MESSAGING_CHANNELS', 'GLOBAL', '', 1, 'ACTIVE', '{\"quietHours\": {\"start\": \"00:00\", \"end\": \"00:00\", \"timezone\": \"Africa/Cairo\"}}'::jsonb, 1, now() - interval '1 day', 'xp-stack', now(), 'xp-private-stack-fixture (not a human approval)', now(), 'XP-PRIVATE-STACK-FIXTURE', 'time-of-day independent e2e', 'xp-fixture') on conflict do nothing" >/dev/null 2>&1 || echo "note: messaging quiet-window fixture not applied (results may depend on the time of day)"
 $PSQL -d ${TAG}_kiorly_pharmacy -c "update \"IntegrationClient\" set \"kiorexBaseUrl\" = 'http://localhost:$P_KIOREX' where \"kiorexBaseUrl\" like 'http://localhost:%'" >/dev/null 2>&1 || true
 $PSQL -d ${TAG}_kiorly_lab -c "update \"IntegrationClient\" set \"kiorexBaseUrl\" = 'http://localhost:$P_KIOREX' where \"kiorexBaseUrl\" like 'http://localhost:%'" >/dev/null 2>&1 || true
 
@@ -147,4 +148,5 @@ sed -e "s#localhost:3010#localhost:$P_CLINIC#g" -e "s#localhost:3100#localhost:$
 
 # ---- 3. start (Radiology migrates its own schema on boot; the xp suite onboards its own synthetic imaging centre through the API)
 for s in passport kiorex clinic pharmacy lab radiology; do start_svc $s; done
+
 echo "xp stack: passport :$P_PASSPORT clinic :$P_CLINIC kiorex :$P_KIOREX pharmacy :$P_PHARMACY lab :$P_LAB radiology :$P_RAD (sources: $SRC/manifest.json)"
