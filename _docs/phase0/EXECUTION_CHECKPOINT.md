@@ -203,3 +203,6 @@ kiorly-lab main aebf483: four wirings behind OFF switches, fixture only, 9 e2e; 
 
 ## Update 25 (2 Dec 2026): Lab on engines 0.8.0 with the engine's ProviderHost
 kiorly-lab main 048e9e6 (rebased onto the other session's 0.8.0 flag-gate commit; no conflict). Suites 464 unit, 474 of 474 e2e; clean-clone npm ci and Docker build both rc 0. Two monitoring slips this session, both caught: a "finished" notice read a stale log, and a hung test process left from an earlier run (killed) made a process-wait monitor time out; the final numbers come from a run that wrote its own end marker.
+
+## Update 26 (2 Dec 2026): Lab per-organisation provider settings pushed
+kiorly-lab main 44bbed1. 464 unit, 480 of 480 e2e. Two own failures caught by the full runs and fixed before the push: the first full run failed the schema test on the new snake-case table (test updated to honour one reviewed @@map), and a mutation check showed the kill-switch test was hidden by an outer check (second assertion added). Process: the launcher notices again arrived as completions; numbers come from end-marker runs.

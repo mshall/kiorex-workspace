@@ -288,6 +288,7 @@
       "lab.po.approve",
       "lab.price.approve",
       "lab.procurement.approve",
+      "lab.providers.manage",
       "lab.qc.clear_block",
       "lab.qc.read",
       "lab.qc.run",
