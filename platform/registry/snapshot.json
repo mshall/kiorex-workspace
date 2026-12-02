@@ -19,6 +19,7 @@
     "flags": [
       "clinic.ai_scribe [on]",
       "clinic.commission_settlement [on]",
+      "clinic.comms_via_hub [locked]",
       "clinic.eprescription_handoff [on]",
       "clinic.field_rep_onboarding [on]",
       "clinic.home_dispatch [on]",
@@ -206,6 +207,7 @@
       "pharmacy.supplier.write"
     ],
     "flags": [
+      "pharmacy.comms_via_hub [locked]",
       "pharmacy.forecasting",
       "pharmacy.insurer_claims",
       "pharmacy.kiorex_orders",
@@ -326,6 +328,7 @@
     ],
     "flags": [
       "lab.analyzer_interfaces",
+      "lab.comms_via_hub [locked]",
       "lab.home_collection",
       "lab.kiorex_bookings",
       "lab.module"

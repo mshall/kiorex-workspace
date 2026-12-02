@@ -14,7 +14,7 @@ export const EVENT_OWNERS = {
   E16: ["PrescriptionIssued", "PrescriptionCancelled", "PrescriptionSuperseded", "PRESCRIPTION_SHARED", "DispenseCompleted"],
   E17: ["LabResultReleased", "LabReportCorrected", "LabReportRevoked", "LabStructuredResultsShared", "RadiologyReportReleased"],
   E18: ["ReferralIssued", "RadiologyReferralIssued", "RadiologyReferralCancelled", "RadiologyReferralSuperseded"],
-  E19: ["PatientConsentUpdated", "PatientConsentGranted", "PatientConsentRevoked"],
+  E19: ["PatientConsentUpdated", "PatientConsentGranted", "PatientConsentRevoked", "CommunicationOptOutRecorded"],
   E21: ["CARE_PLAN_SUGGESTED", "CARE_PLAN_CONFIRMED", "CARE_PLAN_ENDED"],
   E22: ["SAFETY_ALERT_RAISED", "LabCriticalEscalated", "LabCriticalAcknowledged", "RadiologyCriticalFindingEscalated"],
   E25: ["OrderReady", "OrderRejected", "LabOrderCreated", "LabOrderStatusChanged"],
@@ -25,6 +25,8 @@ export const EVENT_OWNERS = {
   E35: ["COMMISSION_CHARGE_CREATED", "COMMISSION_CHARGE_REVERSED", "COMMISSION_CHARGE_STATUS_CHANGED", "CommissionAdjusted"],
   E36: ["PrescriptionPharmacyChosen"],
   E37: ["SeoQualityGateFailed", "SeoVitalBudgetBreached"],
+  // ADR-101 single communication layer (contracts 1.28.0): the Kiorex MessagingHub is the only sender; Delivered/Failed realise the master prompt E38 candidates NotificationDelivered/NotificationFailed.
+  E38: ["CommunicationRequested", "CommunicationDelivered", "CommunicationRead", "CommunicationFailed"],
   E39: ["AssistantConversationEscalated"],
   E40: ["AttributionAssigned", "PatientAcquisitionRecorded", "ReferralLinkCreated", "ReferralLinkRevoked", "CampaignCreated", "CampaignStatusChanged", "CampaignBudgetThresholdReached", "CampaignApprovalDecided", "ReferralCodeIssued", "ReferralRelationshipCreated", "ReferralQualified", "ReferralRejected", "RewardIssued", "RewardRedeemed", "RewardReversed", "RewardExpired", "RewardHeld", "LifecycleDecisionRecorded", "ProductAcquisitionFact", "RewardRestored", "GoodwillGranted", "PROVIDER_PROMOTION_UPDATED", "PromotionReviewDecided", "SponsoredDiscountReserved", "SponsoredDiscountDebited", "SponsoredDiscountReleased", "SponsoredDiscountReversed", "CorporateAccountCreated", "CorporateCodeRedeemed", "CorporateLeadReferred", "ExperimentStarted", "ExperimentStopped", "ExperimentConcluded", "ExperimentSrmDetected", "ExperimentShipRequested", "FraudCaseOpened", "FraudCaseResolved", "GrowthJourneyPublished", "GrowthJourneyKilled", "LoyaltyPointsAccrued", "LoyaltyPointsConverted", "PartnershipCodeRedeemed"],
   E41: ["REVIEW_INVITATION_ELIGIBLE", "REVIEW_REPLY_POSTED"],

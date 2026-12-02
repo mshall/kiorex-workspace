@@ -83,8 +83,9 @@ test("flag drift: every catalogue flag of a product is in its manifest, template
       assert.ok(ok, `${m.id}: catalogue flag ${f.key} is neither ${m.id}-namespaced nor a recorded exception (write an ADR)`);
     }
   }
-  const productsKnown = new Set(catalogueFlags().map((f) => f.product));
-  assert.ok(!productsKnown.has("kiorly-radiology"), "radiology flags appeared in the catalogue: add them to this drift check");
+  // ADR-101 (contracts 1.28.0): radiology.comms_via_hub is the only radiology flag in the catalogue (cross-product communication cut-over); the Radiology manifest declares it (brief in ADR-101).
+  const radiologyFlags = catalogueFlags().filter((f) => f.product === "kiorly-radiology" && f.key !== "radiology.comms_via_hub");
+  assert.deepEqual(radiologyFlags.map((f) => f.key), [], "radiology flags appeared in the catalogue: add them to this drift check");
 });
 
 /** Contract events whose producer does not emit them under that name yet (gap G-07, ADR-096). Fix the producer, then delete the entry. */
