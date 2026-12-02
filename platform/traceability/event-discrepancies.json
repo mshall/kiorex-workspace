@@ -4,12 +4,12 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "04a0c79e",
+    "sha": "1461c1a4",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "dc6fe692",
+    "sha": "4b678d67",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -24,7 +24,7 @@
     "localHead": "daac0016"
    },
    "kiorly-radiology": {
-    "sha": "4a120018",
+    "sha": "3985cd49",
     "ref": "origin/main",
     "localHead": "aaa1d94d"
    },
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "7ea588d3",
-    "ref": "origin/main",
-    "localHead": "b9d4fd58"
+    "sha": "3754e150",
+    "ref": "HEAD",
+    "localHead": "3754e150"
    },
    "workspace-root": {
-    "sha": "aebc1d41",
-    "ref": "origin/main",
-    "localHead": "aebc1d41"
+    "sha": "cc3aab8a",
+    "ref": "HEAD",
+    "localHead": "cc3aab8a"
    }
   },
   "labels": [
@@ -80,7 +80,7 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "contracts": {
-  "version": "1.30.0",
+  "version": "1.31.0",
   "count": 171,
   "byStatus": {
    "emitted": 19,
@@ -100,9 +100,10 @@
   }
  },
  "counts": {
-  "registered-without-consumer": 97,
-  "registered-without-emission-site": 8,
+  "registered-without-consumer": 96,
+  "registered-without-emission-site": 7,
   "producer-metadata-incomplete": 2,
+  "case-insensitive-name-collision": 4,
   "alias-in-use": 1,
   "emitted-but-unregistered": 25,
   "observed-edge-not-in-reference-design": 3
@@ -1071,23 +1072,6 @@
   },
   {
    "kind": "registered-without-consumer",
-   "event": "CommunicationRequested",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-products",
-   "emission": "NO_EMISSION_SITE_FOUND",
-   "wireLive": false,
-   "disposition": null
-  },
-  {
-   "kind": "registered-without-emission-site",
-   "event": "CommunicationOptOutRecorded",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "otherRepos": [],
-   "disposition": null
-  },
-  {
-   "kind": "registered-without-consumer",
    "event": "telehealth.session.created",
    "registryStatus": "v2-draft",
    "registryProducer": "kiorly-clinic",
@@ -1123,9 +1107,41 @@
    "disposition": null
   },
   {
+   "kind": "case-insensitive-name-collision",
+   "names": [
+    "telehealth.session.created",
+    "TelehealthSessionCreated"
+   ]
+  },
+  {
+   "kind": "case-insensitive-name-collision",
+   "names": [
+    "telehealth.session.started",
+    "TelehealthSessionStarted"
+   ]
+  },
+  {
+   "kind": "case-insensitive-name-collision",
+   "names": [
+    "telehealth.session.ended",
+    "TelehealthSessionEnded"
+   ]
+  },
+  {
+   "kind": "case-insensitive-name-collision",
+   "names": [
+    "telehealth.session.missed",
+    "TelehealthSessionMissed"
+   ]
+  },
+  {
    "kind": "alias-in-use",
    "aliases": {
-    "APPOINTMENT_RESCHEDULED": "RESCHEDULED"
+    "APPOINTMENT_RESCHEDULED": "RESCHEDULED",
+    "TelehealthSessionCreated": "telehealth.session.created",
+    "TelehealthSessionStarted": "telehealth.session.started",
+    "TelehealthSessionEnded": "telehealth.session.ended",
+    "TelehealthSessionMissed": "telehealth.session.missed"
    },
    "note": "wire alias preserved; consumers must accept both"
   },
@@ -1237,7 +1253,9 @@
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:180"
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:216",
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:321",
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:343"
    ]
   },
   {

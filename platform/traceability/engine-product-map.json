@@ -4,12 +4,12 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "04a0c79e",
+    "sha": "1461c1a4",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "dc6fe692",
+    "sha": "4b678d67",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -24,7 +24,7 @@
     "localHead": "daac0016"
    },
    "kiorly-radiology": {
-    "sha": "4a120018",
+    "sha": "3985cd49",
     "ref": "origin/main",
     "localHead": "aaa1d94d"
    },
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "7ea588d3",
-    "ref": "origin/main",
-    "localHead": "b9d4fd58"
+    "sha": "3754e150",
+    "ref": "HEAD",
+    "localHead": "3754e150"
    },
    "workspace-root": {
-    "sha": "aebc1d41",
-    "ref": "origin/main",
-    "localHead": "aebc1d41"
+    "sha": "cc3aab8a",
+    "ref": "HEAD",
+    "localHead": "cc3aab8a"
    }
   },
   "labels": [
@@ -123,7 +123,7 @@
   },
   "kiorly-radiology": {
    "@kiorex/engines": "file:../../vendor/kiorex-engines-0.9.0.tgz",
-   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.29.0.tgz",
+   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.30.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
    "@kiorly/radiology-adapters": "*",
    "@kiorly/radiology-domain": "*",
@@ -9358,7 +9358,7 @@
    "sharedEngineImports": [
     "providers"
    ],
-   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.29.0",
+   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.30.0",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -9390,7 +9390,7 @@
    "sharedEngineImports": [
     "providers"
    ],
-   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.29.0",
+   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.30.0",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -9599,7 +9599,7 @@
     "eventInbox",
     "inboxRunner"
    ],
-   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.29.0",
+   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.30.0",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -9629,7 +9629,7 @@
     "eventInbox",
     "inboxRunner"
    ],
-   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.29.0",
+   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.30.0",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
