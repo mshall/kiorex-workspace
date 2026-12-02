@@ -188,6 +188,7 @@
       "pharmacy.price.approve",
       "pharmacy.price.write",
       "pharmacy.promo.manage",
+      "pharmacy.providers.manage",
       "pharmacy.recall.manage",
       "pharmacy.reports.read",
       "pharmacy.roles.manage",
