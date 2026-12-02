@@ -333,7 +333,9 @@
    "title": "Kiorex imaging port is mock-only: no HTTP hop Kiorex -> Radiology, and /me/imaging/reports reads the mock adapter",
    "owner": "close-platform (Kiorex imaging module)",
    "prerequisites": [
-    "Radiology inbound /v1/inbound/events contract (exists)"
+    "a Radiology API for Kiorex to list facilities, slots and bookings",
+    "a Passport service identity Radiology accepts as its SERVICE principal",
+    "a mapping from imaging facility to RADIOLOGY partner registration (decisions, close-platform 2 Dec: _docs/phase0/PLATFORM_PASSPORT_CLOSURE_2026-12-02.md)"
    ],
    "risk": "Clinic radiology referrals never reach a real centre through Kiorex; the patient app cannot show a real released report",
    "acceptance": [
@@ -357,7 +359,8 @@
     "xp-04 'correction reaches Kiorex' passes: v1 not VERIFIED once v2 is released"
    ],
    "effort": "S",
-   "evidence": "xp-run-results.json xp-04"
+   "evidence": "xp-run-results.json xp-04",
+   "resolution": "RESOLVED 2 Dec 2026: kiorex-platform dd5122d6 marks older LAB_STRUCTURED rows SUPERSEDED; xp-04 passes in run xp-2026-12-02T14-52-26-850Z"
   },
   {
    "id": "G-XP-03",
