@@ -49,14 +49,17 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
   pending('F6 STOP reply on WhatsApp: suppressed in the hub, CommunicationOptOutRecorded reaches the Clinic, next marketing SUPPRESSED, next reminder still sent');
   // F2/F3: the REAL Clinic worker (clinic.comms_via_hub ON and KIOREX_COMMS_* set on this private stack only) on a synthetic tenant of the private database
   async function clinicTenant(mode: 'SHADOW' | 'PRIMARY') {
-    const base = (await q('kiorly', `select t.id, t."deploymentCell", t."marketId" from "Tenant" t join "User" u on u."tenantId" = t.id where u.email = 'kxdev.mona.fahmy@kiorly.dev'`))[0];
-    const tid = `xp_comms_t_${mode.toLowerCase()}_${randomUUID().slice(0, 6)}`;
+    // a synthetic tenant with its own clinic, clinician, patient and a real appointment (a reminder's date and time come from the appointment)
+    const base = (await q('kiorly', `select t."deploymentCell", t."marketId", u."passwordHash" from "Tenant" t join "User" u on u."tenantId" = t.id where u.email = 'kxdev.mona.fahmy@kiorly.dev'`))[0];
+    const sfx = randomUUID().slice(0, 6), tid = `xp_comms_t_${mode.toLowerCase()}_${sfx}`, cid = `xp_comms_c_${sfx}`, uid = `xp_comms_u_${sfx}`, pid = `xp_comms_p_${sfx}`, aid = `xp_comms_a_${sfx}`;
     await q('kiorly', `insert into "Tenant"(id, name, "deploymentCell", "marketId", "commsHubMode", "updatedAt") values ($1, $2, $3, $4, $5, now())`, [tid, `XP comms ${mode}`, base.deploymentCell, base.marketId, mode]);
-    const pid = `xp_comms_p_${randomUUID().slice(0, 8)}`;
-    await q('kiorly', `insert into "Patient"(id, "tenantId", mrn, "firstNameEn", "lastNameEn", gender, phone, "updatedAt") values ($1,$2,$3,'Hub','Synthetic','F','+201055512345', now())`, [pid, tid, `XPC-${pid.slice(-6)}`]);
+    await q('kiorly', `insert into "Clinic"(id, "tenantId", "nameEn", "nameAr", country, city, "addressEn", "addressAr", "locationUrl", phone, email, "licenseNumber", "updatedAt") values ($1,$2,'XP Synthetic Clinic','عيادة اختبار','EG','Cairo','1 Test St','١ شارع الاختبار','https://example.invalid/map','+201000000777','xp-clinic@example.invalid',$3, now())`, [cid, tid, `XP-LIC-${sfx}`]);
+    await q('kiorly', `insert into "User"(id, "tenantId", email, "passwordHash", "displayName", role, "updatedAt") values ($1,$2,$3,$4,'Dr XP Synthetic','PHYSICIAN', now())`, [uid, tid, `xp.comms.${sfx}@example.invalid`, base.passwordHash]);
+    await q('kiorly', `insert into "Patient"(id, "tenantId", mrn, "firstNameEn", "lastNameEn", gender, phone, "updatedAt") values ($1,$2,$3,'Hub','Synthetic','F','+201055512345', now())`, [pid, tid, `XPC-${sfx}`]);
+    await q('kiorly', `insert into "Appointment"(id, "tenantId", "clinicId", "patientId", "clinicianId", "startsAt", "endsAt", status, "updatedAt") values ($1,$2,$3,$4,$5, now() + interval '2 days', now() + interval '2 days 30 minutes', 'CONFIRMED', now())`, [aid, tid, cid, pid, uid]);
     await q('kiorex_platform', `insert into "CommsProductConfig"(product, "orgIds", "updatedAt") values ('kiorly-clinic', array[$1], now()) on conflict (product) do update set "orgIds" = array(select distinct unnest("CommsProductConfig"."orgIds" || array[$1]))`, [tid]);
     const id = `xp_om_${randomUUID().slice(0, 12)}`;
-    await q('kiorly', `insert into "OutboundMessage"(id, "tenantId", "patientId", channel, "templateKey", "toPhone", body, "variablesJson", status) values ($1,$2,$3,'WHATSAPP','appointment_reminder_whatsapp','+201055512345','synthetic', '{"time":"10:00"}'::jsonb, 'QUEUED')`, [id, tid, pid]);
+    await q('kiorly', `insert into "OutboundMessage"(id, "tenantId", "patientId", "appointmentId", channel, "templateKey", "toPhone", body, "variablesJson", status) values ($1,$2,$3,$4,'WHATSAPP','appointment_reminder_whatsapp','+201055512345','synthetic', '{}'::jsonb, 'QUEUED')`, [id, tid, pid, aid]);
     return { tid, id };
   }
   const hubRows = (key: string) => q('kiorex_platform', `select id, "dryRun", state from "Communication" where "idempotencyKey" = $1`, [key]);
@@ -64,13 +67,16 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
     if (!HUB || !CLINIC_HUB) return ctx.skip();
     const { tid, id } = await clinicTenant('SHADOW');
     const row = await waitFor('Clinic sent it (legacy)', async () => { const r = (await q('kiorly', `select status, metadata from "OutboundMessage" where id = $1`, [id]))[0]; return r?.status === 'SENT' ? r : undefined; }, 60_000);
-    expect(row.metadata?.commsShadow, JSON.stringify(row.metadata)).toBeTruthy();
-    const h = await waitFor('hub dry run', async () => { const r = await hubRows(`clinic.om.${id}`); return r.length ? r : undefined; }, 30_000);
+    expect(row.metadata?.commsShadow?.match, JSON.stringify(row.metadata)).toBe(true);
+    const h = await waitFor('hub dry run', async () => { const r = await hubRows(`clinic.om.${id}.shadow`); return r.length ? r : undefined; }, 30_000); // the shadow request carries its own key, so it can never collide with a later PRIMARY send
     expect(h).toHaveLength(1); expect(h[0].dryRun).toBe(true);
     expect(Number((await q('kiorly', `select count(*)::int n from "CommsOutbox" where "tenantId" = $1`, [tid]))[0].n)).toBe(0);
   });
-  it('F3 Clinic reminder in PRIMARY mode: the legacy sender is not called, the Clinic outbox hands it to the hub once, the hub accepts it with the Clinic key (status callback: see note)', async (ctx) => {
+  it('F3 Clinic reminder in PRIMARY mode: the legacy sender is not called, the Clinic outbox hands it to the hub once, the hub accepts it with the Clinic key and its signed status callback reaches the Clinic', async (ctx) => {
     if (!HUB || !CLINIC_HUB) return ctx.skip();
+    const ops = (await opsLogin()).accessToken;
+    const cb = await fetch(`${KIOREX_API}/admin/comms/products/kiorly-clinic`, { method: 'PUT', headers: { 'content-type': 'application/json', authorization: `Bearer ${ops}` }, body: JSON.stringify({ callbackUrl: 'http://localhost:4952/api/v1/webhooks/kiorex/communications', callbackSecretRef: 'env:XP_COMMS_CALLBACK_SECRET' }) });
+    expect(cb.status, await cb.clone().text()).toBeLessThan(300);
     const { tid, id } = await clinicTenant('PRIMARY');
     const om = await waitFor('handed off', async () => { const r = (await q('kiorly', `select status from "OutboundMessage" where id = $1`, [id]))[0]; return r?.status === 'HANDED_OFF' ? r : undefined; }, 60_000);
     expect(om.status).toBe('HANDED_OFF');
@@ -78,7 +84,8 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
     expect(ob.idempotencyKey).toBe(`clinic.om.${id}`);
     const h = await hubRows(`clinic.om.${id}`);
     expect(h).toHaveLength(1); expect(h[0].dryRun).toBe(false); expect(h[0].id).toBe(ob.communicationId);
-    // NOTE: the hub's status callback to the Clinic needs CommsProductConfig.callbackUrl and an encrypted callbackSecretEnc; no ops route sets them yet, so the callback leg is not exercised here
+    // the hub's signed status callback reaches the Clinic (ops route GET/PUT /admin/comms/products/:product, kiorex-platform 6c50851b)
+    await waitFor('status callback at the Clinic', async () => Number((await q('kiorly', `select count(*)::int n from "CommsInboundEvent" where "tenantId" = $1`, [tid]))[0].n) > 0, 60_000);
   });
   it('F7 tenant isolation: a product key cannot read or cancel another product\'s communication, cannot send for an unbound organisation, and cannot use another product\'s template', async (ctx) => {
     if (!HUB) return ctx.skip();

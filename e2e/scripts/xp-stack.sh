@@ -62,7 +62,7 @@ start_svc() {
   kiorex) start kiorex "$(S kiorex-platform)/apps/api" env NODE_ENV=$MODE_ENV $PROD_KIOREX PORT=$P_KIOREX OUTBOX_POLL_INTERVAL_MS=1000 RX_RELAY_POLL_INTERVAL_MS=500 DATABASE_URL="$(DB ${TAG}_kiorex_platform)" JOBS_ENABLED=true PSP_MODE=sandbox-fake MESSAGING_MODE=log AI_PROVIDER=fake \
       IMPORT_TARGET_MODE=kiorly SANDBOX_PAYMENTS_ALLOWED=true OIDC_ISSUER="http://localhost:$P_PASSPORT" KIORLY_BASE_URL="http://localhost:$P_CLINIC/marketplace/v1" \
       KIORLY_PHARMACY_BASE_URL="http://localhost:$P_PHARMACY" KIORLY_LAB_BASE_URL="http://localhost:$P_LAB" KIOREX_PAY_LINK_BASE_URL="http://localhost:$P_KIOREX/api/v1/pay/links" PUBLIC_BASE_URL="http://localhost:$P_KIOREX" \
-      node --enable-source-maps dist/main.js
+      XP_COMMS_CALLBACK_SECRET=xp_comms_callback_secret_0123456789abcdef node --enable-source-maps dist/main.js
     wait_ready kiorex "http://localhost:$P_KIOREX/api/v1/health/$HEALTH" ;;
   pharmacy) start pharmacy "$(S kiorly-pharmacy)/apps/api" env NODE_ENV=$MODE_ENV $PROD_PARTNER PORT=$P_PHARMACY DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" AUTH_MODE=local AUTH_ACCEPT_PASSPORT=true OIDC_ISSUER="http://localhost:$P_PASSPORT" \
       KIOREX_PRODUCT_KEY=ff_kiorly-pharmacy_dev SIGNIN_DEFAULT_METHOD=PASSWORD SIGNIN_RATE_PER_IP_PER_MINUTE=100000 $PARTNER_ENV node --enable-source-maps dist/main.js
