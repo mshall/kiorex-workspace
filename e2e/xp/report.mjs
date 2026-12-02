@@ -11,7 +11,8 @@ import { flowsOf, qualifier, mergeXpRun } from "../../platform/traceability/lib/
 const HERE = dirname(fileURLToPath(import.meta.url)); const WS = join(HERE, "../.."); const TR = join(WS, "platform/traceability");
 const [vjson, man = join(WS, ".e2e/xp-src/manifest.json")] = process.argv.slice(2);
 if (!vjson) { console.error("usage: report.mjs <vitest-json> [manifest]"); process.exit(2); }
-const v = JSON.parse(readFileSync(vjson, "utf8")); const manifest = JSON.parse(readFileSync(man, "utf8"));
+const parts = vjson.split(",").map((f) => JSON.parse(readFileSync(f, "utf8"))); // the dev-mode run, then (optionally) the production-mode 30-security run
+const v = { startTime: parts[0].startTime, testResults: parts.flatMap((x) => x.testResults) }; const manifest = JSON.parse(readFileSync(man, "utf8"));
 const key = (p) => p.replace(/^.*\//, "").replace(/\.(e2e|xp)\.ts$/, "");
 const tests = []; const files = [];
 for (const f of v.testResults) {
@@ -32,7 +33,7 @@ const run = {
   environment: "private local cross-product stack (e2e/scripts/xp-stack.sh): own Postgres cluster :5499, FRESH databases migrated and seeded with the products' synthetic demo seeds, services on :4950-:4956 built from throw-away clones of each repository's origin tip. Not kx-test, not the live Clinic, no Dr Ahmed data, no real provider, no real money.",
   sources: manifest.repos.map((r) => ({ repo: r.repo, ref: r.ref, sha: r.sha.slice(0, 10) })),
   config: [
-    "PSP_MODE=sandbox-fake (no PSP, no money)", "MESSAGING_MODE=log (no SMS / WhatsApp / email / push sent)", "AI_PROVIDER=fake", "Radiology RM_MODE=simulated: in-process SimulatedPacs only (no real PACS); PSP and notifier not wired; signed outbound dispatcher to the private Kiorex on",
+    "PSP_MODE=sandbox-fake (no PSP, no money)", "MESSAGING_MODE=log (no SMS / WhatsApp / email / push sent)", "AI_PROVIDER=fake", "30-security runs on a SECOND fresh stack booted with NODE_ENV=production (XP_PROD=1, synthetic production secrets as sec-stack.sh)", "Radiology RM_MODE=simulated: in-process SimulatedPacs only (no real PACS); PSP and notifier not wired; signed outbound dispatcher to the private Kiorex on",
     "Clinic KIOREX_PASSPORT_MODE=real (Health Passport redeemed through the real signed Kiorex partner route)", "Clinic PATIENT_IDENTITY_EVENTS_OUTBOX=on (live default is off: identity events then stay inside the Clinic)",
     "Launch-locked flags used by the suites carry DEV-ONLY-NOT-A-REAL-GATE evidence on the private databases only", "Pharmacy and Lab KIOREX_MODE=real against the private Kiorex", "Synthetic market deny-list word for the E16 test only (real Egypt list is a founder/regulator action)",
   ],

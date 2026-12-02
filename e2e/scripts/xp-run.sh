@@ -12,9 +12,18 @@ if [ $SRC = 1 ]; then scripts/xp-stack.sh src > "$OUT/src.log" 2>&1 || { tail -2
 scripts/xp-stack.sh drop >/dev/null 2>&1 || true
 scripts/xp-stack.sh up > "$OUT/up.log" 2>&1 || { tail -30 "$OUT/up.log"; scripts/xp-stack.sh down; exit 1; }
 eval "$(scripts/xp-stack.sh env)"
-E2E_LAB_ORDERS_STACK=1 npx vitest run -c vitest.xp.config.ts --reporter=default --reporter=json --outputFile.json="$OUT/vitest.json" > "$OUT/vitest.log" 2>&1; rc=$?
+E2E_LAB_ORDERS_STACK=1 E2E_FULL_STACK=1 npx vitest run -c vitest.xp.config.ts --reporter=default --reporter=json --outputFile.json="$OUT/vitest.json" > "$OUT/vitest.log" 2>&1; rc=$?
 tail -15 "$OUT/vitest.log"
+# phase 2: 30-security needs every API booted with NODE_ENV=production: a SECOND fresh stack in production mode (XP_PROD=1), then the same report
+JSONS="$OUT/vitest.json"
+if [ "${XP_SKIP_SECURITY:-0}" != 1 ]; then
+  scripts/xp-stack.sh down >/dev/null 2>&1; scripts/xp-stack.sh drop >/dev/null 2>&1 || true
+  if XP_PROD=1 scripts/xp-stack.sh up > "$OUT/up-prod.log" 2>&1; then
+    ( eval "$(XP_PROD=1 scripts/xp-stack.sh env)"; XP_FILES=test/30-security.e2e.ts npx vitest run -c vitest.xp.config.ts --reporter=default --reporter=json --outputFile.json="$OUT/vitest-security.json" > "$OUT/vitest-security.log" 2>&1 ); rc2=$?
+    tail -6 "$OUT/vitest-security.log"; [ $rc2 = 0 ] || rc=$rc2; JSONS="$JSONS,$OUT/vitest-security.json"
+  else tail -20 "$OUT/up-prod.log"; rc=1; fi
+fi
 cp "$ROOT/.e2e/xp-src/manifest.json" "$OUT/manifest.json"
-node "$E2E/xp/report.mjs" "$OUT/vitest.json" "$OUT/manifest.json" | tee "$OUT/report.txt"
+node "$E2E/xp/report.mjs" "$JSONS" "$OUT/manifest.json" | tee "$OUT/report.txt"
 [ $KEEP = 1 ] || scripts/xp-stack.sh down >/dev/null 2>&1
 echo "run artefacts: $OUT (exit $rc)"; exit $rc

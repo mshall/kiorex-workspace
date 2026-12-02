@@ -41,26 +41,35 @@ RAD_ENV="KIOREX_PASSPORT_MODE=real KIOREX_BASE_URL=http://localhost:$P_KIOREX KI
 start() { local name=$1 cwd=$2; shift 2; (cd "$cwd" && { [ -f .env.example ] && { set -a; . ./.env.example; set +a; } || true; } && exec nohup "$@" >> "$LOGS/$TAG-$name.log" 2>&1) & echo $! > "$PIDS/$TAG-$name.pid"; }
 wait_ready() { for i in $(seq 1 150); do curl -fs -m3 "$2" >/dev/null 2>&1 && { echo "$1 ready"; return 0; }; sleep 1; done; echo "$1 NOT ready - see $LOGS/$TAG-$1.log"; return 1; }
 
+# XP_PROD=1: the four Nest APIs boot with NODE_ENV=production (the production checks of 30-security), with the same synthetic production settings as sec-stack.sh
+MODE_ENV=development; HEALTH=ready; CLINIC_SIGNIN=PASSWORD; PROD_CLINIC=""; PROD_KIOREX=""; PROD_PARTNER=""
+if [ "${XP_PROD:-0}" = 1 ]; then
+  MODE_ENV=production; HEALTH=live; CLINIC_SIGNIN=PASSPORT
+  JWT_FILE="$ROOT/.e2e/$TAG-prod-jwt"; [ -f "$JWT_FILE" ] || openssl rand -hex 32 > "$JWT_FILE"
+  PROD_CLINIC="SWAGGER_ENABLED= JWT_SECRET=$(cat "$JWT_FILE")"
+  PROD_KIOREX="PARTNER_LEAD_SIGNING_SECRET=0123456789abcdef0123456789abcdef01 RX_VERIFY_HMAC_SECRET=xp-stack-synthetic-rx-verify-0123456789abcdef ALLOW_INSECURE_DEFAULT_SECRETS=true"
+  PROD_PARTNER="SWAGGER_ENABLED="
+fi
 start_svc() {
   case $1 in
   passport) start passport "$(S kiorex-account)/apps/dev-idp" env NODE_ENV=development PORT=$P_PASSPORT KX_FAKE_UPSTREAM_PORT=$P_UPSTREAM KX_IDP_CONFIG="$IDP_CFG" DATABASE_URL="$(DB ${TAG}_kiorex_account)" npx tsx src/index.ts
     wait_ready passport "http://localhost:$P_PASSPORT/.well-known/openid-configuration" ;;
-  clinic) start clinic "$(S clinics-management)/apps/api" env NODE_ENV=development SIGNIN_DEFAULT_METHOD=PASSWORD PORT=$P_CLINIC OUTBOX_POLL_INTERVAL_MS=1000 APP_WEB_URL=http://localhost:5174 DATABASE_URL="$(DB ${TAG}_kiorly)" \
+  clinic) start clinic "$(S clinics-management)/apps/api" env NODE_ENV=$MODE_ENV $PROD_CLINIC SIGNIN_DEFAULT_METHOD=$CLINIC_SIGNIN PORT=$P_CLINIC OUTBOX_POLL_INTERVAL_MS=1000 APP_WEB_URL=http://localhost:5174 DATABASE_URL="$(DB ${TAG}_kiorly)" \
       KIOREX_OUTBOX_WEBHOOK_URL="http://localhost:$P_KIOREX/api/v1/webhooks/kiorly" KIOREX_OUTBOX_WEBHOOK_SECRET=kx_dev_webhook_secret \
       KIOREX_CONTROL_PLANE_URL="http://localhost:$P_KIOREX" KIOREX_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIOREX_FLAGS_SECRET=ff_dev_secret_change_me \
       KIOREX_OIDC_ISSUER="http://localhost:$P_PASSPORT" KIOREX_PASSPORT_MODE=real PATIENT_IDENTITY_EVENTS_OUTBOX=on node --enable-source-maps dist/src/main.js
-    wait_ready clinic "http://localhost:$P_CLINIC/api/v1/health/ready" ;;
-  kiorex) start kiorex "$(S kiorex-platform)/apps/api" env NODE_ENV=development PORT=$P_KIOREX OUTBOX_POLL_INTERVAL_MS=1000 RX_RELAY_POLL_INTERVAL_MS=500 DATABASE_URL="$(DB ${TAG}_kiorex_platform)" JOBS_ENABLED=true PSP_MODE=sandbox-fake MESSAGING_MODE=log AI_PROVIDER=fake \
+    wait_ready clinic "http://localhost:$P_CLINIC/api/v1/health/$HEALTH" ;;
+  kiorex) start kiorex "$(S kiorex-platform)/apps/api" env NODE_ENV=$MODE_ENV $PROD_KIOREX PORT=$P_KIOREX OUTBOX_POLL_INTERVAL_MS=1000 RX_RELAY_POLL_INTERVAL_MS=500 DATABASE_URL="$(DB ${TAG}_kiorex_platform)" JOBS_ENABLED=true PSP_MODE=sandbox-fake MESSAGING_MODE=log AI_PROVIDER=fake \
       IMPORT_TARGET_MODE=kiorly SANDBOX_PAYMENTS_ALLOWED=true OIDC_ISSUER="http://localhost:$P_PASSPORT" KIORLY_BASE_URL="http://localhost:$P_CLINIC/marketplace/v1" \
       KIORLY_PHARMACY_BASE_URL="http://localhost:$P_PHARMACY" KIORLY_LAB_BASE_URL="http://localhost:$P_LAB" KIOREX_PAY_LINK_BASE_URL="http://localhost:$P_KIOREX/api/v1/pay/links" PUBLIC_BASE_URL="http://localhost:$P_KIOREX" \
       node --enable-source-maps dist/main.js
-    wait_ready kiorex "http://localhost:$P_KIOREX/api/v1/health/ready" ;;
-  pharmacy) start pharmacy "$(S kiorly-pharmacy)/apps/api" env NODE_ENV=development PORT=$P_PHARMACY DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" AUTH_MODE=local AUTH_ACCEPT_PASSPORT=true OIDC_ISSUER="http://localhost:$P_PASSPORT" \
+    wait_ready kiorex "http://localhost:$P_KIOREX/api/v1/health/$HEALTH" ;;
+  pharmacy) start pharmacy "$(S kiorly-pharmacy)/apps/api" env NODE_ENV=$MODE_ENV $PROD_PARTNER PORT=$P_PHARMACY DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" AUTH_MODE=local AUTH_ACCEPT_PASSPORT=true OIDC_ISSUER="http://localhost:$P_PASSPORT" \
       KIOREX_PRODUCT_KEY=ff_kiorly-pharmacy_dev SIGNIN_DEFAULT_METHOD=PASSWORD SIGNIN_RATE_PER_IP_PER_MINUTE=100000 $PARTNER_ENV node --enable-source-maps dist/main.js
-    wait_ready pharmacy "http://localhost:$P_PHARMACY/api/v1/health/ready" ;;
-  lab) start lab "$(S kiorly-lab)/apps/api" env NODE_ENV=development PORT=$P_LAB PUBLIC_BASE_URL=http://localhost:5193 DATABASE_URL="$(DB ${TAG}_kiorly_lab)" AUTH_MODE=dev AUTH_ACCEPT_PASSPORT=true KIOREX_OIDC_ISSUER="http://localhost:$P_PASSPORT" \
+    wait_ready pharmacy "http://localhost:$P_PHARMACY/api/v1/health/$HEALTH" ;;
+  lab) start lab "$(S kiorly-lab)/apps/api" env NODE_ENV=$MODE_ENV $PROD_PARTNER PORT=$P_LAB PUBLIC_BASE_URL=http://localhost:5193 DATABASE_URL="$(DB ${TAG}_kiorly_lab)" AUTH_MODE=dev AUTH_ACCEPT_PASSPORT=true KIOREX_OIDC_ISSUER="http://localhost:$P_PASSPORT" \
       KIOREX_PRODUCT_KEY=ff_kiorly-lab_dev KIOREX_WEBHOOK_URL="http://localhost:$P_KIOREX/api/v1/webhooks/kiorly" SIGNIN_DEFAULT_METHOD=PASSWORD $PARTNER_ENV node --enable-source-maps dist/main.js
-    wait_ready lab "http://localhost:$P_LAB/api/v1/health/ready" ;;
+    wait_ready lab "http://localhost:$P_LAB/api/v1/health/$HEALTH" ;;
   radiology) start radiology "$(S kiorly-radiology)/apps/api" env NODE_ENV=development PORT=$P_RAD DATABASE_URL="$(DB ${TAG}_kiorly_radiology)" RM_PUBLIC_BASE_URL="http://localhost:$P_RAD" $RAD_ENV node src/main.ts
     wait_ready radiology "http://localhost:$P_RAD/v1/auth/dev-orgs" ;;
   *) echo "unknown service $1"; exit 2 ;;
@@ -78,6 +87,7 @@ export E2E_DB_MAP=kiorex_platform=${TAG}_kiorex_platform,kiorly=${TAG}_kiorly,ki
 export KX_LOCAL_TOTP_FILE=$SRC/kiorex-account/.local/totp-secrets.json E2E_PG_PORT=$XP_PG_PORT E2E_PASSPORT_LOG=$LOGS/$TAG-passport.log E2E_OPS_CACHE=$ROOT/e2e/.cache/ops-login-$TAG.json E2E_XP_STACK=1 E2E_STACK_SCRIPT=xp-stack.sh E2E_XP_MANIFEST=$SRC/manifest.json
 export PATH="$HOME/.local/node-26/node-v26.13.1-darwin-arm64/bin:\$PATH"
 EOF
+    [ "${XP_PROD:-0}" = 1 ] && echo "export E2E_SEC_STACK=1 E2E_XP_PROD=1"
     exit 0 ;;
   stop) stop_svc "${2:?service}"; exit 0 ;;
   start) [ -n "$(port_pid "$(port_of "${2:?service}")")" ] && exit 0; start_svc "$2"; exit 0 ;;
@@ -121,7 +131,7 @@ ensure_pg
 # ---- 1. FRESH databases: empty, migrated, then the products' own synthetic seeds (idempotent; demo passwords only on this private stack)
 for d in $DBS; do $PSQL -d postgres -c "drop database if exists ${TAG}_$d" -c "create database ${TAG}_$d" >/dev/null; done
 (cd "$(S kiorex-platform)/apps/api" && set -a && . ./.env.example && set +a && DATABASE_URL="$(DB ${TAG}_kiorex_platform)" npx prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorex_platform)" npx ts-node --transpile-only prisma/seed.ts) > "$LOGS/$TAG-seed-kiorex.log" 2>&1 || fail "kiorex migrate/seed" "$LOGS/$TAG-seed-kiorex.log"
-(cd "$(S clinics-management)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly)" npx prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorly)" PRISMA_SEED_ENSURE_DEMO_PASSWORDS=true npx tsx prisma/seed.ts) > "$LOGS/$TAG-seed-clinic.log" 2>&1 || fail "clinic migrate/seed" "$LOGS/$TAG-seed-clinic.log"
+(cd "$(S clinics-management)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly)" npx prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorly)" PRISMA_SEED_ENSURE_DEMO_PASSWORDS=true npx tsx prisma/seed.ts && DATABASE_URL="$(DB ${TAG}_kiorly)" npx tsx prisma/nurse-demo.seed.ts && DATABASE_URL="$(DB ${TAG}_kiorly)" DEMO_SEED_ALLOWED=true npx tsx prisma/demo/seed-demo.ts) > "$LOGS/$TAG-seed-clinic.log" 2>&1 || fail "clinic migrate/seed" "$LOGS/$TAG-seed-clinic.log"
 (cd "$(S kiorly-pharmacy)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" npx prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" KIOREX_BASE_URL=http://localhost:$P_KIOREX DEMO_SEED_ALLOWED=true node --require @swc-node/register prisma/seed.ts) > "$LOGS/$TAG-seed-pharmacy.log" 2>&1 || fail "pharmacy migrate/seed" "$LOGS/$TAG-seed-pharmacy.log"
 (cd "$(S kiorly-lab)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly_lab)" npx prisma migrate deploy && DEMO_SEED_ALLOWED=true KIORLY_ENV=local KIOREX_BASE_URL=http://localhost:$P_KIOREX DATABASE_URL="$(DB ${TAG}_kiorly_lab)" npx tsx src/seed/seed.ts) > "$LOGS/$TAG-seed-lab.log" 2>&1 || fail "lab migrate/seed" "$LOGS/$TAG-seed-lab.log"
 # every stored URL points at the private ports (the Kiorex seed writes the shared default ports into the dev partner registrations)

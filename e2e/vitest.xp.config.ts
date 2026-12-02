@@ -6,7 +6,7 @@ import { BaseSequencer } from 'vitest/node';
  * Order: xp-00 bootstrap, the xp flow and failure-injection suites, then the existing cross-product suites that already cover a master flow (XP_LEGACY, run unchanged on
  * this stack), and last the invariant sweep (xp-99) over everything the run wrote.
  */
-export const XP_LEGACY = ['test/01-passport.e2e.ts', 'test/03-booking-golden.e2e.ts', 'test/07-cancellation-refund.e2e.ts', 'test/40-edge-money.e2e.ts', 'test/41-lab-orders-cross-product.e2e.ts', 'test/58-erx-relay.e2e.ts'];
+export const XP_LEGACY = ['test/01-passport.e2e.ts', 'test/03-booking-golden.e2e.ts', 'test/07-cancellation-refund.e2e.ts', 'test/40-edge-money.e2e.ts', 'test/41-lab-orders-cross-product.e2e.ts', 'test/58-erx-relay.e2e.ts', 'test/11-nurse-lab.e2e.ts'];
 // the xp flow suites run BEFORE the legacy ones: suite 41's last test revokes the lab facility (one-shot per database), which would block every later lab booking
 const rank = (id: string) => (id.includes('/xp/xp-00') ? 0 : XP_LEGACY.some((f) => id.endsWith(f.slice(4))) ? 2 : id.includes('/xp/xp-99') ? 3 : 1);
 class XpSequencer extends BaseSequencer {
