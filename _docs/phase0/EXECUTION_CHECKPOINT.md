@@ -196,3 +196,7 @@ kiorly-lab main aebf483: four wirings behind OFF switches, fixture only, 9 e2e; 
 ## Update 24 (1 Dec 2026): `@kiorex/engines` 0.7.0
 
 `providers.lab.parseOru` skips a free-text (ST/TX/FT) OBX with an empty result status (a comment line) instead of rejecting the whole HL7 message; a numeric OBX without a status still rejects. Requested by Lab (fixture hl7-oru.txt).
+
+## Update 25 (1-2 Dec 2026): `@kiorex/engines` 0.8.0, provider host contract
+
+`providers` gains the host contract (ADR-100) so no product re-writes it: `PgProviderAudit`, `PgProviderIdempotency` (FAILED retry takeover, tenant-scoped), `PgProviderReplay` over a pg-style `Sql`/`TenantSql` with the reference DDL `PROVIDER_STORE_DDL` and `PROVIDER_STORE_RLS()`; `pgConfigStore` + `savePgSettings` (the organisation choice of mode and adapter in `provider_settings`); `SecretResolver` port with `EnvSecrets` and `chainSecrets`; `validateProviderDocument`; `ProviderHost` (OFF = `ProviderFlagOff`, simulated = fixture, sandbox/live = named adapter, never a fallback); `makeFetchTransport(fetch)`; `requireReal`; `safeEqual`. Tested on a SQL fake and on a real Postgres (PG_TEST_URL), including 12 concurrent callers with exactly one idempotency winner. Radiology `packages/provider-host` is the first adopter candidate.

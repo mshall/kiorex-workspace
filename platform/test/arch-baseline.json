@@ -25,16 +25,7 @@
    "apps/api/src/modules/prescriptions/safety/rx-safety-engine.ts: prescriptions -> clinical/dose (not a public surface of clinical)",
    "apps/api/src/modules/prescriptions/safety/rx-safety-engine.ts: prescriptions -> clinical/knowledge (not a public surface of clinical)"
   ],
-  "duplicates": [
-   "apps/api/src/providers/vendors/meta-whatsapp.ts: eq repeats engine provider-webhook.eq (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/providers/vendors/push.ts: fcmAccessToken repeats engine provider-push-sender.fcmAccessToken (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/providers/vendors/push.ts: http repeats engine provider-push-sender.http (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/providers/vendors/push.ts: parseServiceAccount repeats engine provider-push-sender.parseServiceAccount (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/providers/vendors/push.ts: stringify repeats engine provider-push-sender.stringify (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/providers/vendors/sigv4.ts: (anonymous) repeats engine provider-sigv4.(anonymous) (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/providers/vendors/sigv4.ts: awsRegionFromHost repeats engine provider-sigv4.awsRegionFromHost (same tokens); import it from \"@kiorex/engines\" instead",
-   "apps/api/src/providers/vendors/sigv4.ts: signV4 repeats engine provider-sigv4.signV4 (same tokens); import it from \"@kiorex/engines\" instead"
-  ]
+  "duplicates": []
  },
  "kiorly-lab": {
   "engineImports": [],
@@ -506,6 +497,15 @@
    "apps/api/src/common/vendors/sigv4.ts: (anonymous) repeats engine provider-sigv4.(anonymous) (same tokens); import it from \"@kiorex/engines\" instead",
    "apps/api/src/common/vendors/sigv4.ts: awsRegionFromHost repeats engine provider-sigv4.awsRegionFromHost (same tokens); import it from \"@kiorex/engines\" instead",
    "apps/api/src/common/vendors/sigv4.ts: signV4 repeats engine provider-sigv4.signV4 (same tokens); import it from \"@kiorex/engines\" instead"
+  ]
+ },
+ "kiorly-radiology": {
+  "engineImports": [],
+  "modules": [],
+  "duplicates": [
+   "packages/provider-host/src/index.ts: (anonymous) repeats engine provider-host.(anonymous) (same tokens); import it from \"@kiorex/engines\" instead",
+   "packages/provider-host/src/index.ts: call repeats engine provider-host.call (same tokens); import it from \"@kiorex/engines\" instead",
+   "packages/provider-host/src/index.ts: finish repeats engine provider-host.finish (same tokens); import it from \"@kiorex/engines\" instead"
   ]
  }
 }

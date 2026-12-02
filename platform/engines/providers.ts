@@ -30,3 +30,4 @@ export * as malware from "./provider-malware.ts";
 export * as pacs from "./provider-pacs.ts";
 export * as maps from "./provider-maps.ts";
 export * as push from "./provider-push.ts";
+export * from "./provider-host.ts";

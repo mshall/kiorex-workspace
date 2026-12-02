@@ -3,7 +3,8 @@ import { ProviderCallError } from "./provider-types.ts";
 
 /** Inbound webhook signature schemes used by the provider families. Constant-time compare; an optional timestamp window (replay by age); event-id replay is the ReplayStore's job. */
 export type SignatureScheme = 'hmac-sha256-hex' | 'hmac-sha256-base64' | 'hmac-sha256-prefixed' | 'hmac-sha1-base64';
-const eq = (a: string, b: string) => { const x = Buffer.from(a); const y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
+/** Constant-time string comparison (signatures, tokens). */
+export const safeEqual = (a: string, b: string) => { const x = Buffer.from(a); const y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
 export const headerOf = (h: Record<string, unknown>, name: string): string => { const v = h[name.toLowerCase()] ?? h[name]; return Array.isArray(v) ? String(v[0] ?? '') : String(v ?? ''); };
 
 export function computeSignature(scheme: SignatureScheme, secret: string, signed: string): string {
@@ -12,7 +13,7 @@ export function computeSignature(scheme: SignatureScheme, secret: string, signed
   return scheme.endsWith('base64') ? mac.digest('base64') : scheme === 'hmac-sha256-prefixed' ? `sha256=${mac.digest('hex')}` : mac.digest('hex');
 }
 export function verifySignature(o: { scheme: SignatureScheme; secret: string; signed: string; received: string }): boolean {
-  return !!o.secret && !!o.received && eq(o.received, computeSignature(o.scheme, o.secret, o.signed));
+  return !!o.secret && !!o.received && safeEqual(o.received, computeSignature(o.scheme, o.secret, o.signed));
 }
 /** Throws BAD_SIGNATURE; with `timestampHeader` also refuses an event older (or newer) than `toleranceSec`. */
 export function assertSignedWebhook(o: { scheme: SignatureScheme; secret: string; rawBody: string; headers: Record<string, unknown>; signatureHeader: string; timestampHeader?: string; toleranceSec?: number; nowSec?: number; signedPrefixFromTimestamp?: boolean }): void {
