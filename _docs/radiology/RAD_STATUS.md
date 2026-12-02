@@ -6,14 +6,70 @@ Honest status of the Radiology programme.
 
 ## Contents of this document
 
-1. Kiorly Radiology: completion report (1 Dec 2026)
-2. Radiology (Kiorly RM) and Vertical Framework: gap analysis
-3. Radiology (Kiorly RM) and Vertical Framework: architecture recommendation and phased backlog
-4. Radiology: what only the founder, counsel, a vendor or a regulator can close (1 Dec 2026)
-5. Radiology programme: founder decisions needed
-6. Radiology programme: requirements traceability matrix
-7. Radiology programme: test execution results
-8. Radiology and Dental: mobile coverage and the "world class" gap list (1 Dec 2026)
+1. Radiology and Dental close pass: engines, events, flows (2 Dec 2026)
+2. Kiorly Radiology: completion report (1 Dec 2026)
+3. Radiology (Kiorly RM) and Vertical Framework: gap analysis
+4. Radiology (Kiorly RM) and Vertical Framework: architecture recommendation and phased backlog
+5. Radiology: what only the founder, counsel, a vendor or a regulator can close (1 Dec 2026)
+6. Radiology programme: founder decisions needed
+7. Radiology programme: requirements traceability matrix
+8. Radiology programme: test execution results
+9. Radiology and Dental: mobile coverage and the "world class" gap list (1 Dec 2026)
+
+---
+
+## Radiology and Dental close pass: engines, events, flows (2 Dec 2026)
+
+Scope: close engine and event gaps for Radiology and Dental, integrate them into the flows, prove with E2E on a private synthetic stack. **Nothing deployed, no `tofu apply`, all new behaviour OFF by default (launch-locked flags or unset environment), migrations additive (Radiology 013, Dental 007), synthetic data only, no live or shared database touched** (private Postgres on a private port, throwaway databases per run).
+
+Commits: `kiorly-radiology` main `e0fba7e`, `c933fa0`, `deb8a7d`, `a6ee3c9`, `7a02e2c`, `868316d`, `d4e0239` (pins: contracts 1.29.0 = index, engines 0.9.0), `4a12001` (ADR-101 stage 2); `kiorex-contracts` main `1498125` (1.26.0); `kiorly` (staff app) main `3a7d876`, `176de92`.
+
+### Test evidence (commands and real numbers)
+
+| Suite | Result |
+|---|---|
+| `kiorly-radiology` `npm test` (all workspaces, `KX_CONTRACT_STRICT=1` set by the test helpers so every emitted event is validated against `@kiorex/contracts` at its emission site) | vertical-framework 21, radiology-domain 31, dental-domain 48, edge-gateway 7, interop-fhir 6, adapters 26, architecture 14 (+2 skipped baseline regenerators), **radiology-api 208/208 with Chromium and axe** (`NODE_PATH` and `AXE_CORE_PATH` pointed at the workspace tooling; without them the 22 browser tests skip), **dental-api 119 pass, 1 skipped** |
+| `npm run e2e:stack` (`scripts/e2e-private-stack.ts`: both APIs as real processes on private ports, throwaway databases, a signature-verifying Kiorex stand-in, everything over HTTP) | **29/29 checks** |
+| `kiorex-contracts` `npm test` at 1.26.0 | 519/519 (PHI ratchet unchanged) |
+| `kiorly` staff app `npx jest`, `npx tsc --noEmit` | 603 pass, 2 skipped; clean |
+
+Private-stack E2E checks (synthetic): Clinic referral announced through the inbox by the service identity, duplicate ignored, staff token refused, wrong consent token 422, accepted as MANUALLY_CONFIRMED, booking to signed and released report over HTTP, `RadiologyReportReleased` delivered signed and contract-valid with the patient's Kiorex reference (never the local key or report text), only report events leave, patient list and sealed document; critical finding raised, wrong clinician refused, acknowledged, never holds the report back; cancel after booking stops exam start (409 `REFERRAL_WITHDRAWN`); revoked consent stops acceptance; cross-tenant 404 and empty lists; Kiorex offline (release continues, row PENDING with retry) then back (delivered exactly once, no event id twice); standalone disconnected centre with Kiorex down completes and queues nothing; Dental exam, odontogram, two-phase plan accepted with consent, treated item, invoice, payment replay with the same Idempotency-Key charges once, controlled Rx 422, cross-tenant 404.
+
+Screenshots (Chromium via Playwright, **not a device or simulator**): `img/console-screening-en.png` (pre-exam safety screening form, English), `img/console-technician-ar.png` (technician worklist, Arabic RTL).
+
+### Defects found and fixed (red then green)
+
+1. **E16 safety, Dental:** prescription records had no controlled-medicine check. Now refused by the shared rule (`@kiorex/erx-core` `isControlled`, injected as a port) plus a per-organisation ingredient list (`DentalConfig.controlledIngredients`, default empty, NEEDS_HUMAN); re-checked at issue and at eRx hand-off; 422 `CONTROLLED_NOT_PERMITTED`.
+2. **`RadiologyReportReleased` broke its own contract** (no `patientRef`, `contentHash`, `releasedAt`), so Kiorex ignored every release. Fixed; `patientRef` is the patient's per-centre Kiorex reference and a patient without a Kiorex link keeps the event local.
+3. **No outbound delivery existed:** the outbox had a dispatcher but nothing called it and nothing signed. Now: contract envelope, field filter, validation, Kiorly webhook HMAC, leased dispatch, 4xx and contract refusals dead at once, audited replay; worker off unless `RM_KIOREX_WEBHOOK_URL`, `RM_KIOREX_CLIENT_KEY`, `KX_SECRET_RADIOLOGY_WEBHOOK` are set.
+4. **Connected organisations queued every domain event** although the Kiorex radiology source accepts only two types (403 for the rest) and there is no Dental receiver: rows would retry and dead-letter. Now only accepted types are queued; the rest are the local audit trail.
+5. **Announced Clinic referrals could not be used:** `referral_intake` had no path to a bookable referral. New accept step with the patient's consent token; cancellation, supersession and consent revocation stop booking and exam start for work not started.
+6. **`RM_MODE=simulated` could never confirm identity** (stub refused every proof), so no exam could start on a locally run server; both modes now use the staff ID-sighted / Passport record, and the checker is the signed-in user.
+7. **Manual DICOM upload (PACS-outage fallback) never reached the exam** (stuck at ACQUIRED). Now it is ingested like a PACS study.
+8. **Web console had no controls for identity, safety screening and machine placement**, and the radiologist **Refresh button had no handler** (a browser test passed only by timing). Added, wired, with a stale-load guard.
+
+### Per-engine evidence (Radiology R, Dental D)
+
+| Engine | What changed | Evidence | Status |
+|---|---|---|---|
+| E16 eRx safety | D controlled block (port to erx-core) | `controlled-rx.test.ts` (6), `practice.e2e` E16 test, stack check | FIXTURE_TESTED, LOCAL_E2E_TESTED |
+| E18 Referral | R accept intake with consent token; cancel/supersede/consent races | `referral-intake-flow.e2e` (4), domain (2), stack checks | LOCAL_E2E_TESTED |
+| E19 Consent | R and D consumers of `PatientConsentRevoked` (R: intake tombstone, shares to others revoked; D: patient-app link revoked; marketing/analytics ignored; fail closed on unknown purposes) | inbox tests, stack check | LOCAL_E2E_TESTED (producer side G-P0-02 is Clinic's) |
+| E46 Outbox/inbox | Shared `SqlInboxStore` on `@kiorex/engines` inboxRunner for R and D; signed outbound; DLQ list and audited replay both directions | `outbound-wire.e2e` (5), D `inbox.e2e` (5), stack checks | LOCAL_E2E_TESTED |
+| E45 Integration / contracts | 24 events registered (1.26.0); pin moved to the current index; strict contract check at every emission site in tests | contracts test (6), every R/D e2e test | FIXTURE_TESTED |
+| E13/E15 Scheduling, orders | Pre-exam steps reachable from the console and staff app | browser test, Jest | LOCAL_E2E_TESTED (browser) |
+| E38 Notification (ADR-101 stage 2) | Radiology notifications and Dental reminders routed through the Kiorex MessagingHub by `commsClient` with a durable `comms_outbox` (flags `radiology.comms_via_hub`, `dental.comms_via_hub` declared, launch-locked, OFF; mode shadow or primary); signed status callback; critical findings local first, a queued safety alert never counts as delivered; an unreachable level shows "phone now" at once | `comms-hub.e2e` R (6, incl. hub down during a critical finding) and D (5) | FIXTURE_TESTED (no hub ingress exists yet to test against) |
+| E38/E34/E47/E45 providers | Already wired through `ProviderHost` with flags OFF (R: pacs, malware_scan, insurance, push; D: malware_scan, insurance) | `provider-wiring.e2e` (R, D) | FIXTURE_TESTED |
+
+### What cannot be closed here, and why
+
+- **Kiorex receiver accepts only `RadiologyReportReleased` and `RadiologyCriticalFindingEscalated`** from the radiology source and matches a release by Passport `sub`, while Radiology (correctly) knows only the per-centre pseudonym. Kiorex must resolve the pseudonym (it can recompute `kiorexPatientRef` for its open bookings) and decide which of the seven CROSS_PRODUCT events (`events/classification.json`) it consumes. Owner: kiorex-platform (other session; not edited here).
+- **No Dental webhook source in Kiorex:** Dental events stay local until one exists (owner: platform).
+- **Kiorex imaging port is a mock** (no partner booking API on the radiology side for `port.book/slots`); the marketplace booking path therefore ends at the platform. Building the partner API needs the platform adapter at the same time.
+- **Clinic does not emit `PatientConsentRevoked` yet** (G-P0-02 producer); the consumers here are ready and tested with synthetic events.
+- **ADR-101:** stage 2 done with flags OFF (above). Not built: the recipient-lookup and reply endpoints (Radiology and Dental hold no patient phone or e-mail; patients are reached only through their Kiorex link, staff through registered devices); shadow parity counting (`shadowDiff`) and cut-over need the hub ingress (platform stage 1). The legacy webhook notifier and the ProviderHost push family stay until cut-over (stage 6).
+- **Dental prosthetic work orders are not Kiorly Lab orders** (domain decision in `lab-work-orders.ts`: a crown is not a pathology specimen); biopsies go through `PathologyOrderPort`, which has no adapter to Kiorly Lab yet.
+- **Not verified:** any real PACS, modality, Drive account, notification or push provider, Passport sign-in, a real device or simulator run of the staff app (Jest and Chromium only), Arabic wording by a native clinical reviewer, controlled-ingredient list for Egypt (founder/regulator).
 
 ---
 

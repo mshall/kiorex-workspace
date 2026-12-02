@@ -6,9 +6,23 @@ Dental is BETA with dental.* flags off.
 
 ## Contents of this document
 
-1. Kiorly Dental: completion report (1 Dec 2026)
-2. Kiorly Dental Management (Kiorly DM): Phase 0 final report (30 Nov 2026)
-3. Kiorly Dental: gap analysis (discovery, 30 Nov 2026)
+1. Dental close pass (2 Dec 2026)
+2. Kiorly Dental: completion report (1 Dec 2026)
+3. Kiorly Dental Management (Kiorly DM): Phase 0 final report (30 Nov 2026)
+4. Kiorly Dental: gap analysis (discovery, 30 Nov 2026)
+
+---
+
+## Dental close pass (2 Dec 2026)
+
+Full evidence table, defects and open items are in `_docs/radiology/RAD_STATUS.md`, section 1 (one repository, one pass). Dental-specific results:
+
+- **E16 fixed:** controlled medicines are never drafted, issued or handed to eRx (shared `@kiorex/erx-core` rule injected as a port, plus `DentalConfig.controlledIngredients`, default empty and NEEDS_HUMAN; 422 `CONTROLLED_NOT_PERMITTED`). Red-then-green: 6 domain tests, 1 API test, 1 private-stack check.
+- **Events:** the 11 Dental events are registered in `@kiorex/contracts` 1.26.0 under their existing names (privacy class and scope in `events/classification.json`); every emission site is validated against the contract in the test suite. No Kiorex receiver accepts Dental events, so they stay local (they were left PENDING for connected practices before).
+- **Inbox:** uniform inbound inbox on the shared engine (dedupe, retry, dead letter, audited replay); `PatientConsentRevoked` revokes the Kiorex patient-app link (marketing and analytics purposes change nothing). Off unless `dental.marketplace` is on and the platform service identity delivers.
+- **Private-stack E2E:** visit, odontogram, two-phase plan with consent, treatment, invoice, idempotent payment replay, controlled Rx refused, cross-tenant 404 (all pass). dental-api suite 119 pass, 1 skipped.
+- **ADR-101 stage 2 (flag OFF):** reminders and recalls through the Kiorex MessagingHub (`dental.comms_via_hub`, launch-locked; `commsHubMode` shadow or primary; queued in the reminder's own transaction; `dental.messaging` still gates messaging; unlinked patients SKIPPED `HUB_UNREACHABLE`; signed status callback). 5 tests.
+- **Not closed:** prosthetic work orders are deliberately not Kiorly Lab orders (biopsies use `PathologyOrderPort`, no Lab adapter yet); no Dental webhook source in Kiorex; no device or simulator run.
 
 ---
 

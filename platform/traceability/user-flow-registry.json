@@ -4,32 +4,32 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "9095940a",
+    "sha": "04a0c79e",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "3e9fdfa5",
+    "sha": "01d0436b",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "d73f630e",
+    "sha": "f7dede33",
     "ref": "origin/main",
     "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "4a344b97",
+    "sha": "daac0016",
     "ref": "origin/main",
-    "localHead": "4a344b97"
+    "localHead": "daac0016"
    },
    "kiorly-radiology": {
-    "sha": "a6ee3c92",
+    "sha": "4a120018",
     "ref": "origin/main",
     "localHead": "aaa1d94d"
    },
    "kiorex-account": {
-    "sha": "3ecfe0cd",
+    "sha": "282c7928",
     "ref": "origin/main",
     "localHead": "fffe2eac"
    },
@@ -49,19 +49,19 @@
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "3a7d876a",
+    "sha": "176de92c",
     "ref": "origin/main",
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "b9d4fd58",
+    "sha": "7ea588d3",
     "ref": "origin/main",
-    "localHead": "f659a65d"
+    "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "a762e21c",
+    "sha": "0053efac",
     "ref": "origin/main",
-    "localHead": "a762e21c"
+    "localHead": "ef4ab906"
    }
   },
   "labels": [
@@ -676,7 +676,7 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/webhooks/kiorly",
-       "source": "apps/api/src/webhooks/webhooks.controller.ts:15",
+       "source": "apps/api/src/webhooks/webhooks.controller.ts:22",
        "resolved": true
       }
      ]
@@ -1148,7 +1148,7 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/webhooks/kiorly",
-       "source": "apps/api/src/webhooks/webhooks.controller.ts:15",
+       "source": "apps/api/src/webhooks/webhooks.controller.ts:22",
        "resolved": true
       },
       {
@@ -1366,7 +1366,8 @@
      "scenario": "no duplicate dispensing (idempotent single dispense)",
      "testPointers": [
       "kiorly-pharmacy:apps/api/src/modules/prescriptions/safety/rx-safety-engine.node.test.ts:59 \"duplicate therapy: same ingredient twice blocks; dispensed within the window warns\"",
-      "kiorly-pharmacy:apps/api/test/erx-needs-review.e2e.test.ts:33 \"lists a cancelled-after-dispense Rx with reason, what was dispensed and the state; resolve\""
+      "kiorly-pharmacy:apps/api/test/erx-needs-review.e2e.test.ts:33 \"lists a cancelled-after-dispense Rx with reason, what was dispensed and the state; resolve\"",
+      "workspace-e2e:xp/xp-03-erx.xp.ts:123 \"single dispense: the same completion twice (same key) is one dispensing and one stock move\""
      ],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
@@ -1589,14 +1590,14 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/webhooks/kiorly",
-       "source": "apps/api/src/webhooks/webhooks.controller.ts:15",
+       "source": "apps/api/src/webhooks/webhooks.controller.ts:22",
        "resolved": true
       },
       {
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/webhooks/lab",
-       "source": "apps/api/src/webhooks/webhooks.controller.ts:35",
+       "source": "apps/api/src/webhooks/webhooks.controller.ts:42",
        "resolved": true
       }
      ]
@@ -2054,7 +2055,7 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/webhooks/kiorly",
-       "source": "apps/api/src/webhooks/webhooks.controller.ts:15",
+       "source": "apps/api/src/webhooks/webhooks.controller.ts:22",
        "resolved": true
       }
      ]
@@ -2353,7 +2354,7 @@
      "testPointers": [
       "kiorly-clinic:apps/web/src/features/radiology-referrals/radiology-referrals-strings.node.test.ts:12 \"Arabic values are really Arabic and interpolation placeholders match\"",
       "kiorly-radiology:apps/api/test/audit-chain.e2e.test.ts:40 \"an edited sealed row is found (hash mismatch); restoring it clears the finding\"",
-      "kiorly-radiology:apps/api/test/outbound-wire.e2e.test.ts:86 \"a payload that does not match the contract is dead at once with CONTRACT_INVALID (never se\""
+      "kiorly-radiology:apps/api/test/manual-upload-ingest.e2e.test.ts:12 \"a manual DICOM upload on an acquired exam links the study and moves it to IMAGES_RECEIVED;\""
      ],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",

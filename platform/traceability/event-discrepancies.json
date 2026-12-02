@@ -4,32 +4,32 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "9095940a",
+    "sha": "04a0c79e",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "3e9fdfa5",
+    "sha": "01d0436b",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "d73f630e",
+    "sha": "f7dede33",
     "ref": "origin/main",
     "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "4a344b97",
+    "sha": "daac0016",
     "ref": "origin/main",
-    "localHead": "4a344b97"
+    "localHead": "daac0016"
    },
    "kiorly-radiology": {
-    "sha": "a6ee3c92",
+    "sha": "4a120018",
     "ref": "origin/main",
     "localHead": "aaa1d94d"
    },
    "kiorex-account": {
-    "sha": "3ecfe0cd",
+    "sha": "282c7928",
     "ref": "origin/main",
     "localHead": "fffe2eac"
    },
@@ -49,19 +49,19 @@
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "3a7d876a",
+    "sha": "176de92c",
     "ref": "origin/main",
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "b9d4fd58",
+    "sha": "7ea588d3",
     "ref": "origin/main",
-    "localHead": "f659a65d"
+    "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "a762e21c",
+    "sha": "0053efac",
     "ref": "origin/main",
-    "localHead": "a762e21c"
+    "localHead": "ef4ab906"
    }
   },
   "labels": [
@@ -80,7 +80,7 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "contracts": {
-  "version": "1.29.0",
+  "version": "1.30.0",
   "count": 171,
   "byStatus": {
    "emitted": 19,
@@ -94,116 +94,21 @@
    "kiorly-lab": 9,
    "kiorex-account": 5,
    "kiorex-control-plane": 1,
-   "kiorly-radiology": 26,
+   "kiorly-radiology": 15,
+   "kiorly-dental": 11,
    "kiorly-products": 1
   }
  },
  "counts": {
-  "event-without-owner-engine": 28,
-  "registered-without-consumer": 101,
+  "event-without-owner-engine": 4,
+  "registered-without-consumer": 97,
   "registered-without-emission-site": 11,
   "producer-metadata-incomplete": 2,
   "alias-in-use": 1,
-  "emitted-but-unregistered": 24,
+  "emitted-but-unregistered": 25,
   "observed-edge-not-in-reference-design": 3
  },
  "discrepancies": [
-  {
-   "kind": "event-without-owner-engine",
-   "event": "RadiologyReferralCreated"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "RadiologyReferralVerified"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "RadiologyAppointmentBooked"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "RadiologyPatientCheckedIn"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "RadiologyExaminationStarted"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "RadiologyExaminationCompleted"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "ImagingStudyReceived"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "ImagingQualityCheckCompleted"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "RadiologyReportSigned"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "RadiologyReportAmended"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "RadiologyChargeCaptured"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "RadiologyReportShared"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "CriticalFindingAcknowledged"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalExamSigned"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalTreatmentPlanAccepted"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalTreatmentItemCompleted"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalWorkOrderStateChanged"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalSterilizationRecallRaised"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalImagingRequested"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalAppointmentStateChanged"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalConsentSigned"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalInvoiceIssued"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalPaymentRecorded"
-  },
-  {
-   "kind": "event-without-owner-engine",
-   "event": "DentalPrescriptionIssued"
-  },
   {
    "kind": "event-without-owner-engine",
    "event": "telehealth.session.created"
@@ -979,7 +884,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalExamSigned",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -988,7 +893,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalTreatmentPlanAccepted",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -997,7 +902,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalTreatmentItemCompleted",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -1006,7 +911,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalWorkOrderStateChanged",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -1015,7 +920,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalSterilizationRecallRaised",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -1024,7 +929,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalImagingRequested",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -1033,7 +938,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalAppointmentStateChanged",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -1042,7 +947,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalConsentSigned",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -1051,7 +956,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalInvoiceIssued",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -1060,7 +965,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalPaymentRecorded",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -1069,7 +974,7 @@
    "kind": "registered-without-consumer",
    "event": "DentalPrescriptionIssued",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorly-radiology",
+   "registryProducer": "kiorly-dental",
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
@@ -1205,29 +1110,11 @@
    "disposition": null
   },
   {
-   "kind": "registered-without-consumer",
-   "event": "CommunicationDelivered",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "NO_EMISSION_SITE_FOUND",
-   "wireLive": false,
-   "disposition": null
-  },
-  {
    "kind": "registered-without-emission-site",
    "event": "CommunicationRead",
    "registryStatus": "v2-draft",
    "registryProducer": "kiorex",
    "otherRepos": [],
-   "disposition": null
-  },
-  {
-   "kind": "registered-without-consumer",
-   "event": "CommunicationRead",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "NO_EMISSION_SITE_FOUND",
-   "wireLive": false,
    "disposition": null
   },
   {
@@ -1239,29 +1126,11 @@
    "disposition": null
   },
   {
-   "kind": "registered-without-consumer",
-   "event": "CommunicationFailed",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "NO_EMISSION_SITE_FOUND",
-   "wireLive": false,
-   "disposition": null
-  },
-  {
    "kind": "registered-without-emission-site",
    "event": "CommunicationOptOutRecorded",
    "registryStatus": "v2-draft",
    "registryProducer": "kiorex",
    "otherRepos": [],
-   "disposition": null
-  },
-  {
-   "kind": "registered-without-consumer",
-   "event": "CommunicationOptOutRecorded",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "NO_EMISSION_SITE_FOUND",
-   "wireLive": false,
    "disposition": null
   },
   {
@@ -1423,6 +1292,15 @@
    "event": "nurse_lab.status_push",
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/lab/nurse-lab-relay.service.ts:177"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "PUSH",
+   "repo": "kiorex-platform",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
    "sites": [
     "kiorex-platform:apps/api/src/lab/nurse-lab-relay.service.ts:177"
    ]

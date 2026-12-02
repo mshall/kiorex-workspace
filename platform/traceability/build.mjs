@@ -28,7 +28,7 @@ const write = (name, obj) => writeFileSync(join(OUT, name), JSON.stringify({ _au
 const fileText = (repoId, rel) => { const m = REPOS.find((r) => r.id === repoId); if (!m) return null; const p = join(m.path, rel); return existsSync(p) ? readFileSync(p, "utf8") : null; };
 const lineOf = (t, i) => { let n = 1; for (let k = 0; k < i; k++) if (t.charCodeAt(k) === 10) n++; return n; };
 const uniq = (a) => [...new Set(a)];
-const REPO_OF_PRODUCER = { "kiorly-clinic": "kiorly-clinic", kiorex: "kiorex-platform", "kiorex-control-plane": "kiorex-platform", "kiorly-pharmacy": "kiorly-pharmacy", "kiorly-lab": "kiorly-lab", "kiorex-account": "kiorex-account", "kiorly-radiology": "kiorly-radiology" };
+const REPO_OF_PRODUCER = { "kiorly-clinic": "kiorly-clinic", kiorex: "kiorex-platform", "kiorex-control-plane": "kiorex-platform", "kiorly-pharmacy": "kiorly-pharmacy", "kiorly-lab": "kiorly-lab", "kiorex-account": "kiorex-account", "kiorly-radiology": "kiorly-radiology", "kiorly-dental": "kiorly-radiology" };
 const GENERIC = new Set(["APPOINTMENT_CONFIRMED", "RESCHEDULED", "CANCELLED_BY_CLINIC", "CANCELLED_BY_PATIENT", "CHECKED_IN", "CHECK_IN_REVERTED", "COMPLETED", "NO_SHOW", "SLOTS_CHANGED", "WAITLIST_OFFER", "WAITLIST_OFFER_CREATED", "WAITLIST_OFFER_EXPIRED"]);
 const UI = /(^|\/)(apps\/(web|mobile|ops|widget|dental-web)|components|hooks|theme)\//;
 const discrepancies = [];

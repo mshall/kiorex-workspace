@@ -88,18 +88,18 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 
 | Repo | Commit | Local checkout was |
 |---|---|---|
-| kiorly-clinic | `9095940a` | `aa197ff5` |
-| kiorex-platform | `3e9fdfa5` | `f3393250` |
-| kiorly-pharmacy | `d73f630e` | `b25a7e66` |
-| kiorly-lab | `4a344b97` | `4a344b97` |
-| kiorly-radiology | `a6ee3c92` | `aaa1d94d` |
-| kiorex-account | `3ecfe0cd` | `fffe2eac` |
+| kiorly-clinic | `04a0c79e` | `aa197ff5` |
+| kiorex-platform | `01d0436b` | `f3393250` |
+| kiorly-pharmacy | `f7dede33` | `b25a7e66` |
+| kiorly-lab | `daac0016` | `daac0016` |
+| kiorly-radiology | `4a120018` | `aaa1d94d` |
+| kiorex-account | `282c7928` | `fffe2eac` |
 | kiorex-erx-core | `5a36f7db` | `5a36f7db` |
 | kiorex-patient-identity | `104865c8` | `957a246a` |
 | kiorex-pay-contract | `243b3d1b` | `578d8fba` |
-| kiorly-staff-app | `3a7d876a` | `3920036b` |
-| kiorex-contracts | `b9d4fd58` | `f659a65d` |
-| workspace-root | `a762e21c` | `a762e21c` |
+| kiorly-staff-app | `176de92c` | `3920036b` |
+| kiorex-contracts | `7ea588d3` | `b9d4fd58` |
+| workspace-root | `0053efac` | `ef4ab906` |
 
 ### What is in the registries
 
@@ -157,7 +157,7 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E31 | Financial Ledger | B | ? | ? | ? | ? | ? | B | - | none |
 | E32 | Reconciliation and Settlement | B | ? | ? | B | ? | ? | B | - | reconcile, provider-bank |
 | E33 | Subscription | B | B | B | B | ? | B | B | . | none |
-| E34 | Insurance and Claims | B | ? | ? | ? | ? | ? | B | - | claims, provider-insurance |
+| E34 | Insurance and Claims | B | ? | B | ? | ? | ? | B | - | claims, provider-insurance |
 | E35 | Commission and Revenue Sharing | B | ? | B | B | ? | ? | B | - | none |
 | E36 | Marketplace | B | b | B | B | ? | ? | B | b | none |
 | E37 | Search | b | . | - | - | - | - | B | - | none |
@@ -175,7 +175,7 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E49 | Reporting and Analytics | B | ? | B | B | ? | ? | B | ? | none |
 | E50 | Observability | B | ? | B | B | ? | ? | B | ? | slo, request-stats |
 
-Pinned shared packages (`@kiorex/engines` source is 0.9.0): kiorly-clinic 0.8.0, kiorex-platform 0.8.0, kiorly-pharmacy 0.8.0, kiorly-lab 0.8.0, kiorly-radiology 0.8.0. Contracts pins: kiorly-clinic 1.29.0, kiorex-platform 1.26.0, kiorly-pharmacy 1.25.0, kiorly-lab 1.27.0, kiorly-radiology 1.26.0 (index on disk is 1.29.0). 200 of 400 engine-product cells are BUILT.
+Pinned shared packages (`@kiorex/engines` source is 0.9.0): kiorly-clinic 0.9.0, kiorex-platform 0.8.0, kiorly-pharmacy 0.9.0, kiorly-lab 0.9.0, kiorly-radiology 0.9.0. Contracts pins: kiorly-clinic 1.29.0, kiorex-platform 1.26.0, kiorly-pharmacy 1.29.0, kiorly-lab 1.29.0, kiorly-radiology 1.29.0 (index on disk is 1.30.0). 201 of 400 engine-product cells are BUILT.
 
 ### Dependencies and cycles
 
@@ -183,7 +183,7 @@ Reference design: 219 declared engine edges; observed from shared-module imports
 
 ### Events: registered vs real
 
-Contracts `1.29.0` index on disk: **171 events** (19 emitted, 4 kiorly-extra, 148 v2-draft); producers by registry metadata: kiorly-clinic 74, kiorex 51, kiorly-pharmacy 4, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 26, kiorly-products 1. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
+Contracts `1.30.0` index on disk: **171 events** (19 emitted, 4 kiorly-extra, 148 v2-draft); producers by registry metadata: kiorly-clinic 74, kiorex 51, kiorly-pharmacy 4, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 15, kiorly-dental 11, kiorly-products 1. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
 
 Emission evidence in source: 11 EMITTED_VIA_CONSTANT_OR_MAPPER, 149 EMITTED_DIRECT_SITE, 11 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 51 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
 
@@ -191,8 +191,8 @@ Emission evidence in source: 11 EMITTED_VIA_CONSTANT_OR_MAPPER, 149 EMITTED_DIRE
 |---|---|---|
 | Registered, no emission site found | 11 | `session.revoked`, `MedicationOrderShared`, `LifecycleDecisionRecorded`, `ProductAcquisitionFact`, `ProviderVerificationDecided`, `PromotionReviewDecided`, and 5 more. Includes `PatientConsentRevoked` (consent revocation is not published, G-P0-02). |
 | Required consumer without handler | 0 | : Clinic-originated waitlist offers fall to the default IGNORED (G-P0-03). |
-| Registered, no consumer at all | 101 | 59 are v2-draft (no consumer required yet); includes `LabReportCorrected`, which the Clinic handler does not switch on (G-P0-01). |
-| Emitted but unregistered | 24 | Clinic internal notification topics (9), Kiorex outbox jobs that are signed REST commands (`kiorly.*`, `nurse_lab.*`) or internal (`pay.*`), and `LabFacilityRecordUpdated` (signed REST, not an event). All classified. |
+| Registered, no consumer at all | 97 | 59 are v2-draft (no consumer required yet); includes `LabReportCorrected`, which the Clinic handler does not switch on (G-P0-01). |
+| Emitted but unregistered | 25 | Clinic internal notification topics (9), Kiorex outbox jobs that are signed REST commands (`kiorly.*`, `nurse_lab.*`) or internal (`pay.*`), and `LabFacilityRecordUpdated` (signed REST, not an event). All classified. |
 | Domain events local only, unregistered | 0 | Radiology 13 and Dental 11 domain events live in the product outbox by design (no Kiorex consumer). |
 | Producer metadata incomplete | 2 | `ReferralLinkCreated`, `ReferralLinkRevoked`: Pharmacy and Lab also emit them, the index names only the Clinic. |
 | Duplicate, orphan or missing schema | 0 | none |
@@ -806,7 +806,7 @@ Dimensions are independent and never averaged. `tests` uses the Phase 0 evidence
 | E31 Financial Ledger | BUILT | 2/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | single ledger invariants suite across products not run (Gate D not passed) |
 | E32 Reconciliation and Settlement | BUILT | 3/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | BLOCKED | BLOCKED | bank AIS/camt.053 agreement and consent; counsel gate for maker-checker settlement |
 | E33 Subscription | BUILT | 6/7 | UNVERIFIED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E34 Insurance and Claims | BUILT | 2/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | no insurer connectivity; port and contracts only (FOUNDATION_ONLY) |
+| E34 Insurance and Claims | BUILT | 3/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | no insurer connectivity; port and contracts only (FOUNDATION_ONLY) |
 | E35 Commission and Revenue Sharing | BUILT | 4/7 | UNVERIFIED | DEPLOYED | BLOCKED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | counsel gate and FD-10 (inventory) |
 | E36 Marketplace | BUILT | 4/6 | UNVERIFIED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
 | E37 Search | BUILT | 1/1 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |

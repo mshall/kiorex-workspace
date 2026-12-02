@@ -4,32 +4,32 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "9095940a",
+    "sha": "04a0c79e",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "3e9fdfa5",
+    "sha": "01d0436b",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "d73f630e",
+    "sha": "f7dede33",
     "ref": "origin/main",
     "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "4a344b97",
+    "sha": "daac0016",
     "ref": "origin/main",
-    "localHead": "4a344b97"
+    "localHead": "daac0016"
    },
    "kiorly-radiology": {
-    "sha": "a6ee3c92",
+    "sha": "4a120018",
     "ref": "origin/main",
     "localHead": "aaa1d94d"
    },
    "kiorex-account": {
-    "sha": "3ecfe0cd",
+    "sha": "282c7928",
     "ref": "origin/main",
     "localHead": "fffe2eac"
    },
@@ -49,19 +49,19 @@
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "3a7d876a",
+    "sha": "176de92c",
     "ref": "origin/main",
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "b9d4fd58",
+    "sha": "7ea588d3",
     "ref": "origin/main",
-    "localHead": "f659a65d"
+    "localHead": "b9d4fd58"
    },
    "workspace-root": {
-    "sha": "a762e21c",
+    "sha": "0053efac",
     "ref": "origin/main",
-    "localHead": "a762e21c"
+    "localHead": "ef4ab906"
    }
   },
   "labels": [
@@ -511,13 +511,13 @@
      "kiorly-lab:apps/gateway/src/update (1)"
     ],
     "D": [
-     "kiorly-radiology:packages/vertical-framework/src (16)",
+     "kiorly-radiology:packages/vertical-framework/src (17)",
      "kiorly-radiology:packages/dental-domain/src (1)",
      "kiorly-radiology:packages/vertical-framework/reference (1)",
      "kiorly-radiology:packages/vertical-framework/scripts (1)"
     ],
     "R": [
-     "kiorly-radiology:packages/vertical-framework/src (16)",
+     "kiorly-radiology:packages/vertical-framework/src (17)",
      "kiorly-radiology:packages/radiology-domain/src (1)",
      "kiorly-radiology:packages/vertical-framework/reference (1)",
      "kiorly-radiology:packages/vertical-framework/scripts (1)"
@@ -1247,7 +1247,8 @@
    },
    "eventsOwned": [
     "VISIT_SUMMARY_SHARED",
-    "RECORD_SHARE_REVOKED"
+    "RECORD_SHARE_REVOKED",
+    "DentalExamSigned"
    ],
    "eventsEmitsEvidence": [
     {
@@ -1256,6 +1257,10 @@
     },
     {
      "event": "RECORD_SHARE_REVOKED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalExamSigned",
      "emission": "EMITTED_DIRECT_SITE"
     }
    ],
@@ -1375,7 +1380,10 @@
     "WAITLIST_OFFER",
     "WAITLIST_OFFER_CREATED",
     "WAITLIST_OFFER_EXPIRED",
-    "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT"
+    "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT",
+    "RadiologyAppointmentBooked",
+    "RadiologyPatientCheckedIn",
+    "DentalAppointmentStateChanged"
    ],
    "eventsEmitsEvidence": [
     {
@@ -1428,6 +1436,18 @@
     },
     {
      "event": "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyAppointmentBooked",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyPatientCheckedIn",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalAppointmentStateChanged",
      "emission": "EMITTED_DIRECT_SITE"
     }
    ],
@@ -1613,7 +1633,11 @@
     "LabOrderIssued",
     "LabOrderCancelled",
     "LabOrderSuperseded",
-    "MedicationOrderShared"
+    "MedicationOrderShared",
+    "RadiologyExaminationStarted",
+    "RadiologyExaminationCompleted",
+    "DentalImagingRequested",
+    "DentalWorkOrderStateChanged"
    ],
    "eventsEmitsEvidence": [
     {
@@ -1635,6 +1659,22 @@
     {
      "event": "MedicationOrderShared",
      "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "RadiologyExaminationStarted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyExaminationCompleted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalImagingRequested",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalWorkOrderStateChanged",
+     "emission": "EMITTED_DIRECT_SITE"
     }
    ],
    "eventNote": null,
@@ -1729,7 +1769,8 @@
     "PrescriptionCancelled",
     "PrescriptionSuperseded",
     "PRESCRIPTION_SHARED",
-    "DispenseCompleted"
+    "DispenseCompleted",
+    "DentalPrescriptionIssued"
    ],
    "eventsEmitsEvidence": [
     {
@@ -1750,6 +1791,10 @@
     },
     {
      "event": "DispenseCompleted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalPrescriptionIssued",
      "emission": "EMITTED_DIRECT_SITE"
     }
    ],
@@ -1854,7 +1899,10 @@
     "LabReportCorrected",
     "LabReportRevoked",
     "LabStructuredResultsShared",
-    "RadiologyReportReleased"
+    "RadiologyReportReleased",
+    "RadiologyReportSigned",
+    "RadiologyReportAmended",
+    "ImagingQualityCheckCompleted"
    ],
    "eventsEmitsEvidence": [
     {
@@ -1875,6 +1923,18 @@
     },
     {
      "event": "RadiologyReportReleased",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyReportSigned",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyReportAmended",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ImagingQualityCheckCompleted",
      "emission": "EMITTED_DIRECT_SITE"
     }
    ],
@@ -1968,7 +2028,9 @@
     "ReferralIssued",
     "RadiologyReferralIssued",
     "RadiologyReferralCancelled",
-    "RadiologyReferralSuperseded"
+    "RadiologyReferralSuperseded",
+    "RadiologyReferralCreated",
+    "RadiologyReferralVerified"
    ],
    "eventsEmitsEvidence": [
     {
@@ -1985,6 +2047,14 @@
     },
     {
      "event": "RadiologyReferralSuperseded",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyReferralCreated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyReferralVerified",
      "emission": "EMITTED_DIRECT_SITE"
     }
    ],
@@ -2080,7 +2150,9 @@
     "PatientConsentUpdated",
     "PatientConsentGranted",
     "PatientConsentRevoked",
-    "CommunicationOptOutRecorded"
+    "CommunicationOptOutRecorded",
+    "RadiologyReportShared",
+    "DentalConsentSigned"
    ],
    "eventsEmitsEvidence": [
     {
@@ -2098,6 +2170,14 @@
     {
      "event": "CommunicationOptOutRecorded",
      "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "RadiologyReportShared",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalConsentSigned",
+     "emission": "EMITTED_DIRECT_SITE"
     }
    ],
    "eventNote": null,
@@ -2255,7 +2335,9 @@
    "eventsOwned": [
     "CARE_PLAN_SUGGESTED",
     "CARE_PLAN_CONFIRMED",
-    "CARE_PLAN_ENDED"
+    "CARE_PLAN_ENDED",
+    "DentalTreatmentPlanAccepted",
+    "DentalTreatmentItemCompleted"
    ],
    "eventsEmitsEvidence": [
     {
@@ -2268,6 +2350,14 @@
     },
     {
      "event": "CARE_PLAN_ENDED",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalTreatmentPlanAccepted",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalTreatmentItemCompleted",
      "emission": "EMITTED_DIRECT_SITE"
     }
    ],
@@ -2370,7 +2460,9 @@
     "SAFETY_ALERT_RAISED",
     "LabCriticalEscalated",
     "LabCriticalAcknowledged",
-    "RadiologyCriticalFindingEscalated"
+    "RadiologyCriticalFindingEscalated",
+    "CriticalFindingAcknowledged",
+    "DentalSterilizationRecallRaised"
    ],
    "eventsEmitsEvidence": [
     {
@@ -2387,6 +2479,14 @@
     },
     {
      "event": "RadiologyCriticalFindingEscalated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "CriticalFindingAcknowledged",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalSterilizationRecallRaised",
      "emission": "EMITTED_DIRECT_SITE"
     }
    ],
@@ -2799,7 +2899,7 @@
    ],
    "detectedLocations": {
     "P": [
-     "kiorly-pharmacy:apps/api/src/modules/purchasing (7)",
+     "kiorly-pharmacy:apps/api/src/modules/purchasing (8)",
      "kiorly-pharmacy:apps/api/src/modules/suppliers (4)",
      "kiorly-pharmacy:apps/api/src/modules/catalogue (1)",
      "kiorly-pharmacy:apps/web/src/pages (1)"
@@ -3040,11 +3140,21 @@
     "sourceVersion": "0.9.0"
    },
    "eventsOwned": [
-    "LabInvoiceIssued"
+    "LabInvoiceIssued",
+    "RadiologyChargeCaptured",
+    "DentalInvoiceIssued"
    ],
    "eventsEmitsEvidence": [
     {
      "event": "LabInvoiceIssued",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RadiologyChargeCaptured",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalInvoiceIssued",
      "emission": "EMITTED_DIRECT_SITE"
     }
    ],
@@ -3220,7 +3330,8 @@
     "LabPaymentRecorded",
     "ProviderCreditGranted",
     "ProviderCreditConsumed",
-    "ProviderCreditExpired"
+    "ProviderCreditExpired",
+    "DentalPaymentRecorded"
    ],
    "eventsEmitsEvidence": [
     {
@@ -3237,6 +3348,10 @@
     },
     {
      "event": "ProviderCreditExpired",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "DentalPaymentRecorded",
      "emission": "EMITTED_DIRECT_SITE"
     }
    ],
@@ -3451,7 +3566,8 @@
      "kiorex-platform:apps/api/src/growth/experiments (1)"
     ],
     "P": [
-     "kiorly-pharmacy:apps/api/src/modules/claims (1)"
+     "kiorly-pharmacy:apps/api/src/modules/claims (1)",
+     "kiorly-pharmacy:apps/api/src/providers/host (1)"
     ]
    },
    "interfaces": [
@@ -4677,7 +4793,7 @@
      "kiorly-pharmacy:apps/api/src/providers (20)",
      "kiorly-pharmacy:apps/api/src/platform/adapters (8)",
      "kiorly-pharmacy:apps/api/src/providers/mapping (8)",
-     "kiorly-pharmacy:apps/api/src/providers/vendors (5)"
+     "kiorly-pharmacy:apps/api/src/providers/host (5)"
     ],
     "L": [
      "kiorly-lab:apps/api/src/integration (16)",
@@ -4784,7 +4900,7 @@
      "kiorly-clinic:apps/web/src/features/nurse (1)"
     ],
     "KX": [
-     "kiorex-platform:apps/api/src/webhooks (5)",
+     "kiorex-platform:apps/api/src/webhooks (6)",
      "kiorex-platform:apps/api/src/outbox (4)",
      "kiorex-platform:apps/api/src/channel-config (2)"
     ],
@@ -4799,12 +4915,12 @@
      "kiorly-lab:apps/web/src/features/lx (1)"
     ],
     "R": [
-     "kiorly-radiology:apps/api/src (2)",
-     "kiorly-radiology:packages/vertical-framework/src (2)"
+     "kiorly-radiology:packages/vertical-framework/src (3)",
+     "kiorly-radiology:apps/api/src (2)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-api/src (2)",
-     "kiorly-radiology:packages/vertical-framework/src (2)"
+     "kiorly-radiology:packages/vertical-framework/src (3)",
+     "kiorly-radiology:apps/dental-api/src (2)"
     ]
    },
    "interfaces": [
@@ -4879,6 +4995,7 @@
     "P": [
      "kiorly-pharmacy:apps/api/src/providers (2)",
      "kiorly-pharmacy:apps/api/src/platform/adapters (1)",
+     "kiorly-pharmacy:apps/api/src/providers/host (1)",
      "kiorly-pharmacy:apps/api/src/providers/mapping (1)"
     ],
     "L": [
@@ -4925,9 +5042,16 @@
     "package": "@kiorex/engines",
     "sourceVersion": "0.9.0"
    },
-   "eventsOwned": [],
-   "eventsEmitsEvidence": [],
-   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "eventsOwned": [
+    "ImagingStudyReceived"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "ImagingStudyReceived",
+     "emission": "EMITTED_DIRECT_SITE"
+    }
+   ],
+   "eventNote": null,
    "intendedFlows": [
     "registration",
     "lab",
@@ -4968,10 +5092,10 @@
      "kiorly-clinic:apps/api/scripts (1)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/ops (2)",
      "kiorex-platform:apps/api/scripts (1)",
      "kiorex-platform:apps/api/src/ai-gateway/assistant (1)",
-     "kiorex-platform:apps/api/src/public-site (1)",
-     "kiorex-platform:apps/api/src/widget (1)"
+     "kiorex-platform:apps/api/src/public-site (1)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/audit (4)",

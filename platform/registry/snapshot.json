@@ -395,6 +395,7 @@
     ],
     "flags": [
       "radiology.ai [locked]",
+      "radiology.comms_via_hub [locked]",
       "radiology.drive_sync [locked]",
       "radiology.enabled [locked]",
       "radiology.enterprise_imaging [locked]",
@@ -470,6 +471,8 @@
       "dental.consent.manage",
       "dental.front_desk",
       "dental.imaging.request",
+      "dental.inbox.deliver",
+      "dental.inbox.replay",
       "dental.lab.manage",
       "dental.patient_service",
       "dental.plan",
@@ -482,6 +485,7 @@
     ],
     "flags": [
       "dental.ai [locked]",
+      "dental.comms_via_hub [locked]",
       "dental.enabled [locked]",
       "dental.erx_handoff [locked]",
       "dental.imaging [locked]",
