@@ -60,7 +60,7 @@ describe.skipIf(!XP)('xp-09 supplier order links through the hub: Pharmacy and L
     expect(Number((await q('kiorly_pharmacy', `select count(*)::int n from "SupplierOrderLink" where "purchaseOrderId" = $1`, [po.body.id]))[0].n), 'with the flag ON, sending issues the link').toBe(1);
     const link = (await q('kiorly_pharmacy', `select status, "expiresAt" from "SupplierOrderLink" where "purchaseOrderId" = $1 order by "createdAt" desc limit 1`, [po.body.id]))[0];
     expect(link.status).toBe('ACTIVE');
-    const comm = await waitFor('hub SUPPLIER_ORDER communication', async () => (await q('kiorex_platform', `select id, state, purpose from "Communication" where purpose = 'SUPPLIER_ORDER' and "createdAt" >= to_timestamp($1 / 1000.0) order by "createdAt" desc limit 1`, [since]))[0], 30_000);
+    const comm = await waitFor('hub SUPPLIER_ORDER communication', async () => (await q('kiorex_platform', `select id, state, purpose from "Communication" where purpose = 'SUPPLIER_ORDER' and "createdAt" >= (to_timestamp($1 / 1000.0) at time zone 'UTC') /* Prisma timestamps are UTC without zone */ order by "createdAt" desc limit 1`, [since]))[0], 30_000);
     expect(comm.purpose).toBe('SUPPLIER_ORDER');
     const token = await received(po.body.id, since);
     expect(JSON.stringify(await q('kiorly_pharmacy', `select body from "Notification" where "refId" = $1`, [po.body.id])), 'the Pharmacy keeps no usable link').not.toContain(token);
@@ -98,7 +98,7 @@ describe.skipIf(!XP)('xp-09 supplier order links through the hub: Pharmacy and L
     const since = Date.now();
     const iss = await lab(owner, 'POST', `/inventory/purchase-orders/${po.body.id}/supplier-link`, {});
     expect(iss.status, JSON.stringify(iss.body)).toBe(201);
-    const comm = await waitFor('hub SUPPLIER_ORDER communication (Lab)', async () => (await q('kiorex_platform', `select purpose, "templateKey" from "Communication" where purpose = 'SUPPLIER_ORDER' and "templateKey" = 'lab.supplier_order' and "createdAt" >= to_timestamp($1 / 1000.0)`, [since]))[0], 30_000);
+    const comm = await waitFor('hub SUPPLIER_ORDER communication (Lab)', async () => (await q('kiorex_platform', `select purpose, "templateKey" from "Communication" where purpose = 'SUPPLIER_ORDER' and "templateKey" = 'lab.supplier_order' and "createdAt" >= (to_timestamp($1 / 1000.0) at time zone 'UTC') /* Prisma timestamps are UTC without zone */`, [since]))[0], 30_000);
     expect(comm.templateKey).toBe('lab.supplier_order');
     const token = await received(po.body.id, since);
     const v = await pub(LAB_API, 'GET', token);

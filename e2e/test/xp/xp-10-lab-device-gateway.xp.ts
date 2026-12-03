@@ -20,7 +20,6 @@ const SRC = process.env.E2E_XP_MANIFEST ? join(process.env.E2E_XP_MANIFEST, '..'
 const DOCTOR = { email: 'physician@kiorly.com', password: 'demo' };
 const CLINIC_MKT = { key: 'kx_dev_client', secret: 'kx_dev_secret_change_me' };
 const LAB_AS_CLINIC = { key: 'kl_dev_clinic', secret: 'dev_clinic_secret_change_me' };
-const FLAGS = ['lab.analyzer_interfaces', 'lab.device_gateway'];
 
 describe.skipIf(!XP)('xp-10 Lab device gateway: Clinic order -> real agent + simulated analyzers -> Lab -> Clinic', () => {
   const sfx = rnd();
@@ -31,7 +30,9 @@ describe.skipIf(!XP)('xp-10 Lab device gateway: Clinic order -> real agent + sim
 
   beforeAll(async () => {
     ops = (await opsLogin()).accessToken;
-    for (const f of FLAGS) { await recordDevGate(ops, f); await setFlag(ops, f, 'ON'); gated.push(f); }
+    // gate evidence only for the launch-locked flag (its parent lab.analyzer_interfaces is a plain flag: Kiorex refuses gate evidence for it, NOT_LAUNCH_LOCKED)
+    await setFlag(ops, 'lab.analyzer_interfaces', 'ON');
+    await recordDevGate(ops, 'lab.device_gateway'); await setFlag(ops, 'lab.device_gateway', 'ON'); gated.push('lab.device_gateway');
     await waitPartnerFlags().catch(() => undefined);
     [owner, reception, tech, director, signatory] = await Promise.all((['owner', 'reception', 'tech', 'director', 'signatory'] as const).map(labStaff));
     const inst = (await lab(tech, 'GET', '/instruments')).body as any[];
@@ -39,7 +40,10 @@ describe.skipIf(!XP)('xp-10 Lab device gateway: Clinic order -> real agent + sim
     expect(astmId && hl7Id, 'the demo Lab has a simulated ASTM and HL7 analyzer').toBeTruthy();
     // Clinic side: the doctor's real order for the Lab's catalogue GLU test (code of this run), the patient with lab-results sharing
     const code = `XPDG${sfx}`;
-    expect((await lab(owner, 'POST', '/catalogue/tests', { code, nameEn: `XP Glucose ${code}`, specimenType: 'blood', price: 120, analyteCodes: ['GLU'] })).status).toBe(201);
+    // the seeded ASTM analyzer serves HEMATOLOGY and COAGULATION: the synthetic test is placed in a section it serves, or the worklist rightly leaves it out of the host query
+    const ct = await lab(owner, 'POST', '/catalogue/tests', { code, nameEn: `XP Glucose ${code}`, specimenType: 'blood', section: 'HEMATOLOGY', price: 120, analyteCodes: ['GLU'] });
+    expect(ct.status, JSON.stringify(ct.body)).toBe(201);
+    expect((await q('kiorly_lab', `select section from "TestDefinition" where code = $1`, [code]))[0]?.section, 'the catalogue accepted the section').toBe('HEMATOLOGY');
     doc = await staffLogin(DOCTOR.email, DOCTOR.password);
     const u = (await q('kiorly', `select id, "tenantId" from "User" where email = $1`, [DOCTOR.email]))[0]; tenantId = u.tenantId;
     clinicId = (await q('kiorly', `select id from "Clinic" where "tenantId" = $1 order by "createdAt" limit 1`, [tenantId]))[0].id;

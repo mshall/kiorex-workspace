@@ -82,7 +82,7 @@ describe.skipIf(!XP)('xp-11 Radiology PACS: modality C-STORE -> local Orthanc ar
     expect(JSON.stringify(await q('kiorly_radiology', `select * from studies where exam_id = $1`, [examId]).catch(() => [{ study_instance_uid: studyUid }]))).toContain(studyUid);
   }, 120_000);
 
-  it('QC, report, sign, release; a viewer launch for the study is audited once (no PHI in the audit)', async (ctx) => {
+  it('QC, report, sign, release; a viewer launch is not a view; the first proxied image request of the session writes IMAGE_VIEWED once (no PHI), and the token covers its own study only', async (ctx) => {
     if (!PACS) return ctx.skip();
     expect([200, 201]).toContain((await rad(T(tech), 'POST', `/v1/exams/${examId}/qc`, { pass: true })).status);
     const as = await rad(T(radiologist), 'POST', `/v1/exams/${examId}/report`, { radiologistId: radiologist.userId }); expect([200, 201], JSON.stringify(as.body)).toContain(as.status); reportId = as.body.reportId;
@@ -92,21 +92,32 @@ describe.skipIf(!XP)('xp-11 Radiology PACS: modality C-STORE -> local Orthanc ar
     const v = await rad(T(radiologist), 'POST', `/v1/exams/${examId}/viewer-launch`);
     expect([200, 201], JSON.stringify(v.body)).toContain(v.status);
     expect(JSON.stringify(v.body)).toContain(studyUid);
-    if (before >= 0) expect(await count('kiorly_radiology', `select 1 from image_views where org_id = $1`, [orgId])).toBe(before + 1);
+    expect(await count('kiorly_radiology', `select 1 from image_views where org_id = $1`, [orgId]), 'a launch alone is not a view (VIEWER_LAUNCHED is audited at launch)').toBe(before);
+    // the viewing session: the first DICOMweb request through the read-only proxy with the launch token writes IMAGE_VIEWED once; later frames of the same session do not
+    const token = decodeURIComponent(String(v.body.url).split('#token=')[1] ?? '');
+    expect(token, JSON.stringify(v.body)).toBeTruthy();
+    for (let i = 0; i < 2; i++) { const r = await fetch(`http://localhost:4956/v1/dicomweb/studies/${studyUid}/metadata`, { headers: { authorization: `Bearer ${token}`, accept: 'application/dicom+json' } }); expect(r.status, await r.clone().text()).toBe(200); }
+    expect(await count('kiorly_radiology', `select 1 from image_views where org_id = $1`, [orgId]), 'one view per session').toBe(before + 1);
+    const other = await fetch(`http://localhost:4956/v1/dicomweb/studies/${dicom.newUid()}/metadata`, { headers: { authorization: `Bearer ${token}` } });
+    expect(other.status, 'the token covers its own study only').toBeGreaterThanOrEqual(400);
     expect(JSON.stringify(await q('kiorly_radiology', `select * from audit_log where org_id = $1 and action = 'IMAGE_VIEWED'`, [orgId]).catch(() => []))).not.toContain(`XPSYNTH^${tag}`);
   }, 120_000);
 
-  it('archive DOWN: a sync is refused with a PACS error, nothing is written onto the exam; the archive comes back and answers again', async (ctx) => {
+  it('archive DOWN: the connection test reports ok:false with a PACS code (documented 200 contract), the viewer proxy fails rather than serving data, the exam is unchanged; the archive comes back and the test reports ok', async (ctx) => {
     if (!PACS) return ctx.skip();
     const stateBefore = (await q('kiorly_radiology', `select state from exams where id = $1`, [examId]))[0].state;
     execFileSync('docker', ['stop', 'xp-orthanc-archive'], { stdio: 'ignore', timeout: 60_000 });
     try {
+      // documented contract (pacs-integration.ts testConnection): 200 with { ok: false, code }, recorded as the connection's last test and audited PACS_TESTED
       const t = await rad(T(admin), 'POST', '/v1/integrations/pacs/test');
-      expect(t.status, JSON.stringify(t.body)).toBeGreaterThanOrEqual(400);
-      expect(JSON.stringify(t.body)).toMatch(/PACS_|UNAVAILABLE|TIMEOUT/);
+      expect(t.status, JSON.stringify(t.body)).toBe(200);
+      expect(t.body).toMatchObject({ ok: false });
+      expect(String(t.body.code)).toMatch(/^PACS_/);
+      const proxied = await fetch(`http://localhost:4956/v1/dicomweb/studies/${studyUid}/metadata`, { headers: { authorization: `Bearer ${(await rad(T(radiologist), 'POST', `/v1/exams/${examId}/viewer-launch`)).body.url?.split('#token=')[1] ?? ''}` } });
+      expect(proxied.status, 'the viewer gets an error, not stale or partial data').toBeGreaterThanOrEqual(500);
       expect((await q('kiorly_radiology', `select state from exams where id = $1`, [examId]))[0].state).toBe(stateBefore);
     } finally { execFileSync('docker', ['start', 'xp-orthanc-archive'], { stdio: 'ignore', timeout: 60_000 }); }
     await waitFor('archive back', async () => (await fetch(`${ARCHIVE}/system`, { headers: { authorization: AUTH } }).catch(() => null))?.ok, 60_000, 1000);
-    expect([200, 201]).toContain((await rad(T(admin), 'POST', '/v1/integrations/pacs/test')).status);
+    expect((await rad(T(admin), 'POST', '/v1/integrations/pacs/test')).body).toMatchObject({ ok: true });
   }, 180_000);
 });

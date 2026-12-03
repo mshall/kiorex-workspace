@@ -25,7 +25,9 @@ PSQL="psql -q -h 127.0.0.1 -p $XP_PG_PORT -U postgres"
 DB() { echo "postgresql://postgres:postgres@127.0.0.1:$XP_PG_PORT/$1?schema=public&connection_limit=6"; }
 ensure_pg() {
   [ -f "$XP_PGDATA/PG_VERSION" ] || initdb -D "$XP_PGDATA" -U postgres --auth=trust -E UTF8 --locale=C >/dev/null
-  pg_ctl -D "$XP_PGDATA" status >/dev/null 2>&1 || pg_ctl -D "$XP_PGDATA" -l "$LOGS/$TAG-postgres.log" -o "-p $XP_PG_PORT -c listen_addresses=127.0.0.1 -c max_connections=400 -c fsync=off" -w start >/dev/null
+  # UTC: Prisma "createdAt" columns are timestamp WITHOUT time zone holding UTC; a session in the Mac's zone would shift every comparison with now() or to_timestamp()
+  pg_ctl -D "$XP_PGDATA" status >/dev/null 2>&1 && { $PSQL -d postgres -c "alter system set timezone = 'UTC'" -c "select pg_reload_conf()" >/dev/null 2>&1 || true; }
+  pg_ctl -D "$XP_PGDATA" status >/dev/null 2>&1 || pg_ctl -D "$XP_PGDATA" -l "$LOGS/$TAG-postgres.log" -o "-p $XP_PG_PORT -c listen_addresses=127.0.0.1 -c max_connections=400 -c fsync=off -c timezone=UTC" -w start >/dev/null
 }
 DBS="kiorly kiorex_platform kiorly_pharmacy kiorly_lab kiorex_account kiorly_radiology"
 IDP_CFG="$ROOT/.e2e/$TAG-idp.json"
@@ -38,6 +40,8 @@ S() { echo "$SRC/$1"; }
 # synthetic secrets of this private stack only (no real credential exists anywhere in it)
 # G-XP-01 2b-A: the Passport client-credentials identity of Kiorex (kiorex-platform-service), resolved by Passport and Kiorex from the same env reference; XP_IMAGING_HTTP=off keeps the mock centre
 XP_SVC_SECRET="KX_SECRET_PASSPORT_KIOREX_PLATFORM_SERVICE=xp_kx_platform_service_secret_0123456789abcdef"
+# supplier order links (contracts 1.43.0): the hub puts the link into the message only on an https product host; synthetic hosts, the harness reads the token from the delivered text
+LINK_ENV="COMMS_LINK_BASE_URL_PHARMACY=https://pharmacy.xp.invalid/supplier-orders/ COMMS_LINK_BASE_URL_LAB=https://lab.xp.invalid/supplier-orders/"
 IMAGING_ENV="KX_IMAGING_HTTP_ENABLED=$([ "${XP_IMAGING_HTTP:-on}" = on ] && echo true || echo false) PASSPORT_SERVICE_ISSUER=http://localhost:$P_PASSPORT $XP_SVC_SECRET"
 RAD_ENV="KIOREX_PASSPORT_MODE=real KIOREX_BASE_URL=http://localhost:$P_KIOREX KIOREX_PARTNER_CLIENT_KEY=kx_rad_xp_dev KIOREX_PARTNER_CLIENT_SECRET=xp_rad_webhook_secret_0123456789abcdef RM_KIOREX_WEBHOOK_URL=http://localhost:$P_KIOREX/api/v1/webhooks/radiology RM_KIOREX_CLIENT_KEY=kx_rad_xp_dev KX_SECRET_RADIOLOGY_WEBHOOK=xp_rad_webhook_secret_0123456789abcdef RM_OUTBOX_INTERVAL_MS=1000 RM_MODE=simulated RM_TOKEN_SECRET=xp_rm_token_secret_0123456789abcdef RM_ATTESTATION_SECRET=xp_rm_attest_secret_0123456789ab RM_IMAGE_SECRET=xp_rm_image_secret_0123456789abcd RM_IDENTITY_KEY=xp_rm_identity_key_0123456789 RM_SECRETS_KEY=eHBfcm1fc2VjcmV0c19rZXlfMzJfYnl0ZXNfbG9uZyE= RM_WORKERS=off RM_INBOX_TICK=off RM_PASSPORT_ISSUER=http://localhost:$P_PASSPORT RM_PARTNER_CLIENT_IDS=kiorex-platform-service RM_PACS_ALLOW_LOOPBACK_HTTP=true"
 # each service first reads its committed .env.example (development defaults, no real secret), then the explicit env of its command line wins
@@ -65,7 +69,7 @@ start_svc() {
   kiorex) start kiorex "$(S kiorex-platform)/apps/api" env NODE_ENV=$MODE_ENV $PROD_KIOREX PORT=$P_KIOREX OUTBOX_POLL_INTERVAL_MS=1000 RX_RELAY_POLL_INTERVAL_MS=500 DATABASE_URL="$(DB ${TAG}_kiorex_platform)" JOBS_ENABLED=true PSP_MODE=sandbox-fake MESSAGING_MODE=log AI_PROVIDER=fake \
       IMPORT_TARGET_MODE=kiorly SANDBOX_PAYMENTS_ALLOWED=true OIDC_ISSUER="http://localhost:$P_PASSPORT" KIORLY_BASE_URL="http://localhost:$P_CLINIC/marketplace/v1" \
       KIORLY_PHARMACY_BASE_URL="http://localhost:$P_PHARMACY" KIORLY_LAB_BASE_URL="http://localhost:$P_LAB" KIOREX_PAY_LINK_BASE_URL="http://localhost:$P_KIOREX/api/v1/pay/links" PUBLIC_BASE_URL="http://localhost:$P_KIOREX" \
-      XP_COMMS_CALLBACK_SECRET=xp_comms_callback_secret_0123456789abcdef $IMAGING_ENV node --enable-source-maps dist/main.js
+      XP_COMMS_CALLBACK_SECRET=xp_comms_callback_secret_0123456789abcdef $IMAGING_ENV $LINK_ENV node --enable-source-maps dist/main.js
     wait_ready kiorex "http://localhost:$P_KIOREX/api/v1/health/$HEALTH" ;;
   pharmacy) start pharmacy "$(S kiorly-pharmacy)/apps/api" env NODE_ENV=$MODE_ENV $PROD_PARTNER PORT=$P_PHARMACY DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" AUTH_MODE=local AUTH_ACCEPT_PASSPORT=true OIDC_ISSUER="http://localhost:$P_PASSPORT" \
       KIOREX_PRODUCT_KEY=ff_kiorly-pharmacy_dev KIOREX_COMMS_BASE_URL=http://localhost:$P_KIOREX KIOREX_COMMS_PRODUCT_KEY=ff_kiorly-pharmacy_dev KIOREX_COMMS_SECRET=ff_dev_secret_change_me SIGNIN_DEFAULT_METHOD=PASSWORD SIGNIN_RATE_PER_IP_PER_MINUTE=100000 $PARTNER_ENV node --enable-source-maps dist/main.js
