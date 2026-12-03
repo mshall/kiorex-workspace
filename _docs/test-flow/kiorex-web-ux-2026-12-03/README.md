@@ -42,6 +42,8 @@ Screenshots: `before/` and `after/`. Summaries: `audit-summary.json`, `lighthous
 
 ## Open (not done here)
 
+Update 3 Dec 2026: the LCP and imaging/dental/nurse items below are closed in `../kiorex-web-lcp-verticals-2026-12-03/README.md`.
+
 - **Phone LCP of the app pages is about 4.6 s** under simulated throttling (budget 2.5 s). About 267 KB gzip of JS sits on the critical path (`index` 149 KB plus a shared `states` chunk 118 KB). Splitting that chunk, or prerendering the public app pages (`/welcome`, `/signin`), is the next step.
 - **Imaging, dental and nurse booking** have no screens on the patient web; those journeys exist only in the mobile app.
 - **Consent banner:** while unanswered it covers mid-page content on a phone. It still carries "Draft wording: not yet approved" (legal copy, founder or counsel).

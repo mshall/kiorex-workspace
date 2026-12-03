@@ -1,0 +1,137 @@
+{
+ "method": "Lighthouse CLI, mobile preset (simulated throttling: slow 4G, 4x CPU), production build served by vite preview on the private machine; 5 runs per route after, 3 per route for the split-only build; medians",
+ "before_origin_main_32b5d026": {
+  "/welcome": {
+   "lcp_s": 4.57,
+   "perf": 84,
+   "cls": 0.002
+  },
+  "/signin": {
+   "lcp_s": 4.57,
+   "perf": 84,
+   "cls": 0.002
+  },
+  "note": "from the UX pass (kiorex-web-ux-2026-12-03), unprefixed paths, which redirect to /ar"
+ },
+ "split_only": {
+  "/en/signin": {
+   "runs": 3,
+   "lcp_s": 3.67,
+   "lcp_runs_ms": [
+    3660,
+    3671,
+    3697
+   ],
+   "fcp_s": 1.06,
+   "cls_max": 0.003,
+   "tbt_ms": 0,
+   "perf": 90
+  },
+  "/ar/signin": {
+   "runs": 3,
+   "lcp_s": 4.56,
+   "lcp_runs_ms": [
+    4562,
+    4558,
+    4555
+   ],
+   "fcp_s": 1.54,
+   "cls_max": 0.002,
+   "tbt_ms": 0,
+   "perf": 84
+  },
+  "/en/welcome": {
+   "runs": 3,
+   "lcp_s": 1.05,
+   "lcp_runs_ms": [
+    1054,
+    1054,
+    1054
+   ],
+   "fcp_s": 1.05,
+   "cls_max": 0.003,
+   "tbt_ms": 0,
+   "perf": 100
+  },
+  "/ar/welcome": {
+   "runs": 3,
+   "lcp_s": 1.05,
+   "lcp_runs_ms": [
+    1054,
+    1055,
+    1054
+   ],
+   "fcp_s": 1.05,
+   "cls_max": 0.002,
+   "tbt_ms": 0,
+   "perf": 100
+  }
+ },
+ "split_and_prerender": {
+  "/en/signin": {
+   "runs": 5,
+   "lcp_s": 1.05,
+   "lcp_runs_ms": [
+    1054,
+    1054,
+    1054,
+    1054,
+    1053
+   ],
+   "fcp_s": 1.05,
+   "cls_max": 0,
+   "tbt_ms": 0,
+   "perf": 100
+  },
+  "/ar/signin": {
+   "runs": 5,
+   "lcp_s": 1.05,
+   "lcp_runs_ms": [
+    1053,
+    1054,
+    1054,
+    1054,
+    1053
+   ],
+   "fcp_s": 1.05,
+   "cls_max": 0,
+   "tbt_ms": 0,
+   "perf": 100
+  },
+  "/en/welcome": {
+   "runs": 5,
+   "lcp_s": 1.05,
+   "lcp_runs_ms": [
+    1053,
+    1053,
+    1053,
+    1053,
+    1053
+   ],
+   "fcp_s": 1.05,
+   "cls_max": 0,
+   "tbt_ms": 0,
+   "perf": 100
+  },
+  "/ar/welcome": {
+   "runs": 5,
+   "lcp_s": 1.05,
+   "lcp_runs_ms": [
+    1053,
+    1053,
+    1053,
+    1053,
+    1054
+   ],
+   "fcp_s": 1.05,
+   "cls_max": 0,
+   "tbt_ms": 0,
+   "perf": 100
+  }
+ },
+ "critical_js_gzip_kb": {
+  "before": 326.1,
+  "after_split": 253.0,
+  "note": "JS and CSS referenced by index.html (gzip), vite build"
+ }
+}
