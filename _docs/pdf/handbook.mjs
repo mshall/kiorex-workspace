@@ -28,9 +28,19 @@ function demote(text, by) {
     return !fence && /^#{1,5} /.test(ln) ? '#'.repeat(by) + ln : ln;
   }).join('\n');
 }
+// PDFs leave the repository (Drive): drop personal names, live hosts, account ids and demo phone numbers.
+function redact(t) {
+  return t.replace(/Dr\.? Ahmed Shall('s)?( Group)?/g, (m, s) => 'the pilot clinic' + (s ? "'s" : ''))
+    .replace(/Dr\.? Ahmed('s)?/g, (m, s) => 'the pilot clinic' + (s ? "'s" : ''))
+    .replace(/\b[a-z0-9]{12,14}\.cloudfront\.net\/?/g, '[live Clinic host]')
+    .replace(/DR_AHMED_/g, 'PILOT_')
+    .replace(/\b990597228737\b/g, '[AWS account]')
+    .replace(/\+2010000\d{5}/g, '[demo phone]')
+    .replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, '[e-mail]');
+}
 function clean(text) {
   // [label](relative/path) -> label ; keep http links
-  return text.replace(/\[([^\]]+)\]\((?!https?:)[^)]+\)/g, '$1').replace(/\.\.\/\.\.\//g, '').replace(/\.\.\//g, '_docs/');
+  return redact(text).replace(/\[([^\]]+)\]\((?!https?:)[^)]+\)/g, '$1').replace(/\.\.\/\.\.\//g, '').replace(/\.\.\//g, '_docs/');
 }
 
 fs.mkdirSync(path.join(here, '.compose'), { recursive: true });
@@ -47,7 +57,7 @@ for (const d of jobs.filter((x) => x.section)) {
   console.log(`composed ${d.code}`);
 }
 for (const d of jobs.filter((x) => !x.section)) {
-  const out = [`# ${d.code} — ${d.title}`, `Revision: Rev 3.0 · Handbook edition, ${today} (supersedes the Rev 2.8 volumes for status; the KX volumes remain the product requirements)`, 'Owner role: Founder office and engineering', 'Audience: Founder, engineering, counsel, operations', `Subtitle: ${d.subtitle}`, 'Tags: Kiorex · Kiorly · Handbook · Status labels: BUILT, FIXTURE_TESTED, SIMULATED, OFF, UNVERIFIED', ''];
+  const out = [`# ${d.code} — ${d.title}`, d.compose ? `Revision: Rev 3.1 · Engine volume, ${today} (status update chapter first)` : `Revision: Rev 3.0 · Handbook edition, ${today} (supersedes the Rev 2.8 volumes for status; the KX volumes remain the product requirements)`, 'Owner role: Founder office and engineering', 'Audience: Founder, engineering, counsel, operations', `Subtitle: ${d.subtitle}`, 'Tags: Kiorex · Kiorly · Handbook · Status labels: BUILT, FIXTURE_TESTED, SIMULATED, OFF, UNVERIFIED', ''];
   const parts = d.handbook ? d.handbook.map((n) => { const f = byNum[n]; if (!f) throw new Error(`handbook ${n} missing`); return [n, path.join(hbDir, f)]; }) : d.compose.map((c, i) => [String(i + 1).padStart(2, '0'), path.join(repo, c)]);
   for (const [n, file] of parts) {
     let t = fs.readFileSync(file, 'utf8');
