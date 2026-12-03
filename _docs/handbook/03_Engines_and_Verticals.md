@@ -94,8 +94,12 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | kiorly-lab | `336f6b6e` | `336f6b6e` |
 | kiorly-radiology | `3d595e51` | `3985cd49` |
 | kiorex-account | `282c7928` | `fffe2eac` |
+| kiorex-erx-core | `5a36f7db` | `5a36f7db` |
+| kiorex-patient-identity | `104865c8` | `957a246a` |
+| kiorex-pay-contract | `243b3d1b` | `578d8fba` |
+| kiorly-staff-app | `42f6d6bd` | `3920036b` |
 | kiorex-contracts | `b7cc41f7` | `b7cc41f7` |
-| workspace-root | `5c267e58` | `5c267e58` |
+| workspace-root | `033403fc` | `6a0481ca` |
 
 ### What is in the registries
 
@@ -175,7 +179,7 @@ Pinned shared packages (`@kiorex/engines` source is 0.9.1): kiorly-clinic 0.9.0,
 
 ### Dependencies and cycles
 
-Reference design: 219 declared engine edges; observed from shared-module imports: 17. **Package cycles: 0 runtime, 0 including dev. Module import cycles inside `@kiorex/engines`: 0. Radiology-family package cycles: 0.** 38 workspace packages were read. Business-level cycles in the reference design (4 component(s)) are expected because workflows run both ways; they are not package cycles. Three observed shared-module edges are not in the reference design (E09 to E45, E10 to E45, E28 to E45, all through the shared webhook and transport helpers); the `providers.ts` aggregator edges are listed as aggregator imports.
+Reference design: 219 declared engine edges; observed from shared-module imports: 17. **Package cycles: 0 runtime, 0 including dev. Module import cycles inside `@kiorex/engines`: 0. Radiology-family package cycles: 0.** 43 workspace packages were read. Business-level cycles in the reference design (4 component(s)) are expected because workflows run both ways; they are not package cycles. Three observed shared-module edges are not in the reference design (E09 to E45, E10 to E45, E28 to E45, all through the shared webhook and transport helpers); the `providers.ts` aggregator edges are listed as aggregator imports.
 
 ### Events: registered vs real
 

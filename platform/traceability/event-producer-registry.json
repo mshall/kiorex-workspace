@@ -33,15 +33,35 @@
     "ref": "origin/main",
     "localHead": "fffe2eac"
    },
+   "kiorex-erx-core": {
+    "sha": "5a36f7db",
+    "ref": "origin/main",
+    "localHead": "5a36f7db"
+   },
+   "kiorex-patient-identity": {
+    "sha": "104865c8",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "243b3d1b",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "42f6d6bd",
+    "ref": "origin/main",
+    "localHead": "3920036b"
+   },
    "kiorex-contracts": {
     "sha": "b7cc41f7",
     "ref": "origin/main",
     "localHead": "b7cc41f7"
    },
    "workspace-root": {
-    "sha": "5c267e58",
-    "ref": "HEAD",
-    "localHead": "5c267e58"
+    "sha": "033403fc",
+    "ref": "origin/main",
+    "localHead": "6a0481ca"
    }
   },
   "labels": [
@@ -230,10 +250,13 @@
    ],
    "otherReposMentioningEmission": [
     "kiorex-account",
+    "kiorex-erx-core",
+    "kiorex-patient-identity",
     "kiorex-platform",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
+    "kiorly-staff-app",
     "workspace-engines"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
@@ -282,10 +305,13 @@
    ],
    "otherReposMentioningEmission": [
     "kiorex-account",
+    "kiorex-erx-core",
+    "kiorex-patient-identity",
     "kiorex-platform",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
+    "kiorly-staff-app",
     "workspace-engines"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
@@ -312,10 +338,12 @@
    ],
    "otherReposMentioningEmission": [
     "kiorex-account",
+    "kiorex-erx-core",
     "kiorex-platform",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
+    "kiorly-staff-app",
     "workspace-engines"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
@@ -4393,6 +4421,36 @@
   },
   {
    "type": "mark_incomplete",
+   "repo": "kiorly-clinic",
+   "sites": [
+    "kiorly-clinic:apps/api/src/integrations/integration-webhook.service.ts:138"
+   ],
+   "noise": true,
+   "classification": "NOT_AN_EVENT_NAME (value matched near an enqueue call: status, action, aggregate or hook label)",
+   "rationale": null
+  },
+  {
+   "type": "check_in",
+   "repo": "kiorly-clinic",
+   "sites": [
+    "kiorly-clinic:apps/api/src/integrations/integration-webhook.service.ts:138"
+   ],
+   "noise": true,
+   "classification": "NOT_AN_EVENT_NAME (value matched near an enqueue call: status, action, aggregate or hook label)",
+   "rationale": null
+  },
+  {
+   "type": "seat",
+   "repo": "kiorly-clinic",
+   "sites": [
+    "kiorly-clinic:apps/api/src/integrations/integration-webhook.service.ts:138"
+   ],
+   "noise": true,
+   "classification": "NOT_AN_EVENT_NAME (value matched near an enqueue call: status, action, aggregate or hook label)",
+   "rationale": null
+  },
+  {
+   "type": "complete",
    "repo": "kiorly-clinic",
    "sites": [
     "kiorly-clinic:apps/api/src/integrations/integration-webhook.service.ts:138"
