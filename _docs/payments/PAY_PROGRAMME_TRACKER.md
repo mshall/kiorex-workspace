@@ -40,7 +40,7 @@ Rules for every workstream:
 | G12 Apple Pay, Google Pay | WS1, WS2 | open | |
 | G13 vendor QR | WS1 | open | |
 | G14 sandbox contract testing | WS1, WS2 | open | |
-| G15 Huawei secrets | WS4 | open | |
+| G15 Huawei secrets | WS4 | in progress | engines 0.11.0 secretStore (FIXTURE_TESTED) |
 | G16 ledger immutability (P0) | WS2 | open | |
 | G17 PCI evidence | WS4 | open | |
 | G18 Saudi and UAE acquiring extensibility | WS1, WS2 | open | |
@@ -74,6 +74,7 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 - 3 Dec: Phase 0 evidence matrix `_docs/payments/EVIDENCE_MATRIX.md` (all G1-G23 checked again at the origin tips; four new P0 findings: webhook failure deletes its receipt, provider call inside the DB transaction, ledger balance not per currency, ledger rows deleted by a test and the demo seed). Product API shape agreed with WS1: `/api/v1/kiorly-pay/v1`, product-key HMAC. Worktree `kiorex-platform/_wt/pay-ws2` (branch pay/ws2).
 ### WS3
 ### WS4
+- 3 Dec, step 1 (G15): cloud-neutral secret store in `@kiorex/engines` 0.11.0 (`platform/engines/secret-store.ts`, export `secretStore`). Port `SecretStorePort`; adapters AWS Secrets Manager (SigV4 over injected transport), Huawei Cloud CSMS (ShowSecretVersion `GET /v1/{project_id}/secrets/{name}/versions/latest`, X-Auth-Token, per support.huaweicloud.com api-dew, read 3 Dec), local dev store, env store. Neutral references `secret:/kiorex/<env>/<purpose>` (bare paths too) resolve through the store bound by `SECRET_STORE`; pinned `aws-sm:` / `huawei-csms:` still parse (superset of kiorex-platform `channel-config/secret-ref.ts`). Cache with TTL capped by store expiry; rotation events, `invalidate`, current+previous for webhook verification; `SecretHandle` redacts in String/JSON/inspect; fail closed (missing, backend error, expired, wrong environment, local store in production, CSMS name > 64). Tests: `platform/test/secret-store.test.ts` 12/12 pass; platform suite 207/217 pass, the 3 failures are pre-existing product drift (kiorly-lab baseline, Clinic push/sigv4 copies, registry snapshot), none in the engines. Tarball `kiorex-engines/kiorex-engines-0.11.0.tgz`. Evidence: FIXTURE_TESTED (no real AWS or Huawei call). Huawei CSMS endpoint host is not defaulted: founder verifies it on the official Regions and Endpoints page.
 ### WS5
 ### WS6
 ### WS7
