@@ -1,6 +1,6 @@
 # Kiorly Pay capability matrices: products, providers, countries
 
-Mandate section 42, items 8 to 10. Part of the set indexed in [`README.md`](README.md). Status as of 3 December 2026.
+Mandate section 42, items 8 to 10. Part of the set indexed in [`README.md`](README.md). Status as of 4 December 2026 (refreshed after WS5 and WS6 landed).
 
 **Labels:**
 
@@ -17,20 +17,22 @@ No row is SANDBOX_VERIFIED: no provider has been called.
 
 ## 1. Product capability matrix (item 8)
 
-How each product takes money today, and whether it already goes through the unified product API. Moving every product onto the product API is WS5.
+How each product takes money, and whether it goes through the unified product API. WS5 moved every product onto the product API on 4 Dec, behind flags that default to off; with the flag off each product keeps its previous path.
 
 | Product | Online checkout | Deposits | Refunds | Pay links, QR | Front desk, cash | Card terminal (POS) | Subscriptions, recurring charge | Saved methods | Settlement and payouts | On product API |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Kiorex web and app (marketplace) | VERIFIED_IMPLEMENTED (mock PSP) | VERIFIED_IMPLEMENTED; G9 capture on confirm and G10 routing FIXTURE_TESTED (flags off) | VERIFIED_IMPLEMENTED | VERIFIED_IMPLEMENTED | n/a | n/a | n/a | SIMULATED (G4) | Payouts SIMULATED (G3); settlement import VERIFIED_IMPLEMENTED | It is the core |
-| Kiorly Clinic, Nurse edition | Own `PaymentGateway` (FIXTURE_TESTED) | Deposit routing through pay-contract | VERIFIED_IMPLEMENTED (own) | VERIFIED_IMPLEMENTED | VERIFIED_IMPLEMENTED | NOT_IMPLEMENTED (G11) | E33 BUILT; real charge NOT_IMPLEMENTED (G4, LG-SUB-5) | Gateway `tokenize`, mock | Via Kiorex payouts | No (WS5) |
-| Kiorly Pharmacy | Pay-by-link, customer credit | n/a | VERIFIED_IMPLEMENTED (own) | VERIFIED_IMPLEMENTED | POS cash, shifts | NOT_IMPLEMENTED (G11) | Port fails closed (LG-SUB-5) | NOT_IMPLEMENTED | Marketplace orders via Kiorex (fee at release) | No (WS5) |
-| Kiorly Lab | Pay links | n/a | VERIFIED_IMPLEMENTED (idempotent) | VERIFIED_IMPLEMENTED | VERIFIED_IMPLEMENTED; bank reconciliation | NOT_IMPLEMENTED | Port fails closed (LG-SUB-5) | NOT_IMPLEMENTED | Marketplace orders via Kiorex | No (WS5) |
-| Kiorly Radiology | NOT_IMPLEMENTED (G5) | NOT_IMPLEMENTED | Local ledger only | NOT_IMPLEMENTED | Local ledger (charges, payments, voids) | NOT_IMPLEMENTED | n/a | n/a | n/a | No (WS5) |
-| Kiorly Dental | NOT_IMPLEMENTED (G5) | NOT_IMPLEMENTED | Local ledger only | NOT_IMPLEMENTED | Local ledger (invoices, payments) | NOT_IMPLEMENTED | n/a | n/a | n/a | No (WS5) |
+| Kiorly Clinic, Nurse edition | SaaS checkout through the product API (SIMULATED joint run) | Deposit routing through pay-contract | Through Kiorly Pay, maker-checker, capped (SIMULATED) | Clinic pay links as product API intents (SIMULATED) | VERIFIED_IMPLEMENTED (local) | NOT_IMPLEMENTED (G11) | Saved-method MIT SIMULATED; real mode keeps legacy charge (G4) | Product API saved methods (SIMULATED) | Via Kiorex payouts | Yes, flag `clinic.kiorly_pay_gateway` off |
+| Kiorly Pharmacy | Till card and wallet through the product API; customer-credit pay links (SIMULATED) | n/a | Through Kiorly Pay, settled by signed event (SIMULATED) | Product API payment links (SIMULATED) | POS cash, shifts (local) | NOT_IMPLEMENTED (G11) | Saved-method MIT, fake API only (FIXTURE_TESTED) | Product API saved methods | Marketplace orders via Kiorex (fee at release) | Yes, flag `pharmacy.kiorly_pay` off |
+| Kiorly Lab | Pay links through the product API (SIMULATED) | n/a | Through Kiorly Pay (SIMULATED) | Product API (SIMULATED) | VERIFIED_IMPLEMENTED (local); bank reconciliation | NOT_IMPLEMENTED | Saved-method MIT SIMULATED (joint run) | Product API saved methods | Marketplace orders via Kiorex | Yes, flag `lab.kiorly_pay` off |
+| Kiorly Radiology | Deposit or full payment as a pay link (SIMULATED, G5) | SIMULATED | Through Kiorly Pay, partial (SIMULATED) | SIMULATED | Local ledger (charges, payments, voids) | NOT_IMPLEMENTED | n/a | n/a | Marketplace imaging payment waits for FD-R05 | Yes, flag `radiology.kiorly_pay` off |
+| Kiorly Dental | Full, partial and instalment payments (SIMULATED, G5); patient app pays open invoices (FIXTURE_TESTED) | n/a | Through Kiorly Pay (SIMULATED) | 72-hour Kiorly Pay link (SIMULATED) | Local ledger (invoices, payments) | NOT_IMPLEMENTED | n/a | n/a | n/a | Yes, flag `dental.kiorly_pay` off |
 | Commissions (Kiorex) | n/a | n/a | Reversal on refund | n/a | Cash visits netted | n/a | n/a | Collection by saved method SIMULATED | Netting from payouts VERIFIED_IMPLEMENTED; split settlement BLOCKED_EXTERNAL (G23) | Inside the core |
 | Tax authority documents | UNSUPPORTED (ADR-011) | | | | | | | | | |
 
-The Kiorly staff app shows the Dental billing panel only. Passport (kiorex-account) has no payment code. Owners of patient tokens map through Passport in WS5.
+Evidence for the product rows: tracker WS5 log, and the cross-product run `xp-2026-12-03T22-14-40-076Z` (xp-21 to xp-25, 17/17, SIMULATED).
+
+The Kiorly staff app shows the Dental billing panel only. Passport (kiorex-account) has no payment code. Patient saved methods are owned by the Passport subject and need an active Passport grant (kiorex-platform `c8d4e576`).
 
 ## 2. Provider capability matrix (item 9)
 

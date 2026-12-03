@@ -13,9 +13,9 @@ On 3 December 2026 the audit found four separate payment stacks (G1), three copi
 | Shared contract | `@kiorex/pay-contract` 1.2.0. It holds 26 capability ports, the provider manifest schema, the canonical state machines, failure classes, ISO 4217 money, SDK utilities, the vendor wire formats (Paymob, Fawry, Stripe), the contract test kit, the webhook simulator, the synthetic provider `kxref` and the product client | VERIFIED_IMPLEMENTED (package); vendors FIXTURE_TESTED |
 | Orchestration core | `kiorex-platform/apps/api/src/pay` and `pay/orchestration`. It covers canonical attempts, the control plane, routing, failover rules, the webhook inbox, the append-only ledger, payouts and disputes, saved methods, the product API and product callbacks, all behind flags that default to off | FIXTURE_TESTED / SIMULATED |
 | Platform vendor wire code | Re-exports pay-contract `/psp-vendors` (one home, G2 closed on the platform side) | VERIFIED_IMPLEMENTED |
-| Clinic (and Nurse) | Its own `PaymentGateway` with a mock-shaped Paymob gateway, bridged to pay-contract 0.1.0. It is not yet a client of the product API | FIXTURE_TESTED; migration is WS5 |
-| Pharmacy, Lab | `PaymentProvider` re-exports pay-contract 0.2.0 vendor code. The subscription charge port fails closed (`LG-SUB-5`) | FIXTURE_TESTED; migration is WS5 |
-| Radiology, Dental | Local append-only ledgers only. No online payment (G5) | NOT_IMPLEMENTED; WS5 |
+| Clinic (and Nurse) | Since 4 Dec (WS5): a client of the product API through pay-contract 1.3.0 `./client` behind flag `clinic.kiorly_pay_gateway` (off). Own Paymob and Fawry wire code removed; the mock-only `paymob.gateway.ts` remains for mock mode. SaaS checkout, refunds (maker-checker), renewals by saved method and clinic pay links; confirmation only by signed callbacks | FIXTURE_TESTED; joint run on the real platform API SIMULATED |
+| Pharmacy, Lab | Since 4 Dec (WS5): thin product API clients (flags `pharmacy.kiorly_pay`, Lab's own, off). Vendor code and re-exports removed. Renewals charge a saved method (MIT) through the product API | FIXTURE_TESTED; joint runs SIMULATED |
+| Radiology, Dental | Since 4 Dec (WS5): online deposits, payments, instalments and refunds through the product API (flags `radiology.kiorly_pay`, `dental.kiorly_pay`, off); local ledgers stay as business records, written only from signed callbacks. Kiorex marketplace imaging payment waits for FD-R05 | SIMULATED (joint run on the real platform API) |
 | Tax authority documents | Excluded by founder decision ADR-011 (reaffirmed 3 Dec 2026). Kiorex issues bilingual receipts, commission invoices with configurable VAT, and accountant exports | UNSUPPORTED (G6, G20); G22 VERIFIED_IMPLEMENTED (private DB) |
 
 ```mermaid
@@ -60,7 +60,7 @@ flowchart TB
 ```
 
 Rules of the target, each already enforced in code where the label says so:
-- A product never calls a provider. Products use the product API (WS5 migration, open).
+- A product never calls a provider. All five products use the product API (WS5, 4 Dec, flags off). One exception remains in real mode: Clinic SaaS renewals keep the legacy card charge until a provider token charge is SANDBOX_VERIFIED (`KIORLY_PAY_TOKEN_CHARGE` off).
 - A capture, void, refund or inquiry always goes to the payment's original provider account. This is enforced by the orchestrator (FIXTURE_TESTED).
 - There is no failover after an unknown outcome (`failure-class.ts`, scenario F, FIXTURE_TESTED).
 - Enabling or disabling an approved provider is a control-plane change, with no product redeploy (scenario B, FIXTURE_TESTED). A new adapter is code and needs an orchestration-core deploy.
@@ -86,7 +86,7 @@ Rules of the target, each already enforced in code where the label says so:
 | Payment secrets | `pay/pay-secrets.ts` over `@kiorex/engines` `secretStore` | WS2, WS4 | FIXTURE_TESTED |
 | Metrics and alerts | `pay/pay-metrics.service.ts`; `platform/observability/payments` | WS2, WS4 | BUILT, not deployed |
 | Provider Adapter SDK, client SDK, test kit | `kiorex-pay-contract` (`ports.ts`, `manifest.ts`, `sdk/`, `testkit/`, `client/`, `reference/`) | WS1 | VERIFIED_IMPLEMENTED |
-| Payment Control Center (ops console) | `kiorex-platform/apps/ops` | WS6 | in progress |
+| Payment Control Center (ops console) | `kiorex-platform/apps/ops` `/pay-control` | WS6 | BUILT, every panel on a WS2 API (9fe5490b); FIXTURE_TESTED, not run against a real API and database |
 
 ## 4. Deployment (item 5)
 
@@ -183,4 +183,4 @@ flowchart TB
 - Every change is a new version: draft, submit, approval by a different super admin, effective date, diff, rollback as a new version, dry run with a routing simulation, and propagation monitoring. A version that no longer validates is never applied (last-known-good, audited).
 - Secrets are never in the document, only references (section 4).
 - Each invoice reads the configuration in force at its issue time (`inForce(at)`), so a later change never alters a reprint (WS3).
-- Legacy per-PSP settings (`psp-config.ts`: code, env, `*` row, market row) still drive the legacy deposit path until WS5 moves products onto the product API.
+- Legacy per-PSP settings (`psp-config.ts`: code, env, `*` row, market row) still drive the legacy deposit path. Marketplace deposits and orders can be orchestrated instead (`KX_PAY_MARKETPLACE_ORCHESTRATED`, off); the legacy path is retired only after the cutover in [`PAY_MIGRATION_STRATEGY.md`](PAY_MIGRATION_STRATEGY.md).

@@ -2,6 +2,8 @@
 
 Mandate section 42 item 31 and section 41. Part of the set indexed in [`README.md`](README.md). The migration is owned by WS5 (products) and WS2 (core). This document holds the rules and the order. Progress is recorded in [`PAY_PROGRAMME_TRACKER.md`](PAY_PROGRAMME_TRACKER.md).
 
+**State on 4 December 2026.** The code for steps S1 to S5 below is built in every product behind flags that default to off, and the joint runs against the real platform API passed with the synthetic provider (SIMULATED). No flag has been turned on for a real organisation, so no data has been cut over and S6 (removing legacy gateways) has not started. Carried references: Clinic `ClinicPayLink.kiorlyPayIntentId` (additive), Pharmacy `PayLink.route` and `gatewayLinkId`.
+
 ## 1. Inventory (what moves)
 
 | Product | From | To | Data to carry | Owner |

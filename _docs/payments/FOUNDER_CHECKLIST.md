@@ -2,7 +2,7 @@
 
 Mandate section 43. Part of the set indexed in [`README.md`](README.md). One consolidated list of what only the founder (with finance, counsel or a provider) can do.
 
-**Sources.** Facts are from official provider and regulator pages only, checked on 4 December 2026. Each fact carries a label:
+**Sources.** Facts are from official provider and regulator pages only, checked on 4 December 2026. Brought up to date on 4 December 2026 after all workstreams finished (D31-D34 added). Each fact carries a label:
 
 | Label | Meaning |
 |---|---|
@@ -119,6 +119,8 @@ Relevance: any model where Kiorex collects for providers or splits payments may 
 4. Decide the merchant model per country (who is merchant of record) and the operating models to launch. This feeds counsel and PCI (D17, D22).
 5. Approve RPO 15 minutes and RTO 4 hours, and name the alert owners (D26).
 6. Verify the Huawei Cloud Egypt region, the DEW/CSMS/KMS availability, the CSMS endpoint host, and the IAM action and event names (D24).
+7. Decide FD-R05: whether imaging is paid through the Kiorex marketplace (Radiology model B). Until then only the radiology centre's own payments (model A) exist (D31).
+8. Decide whether Kiorly finance staff (`kiorly_finance`) get read access to the Payment Control Center in the Kiorly edition (D32).
 
 ### B. Needs provider support
 1. Paymob and FawryPay: dispute notice formats and chargeback liability (D10); settlement file layouts (D11).
@@ -126,6 +128,7 @@ Relevance: any model where Kiorex collects for providers or splits payments may 
 3. A token API for saved-card and recurring charges (D18). Terminal documentation and a device, if POS is wanted (D19). BNPL access (D20).
 4. Kashier: which capabilities the account manager must enable; marketplace payout models.
 5. Provider Attestations of Compliance (D23).
+6. Paymob: written confirmation that Quick Payments (Apple Pay, Google Pay) integration ids are sent in the intention like other ids, and the native mobile SDK documentation (D14, D34).
 
 ### C. Needs company registration
 1. Production merchant accounts. For Paymob, follow the nine steps in 2.1. For Kashier, the commercial register and tax card. Doctors as licensed professionals may apply without them, which applies to clinics, not to Kiorex.
@@ -143,6 +146,7 @@ Relevance: any model where Kiorex collects for providers or splits payments may 
 2. Commission defaults, modes and dunning (D28). Treatment of sponsored and corporate parts (D12).
 3. The provider's own production certification: Paymob's Technical Approval, and Kashier's live smoke payment and refund per method.
 4. Pay control plane: the LIVE provider account and the capability layers through `productionApproved`, approved by maker-checker. Then the `INTEGRATION_MODES` real-mode approval by two people (D07).
-5. Smoke test: one small real payment and its refund on an internal merchant, reconciled. Then a canary routing rule. Then the market flag.
+5. Per organisation, through the control plane with a second approver: its merchant, the Kiorly SaaS merchant, the product key, the product callback URL and its secret reference (D33). No product flag goes on for an organisation before this.
+6. Smoke test: one small real payment and its refund on an internal merchant, reconciled. Then a canary routing rule. Then the market flag, then the product flag for one canary organisation.
 
 Full engineering steps are in [`PAY_SANDBOX_AND_ACTIVATION.md`](PAY_SANDBOX_AND_ACTIVATION.md) section 4. The dependency details are in [`PAY_EXTERNAL_DEPENDENCIES.md`](PAY_EXTERNAL_DEPENDENCIES.md).

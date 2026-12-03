@@ -360,7 +360,7 @@ Commission reconciliation runs alongside and checks that collected, deducted and
 
 ## 8. Subscription payment sequence (item 20)
 
-E33 owns the subscription logic (trial, renewal, proration, dunning). Kiorly Pay owns only the charge. The real charge is SIMULATED today (G4, LG-SUB-5) and is moved onto saved methods by WS5.
+E33 owns the subscription logic (trial, renewal, proration, dunning). Kiorly Pay owns only the charge. The charge goes through saved methods on the product API in the Clinic, Pharmacy and Lab (WS5, 4 Dec). It is SIMULATED only: no provider token API is verified (G4, D18), so real-mode renewals keep the legacy path with `KIORLY_PAY_TOKEN_CHARGE` off.
 
 ```mermaid
 sequenceDiagram
