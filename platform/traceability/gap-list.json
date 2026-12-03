@@ -4,7 +4,7 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "18fd4043",
+    "sha": "235ab25a",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
@@ -33,35 +33,15 @@
     "ref": "origin/main",
     "localHead": "ef397341"
    },
-   "kiorex-erx-core": {
-    "sha": "5a36f7db",
-    "ref": "origin/main",
-    "localHead": "5a36f7db"
-   },
-   "kiorex-patient-identity": {
-    "sha": "104865c8",
-    "ref": "origin/main",
-    "localHead": "957a246a"
-   },
-   "kiorex-pay-contract": {
-    "sha": "243b3d1b",
-    "ref": "origin/main",
-    "localHead": "578d8fba"
-   },
-   "kiorly-staff-app": {
-    "sha": "a8e0b649",
-    "ref": "origin/main",
-    "localHead": "a8e0b649"
-   },
    "kiorex-contracts": {
     "sha": "c90fa2c8",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "84efbaa5",
-    "ref": "origin/main",
-    "localHead": "1fac9ad4"
+    "sha": "b81a7eeb",
+    "ref": "HEAD",
+    "localHead": "b81a7eeb"
    }
   },
   "labels": [
@@ -348,7 +328,7 @@
     "xp-05 patient-view FINDING turns into a passing read-through"
    ],
    "effort": "M",
-   "progress": "CLOSED 3 Dec 2026: kiorex-platform d8a52363 (HTTP adapter behind KX_IMAGING_HTTP_ENABLED, off; ops facility links), af18fd8c (pseudonym keyed by the partner registration, as the Passport redeem: close-e2e defect), 2042f832 + af18fd8c (licence evidence: super admin with issuer, author cannot confirm; contracts 1.39.0 centre licence fields, cleared when absent; close-e2e G-XP-06); kiorex-account 37bf269 (service identity, gty); contracts 1.35.0/1.36.0/1.39.0; Radiology 8294d10, 4668884, a1ba3e6. xp-05 F5 unbridged 13/13 at platform 9dd6dc9c (workspace 5e2d135).",
+   "progress": "CLOSED 3 Dec 2026 and proven in the xp harness without a bridge (run xp-2026-12-03T16-29-01-589Z, xp-05 13/13): kiorex-platform d8a52363 (HTTP adapter behind KX_IMAGING_HTTP_ENABLED, off; ops facility links), af18fd8c (pseudonym keyed by the partner registration, as the Passport redeem: close-e2e defect), 2042f832 + af18fd8c (licence evidence: super admin with issuer, author cannot confirm; contracts 1.39.0 centre licence fields, cleared when absent; close-e2e G-XP-06); kiorex-account 37bf269 (service identity, gty); contracts 1.35.0/1.36.0/1.39.0; Radiology 8294d10, 4668884, a1ba3e6. xp-05 F5 unbridged 13/13 at platform 9dd6dc9c (workspace 5e2d135).",
    "evidence": "xp-run-results.json xp-05; kiorex-platform imaging.module.ts MockImagingAdapter",
    "decision": "Founder, 3 Dec 2026: 2a-A Radiology publishes a signed booking API for Kiorex; 2b-A Kiorex calls it with a Passport client-credentials service identity; 2c-A facility-to-partner mapping is set in the ops console. Implementation: close-rad-dental (Radiology API), close-platform (contract, Passport identity, Kiorex HTTP adapter behind a flag, default off). Acceptance unchanged: xp-05 without HARNESS_BRIDGED."
   },
@@ -382,7 +362,8 @@
    ],
    "effort": "S",
    "evidence": "xp-run-results.json config; Clinic identity-events.service.ts",
-   "decision": "Founder, 3 Dec 2026 (4A): the identity events outbox is ON by default in every environment. Implementation: close-clinic. Acceptance: xp-01/xp-07 pass with no PATIENT_IDENTITY_EVENTS_OUTBOX override in the harness."
+   "decision": "Founder, 3 Dec 2026 (4A): the identity events outbox is ON by default in every environment. Implementation: close-clinic. Acceptance: xp-01/xp-07 pass with no PATIENT_IDENTITY_EVENTS_OUTBOX override in the harness.",
+   "progress": "RESOLVED (Clinic, default ON everywhere); the harness no longer overrides PATIENT_IDENTITY_EVENTS_OUTBOX; xp-01 passes in run xp-2026-12-03T16-29-01-589Z."
   },
   {
    "id": "G-XP-04",
@@ -396,7 +377,8 @@
    ],
    "effort": "S",
    "evidence": "xp-01 uses a CLINIC_ADMIN; Clinic nav-tab-module-roles.ts",
-   "decision": "Founder, 3 Dec 2026 (5A): RECEPTIONIST manages QR self-registration by default. Implementation: close-clinic. Acceptance: xp-01 registration inbox passes as a RECEPTIONIST; role matrix test updated."
+   "decision": "Founder, 3 Dec 2026 (5A): RECEPTIONIST manages QR self-registration by default. Implementation: close-clinic. Acceptance: xp-01 registration inbox passes as a RECEPTIONIST; role matrix test updated.",
+   "progress": "RESOLVED (Clinic 32727ced): xp-01 runs entirely as the seeded RECEPTIONIST, including the Health Passport registration, in run xp-2026-12-03T16-29-01-589Z."
   },
   {
    "id": "G-XP-05",
@@ -412,7 +394,22 @@
    ],
    "effort": "M",
    "evidence": "xp-04b-lab-correction-direct (workspace 5c267e5): Clinic LabResultValue count 0 on the direct path; close-lab 3 Dec 2026",
-   "decision": "Founder, 3 Dec 2026: YES, with an ADR-080 amendment: a direct Clinic lab order released under KIORLY_CLINIC_IMPORT also delivers structured result values to the ordering Clinic. Implementation: close-lab (fan-out), close-clinic (intake). Acceptance: xp-04b asserts the corrected value (92, not 85) at the Clinic."
+   "decision": "Founder, 3 Dec 2026: YES, with an ADR-080 amendment: a direct Clinic lab order released under KIORLY_CLINIC_IMPORT also delivers structured result values to the ordering Clinic. Implementation: close-lab (fan-out), close-clinic (intake). Acceptance: xp-04b asserts the corrected value (92, not 85) at the Clinic.",
+   "progress": "RESOLVED (Lab 7ae7fb8, ADR-080 amendment 1): xp-04b asserts the corrected value 92 current and 85 withdrawn at the Clinic, run xp-2026-12-03T16-29-01-589Z."
+  },
+  {
+   "id": "G-XP-06",
+   "priority": "P1",
+   "title": "An HTTP-linked imaging centre could not be listed at Kiorex: the partner contract carried no licence evidence and no ops route recorded it",
+   "owner": "close-platform, close-rad-dental",
+   "prerequisites": [],
+   "risk": "No real centre listable through the partner API",
+   "acceptance": [
+    "licence evidence reaches Kiorex from the centre or an audited ops route; xp-05 without a licence fixture"
+   ],
+   "effort": "S",
+   "evidence": "xp-05 (workspace 2b47d84)",
+   "progress": "RESOLVED: Radiology a1ba3e6 (contracts 1.39.0 licence on the partner Facility), platform 2042f832/af18fd8c (super-admin licence-evidence route, author cannot confirm); xp-05 passes without a fixture in run xp-2026-12-03T16-29-01-589Z."
   }
  ]
 }

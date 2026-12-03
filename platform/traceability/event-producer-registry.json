@@ -4,7 +4,7 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "18fd4043",
+    "sha": "235ab25a",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
@@ -33,35 +33,15 @@
     "ref": "origin/main",
     "localHead": "ef397341"
    },
-   "kiorex-erx-core": {
-    "sha": "5a36f7db",
-    "ref": "origin/main",
-    "localHead": "5a36f7db"
-   },
-   "kiorex-patient-identity": {
-    "sha": "104865c8",
-    "ref": "origin/main",
-    "localHead": "957a246a"
-   },
-   "kiorex-pay-contract": {
-    "sha": "243b3d1b",
-    "ref": "origin/main",
-    "localHead": "578d8fba"
-   },
-   "kiorly-staff-app": {
-    "sha": "a8e0b649",
-    "ref": "origin/main",
-    "localHead": "a8e0b649"
-   },
    "kiorex-contracts": {
     "sha": "c90fa2c8",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "84efbaa5",
-    "ref": "origin/main",
-    "localHead": "1fac9ad4"
+    "sha": "b81a7eeb",
+    "ref": "HEAD",
+    "localHead": "b81a7eeb"
    }
   },
   "labels": [
@@ -251,13 +231,10 @@
    ],
    "otherReposMentioningEmission": [
     "kiorex-account",
-    "kiorex-erx-core",
-    "kiorex-patient-identity",
     "kiorex-platform",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
-    "kiorly-staff-app",
     "workspace-engines"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
@@ -306,13 +283,10 @@
    ],
    "otherReposMentioningEmission": [
     "kiorex-account",
-    "kiorex-erx-core",
-    "kiorex-patient-identity",
     "kiorex-platform",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
-    "kiorly-staff-app",
     "workspace-engines"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
@@ -339,12 +313,10 @@
    ],
    "otherReposMentioningEmission": [
     "kiorex-account",
-    "kiorex-erx-core",
     "kiorex-platform",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
-    "kiorly-staff-app",
     "workspace-engines"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",

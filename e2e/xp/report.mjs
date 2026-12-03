@@ -22,7 +22,8 @@ for (const f of v.testResults) {
     c[status]++;
     tests.push({ file: k, title: a.title, status, durationMs: Math.round(a.duration ?? 0), flows: flowsOf(k, a.title), qualifier: qualifier(a.title), failure: status === "failed" ? String(a.failureMessages?.[0] ?? "").split("\n")[0].slice(0, 300) : undefined });
   }
-  if (f.status === "failed" && !f.assertionResults.length) { c.failed++; tests.push({ file: k, title: `(file failed to run) ${String(f.message ?? "").split("\n")[0].slice(0, 200)}`, status: "failed", flows: flowsOf(k, ""), qualifier: null }); }
+  // a failed file with no failed test: the file did not run, or a beforeAll/afterAll hook failed (vitest then reports its tests as skipped). Counted as ONE failure, never hidden among the skips.
+  if (f.status === "failed" && !f.assertionResults.some((a) => a.status === "failed")) { c.failed++; tests.push({ file: k, title: `(${f.assertionResults.length ? "suite setup failed" : "file failed to run"}) ${String(f.message ?? "").split("\n")[0].slice(0, 200)}`, status: "failed", flows: flowsOf(k, ""), qualifier: null, failure: String(f.message ?? "").split("\n")[0].slice(0, 300) }); }
   files.push(c);
 }
 const sh = (c) => { try { return execSync(c, { cwd: WS, encoding: "utf8" }).trim(); } catch { return null; } };

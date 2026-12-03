@@ -4,7 +4,7 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "18fd4043",
+    "sha": "235ab25a",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
@@ -33,35 +33,15 @@
     "ref": "origin/main",
     "localHead": "ef397341"
    },
-   "kiorex-erx-core": {
-    "sha": "5a36f7db",
-    "ref": "origin/main",
-    "localHead": "5a36f7db"
-   },
-   "kiorex-patient-identity": {
-    "sha": "104865c8",
-    "ref": "origin/main",
-    "localHead": "957a246a"
-   },
-   "kiorex-pay-contract": {
-    "sha": "243b3d1b",
-    "ref": "origin/main",
-    "localHead": "578d8fba"
-   },
-   "kiorly-staff-app": {
-    "sha": "a8e0b649",
-    "ref": "origin/main",
-    "localHead": "a8e0b649"
-   },
    "kiorex-contracts": {
     "sha": "c90fa2c8",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "84efbaa5",
-    "ref": "origin/main",
-    "localHead": "1fac9ad4"
+    "sha": "b81a7eeb",
+    "ref": "HEAD",
+    "localHead": "b81a7eeb"
    }
   },
   "labels": [
@@ -2325,7 +2305,7 @@
  },
  "cycleNote": "Business workflows interact bidirectionally, so reference-design engine cycles are expected and are NOT package cycles. The gate that matters (and that the fitness check enforces) is zero PACKAGE and MODULE cycles.",
  "packageGraph": {
-  "packages": 43,
+  "packages": 38,
   "runtimeEdges": [
    {
     "from": "api",
@@ -2526,11 +2506,6 @@
     "from": "@kiorex/dev-idp",
     "to": "@kiorex/otp-sender",
     "repo": "kiorex-account"
-   },
-   {
-    "from": "@kiorly/app",
-    "to": "@kiorly/field-visit",
-    "repo": "kiorly-staff-app"
    }
   ],
   "devEdges": [
@@ -2569,8 +2544,8 @@
    "kiorly-radiology->@kiorex/patient-identity"
   ],
   "engineModuleGraph": {
-   "modules": 54,
-   "edges": 136
+   "modules": 55,
+   "edges": 138
   },
   "radiologyFamilyEdges": [
    [

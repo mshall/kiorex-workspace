@@ -4,64 +4,44 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "b29e964c",
+    "sha": "235ab25a",
     "ref": "origin/main",
-    "localHead": "aa197ff5"
+    "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "3af9dc9b",
+    "sha": "995324c3",
     "ref": "origin/main",
-    "localHead": "d8a52363"
+    "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "cdfcdfc5",
+    "sha": "c7c17df6",
     "ref": "origin/main",
-    "localHead": "b25a7e66"
+    "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "197560b1",
+    "sha": "13823ed8",
     "ref": "origin/main",
-    "localHead": "197560b1"
+    "localHead": "13823ed8"
    },
    "kiorly-radiology": {
-    "sha": "a1ba3e63",
+    "sha": "a407f75b",
     "ref": "origin/main",
-    "localHead": "3985cd49"
+    "localHead": "a10c6169"
    },
    "kiorex-account": {
-    "sha": "37bf2696",
+    "sha": "ef397341",
     "ref": "origin/main",
-    "localHead": "37bf2696"
-   },
-   "kiorex-erx-core": {
-    "sha": "5a36f7db",
-    "ref": "origin/main",
-    "localHead": "5a36f7db"
-   },
-   "kiorex-patient-identity": {
-    "sha": "104865c8",
-    "ref": "origin/main",
-    "localHead": "957a246a"
-   },
-   "kiorex-pay-contract": {
-    "sha": "243b3d1b",
-    "ref": "origin/main",
-    "localHead": "578d8fba"
-   },
-   "kiorly-staff-app": {
-    "sha": "42f6d6bd",
-    "ref": "origin/main",
-    "localHead": "3920036b"
+    "localHead": "ef397341"
    },
    "kiorex-contracts": {
-    "sha": "3e3b9fcc",
+    "sha": "c90fa2c8",
     "ref": "origin/main",
-    "localHead": "3e3b9fcc"
+    "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "c0e7e1e9",
-    "ref": "origin/main",
-    "localHead": "c0e7e1e9"
+    "sha": "b81a7eeb",
+    "ref": "HEAD",
+    "localHead": "b81a7eeb"
    }
   },
   "labels": [
@@ -84,7 +64,7 @@
  "packageVerifiers": [],
  "products": {
   "kiorly-clinic": {
-   "commit": "b29e964c",
+   "commit": "235ab25a",
    "routes": 1021,
    "crossProduct": 77,
    "verified": 76,
@@ -1608,11 +1588,11 @@
    ]
   },
   "kiorex-platform": {
-   "commit": "3af9dc9b",
-   "routes": 832,
-   "crossProduct": 25,
+   "commit": "995324c3",
+   "routes": 858,
+   "crossProduct": 26,
    "verified": 25,
-   "missing": 0,
+   "missing": 1,
    "handshakes": 0,
    "rows": [
     {
@@ -1996,6 +1976,20 @@
      "status": "VERIFIED"
     },
     {
+     "method": "GET",
+     "path": "/public/seo-settings/:surface",
+     "source": "apps/api/src/seo-settings/seo-settings.controller.ts:20",
+     "handler": "SeoSettingsPublicController.read",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": false,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "NO_SIGNATURE_VERIFICATION_FOUND"
+    },
+    {
      "method": "POST",
      "path": "/webhooks/kiorly",
      "source": "apps/api/src/webhooks/webhooks.controller.ts:20",
@@ -2094,8 +2088,8 @@
    ]
   },
   "kiorly-pharmacy": {
-   "commit": "cdfcdfc5",
-   "routes": 421,
+   "commit": "c7c17df6",
+   "routes": 427,
    "crossProduct": 5,
    "verified": 4,
    "missing": 0,
@@ -2371,10 +2365,10 @@
    ]
   },
   "kiorly-lab": {
-   "commit": "197560b1",
-   "routes": 661,
-   "crossProduct": 23,
-   "verified": 22,
+   "commit": "13823ed8",
+   "routes": 672,
+   "crossProduct": 24,
+   "verified": 23,
    "missing": 0,
    "handshakes": 1,
    "rows": [
@@ -2455,7 +2449,7 @@
     {
      "method": "POST",
      "path": "/integration/v1/lab-order-events",
-     "source": "apps/api/src/integration/electronic-orders-intake.controller.ts:18",
+     "source": "apps/api/src/integration/electronic-orders-intake.controller.ts:19",
      "handler": "ElectronicOrdersIntakeController.intake",
      "guards": [],
      "userSession": false,
@@ -2472,8 +2466,25 @@
     {
      "method": "POST",
      "path": "/integration/v1/critical-acknowledgements",
-     "source": "apps/api/src/integration/electronic-orders-intake.controller.ts:33",
+     "source": "apps/api/src/integration/electronic-orders-intake.controller.ts:34",
      "handler": "CriticalAcknowledgementIntakeController.intake",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/result-delivery-events",
+     "source": "apps/api/src/integration/electronic-orders-intake.controller.ts:47",
+     "handler": "ResultDeliveryIntakeController.intake",
      "guards": [],
      "userSession": false,
      "crossProduct": true,
@@ -2785,8 +2796,8 @@
    ]
   },
   "kiorly-radiology": {
-   "commit": "a1ba3e63",
-   "routes": 161,
+   "commit": "a407f75b",
+   "routes": 162,
    "crossProduct": 11,
    "verified": 11,
    "missing": 0,
@@ -2795,7 +2806,7 @@
     {
      "method": "POST",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:149",
+     "source": "apps/api/src/http.ts:150",
      "handler": " ({ p, body }) => app.deliverInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -2809,7 +2820,7 @@
     {
      "method": "GET",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:150",
+     "source": "apps/api/src/http.ts:151",
      "handler": " ({ p, query }) => app.listInbound(p, query.get(\"state\") ?? undefined)",
      "guards": [],
      "userSession": true,
@@ -2823,7 +2834,7 @@
     {
      "method": "POST",
      "path": "/v1/inbound/events/replay",
-     "source": "apps/api/src/http.ts:151",
+     "source": "apps/api/src/http.ts:152",
      "handler": " ({ p, body }) => app.replayInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -2837,7 +2848,7 @@
     {
      "method": "POST",
      "path": "/api/v1/webhooks/kiorex/communications",
-     "source": "apps/api/src/http.ts:216",
+     "source": "apps/api/src/http.ts:217",
      "handler": " ({ raw, headers }) => app.receiveCommsStatus(raw, headers), false",
      "guards": [],
      "userSession": false,
@@ -2854,7 +2865,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities",
-     "source": "apps/api/src/http.ts:226",
+     "source": "apps/api/src/http.ts:227",
      "handler": " partner(({ auth }) => app.partnerListFacilities(auth)), false",
      "guards": [],
      "userSession": false,
@@ -2873,7 +2884,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/services",
-     "source": "apps/api/src/http.ts:227",
+     "source": "apps/api/src/http.ts:228",
      "handler": " partner(({ auth, params }) => app.partnerListServices(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -2892,7 +2903,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/slots",
-     "source": "apps/api/src/http.ts:228",
+     "source": "apps/api/src/http.ts:229",
      "handler": " partner(({ auth, params, query }) => app.partnerListSlots(auth, params[0]!, { s",
      "guards": [],
      "userSession": false,
@@ -2911,7 +2922,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings",
-     "source": "apps/api/src/http.ts:229",
+     "source": "apps/api/src/http.ts:230",
      "handler": " partner(({ auth, body }) => app.partnerBook(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -2930,7 +2941,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/bookings/:id",
-     "source": "apps/api/src/http.ts:230",
+     "source": "apps/api/src/http.ts:231",
      "handler": " partner(({ auth, params }) => app.partnerBookingStatus(auth, params[0]!)), fals",
      "guards": [],
      "userSession": false,
@@ -2949,7 +2960,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings/:id/cancel",
-     "source": "apps/api/src/http.ts:231",
+     "source": "apps/api/src/http.ts:232",
      "handler": " partner(({ auth, params }) => app.partnerCancel(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -2968,7 +2979,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/inbound/events",
-     "source": "apps/api/src/http.ts:232",
+     "source": "apps/api/src/http.ts:233",
      "handler": " partner(({ auth, body }) => app.partnerRelayEvent(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -2987,7 +2998,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports",
-     "source": "apps/api/src/http.ts:233",
+     "source": "apps/api/src/http.ts:234",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReports(auth, params[0]!",
      "guards": [],
      "userSession": false,
@@ -3006,7 +3017,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports/:id",
-     "source": "apps/api/src/http.ts:234",
+     "source": "apps/api/src/http.ts:235",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReport(auth, params[0]!,",
      "guards": [],
      "userSession": false,

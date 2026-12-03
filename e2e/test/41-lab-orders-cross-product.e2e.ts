@@ -139,7 +139,7 @@ describe.skipIf(!ON)('o. Clinic doctor orders -> Kiorex -> Lab verifies -> resul
     await waitFor('Kiorex lab order 2', async () => (await sql('kiorex_platform', `select id from "LabOrder" where "labOrderId" = $1`, [o.id]))[0] ?? false, 40_000, 500);
     const row = (await sql('kiorex_platform', `select id from "LabOrder" where "labOrderId" = $1`, [o.id]))[0];
     const slot = (await walkInSlot());
-    const b = await kiorex(p1, 'POST', '/lab/bookings', { labId, testCodes: [code2], collectionType: 'WALK_IN', slot: { startsAt: new Date(new Date(slot.startsAt).getTime() + 3600_000).toISOString(), endsAt: new Date(new Date(slot.endsAt).getTime() + 3600_000).toISOString() }, labOrderId: row.id });
+    const b = await kiorex(p1, 'POST', '/lab/bookings', { labId, testCodes: [code2], collectionType: 'WALK_IN', slot /* a slot the lab lists as free now (B2's slot is booked and no longer listed); 'B2 + 1 hour' could be taken by another suite's booking */, labOrderId: row.id });
     expect(b.status, JSON.stringify(b.body)).toBe(201);
     await payFake(b.body.payment.paymentId); await waitBooking(b.body.id, 'SUBMITTED');
     const eo = (await sql('kiorly_lab', `select "linkedLabOrderId" id from "ElectronicLabOrder" where "labOrderId" = $1`, [o.id]))[0];

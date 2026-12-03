@@ -88,18 +88,14 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 
 | Repo | Commit | Local checkout was |
 |---|---|---|
-| kiorly-clinic | `18fd4043` | `2ae35430` |
+| kiorly-clinic | `235ab25a` | `2ae35430` |
 | kiorex-platform | `995324c3` | `6ac88516` |
 | kiorly-pharmacy | `c7c17df6` | `5b5d8449` |
 | kiorly-lab | `13823ed8` | `13823ed8` |
 | kiorly-radiology | `a407f75b` | `a10c6169` |
 | kiorex-account | `ef397341` | `ef397341` |
-| kiorex-erx-core | `5a36f7db` | `5a36f7db` |
-| kiorex-patient-identity | `104865c8` | `957a246a` |
-| kiorex-pay-contract | `243b3d1b` | `578d8fba` |
-| kiorly-staff-app | `a8e0b649` | `a8e0b649` |
 | kiorex-contracts | `c90fa2c8` | `c90fa2c8` |
-| workspace-root | `84efbaa5` | `1fac9ad4` |
+| workspace-root | `b81a7eeb` | `b81a7eeb` |
 
 ### What is in the registries
 
@@ -175,11 +171,11 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E49 | Reporting and Analytics | B | ? | B | B | ? | ? | B | ? | none |
 | E50 | Observability | B | ? | B | B | ? | ? | B | ? | slo, request-stats |
 
-Pinned shared packages (`@kiorex/engines` source is 0.10.1): kiorly-clinic 0.10.1, kiorex-platform 0.9.1, kiorly-pharmacy 0.10.0, kiorly-lab 0.9.1, kiorly-radiology 0.10.0. Contracts pins: kiorly-clinic 1.44.0, kiorex-platform 1.45.0, kiorly-pharmacy 1.43.0, kiorly-lab 1.45.0, kiorly-radiology 1.44.0 (index on disk is 1.45.0). 202 of 400 engine-product cells are BUILT.
+Pinned shared packages (`@kiorex/engines` source is 0.11.1): kiorly-clinic 0.10.1, kiorex-platform 0.9.1, kiorly-pharmacy 0.10.0, kiorly-lab 0.9.1, kiorly-radiology 0.10.0. Contracts pins: kiorly-clinic 1.44.0, kiorex-platform 1.45.0, kiorly-pharmacy 1.43.0, kiorly-lab 1.45.0, kiorly-radiology 1.44.0 (index on disk is 1.45.0). 202 of 400 engine-product cells are BUILT.
 
 ### Dependencies and cycles
 
-Reference design: 219 declared engine edges; observed from shared-module imports: 17. **Package cycles: 0 runtime, 0 including dev. Module import cycles inside `@kiorex/engines`: 0. Radiology-family package cycles: 0.** 43 workspace packages were read. Business-level cycles in the reference design (4 component(s)) are expected because workflows run both ways; they are not package cycles. Three observed shared-module edges are not in the reference design (E09 to E45, E10 to E45, E28 to E45, all through the shared webhook and transport helpers); the `providers.ts` aggregator edges are listed as aggregator imports.
+Reference design: 219 declared engine edges; observed from shared-module imports: 17. **Package cycles: 0 runtime, 0 including dev. Module import cycles inside `@kiorex/engines`: 0. Radiology-family package cycles: 0.** 38 workspace packages were read. Business-level cycles in the reference design (4 component(s)) are expected because workflows run both ways; they are not package cycles. Three observed shared-module edges are not in the reference design (E09 to E45, E10 to E45, E28 to E45, all through the shared webhook and transport helpers); the `providers.ts` aggregator edges are listed as aggregator imports.
 
 ### Events: registered vs real
 
@@ -848,6 +844,7 @@ Dimensions are independent and never averaged. `tests` uses the Phase 0 evidence
 | G-XP-03 | P2 | Clinic identity and registration events leave the Clinic only with PATIENT_IDENTITY_EVENTS_OUTBOX=on (default off) | Founder decision, close-clinic | ADR-102 consumer set | With the default, Kiorex never hears registration outcomes; the xp harness runs with the switch on and says so | decision recorded: default stays off or on per environment (recorded 3 Dec 2026: on everywhere); harness runs without the override | S |
 | G-XP-04 | P2 | RECEPTIONIST cannot manage QR self-registration without a nav-tab grant (not in PATIENT_MUTATE_ROLES) | Founder decision, close-clinic | none | The front desk may be unable to run the registration inbox it is designed for | decision recorded; role matrix test updated either way | S |
 | G-XP-05 | P2 | Founder decision: should a DIRECT Clinic lab order (Lab -> Clinic, LAB_CLINIC_EVENTS=on, consent KIORLY_CLINIC_IMPORT) also receive structured result values? | Founder decision, close-lab, close-clinic | ADR-080 amendment if yes (today LabStructuredResultsShared goes only to a consenting Kiorex vault) | On the direct path the ordering doctor gets the signed report link and version (correction and supersede proven) but no trended values; on the relay path values arrive | decision recorded; if yes: ADR-080 amended, Lab fan-out of LabStructuredResultsShared under KIORLY_CLINIC_IMPORT, xp-04b asserts the corrected value at the Clinic | M |
+| G-XP-06 | P1 | An HTTP-linked imaging centre could not be listed at Kiorex: the partner contract carried no licence evidence and no ops route recorded it | close-platform, close-rad-dental | none | No real centre listable through the partner API | licence evidence reaches Kiorex from the centre or an audited ops route; xp-05 without a licence fixture | S |
 
 ### Cross-product inbound routes: signature verification
 
@@ -856,9 +853,9 @@ Every route one product exposes to another is listed in `inbound-route-registry.
 | Product | Cross-product routes | Signature verified | GET handshakes (no payload) | Without verification |
 |---|---|---|---|---|
 | kiorly-clinic | 77 | 76 | 1 | 0 |
-| kiorex-platform | 25 | 25 | 0 | 0 |
+| kiorex-platform | 26 | 25 | 0 | 1 |
 | kiorly-pharmacy | 5 | 4 | 1 | 0 |
-| kiorly-lab | 23 | 22 | 1 | 0 |
+| kiorly-lab | 24 | 23 | 1 | 0 |
 | kiorly-radiology | 11 | 11 | 0 | 0 |
 
 Check rule R11 fails when a cross-product route has no verification on its call path, unless the route is in the `inboundWithoutSignature` ratchet with an ADR (empty today).

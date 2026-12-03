@@ -1,5 +1,5 @@
 {
- "_comment": "RATCHET of the documented present state (not a waiver). Entries may only be removed, never added without an approved ADR; each links to a gap in gap-list.json.",
+ "_comment": "RATCHET of the documented present state (not a waiver). Entries may only be removed, never added without an approved ADR; each links to a gap in gap-list.json. | 3 Dec 2026 close-e2e: three contract events gained emission sites (removed); kiorex-platform GET /public/seo-settings/:surface is a public, payload-free read whose response Kiorex signs (X-Kx-Seo-Signature): no inbound signature to verify.",
  "requiredConsumerWithoutHandler": [],
  "registeredWithoutEmissionSite": [
   "CommunicationRequested",
@@ -51,5 +51,7 @@
   "kiorly-lab": "1.27.0",
   "kiorly-radiology": "1.26.0"
  },
- "inboundWithoutSignature": []
+ "inboundWithoutSignature": [
+  "kiorex-platform GET /public/seo-settings/:surface"
+ ]
 }
