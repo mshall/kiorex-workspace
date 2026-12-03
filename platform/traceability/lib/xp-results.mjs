@@ -10,6 +10,9 @@ export const FLOWS = ["F1-registration", "F2-appointment-booking", "F3-erx", "F4
 export const FILE_FLOWS = {
   "xp-00-bootstrap": ["BOOTSTRAP"], "xp-01-registration": ["F1-registration"], "xp-03-erx": ["F3-erx"], "xp-04-lab-correction": ["F4-lab"], "xp-04b-lab-correction-direct": ["F4-lab"], "xp-05-radiology": ["F5-radiology"],
   "xp-06-payment": ["F6-payment"], "xp-07-failure-injection": ["F2-appointment-booking"], "xp-08-comms": ["COMMS-ADR-101"], "xp-09-supplier-links": ["PROCUREMENT"], "xp-10-lab-device-gateway": ["F4-lab"], "xp-11-radiology-pacs": ["F5-radiology"], "xp-99-invariants": ["F6-payment"],
+  // Kiorly Pay programme, final proof (mandate sections 36-37): every product on the real platform product payment API; the marketplace suite also proves F6 (deposit, accounting kept)
+  "xp-20-pay-setup": ["KIORLY-PAY"], "xp-21-pay-clinic": ["KIORLY-PAY"], "xp-22-pay-pharmacy": ["KIORLY-PAY"], "xp-23-pay-lab": ["KIORLY-PAY"], "xp-24-pay-radiology-dental": ["KIORLY-PAY"],
+  "xp-25-pay-marketplace": ["KIORLY-PAY", "F6-payment"], "xp-26-pay-outage": ["KIORLY-PAY"], "xp-27-pay-drain": ["KIORLY-PAY"], "xp-28-pay-ledger": ["KIORLY-PAY", "F6-payment"],
   "01-passport": ["F1-registration"], "03-booking-golden": ["F2-appointment-booking"], "07-cancellation-refund": ["F2-appointment-booking", "F6-payment"], "40-edge-money": ["F6-payment"],
   "41-lab-orders-cross-product": ["F4-lab"], "58-erx-relay": ["F3-erx"], "11-nurse-lab": ["F4-lab"], "30-security": ["SECURITY"],
 };
