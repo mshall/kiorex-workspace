@@ -101,6 +101,13 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 - 4 Dec, step 5, after WS2 served links and saved methods (kiorex-platform 518c0ed3): kiorex-contracts `main` 32d2e0b (1.52.0, 588 tests) adds payment links, saved-method list/charge/revoke, `Customer` {kiorexPatientRef}|{orgRef}, the new error codes and the one-counter-per-payment event sequence; kiorex-pay-contract `main` e20932a, tag `v1.3.0` (136 tests) adds the matching client calls. Also fixed: `api:check` ignored type-only exports; the baseline now tracks 481 exports.
 - Open for WS1: move a second provider's wire format into `/psp-vendors` when WS2 picks one with official docs; a workspace-level CI job running `compat-check.mjs --workspace` (needs all siblings checked out in one job).
 ### WS2
+- 4 Dec, final-report gaps (kiorex-platform main `3cb53efe`, [skip ci]):
+  - Threat 6 (T-I3) is BUILT and enforced in CI. Provider-bound port and wire allow-lists cover every adapter (`provider-bound.ts`). The CI test plants clinical text in every input, includes a control case that catches a leaky adapter, and checks that every adapter has a fixture.
+  - Merchant choice replaces the bare 422 MERCHANT_AMBIGUOUS:
+    - `methods` returns `merchants`, `merchant` with `selectedBy`, and `choiceRequired`;
+    - create and links answer 422 with `merchants`;
+    - the control plane gains `merchantSelection` rules and `Merchant.isDefault` and `displayName`.
+  - Tests: unit 2380 passed; new suites `provider-bound` (5), `merchant-selection` (5) and `pay-threat6-merchant-choice` (4); pay, openapi, roles and flag-off integration suites 25/25 (178 passed, 1 skipped).
 - 4 Dec, later (kiorex-platform main, [skip ci]):
   - `c4f93d02`: WS5 joint-run fixes:
     - organisation saved methods are bound to their merchant;

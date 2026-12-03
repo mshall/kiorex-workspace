@@ -53,7 +53,7 @@ Rating: likelihood (L) and impact (I) from 1 to 3; risk = L x I. "Owner" is the 
 |---|---|---|---|---|---|---|---|---|
 | T-I1 | Secret value in logs, errors, metrics or status pages | F9, all | 2 | 3 | 6 | `SecretHandle` redacts in String, JSON and inspect; errors carry the reference only; `redactText` on vendor errors; `describe()` returns state only; metric labels exclude values (test) | FIXTURE_TESTED (engine); adoption WS2 | WS2, WS4 |
 | T-I2 | PAN or CVV reaches Kiorex (embedded fields, a support form, a pasted screenshot, MOTO by phone) | F1, ops | 1 | 3 | 3 | Hosted checkout only; no PAN fields in the schema; staff policy: never take card numbers by phone or chat; DLP check on support tooling | BUILT (no fields); policy NEEDS_HUMAN | founder |
-| T-I3 | Medical data sent to a provider in a description or metadata field | F1, F4 | 2 | 3 | 6 | Provider request builders send an opaque id and amount only; a contract test asserts allowed fields per provider | PARTIAL: add the contract assertion in the WS1 kit | WS1 |
+| T-I3 | Medical data sent to a provider in a description or metadata field | F1, F4 | 2 | 3 | 6 | Provider request builders send an opaque id and amount only; a contract test asserts allowed fields per provider | DONE (`3cb53efe`): port and wire allow-lists in `pay/provider-bound.ts`; every adapter is wrapped; the CI test `provider-bound.unit.spec.ts` covers every adapter with clinical text planted in every input, plus a coverage check; the product API integration test is in `pay-threat6-merchant-choice` | WS2 |
 | T-I4 | Cross-tenant read of payments, payouts or statements | F4, F6, F10 | 2 | 3 | 6 | Org-scoped queries; tenant sweep; merchant-specific credentials (scenario E) | LOCAL_TESTED | WS2 |
 | T-I5 | Sensitive payment data leaves the residency boundary (DR copy, analytics, logs) | all | 2 | 3 | 6 | Backups and logs stay in-region; no cross-region replication of payment secrets or data without approval | Policy written (DR runbook); infra enforcement at apply | founder |
 
@@ -85,4 +85,4 @@ The most expensive failure is a payment charged twice because an attempt with an
 3. Provider call outside the transaction, with a persisted attempt (T-D4, double charge). WS2.
 4. Payment secrets through the cloud-neutral store, with the readiness gate (T-I1, T-D2, G15). WS2 adopting WS4.
 5. Checkout redirect allow-list, CSP and script inventory on the redirecting pages (T-S2, PCI). WS2, WS5. CSP, SRI rule and script inventory DONE 4 Dec (kiorex-platform 4c779a90, FIXTURE_TESTED); the provider-host redirect allow-list remains.
-6. Provider request field allow-list test: no medical data (T-I3). WS1.
+6. ~~Provider request field allow-list test: no medical data (T-I3).~~ Done by WS2 (`3cb53efe`), enforced in CI.

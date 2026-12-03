@@ -137,3 +137,30 @@ No product, booking, order or ledger change is needed. The synthetic provider (`
 **pay-contract 1.2.0** is vendored (tag v1.2.0).
 
 Known limit: for a PATIENT-owned token the product supplies the owner reference. Tenant binding of patient tokens (ownerRef plus orgId) arrives with WS5's Passport mapping.
+
+## 10. Final-report gaps closed (4 December 2026, `3cb53efe`)
+
+**Threat 6 (T-I3): no medical data reaches a provider.** `pay/provider-bound.ts` holds two allow-lists.
+- Port allow-list: the only fields an adapter may receive, per operation (createCheckout, refund, capture, void, status, chargeToken). Every value must be an opaque reference (no spaces), an amount, a currency or an enumerated code. `providerBound()` wraps every adapter that the PSP factory and the control-plane registry return. Any other field, or free text in an allowed field, is refused with `PROVIDER_FIELD_NOT_ALLOWED` before adapter code runs, and the error never repeats the value.
+- Wire allow-list: the only body, form and query keys each vendor request may carry (Paymob, Fawry, Stripe, the neutral gateway used by card, Kiorex Pay and InstaPay, and Kashier). Name, description, person and reason fields may hold only fixed labels such as "Kiorex payment" or `refund <id>`.
+- CI test `provider-bound.unit.spec.ts` covers every adapter through a recording transport, with clinical text planted in every input:
+  - nothing planted reaches the wire, and every key is in the allow-list;
+  - a control case shows the test catches a leaky adapter;
+  - a coverage check fails when a PSP or registered adapter has no wire fixture.
+- Integration test `pay-threat6-merchant-choice` runs the product API end to end: clinical text in metadata, the return URL, the subject and the refund reason never reaches the provider.
+- Product `metadata` is not forwarded to any provider.
+
+**Merchant choice (was 422 MERCHANT_AMBIGUOUS).**
+- Control-plane fields:
+  - `Merchant.isDefault`: at most one per organisation and product;
+  - `Merchant.displayName`: English and Arabic;
+  - `merchantSelection` rules, scoped by tenantRef, product or country, where the most specific rule wins. Strategies: `DEFAULT_MERCHANT`, `PREFER_OPERATING_MODEL` or `REQUIRE_CHOICE`.
+  - All of these are maker-checker and validated. A rule that names a merchant must be scoped to that merchant's organisation.
+- Order of selection: an explicit `merchantRef.merchantId`, then the only ACTIVE merchant, then the rule, then the `isDefault` flag. If none of these decides, the product chooses. The service never guesses: a rule that cannot pick exactly one merchant asks the product to choose.
+- `GET methods` returns:
+  - `merchants`: each one has merchantId, operatingModel, country, legalEntityId, displayName, isDefault and its own methods, and never a provider name;
+  - `merchant`: the one selected, with `selectedBy`;
+  - `choiceRequired`.
+- When the product must choose, `POST payment-intents` and `POST payment-links` still answer 422 `MERCHANT_AMBIGUOUS` (the code is unchanged for existing clients), now with `merchants` and `choiceRequired: true`. A created intent returns `merchant` (`merchantId`, `operatingModel`).
+- An organisation's saved methods cover all of its merchants for the product. A saved-method charge uses the token's own merchant.
+
