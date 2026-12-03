@@ -8,7 +8,7 @@ import { join } from "node:path";
 export const FLOWS = ["F1-registration", "F2-appointment-booking", "F3-erx", "F4-lab", "F5-radiology", "F6-payment"];
 /** default flows per file; a title rule below may move one test */
 export const FILE_FLOWS = {
-  "xp-00-bootstrap": ["BOOTSTRAP"], "xp-01-registration": ["F1-registration"], "xp-03-erx": ["F3-erx"], "xp-04-lab-correction": ["F4-lab"], "xp-05-radiology": ["F5-radiology"],
+  "xp-00-bootstrap": ["BOOTSTRAP"], "xp-01-registration": ["F1-registration"], "xp-03-erx": ["F3-erx"], "xp-04-lab-correction": ["F4-lab"], "xp-04b-lab-correction-direct": ["F4-lab"], "xp-05-radiology": ["F5-radiology"],
   "xp-06-payment": ["F6-payment"], "xp-07-failure-injection": ["F2-appointment-booking"], "xp-08-comms": ["COMMS-ADR-101"], "xp-99-invariants": ["F6-payment"],
   "01-passport": ["F1-registration"], "03-booking-golden": ["F2-appointment-booking"], "07-cancellation-refund": ["F2-appointment-booking", "F6-payment"], "40-edge-money": ["F6-payment"],
   "41-lab-orders-cross-product": ["F4-lab"], "58-erx-relay": ["F3-erx"], "11-nurse-lab": ["F4-lab"], "30-security": ["SECURITY"],

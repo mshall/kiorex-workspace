@@ -6,12 +6,14 @@ import { XP, count } from '../../src/xp.js';
 /**
  * F4 Laboratory order -> release -> CORRECTION (master prompt 5.4; gap G-P0-01) on the xp stack. The order-to-release steps are the same as suite 41 (which this harness also runs)
  * so that this file owns its own order; the new part is the correction: a released glucose of 85 is corrected to 92, a version-2 report is signed and released, and the
- * correction must reach the Kiorex wallet AND the ordering Clinic (the old value withdrawn, the new one shown). These assertions FAIL while G-P0-01 is open: that is the point.
+ * correction must reach the Kiorex wallet AND the ordering Clinic (the old value withdrawn, the new one shown). Relay path (the default): the Lab releases on KIOREX_VAULT and
+ * Kiorex relays the release and the correction to the ordering Clinic. KIORLY_CLINIC_IMPORT is refused here by design (CONSENT_REQUIRED): a Kiorex booking order carries only
+ * the vault consent. The direct path (Lab -> Clinic, LAB_CLINIC_EVENTS=on) is xp-04b. These assertions FAIL while G-P0-01 is open: that is the point.
  */
 const DOCTOR = { email: 'physician@kiorly.com', password: 'demo' };
 const sfx = rnd();
 
-describe.skipIf(!XP)('xp-04 F4 lab: order -> release -> CORRECTION -> Kiorex wallet and ordering Clinic (G-P0-01)', () => {
+describe.skipIf(!XP)('xp-04 F4 lab: order -> release (KIOREX_VAULT) -> CORRECTION -> Kiorex wallet and ordering Clinic through the Kiorex relay (G-P0-01, default path)', () => {
   let ops: string, p1: string, doc: string, owner: string, reception: string, tech: string, director: string, signatory: string;
   let tenantId: string, clinicId: string, doctorId: string, patientId: string, sub: string, labId: string, bench: string;
   const code1 = `E2EA${sfx}`, code2 = `E2EB${sfx}`;
@@ -157,5 +159,11 @@ describe.skipIf(!XP)('xp-04 F4 lab: order -> release -> CORRECTION -> Kiorex wal
     const seen = await doctor('GET', `/clinical/lab-orders/patients/${patientId}/results`);
     expect(JSON.stringify(seen.body)).toContain('92');
     expect(await count('kiorly', `select 1 from "LabResultValue" where "orderId" = $1 and coalesce(withdrawn, false) = false and "valueNum" = 85`, [orderId])).toBe(0);
+    // relay path (default): version 2 is the current import, version 1 is SUPERSEDED by 2, and the correction was applied exactly once
+    const imps = await sql('kiorly', `select "reportVersion" v, status, "supersededByVersion" sb from "LabResultImport" where "orderId" = $1 order by "reportVersion"`, [orderId]);
+    expect(imps.find((r: any) => r.v === 2)?.status, JSON.stringify(imps)).toBe('ACTIVE');
+    expect(imps.filter((r: any) => r.v === 1).every((r: any) => r.status === 'SUPERSEDED' && r.sb === 2), JSON.stringify(imps)).toBe(true);
+    await new Promise((r) => setTimeout(r, 3000)); // let any duplicate delivery arrive before counting
+    expect(await count('kiorly', `select 1 from "AuditLog" where action = 'LAB_REPORT_CORRECTED' and "resourceId" = $1`, [orderId]), 'exactly one correction applied').toBe(1);
   }, 90_000);
 });
