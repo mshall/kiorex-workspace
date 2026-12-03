@@ -196,6 +196,8 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
     const stop = await dev('POST', '/inbound', { channel: 'WHATSAPP', from: phone, text: 'STOP' });
     expect(stop.status, JSON.stringify(stop.body)).toBe(200);
     await waitFor('opt-out reaches the Clinic', async () => (await q('kiorly', `select 1 from "CommsInboundEvent" where "tenantId" = $1 and type = 'CommunicationOptOutRecorded'`, [tid])).length > 0, 90_000, 2000);
+    // the Clinic serves no /replies endpoint (replyRouting OFF, kiorex-platform fe8ef6aa): the patient's inbound text stays with Kiorex's own handling, never queued to the Clinic (nothing to go DEAD)
+    expect(Number((await q('kiorex_platform', `select count(*)::int n from "OutboxEvent" where type = 'comms.status_callback' and target = 'PRODUCT:kiorly-clinic' and payload->>'type' = 'CommunicationReply' and "createdAt" > now() at time zone 'utc' - interval '10 minutes'`))[0].n), 'no reply forwarded to a product without a reply endpoint').toBe(0);
     const ask = (purpose: string, templateKey: string, variables: Record<string, string>, basis: string) => signedReq(KEYS.clinic, 'POST', '/requests', { idempotencyKey: `xp-f6-${randomUUID()}`, orgId: tid, purpose, templateKey, locale: 'en', recipient: { ref: pid, kind: 'PATIENT', phone }, variables, consent: { basis } }).send();
     const mk = await ask('REVIEW_INVITATION', 'clinic.review_invitation', { org: 'XP Synthetic Clinic' }, 'OPTED_IN');
     expect([200, 201, 202], JSON.stringify(mk.body)).toContain(mk.status);
