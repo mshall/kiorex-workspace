@@ -277,6 +277,12 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
     - WS5 suite 10 plus config 4 (FIXTURE_TESTED; 10x repeat green).
     - Joint test against the real platform API (kiorex-platform 59567052, harness app on a private DB, synthetic provider, SIMULATED), 4/4: checkout, refund, renewal and pay link each confirmed by signed callbacks; 7 deliveries, all first attempt; an unsigned post refused. Evidence: `Docs/evidence/ws5-joint/`.
     - Private CI mirror (GitHub CI steps, private DB and ports, TZ=UTC) GREEN: integration 1329/0, both E2E specs.
+  - 4 Dec, later: platform refunds of SaaS payments, kiorex `33ad1030` / main `ad3ee064`.
+    - Routes under `/admin/platform/kiorly-payments`, for platform super admins and platform finance; a clinic's finance officer is refused. Behind the same flag.
+    - Full or partial refunds, reason mandatory, maker-checker (the requester cannot approve), audited.
+    - Capped at the captured amount with the payment row locked. The parallel test on 6 connections was red without the lock.
+    - Settled only by the signed refund event: SUCCEEDED once, FAILED frees the amount. Unknown outcomes are re-sent with the same key.
+    - Also: Kiorly Pay-only startup config accepted (`eefe31fe`); dev auto-charge trigger (`ce21e4ca`). CI mirror GREEN (unit 1887/0, integration 1334/0).
   - The joint run found two Clinic bugs, both fixed: no method family meant no checkout; the product key is an issued key id. Two platform issues were fixed by WS2: saved-method listing scope, and the double Content-Type on callbacks.
   - Open: `cash_reference` checkout shows no reference on the SaaS billing page; re-enrolment of cards saved in the Clinic before the migration; `merchantId` for tenants with several STANDALONE merchants (422 MERCHANT_AMBIGUOUS); real PSP sandbox (NEEDS_HUMAN: product key, secrets, `productCallbacks` registration by ops); test E49 fails between 20:00 and 24:00 UTC when the machine is not on UTC (date range built in UTC, read in local time; passes on GitHub CI).
 - 4 Dec, Pharmacy (close-pharmacy session). kiorly-pharmacy main `f298a88` (migration) and `7f31aaf` (callback raw-body fix, joint run); kiorex-contracts 1.51.0 `f24b65c` (flag `pharmacy.kiorly_pay`, launch-locked OFF). Label: FIXTURE_TESTED, plus a joint run against kiorex-platform (synthetic provider, SIMULATED; not SANDBOX_VERIFIED).
