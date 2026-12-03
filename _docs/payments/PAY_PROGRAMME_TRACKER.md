@@ -14,7 +14,7 @@ Rules for every workstream:
 
 | WS | Name | Owns (files and repos) | Depends on | Status |
 |---|---|---|---|---|
-| WS1 | Provider Adapter SDK and contracts | `kiorex-pay-contract` (to 1.0.0): capability ports, manifest schema, SDK utilities, money (ISO 4217), error and failure classes, contract test kit, scaffold generator, synthetic reference provider, product client SDK types; the only home of vendor wire formats (Paymob, Fawry, Stripe). Payment schemas and OpenAPI in `kiorex-contracts`. Version policy and CI drift check. | none | started 3 Dec |
+| WS1 | Provider Adapter SDK and contracts | `kiorex-pay-contract` (to 1.0.0): capability ports, manifest schema, SDK utilities, money (ISO 4217), error and failure classes, contract test kit, scaffold generator, synthetic reference provider, product client SDK types; the only home of vendor wire formats (Paymob, Fawry, Stripe). Payment schemas and OpenAPI in `kiorex-contracts`. Version policy and CI drift check. | none | 1.0.0 pushed 3 Dec (consumers re-vendor: WS2, WS5) |
 | WS2 | Orchestration core and control plane | `kiorex-platform/apps/api/src/pay`, `commissions`, payment Prisma models and migrations: Phase 0 evidence matrix, canonical model, provider registry, capability registry, control plane, routing and safe failover, webhook inbox, ledger immutability, payouts and saved methods (orchestration side), provider lifecycle, merchants and legal entities, unified product payment API, G9, G10, second provider adapter, acceptance scenarios A-J, load test, payment metrics | WS1 ports | started 3 Dec |
 | WS3 | Tax documents | Tax document port and adapters: Egypt ETA e-receipt and e-invoice (billing owner E29 in the Clinic, commission invoices in the platform), ZATCA and UAE adapters prepared from official specs, Arabic financial documents (G22) | WS1 for shared types only | started 3 Dec |
 | WS4 | Cloud secrets, security, ops evidence | Secret store port in `kiorex-engines` (AWS Secrets Manager, Huawei Cloud CSMS, local), Huawei KMS/CSMS IaC module in `infra` (no apply), payment dashboards and alert definitions, PCI readiness pack, threat model, security architecture, scenario J | none | started 3 Dec |
@@ -26,27 +26,27 @@ Rules for every workstream:
 
 | Gap | Owner | Status | Evidence |
 |---|---|---|---|
-| G1 four adapter interfaces | WS1, WS2, WS5 | open | |
-| G2 three Paymob copies | WS1, WS2, WS5 | open | |
-| G3 payout ports | WS1, WS2 | open | |
-| G4 saved-card charging | WS1, WS2, WS5 | open | |
+| G1 four adapter interfaces | WS1, WS2, WS5 | WS1 done; WS2, WS5 open | pay-contract 1.0.0 `ports.ts`: 26 capability ports replace the four interfaces; WS2/WS5 migrate consumers |
+| G2 three Paymob copies | WS1, WS2, WS5 | WS1 done; WS2, WS5 open | Paymob, Fawry and Stripe wire code live only in pay-contract `/psp-vendors` (platform's newer copies adopted). Revalidated: the Clinic also has a mock-shaped `paymob.gateway.ts` (sha256 over the raw body, not Paymob's HMAC) to retire (WS5) |
+| G3 payout ports | WS1, WS2 | WS1 port done; WS2 open | `PayoutPort` + `PAYOUT_MACHINE` (SUBMITTED is not receipt); SIMULATED in kxref; real payouts need approval |
+| G4 saved-card charging | WS1, WS2, WS5 | WS1 contract done; WS2, WS5 open | `SavedMethodPort`, `TokenChargePort` (CIT/MIT), `RecurringPort`, `canChargeToken`, `reEnrolmentPlan`; no vendor token API wired (Paymob declared unsupported with reason) |
 | G5 Radiology and Dental online payments | WS5 | open | |
 | G6 Egypt ETA | WS3 | open | |
-| G7 version drift | WS1 | open | |
+| G7 version drift | WS1 | WS1 tooling done; consumers open | pay-contract 1.0.0 (tag v1.0.0), `kiorly-pay-compat` drift check (workspace and consumer CI), `npm run api:check` breaking-change gate; today 4 consumers INCOMPATIBLE (0.x), Radiology/Dental MISSING until WS2/WS5 re-vendor |
 | G8 dispute notifications | WS2 | open | |
 | G9 capture at confirmation | WS2 | open | |
 | G10 deposit checkout routing | WS2 | open | |
-| G11 terminal abstraction | WS1 | open | |
-| G12 Apple Pay, Google Pay | WS1, WS2 | open | |
-| G13 vendor QR | WS1 | open | |
-| G14 sandbox contract testing | WS1, WS2 | open | |
+| G11 terminal abstraction | WS1 | WS1 port done; adapters BLOCKED_EXTERNAL | `TerminalPort` (push, status, cancel), SIMULATED in kxref; no terminal vendor docs or device |
+| G12 Apple Pay, Google Pay | WS1, WS2 | WS1 catalogue done; WS2 open | method ids `wallet.apple_pay`/`wallet.google_pay` (branding required), `WalletPort`, `mobile_sdk_init` action; Stripe manifest lists them (FIXTURE_TESTED); no Egypt PSP enablement verified |
+| G13 vendor QR | WS1 | WS1 port done; adapters BLOCKED_EXTERNAL | `QrPort` (kind PROVIDER vs LINK), `qr.instapay`/`qr.meeza` in the catalogue; no official vendor QR API access |
+| G14 sandbox contract testing | WS1, WS2 | WS1 kit done; sandbox runs BLOCKED_EXTERNAL | `@kiorex/pay-contract/testkit`: 33 checks (PASS/FAIL/UNSUPPORTED/NOT_EXERCISED), webhook simulator, fixtures; the same driver runs in SANDBOX mode when secret refs resolve; reference passes 33/33 |
 | G15 Huawei secrets | WS4 | in progress: engine and IaC done, WS2 adoption pending | engines 0.11.1 secretStore (FIXTURE_TESTED); `infra/tofu/modules/payment_secrets` (validated) |
 | G16 ledger immutability (P0) | WS2 | open | |
 | G17 PCI evidence | WS4 | readiness pack written; SAQ BLOCKED_EXTERNAL (merchant model, acquirer/QSA) | `_docs/payments/PAY_PCI_READINESS.md` |
-| G18 Saudi and UAE acquiring extensibility | WS1, WS2 | open | |
-| G19 Gulf local methods | WS1 | open | |
+| G18 Saudi and UAE acquiring extensibility | WS1, WS2 | WS1 contract ready; WS2 open | mada, SAR/AED/KWD exponents, country fields in manifests; no Gulf acquirer adapter (no access) |
+| G19 Gulf local methods | WS1 | WS1 catalogue ready; adapters BLOCKED_EXTERNAL | `card.mada`, `cash_reference.sadad`, Gulf BNPL ids in the method catalogue |
 | G20 ZATCA and UAE e-invoicing | WS3 | open | |
-| G21 BNPL abstraction | WS1 | open | |
+| G21 BNPL abstraction | WS1 | WS1 port done; adapters BLOCKED_EXTERNAL | `BnplPort` (eligibility, checkout), `bnpl.valu`/`tabby`/`tamara` ids; SIMULATED in kxref |
 | G22 Arabic financial documents | WS3 | open | |
 | G23 marketplace split settlement | WS2, counsel | open | |
 
@@ -67,9 +67,15 @@ Rules for every workstream:
 
 ## External blockers and founder actions
 Collected here by every workstream; WS7 turns them into the founder checklist.
+- WS1: real sandbox runs for Paymob, Fawry and Stripe test mode need sandbox accounts, then secret references (`kiorex-pay-contract/docs/PROVIDER_ONBOARDING.md` section 3); until then every vendor capability stays FIXTURE_TESTED. Terminal (G11), vendor QR (G13), BNPL (G21) and Gulf acquirers (G18, G19) need official API access before any adapter.
 
 ## Workstream logs
 ### WS1
+- 3 Dec, revalidation at the origin tips (platform 995324c3, Clinic kiorex 32727ced / main 18fd4043, Pharmacy c7c17df, Lab 13823ed, Radiology a407f75, pay-contract 243b3d1, contracts c90fa2c). G7 confirmed: platform and Clinic pin 0.1.0, Pharmacy and Lab 0.2.0, Radiology/Dental none. G2 confirmed and wider: platform `common/providers/vendors/paymob.ts` (newest), Clinic `common/vendors/paymob.ts` (older copy), pay-contract 0.2.0, plus the Clinic's mock-shaped `payment-gateways/paymob.gateway.ts`. Stripe wire code only in the platform. New finding: Pharmacy and Lab on 0.2.0 trusted Paymob's unsigned `merchant_order_id` (`vendor-kit.ts` `reference: e.paymentId`).
+- 3 Dec, step 1, kiorex-pay-contract `main` a6f04f4, tag `v1.0.0` (133 tests; `npm run verify` green; tarball checked in CJS and ESM): 26 capability ports; provider manifest (type, validator, conformance, JSON Schema `schemas/provider-manifest.v1.schema.json`); capability eligibility; canonical domain and state machines (`PaymentAttemptRecord`, `RoutingDecision`); failure classes with policy and `classifyFailure`; ISO 4217 money (exponents 0/2/3/4, BigInt rounding, largest-remainder allocation, fees); saved methods, CIT/MIT and mandates; method catalogue and checkout actions; `/sdk` (transport with safe retries, auth and secret refs, signatures with rotation and replay guard, rate limit, redaction, correlation); `/psp-vendors` as the single home (the platform's Paymob and Fawry, Stripe added, vendor manifests FIXTURE_TESTED); `/reference` kxref implementing every port (SIMULATED only, for scenario A); `/testkit` (33-check contract kit with negative tests proving it catches broken adapters, webhook simulator for kxref/Paymob/Fawry/Stripe, deterministic fixtures); `/client` (product API client, signer `signControlPlaneRequest`, base `/api/v1/kiorly-pay/v1`); bins `kiorly-pay-scaffold` and `kiorly-pay-compat`; `npm run api:check`; docs `PROVIDER_ONBOARDING.md`, `VERSIONING.md`, CHANGELOG. Breaking for 0.2.0 users: `parsePaymobCallback` no longer sets `paymentId` from the unsigned field; Fawry amounts are exact. Evidence: FIXTURE_TESTED and SIMULATED only.
+- 3 Dec, step 2, kiorex-contracts `main` 50271a5 (1.46.0, additive, 583 tests): `openapi/kiorly-pay.v1.openapi.json` (generated, shape agreed with WS2), `KiorlyPayApi` types, events `PaymentIntentStatusChanged` and `PaymentRefundStatusChanged` (integer minor amounts, NO_PATIENT_REFERENCE).
+- Hand-over for WS2 and WS5 (consumer re-vendoring, re-exports, the `paymentId` fix, CI drift step): shared notes `kiorly-pay-ws1-handover.md`.
+- Open for WS1: move a second provider's wire format into `/psp-vendors` when WS2 picks one with official docs; a workspace-level CI job running `compat-check.mjs --workspace` (needs all siblings checked out in one job).
 ### WS2
 - 3 Dec: Phase 0 evidence matrix `_docs/payments/EVIDENCE_MATRIX.md` (all G1-G23 checked again at the origin tips; four new P0 findings: webhook failure deletes its receipt, provider call inside the DB transaction, ledger balance not per currency, ledger rows deleted by a test and the demo seed). Product API shape agreed with WS1: `/api/v1/kiorly-pay/v1`, product-key HMAC. Worktree `kiorex-platform/_wt/pay-ws2` (branch pay/ws2).
 ### WS3
