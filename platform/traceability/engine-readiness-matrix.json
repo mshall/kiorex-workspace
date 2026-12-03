@@ -4,44 +4,44 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "235ab25a",
+    "sha": "ad3ee064",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "995324c3",
+    "sha": "fe8ef6aa",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "c7c17df6",
+    "sha": "8d94a2a2",
     "ref": "origin/main",
     "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "13823ed8",
+    "sha": "8ccbffb3",
     "ref": "origin/main",
-    "localHead": "13823ed8"
+    "localHead": "8ccbffb3"
    },
    "kiorly-radiology": {
-    "sha": "a407f75b",
+    "sha": "ad3a1b24",
     "ref": "origin/main",
     "localHead": "a10c6169"
    },
    "kiorex-account": {
-    "sha": "ef397341",
+    "sha": "39692552",
     "ref": "origin/main",
-    "localHead": "ef397341"
+    "localHead": "529738fa"
    },
    "kiorex-contracts": {
-    "sha": "c90fa2c8",
+    "sha": "6b097437",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "b81a7eeb",
+    "sha": "1018c76d",
     "ref": "HEAD",
-    "localHead": "b81a7eeb"
+    "localHead": "1018c76d"
    }
   },
   "labels": [
@@ -95,7 +95,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 91,
+     "testFilesFoundStatic": 92,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -121,7 +121,7 @@
       "F3-erx"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -195,7 +195,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -265,7 +265,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -333,7 +333,7 @@
       "F2-appointment-booking"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -389,7 +389,7 @@
      "label": "NOT_APPLICABLE",
      "flowsPassed": [],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -456,7 +456,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -527,7 +527,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -592,7 +592,7 @@
       "F2-appointment-booking"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -655,7 +655,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -724,7 +724,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -795,7 +795,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -856,7 +856,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -921,7 +921,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -981,7 +981,7 @@
       "F4-lab"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -1046,7 +1046,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -1102,7 +1102,7 @@
       "F3-erx"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -1166,7 +1166,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -1207,7 +1207,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 65,
+     "testFilesFoundStatic": 66,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1230,7 +1230,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -1298,7 +1298,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -1364,7 +1364,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -1420,7 +1420,7 @@
      "label": "NOT_APPLICABLE",
      "flowsPassed": [],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -1488,7 +1488,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -1559,7 +1559,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -1629,7 +1629,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -1694,7 +1694,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -1753,7 +1753,7 @@
       "F4-lab"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -1810,7 +1810,7 @@
       "F4-lab"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -1867,7 +1867,7 @@
       "F4-lab"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -1907,7 +1907,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 59,
+     "testFilesFoundStatic": 63,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1933,7 +1933,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -1973,7 +1973,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 14,
+     "testFilesFoundStatic": 20,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1996,7 +1996,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2040,7 +2040,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 20,
+     "testFilesFoundStatic": 21,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2063,7 +2063,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2105,7 +2105,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 7,
+     "testFilesFoundStatic": 8,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2127,7 +2127,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2170,7 +2170,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 55,
+     "testFilesFoundStatic": 59,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -2194,7 +2194,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -2256,7 +2256,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2322,7 +2322,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2362,7 +2362,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 87,
+     "testFilesFoundStatic": 89,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2387,7 +2387,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -2435,7 +2435,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -2506,7 +2506,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2565,7 +2565,7 @@
      "label": "NOT_APPLICABLE",
      "flowsPassed": [],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2623,7 +2623,7 @@
       "F2-appointment-booking"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2654,7 +2654,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 13,
+     "testFilesFoundStatic": 21,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2675,7 +2675,7 @@
       "F2-appointment-booking"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -2735,7 +2735,7 @@
       "F1-registration"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2790,7 +2790,7 @@
      "label": "NOT_APPLICABLE",
      "flowsPassed": [],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2861,7 +2861,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -2903,7 +2903,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 269,
+     "testFilesFoundStatic": 275,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2932,7 +2932,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -2977,7 +2977,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 26,
+     "testFilesFoundStatic": 27,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3005,7 +3005,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -3049,7 +3049,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 15,
+     "testFilesFoundStatic": 17,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3075,7 +3075,7 @@
       "F5-radiology"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [
@@ -3119,7 +3119,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 19,
+     "testFilesFoundStatic": 20,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3147,7 +3147,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -3217,7 +3217,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [],
@@ -3287,7 +3287,7 @@
       "F6-payment"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-03T16-29-01-589Z"
+     "runId": "xp-2026-12-03T22-14-40-076Z"
     }
    },
    "blockers": [

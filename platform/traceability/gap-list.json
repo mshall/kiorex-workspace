@@ -4,44 +4,44 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "235ab25a",
+    "sha": "ad3ee064",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "995324c3",
+    "sha": "fe8ef6aa",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "c7c17df6",
+    "sha": "8d94a2a2",
     "ref": "origin/main",
     "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "13823ed8",
+    "sha": "8ccbffb3",
     "ref": "origin/main",
-    "localHead": "13823ed8"
+    "localHead": "8ccbffb3"
    },
    "kiorly-radiology": {
-    "sha": "a407f75b",
+    "sha": "ad3a1b24",
     "ref": "origin/main",
     "localHead": "a10c6169"
    },
    "kiorex-account": {
-    "sha": "ef397341",
+    "sha": "39692552",
     "ref": "origin/main",
-    "localHead": "ef397341"
+    "localHead": "529738fa"
    },
    "kiorex-contracts": {
-    "sha": "c90fa2c8",
+    "sha": "6b097437",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "b81a7eeb",
+    "sha": "1018c76d",
     "ref": "HEAD",
-    "localHead": "b81a7eeb"
+    "localHead": "1018c76d"
    }
   },
   "labels": [

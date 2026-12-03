@@ -4,44 +4,44 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "235ab25a",
+    "sha": "ad3ee064",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "995324c3",
+    "sha": "fe8ef6aa",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "c7c17df6",
+    "sha": "8d94a2a2",
     "ref": "origin/main",
     "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "13823ed8",
+    "sha": "8ccbffb3",
     "ref": "origin/main",
-    "localHead": "13823ed8"
+    "localHead": "8ccbffb3"
    },
    "kiorly-radiology": {
-    "sha": "a407f75b",
+    "sha": "ad3a1b24",
     "ref": "origin/main",
     "localHead": "a10c6169"
    },
    "kiorex-account": {
-    "sha": "ef397341",
+    "sha": "39692552",
     "ref": "origin/main",
-    "localHead": "ef397341"
+    "localHead": "529738fa"
    },
    "kiorex-contracts": {
-    "sha": "c90fa2c8",
+    "sha": "6b097437",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "b81a7eeb",
+    "sha": "1018c76d",
     "ref": "HEAD",
-    "localHead": "b81a7eeb"
+    "localHead": "1018c76d"
    }
   },
   "labels": [
@@ -60,16 +60,16 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "contracts": {
-  "version": "1.45.0",
-  "count": 173,
+  "version": "1.53.0",
+  "count": 175,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 150
+   "v2-draft": 152
   },
   "byProducer": {
    "kiorly-clinic": 74,
-   "kiorex": 53,
+   "kiorex": 55,
    "kiorly-pharmacy": 4,
    "kiorly-lab": 9,
    "kiorex-account": 5,
@@ -84,7 +84,7 @@
   "registered-without-consumer": 97,
   "case-insensitive-name-collision": 4,
   "alias-in-use": 1,
-  "emitted-but-unregistered": 25,
+  "emitted-but-unregistered": 28,
   "observed-edge-not-in-reference-design": 3
  },
  "discrepancies": [
@@ -1177,8 +1177,8 @@
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/commissions/commission-collection.service.ts:230",
-    "kiorex-platform:apps/api/src/commissions/commission-collection.service.ts:305"
+    "kiorex-platform:apps/api/src/commissions/commission-collection.service.ts:256",
+    "kiorex-platform:apps/api/src/commissions/commission-collection.service.ts:331"
    ]
   },
   {
@@ -1199,8 +1199,8 @@
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
     "kiorex-platform:apps/api/src/comms/comms.service.ts:246",
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:387",
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:409"
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:391",
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:413"
    ]
   },
   {
@@ -1223,13 +1223,23 @@
   },
   {
    "kind": "emitted-but-unregistered",
+   "event": "kiorly.payout_recorded",
+   "repo": "kiorex-platform",
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay-payouts.service.ts:76",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:803"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
    "event": "pay.corporate_move",
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:367",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:456",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:592"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:432",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:529",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:689"
    ]
   },
   {
@@ -1238,7 +1248,7 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:374"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:439"
    ]
   },
   {
@@ -1247,7 +1257,7 @@
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:377"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:442"
    ]
   },
   {
@@ -1256,7 +1266,7 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:378"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:443"
    ]
   },
   {
@@ -1265,8 +1275,8 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:430",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:637"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:503",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:734"
    ]
   },
   {
@@ -1275,9 +1285,9 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:459",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:506",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:556"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:532",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:579",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:653"
    ]
   },
   {
@@ -1286,18 +1296,37 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:491",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:517",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:846"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:564",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:614",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:959"
    ]
   },
   {
    "kind": "emitted-but-unregistered",
-   "event": "kiorly.payout_recorded",
+   "event": "kiorly_pay.product_event",
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:702"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:597",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:605"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "kiorly_pay.subject_event",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_IN_PROCESS_HOOK",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:602"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "pay.capture_on_confirm",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_OUTBOX_JOB",
+   "sites": [
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:843"
    ]
   },
   {

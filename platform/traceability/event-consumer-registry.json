@@ -4,44 +4,44 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "235ab25a",
+    "sha": "ad3ee064",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "995324c3",
+    "sha": "fe8ef6aa",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "c7c17df6",
+    "sha": "8d94a2a2",
     "ref": "origin/main",
     "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "13823ed8",
+    "sha": "8ccbffb3",
     "ref": "origin/main",
-    "localHead": "13823ed8"
+    "localHead": "8ccbffb3"
    },
    "kiorly-radiology": {
-    "sha": "a407f75b",
+    "sha": "ad3a1b24",
     "ref": "origin/main",
     "localHead": "a10c6169"
    },
    "kiorex-account": {
-    "sha": "ef397341",
+    "sha": "39692552",
     "ref": "origin/main",
-    "localHead": "ef397341"
+    "localHead": "529738fa"
    },
    "kiorex-contracts": {
-    "sha": "c90fa2c8",
+    "sha": "6b097437",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "b81a7eeb",
+    "sha": "1018c76d",
     "ref": "HEAD",
-    "localHead": "b81a7eeb"
+    "localHead": "1018c76d"
    }
   },
   "labels": [
@@ -59,7 +59,7 @@
   ],
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
- "count": 173,
+ "count": 175,
  "route": {
   "source": "kiorex-platform apps/api/src/webhooks/webhooks.service.ts route()",
   "handledCases": 53,
@@ -635,7 +635,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/booking/booking.service.ts:648",
+     "handler": "apps/api/src/booking/booking.service.ts:649",
      "form": "case",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -1126,14 +1126,14 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:290",
+     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:303",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:295",
+     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:308",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -1169,7 +1169,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:299",
+     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:312",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -1203,14 +1203,14 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:290",
+     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:303",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:309",
+     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:322",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -1246,7 +1246,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:294",
+     "handler": "apps/api/src/pharmacy/pharmacy.service.ts:307",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -2015,7 +2015,7 @@
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/booking/booking.service.ts:670",
+     "handler": "apps/api/src/booking/booking.service.ts:671",
      "form": "case",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -5048,6 +5048,158 @@
    ],
    "inboxDedupe": "UNVERIFIED",
    "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "PaymentIntentStatusChanged",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PaymentIntent",
+   "requiredConsumers": [],
+   "consumers": [
+    {
+     "consumerProduct": "kiorly-clinic",
+     "handler": "apps/api/src/billing-platform/kiorly-payment.service.ts:262",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-clinic",
+     "handler": "apps/api/src/billing-platform/payment-gateways/kiorly-pay.gateway.ts:106",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-pharmacy",
+     "handler": "apps/api/src/providers/kiorly-pay-events.service.ts:75",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-pharmacy",
+     "handler": "apps/api/src/providers/kiorly-pay-events.service.ts:134",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-lab",
+     "handler": "apps/api/src/providers/kiorly-pay-events.service.ts:64",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-lab",
+     "handler": "apps/api/src/providers/kiorly-pay-events.service.ts:83",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-radiology",
+     "handler": "packages/vertical-framework/src/online-pay.ts:67",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-radiology",
+     "handler": "packages/vertical-framework/src/online-pay.ts:75",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    }
+   ],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": null
+  },
+  {
+   "eventType": "PaymentRefundStatusChanged",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PaymentRefund",
+   "requiredConsumers": [],
+   "consumers": [
+    {
+     "consumerProduct": "kiorly-clinic",
+     "handler": "apps/api/src/billing/pay/pay-collections.service.ts:213",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-clinic",
+     "handler": "apps/api/src/billing-platform/kiorly-payment.service.ts:262",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-clinic",
+     "handler": "apps/api/src/billing-platform/kiorly-payment.service.ts:268",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-clinic",
+     "handler": "apps/api/src/billing-platform/payment-gateways/kiorly-pay.gateway.ts:168",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorex-platform",
+     "handler": "apps/api/src/pay/orchestration/pay-orchestrator.service.ts:74",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-pharmacy",
+     "handler": "apps/api/src/providers/kiorly-pay-events.service.ts:54",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-pharmacy",
+     "handler": "apps/api/src/providers/kiorly-pay-events.service.ts:104",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-radiology",
+     "handler": "packages/vertical-framework/src/online-pay.ts:67",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    }
+   ],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
+   "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
    "disposition": null
   }
  ]

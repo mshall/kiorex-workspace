@@ -20,7 +20,7 @@ export const EVENT_OWNERS = {
   E25: ["OrderReady", "OrderRejected", "LabOrderCreated", "LabOrderStatusChanged"],
   E28: ["OrderOutForDelivery", "HOME_VISIT_ASSIGNED", "HOME_VISIT_EN_ROUTE", "HOME_VISIT_ABORTED_UNSAFE"],
   E29: ["LabInvoiceIssued", "RadiologyChargeCaptured", "DentalInvoiceIssued"],
-  E30: ["RefundDestinationChosen"],
+  E30: ["RefundDestinationChosen", "PaymentIntentStatusChanged", "PaymentRefundStatusChanged"], // Kiorly Pay product callbacks (contracts 1.46+, WS1/WS2)
   E31: ["LabPaymentRecorded", "ProviderCreditGranted", "ProviderCreditConsumed", "ProviderCreditExpired", "DentalPaymentRecorded"],
   E35: ["COMMISSION_CHARGE_CREATED", "COMMISSION_CHARGE_REVERSED", "COMMISSION_CHARGE_STATUS_CHANGED", "CommissionAdjusted"],
   E36: ["PrescriptionPharmacyChosen"],
