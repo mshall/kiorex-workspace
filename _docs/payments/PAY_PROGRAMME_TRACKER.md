@@ -37,7 +37,7 @@ Rules for every workstream:
 | G9 capture at confirmation | WS2 | FIXTURE_TESTED (flag KX_PAY_CAPTURE_ON_CONFIRM): booking confirmation queues one capture per authorised deposit; product API capture endpoint | `test/pay-g9-g10.int.spec.ts` |
 | G10 deposit checkout routing | WS2 | FIXTURE_TESTED (flag KX_PAY_DEPOSIT_ROUTING): deposit PSPs ordered by organisation preference and success, blocked PSPs never offered | `test/pay-g9-g10.int.spec.ts` |
 | G11 terminal abstraction | WS1 | WS1 port done; adapters BLOCKED_EXTERNAL | `TerminalPort` (push, status, cancel), SIMULATED in kxref; no terminal vendor docs or device |
-| G12 Apple Pay, Google Pay | WS1, WS2 | WS1 catalogue done; WS2 open | method ids `wallet.apple_pay`/`wallet.google_pay` (branding required), `WalletPort`, `mobile_sdk_init` action; Stripe manifest lists them (FIXTURE_TESTED); no Egypt PSP enablement verified |
+| G12 Apple Pay, Google Pay | WS1, WS2 | WS1 catalogue done; WS2 FIXTURE_TESTED by configuration (kiorex-platform `bf1224ac`): Paymob Quick Payments integration ids (`PAYMOB_QUICK_PAY_INTEGRATION_IDS=apple_pay:<id>,google_pay:<id>`) sent in the intention like card and wallet ids, no new adapter; wallet brands on capability grants (eligibility, methods list with branding), product API `brand`. BLOCKED_EXTERNAL: Paymob enabling Quick Payments on the merchant account (account manager), the integration ids from the Accept dashboard, Paymob's written confirmation that Quick Payments ids travel in the intention like other ids (not in the public pages read 4 Dec), Apple Pay domain verification and merchant registration as Paymob requires, a sandbox run | `src/pay/pay-unified.unit.spec.ts` (Quick Payments), `test/pay-actions-links.int.spec.ts` (G12) |
 | G13 vendor QR | WS1 | WS1 port done; adapters BLOCKED_EXTERNAL | `QrPort` (kind PROVIDER vs LINK), `qr.instapay`/`qr.meeza` in the catalogue; no official vendor QR API access |
 | G14 sandbox contract testing | WS1, WS2 | WS1 kit done; WS2: Kashier adapter FIXTURE_TESTED against the documentation's test vector; sandbox runs BLOCKED_EXTERNAL | `@kiorex/pay-contract/testkit`: 33 checks (PASS/FAIL/UNSUPPORTED/NOT_EXERCISED), webhook simulator, fixtures; the same driver runs in SANDBOX mode when secret refs resolve; reference passes 33/33 |
 | G15 Huawei secrets | WS4 | CLOSED for code: VERIFIED_IMPLEMENTED at FIXTURE_TESTED level (one cloud-neutral secret store used by pay and comms, scenario J PASS). Real Huawei binding BLOCKED_EXTERNAL: region, CSMS endpoint and IAM names unverified, IaC not applied (founder) | engines 0.11.1 secretStore; kiorex-platform 47203bba, 9a8582c7; `infra/tofu/modules/payment_secrets` (validated) |
@@ -83,6 +83,21 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 - 4 Dec, step 5, after WS2 served links and saved methods (kiorex-platform 518c0ed3): kiorex-contracts `main` 32d2e0b (1.52.0, 588 tests) adds payment links, saved-method list/charge/revoke, `Customer` {kiorexPatientRef}|{orgRef}, the new error codes and the one-counter-per-payment event sequence; kiorex-pay-contract `main` e20932a, tag `v1.3.0` (136 tests) adds the matching client calls. Also fixed: `api:check` ignored type-only exports; the baseline now tracks 481 exports.
 - Open for WS1: move a second provider's wire format into `/psp-vendors` when WS2 picks one with official docs; a workspace-level CI job running `compat-check.mjs --workspace` (needs all siblings checked out in one job).
 ### WS2
+- 4 Dec, later (kiorex-platform main, [skip ci]):
+  - `c4f93d02`: WS5 joint-run fixes:
+    - organisation saved methods are bound to their merchant;
+    - one Content-Type on callbacks;
+    - links create their intent up front (intentId).
+    Also: WS6 `simulate` and the console field names.
+  - `ce3ad177`: a pharmacy or lab partner form (`ph:`/`lab:`) can be a merchant tenantRef.
+  - `bf1224ac`: G12 Apple Pay and Google Pay by configuration (FIXTURE_TESTED).
+- WS2 has no engineering left that does not depend on someone outside the code. What remains is BLOCKED_EXTERNAL:
+  - real provider sandbox runs (Paymob, Fawry, Kashier);
+  - vendor token and dispute-notice APIs;
+  - Paymob native SDK and Quick Payments confirmation;
+  - the bank payout file layout;
+  - counsel for split settlement (G23).
+  Plus configuration done by ops or WS6: merchants, product keys, callbacks. Gate D stays open.
 - 4 Dec, kiorex-platform main (all [skip ci]):
   - `c8d4e576` + `d6d3a42f`: the three WS5 limits are closed.
     - Standard checkout actions (mandate section 24): contract CheckoutAction, validated before storing.
