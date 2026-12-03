@@ -1,0 +1,156 @@
+{
+  "uid": "kiorly-pay-security",
+  "title": "Kiorly Pay: security and governance",
+  "description": "Config changes and approvals, webhook verification failures, secret store health, credential expiry, queues",
+  "tags": [
+    "kiorly-pay",
+    "generated"
+  ],
+  "schemaVersion": 39,
+  "editable": false,
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "refresh": "1m",
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "type": "datasource",
+        "query": "prometheus"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Config changes by approval",
+      "datasource": {
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (change, approved, actor_kind) (increase(kiorly_pay_config_changes_total[1h]))",
+          "legendFormat": "{{change}} approved={{approved}} {{actor_kind}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Invalid or replayed webhooks",
+      "datasource": {
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (provider) (increase(kiorly_pay_webhooks_total{result=~\"invalid_signature|replayed\"}[10m]))",
+          "legendFormat": "{{provider}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Secret resolutions by outcome",
+      "datasource": {
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (store, secret_outcome) (rate(kiorly_pay_secret_resolutions_total[5m]))",
+          "legendFormat": "{{store}} {{secret_outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Days to earliest credential expiry",
+      "datasource": {
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "min by (store, provider) (kiorly_pay_secret_expiry_seconds) / 86400"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Queue depth and age",
+      "datasource": {
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max by (queue) (kiorly_pay_queue_depth)",
+          "legendFormat": "depth {{queue}}"
+        },
+        {
+          "refId": "B",
+          "expr": "max by (queue) (kiorly_pay_queue_oldest_seconds)",
+          "legendFormat": "oldest s {{queue}}"
+        }
+      ]
+    }
+  ]
+}

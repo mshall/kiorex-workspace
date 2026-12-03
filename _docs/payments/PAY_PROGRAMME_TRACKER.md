@@ -40,9 +40,9 @@ Rules for every workstream:
 | G12 Apple Pay, Google Pay | WS1, WS2 | open | |
 | G13 vendor QR | WS1 | open | |
 | G14 sandbox contract testing | WS1, WS2 | open | |
-| G15 Huawei secrets | WS4 | in progress | engines 0.11.0 secretStore (FIXTURE_TESTED) |
+| G15 Huawei secrets | WS4 | in progress: engine and IaC done, WS2 adoption pending | engines 0.11.1 secretStore (FIXTURE_TESTED); `infra/tofu/modules/payment_secrets` (validated) |
 | G16 ledger immutability (P0) | WS2 | open | |
-| G17 PCI evidence | WS4 | open | |
+| G17 PCI evidence | WS4 | readiness pack written; SAQ BLOCKED_EXTERNAL (merchant model, acquirer/QSA) | `_docs/payments/PAY_PCI_READINESS.md` |
 | G18 Saudi and UAE acquiring extensibility | WS1, WS2 | open | |
 | G19 Gulf local methods | WS1 | open | |
 | G20 ZATCA and UAE e-invoicing | WS3 | open | |
@@ -75,6 +75,9 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 ### WS3
 ### WS4
 - 3 Dec, step 1 (G15): cloud-neutral secret store in `@kiorex/engines` 0.11.0 (`platform/engines/secret-store.ts`, export `secretStore`). Port `SecretStorePort`; adapters AWS Secrets Manager (SigV4 over injected transport), Huawei Cloud CSMS (ShowSecretVersion `GET /v1/{project_id}/secrets/{name}/versions/latest`, X-Auth-Token, per support.huaweicloud.com api-dew, read 3 Dec), local dev store, env store. Neutral references `secret:/kiorex/<env>/<purpose>` (bare paths too) resolve through the store bound by `SECRET_STORE`; pinned `aws-sm:` / `huawei-csms:` still parse (superset of kiorex-platform `channel-config/secret-ref.ts`). Cache with TTL capped by store expiry; rotation events, `invalidate`, current+previous for webhook verification; `SecretHandle` redacts in String/JSON/inspect; fail closed (missing, backend error, expired, wrong environment, local store in production, CSMS name > 64). Tests: `platform/test/secret-store.test.ts` 12/12 pass; platform suite 207/217 pass, the 3 failures are pre-existing product drift (kiorly-lab baseline, Clinic push/sigv4 copies, registry snapshot), none in the engines. Tarball `kiorex-engines/kiorex-engines-0.11.0.tgz`. Evidence: FIXTURE_TESTED (no real AWS or Huawei call). Huawei CSMS endpoint host is not defaulted: founder verifies it on the official Regions and Endpoints page.
+- 3 Dec, step 2 (G15 integration): proposal sent to WS2 pay-core (shared notes `ws4-secret-store-integration-for-pay-core.md`): vendor engines, one boot resolver bound by `SECRET_STORE`, PSP_SECRETS as neutral `secret:` refs, `resolveForVerification` for webhook HMACs, `assertAll` readiness gate, `channel-config/secret-ref.ts` re-exports `secretStore`. WS4 does not edit pay code. Awaiting WS2 answer.
+- 3 Dec, step 3 (G15 IaC), commit f7ec71c: `infra/tofu/modules/payment_secrets/{aws,huawei}` (dedicated KMS key with rotation, one container per PSP purpose, read-only policy, optional CSMS events to SMN), names identical to the engine's, `tofu validate` OK for both modules and both examples (huaweicloud 1.101.0 schema checked). Never applied, not wired into `modules/stack`. Engines 0.11.1: `__UNSET__` container value = NOT_FOUND. UNVERIFIED: Huawei Egypt region, CSMS endpoint host, IAM action names, CSMS event type names (founder).
+- 3 Dec, steps 4-5 (mandate 38, G17): observability as code `platform/observability/payments` (24 metrics with bounded labels, 19 alerts covering all 11 mandate-38 classes, 4 dashboards; generated Prometheus rules, Grafana JSON, METRICS.md; not deployed; emitters are WS2). Test `platform/test/pay-observability.test.ts` 6/6 (metrics defined, labels declared and privacy-safe, every class covered, runbook anchors resolve, generated files current). Docs: `PAY_SECURITY_ARCHITECTURE.md`, `PAY_THREAT_MODEL.md` (STRIDE, 30 threats, top 6 to close before live cards), `PAY_PCI_READINESS.md` (scope, redirect data flow, acquirer/QSA questions; SAQ not assumed: merchant-of-record vs service-provider decides SAQ A vs SAQ D-SP/ROC; A-EP if embedded fields), `PAY_INCIDENT_RUNBOOK.md`, `PAY_SECRET_ROTATION_RUNBOOK.md`, `PAY_DR_RUNBOOK.md`.
 ### WS5
 ### WS6
 ### WS7
