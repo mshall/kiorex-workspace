@@ -43,7 +43,7 @@ Each area is scored on built and tested evidence only. Points are taken off for 
 | Scalability and resilience | 10 | 7 | Load test (in-process, SIMULATED): 219 payments/s at stress, create p95 412 ms, 0 errors, 0 duplicate attempts, ledger balanced (`PAY_LOAD_RESULTS_2026-12-03.md`). Durable webhook inbox with dead-letter queue and authorised replay. Scenario F and xp-26: timeout is UNKNOWN and never failed over | Load not run on deployed infrastructure. The DR runbook has not been drilled, and RPO and RTO are not approved (D26). Provider latency and availability are unmeasured |
 | Security and compliance | 10 | 7 | Cloud-neutral secret store with strict references (`47203bba`, `9a8582c7`); scenario J1 to J6 PASS. Pilot and production refuse real mode without a bound store (`9facb911`). Two-person real-mode approval. Product-key HMAC, signed callbacks, MFA step-up on governance. Security suite 31/31. Threat model (25 threats), PCI readiness pack. ADR-011 guards kept | SAQ or ROC not determined (D22). IaC written but not applied. Threat-model risk 5 (checkout script inventory and integrity, PCI gap 3) is open. Risk 6 (no medical data to providers) is now enforced: port and wire allow-lists on every adapter, checked in CI (`3cb53efe`). The scheduled CI secret and code scans are not set up |
 | Multi-tenant | 5 | 4.5 | Scenario E: two merchants, two accounts, separate secret references; cross-tenant and cross-product reads give 404 or 403. Saved methods are bound to their merchant (`c4f93d02`) and patient methods to a Passport grant (`c8d4e576`). Partner scoping on documents (G22 integration test) | Merchant choice offered (`3cb53efe`): `methods` lists the organisation's merchants with their methods and the one selected; a control-plane rule (`merchantSelection`) or `isDefault` picks one; otherwise 422 MERCHANT_AMBIGUOUS carries the choices. The Clinic still has to show the choice in its UI |
-| Operational management | 5 | 3 | Payment Control Center: every panel on a WS2 API (`9fe5490b`), Playwright with axe 48/48 in EN and AR. Metrics emitters (WS2), 24 metrics, 19 alerts and 4 dashboards as code. Incident, rotation and DR runbooks | The console has only run against wire-shape fixtures, not a real API and database. Alerts are not deployed and have no named owners (D26). `kiorly_finance` access is undecided (D32) |
+| Operational management | 5 | 3 | Payment Control Center: every panel on a WS2 API; run on the real stack (real API, private Postgres, pay-core fixtures, SIMULATED provider; `0159fdec`), Playwright with axe 48/48 in EN and AR including maker-checker, emergency stop with step-up and credential status. Metrics emitters (WS2), 24 metrics, 19 alerts and 4 dashboards as code. Incident, rotation and DR runbooks | Not run on deployed infrastructure or with a real provider. Finance is refused disputes, settlements and reconciliation runs by the API (OpsOnly; decision open). Alerts are not deployed and have no named owners (D26). `kiorly_finance` access is undecided (D32) |
 | Testing and production readiness | 5 | 2.5 | Unit, integration on private databases, contract kit, fixtures, scenarios A to J, load, and the cross-product E2E (222/222). Defects the suites found were fixed by their owners before the final run | No real sandbox test has run, and the isolated sandbox pipeline (G14) cannot run until secret references resolve. Production readiness evidence is nil |
 | **Total** | **100** | **81** | | |
 
@@ -117,7 +117,7 @@ The activation preconditions from [`PAY_SANDBOX_AND_ACTIVATION.md`](PAY_SANDBOX_
 | Ledger invariants verified | Met: G16 VERIFIED_IMPLEMENTED; H, xp-28 |
 | Unknown outcomes cannot cause unsafe failover | Met, SIMULATED (F, xp-26) |
 | Provider lifecycle; configuration governance | Met (lifecycle, maker-checker, kill switch) |
-| Payment Control Center operational | Built; FIXTURE_TESTED only. **Not met** until a real-stack run |
+| Payment Control Center operational | Met, SIMULATED: real API and private database, 48/48 (`0159fdec`); not deployed |
 | Security verified | Partly: security 31/31 and scenario J; PCI attestation open |
 | Contract tests pass | Met for the synthetic reference (33/33) and documentation fixtures |
 | Available real sandbox tests pass | **Not met:** none available (no accounts) |
@@ -159,7 +159,7 @@ D17 funds flow, aggregation, sub-merchants, payouts and stored value: Gate D and
 
 | Item | Owner area | Source |
 |---|---|---|
-| Run the Payment Control Center against a real API and database | WS6, kiorex-platform ops | WS6 log |
+| ~~Run the Payment Control Center against a real API and database~~ DONE 4 Dec (SIMULATED, `0159fdec`): 48/48 Playwright + axe on a private stack seeded with pay-core fixtures; two console fixes (dispute reference, settlement file fields); finance role gaps recorded | WS6, kiorex-platform ops | WS6 log |
 | ~~Checkout script inventory and integrity detection (threat 5, PCI gap 3)~~ DONE 4 Dec (FIXTURE_TESTED): strict document CSP on every patient web document (script-src 'self' + sha256 of each inline script, no unsafe-inline/eval, script-src-attr 'none', object-src 'none'), written at build time; `scripts/check-csp.mjs` fails the build on an unhashed inline script, an inline handler or a third-party script without SRI (none loaded today); `e2e/csp` fails if a checkout or payment page loads an unlisted script origin and proves injection is blocked; API sandbox page `script-src 'none'`. Hashes stand in for nonces (static hosting) | WS5, web | kiorex-platform `4c779a90`; `apps/web/scripts/csp.mjs` |
 | Checkout redirect host allow-list (rest of threat 5 / T-S2): the web follows only https redirects the server validated (`validateCheckoutAction`), but not yet only to the providers' configured checkout hosts; serve the allowed hosts from the control plane and refuse others. Also run `e2e/csp` in CI | WS2 (hosts in the control plane), WS5 (web check) | `PAY_THREAT_MODEL.md` top risk 5 |
 | ~~Enforcing test for the provider field allow-list, so no medical data is sent (threat 6)~~ DONE `3cb53efe`, BUILT and enforced in CI | WS2 | `PAY_THREAT_MODEL.md` T-I3 |
@@ -178,6 +178,6 @@ D17 funds flow, aggregation, sub-merchants, payouts and stored value: Gate D and
 
 - No provider behaviour has been observed. Real idempotency, webhook ordering, refund semantics, settlement files and dispute notices are unproven until a sandbox run.
 - The load figures come from an in-process run, not deployed infrastructure.
-- The Payment Control Center has not run against a real backend.
+- The Payment Control Center has run against the real API on a private database with a simulated provider only, not on deployed infrastructure.
 - No commercial, regulatory, PCI or tax approval is implied by any score.
 - Founder-checklist facts come from official pages read on 4 Dec. Sites that refused automated reading are marked NOT-FOUND, never guessed.
