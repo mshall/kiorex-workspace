@@ -2,30 +2,18 @@
   "scenario": "J cloud portability",
   "date": "2026-12-03",
   "checks": {
-    "J1": "PASS 89 files scanned",
-    "J2": "PASS 17 PSP secret purposes neutral; containers on AWS and Huawei; CSMS names within 64; per-account bare refs /kiorex/<env>/<name> neutral",
+    "J1": "PASS 91 files scanned",
+    "J2": "PASS 17 PSP secret purposes neutral; containers on AWS and Huawei; CSMS names within 64; per-account refs secret:/kiorex/<env>/<name> neutral",
     "J3": "PASS 17 references x 3 stores resolved from one configuration",
     "J4": "PASS payment_secrets aws/huawei identical variables and outputs; kx-lib.sh secret contract on both clouds (Huawei path UNVERIFIED at runtime)",
-    "J5": "OPEN J-OPEN-1, J-OPEN-2"
+    "J5": "OPEN none",
+    "J6": "PASS bare paths and cloud-pinned refs refused in pay, control plane and channel-config; secret: bound by SECRET_STORE; no binding = NO_STORE"
   },
-  "open": [
-    {
-      "id": "J-OPEN-1",
-      "what": "kiorex-platform channel-config/secret-ref.ts resolves a bare /product/env/purpose reference as AWS Secrets Manager; PSP references are bare paths, so the platform resolver would read them from AWS only",
-      "owner": "WS2",
-      "fix": "re-export @kiorex/engines secretStore (bare path = the store bound by SECRET_STORE)"
-    },
-    {
-      "id": "J-OPEN-2",
-      "what": "pay reads provider secrets straight from process.env by variable name; no resolver, so no readiness gate on the reference, no rotation awareness, no expiry, no environment pinning",
-      "owner": "WS2",
-      "fix": "resolve PSP_SECRETS through secretStore (assertAll at boot, resolve at adapter construction, resolveForVerification for webhooks)"
-    }
-  ],
+  "open": [],
   "scanned": {
-    "kiorex-platform": "f6358d36",
+    "kiorex-platform": "a399a9ac",
     "kiorex-pay-contract": "578d8fb",
-    "workspace": "8f08c64"
+    "workspace": "d374779"
   },
-  "result": "PARTIAL: no AWS service or SDK coupling in provider execution; open configuration couplings listed"
+  "result": "PASS"
 }

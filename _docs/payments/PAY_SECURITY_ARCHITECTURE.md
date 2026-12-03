@@ -8,7 +8,7 @@ Evidence labels follow the programme tracker. Nothing in this document has been 
 
 1. **No card data in Kiorex.** Card numbers (PAN), CVV and PINs are entered only on the provider's hosted page. Kiorex stores provider references and tokens, plus brand, last 4 digits and a peppered fingerprint where the provider returns them. (BUILT: `PspCapabilities.hostedCheckout`, `PaymentIntent` has no PAN field.)
 2. **No medical data to providers.** Provider requests carry the amount, currency, an opaque payment id and the return URLs. They never carry a diagnosis, prescription, clinical record or service description that reveals care. (Mandate 27. Check point: provider contract tests; threat T-I3.)
-3. **Secrets by reference, cloud-neutral.** Configuration holds `secret:/kiorex/<env>/<purpose>`. The environment's `SECRET_STORE` (AWS Secrets Manager, Huawei Cloud CSMS, or local for development) resolves it at run time through `@kiorex/engines` `secretStore`. Resolution fails closed. (FIXTURE_TESTED in engines 0.11.1; adoption by pay-core is pending, see section 6.)
+3. **Secrets by reference, cloud-neutral.** Configuration holds `secret:/kiorex/<env>/<purpose>` (a bare path is refused in platform code). The environment's `SECRET_STORE` (AWS Secrets Manager, Huawei Cloud CSMS, or local for development) resolves it at run time through `@kiorex/engines` `secretStore`. Resolution fails closed. (FIXTURE_TESTED in engines 0.11.1; adopted by pay-core, see section 6.)
 4. **Two people for money-moving configuration.** Real mode, provider credentials, routes, fees and payouts need maker-checker. (BUILT for real mode: `INTEGRATION_MODES`, `mode-guard.ts`. The control plane for the rest is WS2.)
 5. **Append-only financial records.** The ledger balances per currency at commit and refuses UPDATE and DELETE at the database. (Platform: balance at commit BUILT. Append-only and per-currency balance are P0 for WS2, G16.)
 6. **Fail closed.** A missing secret, an unknown provider outcome, an invalid route or an unverifiable webhook stops the operation. It never falls back to a default or to a second provider. (Mandate 15. Unknown outcomes are not failed over, which is BUILT for the circuit-open case only; the full attempt model is WS2.)
@@ -108,7 +108,7 @@ Huawei facts used (official API reference, read 3 Dec 2026): ShowSecretVersion `
 - **Expire:** where the store reports an expiry (CSMS `expire_time`, or a recorded vendor key expiry), the resolver warns 7 days ahead (alert at 14 days) and refuses the value after expiry.
 - **Revoke:** disable the key at the provider first, then put a new value and invalidate. The incident runbook covers suspected compromise.
 
-Integration status: proposed to WS2 pay-core on 3 Dec 2026 (shared notes, `ws4-secret-store-integration-for-pay-core.md`). Until WS2 adopts it, PSP secrets reach the platform as environment variables that the deployment fills from AWS Secrets Manager. That path works on AWS only, and scenario J records it as open.
+Integration status: adopted by WS2 on 3 Dec 2026 (kiorex-platform `47203bba`, `9facb911`): `pay/pay-secrets.ts` resolves every PSP secret through `secretStore`. A reference must name its store (`secret:` or `env:`); bare paths and cloud-pinned references are refused. Pilot and production refuse real mode when no store is bound. Scenario J passes (`PAY_SCENARIO_J_EVIDENCE.md`).
 
 ## 7. Webhook authentication and replay
 
@@ -127,7 +127,7 @@ Per provider: Paymob HMAC-SHA512 over the documented field order; Stripe signatu
 |---|---|
 | No PAN or CVV in Kiorex | BUILT (hosted checkout only); attest per PCI pack |
 | Hosted checkout preference | BUILT for card |
-| Secrets management, rotation, cloud-neutral | Engine FIXTURE_TESTED; IaC validated; adoption by WS2 pending |
+| Secrets management, rotation, cloud-neutral | Engine FIXTURE_TESTED and adopted by pay (scenario J PASS); IaC validated, not applied |
 | Webhook auth and replay protection | BUILT; durable inbox WS2 P0 |
 | Tenant isolation | LOCAL_TESTED; merchant credential isolation (scenario E) WS2 |
 | Ledger immutability | NOT_IMPLEMENTED (G16, WS2 P0) |
