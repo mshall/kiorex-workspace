@@ -106,8 +106,34 @@ No product, booking, order or ledger change is needed. The synthetic provider (`
 
 ## 8. Known limits (honest list)
 
-- SANDBOX and LIVE accounts still resolve credentials per PSP from the environment, so there is one account per provider per environment. Per-account secret references need WS4's secret store port.
-- Product notifications for orchestrated payments are an audit row and an outbox hook only. WS5 wires the product callbacks.
-- Commission netting reserved on a payout is not released when that payout fails (FAILED/RETURNED). Finance handles it by hand for now.
 - The OpenAPI document and the web/ops generated clients were not regenerated, because those apps are edited by other sessions.
 - The Clinic, Pharmacy and Lab still use their own gateways. WS5 moves them onto the product API.
+
+## 9. Second round (3 December 2026)
+
+**Secrets (scenario J, G15).** Payment secrets resolve through `@kiorex/engines` 0.11.1 `secretStore` (`pay/pay-secrets.ts`).
+- A payment secret reference must name its store:
+  - `secret:/kiorex/<env>/<purpose>` uses the store the deployment binds (`SECRET_STORE` = aws-sm | huawei-csms | local; `SECRET_ENVIRONMENT` pins the environment).
+  - `env:NAME` is a variable the runtime injected (the explicit route while no store is bound).
+- A bare path is refused (`BARE_PATH`), and so are `aws-sm:` and `huawei-csms:` (`CLOUD_PINNED`). With no binding, a `secret:` reference answers NO_STORE. Nothing ever falls back to AWS by default.
+- The same rule applies to provider-account `secretRefs` and product callback secrets in the control plane, and to `channel-config/secret-ref.ts`: a bare path is now invalid there too, and `secret:` follows `SECRET_STORE`.
+- Readiness gate: a PSP whose references do not all resolve gets the Unconfigured adapter (fail closed).
+- Values refresh every 5 minutes. Webhook verification also accepts the previous version during a rotation.
+- Workload credentials live in `common/cloud-credentials.ts` (host wiring); payment code reads no cloud variable.
+- WS4's workspace check `platform/test/pay-cloud-portability.test.ts`: J1 to J6 pass, and KNOWN_OPEN is empty.
+
+**Product callbacks.** For an orchestrated payment, every state change queues a contract event in the same transaction: `PaymentIntentStatusChanged` and, for refunds, `PaymentRefundStatusChanged` (contracts 1.46+).
+- Events are deduplicated per state and carry a `sequence` per payment, so products order by it.
+- Each event is delivered signed (`signWebhook`, the shared Kiorly scheme) to the product's URL in the control plane (`productCallbacks`, maker-checker). The callback secret is a reference.
+- A non-2xx answer is retried by the outbox. A product without a callback reads `GET payment-intents/{id}`.
+
+**Saved methods (G4, SIMULATED).** Tokens are `PaymentMethodToken` rows bound to one provider account. They carry brand and last4, never a PAN.
+- Product API: `GET saved-methods`, `POST saved-methods/{id}/revoke`, `POST saved-methods/{id}/charges` (CIT, or MIT only with recorded consent; a database CHECK enforces it too).
+- A charge is idempotent on the key and never routed or failed over. An unknown outcome stays UNKNOWN.
+- Adapter port: `chargeToken`. The synthetic provider implements it. No vendor token API has been verified (BLOCKED_EXTERNAL); WS5 moves the commission and subscription charge ports onto it.
+
+**Payout failure.** A payout that fails before money left gives its netted commission back: runs reopen, claims are un-allocated, and the netting posting is reversed. The next payout therefore nets it once. A RETURNED payout keeps its netting.
+
+**pay-contract 1.2.0** is vendored (tag v1.2.0).
+
+Known limit: for a PATIENT-owned token the product supplies the owner reference. Tenant binding of patient tokens (ownerRef plus orgId) arrives with WS5's Passport mapping.

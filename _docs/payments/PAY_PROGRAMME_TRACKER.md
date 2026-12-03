@@ -29,7 +29,7 @@ Rules for every workstream:
 | G1 four adapter interfaces | WS1, WS2, WS5 | WS1 done; WS2, WS5 open | pay-contract 1.0.0 `ports.ts`: 26 capability ports replace the four interfaces; WS2/WS5 migrate consumers |
 | G2 three Paymob copies | WS1, WS2, WS5 | WS1 done; WS2 done (platform re-exports `/psp-vendors` of pay-contract 1.0.0; vendored 1.0.0); WS5 open (Clinic gateway) | Paymob, Fawry and Stripe wire code live only in pay-contract `/psp-vendors` (platform's newer copies adopted). Revalidated: the Clinic also has a mock-shaped `paymob.gateway.ts` (sha256 over the raw body, not Paymob's HMAC) to retire (WS5) |
 | G3 payout ports | WS1, WS2 | WS1 port done; WS2 SIMULATED (flag KX_PAY_PAYOUT_LIFECYCLE): full state machine, two-person approve/submit, payout-file rail, in-transit ledger; real rail BLOCKED_EXTERNAL (bank layout LG-INT-PAY-14, counsel) | `PayoutPort` + `PAYOUT_MACHINE` (SUBMITTED is not receipt); SIMULATED in kxref; real payouts need approval |
-| G4 saved-card charging | WS1, WS2, WS5 | WS1 contract done; WS2 model only (`PaymentMethodToken`: provider-account-bound, no PAN, MIT needs recorded consent by DB CHECK; `CommissionSavedMethod.methodTokenId` link); token charge execution open (no vendor token API verified); WS5 open | `SavedMethodPort`, `TokenChargePort` (CIT/MIT), `RecurringPort`, `canChargeToken`, `reEnrolmentPlan`; no vendor token API wired (Paymob declared unsupported with reason) |
+| G4 saved-card charging | WS1, WS2, WS5 | WS1 contract done; WS2 SIMULATED: charge orchestration `6b87f590` (product API saved-methods, CIT/MIT with consent, never failed over); was model only (`PaymentMethodToken`: provider-account-bound, no PAN, MIT needs recorded consent by DB CHECK; `CommissionSavedMethod.methodTokenId` link); token charge execution open (no vendor token API verified); WS5 open | `SavedMethodPort`, `TokenChargePort` (CIT/MIT), `RecurringPort`, `canChargeToken`, `reEnrolmentPlan`; no vendor token API wired (Paymob declared unsupported with reason) |
 | G5 Radiology and Dental online payments | WS5 | open | |
 | G6 Egypt ETA | WS3 | UNSUPPORTED by founder decision (ADR-011, reaffirmed 3 Dec 2026): providers handle their own tax; guards stay | ADR-011 note in `_docs/rev23/KX-01_Decision_Log_ADRs.md`; audit corrected |
 | G7 version drift | WS1 | WS1 tooling done; consumers open | pay-contract 1.0.0 (tag v1.0.0), `kiorly-pay-compat` drift check (workspace and consumer CI), `npm run api:check` breaking-change gate; today 4 consumers INCOMPATIBLE (0.x), Radiology/Dental MISSING until WS2/WS5 re-vendor |
@@ -82,6 +82,24 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 - 3 Dec, tags fixed with the founder's approval: `v1.0.0` a6f04f4, `v1.1.0` a82a5d0 (moved from a6f04f4), `v1.2.0` 43980e0. Consumers vendor 1.2.0.
 - Open for WS1: move a second provider's wire format into `/psp-vendors` when WS2 picks one with official docs; a workspace-level CI job running `compat-check.mjs --workspace` (needs all siblings checked out in one job).
 ### WS2
+- 3 Dec, second round. Pushed to kiorex-platform main `2632d396..a399a9ac`, 9 commits, [skip ci].
+  - `47203bba`: payment secrets go through `@kiorex/engines` 0.11.1 secretStore (scenario J J-OPEN-1 and J-OPEN-2).
+    - A reference must name its store (`secret:` or `env:`); bare and cloud-pinned references are refused; channel-config has no bare-path AWS fallback.
+    - Readiness gate per PSP, rotation window, workload credentials in host wiring.
+  - `6d643c7b`: pay-contract 1.2.0.
+  - `9b258c6a`: a failed payout releases its netted commission (no double deduction).
+  - `89dac412`: product callbacks with the contract events PaymentIntentStatusChanged and PaymentRefundStatusChanged.
+  - `6b87f590`: G4 saved-method charging (SIMULATED; CIT and MIT with consent; never failed over).
+  - `4d4ec527`: environment isolation (mandate section 35).
+  - `6dc3ee5d`: merchant onboarding tracked by reference (mandate section 17).
+  - `9facb911`: pilot and production refuse real mode without a bound store.
+  - `a399a9ac`: OpenAPI and clients regenerated (869 operations).
+- Tests:
+  - Full integration suite at the secretStore commit (pre-rebase `b4779da4`): 171 suites, 1872 tests, 0 failed.
+  - After the rebase: unit 2365 passed and pay/commission/channel/comms/finance/booking/openapi integration suites green.
+  - New suites: saved methods 2, product callbacks 2, pay-secrets unit 5, environment and onboarding unit 2.
+- Pre-existing failure on main, not WS2: the unit test public-site url-policy fails because the apps/web routes `/imaging`, `/imaging/book/:referralId` and `/dental` have no robots Disallow.
+- Scenario J: WS4 pushes J1-J6 (J6 is the strict reference rule, agreed 3 Dec) after `a399a9ac`; KNOWN_OPEN is empty.
 - 3 Dec (pushed kiorex-platform main `b8258e28..f6358d36`, 5 commits, all [skip ci]):
   - `485de343`: P0 safety and core.
     - Append-only ledger (G16) with per-currency balance.
