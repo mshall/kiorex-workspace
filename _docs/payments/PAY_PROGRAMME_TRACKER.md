@@ -290,6 +290,19 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
   - Tests: api unit 426; `test/kiorly-pay.e2e.test.ts` 6/6 (fake product API: flag off, till success/decline/abandon + late-success refund, stale sequence, pay link and refunds, refused callbacks, flag switched off afterwards, renewal model C); joint `test/kiorly-pay-joint.e2e.test.ts` 2/2; full api e2e 482/484 with the isolation-sweep allow-list then fixed and one intermittent pre-existing Gate D failure (a return refunded to customer credit can exceed what is still owed; passes on rerun and on main; reported as a follow-up).
   - Open: renewal not in the joint run (no saved token set up; G4 token charging SIMULATED only); adopt pay-contract 1.3.0 `chargeSavedMethod`; NEEDS_HUMAN: control-plane merchant per pharmacy (STANDALONE) and the Kiorly SaaS merchant, product key `kiorly-pharmacy`, callback URL and secret reference, a provider sandbox run.
   - WS2 follow-up (4 Dec): the duplicate Content-Type was already fixed on kiorex-platform main `c4f93d02`; the joint run used an older tip. The Pharmacy's raw-bytes read stays. Renewals for real: the pharmacy's saved card token must be enrolled with merchantId = the Kiorly SaaS merchant (tokens are bound to their merchant; any other answers 404).
+- 4 Dec, patient app final pass (kiorex-platform main `c6bc29cf`, `d25999cb`):
+  - An unknown checkout action type renders as pending (WS2 guidance); a malformed known action is refused.
+  - Checked against pay-contract 1.3.0: it adds only link and saved-method clients, and CheckoutAction is unchanged, so the app's copy still matches.
+  - Entry point: an orchestrated deposit (`deposit-checkout` answers `orchestrated` and `paymentId`) opens the payment screen from the appointment and from booking checkout. Non-orchestrated deposits keep the hosted page.
+  - Jest 46 suites, 393 pass. Playwright 18/18 (Pay flows 5 x EN/AR: methods, card redirect then paid from the server, cash reference and QR, saved methods and refunds, deposit entry, off state).
+- Staff app final (kiorly `32571aa`): a Kiorex marketplace Radiology booking answers `MARKETPLACE_PAYMENT_NOT_ENABLED` (FD-R05), so the desk is told to take the payment at the centre. A new 72-hour link (`REQUIRES_METHOD`) reads as waiting.
+- WS5 mobile status: done for every served route (FIXTURE_TESTED).
+- Still open:
+  - Dental payments in the patient app: there is no patient route for dental invoices or payments (the platform's `dental-care` serves plan, visits and recalls only). Patients pay a dental invoice through the 72-hour Kiorly Pay link the desk sends (web). An in-app list needs a patient dental-payments route (close-platform / dental).
+  - Clinic and Nurse payment status in the staff app: the Clinic's staff Pay routes are not checked yet.
+  - Imaging payment through Kiorex stays off until FD-R05 is decided.
+
+
 ### WS6
 **3 Dec 2026, kiorex-platform main 844e9701 `[skip ci]`** (worktree `_wt/pay-ws6`, branch pay/ws6). Ops console `/pay-control`, one route per module, over the WS2 APIs only; no backend payment logic written.
 - Modules: executive (live health from `metrics`, all-time status from `payments/dashboard`, configuration footprint); providers (accounts, deployed adapters, eight-layer capability matrix, retirement blockers, secret references by NAME, lifecycle activate / suspend / drain / disable / retire); countries (profiles, account coverage); merchants (links, KYB by reference); routing (policy, rules, reorder, simulation, decision history with candidate reasons); financial operations (transactions, attempts + resolve-unknown, refunds, disputes + due, settlements, payouts, reconciliation, failed webhook events with reasoned replay, statements); governance (PAY_CONTROL_PLANE versions, approve / reject, diff, audit trail, rollback as a new version, kill switches with second-person lift, credential and callback references).
