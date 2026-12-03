@@ -160,7 +160,8 @@ D17 funds flow, aggregation, sub-merchants, payouts and stored value: Gate D and
 | Item | Owner area | Source |
 |---|---|---|
 | Run the Payment Control Center against a real API and database | WS6, kiorex-platform ops | WS6 log |
-| Checkout script inventory and integrity detection (threat 5, PCI gap 3) | WS4 or WS5, web | `PAY_THREAT_MODEL.md` |
+| ~~Checkout script inventory and integrity detection (threat 5, PCI gap 3)~~ DONE 4 Dec (FIXTURE_TESTED): strict document CSP on every patient web document (script-src 'self' + sha256 of each inline script, no unsafe-inline/eval, script-src-attr 'none', object-src 'none'), written at build time; `scripts/check-csp.mjs` fails the build on an unhashed inline script, an inline handler or a third-party script without SRI (none loaded today); `e2e/csp` fails if a checkout or payment page loads an unlisted script origin and proves injection is blocked; API sandbox page `script-src 'none'`. Hashes stand in for nonces (static hosting) | WS5, web | kiorex-platform `4c779a90`; `apps/web/scripts/csp.mjs` |
+| Checkout redirect host allow-list (rest of threat 5 / T-S2): the web follows only https redirects the server validated (`validateCheckoutAction`), but not yet only to the providers' configured checkout hosts; serve the allowed hosts from the control plane and refuse others. Also run `e2e/csp` in CI | WS2 (hosts in the control plane), WS5 (web check) | `PAY_THREAT_MODEL.md` top risk 5 |
 | Enforcing test for the provider field allow-list, so no medical data is sent (threat 6) | WS1, pay-contract | `PAY_THREAT_MODEL.md`; rule only in `ports.ts` |
 | Scheduled gitleaks, semgrep and dependency scans on payment paths; wire `payment_secrets` into `modules/stack` | WS4, infra | WS4 follow-ups |
 | Isolated sandbox CI job for the contract kit (ready to switch on with references) | WS1, WS2 | G14 |

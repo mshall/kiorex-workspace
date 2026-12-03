@@ -84,5 +84,5 @@ The most expensive failure is a payment charged twice because an attempt with an
 2. Durable webhook inbox (T-R2, T-S1). WS2.
 3. Provider call outside the transaction, with a persisted attempt (T-D4, double charge). WS2.
 4. Payment secrets through the cloud-neutral store, with the readiness gate (T-I1, T-D2, G15). WS2 adopting WS4.
-5. Checkout redirect allow-list, CSP and script inventory on the redirecting pages (T-S2, PCI). WS2, WS5.
+5. Checkout redirect allow-list, CSP and script inventory on the redirecting pages (T-S2, PCI). WS2, WS5. CSP, SRI rule and script inventory DONE 4 Dec (kiorex-platform 4c779a90, FIXTURE_TESTED); the provider-host redirect allow-list remains.
 6. Provider request field allow-list test: no medical data (T-I3). WS1.
