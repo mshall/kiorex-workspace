@@ -13,7 +13,7 @@ import { XP, count } from '../../src/xp.js';
  * The Clinic order is real (the Clinic doctor drafts and issues it). The harness then plays the Clinic's integration call that places it at the Lab
  * (client kl_dev_clinic, sourceRef = the Clinic order id), because that is the step a Clinic integration makes for a direct order.
  * Release v1 (85) on KIORLY_CLINIC_IMPORT -> correct to 92 -> sign v2 -> release v2. The Clinic must show v2 current, v1 SUPERSEDED, exactly one correction applied,
- * and the Lab's clinic-target outbox rows each SENT once.
+ * and the Lab's clinic-target outbox rows each SENT once. Since G-XP-05 (founder yes, 3 Dec 2026; ADR-080 amendment 1, Lab 7ae7fb8) the structured values travel too: 92 current, 85 withdrawn.
  */
 const DOCTOR = { email: 'physician@kiorly.com', password: 'demo' };
 const CLINIC_MKT = { key: 'kx_dev_client', secret: 'kx_dev_secret_change_me' }; // the xp Clinic's seeded MARKETPLACE dev client (synthetic)
@@ -114,7 +114,7 @@ describe.skipIf(!XP)('xp-04b G-P0-01 direct path: Lab LAB_CLINIC_EVENTS=on -> si
     }
   }, 180_000);
 
-  it('the ordering Clinic shows v2 current and v1 SUPERSEDED, the doctor sees 92 (85 withdrawn), exactly one correction applied', async () => {
+  it('the ordering Clinic shows v2 current and v1 SUPERSEDED, the structured value 92 is current and 85 withdrawn (G-XP-05), exactly one correction applied', async () => {
     await waitFor('Clinic import v2', async () => (await sql('kiorly', `select 1 from "LabResultImport" where "orderId" = $1 and "reportVersion" = 2`, [clinicOrderId])).length > 0, 40_000, 500);
     await new Promise((r) => setTimeout(r, 3000)); // let any duplicate delivery arrive before counting
     const imps = await sql('kiorly', `select "reportVersion" v, status, "supersededByVersion" sb from "LabResultImport" where "orderId" = $1 order by "reportVersion"`, [clinicOrderId]);
@@ -124,8 +124,12 @@ describe.skipIf(!XP)('xp-04b G-P0-01 direct path: Lab LAB_CLINIC_EVENTS=on -> si
     expect(await count('kiorly', `select 1 from "LabResultValue" where "orderId" = $1 and coalesce(withdrawn, false) = false and "valueNum" = 85`, [clinicOrderId])).toBe(0);
     const seen = await doctor('GET', `/clinical/lab-orders/patients/${patientId}/results`);
     expect(seen.status, JSON.stringify(seen.body)).toBe(200);
-    // structured values travel only with a vault consent (Kiorex booking orders); a direct Clinic order carries the report (link + version), so 92 is asserted only when values arrived
-    if (await count('kiorly', `select 1 from "LabResultValue" where "orderId" = $1`, [clinicOrderId])) expect(JSON.stringify(seen.body)).toContain('92');
+    // G-XP-05 (founder, 3 Dec 2026; ADR-080 amendment 1, Lab 7ae7fb8): structured values reach the ordering Clinic on the direct path under KIORLY_CLINIC_IMPORT,
+    // and the corrected value replaces the old one
+    const current = await waitFor('Clinic current value 92', async () => { const r = await sql('kiorly', `select "valueNum" v from "LabResultValue" where "orderId" = $1 and coalesce(withdrawn, false) = false`, [clinicOrderId]); return r.some((x: any) => Number(x.v) === 92) ? r : undefined; }, 40_000, 500);
+    expect(current.map((x: any) => Number(x.v)), 'only the corrected value is current').toEqual([92]);
+    expect(await count('kiorly', `select 1 from "LabResultValue" where "orderId" = $1 and withdrawn = true and "valueNum" = 85`, [clinicOrderId]), 'the version-1 value arrived and was withdrawn, not deleted').toBeGreaterThanOrEqual(1);
+    expect(JSON.stringify(seen.body)).toContain('92');
     // nothing for the Clinic was dead-lettered or left pending
     expect(await count('kiorly_lab', `select 1 from "OutboxEvent" where target = $1 and "orderingKey" = $2 and status <> 'SENT'`, [clinicTarget(), `order:${labOrderId}`])).toBe(0);
   }, 90_000);

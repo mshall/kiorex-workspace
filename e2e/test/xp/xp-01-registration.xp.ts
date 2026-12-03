@@ -10,6 +10,8 @@ import { recordDevGate } from '../../src/verticals.js';
  * human may link (name, phone and date of birth never auto-merge), reject, a parallel double accept, the Clinic events reaching Kiorex without PHI, cross-tenant refusal, and the
  * Kiorex Health Passport redeemed by the Clinic through the REAL signed partner route (KIOREX_PASSPORT_MODE=real on this stack), including token replay.
  * Staff fixtures are synthetic users added to synthetic tenants of this private database (the seeded demo tenant named after the pilot group is never used).
+ * Since the founder decisions of 3 Dec 2026: the whole inbox is run by a RECEPTIONIST (G-XP-04, 5A) and the identity events leave the Clinic with the product default,
+ * no PATIENT_IDENTITY_EVENTS_OUTBOX override on this stack (G-XP-03, 4A).
  */
 describe.skipIf(!XP)('xp-01 F1 registration: QR, duplicate and human review, Health Passport, cross-tenant', () => {
   const tag = randomUUID().slice(0, 6);
@@ -23,9 +25,10 @@ describe.skipIf(!XP)('xp-01 F1 registration: QR, duplicate and human review, Hea
   const pending = async () => (await kiorly(recA, 'GET', `/registration/submissions?status=PENDING_REVIEW&clinicId=${clinicA}`)).body;
 
   beforeAll(async () => {
-    // tenant A = the seeded synthetic demo group (its clinic admin registers: RECEPTIONIST is not in PATIENT_MUTATE_ROLES without a tab grant), tenant B = the KX-DEV group (an outsider for the cross-tenant checks)
-    tenantA = (await q('kiorly', `select "tenantId" from "User" where email = 'clinicadmin@kiorly.com'`))[0].tenantId;
-    recA = await staffLogin('clinicadmin@kiorly.com');
+    // tenant A = the seeded synthetic demo group, run by its seeded RECEPTIONIST with no nav-tab grant (G-XP-04, founder 5A, 3 Dec 2026: the front desk manages QR registration
+    // by default); tenant B = the KX-DEV group (an outsider for the cross-tenant checks)
+    tenantA = (await q('kiorly', `select "tenantId" from "User" where email = 'receptionist@kiorly.com' and role = 'RECEPTIONIST'`))[0].tenantId;
+    recA = await staffLogin('receptionist@kiorly.com');
     const me = await kiorly(recA, 'GET', '/auth/me');
     clinicA = me.body?.clinicId ?? me.body?.clinics?.[0]?.id ?? (await q('kiorly', `select id from "Clinic" where "tenantId" = $1 order by "createdAt" limit 1`, [tenantA]))[0].id;
     tenantB = (await q('kiorly', `select "tenantId" from "User" where email = 'kxdev.mona.fahmy@kiorly.dev'`))[0].tenantId;
@@ -34,7 +37,13 @@ describe.skipIf(!XP)('xp-01 F1 registration: QR, duplicate and human review, Hea
     await recordDevGate(ops, 'kiorex.health_passport').catch(() => undefined); // private database only: launch gate evidence is labelled DEV-ONLY-NOT-A-REAL-GATE
   });
 
-  it('QR link: staff create a branch link; the public page answers for it and the same 404 for a tampered token', async () => {
+  it('the RECEPTIONIST (no tab grant) holds the registration rights by default (G-XP-04)', async () => {
+    expect(await count('kiorly', `select 1 from "User" where email = 'receptionist@kiorly.com' and role = 'RECEPTIONIST'`)).toBe(1);
+    const inbox = await kiorly(recA, 'GET', `/registration/submissions?status=PENDING_REVIEW&clinicId=${clinicA}`);
+    expect(inbox.status, JSON.stringify(inbox.body)).toBe(200);
+  });
+
+  it('QR link: the receptionist creates a branch link; the public page answers for it and the same 404 for a tampered token', async () => {
     const l = await kiorly(recA, 'POST', '/registration/links', { clinicId: clinicA, kind: 'BRANCH_PERMANENT' });
     expect(l.status, JSON.stringify(l.body)).toBe(201);
     token = l.body.token; linkId = l.body.id;
