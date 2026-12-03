@@ -51,14 +51,31 @@ resource "aws_cloudfront_origin_access_control" "site" {
 }
 
 # SPA routing on the default behavior only: a path without a file extension serves /index.html. /api/* is a separate behavior and is untouched.
+# Prerendered first screens of the patient web (kiorex-platform b3a0deb4, apps/web/scripts/prerender.mjs; phone LCP 4.57 s to 1.05 s): on the
+# kiorex.marketplace host ONLY, the exact paths in apps/web/scripts/prerender-routes.json get their snapshot file (uploaded no-cache next to
+# index.html by scripts/sync-static-site.sh). Every other site shares this function and keeps plain SPA routing (the Host check).
+locals {
+  prerender_hosts = [for k, s in var.sites : s.fqdn if k == "kiorex.marketplace"]
+}
 resource "aws_cloudfront_function" "spa" {
   name    = "${var.name_prefix}-spa-rewrite"
   runtime = "cloudfront-js-2.0"
   publish = true
   code    = <<-JS
+    var PRERENDER_HOSTS = ${jsonencode(local.prerender_hosts)};
+    var PRERENDERED = {
+      "/en/signin": "/prerender/en/signin.html",
+      "/ar/signin": "/prerender/ar/signin.html",
+      "/en/welcome": "/prerender/en/welcome.html",
+      "/ar/welcome": "/prerender/ar/welcome.html"
+    };
     function handler(event) {
       var r = event.request;
-      if (r.uri.indexOf('.') === -1) { r.uri = '/index.html'; }
+      if (r.uri.indexOf('.') !== -1) { return r; }
+      var host = r.headers.host ? r.headers.host.value : '';
+      var p = r.uri.replace(/\/+$/, '');
+      if (PRERENDER_HOSTS.indexOf(host) !== -1 && PRERENDERED[p]) { r.uri = PRERENDERED[p]; return r; }
+      r.uri = '/index.html';
       return r;
     }
   JS
