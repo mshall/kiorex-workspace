@@ -17,6 +17,12 @@ Gate D asks for financial invariants that are tested, not asserted: double-entry
 - Dental billing and Radiology charges: Radiology records charges locally (`RadiologyChargeCaptured`) with no Kiorex money path; no dedicated invariant suite yet.
 - Restore of a ledger from backup and replay after restore (that is Gate F operations evidence).
 
-## Founder decision
+## Founder decision (3 Dec 2026)
 
-The evidence above is what Gate D asked for on every ledger that moves money today, at LOCAL level. Whether that is enough to mark Gate D satisfied for the Egypt pilot, and with which conditions (real PSP sandbox run, counsel approval), is the founder's call.
+**Decision 1C: Gate D stays OPEN.** The LOCAL evidence above is accepted as the engineering part. The gate closes only when, in addition:
+
+1. a real PSP **sandbox** run is evidenced for each PSP used in the pilot (signatures, capture, refund, settlement file, chargeback where the sandbox supports it), recorded per provider in handbook 06 (Real-Provider Readiness Pack); no real transaction is simulated;
+2. counsel's written **funds-flow approval** (COM-3 gate) is on file for the pilot market;
+3. **Dental** and **Radiology** have money-check (invariant) suites of the same shape as the four above (balanced entries or charge records, idempotent replay, refund and reversal bounds, positive control). Implementation: close-rad-dental, running.
+
+Until then the status is OPEN; no code, test or document records the gate as satisfied.

@@ -500,3 +500,15 @@ Both products are built as production products and stay OFF until these close. O
 | 18.10 | Penetration test, clinical safety case, native-speaker clinical review of Arabic text | Both | F |
 | 18.11 | Hosting: deploy topology, object store, backups, scheduler, Prometheus scrape (deploy session; AWS test, Huawei Egypt for production per the environment rule) | Both | F |
 | 18.12 | Real-device and Android runs, store submission, the iOS 27 large-title check on the remaining patient screens | Apps | F, T |
+
+## 19. Founder decisions of 3 Dec 2026 (cross-product closure pass)
+Recorded from the founder's answers to the open items of the cross-product harness (gap ids in `platform/traceability/gap-list.json`). Implementation is with the named sessions; nothing here is deployed or switched on in a live environment.
+
+| # | Item | Decision | Implementation | What still needs a human |
+|---|---|---|---|---|
+| 19.1 | Gate D, financial integrity (G-P0-04) | 1C: stays OPEN until a real PSP sandbox run and counsel's funds-flow approval; Dental and Radiology must get money-check suites | close-rad-dental (money checks); evidence pack `_docs/phase0/GATE_D_EVIDENCE.md` | F: PSP sandbox accounts and runs (section 5); C: funds-flow approval (section 11, Counsel); F: marking the gate satisfied |
+| 19.2 | Kiorex to Radiology (G-XP-01) | 2a-A signed Radiology booking API; 2b-A Passport client-credentials service identity for Kiorex; 2c-A facility-to-partner mapping in the ops console | close-rad-dental (API), close-platform (contract, identity, Kiorex adapter, flag default off) | A/F: register the service client per environment (section 4); ops: map each facility to its partner |
+| 19.3 | Clinic identity events outbox (G-XP-03) | 4A: on by default everywhere | close-clinic | none beyond the normal deploy approval |
+| 19.4 | QR self-registration rights (G-XP-04) | 5A: RECEPTIONIST manages QR registration by default | close-clinic | none |
+| 19.5 | Structured lab values on the direct Lab to Clinic path (G-XP-05) | Yes, with an ADR-080 amendment | close-lab, close-clinic | DPO: confirm the consent text covers values to the ordering Clinic |
+

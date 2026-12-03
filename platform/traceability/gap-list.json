@@ -149,7 +149,8 @@
    ],
    "effort": "L (multi-week, external dependencies)",
    "progress": "Kiorex part of gate D: financial-invariants suite for the Kiorex Pay ledger (kiorex-platform 8619b3c2, 3 seeds x 30 ops + positive control, green). Clinic, Pharmacy and Lab ledgers, gates F and G remain.",
-   "evidence": "P0 GATE_F_LOCAL_RESULTS, REGULATORY_READINESS_MATRIX"
+   "evidence": "P0 GATE_F_LOCAL_RESULTS, REGULATORY_READINESS_MATRIX",
+   "decision": "Founder, 3 Dec 2026 (1C): Gate D stays OPEN until a real PSP sandbox run and counsel funds-flow approval are evidenced; Dental and Radiology must also get money-check (invariant) suites. Gates F and G unchanged."
   },
   {
    "id": "G-P1-01",
@@ -342,7 +343,8 @@
     "xp-05 patient-view FINDING turns into a passing read-through"
    ],
    "effort": "M",
-   "evidence": "xp-run-results.json xp-05; kiorex-platform imaging.module.ts MockImagingAdapter"
+   "evidence": "xp-run-results.json xp-05; kiorex-platform imaging.module.ts MockImagingAdapter",
+   "decision": "Founder, 3 Dec 2026: 2a-A Radiology publishes a signed booking API for Kiorex; 2b-A Kiorex calls it with a Passport client-credentials service identity; 2c-A facility-to-partner mapping is set in the ops console. Implementation: close-rad-dental (Radiology API), close-platform (contract, Passport identity, Kiorex HTTP adapter behind a flag, default off). Acceptance unchanged: xp-05 without HARNESS_BRIDGED."
   },
   {
    "id": "G-XP-02",
@@ -369,10 +371,12 @@
    ],
    "risk": "With the default, Kiorex never hears registration outcomes; the xp harness runs with the switch on and says so",
    "acceptance": [
-    "decision recorded: default stays off or on per environment"
+    "decision recorded: default stays off or on per environment (recorded 3 Dec 2026: on everywhere)",
+    "harness runs without the override"
    ],
    "effort": "S",
-   "evidence": "xp-run-results.json config; Clinic identity-events.service.ts"
+   "evidence": "xp-run-results.json config; Clinic identity-events.service.ts",
+   "decision": "Founder, 3 Dec 2026 (4A): the identity events outbox is ON by default in every environment. Implementation: close-clinic. Acceptance: xp-01/xp-07 pass with no PATIENT_IDENTITY_EVENTS_OUTBOX override in the harness."
   },
   {
    "id": "G-XP-04",
@@ -385,7 +389,8 @@
     "decision recorded; role matrix test updated either way"
    ],
    "effort": "S",
-   "evidence": "xp-01 uses a CLINIC_ADMIN; Clinic nav-tab-module-roles.ts"
+   "evidence": "xp-01 uses a CLINIC_ADMIN; Clinic nav-tab-module-roles.ts",
+   "decision": "Founder, 3 Dec 2026 (5A): RECEPTIONIST manages QR self-registration by default. Implementation: close-clinic. Acceptance: xp-01 registration inbox passes as a RECEPTIONIST; role matrix test updated."
   },
   {
    "id": "G-XP-05",
@@ -400,7 +405,8 @@
     "decision recorded; if yes: ADR-080 amended, Lab fan-out of LabStructuredResultsShared under KIORLY_CLINIC_IMPORT, xp-04b asserts the corrected value at the Clinic"
    ],
    "effort": "M",
-   "evidence": "xp-04b-lab-correction-direct (workspace 5c267e5): Clinic LabResultValue count 0 on the direct path; close-lab 3 Dec 2026"
+   "evidence": "xp-04b-lab-correction-direct (workspace 5c267e5): Clinic LabResultValue count 0 on the direct path; close-lab 3 Dec 2026",
+   "decision": "Founder, 3 Dec 2026: YES, with an ADR-080 amendment: a direct Clinic lab order released under KIORLY_CLINIC_IMPORT also delivers structured result values to the ordering Clinic. Implementation: close-lab (fan-out), close-clinic (intake). Acceptance: xp-04b asserts the corrected value (92, not 85) at the Clinic."
   }
  ]
 }
