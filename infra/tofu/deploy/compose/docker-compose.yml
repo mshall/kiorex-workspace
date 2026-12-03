@@ -125,3 +125,54 @@ services:
       postgres: { condition: service_healthy, required: false }
     mem_limit: 512m
     logging: *logging
+
+  # Kiorly Radiology and Kiorly Dental (repository kiorly-radiology; G-P1-08 deployability). DORMANT: each pair runs only under its compose profile, which
+  # host/kx-deploy.sh enables only when release.env carries the product's image tags AND the product is in KX_PRODUCTS (set by OpenTofu; not set today).
+  # There is no CDN behaviour, DNS name or registry service for them yet: the Caddy routes key on service ids no distribution sends. Founder approval first.
+  # Each API runs its own additive migrations on boot (role rm_app / kd_app is pre-created by host/kx-pg-reconcile.sh). Each web is a non-root nginx that
+  # serves /app/ and proxies the rest to its API on the same origin, so Caddy routes to the web container.
+  radiology-api:
+    image: ${KX_REGISTRY}/radiology-api:${RADIOLOGY_API_TAG:-unset}
+    profiles: [radiology]
+    restart: unless-stopped
+    env_file: [/opt/kx/env/radiology.env]
+    # RM_MODE=production: no simulators; PACS, payments and notifications are unconfigured and fail closed. Secrets (RM_TOKEN_SECRET, RM_ATTESTATION_SECRET,
+    # RM_IMAGE_SECRET, RM_SECRETS_KEY base64 32 bytes, RM_IDENTITY_KEY, RM_PUBLIC_BASE_URL) come from the product secret bag via kx-render-env.sh.
+    environment: { NODE_ENV: production, PORT: "4600", RM_MODE: production }
+    depends_on:
+      postgres: { condition: service_healthy, required: false }
+    mem_limit: 512m
+    logging: *logging
+
+  radiology-web:
+    image: ${KX_REGISTRY}/radiology-web:${RADIOLOGY_WEB_TAG:-unset}
+    profiles: [radiology]
+    restart: unless-stopped
+    environment: { API_UPSTREAM: "radiology-api:4600" }
+    depends_on:
+      radiology-api: { condition: service_healthy }
+    mem_limit: 64m
+    logging: *logging
+
+  dental-api:
+    image: ${KX_REGISTRY}/dental-api:${DENTAL_API_TAG:-unset}
+    profiles: [dental]
+    restart: unless-stopped
+    env_file: [/opt/kx/env/dental.env]
+    # KD_MODE=simulated is the only mode the Dental API has today (imaging referral and messaging adapters are in-process simulators; nothing leaves the
+    # system). kx-deploy.sh therefore enables the dental profile on the test environment only. Secret: KD_TOKEN_SECRET.
+    environment: { NODE_ENV: production, PORT: "4700", KD_MODE: simulated }
+    depends_on:
+      postgres: { condition: service_healthy, required: false }
+    mem_limit: 512m
+    logging: *logging
+
+  dental-web:
+    image: ${KX_REGISTRY}/dental-web:${DENTAL_WEB_TAG:-unset}
+    profiles: [dental]
+    restart: unless-stopped
+    environment: { API_UPSTREAM: "dental-api:4700" }
+    depends_on:
+      dental-api: { condition: service_healthy }
+    mem_limit: 64m
+    logging: *logging

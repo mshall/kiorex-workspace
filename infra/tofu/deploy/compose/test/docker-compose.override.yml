@@ -5,4 +5,9 @@ services:
   passport: { mem_limit: 384m }
   pharmacy-api: { mem_limit: 384m }
   lab-api: { mem_limit: 384m }
+  # dormant until enabled (profiles radiology, dental); sized for the 4 GB test host
+  radiology-api: { mem_limit: 320m }
+  radiology-web: { mem_limit: 48m }
+  dental-api: { mem_limit: 256m }
+  dental-web: { mem_limit: 48m }
   postgres: { mem_limit: 640m }

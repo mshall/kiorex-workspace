@@ -23,6 +23,13 @@ export COMPOSE_PROJECT_NAME="kx-${KX_ENV}"
 # container, enabled on exactly one host (KX_JOBS_HOST=true on host 0 only), so jobs never run twice.
 profiles=""; [ "$KX_DB_MODE" = "host" ] && profiles="localdb"
 [ "${KX_JOBS_HOST:-true}" = "true" ] && profiles="${profiles:+$profiles,}jobs"
+# Kiorly Radiology / Dental (dormant, G-P1-08): a profile runs only when the release carries the product's image tag AND OpenTofu listed the product in
+# KX_PRODUCTS (its database, secret bag and env file exist). Dental only on test: it has no production mode yet.
+for p in radiology dental; do
+  tag="$(sed -n "s/^$(tr a-z A-Z <<<"$p")_API_TAG=//p" release.env)"
+  case " $KX_PRODUCTS " in *" $p "*) in_products=1;; *) in_products=0;; esac
+  [ -n "$tag" ] && [ "$in_products" = 1 ] && { [ "$p" != dental ] || [ "$KX_ENV" = test ]; } && profiles="${profiles:+$profiles,}$p"
+done
 export COMPOSE_PROFILES="$profiles"
 docker compose --env-file release.env pull
 if [ "$KX_DB_MODE" = "host" ]; then

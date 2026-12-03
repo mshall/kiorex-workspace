@@ -72,6 +72,18 @@
 		import upstream lab-api:3200
 	}
 
+	# Kiorly Radiology and Dental (dormant, G-P1-08): no CDN behaviour sends these service ids yet, and the containers run only under their compose
+	# profiles. Each routes to the web container, which serves /app/ and proxies the API on the same origin.
+	@radiology header X-Kx-Service kiorly.radiology
+	handle @radiology {
+		import upstream radiology-web:8080
+	}
+
+	@dental header X-Kx-Service kiorly.dental
+	handle @dental {
+		import upstream dental-web:8080
+	}
+
 	handle {
 		respond "not found" 404
 	}

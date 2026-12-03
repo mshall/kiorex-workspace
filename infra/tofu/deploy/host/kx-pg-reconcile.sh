@@ -12,4 +12,11 @@ ALTER ROLE "$db" PASSWORD :'pw';
 SELECT format('CREATE DATABASE %I OWNER %I', '$db', '$db') WHERE NOT EXISTS (SELECT 1 FROM pg_database WHERE datname='$db')\gexec
 REVOKE ALL ON DATABASE "$db" FROM PUBLIC;
 SQL
+  # Kiorly Radiology / Dental run tenant queries as a NOLOGIN row-level-security role (rm_app / kd_app) that their first migration would otherwise
+  # have to create (the product login role has no CREATEROLE). Create it here and make the product role a member so `set local role` works.
+  case "$db" in radiology) app=rm_app;; dental) app=kd_app;; *) app="";; esac
+  [ -n "$app" ] && docker exec -i "$c" psql -U postgres -v ON_ERROR_STOP=1 <<SQL
+SELECT format('CREATE ROLE %I NOLOGIN', '$app') WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='$app')\gexec
+GRANT "$app" TO "$db";
+SQL
 done
