@@ -13,8 +13,8 @@ import { secondSuperAdmin } from '../../src/growth.js';
  * client-credentials token (kiorex-platform-service, synthetic secret of this private stack) -> Radiology partner API (/partner/v1: facilities, services, slots, inbound referral
  * relay, booking) -> RIS -> Radiology's own signed dispatcher -> Kiorex radiology webhook (booking found by the per-centre pseudonym) -> /me/imaging/reports read through the
  * partner API. Switches ON on this private stack only: Kiorex KX_IMAGING_HTTP_ENABLED (env), kiorex.radiology_bookings (DEV-ONLY gate evidence), Radiology radiology.partner_api
- * and radiology.inbound_inbox per organisation. Fixtures (labelled): the Kiorex-Clinic patient link row (that link is made by a booking, proven in xp-02) and the centre's
- * licence evidence at Kiorex (no product path records it for an HTTP-linked centre: FINDING below).
+ * and radiology.inbound_inbox per organisation. Fixture (labelled): the Kiorex-Clinic patient link row (that link is made by a booking, proven in xp-02). The centre's licence
+ * evidence travels in the partner Facility (contracts 1.39.0; G-XP-06 closed by Radiology a1ba3e6, platform 2042f832/af18fd8c); the pseudonym is keyed by the partner registration.
  */
 describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner API) -> exam -> report -> Kiorex -> patient', () => {
   const tag = randomUUID().slice(0, 6);
@@ -28,6 +28,7 @@ describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner 
   const T = (p: RadPrincipal) => radToken(p);
   let usSvc = '', usEq = '', licenceBefore: unknown = 'unset', patientKey = '', reportId = '', facilityId = '', registrationId = '', kxBookingId = '', centreBookingId = '', sub = '', pt = '', ops = '';
   let checker: { token: string; drop: () => Promise<void> } | null = null;
+  const centrePhone = `0100${String(Math.floor(Math.random() * 1e7)).padStart(7, '0')}`; // the centre's own patient record (never sent to Kiorex)
   const RAD_KEY = 'kx_rad_xp_dev', RAD_SECRET = 'xp_rad_webhook_secret_0123456789abcdef'; // synthetic, this private stack only (xp-stack.sh RAD_ENV)
   const FLAG = 'kiorex.radiology_bookings';
 
@@ -53,7 +54,7 @@ describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner 
     expect([200, 201], JSON.stringify(ob.body)).toContain(ob.status);
     usSvc = ob.body.services.find((s: string) => s.endsWith('_us')); usEq = ob.body.equipment.find((s: string) => s.endsWith('_us'));
     const ev = 'DEV-ONLY-NOT-A-REAL-GATE';
-    const f = await rad(T(admin), 'PUT', '/v1/config/flags', { value: { enabled: ['radiology.enabled', 'radiology.inbound_inbox', 'radiology.partner_api'], gateEvidence: { 'radiology.enabled': ev, 'radiology.inbound_inbox': ev, 'radiology.partner_api': ev } }, reason: 'xp private stack' });
+    const f = await rad(T(admin), 'PUT', '/v1/config/flags', { value: { enabled: ['radiology.enabled', 'radiology.inbound_inbox', 'radiology.partner_api', 'radiology.marketplace'], gateEvidence: { 'radiology.enabled': ev, 'radiology.inbound_inbox': ev, 'radiology.partner_api': ev, 'radiology.marketplace': ev } }, reason: 'xp private stack' });
     expect([200, 201], JSON.stringify(f.body)).toContain(f.status);
     // the centre opens itself to the marketplace with its own four switches (all off after onboarding), through its admin API
     const usDept = (await q('kiorly_radiology', `select s.department_id d, dp.branch_id b from services s join departments dp on dp.id = s.department_id where s.id = $1`, [usSvc]))[0];
@@ -61,6 +62,9 @@ describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner 
       const sw = await rad(T(admin), 'PUT', `/v1/marketplace/${level}/${id}`, { enabled: true, reason: 'xp private stack: open to Kiorex' });
       expect([200, 201], `${level} ${JSON.stringify(sw.body)}`).toContain(sw.status);
     }
+    // the centre records its own facility licence (contracts 1.39.0, Radiology a1ba3e6); the partner Facility carries it to Kiorex (G-XP-06)
+    const lic = await rad(T(admin), 'PUT', `/v1/branches/${usDept.b}/licences`, { licenceNo: `XP-LIC-${tag}`, licenceValidUntil: new Date(Date.now() + 365 * 86400_000).toISOString().slice(0, 10), reason: 'xp synthetic licence (not a real licence)' });
+    expect([200, 201], JSON.stringify(lic.body)).toContain(lic.status);
     // Kiorex side: the RADIOLOGY partner registration (ops registers it; idempotent across reruns on the same database)
     const list = await kiorex(ops, 'GET', '/admin/partners');
     if (!(list.body ?? []).some((x: any) => x.clientKey === RAD_KEY)) { const reg = await kiorex(ops, 'POST', '/admin/partners/radiology', { name: 'XP Imaging (synthetic)', baseUrl: 'http://localhost:4956', clientKey: RAD_KEY, clientSecret: RAD_SECRET, webhookSecret: RAD_SECRET, active: true }); expect(reg.status, JSON.stringify(reg.body)).toBe(201); }
@@ -97,10 +101,8 @@ describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner 
     expect((await kiorex(ops, 'PUT', `/admin/imaging/facilities/${facilityId}/radiology-link`, { registrationId, radiologyOrgId: randomUUID() })).status, 'a re-link needs relink=true and a note').toBe(409);
     expect(await count('kiorex_platform', `select 1 from "AuditLog" where action = 'imaging.facility_linked' and "resourceId" = $1`, [facilityId])).toBeGreaterThanOrEqual(1);
     const sy = await kiorex(ops, 'POST', '/admin/imaging/facilities/sync'); expect(sy.status, JSON.stringify(sy.body)).toBe(200);
-    const rec = (await q('kiorex_platform', `select "licenceValidUntil" from "ImagingFacilityRecord" where "facilityId" = $1`, [facilityId]))[0];
-    expect(rec, 'the linked facility is recorded at Kiorex by the sync').toBeTruthy(); licenceBefore = rec.licenceValidUntil;
-    // FIXTURE (labelled): the centre's facility licence evidence. The partner contract 1.36.0 carries none and Kiorex has no ops route to record it (FINDING below).
-    if (!rec.licenceValidUntil) await q('kiorex_platform', `update "ImagingFacilityRecord" set "licenceNo" = $2, "licenceValidUntil" = now() + interval '365 days' where "facilityId" = $1`, [facilityId, `XP-FIXTURE-LIC-${tag}`]);
+    const rec = (await q('kiorex_platform', `select "licenceNo", "licenceValidUntil" from "ImagingFacilityRecord" where "facilityId" = $1`, [facilityId]))[0];
+    expect(rec, 'the linked facility is recorded at Kiorex by the sync').toBeTruthy(); licenceBefore = rec;
     const prop = await kiorex(ops, 'POST', `/admin/imaging/facility-review/${facilityId}/proposals`, { action: 'APPROVE', note: 'xp synthetic centre' });
     expect(prop.status, JSON.stringify(prop.body)).toBe(201);
     expect((await kiorex(ops, 'POST', `/admin/imaging/facility-review/proposals/${prop.body.id}/confirm`)).status, 'the proposer cannot confirm').toBe(403);
@@ -109,8 +111,11 @@ describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner 
     expect(conf.body, JSON.stringify(conf.body)).toMatchObject({ status: 'APPLIED', outcome: 'VERIFIED' });
   });
 
-  it('FINDING: an HTTP-linked centre cannot be listed at Kiorex without a fixture: the partner contract carries no facility licence evidence and no Kiorex ops route records it, so APPROVE refuses LICENCE_MISSING_OR_EXPIRED', async () => {
-    expect(licenceBefore, 'the sync left the licence empty (when this fails, the gap is closed: drop the fixture)').toBeNull();
+  it('G-XP-06: the licence the centre recorded reaches Kiorex through the partner Facility (no fixture); the ops licence-evidence route is closed to a patient', async () => {
+    expect(licenceBefore).toMatchObject({ licenceNo: `XP-LIC-${tag}` });
+    expect(new Date((licenceBefore as any).licenceValidUntil).getTime()).toBeGreaterThan(Date.now());
+    const anon = await kiorex(pt, 'PUT', `/admin/imaging/facility-review/${facilityId}/licence-evidence`, { licenceNo: 'X', issuer: 'X', licenceValidUntil: '2099-01-01', documentRef: 'x' });
+    expect([401, 403], 'a patient cannot record licence evidence').toContain(anon.status);
   });
 
   it('the patient finds the verified centre, its ultrasound service and free slots at Kiorex; every answer comes from the centre over the partner API', async () => {
@@ -141,7 +146,7 @@ describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner 
   });
 
   it('Health Passport at the centre: the patient issues a QR at Kiorex, Radiology redeems it through the real signed partner route, the patient approves, staff LINK it to the centre\'s patient (the per-centre Kiorex reference a Kiorex booking needs)', async () => {
-    const reg = await rad(T(recep), 'POST', '/v1/patients', { fullName: `Xp Imaging ${tag}`, dob: '1987-05-05', phone: `0100${String(Math.floor(Math.random() * 1e7)).padStart(7, '0')}` });
+    const reg = await rad(T(recep), 'POST', '/v1/patients', { fullName: `Xp Scanpatient ${tag}`, dob: '1987-05-05', phone: centrePhone });
     expect([200, 201], JSON.stringify(reg.body)).toContain(reg.status); patientKey = reg.body.patientKey;
     const iss = await kiorex(pt, 'POST', '/me/passport/tokens', { purpose: 'IDENTITY_SHARE' });
     expect(iss.status, JSON.stringify(iss.body)).toBe(201);
@@ -245,7 +250,8 @@ describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner 
     const one = await kiorex(pt, 'GET', `/me/imaging/reports/${facilityId}/${reportId}`);
     expect(one.status, JSON.stringify(one.body)).toBe(200);
     expect(JSON.stringify(one.body.document)).toContain('No abnormality');
-    expect(JSON.stringify(one.body)).not.toMatch(new RegExp(`Imaging ${tag}|1987-05-05|0100\\d{7}`));
+    const doc = JSON.stringify(one.body);
+    for (const pii of [`Scanpatient ${tag}`, '1987-05-05', centrePhone]) expect(doc, `no ${pii === centrePhone ? 'phone' : pii} in the document Kiorex shows`).not.toContain(pii);
     expect(one.body.imagesAvailable).toBe(false);
     expect((await kiorex(pt, 'POST', `/me/imaging/reports/${facilityId}/${reportId}/images`)).status).toBe(409);
   });
