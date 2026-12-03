@@ -17,9 +17,9 @@ The one entry point for the Kiorly Pay documents (mandate section 42). Live stat
 | 29 | Incident response | [`PAY_INCIDENT_RUNBOOK.md`](PAY_INCIDENT_RUNBOOK.md) | written |
 | 30 | DR | [`PAY_DR_RUNBOOK.md`](PAY_DR_RUNBOOK.md) | written |
 | 31 | Migration strategy | [`PAY_MIGRATION_STRATEGY.md`](PAY_MIGRATION_STRATEGY.md) | written 3 Dec |
-| 32-33 | Sandbox setup, production activation | to write | pending |
-| 34 | External dependency register | to write (blockers meanwhile in the tracker) | pending |
-| 35 | G1-G23 traceability | tracker gap table (status) | detailed matrix pending |
+| 32-33 | Sandbox setup, production activation | [`PAY_SANDBOX_AND_ACTIVATION.md`](PAY_SANDBOX_AND_ACTIVATION.md) | written 4 Dec |
+| 34 | External dependency register | [`PAY_EXTERNAL_DEPENDENCIES.md`](PAY_EXTERNAL_DEPENDENCIES.md) | written 4 Dec |
+| 35 | G1-G23 traceability | [`PAY_GAP_TRACEABILITY.md`](PAY_GAP_TRACEABILITY.md) (live status: tracker gap table) | written 4 Dec |
 | 36 | Final status report and maturity score | to write when all workstreams are done | pending |
 | 43 | Founder checklist | `FOUNDER_CHECKLIST.md`, official sources only | pending |
 
