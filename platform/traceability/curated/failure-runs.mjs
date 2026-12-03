@@ -3,7 +3,7 @@
 // discrepancy (failure-run-unresolved), so this file cannot name a test that does not exist. Keyword candidates stay listed beside them.
 // Add a product's rows only from a run you executed; never copy a result from another session.
 
-const PHARMACY_RUN = { repo: "kiorly-pharmacy", commit: "f3cafff", ranAt: "2026-12-03T13:08:52Z", result: "PASS", suite: "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data" };
+const PHARMACY_RUN = { repo: "kiorly-pharmacy", commit: "cdfcdfc", ranAt: "2026-12-03T13:17:24Z", result: "PASS", suite: "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data" };
 const ph = (file, title) => ({ ...PHARMACY_RUN, file: `apps/api/test/${file}.e2e.test.ts`, title });
 
 const RADIOLOGY_RUN = { repo: "kiorly-radiology", commit: "8c8a376", ranAt: "2026-12-03T13:10:17Z", result: "PASS", suite: "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped" };

@@ -213,6 +213,7 @@
     "flags": [
       "pharmacy.comms_via_hub [locked]",
       "pharmacy.forecasting",
+      "pharmacy.identity_events [locked]",
       "pharmacy.insurer_claims",
       "pharmacy.kiorex_orders",
       "pharmacy.module"

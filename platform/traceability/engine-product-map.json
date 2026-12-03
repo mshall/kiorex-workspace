@@ -9,7 +9,7 @@
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "c921f036",
+    "sha": "d8a52363",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -59,9 +59,9 @@
     "localHead": "ef09446b"
    },
    "workspace-root": {
-    "sha": "647f7fad",
-    "ref": "HEAD",
-    "localHead": "647f7fad"
+    "sha": "e8a100d0",
+    "ref": "origin/main",
+    "localHead": "6a0481ca"
    }
   },
   "labels": [
@@ -99,7 +99,7 @@
    "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.33.0.tgz"
   },
   "kiorex-platform": {
-   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.33.0.tgz",
+   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.36.0.tgz",
    "@kiorex/engines": "file:../../vendor/kiorex-engines-0.9.1.tgz",
    "@kiorex/erx-core": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
@@ -312,7 +312,7 @@
    "productName": "Kiorex marketplace",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "34 source file(s) match the engine signature",
+   "adoptionBasis": "35 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
     "kiorex-platform:apps/api/src/passport",
@@ -325,7 +325,7 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 18,
+    "sourceFiles": 19,
     "uiFiles": 16,
     "testFiles": 6,
     "testSample": [
@@ -3838,7 +3838,7 @@
    "productName": "Kiorex marketplace",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "41 source file(s) match the engine signature",
+   "adoptionBasis": "46 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
     "kiorex-platform:apps/api/src/growth/referral",
@@ -3851,9 +3851,9 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 22,
-    "uiFiles": 19,
-    "testFiles": 14,
+    "sourceFiles": 25,
+    "uiFiles": 21,
+    "testFiles": 16,
     "testSample": [
      "kiorex-platform:apps/api/src/growth/referral/referral-code.unit.spec.ts",
      "kiorex-platform:apps/api/src/growth/referral/referral-fraud.unit.spec.ts",
@@ -9439,7 +9439,7 @@
    "sharedEngineImports": [
     "providers"
    ],
-   "version": "@kiorex/engines 0.9.1; @kiorex/contracts 1.33.0",
+   "version": "@kiorex/engines 0.9.1; @kiorex/contracts 1.36.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
@@ -9676,7 +9676,7 @@
    "sharedEngineImports": [
     "inboxRunner"
    ],
-   "version": "@kiorex/engines 0.9.1; @kiorex/contracts 1.33.0",
+   "version": "@kiorex/engines 0.9.1; @kiorex/contracts 1.36.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",

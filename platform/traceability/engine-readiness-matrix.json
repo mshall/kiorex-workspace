@@ -9,7 +9,7 @@
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "c921f036",
+    "sha": "d8a52363",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -59,9 +59,9 @@
     "localHead": "ef09446b"
    },
    "workspace-root": {
-    "sha": "647f7fad",
-    "ref": "HEAD",
-    "localHead": "647f7fad"
+    "sha": "e8a100d0",
+    "ref": "origin/main",
+    "localHead": "6a0481ca"
    }
   },
   "labels": [
@@ -1238,7 +1238,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 62,
+     "testFilesFoundStatic": 64,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",

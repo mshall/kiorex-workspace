@@ -9,7 +9,7 @@
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "c921f036",
+    "sha": "d8a52363",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -59,9 +59,9 @@
     "localHead": "ef09446b"
    },
    "workspace-root": {
-    "sha": "647f7fad",
-    "ref": "HEAD",
-    "localHead": "647f7fad"
+    "sha": "e8a100d0",
+    "ref": "origin/main",
+    "localHead": "6a0481ca"
    }
   },
   "labels": [
@@ -372,16 +372,16 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/patient-identity.e2e.test.ts:22 \"shared household phone: two different people get two records and the audit row SHARED_PHON\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
       {
        "pointer": "kiorly-pharmacy:apps/api/test/g-p1-07-identity-events.e2e.test.ts:46 \"flag ON: a new customer sharing a phone emits PatientIdentityConflictDetected (code SHARED\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -418,8 +418,8 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/tenant-isolation-sweep.e2e.test.ts:86 \"tenant B (owner, all permissions) calling EVERY route never receives tenant A's rows, and \"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -1439,8 +1439,8 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:64 \"identity: a request naming another patient than the prescription's is refused and nothing \"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -1471,16 +1471,16 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:101 \"controlled: a controlled eRx line at dispensing is 422 CONTROLLED_NOT_PERMITTED and no dis\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-controlled-erx.e2e.test.ts:27 \"an item flagged controlled by the issuer is refused and nothing is stored\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
@@ -1521,8 +1521,8 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:111 \"single dispense: 6 parallel completions with different keys -> one sale, one DISPENSE per \"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -1547,8 +1547,8 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:75 \"expiry: an eRx that expires after sign-off cannot complete, nothing moves\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -1575,16 +1575,16 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e46-uniform-inbox.e2e.test.ts:50 \"flag ON: applied once under sequential and parallel duplicates; a contract violation (4xx)\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
       {
        "pointer": "kiorly-pharmacy:apps/api/test/erx-signature.e2e.test.ts:80 \"altered drugs, quantity, validity or prescriber after signing is INVALID (L0); an unsigned\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -1611,16 +1611,16 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:61 \"Kiorex cancel racing 'ready': the order never goes back from CANCELLED and no OrderReady i\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -1659,8 +1659,8 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:155 \"partial fulfilment follows the organisation policy: ALLOW by default, REASON_REQUIRED need\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -1687,16 +1687,16 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:34 \"E30: a return retried with the same idempotency key (sequential and 4 in parallel) returns\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -1721,8 +1721,8 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:37 \"each event is enqueued once, validates against the contract, and carries no PHI (names, ph\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -1747,8 +1747,8 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e2e-standalone-offline.e2e.test.ts:23 \"STANDALONE: walk-in sale, paper Rx dispense and PO to goods receipt work; Kiorex events an\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -2364,7 +2364,7 @@
        "repo": "kiorex-platform",
        "method": "GET",
        "path": "/me/imaging/referrals",
-       "source": "apps/api/src/imaging/imaging.controller.ts:32",
+       "source": "apps/api/src/imaging/imaging.controller.ts:33",
        "resolved": true
       },
       {
@@ -2565,14 +2565,14 @@
        "repo": "kiorex-platform",
        "method": "GET",
        "path": "/me/imaging/reports",
-       "source": "apps/api/src/imaging/imaging.controller.ts:35",
+       "source": "apps/api/src/imaging/imaging.controller.ts:36",
        "resolved": true
       },
       {
        "repo": "kiorex-platform",
        "method": "GET",
        "path": "/me/imaging/reports/:facilityId/:reportId",
-       "source": "apps/api/src/imaging/imaging.controller.ts:37",
+       "source": "apps/api/src/imaging/imaging.controller.ts:38",
        "resolved": true
       }
      ]
@@ -2883,8 +2883,8 @@
      "testPointers": [
       "kiorly-radiology:apps/api/test/security.e2e.test.ts:151 \"image access: needs permission and a reconciled study; token bound to user, study and time\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:130 \"every write route needs orders.lab_radiology; issue and amend are behind the clinic.radiol\"",
-      "kiorex-platform:apps/mobile/src/__tests__/imaging-results.test.tsx:12 \"opens the viewer only for https links\"",
-      "kiorly-radiology:apps/api/test/comms-hub.e2e.test.ts:94 \"7-day purge: final rows older than 7 days keep only recipient ref, kind and subjectRef (pu\""
+      "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:124 \"booking goes to the linked centre with a scoped service token and the patient pseudonym on\"",
+      "kiorex-platform:apps/mobile/src/__tests__/imaging-results.test.tsx:12 \"opens the viewer only for https links\""
      ],
      "reviewedPointers": [
       "kiorly-radiology:apps/api/test/security.e2e.test.ts:151 \"image access: needs permission and a reconciled study; token bound to user, study and time\""
@@ -2908,9 +2908,9 @@
      "scenario": "PACS outage and retry",
      "testPointers": [
       "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\"",
-      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:53 \"a malformed event is dead at once (retrying cannot fix it); replay needs permission, a rea\"",
-      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:66 \"transient failures retry with backoff, then dead-letter; replay after the cause is fixed a\"",
-      "kiorly-radiology:apps/api/test/pacs-drive.e2e.test.ts:135 \"Drive: retry with backoff on 5xx, honours Retry-After, expired token refreshes, dead-lette\""
+      "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:159 \"a patient the centre has not linked is refused with the centre\\'s code and the referral is\"",
+      "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:171 \"failure paths: centre down = retryable 503 and the list marks it unavailable; service iden\"",
+      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:53 \"a malformed event is dead at once (retrying cannot fix it); replay needs permission, a rea\""
      ],
      "reviewedPointers": [
       "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\""
@@ -3317,16 +3317,16 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:69 \"E30: pay-by-link success webhooks in parallel (same id x3 and different ids x3) book exact\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
       {
        "pointer": "kiorly-pharmacy:apps/api/test/providers.e2e.test.ts:50 \"public webhook: bad / missing / stale signatures are 401, valid applies once, replay is de\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -3379,8 +3379,8 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/providers.e2e.test.ts:50 \"public webhook: bad / missing / stale signatures are 401, valid applies once, replay is de\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -3407,16 +3407,16 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:51 \"E30: a card refund uses a deterministic PSP idempotency key; a retry of the same return ne\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:85 \"E31: refunds never exceed payments on any sale of this organisation (recomputed from rows)\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -3469,8 +3469,8 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e27-three-way-match.e2e.test.ts:40 \"ENFORCE: payment refused until a second person accepts; creator and receiver cannot accept\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }
@@ -3505,16 +3505,16 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:71 \"seed ${seed}: 30 mixed operations keep D1 to D6 after every step\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
       {
        "pointer": "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:148 \"positive control: the checker detects a projection that drifted from its entries\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
@@ -3573,16 +3573,16 @@
       {
        "pointer": "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:131 \"D6: a customer credit payment retried with its idempotency key (sequential and 5 in parall\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e27-three-way-match.e2e.test.ts:78 \"supplier payments: 5 parallel retries with one idempotency key post once\"",
        "repo": "kiorly-pharmacy",
-       "commit": "f3cafff",
-       "ranAt": "2026-12-03T13:08:52Z",
+       "commit": "cdfcdfc",
+       "ranAt": "2026-12-03T13:17:24Z",
        "result": "PASS",
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       }

@@ -9,7 +9,7 @@
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "c921f036",
+    "sha": "d8a52363",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
@@ -59,9 +59,9 @@
     "localHead": "ef09446b"
    },
    "workspace-root": {
-    "sha": "647f7fad",
-    "ref": "HEAD",
-    "localHead": "647f7fad"
+    "sha": "e8a100d0",
+    "ref": "origin/main",
+    "localHead": "6a0481ca"
    }
   },
   "labels": [
@@ -3683,7 +3683,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/imaging/imaging.service.ts:271",
+     "handler": "apps/api/src/imaging/imaging.service.ts:278",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -3717,14 +3717,14 @@
    "consumers": [
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/imaging/imaging.service.ts:288",
+     "handler": "apps/api/src/imaging/imaging.service.ts:295",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
     },
     {
      "consumerProduct": "kiorex-platform",
-     "handler": "apps/api/src/imaging/imaging.service.ts:289",
+     "handler": "apps/api/src/imaging/imaging.service.ts:296",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"

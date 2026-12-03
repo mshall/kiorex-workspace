@@ -89,7 +89,7 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | Repo | Commit | Local checkout was |
 |---|---|---|
 | kiorly-clinic | `339ce682` | `aa197ff5` |
-| kiorex-platform | `c921f036` | `f3393250` |
+| kiorex-platform | `d8a52363` | `f3393250` |
 | kiorly-pharmacy | `cdfcdfc5` | `b25a7e66` |
 | kiorly-lab | `197560b1` | `197560b1` |
 | kiorly-radiology | `814b70c8` | `3985cd49` |
@@ -99,7 +99,7 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | kiorex-pay-contract | `243b3d1b` | `578d8fba` |
 | kiorly-staff-app | `42f6d6bd` | `3920036b` |
 | kiorex-contracts | `45e159ce` | `ef09446b` |
-| workspace-root | `647f7fad` | `647f7fad` |
+| workspace-root | `e8a100d0` | `6a0481ca` |
 
 ### What is in the registries
 
@@ -175,7 +175,7 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E49 | Reporting and Analytics | B | ? | B | B | ? | ? | B | ? | none |
 | E50 | Observability | B | ? | B | B | ? | ? | B | ? | slo, request-stats |
 
-Pinned shared packages (`@kiorex/engines` source is 0.10.0): kiorly-clinic 0.9.0, kiorex-platform 0.9.1, kiorly-pharmacy 0.10.0, kiorly-lab 0.9.1, kiorly-radiology 0.10.0. Contracts pins: kiorly-clinic 1.33.0, kiorex-platform 1.33.0, kiorly-pharmacy 1.38.0, kiorly-lab 1.37.0, kiorly-radiology 1.36.0 (index on disk is 1.38.0). 201 of 400 engine-product cells are BUILT.
+Pinned shared packages (`@kiorex/engines` source is 0.10.0): kiorly-clinic 0.9.0, kiorex-platform 0.9.1, kiorly-pharmacy 0.10.0, kiorly-lab 0.9.1, kiorly-radiology 0.10.0. Contracts pins: kiorly-clinic 1.33.0, kiorex-platform 1.36.0, kiorly-pharmacy 1.38.0, kiorly-lab 1.37.0, kiorly-radiology 1.36.0 (index on disk is 1.38.0). 201 of 400 engine-product cells are BUILT.
 
 ### Dependencies and cycles
 
