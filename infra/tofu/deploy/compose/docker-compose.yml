@@ -154,6 +154,42 @@ services:
     mem_limit: 64m
     logging: *logging
 
+  # Managed DICOM archive (ADR-105), DORMANT under profile `pacs`: Orthanc (GPL-3.0, a separate container reached only over HTTP/DICOM, never linked) with the
+  # DICOMweb plugin, its index in the host PostgreSQL (database `orthanc`, dumped by kx-backup) and every image object in the private, KMS-encrypted imaging bucket
+  # (infra/tofu/modules/imaging_archive; ORTHANC__AWS_S3_STORAGE__BUCKET_NAME and __REGION in the `orthanc` bag) through the AWS S3 storage plugin (Huawei OBS: same plugin, ENDPOINT set). Credentials: the host instance role on AWS
+  # (no access key); on Huawei an OBS key in the `orthanc` secret bag. Optional client-side encryption: STORAGE_ENCRYPTION in the bag plus the key file
+  # /opt/kx/env/orthanc-keys/master.key. No port is published: Radiology reaches http://orthanc:8042/dicom-web on the compose network (radiology.env
+  # RM_PACS_MANAGED_ARCHIVES=orthanc=<the one organisation it serves>); DICOM C-STORE (4242) from modalities needs a private link first (onboarding guide).
+  # Image: the official orthancteam/orthanc, mirrored into the registry at a pinned digest (ORTHANC_TAG), never pulled from Docker Hub by the host.
+  orthanc:
+    image: ${KX_REGISTRY}/orthanc:${ORTHANC_TAG:-unset}
+    profiles: [pacs]
+    restart: unless-stopped
+    env_file: [/opt/kx/env/orthanc.env]
+    environment:
+      ORTHANC__NAME: "kx-${KX_ENV}-archive"
+      ORTHANC__AUTHENTICATION_ENABLED: "true"
+      ORTHANC__DICOM_WEB__ENABLE: "true"
+      ORTHANC__DICOM_WEB__ROOT: "/dicom-web/"
+      ORTHANC__OVERWRITE_INSTANCES: "false"
+      ORTHANC__STORAGE_COMPRESSION: "false"
+      ORTHANC__POSTGRESQL__ENABLE_INDEX: "true"
+      ORTHANC__POSTGRESQL__ENABLE_STORAGE: "false"
+      ORTHANC__AWS_S3_STORAGE__HYBRID_MODE: "Disabled"
+      VERBOSE_ENABLED: "false"
+    volumes: ["/opt/kx/env/orthanc-keys:/keys:ro"]
+    depends_on:
+      postgres: { condition: service_healthy, required: false }
+    healthcheck:
+      # the image has python3 but no curl; 401 (authentication on) counts as up
+      test: ["CMD", "python3", "-c", "import urllib.request as u,urllib.error as e,sys\ntry: u.urlopen('http://127.0.0.1:8042/system',timeout=4)\nexcept e.HTTPError as x: sys.exit(0 if x.code==401 else 1)\nexcept Exception: sys.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    mem_limit: 768m
+    logging: *logging
+
   dental-api:
     image: ${KX_REGISTRY}/dental-api:${DENTAL_API_TAG:-unset}
     profiles: [dental]

@@ -456,3 +456,26 @@ module "erx_signing_kms_huawei" {
   signer_agency_ids          = var.erx_signing.signer_agency_ids
   break_glass_principal_arns = var.erx_signing.break_glass_principal_arns
 }
+
+# ---------------------------------------------------------------- managed DICOM archive object storage (ADR-105), off by default
+module "imaging_archive_aws" {
+  count                 = local.is_aws && var.enable_imaging_archive ? 1 : 0
+  source                = "../imaging_archive/aws"
+  name_prefix           = local.prefix
+  tags                  = local.all_tags
+  host_role_name        = module.compute_host_aws[0].role_name
+  infrequent_after_days = var.imaging_archive.infrequent_after_days
+  archive_after_days    = coalesce(var.imaging_archive.archive_after_days, 365)
+  expire_after_days     = var.imaging_archive.expire_after_days
+}
+module "imaging_archive_huawei" {
+  count                 = !local.is_aws && var.enable_imaging_archive ? 1 : 0
+  source                = "../imaging_archive/huawei"
+  name_prefix           = local.prefix
+  tags                  = local.all_tags
+  kms_key_id            = var.imaging_archive.huawei_kms_key_id
+  infrequent_after_days = var.imaging_archive.infrequent_after_days
+  archive_after_days    = coalesce(var.imaging_archive.archive_after_days, 0)
+  expire_after_days     = var.imaging_archive.expire_after_days
+}
+output "imaging_archive_bucket" { value = try(module.imaging_archive_aws[0].bucket, module.imaging_archive_huawei[0].bucket, null) }

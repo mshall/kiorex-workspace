@@ -10,4 +10,5 @@ services:
   radiology-web: { mem_limit: 48m }
   dental-api: { mem_limit: 256m }
   dental-web: { mem_limit: 48m }
+  orthanc: { mem_limit: 512m } # dormant (profile pacs); index in PostgreSQL, images in the imaging bucket, so no image bytes on the host disk
   postgres: { mem_limit: 640m }

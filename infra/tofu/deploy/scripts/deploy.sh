@@ -67,7 +67,7 @@ if [ "${KX_OFFLINE:-0}" != 1 ] && sync_dn "$(scheme)/releases/current/" "$work/p
 upsert() { local k="$1" v="$2"; grep -v "^$k=" "$rel/release.env" > "$rel/.t" || true; echo "$k=$v" >> "$rel/.t"; mv "$rel/.t" "$rel/release.env"; }
 for t in ${tags[@]+"${tags[@]}"}; do
   p="${t%%=*}"; v="${t#*=}"
-  case "$p" in platform) upsert PLATFORM_TAG "$v";; passport) upsert PASSPORT_TAG "$v";; pharmacy-api) upsert PHARMACY_API_TAG "$v";; lab-api) upsert LAB_API_TAG "$v";; radiology-api) upsert RADIOLOGY_API_TAG "$v";; radiology-web) upsert RADIOLOGY_WEB_TAG "$v";; dental-api) upsert DENTAL_API_TAG "$v";; dental-web) upsert DENTAL_WEB_TAG "$v";; *) echo "unknown product $p" >&2; exit 64;; esac
+  case "$p" in platform) upsert PLATFORM_TAG "$v";; passport) upsert PASSPORT_TAG "$v";; pharmacy-api) upsert PHARMACY_API_TAG "$v";; lab-api) upsert LAB_API_TAG "$v";; radiology-api) upsert RADIOLOGY_API_TAG "$v";; radiology-web) upsert RADIOLOGY_WEB_TAG "$v";; dental-api) upsert DENTAL_API_TAG "$v";; dental-web) upsert DENTAL_WEB_TAG "$v";; orthanc) upsert ORTHANC_TAG "$v";; *) echo "unknown product $p" >&2; exit 64;; esac
 done
 reg="${KX_REGISTRY:-}"
 # the host pulls from this value: a display name such as "kx-test" makes `docker compose pull` fail on the host, so refuse it here

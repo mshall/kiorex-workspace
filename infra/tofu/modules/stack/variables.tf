@@ -157,3 +157,19 @@ variable "erx_signing" {
   default     = { enabled = false }
   description = "The asymmetric key that signs electronic prescriptions. A paid resource: creating it is a human step. AWS uses signer_principal_arns and account_id, Huawei uses signer_agency_ids."
 }
+
+# ---- managed DICOM archive object storage (ADR-105); off unless the environment opts in --------------------------------------------
+variable "enable_imaging_archive" {
+  type        = bool
+  default     = false
+  description = "true creates the private, KMS-encrypted, versioned imaging bucket (S3 or OBS) the Orthanc archive writes to, and gives the host role access."
+}
+variable "imaging_archive" {
+  type = object({
+    infrequent_after_days = optional(number, 90)
+    archive_after_days    = optional(number) # AWS default 365 (Glacier Instant Retrieval), Huawei default 0 (COLD needs a restore)
+    expire_after_days     = optional(number) # null = never deleted by lifecycle (set only from the market's legal retention period)
+    huawei_kms_key_id     = optional(string, "")
+  })
+  default = {}
+}
