@@ -18,10 +18,14 @@ services = {
   "kiorly.marketing"   = { type = "static", with_api = false, rewrite = "directory" }       # apps/kiorly-site (multi-page, no API); test.kiorly.com
   "kiorly.admin"       = { type = "static", with_api = true, api_service = "kiorex.admin" } # the same Ops console build as kiorex.admin, Kiorly edition by host; /api/* to the Kiorex API
   "kiorly.app"         = { type = "static", with_api = false, idp_proxy = true }            # apps/kiorly-home (ADR-038): SPA fallback to /index.html for /signin and /signin/<product>; /idp/* proxied to Passport (workspaces call has no CORS); product APIs directly (CORS)
+  # 3 Dec 2026 (founder approval): Radiology and Dental on kx-test. Type api: the web container serves /app/ and proxies its own API, so every path
+  # goes to the origin. Covered by the existing *.test.kiorly.com certificate; no S3 site bucket. The Orthanc image archive stays off.
+  "kiorly.radiology" = { type = "api" }
+  "kiorly.dental"    = { type = "api" }
 }
 
-images    = ["platform", "passport", "pharmacy-api", "lab-api"]
-databases = ["platform", "passport", "pharmacy", "lab"]
+images    = ["platform", "passport", "pharmacy-api", "lab-api", "radiology-api", "radiology-web", "dental-api", "dental-web"]
+databases = ["platform", "passport", "pharmacy", "lab", "radiology", "dental"]
 
 compute = {
   instance_type  = "t4g.medium" # 2 vCPU / 4 GB Graviton. t4g.small (2 GB) works only with swap; see README sizing.

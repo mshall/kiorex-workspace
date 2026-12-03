@@ -335,6 +335,30 @@ services:
       KIOREX_REFERENCE_FEED_URL: "{url:kiorex.api}/api/v1/reference/v1"
       AUTH_MODE: "{provider_sign_in}"
       OIDC_PHONE_LINK: "{provider_phone_link}"
+  - id: kiorly.radiology
+    domain: kiorly
+    label: radiology
+    kind: web
+    exposure: public
+    dns: public
+    repo: kiorly-radiology
+    core: false
+    envs: [test]
+    status: planned
+    note: "3 Dec 2026 (founder approval): kx-test only. One CDN host; the radiology-web container serves /app/ and proxies its API on the same origin (CloudFront type api, every path to the origin). PACS is fixture-only; the Orthanc image archive stays off."
+    env:
+      RM_PUBLIC_BASE_URL: "{url:kiorly.radiology}"
+  - id: kiorly.dental
+    domain: kiorly
+    label: dental
+    kind: web
+    exposure: public
+    dns: public
+    repo: kiorly-radiology
+    core: false
+    envs: [test]
+    status: planned
+    note: "3 Dec 2026 (founder approval): kx-test only. dental-web serves /app/ and proxies dental-api on the same origin. No URL env needed today (KD_CORS_ORIGINS optional)."
   - id: kiorly.admin
     domain: kiorly
     label: admin
