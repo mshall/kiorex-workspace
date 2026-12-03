@@ -76,7 +76,7 @@ Official API access is required before any adapter is written (`kiorex-pay-contr
 |---|---|---|---|---|---|---|---|
 | Egypt (EG) | `market-registry.ts`; payment country profile in the control plane | EGP (2) | Paymob, FawryPay, Kashier, InstaPay/HTTP PSP, bank IPN, card gateway | card, wallets (Paymob integration ids), cash reference (Fawry), bank transfer and IPN | Control-plane legal entity with `platformLegalEntityId`; values NEEDS_HUMAN | VAT line and registration on Kiorex documents; no tax authority (ADR-011) | All FIXTURE_TESTED; sandbox BLOCKED_EXTERNAL (accounts) |
 | Saudi Arabia (SA) | profile exists, live only by flag | SAR (2) | none | none (mada, SADAD not integrated, G19) | not configured | no ZATCA (ADR-011) | NOT_IMPLEMENTED (G18) |
-| United Arab Emirates (AE) | profile exists, live only by flag | AED (2) | Stripe (manifest declares AE) | card through Stripe | not configured | no FTA (ADR-011) | FIXTURE_TESTED only |
+| United Arab Emirates (AE) | profile exists, live only by flag | AED (2) | Stripe (manifest declares AE; Stripe does not serve Egyptian entities, stripe.com/global checked 4 Dec) | card through Stripe | not configured | no FTA (ADR-011) | FIXTURE_TESTED only |
 | Synthetic test country (scenario D) | added by configuration in the scenario test | any | `kxref` | all | synthetic | n/a | SIMULATED |
 
 Adding a country with an existing provider is configuration only. That means a country profile, a legal entity, a merchant account, credentials as references, a routing rule and approvals. This is scenario D, FIXTURE_TESTED. Three-decimal currencies (KWD, BHD, OMR, JOD) are supported by the money code in pay-contract and the platform, but no market profile uses them yet.

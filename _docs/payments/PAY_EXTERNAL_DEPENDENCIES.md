@@ -21,7 +21,7 @@ Who acts on each row (Holder column):
 | D03 | FawryPay staging account, merchant code, secure key | Founder, Provider | Fawry sandbox run | as D02 | BLOCKED_EXTERNAL |
 | D04 | Kashier test merchant account, Payment API Key and Secret Key | Founder, Provider | Second Egypt provider sandbox (mandate section 25) | `orchestration/adapters/kashier.ts` (FIXTURE_TESTED, documentation test vector) | BLOCKED_EXTERNAL |
 | D05 | Geidea developer access | Founder, Provider | Any Geidea adapter | nothing (no adapter without official access) | OPEN |
-| D06 | Stripe account in a country Stripe supports | Founder, Provider | Stripe for AE, GB, US | Wire code and manifest (FIXTURE_TESTED) | OPEN (availability per country: see the checklist) |
+| D06 | Stripe account in a country Stripe supports | Founder, Provider | Stripe for AE, GB, US | Wire code and manifest (FIXTURE_TESTED) | OPEN; Egypt is not a Stripe country (stripe.com/global, checked 4 Dec), so this needs a UAE, GB or US entity |
 | D07 | Real-mode approval per adapter key (LG-INT-PAY-2) | Founder plus a second super admin | Any LIVE payment | `INTEGRATION_MODES` maker-checker | OPEN (by design) |
 | D08 | Fees per provider account (LG-INT-PAY-3) | Finance | Fee booking, COST routing | `cost` null = unknown, never claimed cheaper | NEEDS_HUMAN |
 | D09 | Refund windows, capture policy, 3DS policy (LG-INT-PAY-4, -5, -8) | Finance, Provider | Production configuration | config fields, no shipped value | NEEDS_HUMAN |

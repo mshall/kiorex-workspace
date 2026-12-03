@@ -21,6 +21,6 @@ The one entry point for the Kiorly Pay documents (mandate section 42). Live stat
 | 34 | External dependency register | [`PAY_EXTERNAL_DEPENDENCIES.md`](PAY_EXTERNAL_DEPENDENCIES.md) | written 4 Dec |
 | 35 | G1-G23 traceability | [`PAY_GAP_TRACEABILITY.md`](PAY_GAP_TRACEABILITY.md) (live status: tracker gap table) | written 4 Dec |
 | 36 | Final status report and maturity score | to write when all workstreams are done | pending |
-| 43 | Founder checklist | `FOUNDER_CHECKLIST.md`, official sources only | pending |
+| 43 | Founder checklist | [`FOUNDER_CHECKLIST.md`](FOUNDER_CHECKLIST.md), official sources only | written 4 Dec |
 
 Other: Kiorly Pay WS2 reference [`WS2_ORCHESTRATION_CORE.md`](WS2_ORCHESTRATION_CORE.md); load results [`PAY_LOAD_RESULTS_2026-12-03.md`](PAY_LOAD_RESULTS_2026-12-03.md); scenario J [`PAY_SCENARIO_J_EVIDENCE.md`](PAY_SCENARIO_J_EVIDENCE.md); Egypt tax research [`EGYPT_TAX_DOCUMENT_SCOPE.md`](EGYPT_TAX_DOCUMENT_SCOPE.md) (ADR-011 stands).
