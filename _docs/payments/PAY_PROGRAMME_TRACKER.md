@@ -71,6 +71,7 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 ## Workstream logs
 ### WS1
 ### WS2
+- 3 Dec: Phase 0 evidence matrix `_docs/payments/EVIDENCE_MATRIX.md` (all G1-G23 checked again at the origin tips; four new P0 findings: webhook failure deletes its receipt, provider call inside the DB transaction, ledger balance not per currency, ledger rows deleted by a test and the demo seed). Product API shape agreed with WS1: `/api/v1/kiorly-pay/v1`, product-key HMAC. Worktree `kiorex-platform/_wt/pay-ws2` (branch pay/ws2).
 ### WS3
 ### WS4
 ### WS5
