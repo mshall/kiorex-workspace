@@ -26,7 +26,7 @@ variable "purposes" {
     "paymob-secret-key", "paymob-public-key", "paymob-hmac-secret", "paymob-integration-ids",
     "fawry-merchant-code", "fawry-secure-key",
     "instapay-api-key", "instapay-webhook-secret", "bank-ipn-webhook-secret", "cardgw-api-key", "cardgw-webhook-secret",
-    "stripe-secret-key", "stripe-webhook-secret", "kiorexpay-api-key", "kiorexpay-webhook-secret", "payment-fingerprint-pepper",
+    "stripe-secret-key", "stripe-webhook-secret", "kiorexpay-api-key", "kiorexpay-webhook-secret", "payment-fingerprint-pepper", "pay-link-secret",
   ]
   validation {
     condition     = alltrue([for p in var.purposes : can(regex("^[a-z0-9][a-z0-9-]{0,40}$", p))])

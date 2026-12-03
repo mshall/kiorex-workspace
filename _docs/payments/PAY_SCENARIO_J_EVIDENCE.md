@@ -23,6 +23,9 @@ Scanned: kiorex-platform working tree `6ac88516`, kiorex-pay-contract `578d8fb`,
 | J-OPEN-3 | `pay-connection.service.ts` shows sandbox references as `/kiorex/staging/...`. The infrastructure and the store use `test`, `pilot` and `prod`. | Take the segment from `SECRET_ENVIRONMENT`. |
 | J-OPEN-4 | `PAY_LINK_SECRET` is read from the environment but is missing from the `PSP_SECRETS` catalogue, so it has no reference, no container and no readiness check. | Add the purpose `pay-link-secret` to the catalogue and to the module's `purposes`. |
 
+## Status update, 3 Dec 2026 (later)
+WS2 accepted the integration and reports J-OPEN-3 and J-OPEN-4 fixed on branch `pay/ws2`. They are not on main yet, so the result above stands. `pay-link-secret` now has a container in `payment_secrets`. J2 also checks that per-account references `/kiorex/<env>/<name>` (control-plane `ProviderAccount.secretRefs`) are neutral.
+
 ## What is not claimed
 - No real call to AWS or Huawei Cloud was made. Huawei facts come from the official API reference read on 3 Dec 2026. The Egypt region, the CSMS endpoint host, the IAM action names and the event type names are unverified (founder actions in `PAY_SECURITY_ARCHITECTURE.md` section 5).
 - The platform database-secret bootstrap (`docker-entrypoint.mjs`, `@aws-sdk/client-secrets-manager`) is outside payment code and outside this scenario. On Huawei the host contract injects `DATABASE_URL` instead.

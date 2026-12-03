@@ -70,7 +70,14 @@ test("J2 payment configuration references are cloud-neutral (no store prefix) an
   assert.ok(!/aws-sm:|huawei-csms:/.test(read(join(PLATFORM, "pay", "psp-config.ts"))), "psp-config pins a cloud");
   for (const cloud of ["aws", "huawei"] as const) { const missing = purposes.filter((p) => !modulePurposes(cloud).includes(p)); assert.deepEqual(missing, [], `${cloud} module lacks containers for ${missing}`); }
   for (const p of purposes) assert.ok(HuaweiCsmsStore.secretName(`/kiorex/prod/${p}`).length <= 64, p);
-  record("J2", `PASS ${purposes.length} PSP secret purposes neutral; containers on AWS and Huawei; CSMS names within 64`);
+  // Per-account references (WS2 control plane, ProviderAccount.secretRefs, validated as /kiorex/<env>/<name>): a bare path is neutral, i.e. it resolves
+  // through the store bound by SECRET_STORE, exactly like a `secret:` reference. Only aws-sm: / huawei-csms: prefixes pin a cloud.
+  for (const r of ["/kiorex/prod/kashier-api-key", "/kiorex/test/synthetic-acct-01-hmac", "secret:/kiorex/prod/kashier-api-key"]) {
+    const parsed = parseSecretRef(r);
+    assert.equal(parsed?.store, "bound", r); assert.equal(isCloudPinned(r), false, r);
+  }
+  for (const r of ["aws-sm:/kiorex/prod/kashier-api-key", "huawei-csms:/kiorex/prod/kashier-api-key"]) assert.equal(isCloudPinned(r), true, r);
+  record("J2", `PASS ${purposes.length} PSP secret purposes neutral; containers on AWS and Huawei; CSMS names within 64; per-account bare refs /kiorex/<env>/<name> neutral`);
 });
 
 test("J3 the same payment configuration resolves unchanged through AWS Secrets Manager, Huawei CSMS and the local store (wire-level fakes, no network)", { skip: !havePlatform }, async () => {
