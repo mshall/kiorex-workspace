@@ -4,29 +4,29 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "1461c1a4",
+    "sha": "49f89028",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "4b678d67",
+    "sha": "c921f036",
     "ref": "origin/main",
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "f7dede33",
+    "sha": "067ae441",
     "ref": "origin/main",
     "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "daac0016",
+    "sha": "1c1c3e35",
     "ref": "origin/main",
-    "localHead": "daac0016"
+    "localHead": "1c1c3e35"
    },
    "kiorly-radiology": {
-    "sha": "3985cd49",
+    "sha": "3d595e51",
     "ref": "origin/main",
-    "localHead": "aaa1d94d"
+    "localHead": "3985cd49"
    },
    "kiorex-account": {
     "sha": "282c7928",
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "3754e150",
-    "ref": "HEAD",
-    "localHead": "3754e150"
+    "sha": "b7cc41f7",
+    "ref": "origin/main",
+    "localHead": "b7cc41f7"
    },
    "workspace-root": {
-    "sha": "cc3aab8a",
+    "sha": "16be57f7",
     "ref": "HEAD",
-    "localHead": "cc3aab8a"
+    "localHead": "16be57f7"
    }
   },
   "labels": [
@@ -333,9 +333,7 @@
    "title": "Kiorex imaging port is mock-only: no HTTP hop Kiorex -> Radiology, and /me/imaging/reports reads the mock adapter",
    "owner": "close-platform (Kiorex imaging module)",
    "prerequisites": [
-    "a Radiology API for Kiorex to list facilities, slots and bookings",
-    "a Passport service identity Radiology accepts as its SERVICE principal",
-    "a mapping from imaging facility to RADIOLOGY partner registration (decisions, close-platform 2 Dec: _docs/phase0/PLATFORM_PASSPORT_CLOSURE_2026-12-02.md)"
+    "Radiology inbound /v1/inbound/events contract (exists)"
    ],
    "risk": "Clinic radiology referrals never reach a real centre through Kiorex; the patient app cannot show a real released report",
    "acceptance": [
@@ -359,8 +357,7 @@
     "xp-04 'correction reaches Kiorex' passes: v1 not VERIFIED once v2 is released"
    ],
    "effort": "S",
-   "evidence": "xp-run-results.json xp-04",
-   "resolution": "RESOLVED 2 Dec 2026: kiorex-platform dd5122d6 marks older LAB_STRUCTURED rows SUPERSEDED; xp-04 passes in run xp-2026-12-02T14-52-26-850Z"
+   "evidence": "xp-run-results.json xp-04"
   },
   {
    "id": "G-XP-03",
