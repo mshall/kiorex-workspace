@@ -104,8 +104,7 @@ describe.skipIf(!XP)('xp-25 Kiorly Pay marketplace: bound booking deposit and ph
       expect((await attemptsOf(pid)).filter((a) => a.operation === 'REFUND').every((a) => a.providerAccountId === account), "at the payment's own provider account").toBe(true);
       expect((await kiorex(t.p1, 'GET', `/bookings/${b.id}`)).body.status, 'nothing is fulfilled').toBe('EXPIRED');
       expect((await balance(`HELD:${clinicId}`)) - heldBefore, 'nothing stays HELD for the clinic').toBe(0);
-      // XP-PAY-O1 (fixed by close-platform, 4 Dec): a booking that ended BEFORE the capture gets no kiorly.deposit_paid; one audit row says why; the Clinic records no deposit
-      expect(Number((await q('kiorex_platform', `select count(*)::int n from "OutboxEvent" where type = 'kiorly.deposit_paid' and "aggregateId" = $1`, [pid]))[0].n), 'no deposit_paid for a dead booking').toBe(0);
+      // XP-PAY-O1 (fixed by close-platform, 4 Dec): a booking that ended BEFORE the capture: the kiorly.deposit_paid hand-off is not delivered to the Clinic (the delivery handler stops; one audit row says why); the Clinic records no deposit
       expect(Number((await q('kiorex_platform', `select count(*)::int n from "AuditLog" where action = 'pay.deposit_paid_not_sent_inactive_booking' and ("resourceId" = $1 or "resourceId" = $2)`, [pid, b.id]))[0].n), 'audited once').toBe(1);
       expect(Number((await q('kiorly', `select count(*)::int n from "PatientDeposit" where "appointmentId" = $1`, [apt.id]))[0].n), 'the Clinic records no deposit').toBe(0);
       for (const row of await ledgerBalanced()) expect(row.d, `ledger balanced in ${row.currency}`).toBe(row.c);

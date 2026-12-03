@@ -31,6 +31,17 @@ describe.skipIf(!XP)('xp-00 bootstrap: private stack, sources, sign-in, provider
     if ((await kiorex(p.accessToken, 'GET', '/me/profile')).body?.nameEn == null) await kiorex(p.accessToken, 'PUT', '/me/profile', { nameEn: 'Amira Hassan', preferredLocale: 'en' });
   });
 
+  it('the hub\'s product callbacks point at THIS stack: Clinic, Pharmacy and Lab status callbacks go to their private ports, signed with the secret each product verifies (the seed points at the shared dev ports)', async () => {
+    const ops = (await opsLogin()).accessToken;
+    // each product verifies with its own secret: Clinic and Lab a callback secret, the Pharmacy its comms request secret (xp-stack.sh, synthetic values)
+    for (const [product, port, ref] of [['kiorly-clinic', 4952, 'env:XP_COMMS_CALLBACK_SECRET'], ['kiorly-pharmacy', 4954, 'env:XP_COMMS_CALLBACK_SECRET_PHARMACY'], ['kiorly-lab', 4955, 'env:XP_COMMS_CALLBACK_SECRET']] as const) {
+      const r = await kiorex(ops, 'PUT', `/admin/comms/products/${product}`, { callbackUrl: `http://localhost:${port}/api/v1/webhooks/kiorex/communications`, callbackSecretRef: ref });
+      expect(r.status, `${product} ${JSON.stringify(r.body)}`).toBeLessThan(300);
+    }
+    const rows = await q('kiorex_platform', `select product, "callbackUrl" from "CommsProductConfig" where product in ('kiorly-clinic','kiorly-pharmacy','kiorly-lab') order by 1`);
+    expect(rows.every((r: any) => /localhost:49\d\d\//.test(r.callbackUrl)), JSON.stringify(rows)).toBe(true);
+  });
+
   it('Kiorex pulls the provider directory from the Clinic (signed marketplace API) and lists the KX-DEV doctors', async () => {
     const ops = await opsLogin();
     const r = await syncProviders(ops.accessToken);
