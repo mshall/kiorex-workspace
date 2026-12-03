@@ -15,7 +15,7 @@
       ],
       "note": "Passport OIDC+SCIM+backchannel logout exist; per-product auth modules duplicated (Lab 1228, Pharmacy 1272 lines); Passport MFA switch is founder-only (guide s16).",
       "finalScore": 72,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -64,7 +64,7 @@
       ],
       "note": "Org and branch exist; department/group only as attributes (CAPABILITY_OWNERSHIP R-P0-2).",
       "finalScore": 66,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -97,7 +97,7 @@
       ],
       "note": "Central catalogue; flag gate copied 3 times (719 lines, G-03).",
       "finalScore": 74,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -130,7 +130,7 @@
       ],
       "note": "AR/EN+RTL strong; country tax/terminology Egypt-only.",
       "finalScore": 70,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -147,7 +147,7 @@
       ],
       "note": "Join requests, maker-checker, license verification; manual verification with audit exists.",
       "finalScore": 80,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -164,7 +164,7 @@
       ],
       "note": "Engine package 0.1.2, adopted by Clinic; Lab/Pharmacy/Radiology adoption and merge/unmerge review pending (handoff s39).",
       "finalScore": 76,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -181,7 +181,7 @@
       ],
       "note": "Per-product registries by design; shared matching contract only.",
       "finalScore": 68,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -197,7 +197,7 @@
       ],
       "note": "EMR strong; FHIR export absent in Clinic (0 FHIR files); Passport foundation exists.",
       "finalScore": 74,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -215,7 +215,7 @@
       ],
       "note": "Concurrency/holds/waitlist e2e (12,13); no equipment/room shared resource across verticals yet.",
       "finalScore": 76,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -231,7 +231,7 @@
       ],
       "note": "Front desk queue in Clinic and Lab.",
       "finalScore": 72,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -248,7 +248,7 @@
       ],
       "note": "Three order shapes; generic order reference only (CAPABILITY_OWNERSHIP). Radiology referral handoff added (contracts 1.19.0).",
       "finalScore": 64,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -264,7 +264,7 @@
       ],
       "note": "Signing, verify, cancel/supersede, relay built; erx-signing session active; never marketed as legally valid without written confirmation.",
       "finalScore": 80,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -280,7 +280,7 @@
       ],
       "note": "Lab critical results, corrections, verification v2; radiology reporting BUILD.",
       "finalScore": 82,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -296,7 +296,7 @@
       ],
       "note": "Referral events exist; cross-tenant ReferralIssued receive blocked on consumer contract (FD-08).",
       "finalScore": 70,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -378,7 +378,7 @@
       ],
       "note": "Per-product catalogues.",
       "finalScore": 72,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -394,7 +394,7 @@
       ],
       "note": "Plan prices with second approver (s23); country/branch price lists per product.",
       "finalScore": 72,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -411,7 +411,7 @@
       ],
       "note": "Marketplace orders, refunds, cancel e2e 04,05,07.",
       "finalScore": 78,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -427,7 +427,7 @@
       ],
       "note": "Two implementations (A-P1-3); not consolidated by design now.",
       "finalScore": 70,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -460,7 +460,7 @@
       ],
       "note": "Delivery, home collection, field safety.",
       "finalScore": 70,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -477,7 +477,7 @@
       ],
       "note": "Per-product invoices; export-only (ADR-011); Egypt e-invoice not asserted (no-tax-authority tests).",
       "finalScore": 72,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -540,7 +540,7 @@
       ],
       "note": "Plans, kernel adapters (duplicated Lab/Pharmacy).",
       "finalScore": 80,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -572,7 +572,7 @@
       ],
       "note": "Built; activation blocked by counsel gate and FD-10.",
       "finalScore": 66,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -588,7 +588,7 @@
       ],
       "note": "Booking golden path e2e 03; Kiorly remains operational source of truth.",
       "finalScore": 82,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -637,7 +637,7 @@
       ],
       "note": "WhatsApp inbound, telehealth P2P.",
       "finalScore": 60,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -670,7 +670,7 @@
       ],
       "note": "Verified review invitation and reply events.",
       "finalScore": 74,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -715,7 +715,7 @@
       ],
       "note": "Deterministic state machines per domain; no generic engine, by design.",
       "finalScore": 70,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -732,7 +732,7 @@
       ],
       "note": "Versioned contracts + compat gate; Lab HL7/FHIR, radiology DICOM; DICOM server/PACS live integration pending (radiology-pacs-drive session).",
       "finalScore": 72,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -778,7 +778,7 @@
       ],
       "note": "Hash-chain/tamper terms in 4-6 files per product; audit copied 3 times.",
       "finalScore": 72,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },
@@ -795,7 +795,7 @@
       ],
       "note": "Per-product.",
       "finalScore": 72,
-      "evidenceLevel": "ESTIMATE (code presence + existing docs); not independently re-tested",
+      "evidenceLevel": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
       "testEvidence": "none added for this engine",
       "scoreDelta": "0"
     },

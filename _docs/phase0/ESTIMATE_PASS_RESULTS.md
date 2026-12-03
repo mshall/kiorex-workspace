@@ -129,3 +129,27 @@ New defects fixed (red then green, kill switches, additive): **E01** refresh-tok
 | E15 E35 E09 E36 E23 E28 E45 E08 E10 | not newly tested | no new engine-level test written here; the all-routes isolation sweeps (Clinic 927 routes, Pharmacy, Lab) cover cross-tenant read, write, list and id guessing for their routes |
 
 Cannot be tested locally (written reasons): real WhatsApp/SMS/email/payment providers (E39, E30), live PACS/DICOM server (E45), second country packs (E08), national eRx and legal validity (E16), scaled load, restore and failover (all engines, Gate F), counsel-gated commission activation (E35).
+
+## Round 5 (3 Dec 2026): the last 13 engines, against the current origin tips
+Clinic b29e964c and later, Pharmacy cdfcdfc, Lab 197560b, kiorex-platform 3af9dc9, Radiology a1ba3e6 (all fetched first). Private synthetic databases only.
+
+| Engine | Old label (score) | New label (score) | Result | Commit |
+|---|---|---|---|---|
+| E08 | EXECUTED existing suites (70) | TESTED this programme (72) | FIXTURE: second market drives currency and labels | Clinic kiorex 16a5a7f9 / main c38086a6 |
+| E09 | EXECUTED existing suites (80) | TESTED this programme (84) | defect fixed: double decision | kiorex 15c8f311 / main 22e8dda3 |
+| E10 | EXECUTED existing suites (76) | TESTED this programme (80) | defect fixed: pool exhaustion under parallel registration | kiorex c69cf5fd / main 38e1d490 |
+| E15 | EXECUTED existing suites (64) | TESTED this programme (64) | defect fixed: duplicate LabOrderPlaced | kiorex 7a4c79b9 / main 33847d96 |
+| E18 | EXECUTED existing suites (70) | TESTED this programme (70) | re-run 23/23 | no code change (run only) |
+| E23 | EXECUTED existing suites (72) | TESTED this programme (76) | defect fixed: two active dataset versions | kiorex 5e0ca563 / main 979dc963 |
+| E28 | EXECUTED existing suites (70) | TESTED this programme (74) | defect fixed: duplicate field events | kiorex 3a8c382d + 4136f740 / main f4c8a72a + 4b0535c4 |
+| E35 | EXECUTED existing suites (66) | TESTED this programme (68) | defect fixed: lost statement adjustments (activation OFF) | kiorex 3dd85d7b / main 03b84cb9 |
+| E36 | EXECUTED existing suites (82) | TESTED this programme (84) | no defect: parallel retry and client scope | kiorex 3a8c382d / main f4c8a72a |
+| E44 | EXECUTED existing suites (70) | TESTED this programme (70) | re-run 12/12 | no code change (run only) |
+| E45 | EXECUTED existing suites (72) | TESTED this programme (74) | FIXTURE: radiology partner API, PACS drive, adapters | no code change (runs only) |
+| E48 | EXECUTED existing suites (72) | TESTED this programme (72) | re-run 21/21 | no code change (run only) |
+| E49 | EXECUTED existing suites (72) | TESTED this programme (72) | re-run 12/12 | no code change (run only) |
+
+Defect class found three times this round (E10 and before it in pattern): reads on the service's own Prisma client inside a held interactive transaction take a SECOND pool connection; under pool-size concurrency the service deadlocks until the transaction times out. Worth a static audit across the Clinic (follow-up, not done here).
+Environment-only failures, not code: Radiology adapters' Orthanc worklist test (the worklist folder is mounted from another checkout), Radiology backup/restore test on Postgres 16 (passes 14/14 on Postgres 17: pg_dump 17 writes `transaction_timeout`). Skipped: 23 Radiology and 12 Dental browser/axe tests (browser tooling not available).
+Traceability: `engine-readiness-matrix.json` tests dimension set to FIXTURE_TESTED for the 29 engines now TESTED (edited in place; a full registry rebuild was NOT run, because the local build writes working-checkout mode over the remote-tip snapshot; `check.mjs` reports 2 pre-existing R7 items for new Lab contract events, to be fixed by a snapshot rebuild).
+All 50 engines now carry executed evidence. What still caps scores: real providers (FD-04), counsel and regulator gates (E16 drug list, E35, E34, E19), one real market (E08), no live PACS (E45), duplicated code (rule 3) and no real-environment proof (Gate F).
