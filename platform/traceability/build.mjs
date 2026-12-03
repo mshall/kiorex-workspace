@@ -13,6 +13,7 @@ import { EVENT_OWNERS, EXPECTED_CONSUMER_ENGINES } from "./curated/event-owners.
 import { FLOWS, STATE_MODELS } from "./curated/flows.mjs";
 import { READINESS, DEPLOYMENT, EVENT_DISPOSITIONS, GAPS, E2E_HISTORY, LABELS } from "./curated/readiness.mjs";
 import { tarjan } from "./lib/graph.mjs";
+import { FAILURE_RUNS } from "./curated/failure-runs.mjs";
 
 const OUT = join(WORKSPACE, "platform/traceability");
 const ev = (n) => JSON.parse(readFileSync(join(OUT, "evidence", n), "utf8"));
@@ -121,7 +122,7 @@ for (const e of index) {
   if (!cons.length) disc({ kind: "registered-without-consumer", event: t, registryStatus: e.status, registryProducer: e.producer, emission: status, wireLive, disposition: disp ?? null });
   if (reqMissing.length) disc({ kind: "required-consumer-without-handler", event: t, consumers: reqMissing, disposition: disp ?? null });
   const KIORLY = new Set(["kiorly-clinic", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology"]);
-  const otherKiorlyDirect = uniq(allDirect.filter((p) => KIORLY.has(p.repo) && p.repo !== declaredRepo && keep(p) && p.method !== "(helper)" && !/helper/.test(p.method)).map((p) => p.repo));
+  const otherKiorlyDirect = uniq(allDirect.filter((p) => KIORLY.has(p.repo) && p.repo !== declaredRepo && !(e.producers ?? []).includes(p.repo) && keep(p) && p.method !== "(helper)" && !/helper/.test(p.method)).map((p) => p.repo));
   if (!GENERIC.has(t) && KIORLY.has(declaredRepo) && otherKiorlyDirect.length) disc({ kind: "producer-metadata-incomplete", event: t, registryProducer: e.producer, alsoEmittedBy: otherKiorlyDirect, note: "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)" });
   events.push(t);
 }
@@ -166,7 +167,20 @@ const routeKey = (r) => `${r.repo} ${r.method} ${r.path}`;
 const routeMap = new Map(RT.map((r) => [routeKey(r), r]));
 const flows = FLOWS.map((f) => {
   const stages = f.stages.map((s) => ({ ...s, anchors: undefined, endpoints: s.anchors.map((a) => { const r = routeMap.get(routeKey(a)); if (!r) { disc({ kind: "flow-anchor-unresolved", flow: f.flowId, stage: s.id, anchor: a }); return { ...a, resolved: false }; } return { repo: a.repo, method: a.method, path: a.path, source: `${r.file}:${r.line}`, resolved: true }; }), events: s.events.map((n) => { if (!regSet.has(n)) disc({ kind: "flow-event-unregistered", flow: f.flowId, event: n }); return n; }) }));
-  const failurePaths = f.failures.map((x) => { const tests = findTests(x.test, x.paths); return { id: x.id, scenario: x.title, testPointers: tests, coverage: tests.length ? "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)" : "NO_CANDIDATE_TEST_FOUND", relevanceReview: "NOT_DONE", status: "UNVERIFIED" }; });
+  const failurePaths = f.failures.map((x) => {
+    const tests = findTests(x.test, x.paths);
+    // G-P1-06: owner-reviewed pointers with a recorded run; each must resolve in the test index at the audited commit
+    const runs = (FAILURE_RUNS[x.id] ?? []).flatMap((r) => {
+      const hit = testIdx.find((t) => t.file === `${r.repo}:${r.file}` && t.title.startsWith(r.title));
+      if (!hit) { disc({ kind: "failure-run-unresolved", flow: f.flowId, failurePath: x.id, repo: r.repo, file: r.file, title: r.title }); return []; }
+      return [{ pointer: `${hit.file}:${hit.line} "${hit.title.slice(0, 90)}"`, repo: r.repo, commit: r.commit, ranAt: r.ranAt, result: r.result, suite: r.suite }];
+    });
+    const reviewed = runs.map((r) => r.pointer);
+    const pointers = [...new Set([...reviewed, ...tests])];
+    return { id: x.id, scenario: x.title, testPointers: pointers, reviewedPointers: reviewed, recordedRuns: runs,
+      coverage: runs.length ? "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)" : tests.length ? "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)" : "NO_CANDIDATE_TEST_FOUND",
+      relevanceReview: runs.length ? `REVIEWED (${[...new Set(runs.map((r) => r.repo))].join(", ")})` : "NOT_DONE", status: runs.length && runs.every((r) => r.result === "PASS") ? "LOCAL_E2E_TESTED" : "UNVERIFIED" };
+  });
   return { flowId: f.flowId, name: f.name, actors: f.actors, modes: f.modes, engines: f.engines, stages, transitions: stages.slice(1).map((s, i) => ({ from: stages[i].id, to: s.id })), events: uniq(stages.flatMap((s) => s.events)), failurePaths, safetyGates: f.safetyGates, intendedDiagram: f.intended.replace(/;/g, ","), asBuiltDiagram: f.asBuilt.replace(/;/g, ","), differencesAsBuiltVsIntended: f.differences, flags: [] };
 });
 const flowFlags = {
@@ -273,7 +287,7 @@ scen("F6-payment", "marketplace", "edge money cases", /40-edge-money/, null);
 scen("F6-payment", "marketplace", "credit ledgers and redteam", /50-credit-ledgers|52-redteam-credit/, null);
 scen("F6-payment", "marketplace", "commission statement chain", /57-commission-statement-chain|39b-corporate-pay/, null);
 scen("F6-payment", "marketplace", "cross-product with the real Clinic", /40-cross-product-real-clinic/, null);
-write("e2e-coverage-matrix.json", { note: "Rows point to scenario files that exist at the audited commit. This audit executed none of them; lastKnownResult is a documentation reference, not a result of this session.", scenarios: e2eRows, flowFailureCoverage: flows.map((f) => ({ flow: f.flowId, failureScenarios: f.failurePaths.length, withCandidatePointer: f.failurePaths.filter((x) => x.testPointers.length).length, withoutCandidate: f.failurePaths.filter((x) => !x.testPointers.length).map((x) => x.id), reviewedAsRelevant: 0 })), packageSuites: E2E_HISTORY.packageSuites });
+write("e2e-coverage-matrix.json", { note: "Rows point to scenario files that exist at the audited commit. This audit executed none of them; lastKnownResult is a documentation reference, not a result of this session.", scenarios: e2eRows, flowFailureCoverage: flows.map((f) => ({ flow: f.flowId, failureScenarios: f.failurePaths.length, withCandidatePointer: f.failurePaths.filter((x) => x.testPointers.length).length, withoutCandidate: f.failurePaths.filter((x) => !x.testPointers.length).map((x) => x.id), reviewedAsRelevant: f.failurePaths.filter((x) => x.reviewedPointers.length).length, withRecordedRun: f.failurePaths.filter((x) => x.recordedRuns.length).map((x) => x.id) })), packageSuites: E2E_HISTORY.packageSuites });
 // ---------- gaps
 write("gap-list.json", { note: "Prioritised from this audit's evidence. P0 = blocks a safe or truthful statement about launch readiness or can harm a patient or money; P1 = integrity or contract gap; P2 = hygiene.", gaps: GAPS });
 writeFileSync(join(OUT, "evidence/discrepancies.json"), JSON.stringify({ count: discrepancies.length, discrepancies }, null, 1) + "\n");
