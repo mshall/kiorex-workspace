@@ -11,6 +11,8 @@
 //   R7 the committed registries are stale against the contracts index or the inventory on disk
 //   R8 an emitted-but-unregistered event name (not noise) is new against the ratchet (fitness-baseline.json unregisteredEmitted), or a ratchet entry is stale
 //   R9 contract pin drift regresses: a product's @kiorex/contracts pin is older than its ratchet entry, a product is missing from the ratchet, or a pin is newer than the index
+//   R11 a cross-product inbound route (inbound-route-registry.json) has no signature verification on its call path and is not in the
+//       ratchet (fitness-baseline.json inboundWithoutSignature), a ratchet entry is stale, or a manifest product is missing from the registry
 //   R10 runtime e2e results are inconsistent: the matrix's xpRun is not the committed xp-run-results.json run, a flow label disagrees with its tests, or a scenario claims
 //       LOCAL_E2E_TESTED with failed or skipped tests (a skipped or failed test is never a pass)
 // The baseline (fitness-baseline.json) is a RATCHET of the present, documented state with gap ids. It may only shrink: an entry that
@@ -125,6 +127,24 @@ export function runChecks({ live = true, data = null } = {}) {
   for (const f of flows.flows) for (const s of f.stages) { for (const ep of s.endpoints) if (!ep.resolved) fail("R2", `${f.flowId}/${s.id} endpoint ${ep.method} ${ep.path} did not resolve`); for (const ev of s.events) if (!regNames.has(ev)) fail("R2", `${f.flowId}/${s.id} names unregistered event ${ev}`); }
   if (flows.flows.length !== 6) fail("R2", `expected six flows, found ${flows.flows.length}`);
   if (!e2e.scenarios.length) fail("R2", "e2e-coverage-matrix has no scenarios");
+  // R11 inbound signature verification
+  const inbound = data?.["inbound-route-registry.json"] ?? (existsSync(join(HERE, "inbound-route-registry.json")) ? j(join(HERE, "inbound-route-registry.json")) : null);
+  if (!inbound) fail("R11", "inbound-route-registry.json is missing (run scan-inbound.mjs then build.mjs)");
+  else {
+    const allowed = new Set(baseline.inboundWithoutSignature ?? []);
+    const seen = new Set();
+    for (const id of ["kiorly-clinic", "kiorex-platform", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology"]) if (!inbound.products[id]) fail("R11", `${id} missing from inbound-route-registry.json`);
+    let n = 0;
+    for (const [id, p] of Object.entries(inbound.products)) for (const r of p.rows) {
+      if (!r.crossProduct) continue; n++;
+      const key = `${id} ${r.method} ${r.path}`;
+      if (r.status === "VERIFIED" && !(r.chain?.length)) fail("R11", `${key} says VERIFIED without a call chain`);
+      if (r.status === "NO_SIGNATURE_VERIFICATION_FOUND") { seen.add(key); if (!allowed.has(key)) fail("R11", `${key} (${r.source}) is a cross-product route with no signature verification on its call path`); }
+      if (r.status === "HANDSHAKE_NO_PAYLOAD" && r.method !== "GET") fail("R11", `${key} is classed as a handshake but is not a GET`);
+    }
+    for (const k of allowed) if (!seen.has(k)) fail("R11", `stale baseline entry ${k}: it now verifies a signature, remove it from fitness-baseline.json inboundWithoutSignature`);
+    notes.push(`inbound cross-product routes ${n}, without signature (ratchet) ${seen.size}`);
+  }
   notes.push(`engines ${engines.engines.length}/50, events ${producers.events.length}, flows ${flows.flows.length}, baseline: ${baseline.requiredConsumerWithoutHandler.length} required-consumer, ${baseline.registeredWithoutEmissionSite.length} no-emission`);
   return { failures, notes };
 }

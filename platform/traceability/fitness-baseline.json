@@ -17,7 +17,8 @@
   "contractPins": "G-P1-01 (initialised 2 Dec 2026; a pin may move forward, never back)",
   "CommunicationRequested": "ADR-101: emitted by the Kiorly products once their briefs B to E land (comms_via_hub OFF until then)",
   "CommunicationOptOutRecorded": "ADR-101 brief A step 4: fan-out from STOP, unsubscribe and bounce not built yet (kiorex-platform)",
-  "kiorex-platform:comms.status_callback": "ADR-101: outbox job name that carries the registered Communication* envelopes; not an event"
+  "kiorex-platform:comms.status_callback": "ADR-101: outbox job name that carries the registered Communication* envelopes; not an event",
+  "inboundWithoutSignature": "G-P2-02 (route side, 3 Dec 2026): empty at creation; a public cross-product route without a signature needs an ADR"
  },
  "unregisteredEmitted": [
   "kiorex-platform:comms.status_callback",
@@ -52,5 +53,6 @@
   "kiorly-pharmacy": "1.25.0",
   "kiorly-lab": "1.27.0",
   "kiorly-radiology": "1.26.0"
- }
+ },
+ "inboundWithoutSignature": []
 }

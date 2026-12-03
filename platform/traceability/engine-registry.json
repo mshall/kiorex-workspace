@@ -4,14 +4,14 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "339ce682",
+    "sha": "b29e964c",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "d8a52363",
+    "sha": "3af9dc9b",
     "ref": "origin/main",
-    "localHead": "f3393250"
+    "localHead": "d8a52363"
    },
    "kiorly-pharmacy": {
     "sha": "cdfcdfc5",
@@ -24,7 +24,7 @@
     "localHead": "197560b1"
    },
    "kiorly-radiology": {
-    "sha": "814b70c8",
+    "sha": "a1ba3e63",
     "ref": "origin/main",
     "localHead": "3985cd49"
    },
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "45e159ce",
+    "sha": "3e3b9fcc",
     "ref": "origin/main",
-    "localHead": "ef09446b"
+    "localHead": "3e3b9fcc"
    },
    "workspace-root": {
-    "sha": "e8a100d0",
+    "sha": "c0e7e1e9",
     "ref": "origin/main",
-    "localHead": "6a0481ca"
+    "localHead": "c0e7e1e9"
    }
   },
   "labels": [
@@ -172,7 +172,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "subject.deleted",
@@ -290,7 +290,7 @@
      "policy"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -359,7 +359,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -452,7 +452,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "membership.changed",
@@ -548,7 +548,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -632,7 +632,7 @@
      "flag-gate"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "flag.changed"
@@ -722,7 +722,7 @@
      "config-store"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -802,7 +802,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -887,7 +887,7 @@
      "provider-kyc"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "PROVIDER_PROFILE_UPDATED",
@@ -1003,7 +1003,7 @@
      "provider-nid"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "PatientRegistrationStarted",
@@ -1148,7 +1148,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "PatientProfileUpdated",
@@ -1197,7 +1197,7 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/clinical (64)",
+     "kiorly-clinic:apps/api/src/clinical (65)",
      "kiorly-clinic:apps/web/src/features/clinical (11)",
      "kiorly-clinic:apps/web/src/features/encounters (7)",
      "kiorly-clinic:apps/api/src/encounters/dto (5)"
@@ -1243,7 +1243,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "VISIT_SUMMARY_SHARED",
@@ -1365,7 +1365,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "APPOINTMENT_CONFIRMED",
@@ -1531,7 +1531,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -1626,7 +1626,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "LabOrderPlaced",
@@ -1762,7 +1762,7 @@
      "provider-esign"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "PrescriptionIssued",
@@ -1892,7 +1892,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "LabResultReleased",
@@ -2022,7 +2022,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "ReferralIssued",
@@ -2144,7 +2144,7 @@
      "consent"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "PatientConsentUpdated",
@@ -2248,7 +2248,7 @@
      "terminology"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -2330,7 +2330,7 @@
      "pathway"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "CARE_PLAN_SUGGESTED",
@@ -2454,7 +2454,7 @@
      "safety-rules"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "SAFETY_ALERT_RAISED",
@@ -2531,8 +2531,8 @@
    "detectedLocations": {
     "C": [
      "kiorly-clinic:apps/api/src/marketplace (21)",
+     "kiorly-clinic:apps/api/src/clinical (18)",
      "kiorly-clinic:apps/api/src/messaging (18)",
-     "kiorly-clinic:apps/api/src/clinical (17)",
      "kiorly-clinic:apps/api/src/nurse (12)"
     ],
     "N": [
@@ -2585,7 +2585,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -2665,7 +2665,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -2756,7 +2756,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "OrderReady",
@@ -2862,7 +2862,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -2932,7 +2932,7 @@
      "maker-checker"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -3028,7 +3028,7 @@
      "provider-maps"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "OrderOutForDelivery",
@@ -3137,7 +3137,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "LabInvoiceIssued",
@@ -3243,7 +3243,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "RefundDestinationChosen"
@@ -3330,7 +3330,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "LabPaymentRecorded",
@@ -3431,7 +3431,7 @@
      "provider-bank"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -3525,7 +3525,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -3604,7 +3604,7 @@
      "provider-insurance"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -3682,7 +3682,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "COMMISSION_CHARGE_CREATED",
@@ -3803,7 +3803,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "PrescriptionPharmacyChosen"
@@ -3880,7 +3880,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "SeoQualityGateFailed",
@@ -4001,7 +4001,7 @@
      "provider-otp"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "CommunicationRequested",
@@ -4113,7 +4113,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "telehealth.session.created",
@@ -4226,7 +4226,7 @@
      "engagement"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "AttributionAssigned",
@@ -4518,7 +4518,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "REVIEW_INVITATION_ELIGIBLE",
@@ -4615,7 +4615,7 @@
      "ai-orchestration"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "AssistantBudgetBreakerTripped",
@@ -4685,7 +4685,7 @@
      "rag"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -4762,7 +4762,7 @@
      "maker-checker"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -4877,7 +4877,7 @@
      "providers"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "IntegrationRunFailed"
@@ -4919,8 +4919,8 @@
     "C": [
      "kiorly-clinic:apps/api/src/messaging (12)",
      "kiorly-clinic:apps/api/src/dev-inbox (5)",
-     "kiorly-clinic:apps/api/src/admin (1)",
-     "kiorly-clinic:apps/api/src/clinical (1)"
+     "kiorly-clinic:apps/api/src/clinical (2)",
+     "kiorly-clinic:apps/api/src/admin (1)"
     ],
     "N": [
      "kiorly-clinic:apps/web/src/features/nurse (1)"
@@ -4976,7 +4976,7 @@
      "inbox-runner"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -5066,7 +5066,7 @@
      "provider-malware"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [
     "ImagingStudyReceived"
@@ -5167,7 +5167,7 @@
      "provider-audit"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -5256,7 +5256,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -5345,7 +5345,7 @@
      "request-stats"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.10.0"
+    "sourceVersion": "0.10.1"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],

@@ -4,14 +4,14 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "339ce682",
+    "sha": "b29e964c",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "d8a52363",
+    "sha": "3af9dc9b",
     "ref": "origin/main",
-    "localHead": "f3393250"
+    "localHead": "d8a52363"
    },
    "kiorly-pharmacy": {
     "sha": "cdfcdfc5",
@@ -24,7 +24,7 @@
     "localHead": "197560b1"
    },
    "kiorly-radiology": {
-    "sha": "814b70c8",
+    "sha": "a1ba3e63",
     "ref": "origin/main",
     "localHead": "3985cd49"
    },
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "45e159ce",
+    "sha": "3e3b9fcc",
     "ref": "origin/main",
-    "localHead": "ef09446b"
+    "localHead": "3e3b9fcc"
    },
    "workspace-root": {
-    "sha": "e8a100d0",
+    "sha": "c0e7e1e9",
     "ref": "origin/main",
-    "localHead": "6a0481ca"
+    "localHead": "c0e7e1e9"
    }
   },
   "labels": [
@@ -1302,7 +1302,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorly-clinic",
-     "handler": "apps/api/src/clinical/lab-results.service.ts:106",
+     "handler": "apps/api/src/clinical/lab-results.service.ts:124",
      "form": "case",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -1344,7 +1344,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorly-clinic",
-     "handler": "apps/api/src/clinical/lab-results.service.ts:109",
+     "handler": "apps/api/src/clinical/lab-results.service.ts:127",
      "form": "case",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -1505,7 +1505,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorly-clinic",
-     "handler": "apps/api/src/clinical/lab-results.service.ts:107",
+     "handler": "apps/api/src/clinical/lab-results.service.ts:125",
      "form": "case",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -1569,7 +1569,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorly-clinic",
-     "handler": "apps/api/src/clinical/lab-results.service.ts:105",
+     "handler": "apps/api/src/clinical/lab-results.service.ts:123",
      "form": "case",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -1612,7 +1612,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorly-clinic",
-     "handler": "apps/api/src/clinical/lab-results.service.ts:108",
+     "handler": "apps/api/src/clinical/lab-results.service.ts:126",
      "form": "case",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -1680,7 +1680,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorly-clinic",
-     "handler": "apps/api/src/clinical/lab-results.service.ts:110",
+     "handler": "apps/api/src/clinical/lab-results.service.ts:128",
      "form": "case",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -4766,7 +4766,14 @@
    "consumers": [
     {
      "consumerProduct": "kiorly-clinic",
-     "handler": "apps/api/src/comms-hub/comms-hub.service.ts:237",
+     "handler": "apps/api/src/comms-hub/comms-hub.service.ts:280",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-clinic",
+     "handler": "apps/api/src/comms-hub/comms-hub.service.ts:286",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -4803,7 +4810,14 @@
    "consumers": [
     {
      "consumerProduct": "kiorly-clinic",
-     "handler": "apps/api/src/comms-hub/comms-hub.service.ts:238",
+     "handler": "apps/api/src/comms-hub/comms-hub.service.ts:279",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-clinic",
+     "handler": "apps/api/src/comms-hub/comms-hub.service.ts:287",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"
@@ -4863,7 +4877,7 @@
    "consumers": [
     {
      "consumerProduct": "kiorly-clinic",
-     "handler": "apps/api/src/comms-hub/comms-hub.service.ts:223",
+     "handler": "apps/api/src/comms-hub/comms-hub.service.ts:264",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"

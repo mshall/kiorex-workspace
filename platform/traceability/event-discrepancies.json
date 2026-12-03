@@ -4,14 +4,14 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "339ce682",
+    "sha": "b29e964c",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "d8a52363",
+    "sha": "3af9dc9b",
     "ref": "origin/main",
-    "localHead": "f3393250"
+    "localHead": "d8a52363"
    },
    "kiorly-pharmacy": {
     "sha": "cdfcdfc5",
@@ -24,7 +24,7 @@
     "localHead": "197560b1"
    },
    "kiorly-radiology": {
-    "sha": "814b70c8",
+    "sha": "a1ba3e63",
     "ref": "origin/main",
     "localHead": "3985cd49"
    },
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "45e159ce",
+    "sha": "3e3b9fcc",
     "ref": "origin/main",
-    "localHead": "ef09446b"
+    "localHead": "3e3b9fcc"
    },
    "workspace-root": {
-    "sha": "e8a100d0",
+    "sha": "c0e7e1e9",
     "ref": "origin/main",
-    "localHead": "6a0481ca"
+    "localHead": "c0e7e1e9"
    }
   },
   "labels": [
@@ -80,7 +80,7 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "contracts": {
-  "version": "1.38.0",
+  "version": "1.40.0",
   "count": 171,
   "byStatus": {
    "emitted": 19,
@@ -1243,9 +1243,9 @@
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:221",
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:351",
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:373"
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:240",
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:379",
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:401"
    ]
   },
   {

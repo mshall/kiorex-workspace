@@ -26,7 +26,7 @@ This audit is **static**: it read source at remote tips and ran only the workspa
 cd kiorex-v2
 node platform/traceability/snapshot.mjs /tmp/trace-snap          # git archive of every repo's origin tip (working trees untouched)
 export TRACE_SNAPSHOT=/tmp/trace-snap
-for s in scan-events scan-routes scan-adoption scan-packages scan-tests build render-handbook; do node platform/traceability/$s.mjs; done
+for s in scan-events scan-routes scan-adoption scan-packages scan-tests scan-inbound build render-handbook; do node platform/traceability/$s.mjs; done
 node platform/traceability/check.mjs                              # fitness check, exit 1 on violation
 cd platform && npm test                                           # includes test/traceability.test.ts
 ```

@@ -289,6 +289,15 @@ scen("F6-payment", "marketplace", "commission statement chain", /57-commission-s
 scen("F6-payment", "marketplace", "cross-product with the real Clinic", /40-cross-product-real-clinic/, null);
 write("e2e-coverage-matrix.json", { note: "Rows point to scenario files that exist at the audited commit. This audit executed none of them; lastKnownResult is a documentation reference, not a result of this session.", scenarios: e2eRows, flowFailureCoverage: flows.map((f) => ({ flow: f.flowId, failureScenarios: f.failurePaths.length, withCandidatePointer: f.failurePaths.filter((x) => x.testPointers.length).length, withoutCandidate: f.failurePaths.filter((x) => !x.testPointers.length).map((x) => x.id), reviewedAsRelevant: f.failurePaths.filter((x) => x.reviewedPointers.length).length, withRecordedRun: f.failurePaths.filter((x) => x.recordedRuns.length).map((x) => x.id) })), packageSuites: E2E_HISTORY.packageSuites });
 // ---------- gaps
+// ---------- inbound cross-product routes (scan-inbound.mjs, TypeScript AST): signature verification proven by a call chain
+{
+  const ip = join(OUT, "evidence/inbound-routes.json");
+  if (existsSync(ip)) {
+    const I = JSON.parse(readFileSync(ip, "utf8"));
+    for (const [id, p] of Object.entries(I.products)) p.commit = AUDIT.commits[id]?.sha ?? null;
+    write("inbound-route-registry.json", { note: "Every route a product exposes to another product (curated/inbound-manifest.mjs prefixes with no user session, or a signature header). VERIFIED = a call chain from the route (guard canActivate, handler, called services, injected verifiers) reaches a crypto-level check (HMAC timingSafeEqual, JWS/JWT verify, or a verifier exported by a @kiorex package). Static reachability: it proves a verification exists on some path from the route, not that every branch takes it.", typescript: I.typescript, packageVerifiers: I.packageVerifiers ?? [], products: I.products });
+  }
+}
 write("gap-list.json", { note: "Prioritised from this audit's evidence. P0 = blocks a safe or truthful statement about launch readiness or can harm a patient or money; P1 = integrity or contract gap; P2 = hygiene.", gaps: GAPS });
 writeFileSync(join(OUT, "evidence/discrepancies.json"), JSON.stringify({ count: discrepancies.length, discrepancies }, null, 1) + "\n");
 const byKind = {}; for (const d of discrepancies) byKind[d.kind] = (byKind[d.kind] ?? 0) + 1;

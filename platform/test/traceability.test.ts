@@ -9,7 +9,7 @@ import { runChecks } from "../traceability/check.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const T = join(HERE, "../traceability");
-const NAMES = ["engine-registry", "engine-product-map", "engine-readiness-matrix", "engine-dependency-graph", "event-producer-registry", "event-consumer-registry", "event-contract-matrix", "user-flow-registry", "e2e-coverage-matrix", "fitness-baseline"].map((n) => `${n}.json`);
+const NAMES = ["engine-registry", "engine-product-map", "engine-readiness-matrix", "engine-dependency-graph", "event-producer-registry", "event-consumer-registry", "event-contract-matrix", "user-flow-registry", "e2e-coverage-matrix", "inbound-route-registry", "fitness-baseline"].map((n) => `${n}.json`);
 const load = () => ({ ...Object.fromEntries(NAMES.map((n) => [n, JSON.parse(readFileSync(join(T, n), "utf8"))])), ...(existsSync(join(T, "xp-run-results.json")) ? { "xp-run-results.json": JSON.parse(readFileSync(join(T, "xp-run-results.json"), "utf8")) } : {}) });
 const failed = (data: any, rule: string) => runChecks({ live: false, data }).failures.some((f: string) => f.startsWith(rule + ":"));
 
@@ -87,4 +87,22 @@ test("R10 fails when a scenario claims LOCAL_E2E_TESTED with a failed or skipped
   assert.ok(failed(d, "R10"));
   const d2 = load(); d2["xp-run-results.json"].tests.find((t: any) => t.flows.includes("F1-registration")).status = "skipped"; d2["xp-run-results.json"].totals.passed--; d2["xp-run-results.json"].totals.skipped++;
   if (d2["e2e-coverage-matrix.json"].xpRun?.flows["F1-registration"].label === "LOCAL_E2E_TESTED") assert.ok(failed(d2, "R10"));
+});
+
+test("R11: every cross-product inbound route verifies a signature (or is a GET handshake), with a call chain", () => {
+  const d = load(); const reg = d["inbound-route-registry.json"];
+  let n = 0;
+  for (const p of Object.values<any>(reg.products)) for (const r of p.rows) if (r.crossProduct) { n++; assert.ok(["VERIFIED", "HANDSHAKE_NO_PAYLOAD"].includes(r.status), `${r.method} ${r.path} ${r.status}`); if (r.status === "VERIFIED") assert.ok(r.chain.length > 0); }
+  assert.ok(n > 100, `expected the cross-product surface to be scanned, found ${n}`);
+});
+test("R11 fails when a cross-product route loses its signature verification", () => {
+  const d = load(); const row = d["inbound-route-registry.json"].products["kiorly-clinic"].rows.find((r: any) => r.crossProduct && r.status === "VERIFIED");
+  row.status = "NO_SIGNATURE_VERIFICATION_FOUND"; row.chain = [];
+  assert.ok(failed(d, "R11"));
+});
+test("R11 fails on VERIFIED without a chain, and on a stale ratchet entry", () => {
+  const d = load(); const row = d["inbound-route-registry.json"].products["kiorex-platform"].rows.find((r: any) => r.crossProduct && r.status === "VERIFIED"); row.chain = [];
+  assert.ok(failed(d, "R11"));
+  const e = load(); e["fitness-baseline.json"].inboundWithoutSignature = ["kiorly-lab POST /integration/v1/nothing"];
+  assert.ok(failed(e, "R11"));
 });

@@ -4,14 +4,14 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "339ce682",
+    "sha": "b29e964c",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "d8a52363",
+    "sha": "3af9dc9b",
     "ref": "origin/main",
-    "localHead": "f3393250"
+    "localHead": "d8a52363"
    },
    "kiorly-pharmacy": {
     "sha": "cdfcdfc5",
@@ -24,7 +24,7 @@
     "localHead": "197560b1"
    },
    "kiorly-radiology": {
-    "sha": "814b70c8",
+    "sha": "a1ba3e63",
     "ref": "origin/main",
     "localHead": "3985cd49"
    },
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "45e159ce",
+    "sha": "3e3b9fcc",
     "ref": "origin/main",
-    "localHead": "ef09446b"
+    "localHead": "3e3b9fcc"
    },
    "workspace-root": {
-    "sha": "e8a100d0",
+    "sha": "c0e7e1e9",
     "ref": "origin/main",
-    "localHead": "6a0481ca"
+    "localHead": "c0e7e1e9"
    }
   },
   "labels": [
@@ -95,11 +95,11 @@
    "@kiorex/pay-contract": "file:../../vendor/kiorex-pay-contract-0.1.0.tgz",
    "@kiorex/erx-core": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
-   "@kiorex/engines": "file:../../vendor/kiorex-engines-0.9.0.tgz",
-   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.33.0.tgz"
+   "@kiorex/engines": "file:../../vendor/kiorex-engines-0.10.1.tgz",
+   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.40.0.tgz"
   },
   "kiorex-platform": {
-   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.36.0.tgz",
+   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.40.0.tgz",
    "@kiorex/engines": "file:../../vendor/kiorex-engines-0.9.1.tgz",
    "@kiorex/erx-core": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
@@ -123,7 +123,7 @@
   },
   "kiorly-radiology": {
    "@kiorex/engines": "file:../../vendor/kiorex-engines-0.10.0.tgz",
-   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.36.0.tgz",
+   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.39.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
    "@kiorly/radiology-adapters": "*",
    "@kiorly/radiology-domain": "*",
@@ -140,7 +140,7 @@
   },
   "workspace-engines": {}
  },
- "enginesPackageSource": "0.10.0",
+ "enginesPackageSource": "0.10.1",
  "rows": [
   {
    "engineId": "E01",
@@ -2431,7 +2431,7 @@
    "productName": "Kiorly Clinic",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "102 source file(s) match the engine signature",
+   "adoptionBasis": "103 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
     "kiorly-clinic:apps/api/src/clinical",
@@ -2444,9 +2444,9 @@
    "deployedSha": "aa197ff5 (live Clinic per founder brief, 1 Dec 2026; one pilot organisation; origin/main is ahead and NOT deployed)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 79,
+    "sourceFiles": 80,
     "uiFiles": 23,
-    "testFiles": 49,
+    "testFiles": 50,
     "testSample": [
      "kiorly-clinic:apps/api/src/clinical/care-pathway/e21-care-pathway.integration.test.ts",
      "kiorly-clinic:apps/api/src/clinical/care-pathway/e21-care-pathway.node.test.ts",
@@ -3905,7 +3905,7 @@
    "proof": {
     "sourceFiles": 20,
     "uiFiles": 3,
-    "testFiles": 11,
+    "testFiles": 12,
     "testSample": [
      "kiorly-clinic:apps/api/src/compliance/e19-consent-parity.integration.test.ts",
      "kiorly-clinic:apps/api/src/compliance/fd02-no-eta-outbound.node.test.ts",
@@ -4301,7 +4301,7 @@
    "sharedEngineImports": [
     "pathway"
    ],
-   "version": "@kiorex/engines 0.9.0",
+   "version": "@kiorex/engines 0.10.1",
    "flag": null,
    "deployedSha": "aa197ff5 (live Clinic per founder brief, 1 Dec 2026; one pilot organisation; origin/main is ahead and NOT deployed)",
    "deployment": "DEPLOYED",
@@ -4332,7 +4332,7 @@
    "sharedEngineImports": [
     "pathway"
    ],
-   "version": "@kiorex/engines 0.9.0",
+   "version": "@kiorex/engines 0.10.1",
    "flag": null,
    "deployedSha": "same artifact as Clinic (Nurse is an edition)",
    "deployment": "DEPLOYED",
@@ -4716,12 +4716,12 @@
    "productName": "Kiorly Clinic",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "281 source file(s) match the engine signature",
+   "adoptionBasis": "282 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
     "kiorly-clinic:apps/api/src/marketplace",
-    "kiorly-clinic:apps/api/src/messaging",
-    "kiorly-clinic:apps/api/src/clinical"
+    "kiorly-clinic:apps/api/src/clinical",
+    "kiorly-clinic:apps/api/src/messaging"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -4729,7 +4729,7 @@
    "deployedSha": "aa197ff5 (live Clinic per founder brief, 1 Dec 2026; one pilot organisation; origin/main is ahead and NOT deployed)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 278,
+    "sourceFiles": 279,
     "uiFiles": 3,
     "testFiles": 5,
     "testSample": [
@@ -7820,14 +7820,14 @@
    "sharedEngineImports": [
     "commsClient"
    ],
-   "version": "@kiorex/engines 0.9.0",
+   "version": "@kiorex/engines 0.10.1",
    "flag": null,
    "deployedSha": "aa197ff5 (live Clinic per founder brief, 1 Dec 2026; one pilot organisation; origin/main is ahead and NOT deployed)",
    "deployment": "DEPLOYED",
    "proof": {
     "sourceFiles": 90,
     "uiFiles": 11,
-    "testFiles": 35,
+    "testFiles": 36,
     "testSample": [
      "kiorly-clinic:apps/api/src/clinical/cl04-specialty-templates.integration.test.ts",
      "kiorly-clinic:apps/api/src/clinical/cl04-specialty-templates.node.test.ts",
@@ -7848,7 +7848,7 @@
    "sharedEngineImports": [
     "commsClient"
    ],
-   "version": "@kiorex/engines 0.9.0",
+   "version": "@kiorex/engines 0.10.1",
    "flag": null,
    "deployedSha": "same artifact as Clinic (Nurse is an edition)",
    "deployment": "DEPLOYED",
@@ -7972,7 +7972,7 @@
    "productName": "Kiorex marketplace",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "67 source file(s) match the engine signature",
+   "adoptionBasis": "68 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
     "kiorex-platform:apps/api/src/messaging",
@@ -7985,9 +7985,9 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 43,
+    "sourceFiles": 44,
     "uiFiles": 24,
-    "testFiles": 21,
+    "testFiles": 22,
     "testSample": [
      "kiorex-platform:apps/api/src/channel-config/provider-contract.messaging.unit.spec.ts",
      "kiorex-platform:apps/api/src/common/env-template.unit.spec.ts",
@@ -9251,14 +9251,14 @@
    "sharedEngineImports": [
     "providers"
    ],
-   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.33.0",
+   "version": "@kiorex/engines 0.10.1; @kiorex/contracts 1.40.0",
    "flag": null,
    "deployedSha": "aa197ff5 (live Clinic per founder brief, 1 Dec 2026; one pilot organisation; origin/main is ahead and NOT deployed)",
    "deployment": "DEPLOYED",
    "proof": {
     "sourceFiles": 61,
     "uiFiles": 2,
-    "testFiles": 197,
+    "testFiles": 200,
     "testSample": [
      "kiorly-clinic:apps/api/src/admin/pa01-tenant-lifecycle.integration.test.ts",
      "kiorly-clinic:apps/api/src/admin/pa05-growth.integration.test.ts",
@@ -9279,7 +9279,7 @@
    "sharedEngineImports": [
     "providers"
    ],
-   "version": "@kiorex/engines 0.9.0; @kiorex/contracts 1.33.0",
+   "version": "@kiorex/engines 0.10.1; @kiorex/contracts 1.40.0",
    "flag": null,
    "deployedSha": "same artifact as Clinic (Nurse is an edition)",
    "deployment": "DEPLOYED",
@@ -9375,7 +9375,7 @@
    "sharedEngineImports": [
     "providers"
    ],
-   "version": "@kiorex/engines 0.10.0; @kiorex/contracts 1.36.0",
+   "version": "@kiorex/engines 0.10.0; @kiorex/contracts 1.39.0",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -9407,7 +9407,7 @@
    "sharedEngineImports": [
     "providers"
    ],
-   "version": "@kiorex/engines 0.10.0; @kiorex/contracts 1.36.0",
+   "version": "@kiorex/engines 0.10.0; @kiorex/contracts 1.39.0",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -9439,7 +9439,7 @@
    "sharedEngineImports": [
     "providers"
    ],
-   "version": "@kiorex/engines 0.9.1; @kiorex/contracts 1.36.0",
+   "version": "@kiorex/engines 0.9.1; @kiorex/contracts 1.40.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
@@ -9487,26 +9487,28 @@
    "productName": "Kiorly Clinic",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "24 source file(s) match the engine signature",
+   "adoptionBasis": "25 source file(s) match the engine signature; imports @kiorex/engines: inboxRunner",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
     "kiorly-clinic:apps/api/src/messaging",
     "kiorly-clinic:apps/api/src/dev-inbox",
-    "kiorly-clinic:apps/api/src/admin"
+    "kiorly-clinic:apps/api/src/clinical"
    ],
-   "sharedEngineImports": [],
-   "version": "@kiorex/contracts 1.33.0",
+   "sharedEngineImports": [
+    "inboxRunner"
+   ],
+   "version": "@kiorex/engines 0.10.1; @kiorex/contracts 1.40.0",
    "flag": null,
    "deployedSha": "aa197ff5 (live Clinic per founder brief, 1 Dec 2026; one pilot organisation; origin/main is ahead and NOT deployed)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 20,
+    "sourceFiles": 21,
     "uiFiles": 4,
-    "testFiles": 10,
+    "testFiles": 11,
     "testSample": [
      "kiorly-clinic:apps/api/src/clinical/e46-inbound-dead-letter.integration.test.ts",
      "kiorly-clinic:apps/api/src/clinical/e46-inbound-dead-letter.node.test.ts",
-     "kiorly-clinic:apps/api/src/dev-inbox/dev-inbox.integration.test.ts"
+     "kiorly-clinic:apps/api/src/clinical/g-p1-05-inbox-runner.integration.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -9517,13 +9519,15 @@
    "productName": "Kiorly Nurse (Clinic edition)",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "Nurse is an edition of Clinic: signal from Clinic paths named nurse/home-visit/field-visit/care-plan",
+   "adoptionBasis": "Nurse is an edition of Clinic: signal from Clinic paths named nurse/home-visit/field-visit/care-plan; imports @kiorex/engines: inboxRunner",
    "confidence": "WEAK",
    "adapterPath": [
     "kiorly-clinic:apps/web/src/features/nurse"
    ],
-   "sharedEngineImports": [],
-   "version": "@kiorex/contracts 1.33.0",
+   "sharedEngineImports": [
+    "inboxRunner"
+   ],
+   "version": "@kiorex/engines 0.10.1; @kiorex/contracts 1.40.0",
    "flag": null,
    "deployedSha": "same artifact as Clinic (Nurse is an edition)",
    "deployment": "DEPLOYED",
@@ -9616,7 +9620,7 @@
     "eventInbox",
     "inboxRunner"
    ],
-   "version": "@kiorex/engines 0.10.0; @kiorex/contracts 1.36.0",
+   "version": "@kiorex/engines 0.10.0; @kiorex/contracts 1.39.0",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -9646,7 +9650,7 @@
     "eventInbox",
     "inboxRunner"
    ],
-   "version": "@kiorex/engines 0.10.0; @kiorex/contracts 1.36.0",
+   "version": "@kiorex/engines 0.10.0; @kiorex/contracts 1.39.0",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -9676,7 +9680,7 @@
    "sharedEngineImports": [
     "inboxRunner"
    ],
-   "version": "@kiorex/engines 0.9.1; @kiorex/contracts 1.36.0",
+   "version": "@kiorex/engines 0.9.1; @kiorex/contracts 1.40.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code; see DEPLOY_LOG image tags)",
    "deployment": "DEPLOYED",
@@ -10373,7 +10377,7 @@
     "requestStats",
     "slo"
    ],
-   "version": "@kiorex/engines 0.9.0",
+   "version": "@kiorex/engines 0.10.1",
    "flag": null,
    "deployedSha": "aa197ff5 (live Clinic per founder brief, 1 Dec 2026; one pilot organisation; origin/main is ahead and NOT deployed)",
    "deployment": "DEPLOYED",
@@ -10402,7 +10406,7 @@
     "requestStats",
     "slo"
    ],
-   "version": "@kiorex/engines 0.9.0",
+   "version": "@kiorex/engines 0.10.1",
    "flag": null,
    "deployedSha": "same artifact as Clinic (Nurse is an edition)",
    "deployment": "DEPLOYED",

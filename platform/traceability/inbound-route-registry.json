@@ -1,0 +1,3045 @@
+{
+ "_audit": {
+  "auditDate": "2026-12-01",
+  "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
+  "commits": {
+   "kiorly-clinic": {
+    "sha": "b29e964c",
+    "ref": "origin/main",
+    "localHead": "aa197ff5"
+   },
+   "kiorex-platform": {
+    "sha": "3af9dc9b",
+    "ref": "origin/main",
+    "localHead": "d8a52363"
+   },
+   "kiorly-pharmacy": {
+    "sha": "cdfcdfc5",
+    "ref": "origin/main",
+    "localHead": "b25a7e66"
+   },
+   "kiorly-lab": {
+    "sha": "197560b1",
+    "ref": "origin/main",
+    "localHead": "197560b1"
+   },
+   "kiorly-radiology": {
+    "sha": "a1ba3e63",
+    "ref": "origin/main",
+    "localHead": "3985cd49"
+   },
+   "kiorex-account": {
+    "sha": "37bf2696",
+    "ref": "origin/main",
+    "localHead": "37bf2696"
+   },
+   "kiorex-erx-core": {
+    "sha": "5a36f7db",
+    "ref": "origin/main",
+    "localHead": "5a36f7db"
+   },
+   "kiorex-patient-identity": {
+    "sha": "104865c8",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "243b3d1b",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "42f6d6bd",
+    "ref": "origin/main",
+    "localHead": "3920036b"
+   },
+   "kiorex-contracts": {
+    "sha": "3e3b9fcc",
+    "ref": "origin/main",
+    "localHead": "3e3b9fcc"
+   },
+   "workspace-root": {
+    "sha": "c0e7e1e9",
+    "ref": "origin/main",
+    "localHead": "c0e7e1e9"
+   }
+  },
+  "labels": [
+   "PLANNED",
+   "BUILT",
+   "FIXTURE_TESTED",
+   "SIMULATED",
+   "LOCAL_E2E_TESTED",
+   "DEPLOYED",
+   "SIGNED_IN_VERIFIED",
+   "ENABLED",
+   "UNVERIFIED",
+   "BLOCKED",
+   "NOT_APPLICABLE"
+  ],
+  "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
+ },
+ "note": "Every route a product exposes to another product (curated/inbound-manifest.mjs prefixes with no user session, or a signature header). VERIFIED = a call chain from the route (guard canActivate, handler, called services, injected verifiers) reaches a crypto-level check (HMAC timingSafeEqual, JWS/JWT verify, or a verifier exported by a @kiorex package). Static reachability: it proves a verification exists on some path from the route, not that every branch takes it.",
+ "typescript": "5.9.3",
+ "packageVerifiers": [],
+ "products": {
+  "kiorly-clinic": {
+   "commit": "b29e964c",
+   "routes": 1021,
+   "crossProduct": 77,
+   "verified": 76,
+   "missing": 0,
+   "handshakes": 1,
+   "rows": [
+    {
+     "method": "POST",
+     "path": "/webhooks/payments/:provider",
+     "source": "apps/api/src/billing-platform/kiorly-payments-webhook.controller.ts:11",
+     "handler": "KiorlyPaymentsWebhookController.handle",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "KiorlyPaymentService.handleWebhook (apps/api/src/billing-platform/kiorly-payment.service.ts:224)",
+      "HttpPspGateway.verifyWebhookSignature (apps/api/src/billing-platform/payment-gateways/http-psp.gateway.ts:85)",
+      "PaymobVendorGateway.verifyWebhookSignature (apps/api/src/billing-platform/payment-gateways/vendor-psp.gateways.ts:59)",
+      "verifyPaymobHmac"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/erx/events",
+     "source": "apps/api/src/clinical/erx-notices.controller.ts:48",
+     "handler": "MarketplaceErxEventsController.event",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/kiorex/communications",
+     "source": "apps/api/src/comms-hub/comms-hub.controller.ts:18",
+     "handler": "CommsHubController.status",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "verifyCommsCallback"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/feature-flags/kiorex/changed",
+     "source": "apps/api/src/feature-flags/kiorex-flag-webhook.controller.ts:37",
+     "handler": "KiorexFlagWebhookController.changed",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": false,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "KiorexFlagSnapshotService.refresh (apps/api/src/feature-flags/kiorex-flag-snapshot.service.ts:190)",
+      "KiorexFlagSnapshotService.doRefresh (apps/api/src/feature-flags/kiorex-flag-snapshot.service.ts:222)",
+      "verifySnapshot"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/internal/jobs/geostamp-retention-purge",
+     "source": "apps/api/src/home-visits/home-visit-internal.controller.ts:21",
+     "handler": "HomeVisitInternalController.geostampRetentionPurge",
+     "guards": [
+      "InternalJobKeyGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard InternalJobKeyGuard",
+     "chain": [
+      "InternalJobKeyGuard.canActivate (apps/api/src/home-visits/internal-job-key.guard.ts:7)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/internal/jobs/home-visit-address-mask",
+     "source": "apps/api/src/home-visits/home-visit-internal.controller.ts:27",
+     "handler": "HomeVisitInternalController.addressMask",
+     "guards": [
+      "InternalJobKeyGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard InternalJobKeyGuard",
+     "chain": [
+      "InternalJobKeyGuard.canActivate (apps/api/src/home-visits/internal-job-key.guard.ts:7)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/internal/jobs/home-visit-safety-tick",
+     "source": "apps/api/src/home-visits/home-visit-internal.controller.ts:33",
+     "handler": "HomeVisitInternalController.safetyTick",
+     "guards": [
+      "InternalJobKeyGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard InternalJobKeyGuard",
+     "chain": [
+      "InternalJobKeyGuard.canActivate (apps/api/src/home-visits/internal-job-key.guard.ts:7)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/connection/:orgRef",
+     "source": "apps/api/src/marketplace/kiorex-connection.controller.ts:14",
+     "handler": "KiorexConnectionController.ping",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "PUT",
+     "path": "/marketplace/v1/connection/:orgRef",
+     "source": "apps/api/src/marketplace/kiorex-connection.controller.ts:22",
+     "handler": "KiorexConnectionController.decide",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/imports/:batchId/records",
+     "source": "apps/api/src/marketplace/kiorex-import.controller.ts:23",
+     "handler": "KiorexImportController.records",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/imports/:batchId/rollback",
+     "source": "apps/api/src/marketplace/kiorex-import.controller.ts:30",
+     "handler": "KiorexImportController.rollback",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/markets",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:42",
+     "handler": "KiorlyAdminMarketsController.list",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/markets/country-defaults",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:49",
+     "handler": "KiorlyAdminMarketsController.defaults",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/markets/:id",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:56",
+     "handler": "KiorlyAdminMarketsController.one",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/markets/:id/audit",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:64",
+     "handler": "KiorlyAdminMarketsController.audit",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/markets/:id/change-requests",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:70",
+     "handler": "KiorlyAdminMarketsController.requests",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/markets",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:76",
+     "handler": "KiorlyAdminMarketsController.create",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/markets/:id/launch",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:84",
+     "handler": "KiorlyAdminMarketsController.launch",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/markets/:id/pause",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:91",
+     "handler": "KiorlyAdminMarketsController.pause",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/markets/:id/disable",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:98",
+     "handler": "KiorlyAdminMarketsController.disable",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/markets/:id/enable",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:105",
+     "handler": "KiorlyAdminMarketsController.enable",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "PUT",
+     "path": "/marketplace/v1/markets/:id/legal-config",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:112",
+     "handler": "KiorlyAdminMarketsController.putLegal",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "PUT",
+     "path": "/marketplace/v1/markets/:id/tax-pack",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:118",
+     "handler": "KiorlyAdminMarketsController.putTax",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "PATCH",
+     "path": "/marketplace/v1/markets/:id/second-approver",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:124",
+     "handler": "KiorlyAdminMarketsController.second",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/markets/:id/change-requests/:requestId/approve",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:131",
+     "handler": "KiorlyAdminMarketsController.approve",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/markets/:id/change-requests/:requestId/reject",
+     "source": "apps/api/src/marketplace/kiorly-admin-markets.controller.ts:138",
+     "handler": "KiorlyAdminMarketsController.reject",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/plans",
+     "source": "apps/api/src/marketplace/kiorly-admin-plans.controller.ts:34",
+     "handler": "KiorlyAdminPlansController.list",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "PATCH",
+     "path": "/marketplace/v1/plans/:planId",
+     "source": "apps/api/src/marketplace/kiorly-admin-plans.controller.ts:45",
+     "handler": "KiorlyAdminPlansController.patch",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/plans/:planId/prices",
+     "source": "apps/api/src/marketplace/kiorly-admin-plans.controller.ts:54",
+     "handler": "KiorlyAdminPlansController.price",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/lab-order-documents/events",
+     "source": "apps/api/src/marketplace/marketplace-lab-events.controller.ts:24",
+     "handler": "MarketplaceLabEventsController.event",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/lab-order-documents/external-uploads",
+     "source": "apps/api/src/marketplace/marketplace-lab-events.controller.ts:31",
+     "handler": "MarketplaceLabEventsController.externalUpload",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/lab-order-documents/directory",
+     "source": "apps/api/src/marketplace/marketplace-lab-events.controller.ts:38",
+     "handler": "MarketplaceLabEventsController.directory",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/provider-verification/requests/:requestRef",
+     "source": "apps/api/src/marketplace/marketplace-provider-verification.controller.ts:22",
+     "handler": "MarketplaceProviderVerificationController.read",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/provider-verification/decisions",
+     "source": "apps/api/src/marketplace/marketplace-provider-verification.controller.ts:28",
+     "handler": "MarketplaceProviderVerificationController.decide",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/referral-links",
+     "source": "apps/api/src/marketplace/marketplace-referral-links.controller.ts:21",
+     "handler": "MarketplaceReferralLinksController.list",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/referral-links/:code",
+     "source": "apps/api/src/marketplace/marketplace-referral-links.controller.ts:32",
+     "handler": "MarketplaceReferralLinksController.get",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/growth/staff-phone-match",
+     "source": "apps/api/src/marketplace/marketplace-staff-phone-match.controller.ts:21",
+     "handler": "MarketplaceStaffPhoneMatchController.get",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/care-plan-requests",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:50",
+     "handler": "MarketplaceController.createCarePlanRequest",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/lab-orders/:orderId/status",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:60",
+     "handler": "MarketplaceController.labOrderStatus",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/auth/verify",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:67",
+     "handler": "MarketplaceController.verify",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/clinics",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:73",
+     "handler": "MarketplaceController.listClinics",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/providers",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:79",
+     "handler": "MarketplaceController.listProviders",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/physicians",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:93",
+     "handler": "MarketplaceController.listPhysicians",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/clinics/:clinicId/slots",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:99",
+     "handler": "MarketplaceController.listSlots",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/appointments/availability",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:116",
+     "handler": "MarketplaceController.availability",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/holds",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:129",
+     "handler": "MarketplaceController.createHold",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "DELETE",
+     "path": "/marketplace/v1/holds/:id",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:136",
+     "handler": "MarketplaceController.releaseHold",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/bookings",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:142",
+     "handler": "MarketplaceController.createBooking",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/bookings/:externalRef",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:153",
+     "handler": "MarketplaceController.getBooking",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/bookings/:externalRef/cancel",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:159",
+     "handler": "MarketplaceController.cancelBooking",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/bookings/:externalRef/reschedule",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:170",
+     "handler": "MarketplaceController.rescheduleBooking",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/bookings/:externalRef/deposit-paid",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:181",
+     "handler": "MarketplaceController.depositPaid",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/deposit-links/:token/paid",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:192",
+     "handler": "MarketplaceController.depositLinkPaid",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/payouts",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:199",
+     "handler": "MarketplaceController.recordPayout",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/commission-collections",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:206",
+     "handler": "MarketplaceController.recordCommissionCollection",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/commission-rates",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:213",
+     "handler": "MarketplaceController.recordCommissionRate",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/analytics/profile-views",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:220",
+     "handler": "MarketplaceController.syncProfileViews",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/reviews/aggregate",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:227",
+     "handler": "MarketplaceController.syncReviews",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/analytics/slot-capacity",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:234",
+     "handler": "MarketplaceController.slotCapacityCounts",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/waitlist",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:245",
+     "handler": "MarketplaceController.joinWaitlist",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/waitlist/:externalRef",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:252",
+     "handler": "MarketplaceController.getWaitlist",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "DELETE",
+     "path": "/marketplace/v1/waitlist/:externalRef",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:258",
+     "handler": "MarketplaceController.leaveWaitlist",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/waitlist/offers/:offerId/accept",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:264",
+     "handler": "MarketplaceController.acceptWaitlistOffer",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/waitlist/offers/:offerId/decline",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:271",
+     "handler": "MarketplaceController.declineWaitlistOffer",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/appointments",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:278",
+     "handler": "MarketplaceController.book",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/marketplace/v1/appointments/:id",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:288",
+     "handler": "MarketplaceController.getOne",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/appointments/:id/cancel",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:298",
+     "handler": "MarketplaceController.cancel",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/patients/:id/consents",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:309",
+     "handler": "MarketplaceController.upsertRecordShareConsents",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/email/ses",
+     "source": "apps/api/src/messaging/email-bounce.controller.ts:17",
+     "handler": "EmailBounceController.ses",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "secretsEqual (apps/api/src/common/http-hardening.ts:67)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/providers/:kind",
+     "source": "apps/api/src/messaging/providers/provider-webhooks.controller.ts:28",
+     "handler": "ProviderWebhooksController.receive",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "verifyTwilioSignature (apps/api/src/common/vendors/twilio-sms.ts:23)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/webhooks/whatsapp",
+     "source": "apps/api/src/messaging/whatsapp-webhook.controller.ts:11",
+     "handler": "WhatsAppWebhookController.verify",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": "subscription handshake (GET echoes a challenge after a verify-token compare; carries no payload)",
+     "chain": [],
+     "status": "HANDSHAKE_NO_PAYLOAD"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/whatsapp",
+     "source": "apps/api/src/messaging/whatsapp-webhook.controller.ts:23",
+     "handler": "WhatsAppWebhookController.event",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "WhatsAppWebhookService.assertSignature (apps/api/src/messaging/whatsapp-webhook.service.ts:38)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/promotions/:promotionId/reserve",
+     "source": "apps/api/src/promotions/promotions-marketplace.controller.ts:32",
+     "handler": "PromotionsMarketplaceController.reserve",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/promotions/:promotionId/release",
+     "source": "apps/api/src/promotions/promotions-marketplace.controller.ts:48",
+     "handler": "PromotionsMarketplaceController.release",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/promotions/:promotionId/reverse",
+     "source": "apps/api/src/promotions/promotions-marketplace.controller.ts:54",
+     "handler": "PromotionsMarketplaceController.reverse",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/marketplace/v1/promotions/:promotionId/review-decision",
+     "source": "apps/api/src/promotions/promotions-marketplace.controller.ts:62",
+     "handler": "PromotionsMarketplaceController.reviewDecision",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/internal/jobs/telehealth-tick",
+     "source": "apps/api/src/telehealth/telehealth-internal.controller.ts:15",
+     "handler": "TelehealthInternalController.tick",
+     "guards": [
+      "InternalJobKeyGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard InternalJobKeyGuard",
+     "chain": [
+      "InternalJobKeyGuard.canActivate (apps/api/src/home-visits/internal-job-key.guard.ts:7)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    }
+   ]
+  },
+  "kiorex-platform": {
+   "commit": "3af9dc9b",
+   "routes": 832,
+   "crossProduct": 25,
+   "verified": 25,
+   "missing": 0,
+   "handshakes": 0,
+   "rows": [
+    {
+     "method": "POST",
+     "path": "/channels/whatsapp/booking-intents",
+     "source": "apps/api/src/channels/channels.controller.ts:36",
+     "handler": "ChannelsController.inbound",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": false,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "safeEqual (apps/api/src/common/crypto.ts:33)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/partner/commissions/settlement-statement",
+     "source": "apps/api/src/commissions/commission-partner-statement.controller.ts:30",
+     "handler": "CommissionPartnerStatementController.statement",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "CommissionPartnerStatementService.authenticate (apps/api/src/commissions/commission-partner-statement.service.ts:48)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/partner/commissions/settlement-statement/export",
+     "source": "apps/api/src/commissions/commission-partner-statement.controller.ts:37",
+     "handler": "CommissionPartnerStatementController.statementCsv",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "CommissionPartnerStatementService.authenticate (apps/api/src/commissions/commission-partner-statement.service.ts:48)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/comms/v1/requests",
+     "source": "apps/api/src/comms/comms.controller.ts:21",
+     "handler": "CommsController.create",
+     "guards": [
+      "CommsProductGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard CommsProductGuard",
+     "chain": [
+      "CommsProductGuard.canActivate (apps/api/src/comms/comms.guard.ts:20)",
+      "verifyControlPlaneRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/comms/v1/requests/by-key/:key",
+     "source": "apps/api/src/comms/comms.controller.ts:29",
+     "handler": "CommsController.byKey",
+     "guards": [
+      "CommsProductGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard CommsProductGuard",
+     "chain": [
+      "CommsProductGuard.canActivate (apps/api/src/comms/comms.guard.ts:20)",
+      "verifyControlPlaneRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/comms/v1/requests/:id",
+     "source": "apps/api/src/comms/comms.controller.ts:33",
+     "handler": "CommsController.get",
+     "guards": [
+      "CommsProductGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard CommsProductGuard",
+     "chain": [
+      "CommsProductGuard.canActivate (apps/api/src/comms/comms.guard.ts:20)",
+      "verifyControlPlaneRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/comms/v1/requests/:id/cancel",
+     "source": "apps/api/src/comms/comms.controller.ts:34",
+     "handler": "CommsController.cancel",
+     "guards": [
+      "CommsProductGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard CommsProductGuard",
+     "chain": [
+      "CommsProductGuard.canActivate (apps/api/src/comms/comms.guard.ts:20)",
+      "verifyControlPlaneRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/comms/v1/opt-outs",
+     "source": "apps/api/src/comms/comms.controller.ts:35",
+     "handler": "CommsController.optOut",
+     "guards": [
+      "CommsProductGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard CommsProductGuard",
+     "chain": [
+      "CommsProductGuard.canActivate (apps/api/src/comms/comms.guard.ts:20)",
+      "verifyControlPlaneRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/comms/v1/purposes",
+     "source": "apps/api/src/comms/comms.controller.ts:36",
+     "handler": "CommsController.purposes",
+     "guards": [
+      "CommsProductGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard CommsProductGuard",
+     "chain": [
+      "CommsProductGuard.canActivate (apps/api/src/comms/comms.guard.ts:20)",
+      "verifyControlPlaneRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/comms/v1/usage",
+     "source": "apps/api/src/comms/comms.controller.ts:37",
+     "handler": "CommsController.usage",
+     "guards": [
+      "CommsProductGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard CommsProductGuard",
+     "chain": [
+      "CommsProductGuard.canActivate (apps/api/src/comms/comms.guard.ts:20)",
+      "verifyControlPlaneRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/lab/facility-records",
+     "source": "apps/api/src/diagnostics/diagnostics.controller.ts:85",
+     "handler": "DiagnosticsController.facility",
+     "guards": [
+      "ProductKeyGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard ProductKeyGuard",
+     "chain": [
+      "ProductKeyGuard.canActivate (apps/api/src/control-plane/product-key.guard.ts:12)",
+      "verifyControlPlaneRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/growth/v1/evidence/:bookingId",
+     "source": "apps/api/src/growth/evidence/evidence.controller.ts:30",
+     "handler": "EvidenceController.evidence",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": false,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/partners/v1/leads",
+     "source": "apps/api/src/partner-leads/partner-leads.controller.ts:28",
+     "handler": "PartnerLeadsPublicController.lead",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": false,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "PartnerLeadsService.submitLead (apps/api/src/partner-leads/partner-leads.service.ts:58)",
+      "PartnerLeadsService.authenticate (apps/api/src/partner-leads/partner-leads.service.ts:45)",
+      "verifyIntakeSignature"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/partners/v1/funnel",
+     "source": "apps/api/src/partner-leads/partner-leads.controller.ts:30",
+     "handler": "PartnerLeadsPublicController.funnel",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": false,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "PartnerLeadsService.markFunnel (apps/api/src/partner-leads/partner-leads.service.ts:76)",
+      "PartnerLeadsService.authenticate (apps/api/src/partner-leads/partner-leads.service.ts:45)",
+      "verifyIntakeSignature"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/partners/v1/connection-requests",
+     "source": "apps/api/src/partner-onboarding/partner-onboarding.controller.ts:39",
+     "handler": "PartnerConnectionPublicController.intake",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": false,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "PartnerOnboardingService.intake (apps/api/src/partner-onboarding/partner-onboarding.service.ts:85)",
+      "PartnerOnboardingService.authenticateIntake (apps/api/src/partner-onboarding/partner-onboarding.service.ts:139)",
+      "verifyIntakeSignature"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/partner/passport/redeem",
+     "source": "apps/api/src/passport/passport-partner.controller.ts:39",
+     "handler": "PassportPartnerController.redeem",
+     "guards": [
+      "PassportKeysGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "PassportPartnerAuthService.authenticate (apps/api/src/passport/passport-partner-auth.service.ts:38)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/partner/passport/approvals/:id",
+     "source": "apps/api/src/passport/passport-partner.controller.ts:48",
+     "handler": "PassportPartnerController.poll",
+     "guards": [
+      "PassportKeysGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "PassportPartnerAuthService.authenticate (apps/api/src/passport/passport-partner-auth.service.ts:38)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/dev/payments/:id/simulate",
+     "source": "apps/api/src/pay/dev-pay.controller.ts:52",
+     "handler": "DevPayController.simulate",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": false,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "PayService.handlePspWebhook (apps/api/src/pay/pay.service.ts:245)",
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/pay/webhooks/:psp",
+     "source": "apps/api/src/pay/pay.controller.ts:44",
+     "handler": "PayController.webhook",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "PayService.handlePspWebhook (apps/api/src/pay/pay.service.ts:245)",
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/pay/links",
+     "source": "apps/api/src/pay/pay.controller.ts:51",
+     "handler": "PayController.createLink",
+     "guards": [
+      "ProductKeyGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard ProductKeyGuard",
+     "chain": [
+      "ProductKeyGuard.canActivate (apps/api/src/control-plane/product-key.guard.ts:12)",
+      "verifyControlPlaneRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/partner/erx/consent/introspect",
+     "source": "apps/api/src/rx-relay/rx-consent.controller.ts:28",
+     "handler": "RxConsentController.introspect",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/kiorly",
+     "source": "apps/api/src/webhooks/webhooks.controller.ts:20",
+     "handler": "WebhooksController.kiorly",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:102)",
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/pharmacy",
+     "source": "apps/api/src/webhooks/webhooks.controller.ts:30",
+     "handler": "WebhooksController.pharmacy",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:102)",
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/lab",
+     "source": "apps/api/src/webhooks/webhooks.controller.ts:40",
+     "handler": "WebhooksController.lab",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:102)",
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/radiology",
+     "source": "apps/api/src/webhooks/webhooks.controller.ts:50",
+     "handler": "WebhooksController.radiology",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:102)",
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/webhooks/inbox",
+     "source": "apps/api/src/webhooks/webhooks.controller.ts:60",
+     "handler": "WebhooksController.inbox",
+     "guards": [],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/inbox/replay",
+     "source": "apps/api/src/webhooks/webhooks.controller.ts:64",
+     "handler": "WebhooksController.replay",
+     "guards": [],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    }
+   ]
+  },
+  "kiorly-pharmacy": {
+   "commit": "cdfcdfc5",
+   "routes": 421,
+   "crossProduct": 5,
+   "verified": 4,
+   "missing": 0,
+   "handshakes": 1,
+   "rows": [
+    {
+     "method": "POST",
+     "path": "/feature-flags/kiorex/changed",
+     "source": "apps/api/src/feature-flags/flags.controller.ts:25",
+     "handler": "FlagsController.changed",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": false,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/kiorex-orders/settings",
+     "source": "apps/api/src/modules/marketplace/marketplace.controller.ts:44",
+     "handler": "KiorexOrdersController.settings",
+     "guards": [
+      "RequiresFlagGuard",
+      "RequiresIntegrationGuard"
+     ],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "PUT",
+     "path": "/kiorex-orders/settings/:branchId",
+     "source": "apps/api/src/modules/marketplace/marketplace.controller.ts:47",
+     "handler": "KiorexOrdersController.put",
+     "guards": [
+      "RequiresFlagGuard",
+      "RequiresIntegrationGuard"
+     ],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "GET",
+     "path": "/kiorex-orders/integration/clients",
+     "source": "apps/api/src/modules/marketplace/marketplace.controller.ts:50",
+     "handler": "KiorexOrdersController.clients",
+     "guards": [
+      "RequiresFlagGuard",
+      "RequiresIntegrationGuard"
+     ],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "POST",
+     "path": "/kiorex-orders/integration/clients",
+     "source": "apps/api/src/modules/marketplace/marketplace.controller.ts:53",
+     "handler": "KiorexOrdersController.createClient",
+     "guards": [
+      "RequiresFlagGuard",
+      "RequiresIntegrationGuard"
+     ],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "GET",
+     "path": "/kiorex-orders/:id",
+     "source": "apps/api/src/modules/marketplace/marketplace.controller.ts:56",
+     "handler": "KiorexOrdersController.get",
+     "guards": [
+      "RequiresFlagGuard",
+      "RequiresIntegrationGuard"
+     ],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "POST",
+     "path": "/kiorex-orders/:id/accept",
+     "source": "apps/api/src/modules/marketplace/marketplace.controller.ts:59",
+     "handler": "KiorexOrdersController.accept",
+     "guards": [
+      "RequiresFlagGuard",
+      "RequiresIntegrationGuard"
+     ],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "MarketplaceService.accept (apps/api/src/modules/marketplace/marketplace.service.ts:228)",
+      "DispensingService.create (apps/api/src/modules/dispensing/dispensing.service.ts:66)",
+      "StockLedger.post (apps/api/src/modules/inventory/stock-ledger.service.ts:59)",
+      "ApprovalService.witness (apps/api/src/auth/approval.service.ts:40)",
+      "verifyPassword (apps/api/src/auth/password.ts:12)",
+      "timingSafeEqual"
+     ],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "POST",
+     "path": "/kiorex-orders/:id/reject",
+     "source": "apps/api/src/modules/marketplace/marketplace.controller.ts:62",
+     "handler": "KiorexOrdersController.reject",
+     "guards": [
+      "RequiresFlagGuard",
+      "RequiresIntegrationGuard"
+     ],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "MarketplaceService.reject (apps/api/src/modules/marketplace/marketplace.service.ts:264)",
+      "DispensingService.cancel (apps/api/src/modules/dispensing/dispensing.service.ts:330)",
+      "DispensingService.releaseReservation (apps/api/src/modules/dispensing/dispensing.service.ts:325)",
+      "StockLedger.post (apps/api/src/modules/inventory/stock-ledger.service.ts:59)",
+      "ApprovalService.witness (apps/api/src/auth/approval.service.ts:40)",
+      "verifyPassword (apps/api/src/auth/password.ts:12)",
+      "timingSafeEqual"
+     ],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "POST",
+     "path": "/kiorex-orders/:id/ready",
+     "source": "apps/api/src/modules/marketplace/marketplace.controller.ts:65",
+     "handler": "KiorexOrdersController.ready",
+     "guards": [
+      "RequiresFlagGuard",
+      "RequiresIntegrationGuard"
+     ],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "POST",
+     "path": "/kiorex-orders/:id/out-for-delivery",
+     "source": "apps/api/src/modules/marketplace/marketplace.controller.ts:68",
+     "handler": "KiorexOrdersController.outForDelivery",
+     "guards": [
+      "RequiresFlagGuard",
+      "RequiresIntegrationGuard"
+     ],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "POST",
+     "path": "/kiorex-orders/jobs/expire-overdue",
+     "source": "apps/api/src/modules/marketplace/marketplace.controller.ts:71",
+     "handler": "KiorexOrdersController.expire",
+     "guards": [
+      "RequiresFlagGuard",
+      "RequiresIntegrationGuard"
+     ],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/kiorex/communications",
+     "source": "apps/api/src/providers/comms/comms-hub.module.ts:21",
+     "handler": "CommsCallbackController.receive",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "verifyCommsCallback"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/providers/:kind",
+     "source": "apps/api/src/providers/provider-webhooks.controller.ts:16",
+     "handler": "ProviderWebhooksController.receive",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "ProviderEventsService.ingest (apps/api/src/providers/provider-events.service.ts:24)",
+      "verifyWebhookSignature (apps/api/src/providers/webhook-signature.ts:18)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/webhooks/providers/:kind",
+     "source": "apps/api/src/providers/provider-webhooks.controller.ts:26",
+     "handler": "ProviderWebhooksController.handshake",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": "subscription handshake (GET echoes a challenge after a verify-token compare; carries no payload)",
+     "chain": [],
+     "status": "HANDSHAKE_NO_PAYLOAD"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/kiorex",
+     "source": "apps/api/src/webhooks/kiorex-webhook.controller.ts:64",
+     "handler": "KiorexWebhookController.receive",
+     "guards": [
+      "RequiresFlagGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    }
+   ]
+  },
+  "kiorly-lab": {
+   "commit": "197560b1",
+   "routes": 661,
+   "crossProduct": 23,
+   "verified": 22,
+   "missing": 0,
+   "handshakes": 1,
+   "rows": [
+    {
+     "method": "POST",
+     "path": "/webhooks/kiorex/communications",
+     "source": "apps/api/src/comms-hub/comms-callback.controller.ts:26",
+     "handler": "CommsCallbackController.status",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "verifyCommsCallback"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/integration/v1/facility",
+     "source": "apps/api/src/integration/compliance-platform.controller.ts:19",
+     "handler": "CompliancePlatformController.status",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "FacilityService.get (apps/api/src/modules/compliance/facility.service.ts:50)",
+      "FacilityService.view (apps/api/src/modules/compliance/facility.service.ts:45)",
+      "CompliancePlatformController.platform (apps/api/src/integration/compliance-platform.controller.ts:18)",
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/facility/decision",
+     "source": "apps/api/src/integration/compliance-platform.controller.ts:20",
+     "handler": "CompliancePlatformController.decide",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "FacilityService.decide (apps/api/src/modules/compliance/facility.service.ts:102)",
+      "FacilityService.view (apps/api/src/modules/compliance/facility.service.ts:45)",
+      "CompliancePlatformController.platform (apps/api/src/integration/compliance-platform.controller.ts:18)",
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/facility/accreditation-decision",
+     "source": "apps/api/src/integration/compliance-platform.controller.ts:21",
+     "handler": "CompliancePlatformController.accreditation",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "CompliancePlatformController.platform (apps/api/src/integration/compliance-platform.controller.ts:18)",
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/lab-order-events",
+     "source": "apps/api/src/integration/electronic-orders-intake.controller.ts:18",
+     "handler": "ElectronicOrdersIntakeController.intake",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/critical-acknowledgements",
+     "source": "apps/api/src/integration/electronic-orders-intake.controller.ts:33",
+     "handler": "CriticalAcknowledgementIntakeController.intake",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/feature-flags/kiorex/changed",
+     "source": "apps/api/src/integration/flag-webhook.controller.ts:15",
+     "handler": "FlagWebhookController.changed",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": false,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/integration/v1/labs",
+     "source": "apps/api/src/integration/integration.controller.ts:74",
+     "handler": "IntegrationController.labs",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationController.kiorexClient (apps/api/src/integration/integration.controller.ts:65)",
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/integration/v1/tests",
+     "source": "apps/api/src/integration/integration.controller.ts:77",
+     "handler": "IntegrationController.tests",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationController.kiorexClient (apps/api/src/integration/integration.controller.ts:65)",
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/tests/quote",
+     "source": "apps/api/src/integration/integration.controller.ts:80",
+     "handler": "IntegrationController.quote",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationController.kiorexClient (apps/api/src/integration/integration.controller.ts:65)",
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/integration/v1/labs/:labId/slots",
+     "source": "apps/api/src/integration/integration.controller.ts:88",
+     "handler": "IntegrationController.slots",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationController.kiorexClient (apps/api/src/integration/integration.controller.ts:65)",
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/orders",
+     "source": "apps/api/src/integration/integration.controller.ts:95",
+     "handler": "IntegrationController.create",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/integration/v1/orders/:sourceRef",
+     "source": "apps/api/src/integration/integration.controller.ts:150",
+     "handler": "IntegrationController.status",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/orders/:sourceRef/cancel",
+     "source": "apps/api/src/integration/integration.controller.ts:159",
+     "handler": "IntegrationController.cancel",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/integration/v1/orders/:sourceRef/custody",
+     "source": "apps/api/src/integration/integration.controller.ts:175",
+     "handler": "IntegrationController.custody",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/integration/v1/reports/:reportId/pdf",
+     "source": "apps/api/src/integration/integration.controller.ts:192",
+     "handler": "IntegrationController.pdf",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/commission-rates",
+     "source": "apps/api/src/modules/growth/commission-rate-inbound.controller.ts:14",
+     "handler": "CommissionRateInboundController.receive",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/integration/v1/referral-links/:code",
+     "source": "apps/api/src/modules/growth/link-registry.lookup.controller.ts:24",
+     "handler": "LinkRegistryLookupController.one",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "LinkRegistryLookupController.org (apps/api/src/modules/growth/link-registry.lookup.controller.ts:18)",
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/integration/v1/referral-links",
+     "source": "apps/api/src/modules/growth/link-registry.lookup.controller.ts:31",
+     "handler": "LinkRegistryLookupController.feed",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "LinkRegistryLookupController.org (apps/api/src/modules/growth/link-registry.lookup.controller.ts:18)",
+      "IntegrationAuthService.authenticate (apps/api/src/integration/integration-auth.service.ts:26)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/integration/v1/plans",
+     "source": "apps/api/src/plan-prices/plan-prices.controller.ts:19",
+     "handler": "PlanPricesController.overview",
+     "guards": [
+      "PlatformAdminHmacGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard PlatformAdminHmacGuard",
+     "chain": [
+      "PlatformAdminHmacGuard.canActivate (apps/api/src/plan-prices/platform-admin-hmac.guard.ts:21)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/plans/prices",
+     "source": "apps/api/src/plan-prices/plan-prices.controller.ts:20",
+     "handler": "PlanPricesController.price",
+     "guards": [
+      "PlatformAdminHmacGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard PlatformAdminHmacGuard",
+     "chain": [
+      "PlatformAdminHmacGuard.canActivate (apps/api/src/plan-prices/platform-admin-hmac.guard.ts:21)",
+      "verifyKiorlyRequest"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/providers/:kind",
+     "source": "apps/api/src/providers/provider-webhooks.controller.ts:17",
+     "handler": "ProviderWebhooksController.receive",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "ProviderEventsService.ingest (apps/api/src/providers/provider-events.service.ts:22)",
+      "verifyWebhookSignature (apps/api/src/providers/webhook-signature.ts:18)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/webhooks/providers/:kind",
+     "source": "apps/api/src/providers/provider-webhooks.controller.ts:27",
+     "handler": "ProviderWebhooksController.handshake",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": "subscription handshake (GET echoes a challenge after a verify-token compare; carries no payload)",
+     "chain": [],
+     "status": "HANDSHAKE_NO_PAYLOAD"
+    }
+   ]
+  },
+  "kiorly-radiology": {
+   "commit": "a1ba3e63",
+   "routes": 161,
+   "crossProduct": 11,
+   "verified": 11,
+   "missing": 0,
+   "handshakes": 0,
+   "rows": [
+    {
+     "method": "POST",
+     "path": "/v1/inbound/events",
+     "source": "apps/api/src/http.ts:149",
+     "handler": " ({ p, body }) => app.deliverInbound(p, body)",
+     "guards": [],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "GET",
+     "path": "/v1/inbound/events",
+     "source": "apps/api/src/http.ts:150",
+     "handler": " ({ p, query }) => app.listInbound(p, query.get(\"state\") ?? undefined)",
+     "guards": [],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/inbound/events/replay",
+     "source": "apps/api/src/http.ts:151",
+     "handler": " ({ p, body }) => app.replayInbound(p, body)",
+     "guards": [],
+     "userSession": true,
+     "crossProduct": false,
+     "inManifestPrefix": true,
+     "signatureVerified": false,
+     "mechanism": null,
+     "chain": [],
+     "status": "USER_SESSION_NOT_CROSS_PRODUCT"
+    },
+    {
+     "method": "POST",
+     "path": "/api/v1/webhooks/kiorex/communications",
+     "source": "apps/api/src/http.ts:216",
+     "handler": " ({ raw, headers }) => app.receiveCommsStatus(raw, headers), false",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "receiveCommsStatus (apps/api/src/comms.ts:111)",
+      "verifyCommsCallback"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/partner/v1/facilities",
+     "source": "apps/api/src/http.ts:226",
+     "handler": " partner(({ auth }) => app.partnerListFacilities(auth)), false",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerListFacilities (apps/api/src/partner.ts:179)",
+      "listFacilities (apps/api/src/partner.ts:47)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/partner/v1/facilities/:id/services",
+     "source": "apps/api/src/http.ts:227",
+     "handler": " partner(({ auth, params }) => app.partnerListServices(auth, params[0]!)), false",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerListServices (apps/api/src/partner.ts:179)",
+      "listServices (apps/api/src/partner.ts:61)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/partner/v1/facilities/:id/slots",
+     "source": "apps/api/src/http.ts:228",
+     "handler": " partner(({ auth, params, query }) => app.partnerListSlots(auth, params[0]!, { s",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerListSlots (apps/api/src/partner.ts:179)",
+      "listSlots (apps/api/src/partner.ts:83)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/partner/v1/bookings",
+     "source": "apps/api/src/http.ts:229",
+     "handler": " partner(({ auth, body }) => app.partnerBook(auth, body)), false",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerBook (apps/api/src/partner.ts:179)",
+      "book (apps/api/src/partner.ts:97)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/partner/v1/bookings/:id",
+     "source": "apps/api/src/http.ts:230",
+     "handler": " partner(({ auth, params }) => app.partnerBookingStatus(auth, params[0]!)), fals",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerBookingStatus (apps/api/src/partner.ts:179)",
+      "status (apps/api/src/partner.ts:132)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/partner/v1/bookings/:id/cancel",
+     "source": "apps/api/src/http.ts:231",
+     "handler": " partner(({ auth, params }) => app.partnerCancel(auth, params[0]!)), false",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerCancel (apps/api/src/partner.ts:179)",
+      "cancel (apps/api/src/partner.ts:139)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/partner/v1/inbound/events",
+     "source": "apps/api/src/http.ts:232",
+     "handler": " partner(({ auth, body }) => app.partnerRelayEvent(auth, body)), false",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerRelayEvent (apps/api/src/partner.ts:179)",
+      "relay (apps/api/src/partner.ts:150)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/partner/v1/patients/:ref/reports",
+     "source": "apps/api/src/http.ts:233",
+     "handler": " partner(({ auth, params, query }) => app.partnerPatientReports(auth, params[0]!",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerPatientReports (apps/api/src/partner.ts:179)",
+      "patientReports (apps/api/src/partner.ts:165)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "GET",
+     "path": "/partner/v1/patients/:ref/reports/:id",
+     "source": "apps/api/src/http.ts:234",
+     "handler": " partner(({ auth, params, query }) => app.partnerPatientReport(auth, params[0]!,",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerPatientReport (apps/api/src/partner.ts:179)",
+      "patientReportRead (apps/api/src/partner.ts:171)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/api/v1/webhooks/kiorex/communications",
+     "source": "apps/dental-api/src/http.ts:64",
+     "handler": " async () => ({}), { auth: false, read: true }",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "receiveCommsStatus (apps/api/src/comms.ts:111)",
+      "verifyCommsCallback"
+     ],
+     "status": "VERIFIED"
+    }
+   ]
+  }
+ }
+}

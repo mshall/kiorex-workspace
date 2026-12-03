@@ -140,6 +140,21 @@ p("|---|---|---|---|---|---|---|---|");
 for (const g of gp.gaps) p(`| ${g.id} | ${g.priority} | ${g.title} | ${g.owner} | ${g.prerequisites.join("; ") || "none"} | ${g.risk} | ${g.acceptance.join("; ")} | ${g.effort} |`);
 p();
 
+{
+  const ib = (() => { try { return r("inbound-route-registry.json"); } catch { return null; } })();
+  if (ib) {
+    p("### Cross-product inbound routes: signature verification");
+    p();
+    p("Every route one product exposes to another is listed in `inbound-route-registry.json`: the prefixes in `curated/inbound-manifest.mjs` with no user session, plus any route that reads a signature header. `scan-inbound.mjs` parses the TypeScript and follows the call path (guard `canActivate`, handler, the services it calls through constructor types, functions injected at the composition root) to a crypto-level check: HMAC `timingSafeEqual`, JWS/JWT verification, or a verifier exported by a `@kiorex` package. It proves that a check is reachable from the route, not that every branch takes it.");
+    p();
+    p("| Product | Cross-product routes | Signature verified | GET handshakes (no payload) | Without verification |");
+    p("|---|---|---|---|---|");
+    for (const [id, x] of Object.entries(ib.products)) p(`| ${id} | ${x.crossProduct} | ${x.verified} | ${x.handshakes ?? 0} | ${x.missing} |`);
+    p();
+    p("Check rule R11 fails when a cross-product route has no verification on its call path, unless the route is in the `inboundWithoutSignature` ratchet with an ADR (empty today).");
+    p();
+  }
+}
 p("### Keeping it honest: the fitness check");
 p();
 p("`node platform/traceability/check.mjs` (also run by `cd platform && npm test` as `test/traceability.test.ts`, with mutation tests) fails when an engine is missing from the inventory or a registry, a registered event is missing from a registry or has no owner engine, an emitted-but-unregistered name has no documented class, a wire-live event has no Kiorex handler, a registered event has no emission site, or a package or module cycle appears. The last two use a ratchet (`fitness-baseline.json`, linked to gaps G-P0-03 and G-P1-02): existing findings are recorded, new ones fail, and an entry must be removed when it is fixed. It is additive and flag-free.");

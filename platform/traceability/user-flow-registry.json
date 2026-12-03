@@ -4,14 +4,14 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "339ce682",
+    "sha": "b29e964c",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
    "kiorex-platform": {
-    "sha": "d8a52363",
+    "sha": "3af9dc9b",
     "ref": "origin/main",
-    "localHead": "f3393250"
+    "localHead": "d8a52363"
    },
    "kiorly-pharmacy": {
     "sha": "cdfcdfc5",
@@ -24,7 +24,7 @@
     "localHead": "197560b1"
    },
    "kiorly-radiology": {
-    "sha": "814b70c8",
+    "sha": "a1ba3e63",
     "ref": "origin/main",
     "localHead": "3985cd49"
    },
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "45e159ce",
+    "sha": "3e3b9fcc",
     "ref": "origin/main",
-    "localHead": "ef09446b"
+    "localHead": "3e3b9fcc"
    },
    "workspace-root": {
-    "sha": "e8a100d0",
+    "sha": "c0e7e1e9",
     "ref": "origin/main",
-    "localHead": "6a0481ca"
+    "localHead": "c0e7e1e9"
    }
   },
   "labels": [
@@ -408,8 +408,8 @@
      "testPointers": [
       "kiorly-pharmacy:apps/api/test/tenant-isolation-sweep.e2e.test.ts:86 \"tenant B (owner, all permissions) calling EVERY route never receives tenant A's rows, and \"",
       "kiorly-clinic:apps/api/src/e03-tenant-isolation.integration.test.ts:68 \"E03 tenant isolation (cross-tenant, real HTTP)\"",
-      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:251 \"another tenant cannot list, show or revoke a link\"",
-      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:358 \"cannot link to another tenant's patient, and another tenant cannot review the request\""
+      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:257 \"another tenant cannot list, show or revoke a link\"",
+      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:364 \"cannot link to another tenant's patient, and another tenant cannot review the request\""
      ],
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/tenant-isolation-sweep.e2e.test.ts:86 \"tenant B (owner, all permissions) calling EVERY route never receives tenant A's rows, and \""
@@ -461,8 +461,8 @@
      "scenario": "guardian / dependent acts for a patient",
      "testPointers": [
       "kiorly-clinic:apps/api/src/patient-identity/onboarding-phase1b.node.test.ts:112 \"guardian roles need a minor patient with a known date of birth; the actor must be an adult\"",
-      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:483 \"more identity events (match, conflict, merge, profile, relationship, consent)\"",
-      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:554 \"profile update, relationship and merge emit id/field-name only events\""
+      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:489 \"more identity events (match, conflict, merge, profile, relationship, consent)\"",
+      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:560 \"profile update, relationship and merge emit id/field-name only events\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -2173,7 +2173,7 @@
      "testPointers": [
       "kiorly-clinic:apps/api/src/clinical/g-p0-01-lab-correction.integration.test.ts:153 \"revoking the correction leaves the original superseded (never resurrected) and the order n\"",
       "kiorly-clinic:apps/api/src/clinical/g-xp-05-lab-structured-direct.integration.test.ts:79 \"consent evidence: KIORLY_CLINIC_IMPORT captured, not revoked, not expired (pure)\"",
-      "kiorly-clinic:apps/api/src/clinical/g-xp-05-lab-structured-direct.integration.test.ts:103 \"revoked or expired Lab evidence withholds the values (audited with the reason)\""
+      "kiorly-clinic:apps/api/src/clinical/g-xp-05-lab-structured-direct.integration.test.ts:104 \"revoked or expired Lab evidence withholds the values (audited with the reason)\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -2390,28 +2390,28 @@
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/referrals",
-       "source": "apps/api/src/http.ts:69",
+       "source": "apps/api/src/http.ts:70",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/referrals/claim",
-       "source": "apps/api/src/http.ts:71",
-       "resolved": true
-      },
-      {
-       "repo": "kiorly-radiology",
-       "method": "POST",
-       "path": "/v1/referrals/:id/confirm",
        "source": "apps/api/src/http.ts:72",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
+       "path": "/v1/referrals/:id/confirm",
+       "source": "apps/api/src/http.ts:73",
+       "resolved": true
+      },
+      {
+       "repo": "kiorly-radiology",
+       "method": "POST",
        "path": "/v1/exams/:id/schedule",
-       "source": "apps/api/src/http.ts:82",
+       "source": "apps/api/src/http.ts:83",
        "resolved": true
       }
      ]
@@ -2429,14 +2429,14 @@
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/screen",
-       "source": "apps/api/src/http.ts:81",
+       "source": "apps/api/src/http.ts:82",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/identity",
-       "source": "apps/api/src/http.ts:80",
+       "source": "apps/api/src/http.ts:81",
        "resolved": true
       }
      ]
@@ -2455,28 +2455,28 @@
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/start",
-       "source": "apps/api/src/http.ts:83",
-       "resolved": true
-      },
-      {
-       "repo": "kiorly-radiology",
-       "method": "POST",
-       "path": "/v1/exams/:id/acquisition",
        "source": "apps/api/src/http.ts:84",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
+       "path": "/v1/exams/:id/acquisition",
+       "source": "apps/api/src/http.ts:85",
+       "resolved": true
+      },
+      {
+       "repo": "kiorly-radiology",
+       "method": "POST",
        "path": "/v1/exams/:id/upload",
-       "source": "apps/api/src/http.ts:86",
+       "source": "apps/api/src/http.ts:87",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/image-access",
-       "source": "apps/api/src/http.ts:87",
+       "source": "apps/api/src/http.ts:88",
        "resolved": true
       }
      ]
@@ -2497,28 +2497,28 @@
        "repo": "kiorly-radiology",
        "method": "PUT",
        "path": "/v1/reports/:id/draft",
-       "source": "apps/api/src/http.ts:89",
-       "resolved": true
-      },
-      {
-       "repo": "kiorly-radiology",
-       "method": "POST",
-       "path": "/v1/reports/:id/sign",
        "source": "apps/api/src/http.ts:90",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
-       "path": "/v1/reports/:id/release",
+       "path": "/v1/reports/:id/sign",
        "source": "apps/api/src/http.ts:91",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
-       "path": "/v1/reports/:id/amend",
+       "path": "/v1/reports/:id/release",
        "source": "apps/api/src/http.ts:92",
+       "resolved": true
+      },
+      {
+       "repo": "kiorly-radiology",
+       "method": "POST",
+       "path": "/v1/reports/:id/amend",
+       "source": "apps/api/src/http.ts:93",
        "resolved": true
       }
      ]
@@ -2539,14 +2539,14 @@
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/reports/:id/critical",
-       "source": "apps/api/src/http.ts:94",
+       "source": "apps/api/src/http.ts:95",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/critical/:id/acknowledge",
-       "source": "apps/api/src/http.ts:95",
+       "source": "apps/api/src/http.ts:96",
        "resolved": true
       }
      ]
@@ -3766,7 +3766,7 @@
   "separation": "Clinical machines never read payment status to change a clinical result. The deposit path reads the appointment status (deposit-settlement.service) to decide settlement; the reverse direction (payment failure changing a clinical state) was not found. Unsafe home-visit abort moves the booking to CANCELLED and the deposit to HOLD_FOR_REVIEW, not to NO_SHOW (booking-state.ts)."
  },
  "flagCatalogue": {
-  "count": 131,
+  "count": 132,
   "defaultState": "ON"
  }
 }

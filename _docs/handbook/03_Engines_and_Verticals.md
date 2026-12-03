@@ -88,18 +88,18 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 
 | Repo | Commit | Local checkout was |
 |---|---|---|
-| kiorly-clinic | `339ce682` | `aa197ff5` |
-| kiorex-platform | `d8a52363` | `f3393250` |
+| kiorly-clinic | `b29e964c` | `aa197ff5` |
+| kiorex-platform | `3af9dc9b` | `d8a52363` |
 | kiorly-pharmacy | `cdfcdfc5` | `b25a7e66` |
 | kiorly-lab | `197560b1` | `197560b1` |
-| kiorly-radiology | `814b70c8` | `3985cd49` |
+| kiorly-radiology | `a1ba3e63` | `3985cd49` |
 | kiorex-account | `37bf2696` | `37bf2696` |
 | kiorex-erx-core | `5a36f7db` | `5a36f7db` |
 | kiorex-patient-identity | `104865c8` | `957a246a` |
 | kiorex-pay-contract | `243b3d1b` | `578d8fba` |
 | kiorly-staff-app | `42f6d6bd` | `3920036b` |
-| kiorex-contracts | `45e159ce` | `ef09446b` |
-| workspace-root | `e8a100d0` | `6a0481ca` |
+| kiorex-contracts | `3e3b9fcc` | `3e3b9fcc` |
+| workspace-root | `c0e7e1e9` | `c0e7e1e9` |
 
 ### What is in the registries
 
@@ -175,7 +175,7 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E49 | Reporting and Analytics | B | ? | B | B | ? | ? | B | ? | none |
 | E50 | Observability | B | ? | B | B | ? | ? | B | ? | slo, request-stats |
 
-Pinned shared packages (`@kiorex/engines` source is 0.10.0): kiorly-clinic 0.9.0, kiorex-platform 0.9.1, kiorly-pharmacy 0.10.0, kiorly-lab 0.9.1, kiorly-radiology 0.10.0. Contracts pins: kiorly-clinic 1.33.0, kiorex-platform 1.36.0, kiorly-pharmacy 1.38.0, kiorly-lab 1.37.0, kiorly-radiology 1.36.0 (index on disk is 1.38.0). 201 of 400 engine-product cells are BUILT.
+Pinned shared packages (`@kiorex/engines` source is 0.10.1): kiorly-clinic 0.10.1, kiorex-platform 0.9.1, kiorly-pharmacy 0.10.0, kiorly-lab 0.9.1, kiorly-radiology 0.10.0. Contracts pins: kiorly-clinic 1.40.0, kiorex-platform 1.40.0, kiorly-pharmacy 1.38.0, kiorly-lab 1.37.0, kiorly-radiology 1.39.0 (index on disk is 1.40.0). 201 of 400 engine-product cells are BUILT.
 
 ### Dependencies and cycles
 
@@ -183,7 +183,7 @@ Reference design: 219 declared engine edges; observed from shared-module imports
 
 ### Events: registered vs real
 
-Contracts `1.38.0` index on disk: **171 events** (19 emitted, 4 kiorly-extra, 148 v2-draft); producers by registry metadata: kiorly-clinic 74, kiorex 51, kiorly-pharmacy 4, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 15, kiorly-dental 11, kiorly-products 1. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
+Contracts `1.40.0` index on disk: **171 events** (19 emitted, 4 kiorly-extra, 148 v2-draft); producers by registry metadata: kiorly-clinic 74, kiorex 51, kiorly-pharmacy 4, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 15, kiorly-dental 11, kiorly-products 1. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
 
 Emission evidence in source: 11 EMITTED_VIA_CONSTANT_OR_MAPPER, 152 EMITTED_DIRECT_SITE, 1 OTHER_REPO_ONLY_UNVERIFIED_ROLE, 7 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 53 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
 
@@ -848,6 +848,20 @@ Dimensions are independent and never averaged. `tests` uses the Phase 0 evidence
 | G-XP-03 | P2 | Clinic identity and registration events leave the Clinic only with PATIENT_IDENTITY_EVENTS_OUTBOX=on (default off) | Founder decision, close-clinic | ADR-102 consumer set | With the default, Kiorex never hears registration outcomes; the xp harness runs with the switch on and says so | decision recorded: default stays off or on per environment (recorded 3 Dec 2026: on everywhere); harness runs without the override | S |
 | G-XP-04 | P2 | RECEPTIONIST cannot manage QR self-registration without a nav-tab grant (not in PATIENT_MUTATE_ROLES) | Founder decision, close-clinic | none | The front desk may be unable to run the registration inbox it is designed for | decision recorded; role matrix test updated either way | S |
 | G-XP-05 | P2 | Founder decision: should a DIRECT Clinic lab order (Lab -> Clinic, LAB_CLINIC_EVENTS=on, consent KIORLY_CLINIC_IMPORT) also receive structured result values? | Founder decision, close-lab, close-clinic | ADR-080 amendment if yes (today LabStructuredResultsShared goes only to a consenting Kiorex vault) | On the direct path the ordering doctor gets the signed report link and version (correction and supersede proven) but no trended values; on the relay path values arrive | decision recorded; if yes: ADR-080 amended, Lab fan-out of LabStructuredResultsShared under KIORLY_CLINIC_IMPORT, xp-04b asserts the corrected value at the Clinic | M |
+
+### Cross-product inbound routes: signature verification
+
+Every route one product exposes to another is listed in `inbound-route-registry.json`: the prefixes in `curated/inbound-manifest.mjs` with no user session, plus any route that reads a signature header. `scan-inbound.mjs` parses the TypeScript and follows the call path (guard `canActivate`, handler, the services it calls through constructor types, functions injected at the composition root) to a crypto-level check: HMAC `timingSafeEqual`, JWS/JWT verification, or a verifier exported by a `@kiorex` package. It proves that a check is reachable from the route, not that every branch takes it.
+
+| Product | Cross-product routes | Signature verified | GET handshakes (no payload) | Without verification |
+|---|---|---|---|---|
+| kiorly-clinic | 77 | 76 | 1 | 0 |
+| kiorex-platform | 25 | 25 | 0 | 0 |
+| kiorly-pharmacy | 5 | 4 | 1 | 0 |
+| kiorly-lab | 23 | 22 | 1 | 0 |
+| kiorly-radiology | 11 | 11 | 0 | 0 |
+
+Check rule R11 fails when a cross-product route has no verification on its call path, unless the route is in the `inboundWithoutSignature` ratchet with an ADR (empty today).
 
 ### Keeping it honest: the fitness check
 
