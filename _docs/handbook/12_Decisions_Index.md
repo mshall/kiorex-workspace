@@ -61,5 +61,5 @@
 | ADR-101 | Single communication layer (the Kiorex MessagingHub sends for every product) | Accepted | [file](../adr/ADR-101-single-communication-layer.md) |
 | ADR-102 | Kiorex consumes three of the fourteen Clinic patient identity events | Accepted | [file](../adr/ADR-102-kiorex-consumes-three-clinic-identity-events.md) |
 | ADR-103 | Kiorex adopts the shared inbox runner and audit chain; the flag control plane keeps its evaluator under a parity test | Accepted | [file](../adr/ADR-103-kiorex-adopts-shared-inbox-and-audit-chain.md) |
-| ADR-104 | clinic-engine-adoption-waivers | Proposed | [file](../adr/ADR-104-clinic-engine-adoption-waivers.md) |
+| ADR-104 | Kiorly Clinic adopts the shared inbox runner; the outbox, the E48 audit chain and the flag evaluator are recorded waivers; MedicationOrderShared is documented-future | Accepted | [file](../adr/ADR-104-clinic-engine-adoption-waivers.md) |
 <!-- ADR-TABLE:END -->
