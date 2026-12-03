@@ -1,0 +1,72 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import type { AddressInfo } from 'node:net';
+import { createCtx, TestCtx } from './harness';
+import { OutboxService } from '../src/outbox/outbox-public';
+import { SyntheticPspAdapter } from '../src/pay/orchestration/adapter-registry';
+import { PayOrchestratorService } from '../src/pay/orchestration/pay-orchestrator.service';
+import { GrowthConfigService } from '../src/growth/growth-public';
+import { activate, baseDoc } from './pay-orchestration-fixtures';
+
+/**
+ * JOINT RUN (Kiorly Pay WS5 Radiology + Dental, rad-close, not committed to the platform): the real kiorex-platform product API (KX_PAY_ORCHESTRATION=true,
+ * SIMULATED synthetic provider, pay-core's fixtures baseDoc + maker-checker activate) serving the real Kiorly Radiology and Kiorly Dental APIs in other processes.
+ * Files in JOINT_DIR coordinate them: rad-url/rad-org and dental-url/dental-org (products) -> platform-url (here) -> rad-done and dental-done (products).
+ * One STANDALONE (model A) merchant per organisation; no MARKETPLACE merchant (Radiology model B waits for FD-R05). The synthetic provider plays the patient:
+ * each pay link's intent is confirmed (as the hosted checkout would) and captured by a signed synthetic webhook. Product callbacks go to https *.joint.example.org
+ * hosts (the control plane accepts only https) and are forwarded, unchanged, to the products' local URLs.
+ */
+const DIR = process.env.JOINT_DIR as string;
+const wait = async (f: string, ms = 180_000) => { const end = Date.now() + ms; while (!existsSync(`${DIR}/${f}`)) { if (Date.now() > end) throw new Error(`timeout waiting for ${f}`); await new Promise((r) => setTimeout(r, 200)); } return readFileSync(`${DIR}/${f}`, 'utf8').trim(); };
+const PRODUCTS = ['kiorly-radiology', 'kiorly-dental'];
+jest.setTimeout(20 * 60_000);
+
+(DIR ? describe : describe.skip)('joint run: Kiorly Radiology and Dental against the Kiorly Pay product API', () => {
+  let c: TestCtx; const orig = globalThis.fetch;
+  afterAll(async () => { globalThis.fetch = orig; await c?.close(); });
+  it('serves both products until they are done', async () => {
+    process.env.KX_PAY_ORCHESTRATION = 'true'; process.env.GROWTH_CONFIG_DAILY_VERSION_BUDGET = '50';
+    process.env.KX_JOINT_RAD_CB_SECRET = 'kp_joint_rad_cb_secret_0123456789abcd'; process.env.KX_JOINT_DENTAL_CB_SECRET = 'kp_joint_dental_cb_secret_0123456789ab';
+    c = await createCtx(); await c.reset(); SyntheticPspAdapter.reset(); c.get(GrowthConfigService).invalidate();
+    const server = c.app.getHttpServer(); await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
+    const [radUrl, radOrg, denUrl, denOrg] = [await wait('rad-url'), await wait('rad-org'), await wait('dental-url'), await wait('dental-org')];
+    const forwards: Record<string, string> = { 'https://radiology.joint.example.org': radUrl, 'https://dental.joint.example.org': denUrl };
+    const forwarded: string[] = [];
+    globalThis.fetch = (async (u: unknown, init?: RequestInit) => {
+      const url = String(u); const host = Object.keys(forwards).find((h) => url.startsWith(h));
+      if (!host) return orig(u as never, init);
+      const res = await orig(`${forwards[host]}${new URL(url).pathname}`, init); forwarded.push(`${new URL(host).hostname.split('.')[0]} ${res.status}`); return res;
+    }) as typeof fetch;
+    const d = baseDoc();
+    d.merchants.push(
+      { id: 'm_rad_joint', tenantRef: radOrg, product: 'kiorly-radiology', country: 'EG', operatingModel: 'STANDALONE', status: 'ACTIVE', kybStatus: 'PROVIDER_MANAGED_PENDING', accounts: [{ providerAccountId: 'acct_synth_eg', status: 'ACTIVE' }] } as never,
+      { id: 'm_dental_joint', tenantRef: denOrg, product: 'kiorly-dental', country: 'EG', operatingModel: 'STANDALONE', status: 'ACTIVE', kybStatus: 'PROVIDER_MANAGED_PENDING', accounts: [{ providerAccountId: 'acct_synth_eg', status: 'ACTIVE' }] } as never,
+    );
+    d.routing.rules = [{ id: 'joint', match: {}, order: ['acct_synth_eg'] }] as never;
+    (d as { productCallbacks?: unknown }).productCallbacks = [
+      { product: 'kiorly-radiology', url: 'https://radiology.joint.example.org/v1/pay/callbacks', secretRef: 'env:KX_JOINT_RAD_CB_SECRET' },
+      { product: 'kiorly-dental', url: 'https://dental.joint.example.org/v1/pay/callbacks', secretRef: 'env:KX_JOINT_DENTAL_CB_SECRET' },
+    ];
+    const version = await activate(c, d);
+    writeFileSync(`${DIR}/platform-url`, `http://127.0.0.1:${(server.address() as AddressInfo).port}`);
+    const pay = c.get(PayOrchestratorService); const handled = new Set<string>(); const log: string[] = [];
+    while (!existsSync(`${DIR}/rad-done`) || !existsSync(`${DIR}/dental-done`)) {
+      for (let p of await c.prisma.paymentIntent.findMany({ where: { purpose: 'ORCHESTRATED', product: { in: PRODUCTS }, status: 'CREATED' } })) {
+        if (handled.has(p.id)) continue; handled.add(p.id);
+        if (!p.pspRef) p = await pay.confirm(p.id, { method: 'card', tenantRef: p.clinicId, product: p.product! }); // the payer opened the link and chose card
+        const ev = JSON.stringify({ eventId: `joint_cap_${p.id}`, type: 'payment.captured', pspRef: p.pspRef, paymentId: p.id, amountMinor: p.amountMinor, currency: p.currency, occurredAt: new Date().toISOString() });
+        const r = await c.http().post('/api/v1/pay/webhooks/synth').set('content-type', 'application/json').set('x-synthetic-signature', SyntheticPspAdapter.sign(ev)).send(ev);
+        log.push(`captured ${p.product} ${p.id} ${p.amountMinor} ${p.operatingModel} -> ${r.status}`);
+      }
+      await c.get(OutboxService).processBatch(200);
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    await c.get(OutboxService).processBatch(200);
+    const delivered = await c.prisma.outboxEvent.findMany({ where: { type: 'kiorly_pay.product_event' }, select: { status: true, attempts: true, payload: true } });
+    const intents = await c.prisma.paymentIntent.findMany({ where: { product: { in: PRODUCTS } }, select: { product: true, operatingModel: true, merchantId: true, status: true, amountMinor: true, refundedMinor: true } as never });
+    writeFileSync(`${DIR}/platform-report.json`, JSON.stringify({ configVersion: version, synthetic: log, forwarded, intents,
+      productEvents: delivered.map((e) => { const pl = e.payload as { product?: string; eventType: string; data: { status: string; merchantRef?: { product: string } } }; return { status: e.status, attempts: e.attempts, product: pl.data.merchantRef?.product ?? pl.product, event: pl.eventType, state: pl.data.status }; }) }, null, 1));
+    expect(delivered.length).toBeGreaterThan(0);
+    expect(delivered.every((e) => ['DELIVERED', 'SENT', 'DONE'].includes(e.status as string))).toBe(true);
+    expect((intents as Array<{ operatingModel: string }>).every((i) => i.operatingModel === 'STANDALONE')).toBe(true);
+  });
+});

@@ -1,0 +1,193 @@
+{
+ "configVersion": 2,
+ "synthetic": [
+  "captured kiorly-radiology pay_mx81m3fx14762455a46c7d37 20000 STANDALONE -> 200",
+  "captured kiorly-dental pay_mx81m3h4baadd6df84717064 110000 STANDALONE -> 200",
+  "captured kiorly-radiology pay_mx81m3nm54d7a5902dfb943d 20000 STANDALONE -> 200",
+  "captured kiorly-dental pay_mx81m44446fd6bb6c2708d12 40000 STANDALONE -> 200",
+  "captured kiorly-dental pay_mx81m4bi2ce11d07be071420 30000 STANDALONE -> 200",
+  "captured kiorly-dental pay_mx81m4q6d85832fc5351ac61 40000 STANDALONE -> 200"
+ ],
+ "forwarded": [
+  "radiology 200",
+  "radiology 200",
+  "dental 200",
+  "dental 200",
+  "radiology 200",
+  "radiology 200",
+  "dental 200",
+  "dental 200",
+  "radiology 200",
+  "dental 200",
+  "dental 200",
+  "radiology 200",
+  "dental 200",
+  "dental 200",
+  "dental 200",
+  "dental 200"
+ ],
+ "intents": [
+  {
+   "product": "kiorly-dental",
+   "operatingModel": "STANDALONE",
+   "merchantId": "m_dental_joint",
+   "status": "PARTIALLY_REFUNDED",
+   "amountMinor": 110000,
+   "refundedMinor": 30000
+  },
+  {
+   "product": "kiorly-radiology",
+   "operatingModel": "STANDALONE",
+   "merchantId": "m_rad_joint",
+   "status": "CAPTURED",
+   "amountMinor": 20000,
+   "refundedMinor": 0
+  },
+  {
+   "product": "kiorly-radiology",
+   "operatingModel": "STANDALONE",
+   "merchantId": "m_rad_joint",
+   "status": "PARTIALLY_REFUNDED",
+   "amountMinor": 20000,
+   "refundedMinor": 1000
+  },
+  {
+   "product": "kiorly-dental",
+   "operatingModel": "STANDALONE",
+   "merchantId": "m_dental_joint",
+   "status": "CAPTURED",
+   "amountMinor": 40000,
+   "refundedMinor": 0
+  },
+  {
+   "product": "kiorly-dental",
+   "operatingModel": "STANDALONE",
+   "merchantId": "m_dental_joint",
+   "status": "CAPTURED",
+   "amountMinor": 30000,
+   "refundedMinor": 0
+  },
+  {
+   "product": "kiorly-dental",
+   "operatingModel": "STANDALONE",
+   "merchantId": "m_dental_joint",
+   "status": "CAPTURED",
+   "amountMinor": 40000,
+   "refundedMinor": 0
+  }
+ ],
+ "productEvents": [
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "RADIOLOGY",
+   "event": "PaymentIntentStatusChanged",
+   "state": "REQUIRES_ACTION"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "RADIOLOGY",
+   "event": "PaymentIntentStatusChanged",
+   "state": "SUCCEEDED"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "DENTAL",
+   "event": "PaymentIntentStatusChanged",
+   "state": "REQUIRES_ACTION"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "DENTAL",
+   "event": "PaymentIntentStatusChanged",
+   "state": "SUCCEEDED"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "RADIOLOGY",
+   "event": "PaymentIntentStatusChanged",
+   "state": "REQUIRES_ACTION"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "RADIOLOGY",
+   "event": "PaymentIntentStatusChanged",
+   "state": "SUCCEEDED"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "RADIOLOGY",
+   "event": "PaymentIntentStatusChanged",
+   "state": "PARTIALLY_REFUNDED"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "RADIOLOGY",
+   "event": "PaymentRefundStatusChanged",
+   "state": "SUCCEEDED"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "DENTAL",
+   "event": "PaymentIntentStatusChanged",
+   "state": "PARTIALLY_REFUNDED"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "DENTAL",
+   "event": "PaymentRefundStatusChanged",
+   "state": "SUCCEEDED"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "DENTAL",
+   "event": "PaymentIntentStatusChanged",
+   "state": "REQUIRES_ACTION"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "DENTAL",
+   "event": "PaymentIntentStatusChanged",
+   "state": "SUCCEEDED"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "DENTAL",
+   "event": "PaymentIntentStatusChanged",
+   "state": "REQUIRES_ACTION"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "DENTAL",
+   "event": "PaymentIntentStatusChanged",
+   "state": "SUCCEEDED"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "DENTAL",
+   "event": "PaymentIntentStatusChanged",
+   "state": "REQUIRES_ACTION"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "product": "DENTAL",
+   "event": "PaymentIntentStatusChanged",
+   "state": "SUCCEEDED"
+  }
+ ]
+}
