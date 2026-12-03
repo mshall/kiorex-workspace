@@ -215,7 +215,7 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
     This configuration was test data on the private stack only; nothing went into the ops console. The synthetic provider played the patient: it confirmed each link's intent and captured it by a signed webhook.
   - Result: Radiology 2/2 (deposit, rest, partial refund 10.00; model B refused with `MARKETPLACE_PAYMENT_NOT_ENABLED`, nothing sent), Dental 2/2 (full 1,100.00 and refund 300.00; partial 400.00, instalment 300.00 and the last 400.00), platform 1/1.
   - 16 product events (intent and refund) were all SENT at attempt 1, and every forwarded callback was answered 200. All 6 intents were STANDALONE. The ledgers match: PSP:STANDALONE = captured - refunded, PSP:MARKETPLACE = 0.
-  - Full suites before the push are green (KX_REQUIRE_BROWSER=1, KX_REQUIRE_ORTHANC=1): radiology-api 265/265 and dental-api 143/143 (1 skipped, the opt-in joint run); typecheck is clean.
+  - Full suites before the push are green (KX_REQUIRE_BROWSER=1, KX_REQUIRE_ORTHANC=1): radiology-api 265/265 and dental-api 143 passed with 1 skipped of 144; typecheck is clean.
   - The platform-side spec is kept only as evidence (`ws5-rad-dental-joint-platform-side.int.spec.ts.txt`); it is not committed to the platform.
   - Open: a provider sandbox run; real merchants, keys and callback secrets (NEEDS_HUMAN); FD-R05 for Radiology model B.
 - 4 Dec, patient app on the served routes (WS2 `1f49f739`/`c8d4e576`), kiorex-platform main `602e94fa`, then `test` commit after it. The proposed create-intent routes are dropped. A payment is created by its booking or order flow, and the app works on it by id:
