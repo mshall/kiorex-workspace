@@ -109,3 +109,24 @@ Paths are relative to `kiorex-platform/apps/api/`.
 ## F. Prioritised WS2 plan
 
 Same order as the WS2 brief: (1) this matrix; (2) P0 safety: append-only ledger with per-currency balance, durable webhook inbox with DLQ and authorised replay, failure classification, operation-level idempotency; (3) canonical attempt, provider account, merchant account, legal entity, state machines; (4) registries, control plane, lifecycle, country profiles; (5) routing with decisions, wired into deposits (G10) and capture at confirmation (G9); (6) payouts, saved methods, disputes, operating models; (7) product API; (8) consume WS1 `/psp-vendors`; (9) second Egypt adapter from public docs; (10) scenarios A-I, load test, metrics and alerts.
+
+## G. WS2 delivery, 3 December 2026 (kiorex-platform branch pay/ws2, pushed to main)
+
+| Capability | Paths | Tests | Label now |
+|---|---|---|---|
+| Ledger append-only, reversals, balance per currency (G16) | migration `20270506091500_pay_ledger_append_only`; `pay/pay-ledger.ts` `reverseLedgerTx` | `test/pay-ledger-immutable.int.spec.ts` (5) | VERIFIED_IMPLEMENTED (private database) |
+| Durable webhook inbox, dedupe, out-of-order retry, DLQ, authorised replay | `pay/pay-webhook-inbox.service.ts`, `PayWebhookInbox`; flag `KX_PAY_WEBHOOK_INBOX` | `test/pay-webhook-inbox.int.spec.ts` (8) | FIXTURE_TESTED |
+| Failure classes, no failover after an unknown outcome | `pay/failure-class.ts`, `orchestration/pay-orchestrator.service.ts` | `failure-class.unit.spec.ts`, scenario F | FIXTURE_TESTED |
+| Canonical attempts with fixed history, routing decisions, kill switches, method tokens, payout and dispute fields | migration `20270506093000_pay_canonical_model` | scenarios A-I | VERIFIED_IMPLEMENTED (schema), FIXTURE_TESTED (behaviour) |
+| Provider registry, capability layers, merchants, legal entities, country profiles, lifecycle, overrides with locks | `orchestration/types.ts`, `control-plane.ts`; growth-config kind `PAY_CONTROL_PLANE` | `orchestration.unit.spec.ts`, scenarios | FIXTURE_TESTED |
+| Control plane: maker-checker, versions, diff, rollback, dry run, last-known-good, kill switches | `orchestration/pay-control-plane.service.ts`, `.controller.ts` | scenario G | FIXTURE_TESTED |
+| Routing engine (hard constraints, 5 strategies, canary, shadow, override, explainable decisions) | `orchestration/routing.ts` | `orchestration.unit.spec.ts` | FIXTURE_TESTED |
+| Product payment API | `orchestration/pay-product-api.controller.ts`; flag `KX_PAY_ORCHESTRATION` | scenarios | FIXTURE_TESTED |
+| G9, G10 | `PayService.captureOnConfirmation`, deposit router; flags `KX_PAY_CAPTURE_ON_CONFIRM`, `KX_PAY_DEPOSIT_ROUTING` | `test/pay-g9-g10.int.spec.ts` (2) | FIXTURE_TESTED |
+| Payout lifecycle and payout-file rail (G3) | `pay/pay-payouts.service.ts`; flag `KX_PAY_PAYOUT_LIFECYCLE` | `test/pay-payouts-disputes.int.spec.ts` (3) | SIMULATED |
+| Dispute intake (G8) | `PayPayoutService` dispute methods, `recordDispute(source)` | same | PARTIALLY_IMPLEMENTED; vendor notices BLOCKED_EXTERNAL |
+| One home for vendor wire code (G2, platform side) | `common/providers/vendors/{paymob,fawry,stripe,card-fingerprint,psp-event}.ts` re-export pay-contract 1.0.0 | PSP vendor unit specs, `pay-real-psp`, `pay-stripe` | VERIFIED_IMPLEMENTED |
+| Kashier adapter (second Egypt provider) | `orchestration/adapters/kashier.ts` | `kashier.unit.spec.ts` (5, incl. the documentation's test vector) | FIXTURE_TESTED; sandbox BLOCKED_EXTERNAL |
+| Payment metrics and alert rules | `pay/pay-metrics.service.ts`; `_docs/payments/PAY_METRICS_AND_ALERTS.md` | `test/pay-load.int.spec.ts` (metrics case) | BUILT, FIXTURE_TESTED |
+| Synthetic load (baseline, growth, stress) | `test/pay-load.int.spec.ts` (opt-in `PAY_LOAD=1`) | measured results in `_docs/payments/PAY_LOAD_RESULTS_2026-12-03.md` | SIMULATED (in-process) |
+| Scenario J couplings J-OPEN-3, J-OPEN-4 | `pay/psp-config.ts` `secretEnvSegment`, `PAY_LINK_SECRET` in `PSP_SECRETS` | `pay-real-psp` | closed; J-OPEN-1, J-OPEN-2 (secret store adoption) open |

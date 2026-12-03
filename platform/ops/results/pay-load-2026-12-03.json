@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-03T17:14:53.598Z",
+  "node": "v24.15.0",
+  "results": [
+    {
+      "phase": "baseline",
+      "concurrency": 5,
+      "payments": 100,
+      "wallMs": 597,
+      "paymentsPerSec": 167.5,
+      "errors": 0,
+      "captured": 100,
+      "createP50": 17,
+      "createP95": 36,
+      "createP99": 52,
+      "webhookP50": 10,
+      "webhookP95": 15,
+      "webhookP99": 20,
+      "duplicateAttempts": 0,
+      "ledgerBalanced": true
+    },
+    {
+      "phase": "growth",
+      "concurrency": 25,
+      "payments": 400,
+      "wallMs": 2079,
+      "paymentsPerSec": 192.4,
+      "errors": 0,
+      "captured": 400,
+      "createP50": 80,
+      "createP95": 123,
+      "createP99": 137,
+      "webhookP50": 40,
+      "webhookP95": 70,
+      "webhookP99": 84,
+      "duplicateAttempts": 0,
+      "ledgerBalanced": true
+    },
+    {
+      "phase": "stress",
+      "concurrency": 100,
+      "payments": 800,
+      "wallMs": 3651,
+      "paymentsPerSec": 219.1,
+      "errors": 0,
+      "captured": 800,
+      "createP50": 321,
+      "createP95": 412,
+      "createP99": 483,
+      "webhookP50": 111,
+      "webhookP95": 138,
+      "webhookP99": 153,
+      "duplicateAttempts": 0,
+      "ledgerBalanced": true
+    }
+  ]
+}

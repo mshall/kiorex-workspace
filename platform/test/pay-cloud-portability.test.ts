@@ -47,10 +47,6 @@ const KNOWN_OPEN: Coupling[] = [
   { id: "J-OPEN-2", owner: "WS2", what: "pay reads provider secrets straight from process.env by variable name; no resolver, so no readiness gate on the reference, no rotation awareness, no expiry, no environment pinning",
     fix: "resolve PSP_SECRETS through secretStore (assertAll at boot, resolve at adapter construction, resolveForVerification for webhooks)",
     present: () => !walk(join(PLATFORM, "pay")).some((f) => /secretStore/.test(read(f))) },
-  { id: "J-OPEN-3", owner: "WS2", what: "pay-connection.service.ts builds references with environment segment 'staging' for sandbox; infra and the secret store use test | pilot | prod, so the displayed reference names a secret that the IaC never creates",
-    fix: "take the segment from SECRET_ENVIRONMENT", present: () => /\? 'prod' : 'staging'/.test(read(join(PLATFORM, "pay", "pay-connection.service.ts"))) },
-  { id: "J-OPEN-4", owner: "WS2", what: "PAY_LINK_SECRET (pay-link signing) is read from process.env but is not in the PSP_SECRETS catalogue, so it has no reference, no IaC container and no readiness check",
-    fix: "add purpose pay-link-secret to PSP_SECRETS and to infra payment_secrets purposes", present: () => /PAY_LINK_SECRET/.test(read(join(PLATFORM, "pay", "pay-unified.service.ts"))) && !pspPurposes().includes("pay-link-secret") },
 ];
 
 const evidence: Record<string, unknown> = { scenario: "J cloud portability", date: new Date().toISOString().slice(0, 10), checks: {} as Record<string, string> };

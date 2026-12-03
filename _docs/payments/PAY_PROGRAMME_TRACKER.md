@@ -27,42 +27,42 @@ Rules for every workstream:
 | Gap | Owner | Status | Evidence |
 |---|---|---|---|
 | G1 four adapter interfaces | WS1, WS2, WS5 | WS1 done; WS2, WS5 open | pay-contract 1.0.0 `ports.ts`: 26 capability ports replace the four interfaces; WS2/WS5 migrate consumers |
-| G2 three Paymob copies | WS1, WS2, WS5 | WS1 done; WS2, WS5 open | Paymob, Fawry and Stripe wire code live only in pay-contract `/psp-vendors` (platform's newer copies adopted). Revalidated: the Clinic also has a mock-shaped `paymob.gateway.ts` (sha256 over the raw body, not Paymob's HMAC) to retire (WS5) |
-| G3 payout ports | WS1, WS2 | WS1 port done; WS2 open | `PayoutPort` + `PAYOUT_MACHINE` (SUBMITTED is not receipt); SIMULATED in kxref; real payouts need approval |
-| G4 saved-card charging | WS1, WS2, WS5 | WS1 contract done; WS2, WS5 open | `SavedMethodPort`, `TokenChargePort` (CIT/MIT), `RecurringPort`, `canChargeToken`, `reEnrolmentPlan`; no vendor token API wired (Paymob declared unsupported with reason) |
+| G2 three Paymob copies | WS1, WS2, WS5 | WS1 done; WS2 done (platform re-exports `/psp-vendors` of pay-contract 1.0.0; vendored 1.0.0); WS5 open (Clinic gateway) | Paymob, Fawry and Stripe wire code live only in pay-contract `/psp-vendors` (platform's newer copies adopted). Revalidated: the Clinic also has a mock-shaped `paymob.gateway.ts` (sha256 over the raw body, not Paymob's HMAC) to retire (WS5) |
+| G3 payout ports | WS1, WS2 | WS1 port done; WS2 SIMULATED (flag KX_PAY_PAYOUT_LIFECYCLE): full state machine, two-person approve/submit, payout-file rail, in-transit ledger; real rail BLOCKED_EXTERNAL (bank layout LG-INT-PAY-14, counsel) | `PayoutPort` + `PAYOUT_MACHINE` (SUBMITTED is not receipt); SIMULATED in kxref; real payouts need approval |
+| G4 saved-card charging | WS1, WS2, WS5 | WS1 contract done; WS2 model only (`PaymentMethodToken`: provider-account-bound, no PAN, MIT needs recorded consent by DB CHECK; `CommissionSavedMethod.methodTokenId` link); token charge execution open (no vendor token API verified); WS5 open | `SavedMethodPort`, `TokenChargePort` (CIT/MIT), `RecurringPort`, `canChargeToken`, `reEnrolmentPlan`; no vendor token API wired (Paymob declared unsupported with reason) |
 | G5 Radiology and Dental online payments | WS5 | open | |
 | G6 Egypt ETA | WS3 | BLOCKED (founder decision): conflicts with ADR-011 / FD-02, question with the founder 3 Dec; no code, stubs or plans until answered | `_docs/payments/EGYPT_TAX_DOCUMENT_SCOPE.md` (official-sources research only) |
 | G7 version drift | WS1 | WS1 tooling done; consumers open | pay-contract 1.0.0 (tag v1.0.0), `kiorly-pay-compat` drift check (workspace and consumer CI), `npm run api:check` breaking-change gate; today 4 consumers INCOMPATIBLE (0.x), Radiology/Dental MISSING until WS2/WS5 re-vendor |
-| G8 dispute notifications | WS2 | open | |
-| G9 capture at confirmation | WS2 | open | |
-| G10 deposit checkout routing | WS2 | open | |
+| G8 dispute notifications | WS2 | PARTIALLY_IMPLEMENTED: intake by webhook, settlement line or manual entry, with source, evidence, liability, deadlines; Paymob and Fawry notice formats BLOCKED_EXTERNAL (LG-INT-PAY-6) | `test/pay-payouts-disputes.int.spec.ts` |
+| G9 capture at confirmation | WS2 | FIXTURE_TESTED (flag KX_PAY_CAPTURE_ON_CONFIRM): booking confirmation queues one capture per authorised deposit; product API capture endpoint | `test/pay-g9-g10.int.spec.ts` |
+| G10 deposit checkout routing | WS2 | FIXTURE_TESTED (flag KX_PAY_DEPOSIT_ROUTING): deposit PSPs ordered by organisation preference and success, blocked PSPs never offered | `test/pay-g9-g10.int.spec.ts` |
 | G11 terminal abstraction | WS1 | WS1 port done; adapters BLOCKED_EXTERNAL | `TerminalPort` (push, status, cancel), SIMULATED in kxref; no terminal vendor docs or device |
 | G12 Apple Pay, Google Pay | WS1, WS2 | WS1 catalogue done; WS2 open | method ids `wallet.apple_pay`/`wallet.google_pay` (branding required), `WalletPort`, `mobile_sdk_init` action; Stripe manifest lists them (FIXTURE_TESTED); no Egypt PSP enablement verified |
 | G13 vendor QR | WS1 | WS1 port done; adapters BLOCKED_EXTERNAL | `QrPort` (kind PROVIDER vs LINK), `qr.instapay`/`qr.meeza` in the catalogue; no official vendor QR API access |
-| G14 sandbox contract testing | WS1, WS2 | WS1 kit done; sandbox runs BLOCKED_EXTERNAL | `@kiorex/pay-contract/testkit`: 33 checks (PASS/FAIL/UNSUPPORTED/NOT_EXERCISED), webhook simulator, fixtures; the same driver runs in SANDBOX mode when secret refs resolve; reference passes 33/33 |
+| G14 sandbox contract testing | WS1, WS2 | WS1 kit done; WS2: Kashier adapter FIXTURE_TESTED against the documentation's test vector; sandbox runs BLOCKED_EXTERNAL | `@kiorex/pay-contract/testkit`: 33 checks (PASS/FAIL/UNSUPPORTED/NOT_EXERCISED), webhook simulator, fixtures; the same driver runs in SANDBOX mode when secret refs resolve; reference passes 33/33 |
 | G15 Huawei secrets | WS4 | in progress: engine and IaC done, WS2 adoption pending | engines 0.11.1 secretStore (FIXTURE_TESTED); `infra/tofu/modules/payment_secrets` (validated) |
-| G16 ledger immutability (P0) | WS2 | open | |
+| G16 ledger immutability (P0) | WS2 | VERIFIED_IMPLEMENTED (private DB): UPDATE/DELETE refused by triggers, reversals only, balance per currency | migration `20270506091500`, `test/pay-ledger-immutable.int.spec.ts` |
 | G17 PCI evidence | WS4 | readiness pack written; SAQ BLOCKED_EXTERNAL (merchant model, acquirer/QSA) | `_docs/payments/PAY_PCI_READINESS.md` |
-| G18 Saudi and UAE acquiring extensibility | WS1, WS2 | WS1 contract ready; WS2 open | mada, SAR/AED/KWD exponents, country fields in manifests; no Gulf acquirer adapter (no access) |
+| G18 Saudi and UAE acquiring extensibility | WS1, WS2 | WS1 contract ready; WS2 ready by configuration (country payment profiles, legal entities, per-currency ledger, three-decimal currencies; scenario D); no Gulf acquirer adapter (no access) | mada, SAR/AED/KWD exponents, country fields in manifests; no Gulf acquirer adapter (no access) |
 | G19 Gulf local methods | WS1 | WS1 catalogue ready; adapters BLOCKED_EXTERNAL | `card.mada`, `cash_reference.sadad`, Gulf BNPL ids in the method catalogue |
 | G20 ZATCA and UAE e-invoicing | WS3 | BLOCKED (founder decision): same ADR-011 conflict as G6 | |
 | G21 BNPL abstraction | WS1 | WS1 port done; adapters BLOCKED_EXTERNAL | `BnplPort` (eligibility, checkout), `bnpl.valu`/`tabby`/`tamara` ids; SIMULATED in kxref |
 | G22 Arabic financial documents | WS3 | PARTIALLY_IMPLEMENTED (FIXTURE_TESTED): statements were already bilingual; receipts and commission invoices added 3 Dec | kiorex-platform 25610692 `apps/api/src/finance-documents` |
-| G23 marketplace split settlement | WS2, counsel | open | |
+| G23 marketplace split settlement | WS2, counsel | BLOCKED_EXTERNAL (counsel): MARKETPLACE_SPLIT cannot be production-approved in the control plane; operating models kept apart in the ledger | `orchestration/control-plane.ts` |
 
 ## Acceptance scenarios (mandate section 37)
 
 | Scenario | Owner | Result | Evidence |
 |---|---|---|---|
-| A add a provider | WS2 | pending | |
-| B switch providers by config | WS2 | pending | |
-| C disable a provider, history serviceable | WS2 | pending | |
-| D add a country by config | WS2 | pending | |
-| E merchant-specific accounts and isolation | WS2 | pending | |
-| F outage and unknown outcome, no double charge | WS2 | pending | |
-| G invalid config rejected or rolled back | WS2 | pending | |
-| H financial integrity | WS2 | pending | |
-| I drain and retire | WS2 | pending | |
+| A add a provider | WS2 | PASS (SIMULATED) | `kiorex-platform/apps/api/test/pay-scenarios.int.spec.ts` A: synthetic provider added by adapter + approved config only; payments, refund, webhook served; no product, booking, order or ledger change |
+| B switch providers by config | WS2 | PASS (SIMULATED) | `kiorex-platform/apps/api/test/pay-scenarios.int.spec.ts` B: new routing version, no redeploy; old payment refunded at its original provider |
+| C disable a provider, history serviceable | WS2 | PASS (SIMULATED) | `kiorex-platform/apps/api/test/pay-scenarios.int.spec.ts` C: DISABLED account takes no new payments; refund, dispute webhook, reconciliation still work |
+| D add a country by config | WS2 | PASS (SIMULATED) | `kiorex-platform/apps/api/test/pay-scenarios.int.spec.ts` D: synthetic KW profile, KWD three-decimal amounts in integer minor units, ledger per currency |
+| E merchant-specific accounts and isolation | WS2 | PASS (SIMULATED) | `kiorex-platform/apps/api/test/pay-scenarios.int.spec.ts` E: two merchants, two accounts, cross-tenant and cross-product reads 404/403, STANDALONE book separate, distinct secret refs |
+| F outage and unknown outcome, no double charge | WS2 | PASS (SIMULATED) | `kiorex-platform/apps/api/test/pay-scenarios.int.spec.ts` F: timeout and 5xx = UNKNOWN, never failed over; resolved only by the original account; a pre-acting refusal fails over, a decline does not; capture posted once |
+| G invalid config rejected or rolled back | WS2 | PASS (SIMULATED) | `kiorex-platform/apps/api/test/pay-scenarios.int.spec.ts` G: invalid or secret-bearing documents refused, maker cannot approve, LIVE without certification refused, no-route 422 with nothing sent, rollback through approval, kill switch two-person lift, last-known-good |
+| H financial integrity | WS2 | PASS (SIMULATED) | `kiorex-platform/apps/api/test/pay-scenarios.int.spec.ts` H + `pay-ledger-immutable`, `pay-payouts-disputes`: per-currency balance, idempotent refunds, 5 parallel refunds -> 2 accepted, duplicate captures posted once, append-only ledger. Commission postings covered by the existing commission suites |
+| I drain and retire | WS2 | PASS (SIMULATED) | `kiorex-platform/apps/api/test/pay-scenarios.int.spec.ts` I: DRAINING stops new payments, refunds continue; retirement refused while a refund is open; attempt history fixed by trigger; late webhooks recorded |
 | J cloud portability | WS4 | PARTIAL (FIXTURE_TESTED): J1-J4 pass, 4 open couplings owned by WS2 | `_docs/payments/PAY_SCENARIO_J_EVIDENCE.md`, `platform/ops/results/pay-scenario-j.json` |
 
 ## External blockers and founder actions
@@ -81,6 +81,43 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 - 3 Dec, step 4: create body confirmed by WS2. kiorex-contracts `main` 80a35ff (1.48.0, 583 tests) and kiorex-pay-contract `main` 43980e0 (1.2.0, 135 tests): product and returnUrl optional, country and channel added, context/customerRef/expiresAt planned, server id and subject.type patterns. Consumers take pay-contract from `main` 43980e0 (tag v1.1.0 still points at the 1.0.0 commit; tags v1.2.0 not created until the founder decides on the tag fix).
 - Open for WS1: move a second provider's wire format into `/psp-vendors` when WS2 picks one with official docs; a workspace-level CI job running `compat-check.mjs --workspace` (needs all siblings checked out in one job).
 ### WS2
+- 3 Dec (pushed kiorex-platform main `b8258e28..f6358d36`, 5 commits, all [skip ci]):
+  - `485de343`: P0 safety and core.
+    - Append-only ledger (G16) with per-currency balance.
+    - Durable webhook inbox with DLQ and authorised replay (`KX_PAY_WEBHOOK_INBOX`).
+    - Failure classes; no failover after an unknown outcome.
+    - Canonical `PaymentAttempt` with fixed history, `PayRoutingDecision`, kill switches, `PaymentMethodToken`.
+    - Control plane = growth-config kind `PAY_CONTROL_PLANE` (maker-checker, dry run, last-known-good).
+    - Routing engine.
+    - Product API `/api/v1/kiorly-pay/v1` (`KX_PAY_ORCHESTRATION`).
+    - Operating-model ledger books.
+    - Scenarios A-I.
+  - `d426fa5b`: pay-contract 1.0.0 vendored; the platform's vendor wire code re-exports `/psp-vendors` (G2).
+  - `0211f0d1`:
+    - G9 (`KX_PAY_CAPTURE_ON_CONFIRM`) and G10 (`KX_PAY_DEPOSIT_ROUTING`).
+    - G3 payout lifecycle with the payout-file rail (`KX_PAY_PAYOUT_LIFECYCLE`) and G8 dispute intake.
+    - Kashier adapter (FIXTURE_TESTED, matches the docs' test vector).
+    - Metrics (Prometheus) and the load test.
+  - `0879bade`: scenario J J-OPEN-3 and J-OPEN-4 closed.
+  - `f6358d36`: legal entity nameAr, commission-invoice VAT, platformLegalEntityId (for WS3).
+- Tests:
+  - Full integration suite at the core commits (pre-rebase `b5967b1f`): 171 suites passed, 1 skipped; 1872 tests passed, 2 skipped, 0 failed.
+  - After rebase on `b8258e28`: unit 207 suites, 2344 tests passed (3 skipped); pay, booking, commission, finance, openapi and demo integration suites 23/23, 180 passed.
+  - New WS2 suites: scenarios 10, inbox 8, ledger 5, payouts and disputes 3, G9/G10 2, unit (orchestration, failure classes, Kashier) 19.
+- Load (SIMULATED, in-process): baseline 167, growth 192, stress 219 payments/s; stress create p95 412 ms; 0 errors, 0 duplicate attempts, ledger balanced. Details in `PAY_LOAD_RESULTS_2026-12-03.md`.
+- Docs: `EVIDENCE_MATRIX.md` (section G), `WS2_ORCHESTRATION_CORE.md`, `PAY_METRICS_AND_ALERTS.md`. Workspace check `pay-cloud-portability`: J-OPEN-3 and J-OPEN-4 removed from KNOWN_OPEN, and J1-J5 pass.
+- Next for WS2:
+  - J-OPEN-1 and J-OPEN-2: secretStore adoption on engines 0.11.1, agreed with WS4.
+  - Vendor pay-contract 1.2.0 (main `43980e0`).
+  - Execute saved-token charges (G4) once a provider token API is verified.
+  - Product callbacks for orchestrated payments (with WS5).
+  - Release the commission netting when a payout fails.
+- Blockers (BLOCKED_EXTERNAL):
+  - Kashier test merchant account and keys.
+  - Paymob and Fawry dispute-notice formats (LG-INT-PAY-6).
+  - Bank payout file layout (LG-INT-PAY-14).
+  - Counsel for split settlement (G23, LG-INT-PAY-19).
+- Gate D stays open.
 - 3 Dec: Phase 0 evidence matrix `_docs/payments/EVIDENCE_MATRIX.md` (all G1-G23 checked again at the origin tips; four new P0 findings: webhook failure deletes its receipt, provider call inside the DB transaction, ledger balance not per currency, ledger rows deleted by a test and the demo seed). Product API shape agreed with WS1: `/api/v1/kiorly-pay/v1`, product-key HMAC. Worktree `kiorex-platform/_wt/pay-ws2` (branch pay/ws2).
 ### WS3
 - 3 Dec, revalidation (origin tips): Egypt ETA, ZATCA, UAE: no code anywhere; Clinic has only the flag `eta_receipts` (migration 20261116200000). ADR-011 / FD-02 (founder, reaffirmed 19 Nov 2026) forbids any tax-authority integration, and build-failing guards enforce it: Clinic `apps/api/src/compliance/no-tax-authority.node.test.ts`, platform `apps/api/src/no-tax-authority.unit.spec.ts`, Pharmacy `apps/api/src/compliance/no-tax-authority.node.test.ts`, Lab `apps/api/src/no-tax-authority.node.test.ts`, `platform/test/fitness.test.ts` R10. The audit's G6 and G20 missed this; the coordinating session took it to the founder. Allowed and present: tax lines and registration labels in Clinic E29 (`invoices/*`, migration 20261116220000_market_tax_registration_labels, `compliance/post-revenue.ts`); VAT lines and exports in Pharmacy, Lab, Dental. G22 was partly stale: commission statements were already bilingual (`commissions/bilingual-pdf.ts`, embedded `assets/fonts/NotoNaskhArabic-Regular.ttf`, OFL).
