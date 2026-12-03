@@ -18,7 +18,7 @@ Scanned: kiorex-platform origin/main `a399a9ac` (WS2 commits `0879bade`, `47203b
 Also in place (WS2, checked by WS4 in the code): real mode is refused for every PSP when `SECRET_ENVIRONMENT` is `pilot` or `prod` and no store is bound. The connection check reports `secretStore.state` (`BOUND`, `NO_STORE_BOUND_REAL_MODE_REFUSED`, `NO_STORE_BOUND_ENV_ROUTE`). Webhook verification accepts the previous secret version during a rotation. Readiness uses `assertAll`.
 
 Residual notes (not couplings):
-- Whether an environment counts as production is read from `SECRET_ENVIRONMENT`. If a production deployment leaves that variable unset, it takes the explicit `env:` route instead of being refused. The deployment templates must set it (founder or deploy owner).
+- Closed by WS2 in kiorex-platform `0a074a4c`: an environment is production-class when `SECRET_ENVIRONMENT` is `pilot` or `prod`, or when it is unset and `NODE_ENV=production`, so a production deploy with no store bound refuses real mode. Test deployments set `SECRET_ENVIRONMENT=test` to use the `env:` route; the deployment templates should still set it explicitly.
 - `channel-config` keeps its own resolver class for the comms API, so it duplicates the engine resolver (ADR-100 D1). This is a follow-up for the comms owners.
 
 ## First run, 3 Dec 2026: PARTIAL (FIXTURE_TESTED)
