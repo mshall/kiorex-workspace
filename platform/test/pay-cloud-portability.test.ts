@@ -42,11 +42,7 @@ const tfNames = (file: string, kind: "variable" | "output") => [...read(file).ma
 // ---- open couplings found 3 Dec 2026 (ratchet). Each detector returns true while the coupling is present. ----
 interface Coupling { id: string; what: string; owner: string; fix: string; present: () => boolean }
 const KNOWN_OPEN: Coupling[] = [
-  { id: "J-OPEN-1", owner: "WS2", what: "kiorex-platform channel-config/secret-ref.ts resolves a bare /product/env/purpose reference as AWS Secrets Manager; PSP references are bare paths, so the platform resolver would read them from AWS only",
-    fix: "re-export @kiorex/engines secretStore (bare path = the store bound by SECRET_STORE)", present: () => /store: 'aws-sm', path: body/.test(read(join(PLATFORM, "channel-config", "secret-ref.ts"))) },
-  { id: "J-OPEN-2", owner: "WS2", what: "pay reads provider secrets straight from process.env by variable name; no resolver, so no readiness gate on the reference, no rotation awareness, no expiry, no environment pinning",
-    fix: "resolve PSP_SECRETS through secretStore (assertAll at boot, resolve at adapter construction, resolveForVerification for webhooks)",
-    present: () => !walk(join(PLATFORM, "pay")).some((f) => /secretStore/.test(read(f))) },
+  // empty since 3 Dec 2026: J-OPEN-1..4 closed by WS2 (kiorex-platform 0879bade, b4779da4). Add an entry only for a newly found coupling, with its detector.
 ];
 
 const evidence: Record<string, unknown> = { scenario: "J cloud portability", date: new Date().toISOString().slice(0, 10), checks: {} as Record<string, string> };
@@ -59,21 +55,18 @@ test("J1 provider execution code has no AWS SDK, AWS endpoint, AWS signing, AWS 
   assert.deepEqual(hits, []);
 });
 
-test("J2 payment configuration references are cloud-neutral (no store prefix) and match the IaC containers on both clouds", { skip: !havePlatform }, () => {
+test("J2 payment configuration references are neutral (secret: or env:) and match the IaC containers on both clouds", { skip: !havePlatform }, () => {
   const purposes = pspPurposes();
   assert.ok(purposes.length >= 10, "PSP_SECRETS not found");
   for (const p of purposes) { const r = neutralRef("kiorex", "prod", p); assert.ok(parseSecretRef(r) && !isCloudPinned(r), r); }
   assert.ok(!/aws-sm:|huawei-csms:/.test(read(join(PLATFORM, "pay", "psp-config.ts"))), "psp-config pins a cloud");
   for (const cloud of ["aws", "huawei"] as const) { const missing = purposes.filter((p) => !modulePurposes(cloud).includes(p)); assert.deepEqual(missing, [], `${cloud} module lacks containers for ${missing}`); }
   for (const p of purposes) assert.ok(HuaweiCsmsStore.secretName(`/kiorex/prod/${p}`).length <= 64, p);
-  // Per-account references (WS2 control plane, ProviderAccount.secretRefs, validated as /kiorex/<env>/<name>): a bare path is neutral, i.e. it resolves
-  // through the store bound by SECRET_STORE, exactly like a `secret:` reference. Only aws-sm: / huawei-csms: prefixes pin a cloud.
-  for (const r of ["/kiorex/prod/kashier-api-key", "/kiorex/test/synthetic-acct-01-hmac", "secret:/kiorex/prod/kashier-api-key"]) {
-    const parsed = parseSecretRef(r);
-    assert.equal(parsed?.store, "bound", r); assert.equal(isCloudPinned(r), false, r);
-  }
+  // Per-account references (WS2 control plane, ProviderAccount.secretRefs) are written `secret:/kiorex/<env>/<name>`: neutral, bound by SECRET_STORE.
+  // The engine still parses a bare path as bound (compatibility), but platform payment code refuses it (J6): a reference must name its store.
+  for (const r of ["secret:/kiorex/prod/kashier-api-key", "secret:/kiorex/test/synthetic-acct-01-hmac", "env:KASHIER_API_KEY"]) assert.equal(isCloudPinned(r), false, r);
   for (const r of ["aws-sm:/kiorex/prod/kashier-api-key", "huawei-csms:/kiorex/prod/kashier-api-key"]) assert.equal(isCloudPinned(r), true, r);
-  record("J2", `PASS ${purposes.length} PSP secret purposes neutral; containers on AWS and Huawei; CSMS names within 64; per-account bare refs /kiorex/<env>/<name> neutral`);
+  record("J2", `PASS ${purposes.length} PSP secret purposes neutral; containers on AWS and Huawei; CSMS names within 64; per-account refs secret:/kiorex/<env>/<name> neutral`);
 });
 
 test("J3 the same payment configuration resolves unchanged through AWS Secrets Manager, Huawei CSMS and the local store (wire-level fakes, no network)", { skip: !havePlatform }, async () => {
@@ -109,6 +102,22 @@ test("J5 open couplings match the ratchet (new coupling fails; a fixed one must 
   evidence.open = KNOWN_OPEN.filter((c) => c.present()).map(({ id, what, owner, fix }) => ({ id, what, owner, fix }));
   record("J5", `OPEN ${still.join(", ") || "none"}`);
   assert.deepEqual(fixed, [], `fixed, remove from KNOWN_OPEN: ${fixed.join(", ")}`);
+});
+
+test("J6 a payment secret reference must name its store: bare paths and cloud-pinned references are refused in pay, the control plane and channel-config (WS2 rule, agreed with WS4 3 Dec 2026)", { skip: !havePlatform }, () => {
+  const pspConfig = read(join(PLATFORM, "pay", "psp-config.ts"));
+  const paySecrets = read(join(PLATFORM, "pay", "pay-secrets.ts"));
+  const controlPlane = read(join(PLATFORM, "pay", "orchestration", "control-plane.ts"));
+  const channelRef = read(join(PLATFORM, "channel-config", "secret-ref.ts"));
+  const problems: string[] = [];
+  if (!/secretRef = \([^)]*\) => `secret:\//.test(pspConfig)) problems.push("pay secretRef() does not emit a neutral secret: reference");
+  if (!/startsWith\('\/'\)\) return 'BARE_PATH'/.test(paySecrets)) problems.push("pay-secrets does not refuse a bare path");
+  if (!/store === 'aws-sm' \|\| r\.store === 'huawei-csms'\) return 'CLOUD_PINNED'/.test(paySecrets)) problems.push("pay-secrets does not refuse cloud-pinned references");
+  if (!/secretRefs\/\$\{k\} must be a secret reference with its store/.test(controlPlane)) problems.push("control plane does not validate ProviderAccount.secretRefs");
+  if (/store: 'aws-sm', path: body/.test(channelRef) || !/return null; \/\/ a bare path names no store/.test(channelRef)) problems.push("channel-config secret-ref still resolves a bare path");
+  if (/@aws-sdk\/|process\.env\.AWS_/.test(stripComments(paySecrets))) problems.push("pay-secrets reads cloud credentials itself (belongs in common/cloud-credentials)");
+  record("J6", problems.length ? `FAIL ${problems.join("; ")}` : "PASS bare paths and cloud-pinned refs refused in pay, control plane and channel-config; secret: bound by SECRET_STORE; no binding = NO_STORE");
+  assert.deepEqual(problems, []);
 });
 
 test("evidence file (WRITE_EVIDENCE=1)", { skip: process.env.WRITE_EVIDENCE !== "1" || !havePlatform }, () => {
