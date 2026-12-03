@@ -14,5 +14,5 @@ t "local registry with slash passes" 0 "registry.local/kx"
 t "radiology tags without a registry service are refused (no URL file)" 65 "registry.local/kx" test --tag radiology-api=t --tag radiology-web=t
 t "radiology api tag without its web tag is refused" 65 "registry.local/kx" test --tag radiology-api=t
 t "dental tags without a registry service are refused (no URL file)" 65 "registry.local/kx" test --tag dental-api=t --tag dental-web=t
-t "dental outside test is refused (no production mode)" 65 "registry.local/kx" pilot --tag dental-api=t --tag dental-web=t
+t "dental outside test is allowed now (production mode) but still needs its registry service" 65 "registry.local/kx" pilot --tag dental-api=t --tag dental-web=t
 exit $fails

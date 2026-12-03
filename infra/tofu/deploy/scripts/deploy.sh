@@ -75,12 +75,11 @@ if [ -n "$reg" ]; then case "$reg" in *.*|*/*) ;; *) echo "KX_REGISTRY must be a
 upsert KX_ENV "$env_id"
 for k in KX_REGISTRY PLATFORM_TAG PASSPORT_TAG PHARMACY_API_TAG LAB_API_TAG; do grep -q "^$k=." "$rel/release.env" || { echo "release.env is missing or has an empty $k (pass --tag and KX_REGISTRY on the first deploy)" >&2; exit 65; }; done
 # Radiology and Dental are optional (dormant, G-P1-08): their tags come in pairs (API and web) or not at all. A pair is only acted on by the host when the product
-# is also in KX_PRODUCTS (host/kx-deploy.sh); Dental only on test (it has no production mode yet).
+# is also in KX_PRODUCTS (host/kx-deploy.sh).
 for pair in RADIOLOGY DENTAL; do
   a="$(sed -n "s/^${pair}_API_TAG=//p" "$rel/release.env")"; w="$(sed -n "s/^${pair}_WEB_TAG=//p" "$rel/release.env")"
   if { [ -n "$a" ] && [ -z "$w" ]; } || { [ -z "$a" ] && [ -n "$w" ]; }; then echo "${pair}_API_TAG and ${pair}_WEB_TAG must be set together" >&2; exit 65; fi
 done
-[ "$env_id" != test ] && grep -q '^DENTAL_API_TAG=.' "$rel/release.env" && { echo "dental has no production mode yet (KD_MODE=simulated only): refusing a Dental tag outside test" >&2; exit 65; }
 # a release that carries a previously stored registry value is checked too (the stored value could be a display name)
 case "$(sed -n 's/^KX_REGISTRY=//p' "$rel/release.env")" in *.*|*/*) ;; *) echo "release.env KX_REGISTRY is not a full registry URL" >&2; exit 65;; esac
 

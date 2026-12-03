@@ -195,9 +195,10 @@ services:
     profiles: [dental]
     restart: unless-stopped
     env_file: [/opt/kx/env/dental.env]
-    # KD_MODE=simulated is the only mode the Dental API has today (imaging referral and messaging adapters are in-process simulators; nothing leaves the
-    # system). kx-deploy.sh therefore enables the dental profile on the test environment only. Secret: KD_TOKEN_SECRET.
-    environment: { NODE_ENV: production, PORT: "4700", KD_MODE: simulated }
+    # KD_MODE=production (kiorly-radiology f09abd5): configuration validated at start, no simulator; an imaging referral waits as PENDING_REFERRAL
+    # (IMAGING_NOT_CONFIGURED) and messages go only through the Kiorex hub. Secret bag: KD_TOKEN_SECRET (32 characters or more), optional KD_METRICS_TOKEN
+    # and the hub settings. KX_ENV is passed so simulated mode can never run on pilot or prod.
+    environment: { NODE_ENV: production, PORT: "4700", KD_MODE: production, KX_ENV: "${KX_ENV}" }
     depends_on:
       postgres: { condition: service_healthy, required: false }
     mem_limit: 512m
