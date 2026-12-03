@@ -8,6 +8,7 @@ Design: `MOBILE_APP_DESIGN.md`. Tiers: `FEATURE_TIER_MATRIX.md`. Decision: `ADR-
 
 1. Kiorly mobile app: design pack (20 Nov 2026)
 2. Kiorly staff app and Kiorex patient app: sync with final Radiology and Dental (1 Dec 2026)
+   - Radiology, Dental and Nurse verticals in both apps (3 Dec 2026)
 3. Kiorly app: risks, open questions, legal sign-offs
 4. Kiorly Mobile: App Store / Google Play Policy Note
 5. Mobile testing guide: Kiorex (patient) and Kiorly (staff) against kx-test
@@ -123,6 +124,74 @@ flowchart LR
 ### Still open for the apps
 
 Real-device runs (Android, physical iPhone), store submission, the production sign-in (Kiorex Passport client, E-5), real adapters behind the patient proxy, English and dark-mode simulator passes, the large-title check on the remaining screens.
+
+---
+
+## Radiology, Dental and Nurse verticals in both apps (3 Dec 2026)
+
+Pass made after the founder request of 3 Dec 2026. All repos were fetched and rebased first. Much of the Radiology and Dental work had already landed (1 Dec). This pass closed the remaining gaps. Every feature flag stays OFF by default; nothing was deployed or submitted.
+
+```mermaid
+flowchart LR
+  subgraph Staff["Kiorly staff app"]
+    R1[Radiology worklist] -->|POST /v1/exams/:id/viewer-launch| RV[Image viewer, 5-min token]
+    D1[Dental patient] --> DB[Billing tab: GET /v1/invoices?patientRef]
+    N1[Home visit round] --> NM[Medications: /nurse/mar orders, doses]
+  end
+  subgraph Patient["Kiorex patient app"]
+    P1[Imaging results] -->|POST me/imaging/reports/.../images| PV[Signed https viewer link]
+    P2[My dental care] --> P2a[Plan, next visit, ask for a visit]
+    P3[Home visit] --> P3a[Tracking: nurse, ETA, steps]
+    P4[Diagnostic Wallet] --> P4a[Corrected vs superseded results]
+  end
+  RV -. audit .-> A[(VIEWER_LAUNCHED, IMAGE_VIEWED)]
+```
+
+### Sync matrix (vertical x app)
+
+Legend: **Built** = in the app with unit or screen tests; **E2E** = also covered by the hermetic Playwright flow with EN and AR screenshots; **Gap** = not in the app; **Backend** = needs backend work first.
+
+| Vertical | Capability | Kiorly staff | Kiorex patient |
+|---|---|---|---|
+| Radiology | Day schedule, technician and reporting worklists, study states | Built (1 Dec) + E2E (worklist) | n/a |
+| Radiology | Report editor, peer review, sign, release | Built (1 Dec) | n/a |
+| Radiology | Critical findings, acknowledgement | Built (1 Dec) | n/a |
+| Radiology | Referral inbox, technician pre-exam actions | Built (other sessions, 3 Dec) | n/a |
+| Radiology | Image viewer launch with the short-lived token, https only, audited on the server | **Built 3 Dec + E2E** | n/a |
+| Radiology | Push | **Built 3 Dec** (real Expo token sent to `/v1/push/devices`; delivery depends on the Radiology API push/hub configuration) | Backend (no patient push event for imaging yet) |
+| Radiology | Book a scan (referral required) through the partner API | n/a | Built (30 Nov); `IMAGING_UNAVAILABLE` worded 3 Dec |
+| Radiology | Released reports, verification code, images through a signed link, share | n/a | Built (other session) + **E2E 3 Dec** |
+| Dental | Schedule by chair, patients, odontogram, gum chart, plans, notes, work orders, sterilisation, recalls | Built (1 Dec) | n/a |
+| Dental | Billing summary per patient (read only) | **Built 3 Dec + E2E** | n/a |
+| Dental | Push | Backend (the Dental API has no push route) | Backend |
+| Dental | Linked clinic: plan, next visit, recalls, ask for a visit | n/a | Built (other session) + **E2E 3 Dec** |
+| Nurse | Home-visit rounds, depart/arrive/finish, SOS, visit note, lab samples and custody | Built (earlier) | n/a |
+| Nurse | Vitals and trend | Built (earlier) | n/a |
+| Nurse | Doctor's orders and medication administration (controlled needs a witness, server safety refusals worded) | **Built 3 Dec + E2E** (flag `nurse.mar`) | n/a |
+| Nurse | Shifts check-in/out, handover | Gap | n/a |
+| Nurse | Home-visit booking and tracking | n/a | Built (earlier) + **E2E 3 Dec** (tracking) |
+| Lab | Corrected results: the newer version is current, the superseded one is history and cannot be shared | n/a | **Built 3 Dec + E2E** |
+| All | EN/AR, RTL, Western digits | Built | Built |
+| All | Offline | Reads cached; clinical writes never queued | Reads online |
+
+### Commits (3 Dec 2026)
+
+| Repo | Commit | What |
+|---|---|---|
+| kiorly | `dd607a6` | Radiology viewer launch and push registration, Dental billing tab, Nurse medications screen, EN/AR, 10 screen tests |
+| kiorly | `3a05da1` | Hermetic Playwright flows (Radiology, Dental, Nurse) EN and AR, screenshots in `kiorly/Docs/screenshots/verticals/` |
+| kiorex-platform | `fd87624f` | Corrected lab results in the wallet, `IMAGING_UNAVAILABLE` in booking, tests |
+| kiorex-platform | `196d67c6` | Hermetic Playwright flows (imaging, dental, home visit, lab correction) EN and AR, screenshots in `apps/mobile/docs-screenshots/verticals/` |
+
+### Tests
+
+- Staff app: `tsc` clean, Jest 73 suites / 618 tests; Playwright `e2e-web/verticals.config.ts`: 6 of 6 (3 flows x EN, AR).
+- Patient app: `tsc` clean, Jest 45 suites / 386 tests (last full run, before the screenshot fixtures); Playwright `e2e-web/verticals.config.ts`: 8 of 8 (4 flows x EN, AR).
+- How the hermetic flows work: the web export is built against fake hosts (`*.mock.test`), and Playwright routes answer every API call. Radiology, Dental and the patient app start from a seeded session. A release build refuses the development sign-in, so a real Passport sign-in is not exercised there. The Nurse flow signs in through the real password screen. The commands are in each `verticals.config.ts`.
+
+### Not done in this pass
+
+Detox or Maestro on a device (the web Playwright flows stand in). Simulator screenshots of the new staff screens: the staff screens need the Clinic, Radiology and Dental APIs, and the founder's Clinic stack must not be touched. Nurse shifts and handover in the staff app. Dental push (no route in the Dental API).
 
 ---
 
