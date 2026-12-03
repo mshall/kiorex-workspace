@@ -1,0 +1,78 @@
+# Kiorly Pay programme tracker
+
+Mandate: `KIORLY_PAY_MANDATE.md`. Baseline: `PAYMENTS_AUDIT_2026-12-03.md`. Every workstream updates its own section here after each pushed step: commit, tests run, result, blockers. Fetch and rebase before editing; edit only your own section and the shared tables' rows you own.
+
+Rules for every workstream:
+- Work in your own git worktree (`git worktree add ../_wt/<name> origin/main` or the repo's `_wt/`). Other agents share the main checkouts.
+- Push to `main` with `[skip ci]` after each green step; fetch and rebase first; never force-push. Clinic changes go to both `kiorex` and `main` (main only with `[skip ci]`).
+- Additive migrations. New behaviour behind flags that default off. No real credentials, no real provider calls unless a sandbox secret reference resolves; never fabricate a sandbox result.
+- No deploys, no `tofu apply`, no paid resources, no real payouts, no live mode.
+- Evidence labels: VERIFIED_IMPLEMENTED, PARTIALLY_IMPLEMENTED, FIXTURE_TESTED, SIMULATED, SANDBOX_VERIFIED, PRODUCTION_VERIFIED, BLOCKED_EXTERNAL, NOT_IMPLEMENTED, UNSUPPORTED.
+- Commit trailer: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
+
+## Workstreams and ownership
+
+| WS | Name | Owns (files and repos) | Depends on | Status |
+|---|---|---|---|---|
+| WS1 | Provider Adapter SDK and contracts | `kiorex-pay-contract` (to 1.0.0): capability ports, manifest schema, SDK utilities, money (ISO 4217), error and failure classes, contract test kit, scaffold generator, synthetic reference provider, product client SDK types; the only home of vendor wire formats (Paymob, Fawry, Stripe). Payment schemas and OpenAPI in `kiorex-contracts`. Version policy and CI drift check. | none | started 3 Dec |
+| WS2 | Orchestration core and control plane | `kiorex-platform/apps/api/src/pay`, `commissions`, payment Prisma models and migrations: Phase 0 evidence matrix, canonical model, provider registry, capability registry, control plane, routing and safe failover, webhook inbox, ledger immutability, payouts and saved methods (orchestration side), provider lifecycle, merchants and legal entities, unified product payment API, G9, G10, second provider adapter, acceptance scenarios A-J, load test, payment metrics | WS1 ports | started 3 Dec |
+| WS3 | Tax documents | Tax document port and adapters: Egypt ETA e-receipt and e-invoice (billing owner E29 in the Clinic, commission invoices in the platform), ZATCA and UAE adapters prepared from official specs, Arabic financial documents (G22) | WS1 for shared types only | started 3 Dec |
+| WS4 | Cloud secrets, security, ops evidence | Secret store port in `kiorex-engines` (AWS Secrets Manager, Huawei Cloud CSMS, local), Huawei KMS/CSMS IaC module in `infra` (no apply), payment dashboards and alert definitions, PCI readiness pack, threat model, security architecture, scenario J | none | started 3 Dec |
+| WS5 | Product migrations | Clinic `billing-platform/payment-gateways`, `billing/pay`, subscriptions charge; Pharmacy and Lab `providers/payment-provider.ts`, `subscription/billing.port.ts`; Radiology and Dental online payments; patient web and app checkout actions. Products become clients of the WS2 product API. | WS1 client SDK, WS2 product API | queued |
+| WS6 | Payment Control Center | ops console pages over WS2 APIs (executive, providers, countries, merchants, routing, financial ops, governance) | WS2 APIs, role dashboards session | queued |
+| WS7 | Documentation set, founder checklist, final maturity assessment | `_docs/payments/*` (36 documents per mandate section 42), Drive copies | all | queued |
+
+## Gap traceability (G1-G23)
+
+| Gap | Owner | Status | Evidence |
+|---|---|---|---|
+| G1 four adapter interfaces | WS1, WS2, WS5 | open | |
+| G2 three Paymob copies | WS1, WS2, WS5 | open | |
+| G3 payout ports | WS1, WS2 | open | |
+| G4 saved-card charging | WS1, WS2, WS5 | open | |
+| G5 Radiology and Dental online payments | WS5 | open | |
+| G6 Egypt ETA | WS3 | open | |
+| G7 version drift | WS1 | open | |
+| G8 dispute notifications | WS2 | open | |
+| G9 capture at confirmation | WS2 | open | |
+| G10 deposit checkout routing | WS2 | open | |
+| G11 terminal abstraction | WS1 | open | |
+| G12 Apple Pay, Google Pay | WS1, WS2 | open | |
+| G13 vendor QR | WS1 | open | |
+| G14 sandbox contract testing | WS1, WS2 | open | |
+| G15 Huawei secrets | WS4 | open | |
+| G16 ledger immutability (P0) | WS2 | open | |
+| G17 PCI evidence | WS4 | open | |
+| G18 Saudi and UAE acquiring extensibility | WS1, WS2 | open | |
+| G19 Gulf local methods | WS1 | open | |
+| G20 ZATCA and UAE e-invoicing | WS3 | open | |
+| G21 BNPL abstraction | WS1 | open | |
+| G22 Arabic financial documents | WS3 | open | |
+| G23 marketplace split settlement | WS2, counsel | open | |
+
+## Acceptance scenarios (mandate section 37)
+
+| Scenario | Owner | Result | Evidence |
+|---|---|---|---|
+| A add a provider | WS2 | pending | |
+| B switch providers by config | WS2 | pending | |
+| C disable a provider, history serviceable | WS2 | pending | |
+| D add a country by config | WS2 | pending | |
+| E merchant-specific accounts and isolation | WS2 | pending | |
+| F outage and unknown outcome, no double charge | WS2 | pending | |
+| G invalid config rejected or rolled back | WS2 | pending | |
+| H financial integrity | WS2 | pending | |
+| I drain and retire | WS2 | pending | |
+| J cloud portability | WS4 | pending | |
+
+## External blockers and founder actions
+Collected here by every workstream; WS7 turns them into the founder checklist.
+
+## Workstream logs
+### WS1
+### WS2
+### WS3
+### WS4
+### WS5
+### WS6
+### WS7
