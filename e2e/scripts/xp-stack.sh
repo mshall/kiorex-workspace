@@ -39,7 +39,7 @@ S() { echo "$SRC/$1"; }
 # G-XP-01 2b-A: the Passport client-credentials identity of Kiorex (kiorex-platform-service), resolved by Passport and Kiorex from the same env reference; XP_IMAGING_HTTP=off keeps the mock centre
 XP_SVC_SECRET="KX_SECRET_PASSPORT_KIOREX_PLATFORM_SERVICE=xp_kx_platform_service_secret_0123456789abcdef"
 IMAGING_ENV="KX_IMAGING_HTTP_ENABLED=$([ "${XP_IMAGING_HTTP:-on}" = on ] && echo true || echo false) PASSPORT_SERVICE_ISSUER=http://localhost:$P_PASSPORT $XP_SVC_SECRET"
-RAD_ENV="KIOREX_PASSPORT_MODE=real KIOREX_BASE_URL=http://localhost:$P_KIOREX KIOREX_PARTNER_CLIENT_KEY=kx_rad_xp_dev KIOREX_PARTNER_CLIENT_SECRET=xp_rad_webhook_secret_0123456789abcdef RM_KIOREX_WEBHOOK_URL=http://localhost:$P_KIOREX/api/v1/webhooks/radiology RM_KIOREX_CLIENT_KEY=kx_rad_xp_dev KX_SECRET_RADIOLOGY_WEBHOOK=xp_rad_webhook_secret_0123456789abcdef RM_OUTBOX_INTERVAL_MS=1000 RM_MODE=simulated RM_TOKEN_SECRET=xp_rm_token_secret_0123456789abcdef RM_ATTESTATION_SECRET=xp_rm_attest_secret_0123456789ab RM_IMAGE_SECRET=xp_rm_image_secret_0123456789abcd RM_IDENTITY_KEY=xp_rm_identity_key_0123456789 RM_SECRETS_KEY=eHBfcm1fc2VjcmV0c19rZXlfMzJfYnl0ZXNfbG9uZyE= RM_WORKERS=off RM_INBOX_TICK=off RM_PASSPORT_ISSUER=http://localhost:$P_PASSPORT RM_PARTNER_CLIENT_IDS=kiorex-platform-service"
+RAD_ENV="KIOREX_PASSPORT_MODE=real KIOREX_BASE_URL=http://localhost:$P_KIOREX KIOREX_PARTNER_CLIENT_KEY=kx_rad_xp_dev KIOREX_PARTNER_CLIENT_SECRET=xp_rad_webhook_secret_0123456789abcdef RM_KIOREX_WEBHOOK_URL=http://localhost:$P_KIOREX/api/v1/webhooks/radiology RM_KIOREX_CLIENT_KEY=kx_rad_xp_dev KX_SECRET_RADIOLOGY_WEBHOOK=xp_rad_webhook_secret_0123456789abcdef RM_OUTBOX_INTERVAL_MS=1000 RM_MODE=simulated RM_TOKEN_SECRET=xp_rm_token_secret_0123456789abcdef RM_ATTESTATION_SECRET=xp_rm_attest_secret_0123456789ab RM_IMAGE_SECRET=xp_rm_image_secret_0123456789abcd RM_IDENTITY_KEY=xp_rm_identity_key_0123456789 RM_SECRETS_KEY=eHBfcm1fc2VjcmV0c19rZXlfMzJfYnl0ZXNfbG9uZyE= RM_WORKERS=off RM_INBOX_TICK=off RM_PASSPORT_ISSUER=http://localhost:$P_PASSPORT RM_PARTNER_CLIENT_IDS=kiorex-platform-service RM_PACS_ALLOW_LOOPBACK_HTTP=true"
 # each service first reads its committed .env.example (development defaults, no real secret), then the explicit env of its command line wins
 start() { local name=$1 cwd=$2; shift 2; (cd "$cwd" && { [ -f .env.example ] && { set -a; . ./.env.example; set +a; } || true; } && exec nohup "$@" >> "$LOGS/$TAG-$name.log" 2>&1) & echo $! > "$PIDS/$TAG-$name.pid"; }
 wait_ready() { for i in $(seq 1 150); do curl -fs -m3 "$2" >/dev/null 2>&1 && { echo "$1 ready"; return 0; }; sleep 1; done; echo "$1 NOT ready - see $LOGS/$TAG-$1.log"; return 1; }
@@ -78,6 +78,21 @@ start_svc() {
   *) echo "unknown service $1"; exit 2 ;;
   esac
 }
+# Radiology PACS (ADR-105) against a LOCAL Orthanc pair of this stack only (names and ports of its own, never the Radiology suite's kx-orthanc-*): an archive with DICOMweb
+# and a second Orthanc acting as the modality (real C-STORE). Images must already be on this machine (--pull never: nothing is downloaded); without Docker or the
+# image the PACS suite is skipped and says so. Synthetic DICOM only; loopback HTTP only.
+PACS_IMG="${XP_ORTHANC_IMAGE:-orthancteam/orthanc:latest}"
+pacs_up() {
+  command -v docker >/dev/null 2>&1 && docker image inspect "$PACS_IMG" >/dev/null 2>&1 || { echo "note: no Docker or no local $PACS_IMG: the PACS suite will be skipped"; return 0; }
+  pacs_down
+  local common=(-e ORTHANC__AUTHENTICATION_ENABLED=true -e 'ORTHANC__REGISTERED_USERS={"kx":"kx-test-pass"}' -e ORTHANC__DICOM_WEB__ENABLE=true -e ORTHANC__DICOM_WEB__ROOT=/dicom-web/ -e ORTHANC__OVERWRITE_INSTANCES=false)
+  docker network create xp-pacs >/dev/null 2>&1 || true
+  docker run -d --pull never --name xp-orthanc-archive --network xp-pacs -p 127.0.0.1:18144:8042 "${common[@]}" "$PACS_IMG" >/dev/null
+  docker run -d --pull never --name xp-orthanc-modality --network xp-pacs -p 127.0.0.1:18145:8042 "${common[@]}" -e ORTHANC__DICOM_AET=XPMODALITY -e 'ORTHANC__DICOM_MODALITIES={"archive":["ORTHANC","xp-orthanc-archive",4242]}' "$PACS_IMG" >/dev/null
+  for p in 18144 18145; do for i in $(seq 1 60); do curl -fs -u kx:kx-test-pass "http://127.0.0.1:$p/system" >/dev/null 2>&1 && break; sleep 1; done; done
+  echo "pacs: local Orthanc archive :18144, modality :18145"
+}
+pacs_down() { command -v docker >/dev/null 2>&1 || return 0; docker rm -f xp-orthanc-archive xp-orthanc-modality >/dev/null 2>&1 || true; docker network rm xp-pacs >/dev/null 2>&1 || true; }
 port_of() { case $1 in passport) echo $P_PASSPORT;; clinic) echo $P_CLINIC;; kiorex) echo $P_KIOREX;; pharmacy) echo $P_PHARMACY;; lab) echo $P_LAB;; radiology) echo $P_RAD;; esac; }
 stop_svc() { local p pid; p=$(port_of "$1"); pid=$(port_pid "$p"); [ -z "$pid" ] && return 0; kill "$pid" 2>/dev/null || true; for i in $(seq 1 20); do [ -z "$(port_pid "$p")" ] && return 0; sleep 0.5; done; kill -9 "$pid" 2>/dev/null || true; }
 PARTNER_ENV="KIOREX_MODE=real KIOREX_BASE_URL=http://localhost:$P_KIOREX FLAGS_POLL_ENABLED=true FLAGS_POLL_INTERVAL_MS=1500 KIOREX_FLAGS_URL=http://localhost:$P_KIOREX/api/v1/control/v1/flags/snapshot KIOREX_PRODUCT_SECRET=ff_dev_secret_change_me OUTBOX_POLL_INTERVAL_MS=1000"
@@ -91,6 +106,7 @@ export KX_LOCAL_TOTP_FILE=$SRC/kiorex-account/.local/totp-secrets.json E2E_PG_PO
 export PATH="$HOME/.local/node-26/node-v26.13.1-darwin-arm64/bin:\$PATH"
 EOF
     [ "${XP_PROD:-0}" = 1 ] && echo "export E2E_SEC_STACK=1 E2E_XP_PROD=1"
+    curl -fs -m3 -u kx:kx-test-pass http://127.0.0.1:18144/system >/dev/null 2>&1 && curl -fs -m3 -u kx:kx-test-pass http://127.0.0.1:18145/system >/dev/null 2>&1 && echo "export E2E_XP_PACS=1"
     exit 0 ;;
   stop) stop_svc "${2:?service}"; exit 0 ;;
   start) [ -n "$(port_pid "$(port_of "${2:?service}")")" ] && exit 0; start_svc "$2"; exit 0 ;;
@@ -98,7 +114,7 @@ EOF
     for f in "$PIDS"/$TAG-*.pid; do [ -f "$f" ] && kill "$(cat "$f")" 2>/dev/null || true; rm -f "$f"; done
     for p in $ALL_PORTS; do pid=$(port_pid $p); [ -n "$pid" ] && { kill "$pid" 2>/dev/null || true; }; done; sleep 2
     for p in $ALL_PORTS; do pid=$(port_pid $p); [ -n "$pid" ] && kill -9 "$pid" 2>/dev/null || true; done
-    rm -f "$ROOT/e2e/.cache/ops-login-$TAG.json"; exit 0 ;;
+    pacs_down; rm -f "$ROOT/e2e/.cache/ops-login-$TAG.json"; exit 0 ;;
   drop) "$0" down; pg_ctl -D "$XP_PGDATA" status >/dev/null 2>&1 && { for d in $DBS; do $PSQL -d postgres -c "drop database if exists ${TAG}_$d" 2>/dev/null || true; done; pg_ctl -D "$XP_PGDATA" -m fast stop >/dev/null; }; rm -f "$IDP_CFG"; exit 0 ;;
   src)
     echo '{ "createdAt": "'"$(date -u +%FT%TZ)"'", "repos": [' > "$SRC/manifest.json.tmp"; first=1
@@ -150,6 +166,7 @@ $PSQL -d ${TAG}_kiorly_lab -c "update \"IntegrationClient\" set \"kiorexBaseUrl\
 sed -e "s#localhost:3010#localhost:$P_CLINIC#g" -e "s#localhost:3100#localhost:$P_PHARMACY#g" -e "s#localhost:3200#localhost:$P_LAB#g" -e "s#localhost:4000#localhost:$P_KIOREX#g" -e "s#localhost:4400#localhost:$P_PASSPORT#g" -e "s#localhost:4401#localhost:$P_UPSTREAM#g" "$(S kiorex-account)/config/idp.json" > "$IDP_CFG"
 
 # ---- 3. start (Radiology migrates its own schema on boot; the xp suite onboards its own synthetic imaging centre through the API)
+[ "${XP_PROD:-0}" = 1 ] || pacs_up
 for s in passport kiorex clinic pharmacy lab radiology; do start_svc $s; done
 
 echo "xp stack: passport :$P_PASSPORT clinic :$P_CLINIC kiorex :$P_KIOREX pharmacy :$P_PHARMACY lab :$P_LAB radiology :$P_RAD (sources: $SRC/manifest.json)"

@@ -117,7 +117,39 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
       expect(Number((await q('kiorex_platform', `select count(*)::int n from "Communication" where "idempotencyKey" = $1`, [key]))[0].n), `${key} delivered exactly once`).toBe(1);
     }
   });
-  it.skip('F4b OTP rows queued while the hub is down expire unsent [PENDING: no product queues OTP through its comms outbox today (Lab REPORT_OTP maps to ACCOUNT_SECURITY); OTP goes through Passport]', () => undefined);
+  it('F4b OTP through the Clinic outbox (contracts 1.44.0, Clinic fa4265d0): with the hub UP a signup code goes once as a signed request (clinic.otp) and the final row keeps neither code nor phone; with the hub DOWN the row is closed FAILED at once, the legacy sender is used, and after the restart the code is never delivered late', async (ctx) => {
+    if (!HUB || !CLINIC_HUB) return ctx.skip();
+    const ROOT = new URL('../../..', import.meta.url).pathname;
+    const stack = (cmd: string) => execFileSync(`${ROOT}e2e/scripts/xp-stack.sh`, [cmd, 'kiorex'], { stdio: 'ignore', timeout: 240_000 });
+    // the Clinic names its OTP requests with the organisation KIOREX_COMMS_OTP_ORG_ID (default kiorly-clinic): bind it to the Clinic product key on this private hub
+    await q('kiorex_platform', `insert into "CommsProductConfig"(product, "orgIds", "updatedAt") values ('kiorly-clinic', array['kiorly-clinic'], now()) on conflict (product) do update set "orgIds" = array(select distinct unnest("CommsProductConfig"."orgIds" || array['kiorly-clinic']))`);
+    const KIORLY = process.env.E2E_KIORLY_URL ?? 'http://localhost:4952';
+    const signupOtp = (local: string) => fetch(`${KIORLY}/api/v1/public/signup/otp`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': `10.77.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` }, body: JSON.stringify({ phone: local, market: 'EG' }) }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
+    const local = () => `0106${String(Math.floor(Math.random() * 1e7)).padStart(7, '0')}`;
+    const rowOf = async (l: string) => (await q('kiorly', `select o."idempotencyKey" k, o.state, o.request from "CommsOutbox" o where o."idempotencyKey" = 'otp_' || (select id from "OtpChallenge" where phone = $1 order by "createdAt" desc limit 1)`, [`20${l.slice(1)}`]))[0];
+    // hub UP: the code leaves through the hub (the Clinic reads clinic.comms_via_hub from the control-plane snapshot; allow it to arrive)
+    let up: { l: string; r: any } | undefined;
+    await waitFor('Clinic signup OTP through the hub', async () => { const l = local(); SENSITIVE.push(`20${l.slice(1)}`); const r = await signupOtp(l); expect(r.status, JSON.stringify(r.body)).toBeLessThan(300); if (r.body.channel === 'hub') { up = { l, r }; return true; } return false; }, 60_000, 3000);
+    const rowUp = await rowOf(up!.l);
+    expect(rowUp?.state, JSON.stringify(rowUp)).toBe('SENT');
+    expect(JSON.stringify(rowUp.request)).not.toContain(up!.l.slice(1));
+    const comm = (await q('kiorex_platform', `select purpose, "templateKey" from "Communication" where "idempotencyKey" = $1`, [rowUp.k]));
+    expect(comm, 'one communication at the hub').toEqual([{ purpose: 'OTP', templateKey: 'clinic.otp' }]);
+    // hub DOWN: the signup still answers at once, the row is closed FAILED (never queued), the legacy sender is used
+    const l2 = local(); SENSITIVE.push(`20${l2.slice(1)}`);
+    stack('stop');
+    let rowDown: any;
+    try {
+      const t0 = Date.now(); const r = await signupOtp(l2);
+      expect(r.status, JSON.stringify(r.body)).toBeLessThan(300); expect(r.body.channel).not.toBe('hub'); expect(Date.now() - t0).toBeLessThan(15_000);
+      rowDown = await rowOf(l2);
+      expect(rowDown?.state, JSON.stringify(rowDown)).toBe('FAILED');
+      expect(JSON.stringify(rowDown.request)).not.toContain(l2.slice(1));
+    } finally { stack('start'); }
+    await new Promise((r) => setTimeout(r, 8000)); // several Clinic outbox ticks after the restart
+    expect((await rowOf(l2)).state, 'still FAILED after the hub is back').toBe('FAILED');
+    expect(Number((await q('kiorex_platform', `select count(*)::int n from "Communication" where "idempotencyKey" = $1`, [rowDown.k]))[0].n), 'a closed code is never delivered late').toBe(0);
+  });
   it('F5 Lab critical value with the hub DOWN: the alert row and its escalation proceed and no request waits on the hub; the Lab queues the SAFETY_ALERT; after the restart it is delivered exactly once', async (ctx) => {
     if (!HUB) return ctx.skip();
     const { stack, labOrg, phOrg, owner, reception, tech, director, code, bench, phOwner } = await hubDownSetup(); void owner; void labOrg; void phOrg; void code; void bench; void phOwner; void reception; void tech; void director;

@@ -97,13 +97,13 @@
    ],
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
-   "runTimestamp": "2026-12-03T00:28:04.939Z",
+   "runTimestamp": "2026-12-03T15:17:27.405Z",
    "commit": "c0e7e1e9",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
    "runtime": {
-    "runId": "xp-2026-12-03T00-24-08-576Z",
+    "runId": "xp-2026-12-03T15-12-23-080Z",
     "passed": 4,
     "failed": 0,
     "skipped": 0,
@@ -146,13 +146,13 @@
    ],
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
-   "runTimestamp": "2026-12-03T00:28:04.939Z",
+   "runTimestamp": "2026-12-03T15:17:27.405Z",
    "commit": "c0e7e1e9",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
    "runtime": {
-    "runId": "xp-2026-12-03T00-24-08-576Z",
+    "runId": "xp-2026-12-03T15-12-23-080Z",
     "passed": 6,
     "failed": 0,
     "skipped": 0,
@@ -193,13 +193,13 @@
    ],
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
-   "runTimestamp": "2026-12-03T00:28:04.939Z",
+   "runTimestamp": "2026-12-03T15:17:27.405Z",
    "commit": "c0e7e1e9",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
    "runtime": {
-    "runId": "xp-2026-12-03T00-24-08-576Z",
+    "runId": "xp-2026-12-03T15-12-23-080Z",
     "passed": 6,
     "failed": 0,
     "skipped": 0,
@@ -302,13 +302,13 @@
    ],
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
-   "runTimestamp": "2026-12-03T00:28:04.939Z",
+   "runTimestamp": "2026-12-03T15:17:27.405Z",
    "commit": "c0e7e1e9",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
    "runtime": {
-    "runId": "xp-2026-12-03T00-24-08-576Z",
+    "runId": "xp-2026-12-03T15-12-23-080Z",
     "passed": 10,
     "failed": 0,
     "skipped": 0,
@@ -371,13 +371,13 @@
    ],
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
-   "runTimestamp": "2026-12-03T00:28:04.939Z",
+   "runTimestamp": "2026-12-03T15:17:27.405Z",
    "commit": "c0e7e1e9",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
    "runtime": {
-    "runId": "xp-2026-12-03T00-24-08-576Z",
+    "runId": "xp-2026-12-03T15-12-23-080Z",
     "passed": 8,
     "failed": 0,
     "skipped": 0,
@@ -398,13 +398,13 @@
    ],
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
-   "runTimestamp": "2026-12-03T00:28:04.939Z",
+   "runTimestamp": "2026-12-03T15:17:27.405Z",
    "commit": "c0e7e1e9",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
    "runtime": {
-    "runId": "xp-2026-12-03T00-24-08-576Z",
+    "runId": "xp-2026-12-03T15-12-23-080Z",
     "passed": 5,
     "failed": 0,
     "skipped": 0,
@@ -466,13 +466,13 @@
    ],
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
-   "runTimestamp": "2026-12-03T00:28:04.939Z",
+   "runTimestamp": "2026-12-03T15:17:27.405Z",
    "commit": "c0e7e1e9",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
    "runtime": {
-    "runId": "xp-2026-12-03T00-24-08-576Z",
+    "runId": "xp-2026-12-03T15-12-23-080Z",
     "passed": 38,
     "failed": 0,
     "skipped": 0,
@@ -656,41 +656,41 @@
  ],
  "xpRun": {
   "note": "RUNTIME evidence from the cross-product harness (e2e/scripts/xp-run.sh) on a PRIVATE local stack. Not deployed, not signed in on any environment, no real provider: these labels never exceed LOCAL_E2E_TESTED.",
-  "runId": "xp-2026-12-03T00-24-08-576Z",
-  "startedAt": "2026-12-03T00:24:08.576Z",
-  "finishedAt": "2026-12-03T00:28:04.939Z",
-  "workspaceCommit": "5c267e5",
+  "runId": "xp-2026-12-03T15-12-23-080Z",
+  "startedAt": "2026-12-03T15:12:23.080Z",
+  "finishedAt": "2026-12-03T15:17:27.405Z",
+  "workspaceCommit": "6bab130",
   "environment": "private local cross-product stack (e2e/scripts/xp-stack.sh): own Postgres cluster :5499, FRESH databases migrated and seeded with the products' synthetic demo seeds, services on :4950-:4956 built from throw-away clones of each repository's origin tip. Not kx-test, not the live Clinic, no Dr Ahmed data, no real provider, no real money.",
   "sources": [
    {
     "repo": "clinics-management",
     "ref": "refs/remotes/origin/kiorex",
-    "sha": "33c6883e2e"
+    "sha": "fa4265d034"
    },
    {
     "repo": "kiorex-platform",
     "ref": "refs/remotes/origin/main",
-    "sha": "c921f036bf"
+    "sha": "35ee718d49"
    },
    {
     "repo": "kiorly-pharmacy",
     "ref": "refs/remotes/origin/main",
-    "sha": "067ae44102"
+    "sha": "5b5d84496d"
    },
    {
     "repo": "kiorly-lab",
     "ref": "refs/remotes/origin/main",
-    "sha": "336f6b6e53"
+    "sha": "72815a5341"
    },
    {
     "repo": "kiorly-radiology",
     "ref": "refs/remotes/origin/main",
-    "sha": "3d595e51bc"
+    "sha": "a10c616928"
    },
    {
     "repo": "kiorex-account",
     "ref": "refs/remotes/origin/main",
-    "sha": "282c792803"
+    "sha": "a232fd5a74"
    }
   ],
   "config": [
@@ -707,23 +707,25 @@
    "Synthetic market deny-list word for the E16 test only (real Egypt list is a founder/regulator action)"
   ],
   "totals": {
-   "files": 19,
-   "tests": 179,
-   "passed": 178,
-   "failed": 0,
-   "skipped": 1
+   "files": 22,
+   "tests": 191,
+   "passed": 184,
+   "failed": 5,
+   "skipped": 2
   },
   "flows": {
    "F1-registration": {
-    "label": "LOCAL_E2E_TESTED",
-    "tests": 12,
+    "label": "UNVERIFIED",
+    "tests": 13,
     "passed": 12,
-    "failed": 0,
+    "failed": 1,
     "skipped": 0,
     "blocked": 0,
     "findings": [],
     "bridged": 0,
-    "failedTests": [],
+    "failedTests": [
+     "Health Passport: the patient issues a QR token at Kiorex, the Clinic redeems it through the real signed partner route, the patient approves, staff create; a replayed token is refused"
+    ],
     "skippedTests": []
    },
    "F2-appointment-booking": {
@@ -751,30 +753,33 @@
     "skippedTests": []
    },
    "F4-lab": {
-    "label": "LOCAL_E2E_TESTED",
-    "tests": 23,
+    "label": "UNVERIFIED",
+    "tests": 25,
     "passed": 23,
     "failed": 0,
-    "skipped": 0,
+    "skipped": 2,
     "blocked": 0,
     "findings": [],
     "bridged": 0,
     "failedTests": [],
-    "skippedTests": []
+    "skippedTests": [
+     "the Lab director registers the devices and a gateway; the REAL agent enrols with a one-time code and runs the simulated analyzers through every failure path, nothing dead-lettered",
+     "the analyzer value is a PRELIMINARY result (never auto-verified); people validate, sign and release; the ordering Clinic receives the report and the value 92"
+    ]
    },
    "F5-radiology": {
     "label": "UNVERIFIED",
-    "tests": 11,
-    "passed": 11,
-    "failed": 0,
+    "tests": 18,
+    "passed": 16,
+    "failed": 2,
     "skipped": 0,
     "blocked": 0,
-    "findings": [
-     "BRIDGED: Kiorex -> Radiology: no product transport exists (Kiorex imaging port is mock-only). HARNESS_BRIDGED (no product transport exists for this hop): the envelope is delivered to Radiology's inbox with the platform service identity; duplicate and out-of-order deliveries converge",
-     "FINDING: FINDING: the patient view at Kiorex (/me/imaging/reports) reads through the MOCK imaging port: no real centre data can appear there"
+    "findings": [],
+    "bridged": 0,
+    "failedTests": [
+     "QC, report, sign, release; a viewer launch for the study is audited once (no PHI in the audit)",
+     "archive DOWN: a sync is refused with a PACS error, nothing is written onto the exam; the archive comes back and answers again"
     ],
-    "bridged": 1,
-    "failedTests": [],
     "skippedTests": []
    },
    "F6-payment": {
@@ -851,7 +856,7 @@
     "key": "xp-01-registration",
     "file": "e2e/test/xp/xp-01-registration.xp.ts",
     "passed": 8,
-    "failed": 0,
+    "failed": 1,
     "skipped": 0
    },
    {
@@ -878,7 +883,7 @@
    {
     "key": "xp-05-radiology",
     "file": "e2e/test/xp/xp-05-radiology.xp.ts",
-    "passed": 10,
+    "passed": 13,
     "failed": 0,
     "skipped": 0
    },
@@ -899,9 +904,30 @@
    {
     "key": "xp-08-comms",
     "file": "e2e/test/xp/xp-08-comms.xp.ts",
-    "passed": 10,
+    "passed": 11,
     "failed": 0,
-    "skipped": 1
+    "skipped": 0
+   },
+   {
+    "key": "xp-09-supplier-links",
+    "file": "e2e/test/xp/xp-09-supplier-links.xp.ts",
+    "passed": 0,
+    "failed": 2,
+    "skipped": 0
+   },
+   {
+    "key": "xp-10-lab-device-gateway",
+    "file": "e2e/test/xp/xp-10-lab-device-gateway.xp.ts",
+    "passed": 0,
+    "failed": 0,
+    "skipped": 2
+   },
+   {
+    "key": "xp-11-radiology-pacs",
+    "file": "e2e/test/xp/xp-11-radiology-pacs.xp.ts",
+    "passed": 2,
+    "failed": 2,
+    "skipped": 0
    },
    {
     "key": "xp-98-gate-d-clinic",
@@ -928,10 +954,6 @@
   "gapsConfirmedAtRuntime": [
    {
     "test": "xp-04-lab-correction: G-P0-01: the correction reaches the ORDERING CLINIC: the doctor sees 92, the 85 is withdrawn or superseded",
-    "status": "passed"
-   },
-   {
-    "test": "xp-05-radiology: FINDING: the patient view at Kiorex (/me/imaging/reports) reads through the MOCK imaging port: no real centre data can appear there",
     "status": "passed"
    },
    {
