@@ -4,7 +4,7 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "5af9e8f7",
+    "sha": "339ce682",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
@@ -14,24 +14,24 @@
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "067ae441",
+    "sha": "cdfcdfc5",
     "ref": "origin/main",
     "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "336f6b6e",
+    "sha": "197560b1",
     "ref": "origin/main",
-    "localHead": "336f6b6e"
+    "localHead": "197560b1"
    },
    "kiorly-radiology": {
-    "sha": "3d595e51",
+    "sha": "814b70c8",
     "ref": "origin/main",
     "localHead": "3985cd49"
    },
    "kiorex-account": {
-    "sha": "282c7928",
+    "sha": "37bf2696",
     "ref": "origin/main",
-    "localHead": "fffe2eac"
+    "localHead": "37bf2696"
    },
    "kiorex-erx-core": {
     "sha": "5a36f7db",
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "b7cc41f7",
+    "sha": "45e159ce",
     "ref": "origin/main",
-    "localHead": "b7cc41f7"
+    "localHead": "ef09446b"
    },
    "workspace-root": {
-    "sha": "033403fc",
-    "ref": "origin/main",
-    "localHead": "6a0481ca"
+    "sha": "647f7fad",
+    "ref": "HEAD",
+    "localHead": "647f7fad"
    }
   },
   "labels": [
@@ -453,7 +453,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 21,
+     "testFilesFoundStatic": 22,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -722,7 +722,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 24,
+     "testFilesFoundStatic": 25,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -860,7 +860,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 51,
+     "testFilesFoundStatic": 52,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -988,7 +988,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 15,
+     "testFilesFoundStatic": 16,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2010,7 +2010,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 13,
+     "testFilesFoundStatic": 14,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2077,7 +2077,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 18,
+     "testFilesFoundStatic": 20,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2516,7 +2516,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 61,
+     "testFilesFoundStatic": 62,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2944,7 +2944,7 @@
     "tests": "UNVERIFIED",
     "testBasis": {
      "inventoryEvidence": "ESTIMATE (code presence + existing docs); not independently re-tested",
-     "testFilesFoundStatic": 250,
+     "testFilesFoundStatic": 254,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3019,7 +3019,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 23,
+     "testFilesFoundStatic": 25,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",

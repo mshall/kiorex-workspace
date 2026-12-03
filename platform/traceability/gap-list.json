@@ -4,7 +4,7 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "5af9e8f7",
+    "sha": "339ce682",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
@@ -14,24 +14,24 @@
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "067ae441",
+    "sha": "cdfcdfc5",
     "ref": "origin/main",
     "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "336f6b6e",
+    "sha": "197560b1",
     "ref": "origin/main",
-    "localHead": "336f6b6e"
+    "localHead": "197560b1"
    },
    "kiorly-radiology": {
-    "sha": "3d595e51",
+    "sha": "814b70c8",
     "ref": "origin/main",
     "localHead": "3985cd49"
    },
    "kiorex-account": {
-    "sha": "282c7928",
+    "sha": "37bf2696",
     "ref": "origin/main",
-    "localHead": "fffe2eac"
+    "localHead": "37bf2696"
    },
    "kiorex-erx-core": {
     "sha": "5a36f7db",
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "b7cc41f7",
+    "sha": "45e159ce",
     "ref": "origin/main",
-    "localHead": "b7cc41f7"
+    "localHead": "ef09446b"
    },
    "workspace-root": {
-    "sha": "033403fc",
-    "ref": "origin/main",
-    "localHead": "6a0481ca"
+    "sha": "647f7fad",
+    "ref": "HEAD",
+    "localHead": "647f7fad"
    }
   },
   "labels": [
@@ -167,7 +167,7 @@
    ],
    "effort": "S-M (2-4 days)",
    "progress": "kiorex-platform pins contracts 1.29.0 (index tip) since 2 Dec 2026 (e97e087d, f135ccd2); clients regenerated. Other products: their owners.",
-   "evidence": "engine-product-map pinned. 2 Dec 2026: Radiology and Dental pin @kiorex/contracts at the current index (vendored tarball) and validate every emitted event against it in tests (KX_CONTRACT_STRICT) | Clinic pins @kiorex/contracts 1.29.0 (vendored) with byte-identical schema copies and a pin/drift test, 2 Dec 2026."
+   "evidence": "engine-product-map pinned. 2 Dec 2026: Radiology and Dental pin @kiorex/contracts at the current index (vendored tarball) and validate every emitted event against it in tests (KX_CONTRACT_STRICT) | Clinic pins @kiorex/contracts 1.29.0 (vendored) with byte-identical schema copies and a pin/drift test, 2 Dec 2026. | Radiology/Dental CLOSED 3 Dec 2026: both APIs pin @kiorex/contracts 1.36.0 (the index tip); kiorly-radiology test/contracts-pin.test.ts fails when the two APIs differ, the installed copy differs, or the pin lags the index by more than one minor (920de31)."
   },
   {
    "id": "G-P1-02",
@@ -184,7 +184,7 @@
    ],
    "effort": "M (1 week triage, then per-event)",
    "progress": "Kiorex-owned: 7 INTERNAL events now emitted at their decision points (kiorex-platform 3e9fdfa5); remaining: ProductAcquisitionFact, PromotionReviewDecided, ProviderVerificationDecided travel as signed REST bodies (documented), LifecycleDecisionRecorded has no aggregation job (contract-only), session.revoked is the OIDC back-channel logout token event (kiorex-account packages/backchannel, tested), MedicationOrderShared Clinic-owned.",
-   "evidence": "event-discrepancies registered-without-emission-site | Clinic 2 Dec 2026: PatientConsentRevoked, PatientIdentityVerified (LIVE partner MATCH only) and PatientRecordLinked emitted with tests; MedicationOrderShared documented-future."
+   "evidence": "event-discrepancies registered-without-emission-site | Clinic 2 Dec 2026: PatientConsentRevoked, PatientIdentityVerified (LIVE partner MATCH only) and PatientRecordLinked emitted with tests; MedicationOrderShared documented-future. | Radiology/Dental CLOSED 3 Dec 2026: no registered event owned by Radiology or Dental lacks an emission site; their registered-without-consumer events are local by design or wait for Kiorex consumers (not an emission gap)."
   },
   {
    "id": "G-P1-03",
@@ -200,7 +200,7 @@
     "local-only domain events documented as local in a registry file"
    ],
    "effort": "S-M",
-   "evidence": "event-producer-registry unregisteredEmitted, localDomainEvents. 2 Dec 2026: Radiology 13 and Dental 11 registered in contracts 1.26.0 under their wire names, with privacy class and scope in events/classification.json (Radiology/Dental part closed) | Clinic telehealth.session.* registered in contracts 1.29.0 under their wire names."
+   "evidence": "event-producer-registry unregisteredEmitted, localDomainEvents. 2 Dec 2026: Radiology 13 and Dental 11 registered in contracts 1.26.0 under their wire names, with privacy class and scope in events/classification.json (Radiology/Dental part closed) | Clinic telehealth.session.* registered in contracts 1.29.0 under their wire names. | Radiology/Dental CLOSED: 13 Radiology and 11 Dental events registered with producer metadata (contracts 1.26.0 and 1.30.0, classification.json, curated event-owners)."
   },
   {
    "id": "G-P1-04",
@@ -217,7 +217,7 @@
    ],
    "effort": "L",
    "progress": "Kiorex: shared inboxRunner and auditChain adopted, flag-gate parity test instead of a copy (ADR-103, kiorex-platform 26b16a1f).",
-   "evidence": "engine-readiness E46, E48, E06"
+   "evidence": "engine-readiness E46, E48, E06 | Radiology/Dental CLOSED 3 Dec 2026: audit chain and inbox on @kiorex/engines; flags through engines flagGate (920de31); outbound delivery and dead-letter replay through engines 0.10.0 outboxRunner (deliverDue, replayFailed) over one vertical-framework SQL store adapter shared by both APIs (814b70c); four parallel dispatchers deliver each row once (red with the claim off). Emission stays in each product's emit() (local-only routing is product-specific)."
   },
   {
    "id": "G-P1-05",
@@ -235,7 +235,7 @@
    ],
    "effort": "L",
    "progress": "Kiorex: inbound DLQ with scoped, audited super-admin replay on the shared inbox runner (KX_INBOUND_DLQ_ENABLED, OFF), ADR-103.",
-   "evidence": "event-consumer-registry inboxDedupe. 2 Dec 2026: Radiology and Dental both run the shared inboxRunner over one SQL store (vertical-framework SqlInboxStore) with DLQ and audited, permissioned replay inbound and outbound; duplicate, out-of-order, cancel/supersede races and revoked consent tested"
+   "evidence": "event-consumer-registry inboxDedupe. 2 Dec 2026: Radiology and Dental both run the shared inboxRunner over one SQL store (vertical-framework SqlInboxStore) with DLQ and audited, permissioned replay inbound and outbound; duplicate, out-of-order, cancel/supersede races and revoked consent tested | Radiology/Dental CLOSED (inbound as above; outbound replay on the engine, see G-P1-04)."
   },
   {
    "id": "G-P1-06",
@@ -251,7 +251,7 @@
     "e2e-coverage-matrix rows carry real results"
    ],
    "effort": "L",
-   "evidence": "e2e-coverage-matrix flowFailureCoverage"
+   "evidence": "e2e-coverage-matrix flowFailureCoverage | Radiology part 3 Dec 2026: all ten F5 failure paths have owner-reviewed pointers with a recorded run in curated/failure-runs.mjs (kiorly-radiology 8c8a376, every file green). F5-referral-lifecycle and F5-consent-revoked cover the Radiology receiving side; the Clinic issuing side is the Clinic's. Dental rows added to F3-controlled (issuer side) and F6-ledger-invariant (with Radiology's ledger)."
   },
   {
    "id": "G-P1-07",
@@ -268,7 +268,7 @@
    ],
    "effort": "L",
    "progress": "Kiorex: merge and MARKETPLACE_SHARING consent behaviour, other 11 events not consumed (ADR-102, kiorex-platform bedc6a61). Adoption by Pharmacy, Lab, Radiology remains with their owners.",
-   "evidence": "flow F1 differences"
+   "evidence": "flow F1 differences | Radiology/Dental CLOSED 3 Dec 2026 (920de31): Radiology consumes PatientIdentityMerged (re-points announced referrals to the survivor; a self-merge is dead-lettered) and PatientConsentGranted (audit only; never revives) behind radiology.inbound_inbox (OFF). Radiology performs no merges, so it emits none. Dental: NOT_APPLICABLE (holds no Clinic identity; links by Kiorex reference)."
   },
   {
    "id": "G-P1-08",
@@ -284,7 +284,7 @@
     "events needed by Kiorex registered additively"
    ],
    "effort": "L",
-   "evidence": "flow F5 differences. 2 Dec 2026: flow F5 LOCAL_E2E_TESTED on a private stack (scripts/e2e-private-stack.ts, 29 checks) with a signature-verifying Kiorex stand-in; still not deployed, PACS still fixture-only; Kiorex must match releases by the per-centre pseudonym"
+   "evidence": "flow F5 differences. 2 Dec 2026: flow F5 LOCAL_E2E_TESTED on a private stack (scripts/e2e-private-stack.ts, 29 checks) with a signature-verifying Kiorex stand-in; still not deployed, PACS still fixture-only; Kiorex must match releases by the per-centre pseudonym | Deployability 3 Dec 2026, NOT deployed: production non-root images for radiology-api, dental-api, radiology-web, dental-web (kiorly-radiology b2a9a1e, 8c8a376); dormant compose services (profiles radiology and dental), Caddy routes kiorly.radiology and kiorly.dental, deploy.sh tags with pair and Dental-test-only guards, kx-deploy profile rule, kx-pg-reconcile RLS roles (workspace e0b47e1). Built and booted locally through the real compose file and Caddyfile: migrations as non-superuser, /healthz and /readyz 200, origin secret enforced. OPEN for founder approval: registry services, CDN, DNS, certificates, KX_PRODUCTS and KX_DATABASES, secret bags, ECR repositories, deploy. Still open: PACS fixture-only (no vendor PACS or hardware proof); Dental has no production mode (KD_MODE=simulated only)."
   },
   {
    "id": "G-P2-01",

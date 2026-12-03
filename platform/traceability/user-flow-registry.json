@@ -4,7 +4,7 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "5af9e8f7",
+    "sha": "339ce682",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
@@ -14,24 +14,24 @@
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "067ae441",
+    "sha": "cdfcdfc5",
     "ref": "origin/main",
     "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "336f6b6e",
+    "sha": "197560b1",
     "ref": "origin/main",
-    "localHead": "336f6b6e"
+    "localHead": "197560b1"
    },
    "kiorly-radiology": {
-    "sha": "3d595e51",
+    "sha": "814b70c8",
     "ref": "origin/main",
     "localHead": "3985cd49"
    },
    "kiorex-account": {
-    "sha": "282c7928",
+    "sha": "37bf2696",
     "ref": "origin/main",
-    "localHead": "fffe2eac"
+    "localHead": "37bf2696"
    },
    "kiorex-erx-core": {
     "sha": "5a36f7db",
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "b7cc41f7",
+    "sha": "45e159ce",
     "ref": "origin/main",
-    "localHead": "b7cc41f7"
+    "localHead": "ef09446b"
    },
    "workspace-root": {
-    "sha": "033403fc",
-    "ref": "origin/main",
-    "localHead": "6a0481ca"
+    "sha": "647f7fad",
+    "ref": "HEAD",
+    "localHead": "647f7fad"
    }
   },
   "labels": [
@@ -170,7 +170,7 @@
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/registration/submissions/:id/match",
-       "source": "apps/api/src/patient-identity/registration.controller.ts:82",
+       "source": "apps/api/src/patient-identity/registration.controller.ts:83",
        "resolved": true
       }
      ]
@@ -195,14 +195,14 @@
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/registration/submissions/:id/accept",
-       "source": "apps/api/src/patient-identity/registration.controller.ts:93",
+       "source": "apps/api/src/patient-identity/registration.controller.ts:94",
        "resolved": true
       },
       {
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/registration/submissions/:id/reject",
-       "source": "apps/api/src/patient-identity/registration.controller.ts:103",
+       "source": "apps/api/src/patient-identity/registration.controller.ts:104",
        "resolved": true
       }
      ]
@@ -348,6 +348,8 @@
       "kiorly-clinic:apps/api/src/onboarding/imports/on05-import.node.test.ts:70 \"flags bad phones, dates, national IDs, Arabic names and in-file duplicates\"",
       "kiorly-clinic:apps/api/src/onboarding/imports/on05-import.node.test.ts:94 \"marks rows matching an existing patient by phone or national ID as duplicates (not errors)\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -356,13 +358,37 @@
      "id": "F1-conflict",
      "scenario": "conflicting identifiers sent to human review, never auto-merged on name/phone/DOB",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/patient-identity.e2e.test.ts:22 \"shared household phone: two different people get two records and the audit row SHARED_PHON\"",
+      "kiorly-pharmacy:apps/api/test/g-p1-07-identity-events.e2e.test.ts:46 \"flag ON: a new customer sharing a phone emits PatientIdentityConflictDetected (code SHARED\"",
       "kiorly-clinic:apps/api/src/patient-identity/identity-core.node.test.ts:24 \"sex conflict only when both are known and differ\"",
       "kiorly-clinic:apps/api/src/patient-identity/identity-core.node.test.ts:30 \"same person on a shared phone needs names AND no sex conflict\"",
       "kiorly-clinic:apps/api/src/patient-identity/identity-event-hooks.node.test.ts:9 \"one Matched per distinct candidate, rounded score, never the patient itself, conflicts sep\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/patient-identity.e2e.test.ts:22 \"shared household phone: two different people get two records and the audit row SHARED_PHON\"",
+      "kiorly-pharmacy:apps/api/test/g-p1-07-identity-events.e2e.test.ts:46 \"flag ON: a new customer sharing a phone emits PatientIdentityConflictDetected (code SHARED\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/patient-identity.e2e.test.ts:22 \"shared household phone: two different people get two records and the audit row SHARED_PHON\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/g-p1-07-identity-events.e2e.test.ts:46 \"flag ON: a new customer sharing a phone emits PatientIdentityConflictDetected (code SHARED\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F1-invalid-token",
@@ -370,6 +396,8 @@
      "testPointers": [
       "workspace-e2e:43-edge-identity.e2e.ts:20 \"H1 a code redeems once; the second redemption is invalid_grant and kills the tokens issued\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -378,13 +406,27 @@
      "id": "F1-cross-tenant",
      "scenario": "cross-tenant access to a patient record",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/tenant-isolation-sweep.e2e.test.ts:86 \"tenant B (owner, all permissions) calling EVERY route never receives tenant A's rows, and \"",
       "kiorly-clinic:apps/api/src/e03-tenant-isolation.integration.test.ts:68 \"E03 tenant isolation (cross-tenant, real HTTP)\"",
       "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:251 \"another tenant cannot list, show or revoke a link\"",
       "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:358 \"cannot link to another tenant's patient, and another tenant cannot review the request\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/tenant-isolation-sweep.e2e.test.ts:86 \"tenant B (owner, all permissions) calling EVERY route never receives tenant A's rows, and \""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/tenant-isolation-sweep.e2e.test.ts:86 \"tenant B (owner, all permissions) calling EVERY route never receives tenant A's rows, and \"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F1-import-dry-run",
@@ -394,6 +436,8 @@
       "kiorly-clinic:apps/api/src/patient-identity/patient-onboarding.integration.test.ts:366 \"dry run plans every row, creates nothing, and never imports a possible match or conflict o\"",
       "kiorex-platform:apps/api/test/onboarding-import.int.spec.ts:70 \"end to end: resolve → dry-run → two-person approval → crash-resumable idempotent commit → \""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -406,6 +450,8 @@
       "kiorly-clinic:apps/api/src/patient-onboarding/patient-onboarding.node.test.ts:161 \"offline drafts: what needs a human\"",
       "kiorly-clinic:apps/web/e2e/onboarding-offline.spec.ts:48 \"offline: the registration is saved encrypted on the device, the chip says so, and it syncs\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -418,6 +464,8 @@
       "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:483 \"more identity events (match, conflict, merge, profile, relationship, consent)\"",
       "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:554 \"profile update, relationship and merge emit id/field-name only events\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -430,6 +478,8 @@
       "kiorex-platform:apps/api/test/patient-identity-events.int.spec.ts:70 \"PatientConsentRevoked for MARKETPLACE_SHARING stops every relay for that link; PatientCons\"",
       "kiorex-platform:apps/api/test/patient-identity-events.int.spec.ts:87 \"a consent grant never re-opens a link that is STALE, in conflict or merge review; a revoke\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -489,6 +539,18 @@
      "key": "kiorex.health_passport",
      "class": "Module",
      "launchLocked": false,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "lab.identity_events",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "pharmacy.identity_events",
+     "class": "Launch-locked",
+     "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     }
    ]
@@ -829,6 +891,8 @@
       "kiorex-platform:apps/api/test/booking.int.spec.ts:46 \"six parallel confirms of one hold are one Kiorly booking, all answer 200, and the booking \"",
       "kiorex-platform:apps/api/test/booking.int.spec.ts:175 \"BK-02 hold lapse → EXPIRED (job) and confirm after lapse returns HOLD_EXPIRED with alterna\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -841,6 +905,8 @@
       "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:30 \"turnaround: back-to-back is refused inside the machine's turnaround and allowed outside it\"",
       "kiorly-radiology:apps/dental-api/test/scheduling-invariants.e2e.test.ts:30 \"one dentist cannot be in two chairs at once, also when the requests race\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -853,6 +919,8 @@
       "kiorly-clinic:apps/api/src/marketplace/kiorex-import.integration.test.ts:39 \"provisions the org on first chunk, creates patients, de-duplicates, and replays idempotent\"",
       "kiorly-clinic:apps/api/src/marketplace/kx-dev-seed.integration.test.ts:32 \"is idempotent\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -865,6 +933,8 @@
       "kiorly-clinic:apps/api/src/marketplace/edge-policy-boundaries.node.test.ts:48 \"reschedule: at the minimum is open, 1 ms inside is closed\"",
       "kiorly-clinic:apps/api/src/marketplace/edge-policy-boundaries.node.test.ts:52 \"the reschedule count limit: count == max-1 still allowed, count == max refused; max 0 neve\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -877,6 +947,8 @@
       "kiorly-clinic:apps/api/src/marketplace/kx06-booking-policy.node.test.ts:65 \"clinic cancel of a Kiorex booking needs a reason and always refunds the deposit\"",
       "kiorly-clinic:apps/api/src/marketplace/kx06-cancellation-policy.integration.test.ts:232 \"patient cancel before the refund cutoff refunds the deposit and notifies Kiorex\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -889,6 +961,8 @@
       "kiorly-clinic:packages/field-visit/src/lifecycle.test.ts:48 \"HVSAF04 / BR61: leaving unsafe ends the visit with a reason and is never a no-show\"",
       "kiorly-clinic:packages/field-visit/src/lifecycle.test.ts:62 \"no-show only before arrival; cancel only before departure\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -901,6 +975,8 @@
       "kiorly-clinic:apps/api/src/messaging/fs03-waitlist-autofill.integration.test.ts:57 \"FS-03 waitlist auto-fill on cancellations\"",
       "kiorly-clinic:apps/api/src/messaging/fs03-waitlist-autofill.integration.test.ts:280 \"staff can add to and remove from the waitlist; removing withdraws a live offer\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -913,6 +989,8 @@
       "kiorly-clinic:apps/api/src/growth/provider-marketing/shareable-slots.node.test.ts:24 \"Cairo summer time (UTC+3 after the last Friday of April) is honoured\"",
       "kiorly-clinic:apps/api/src/scheduling/kx03-slot-engine.node.test.ts:119 \"respects DST spring-forward edge in America/New_York\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -923,6 +1001,8 @@
      "testPointers": [
       "kiorly-clinic:apps/api/src/scheduling/kx03-slot-engine.node.test.ts:68 \"no generated slot overlaps appointments, leave, or blocked periods\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -935,6 +1015,8 @@
       "kiorex-platform:apps/mobile/src/__tests__/booking-state.test.ts:19 \"network error or CLINIC_SYSTEM_BUSY → look up the booking first, never retry blindly (KXMB\"",
       "workspace-e2e:10-resilience.e2e.ts:12 \"i. Resilience: Kiorly Clinic API down\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -947,6 +1029,8 @@
       "kiorex-platform:apps/api/test/booking.int.spec.ts:187 \"release hold by patient; unverified/paused listings never bookable\"",
       "kiorex-platform:apps/api/test/catalog.int.spec.ts:38 \"KXM-DS-01..04 search: specialty/name/symptom, filters, sorts, 3 inline slots, PAUSED hidde\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -959,6 +1043,8 @@
       "kiorly-clinic:apps/api/src/marketplace/kiorex-connect.node.test.ts:13 \"a fully prepared standalone clinic can request to go live; the optional telehealth step ne\"",
       "kiorly-clinic:apps/api/src/marketplace/kiorex-connect.node.test.ts:52 \"standalone and not requested: DRAFT with the connection blocker last\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1341,73 +1427,207 @@
      "id": "F3-verify-fail",
      "scenario": "verification failure rejects the order",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:64 \"identity: a request naming another patient than the prescription's is refused and nothing \"",
       "kiorex-platform:apps/api/test/rx-security.int.spec.ts:105 \"throttles per IP with 429 RATE_LIMITED + Retry-After, uniformly for valid and invalid toke\"",
       "kiorex-platform:apps/api/test/rx-security.int.spec.ts:139 \"refuses to issue or verify on the dev default secret outside local development (fail close\"",
       "kiorly-pharmacy:apps/api/src/modules/prescriptions/erx-signature.core.node.test.ts:32 \"judge: verified L2; tampered content INVALID; wrong issuer INVALID; no signature UNSIGNED \""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:64 \"identity: a request naming another patient than the prescription's is refused and nothing \""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:64 \"identity: a request naming another patient than the prescription's is refused and nothing \"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F3-controlled",
      "scenario": "controlled drug blocked",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:101 \"controlled: a controlled eRx line at dispensing is 422 CONTROLLED_NOT_PERMITTED and no dis\"",
+      "kiorly-pharmacy:apps/api/test/e16-controlled-erx.e2e.test.ts:27 \"an item flagged controlled by the issuer is refused and nothing is stored\"",
+      "kiorly-radiology:apps/dental-api/test/practice.e2e.test.ts:134 \"E16: controlled medicines are never drafted, issued or handed to eRx (flag, schedule, conf\"",
+      "kiorly-radiology:packages/dental-domain/test/controlled-rx.test.ts:28 \"issue re-checks: a draft that became controlled under a newer list cannot be issued\"",
       "kiorly-clinic:apps/api/src/clinical/e16-erx-claims.node.test.ts:55 \"a controlled or unclassified drug is never allowed once enforcement is on, whatever the ma\"",
       "kiorly-clinic:apps/api/src/clinical/e16-erx-claims.node.test.ts:64 \"E16 controlled medication guard (pure)\"",
       "kiorly-clinic:apps/api/src/clinical/erx-policy.node.test.ts:21 \"market pack validation rejects bad validity and trust policy (controlled is never configur\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:101 \"controlled: a controlled eRx line at dispensing is 422 CONTROLLED_NOT_PERMITTED and no dis\"",
+      "kiorly-pharmacy:apps/api/test/e16-controlled-erx.e2e.test.ts:27 \"an item flagged controlled by the issuer is refused and nothing is stored\"",
+      "kiorly-radiology:apps/dental-api/test/practice.e2e.test.ts:134 \"E16: controlled medicines are never drafted, issued or handed to eRx (flag, schedule, conf\"",
+      "kiorly-radiology:packages/dental-domain/test/controlled-rx.test.ts:28 \"issue re-checks: a draft that became controlled under a newer list cannot be issued\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:101 \"controlled: a controlled eRx line at dispensing is 422 CONTROLLED_NOT_PERMITTED and no dis\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e16-controlled-erx.e2e.test.ts:27 \"an item flagged controlled by the issuer is refused and nothing is stored\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/dental-api/test/practice.e2e.test.ts:134 \"E16: controlled medicines are never drafted, issued or handed to eRx (flag, schedule, conf\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:packages/dental-domain/test/controlled-rx.test.ts:28 \"issue re-checks: a draft that became controlled under a newer list cannot be issued\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy, kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F3-duplicate-dispense",
      "scenario": "no duplicate dispensing (idempotent single dispense)",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:111 \"single dispense: 6 parallel completions with different keys -> one sale, one DISPENSE per \"",
       "kiorly-pharmacy:apps/api/src/modules/prescriptions/safety/rx-safety-engine.node.test.ts:59 \"duplicate therapy: same ingredient twice blocks; dispensed within the window warns\"",
       "kiorly-pharmacy:apps/api/test/erx-needs-review.e2e.test.ts:33 \"lists a cancelled-after-dispense Rx with reason, what was dispensed and the state; resolve\"",
       "workspace-e2e:xp/xp-03-erx.xp.ts:123 \"single dispense: the same completion twice (same key) is one dispensing and one stock move\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:111 \"single dispense: 6 parallel completions with different keys -> one sale, one DISPENSE per \""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:111 \"single dispense: 6 parallel completions with different keys -> one sale, one DISPENSE per \"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F3-expiry",
      "scenario": "expired prescription refused",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:75 \"expiry: an eRx that expires after sign-off cannot complete, nothing moves\"",
       "kiorly-clinic:apps/api/src/clinical/erx-p0.integration.test.ts:93 \"prescriber gate: OFF is silent, WARN audits and warns, ENFORCE blocks unverified/expired a\"",
       "kiorex-platform:apps/mobile/src/__tests__/imaging-erx.test.tsx:10 \"books only an ISSUED, unbooked, unexpired referral\"",
       "kiorex-platform:apps/mobile/src/__tests__/imaging-erx.test.tsx:14 \"shows an overdue ISSUED referral as expired and a booked one as booked\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:75 \"expiry: an eRx that expires after sign-off cannot complete, nothing moves\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:75 \"expiry: an eRx that expires after sign-off cannot complete, nothing moves\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F3-replay",
      "scenario": "replayed or tampered token refused",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e46-uniform-inbox.e2e.test.ts:50 \"flag ON: applied once under sequential and parallel duplicates; a contract violation (4xx)\"",
+      "kiorly-pharmacy:apps/api/test/erx-signature.e2e.test.ts:80 \"altered drugs, quantity, validity or prescriber after signing is INVALID (L0); an unsigned\"",
       "kiorly-clinic:apps/api/src/clinical/rx-snapshot.node.test.ts:13 \"digest is SHA-256 of the canonical text and detects tampering\"",
       "kiorex-platform:apps/api/src/growth/consent/link-token.unit.spec.ts:26 \"rejects a tampered payload (org swapped to dodge the fee), a wrong key, garbage and oversi\"",
       "kiorex-platform:apps/api/src/widget/widget-token.unit.spec.ts:12 \"rejects tampering: changed payload, changed signature, wrong prefix, garbage, oversized\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e46-uniform-inbox.e2e.test.ts:50 \"flag ON: applied once under sequential and parallel duplicates; a contract violation (4xx)\"",
+      "kiorly-pharmacy:apps/api/test/erx-signature.e2e.test.ts:80 \"altered drugs, quantity, validity or prescriber after signing is INVALID (L0); an unsigned\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e46-uniform-inbox.e2e.test.ts:50 \"flag ON: applied once under sequential and parallel duplicates; a contract violation (4xx)\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/erx-signature.e2e.test.ts:80 \"altered drugs, quantity, validity or prescriber after signing is INVALID (L0); an unsigned\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F3-cancel-race",
      "scenario": "cancel or supersede racing a dispense",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:61 \"Kiorex cancel racing 'ready': the order never goes back from CANCELLED and no OrderReady i\"",
+      "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
       "kiorly-clinic:apps/api/src/clinical/erx-notices.integration.test.ts:38 \"eRx doctor notices (cancel, supersede, pharmacy chosen)\"",
       "kiorly-clinic:apps/api/src/clinical/erx-notices.integration.test.ts:96 \"on: a supervisor amending (superseding) notifies the prescriber; the notice is private to \"",
       "kiorly-clinic:apps/api/src/clinical/erx-p0.integration.test.ts:126 \"sign writes an immutable v1 snapshot; amend revokes tokens (superseded); re-sign writes v2\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:61 \"Kiorex cancel racing 'ready': the order never goes back from CANCELLED and no OrderReady i\"",
+      "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:61 \"Kiorex cancel racing 'ready': the order never goes back from CANCELLED and no OrderReady i\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F3-no-broadcast",
@@ -1417,6 +1637,8 @@
       "kiorex-platform:apps/api/test/rx-relay.int.spec.ts:37 \"eRx relay: Clinic prescription events to the bound pharmacy\"",
       "kiorex-platform:apps/api/test/rx-relay.int.spec.ts:58 \"no pharmacy bound: the event is recorded and PARKED, never broadcast, and ops can see it\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1425,49 +1647,115 @@
      "id": "F3-partial",
      "scenario": "partial fulfilment only when policy permits",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:155 \"partial fulfilment follows the organisation policy: ALLOW by default, REASON_REQUIRED need\"",
       "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:150 \"OrderRejected / synchronous rejection => full refund; a partial dispense WITHOUT per-line \"",
       "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:169 \"1.8.0: OUT_FOR_DELIVERY, Arabic names and partial fulfilment (PROPOSED_DEFAULT policy)\"",
       "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:249 \"partial fulfilment (default policy): unavailable lines refunded pro-rata, fulfilled lines \""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:155 \"partial fulfilment follows the organisation policy: ALLOW by default, REASON_REQUIRED need\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:155 \"partial fulfilment follows the organisation policy: ALLOW by default, REASON_REQUIRED need\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F3-stock",
      "scenario": "stock reservation and refund handling",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
+      "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:34 \"E30: a return retried with the same idempotency key (sequential and 4 in parallel) returns\"",
       "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:122 \"Rx order: needs a vault prescription; Rx validation request sent with the verification tok\"",
       "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:150 \"OrderRejected / synchronous rejection => full refund; a partial dispense WITHOUT per-line \"",
       "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:249 \"partial fulfilment (default policy): unavailable lines refunded pro-rata, fulfilled lines \""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
+      "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:34 \"E30: a return retried with the same idempotency key (sequential and 4 in parallel) returns\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:34 \"E30: a return retried with the same idempotency key (sequential and 4 in parallel) returns\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F3-privacy",
      "scenario": "no PHI in the relay or logs",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:37 \"each event is enqueued once, validates against the contract, and carries no PHI (names, ph\"",
       "kiorly-clinic:apps/api/src/clinical/cl03-rx-print.node.test.ts:57 \"verification view shows no more PHI than the printed Rx\"",
       "kiorly-clinic:apps/api/src/clinical/cl03-rx-share.integration.test.ts:108 \"verification page shows no more PHI than the printed Rx\"",
       "kiorly-clinic:apps/api/src/clinical/e16-erx-claims.node.test.ts:28 \"the verification view discloses no more than the printed prescription and shows initials, \""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:37 \"each event is enqueued once, validates against the contract, and carries no PHI (names, ph\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:37 \"each event is enqueued once, validates against the contract, and carries no PHI (names, ph\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F3-standalone",
      "scenario": "standalone local verification without Kiorex",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e2e-standalone-offline.e2e.test.ts:23 \"STANDALONE: walk-in sale, paper Rx dispense and PO to goods receipt work; Kiorex events an\"",
       "kiorly-clinic:apps/api/src/clinical/cl03-rx-print.node.test.ts:40 \"CL-03 printed Rx\"",
       "kiorly-clinic:apps/api/src/clinical/cl03-rx-print.node.test.ts:41 \"prints brand + active ingredients + Arabic instructions\"",
       "kiorly-clinic:apps/api/src/clinical/cl03-rx-print.node.test.ts:57 \"verification view shows no more PHI than the printed Rx\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e2e-standalone-offline.e2e.test.ts:23 \"STANDALONE: walk-in sale, paper Rx dispense and PO to goods receipt work; Kiorex events an\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e2e-standalone-offline.e2e.test.ts:23 \"STANDALONE: walk-in sale, paper Rx dispense and PO to goods receipt work; Kiorex events an\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     }
    ],
    "safetyGates": [
@@ -1803,6 +2091,8 @@
       "kiorly-clinic:apps/api/src/nurse/lab-sample.integration.test.ts:95 \"safety refusals (identifier mismatch, one identifier, future time, bad hand-over, bad labe\"",
       "kiorly-clinic:apps/api/src/nurse/lab-sample.integration.test.ts:151 \"status push from Kiorex: monotonic, custody mirrored without PHI, RELEASED marks results r\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1815,6 +2105,8 @@
       "kiorly-lab:apps/api/test/nurse-samples.e2e.test.ts:284 \"a rejected nurse sample (e.g. haemolysed) creates a re-collection specimen and never loses\"",
       "kiorly-lab:apps/api/test/patient-identity.e2e.test.ts:72 \"match endpoint: ranked candidates with masked identifiers, organisation isolated, 400 on a\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1827,6 +2119,8 @@
       "kiorly-lab:apps/api/src/modules/analysis-qc/westgard.node.test.ts:44 \"Westgard rules (property-based)\"",
       "kiorly-lab:apps/api/test/analysis.e2e.test.ts:14 \"simulated ASTM analyzer posts results through the same ingest path; QC messages build Leve\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1839,6 +2133,8 @@
       "kiorly-clinic:apps/api/src/clinical/lab-orders.integration.test.ts:418 \"L-P1-1 results, status, critical acknowledgement, withdrawal (inbound lab events)\"",
       "kiorly-clinic:apps/api/src/clinical/lab-orders.integration.test.ts:561 \"LabCriticalEscalated: alert stored per order with ids and level only, doctor notified, lev\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1851,6 +2147,8 @@
       "kiorex-platform:apps/api/test/lab.int.spec.ts:84 \"validation: slot must still be offered, home needs address, unknown tests rejected, prices\"",
       "kiorly-lab:apps/api/src/auth/policy-parity.node.test.ts:27 \"separation of duties: preparer never approves, signatory never touches money, bench never \""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1863,6 +2161,8 @@
       "kiorly-clinic:apps/api/src/clinical/g-p0-01-lab-correction.integration.test.ts:84 \"the signed inbound endpoint's DTO accepts LabReportCorrected\"",
       "kiorly-clinic:apps/api/src/clinical/g-p0-01-lab-correction.integration.test.ts:89 \"release v1, then correction v2 and its release: v1 superseded and out of trends, v2 active\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1872,9 +2172,11 @@
      "scenario": "report revocation withdraws vault copies",
      "testPointers": [
       "kiorly-clinic:apps/api/src/clinical/g-p0-01-lab-correction.integration.test.ts:153 \"revoking the correction leaves the original superseded (never resurrected) and the order n\"",
-      "kiorly-clinic:apps/api/src/clinical/lab-contract-1170.node.test.ts:71 \"LabCriticalEscalated and LabReportRevoked carry no result values (contract forbids them)\"",
-      "kiorly-clinic:apps/api/src/clinical/lab-followups.integration.test.ts:185 \"amend keeps the visit in version 2 (new digest, old token revoked); an in-person order's s\""
+      "kiorly-clinic:apps/api/src/clinical/g-xp-05-lab-structured-direct.integration.test.ts:79 \"consent evidence: KIORLY_CLINIC_IMPORT captured, not revoked, not expired (pure)\"",
+      "kiorly-clinic:apps/api/src/clinical/g-xp-05-lab-structured-direct.integration.test.ts:103 \"revoked or expired Lab evidence withholds the values (audited with the reason)\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1883,10 +2185,12 @@
      "id": "F4-consent-vault",
      "scenario": "structured sharing only under consent",
      "testPointers": [
+      "kiorly-clinic:apps/api/src/clinical/g-xp-05-lab-structured-direct.integration.test.ts:79 \"consent evidence: KIORLY_CLINIC_IMPORT captured, not revoked, not expired (pure)\"",
       "kiorly-clinic:apps/api/src/clinical/kcv204-lab-handoff.integration.test.ts:14 \"KCV204 lab order handoff emits LabOrderPlaced with a consent token\"",
-      "kiorly-clinic:apps/api/src/clinical/kcv204-lab-handoff.integration.test.ts:67 \"requires LAB_RESULTS consent, then emits one LabOrderPlaced (idempotent), never a national\"",
-      "kiorly-clinic:apps/api/src/clinical/lab-followups.integration.test.ts:151 \"issuing from a visit uses the SAME gate, consent, restricted-test policy and duplicate rul\""
+      "kiorly-clinic:apps/api/src/clinical/kcv204-lab-handoff.integration.test.ts:67 \"requires LAB_RESULTS consent, then emits one LabOrderPlaced (idempotent), never a national\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1899,6 +2203,8 @@
       "kiorly-clinic:apps/api/src/fhir/e12-fhir-export.node.test.ts:19 \"E12 FHIR R4 mapping\"",
       "kiorly-lab:apps/api/src/modules/fhir/fhir.mapping.node.test.ts:10 \"FHIR mapping (pure)\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1911,6 +2217,8 @@
       "kiorly-clinic:apps/api/src/billing/e25-payment-vs-clinical-state.integration.test.ts:70 \"an over-payment is refused, posts nothing, and the clinical record is untouched\"",
       "kiorly-clinic:apps/api/src/billing/e25-payment-vs-clinical-state.integration.test.ts:105 \"a refund (and a refund that exceeds the payment) leaves the clinical record untouched\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1923,6 +2231,8 @@
       "kiorly-clinic:apps/api/src/auth/kn03-nurse-oidc.integration.test.ts:51 \"NURSE sign-in starts and completes on the nurse redirect URI; CLINIC keeps the default; th\"",
       "kiorly-clinic:apps/api/src/nurse/kn01-nurse.integration.test.ts:31 \"KN* Kiorly Nurse edition (integration)\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -1968,6 +2278,12 @@
     },
     {
      "key": "lab.comms_via_hub",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "lab.identity_events",
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -2304,121 +2620,350 @@
      "id": "F5-referral-lifecycle",
      "scenario": "referral issue, cancel, supersede",
      "testPointers": [
+      "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:42 \"race: a cancellation that arrives after booking stops the examination from starting and bl\"",
+      "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:57 \"race: a supersession blocks the old version; the new version is accepted with its own toke\"",
+      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:44 \"out-of-order and repeated deliveries converge: a cancellation is a tombstone, an old versi\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:130 \"every write route needs orders.lab_radiology; issue and amend are behind the clinic.radiol\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referrals.integration.test.ts:253 \"amend is fail-closed too: an unverified clinician (ENFORCE) cannot amend even as a supervi\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referrals.integration.test.ts:297 \"tenant isolation: another organisation cannot read, issue, amend or cancel a referral\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:42 \"race: a cancellation that arrives after booking stops the examination from starting and bl\"",
+      "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:57 \"race: a supersession blocks the old version; the new version is accepted with its own toke\"",
+      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:44 \"out-of-order and repeated deliveries converge: a cancellation is a tombstone, an old versi\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:42 \"race: a cancellation that arrives after booking stops the examination from starting and bl\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:57 \"race: a supersession blocks the old version; the new version is accepted with its own toke\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:44 \"out-of-order and repeated deliveries converge: a cancellation is a tombstone, an old versi\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F5-consent-revoked",
      "scenario": "consent revocation stops access",
      "testPointers": [
+      "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:67 \"consent revocation: announced referrals for that patient stop (CONSENT_REVOKED) and shares\"",
+      "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:87 \"ADR-102: a Clinic merge moves announced referrals to the survivor, so the survivor's later\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referrals.integration.test.ts:101 \"consent: issuing without the patient's radiology consent is refused and writes nothing\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referrals.integration.test.ts:219 \"amend: version 2, version 1 superseded, its reference revoked, Superseded + Issued events \"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referrals.integration.test.ts:261 \"cancel: closed reason code and reason required, reference revoked for real, Cancelled even\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:67 \"consent revocation: announced referrals for that patient stop (CONSENT_REVOKED) and shares\"",
+      "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:87 \"ADR-102: a Clinic merge moves announced referrals to the survivor, so the survivor's later\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:67 \"consent revocation: announced referrals for that patient stop (CONSENT_REVOKED) and shares\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:87 \"ADR-102: a Clinic merge moves announced referrals to the survivor, so the survivor's later\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F5-capacity",
      "scenario": "modality capacity and resource scheduling",
      "testPointers": [
+      "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:24 \"eight parallel requests for one machine and one time: exactly one wins, the others are tol\"",
+      "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:39 \"seeded random load on two machines (150 attempts, in parallel batches): whatever was accep\"",
+      "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:58 \"breakdown: the machine stops taking bookings, the affected bookings are returned for resch\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:76 \"every closed reason code and modality is accepted by the contract; a bogus one is rejected\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:123 \"supersede reason is inferred from the modality\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referrals.integration.test.ts:85 \"draft: modality, priority and examinations are validated; another tenant's patient is not \""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:24 \"eight parallel requests for one machine and one time: exactly one wins, the others are tol\"",
+      "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:39 \"seeded random load on two machines (150 attempts, in parallel batches): whatever was accep\"",
+      "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:58 \"breakdown: the machine stops taking bookings, the affected bookings are returned for resch\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:24 \"eight parallel requests for one machine and one time: exactly one wins, the others are tol\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:39 \"seeded random load on two machines (150 attempts, in parallel batches): whatever was accep\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:58 \"breakdown: the machine stops taking bookings, the affected bookings are returned for resch\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F5-screening",
      "scenario": "safety screening blocks unsafe examination",
      "testPointers": [
+      "kiorly-radiology:apps/api/test/web-ris.e2e.test.ts:95 \"Pre-exam in the browser: ID checked, safety screening by the radiologist (technologist ref\"",
       "kiorex-platform:apps/ops/e2e/screens.spec.ts:5 \"screenshots for visual review (EN default, AR/RTL)\"",
       "kiorex-platform:apps/web/e2e/new-screens.spec.ts:59 \"new screens: Arabic RTL, ${mode} mode, no overflow, no error state, screenshots\"",
       "kiorly-radiology:apps/api/test/safety-rule-approval.e2e.test.ts:26 \"OFF by default: drafting is refused and the configured list screens exactly as before\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-radiology:apps/api/test/web-ris.e2e.test.ts:95 \"Pre-exam in the browser: ID checked, safety screening by the radiologist (technologist ref\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-radiology:apps/api/test/web-ris.e2e.test.ts:95 \"Pre-exam in the browser: ID checked, safety screening by the radiologist (technologist ref\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F5-study-match",
      "scenario": "study matches the examination",
      "testPointers": [
+      "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\"",
+      "kiorly-radiology:apps/api/test/manual-upload-ingest.e2e.test.ts:12 \"a manual DICOM upload on an acquired exam links the study and moves it to IMAGES_RECEIVED;\"",
       "kiorly-clinic:apps/web/src/features/radiology-referrals/radiology-referrals-strings.node.test.ts:12 \"Arabic values are really Arabic and interpolation placeholders match\"",
-      "kiorly-radiology:apps/api/test/audit-chain.e2e.test.ts:40 \"an edited sealed row is found (hash mismatch); restoring it clears the finding\"",
+      "kiorly-radiology:apps/api/test/audit-chain.e2e.test.ts:40 \"an edited sealed row is found (hash mismatch); restoring it clears the finding\""
+     ],
+     "reviewedPointers": [
+      "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\"",
       "kiorly-radiology:apps/api/test/manual-upload-ingest.e2e.test.ts:12 \"a manual DICOM upload on an acquired exam links the study and moves it to IMAGES_RECEIVED;\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/manual-upload-ingest.e2e.test.ts:12 \"a manual DICOM upload on an acquired exam links the study and moves it to IMAGES_RECEIVED;\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F5-report-correction",
      "scenario": "report amendment and sealed versions",
      "testPointers": [
+      "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:187 \"report amendment: patient keeps the original until the amendment is released; original pre\"",
+      "kiorly-radiology:apps/api/test/security.e2e.test.ts:105 \"report integrity and authorization: only the assigned verified radiologist signs; signed c\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:67 \"version N>1 ids use <id>:vN and superseded names the next version\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:97 \"digest is deterministic, version chain is carried, tampering is detected\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:123 \"supersede reason is inferred from the modality\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:187 \"report amendment: patient keeps the original until the amendment is released; original pre\"",
+      "kiorly-radiology:apps/api/test/security.e2e.test.ts:105 \"report integrity and authorization: only the assigned verified radiologist signs; signed c\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:187 \"report amendment: patient keeps the original until the amendment is released; original pre\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/security.e2e.test.ts:105 \"report integrity and authorization: only the assigned verified radiologist signs; signed c\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F5-critical",
      "scenario": "critical finding escalation with fallback",
      "testPointers": [
+      "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:204 \"critical findings: fallback channel required, delivery failure recorded, escalation by tim\"",
+      "kiorly-radiology:apps/api/test/comms-hub.e2e.test.ts:57 \"hub down during a critical finding: the alert is local, escalation advances and flags the \"",
       "kiorly-lab:apps/api/src/modules/critical/critical-ack.node.test.ts:27 \"critical alert acknowledgement read-back note\"",
       "kiorly-lab:apps/api/test/critical-oncall.e2e.test.ts:6 \"critical results fallback\"",
       "kiorly-lab:apps/api/test/critical-oncall.e2e.test.ts:36 \"a critical alert reaches on-call contacts of its level at once, others only on escalation;\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:204 \"critical findings: fallback channel required, delivery failure recorded, escalation by tim\"",
+      "kiorly-radiology:apps/api/test/comms-hub.e2e.test.ts:57 \"hub down during a critical finding: the alert is local, escalation advances and flags the \""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:204 \"critical findings: fallback channel required, delivery failure recorded, escalation by tim\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/comms-hub.e2e.test.ts:57 \"hub down during a critical finding: the alert is local, escalation advances and flags the \"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F5-viewer-access",
      "scenario": "scoped short-lived image access",
      "testPointers": [
+      "kiorly-radiology:apps/api/test/security.e2e.test.ts:151 \"image access: needs permission and a reconciled study; token bound to user, study and time\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:130 \"every write route needs orders.lab_radiology; issue and amend are behind the clinic.radiol\"",
       "kiorex-platform:apps/mobile/src/__tests__/imaging-results.test.tsx:12 \"opens the viewer only for https links\"",
       "kiorly-radiology:apps/api/test/comms-hub.e2e.test.ts:94 \"7-day purge: final rows older than 7 days keep only recipient ref, kind and subjectRef (pu\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-radiology:apps/api/test/security.e2e.test.ts:151 \"image access: needs permission and a reconciled study; token bound to user, study and time\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-radiology:apps/api/test/security.e2e.test.ts:151 \"image access: needs permission and a reconciled study; token bound to user, study and time\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F5-pacs-outage",
      "scenario": "PACS outage and retry",
      "testPointers": [
+      "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\"",
       "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:53 \"a malformed event is dead at once (retrying cannot fix it); replay needs permission, a rea\"",
       "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:66 \"transient failures retry with backoff, then dead-letter; replay after the cause is fixed a\"",
       "kiorly-radiology:apps/api/test/pacs-drive.e2e.test.ts:135 \"Drive: retry with backoff on 5xx, honours Retry-After, expired token refreshes, dead-lette\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F5-no-pacs-copy",
      "scenario": "no PACS data copied to Kiorex",
      "testPointers": [
+      "kiorly-radiology:apps/api/test/partner-api.e2e.test.ts:132 \"1.36.0 read-through: released reports of the linked patient only, no name or date of birth\"",
+      "kiorly-radiology:apps/api/test/security.e2e.test.ts:218 \"no PHI leaks into the outbox: events carry ids only\"",
       "kiorex-platform:apps/api/src/webhooks/patient-identity-events.unit.spec.ts:37 \"a payload that carries PII (extra fields) fails the contract and is NOT stored\"",
       "kiorex-platform:apps/api/test/commission-policy.int.spec.ts:47 \"ships NO sign-off and NO wording: NOT_REVIEWED, every real-money gate blocked with a reaso\"",
       "kiorex-platform:apps/api/test/comms-ingress.int.spec.ts:34 \"flag OFF (default): 403 COMMS_DISABLED, nothing stored or sent\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-radiology:apps/api/test/partner-api.e2e.test.ts:132 \"1.36.0 read-through: released reports of the linked patient only, no name or date of birth\"",
+      "kiorly-radiology:apps/api/test/security.e2e.test.ts:218 \"no PHI leaks into the outbox: events carry ids only\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-radiology:apps/api/test/partner-api.e2e.test.ts:132 \"1.36.0 read-through: released reports of the linked patient only, no name or date of birth\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/security.e2e.test.ts:218 \"no PHI leaks into the outbox: events carry ids only\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     }
    ],
    "safetyGates": [
@@ -2437,6 +2982,12 @@
    "flags": [
     {
      "key": "radiology.comms_via_hub",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "radiology.partner_api",
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -2752,13 +3303,37 @@
      "id": "F6-webhook-retry-dup",
      "scenario": "webhook retries and duplicate callbacks",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:69 \"E30: pay-by-link success webhooks in parallel (same id x3 and different ids x3) book exact\"",
+      "kiorly-pharmacy:apps/api/test/providers.e2e.test.ts:50 \"public webhook: bad / missing / stale signatures are 401, valid applies once, replay is de\"",
       "kiorly-clinic:apps/api/src/billing/e25-payment-vs-clinical-state.integration.test.ts:85 \"a successful partial payment moves money only; replaying it with the same key posts nothin\"",
       "kiorly-clinic:apps/api/src/billing/e25-payment-vs-clinical-state.integration.test.ts:96 \"parallel duplicate submissions with one key post exactly once\"",
       "kiorly-clinic:apps/api/src/billing-platform/payment-gateways/vendor-psp.gateways.node.test.ts:63 \"retries 5xx with the SAME idempotency key; 401 is a non-retried AUTH error that never echo\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:69 \"E30: pay-by-link success webhooks in parallel (same id x3 and different ids x3) book exact\"",
+      "kiorly-pharmacy:apps/api/test/providers.e2e.test.ts:50 \"public webhook: bad / missing / stale signatures are 401, valid applies once, replay is de\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:69 \"E30: pay-by-link success webhooks in parallel (same id x3 and different ids x3) book exact\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/providers.e2e.test.ts:50 \"public webhook: bad / missing / stale signatures are 401, valid applies once, replay is de\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F6-out-of-order",
@@ -2768,6 +3343,8 @@
       "kiorex-platform:apps/api/src/channel-config/provider-contract.payments.unit.spec.ts:66 \"verifies the Stripe-Signature (valid, wrong secret, tampered body, stale timestamp, rotate\"",
       "kiorex-platform:apps/api/src/pay/pay-unified.unit.spec.ts:13 \"verifies a signed IPN into a neutral PspEvent, refuses forged / unsigned / stale\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -2780,6 +3357,8 @@
       "kiorly-clinic:apps/api/src/billing/pay/pay-collections.integration.test.ts:71 \"links: amount-locked to what is owed, consumed by the exact payment, cancel and expiry ref\"",
       "kiorly-clinic:apps/api/src/billing-platform/payment-gateways/vendor-psp.gateways.node.test.ts:48 \"amounts\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -2788,25 +3367,63 @@
      "id": "F6-signature",
      "scenario": "bad signature refused",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/providers.e2e.test.ts:50 \"public webhook: bad / missing / stale signatures are 401, valid applies once, replay is de\"",
       "kiorly-clinic:apps/api/src/billing/pay/pay-collections.node.test.ts:23 \"paymob mock gateway: checkout through the contract, signed webhook becomes a neutral event\"",
       "kiorly-clinic:apps/api/src/billing-platform/payment-gateways/vendor-psp.gateways.node.test.ts:71 \"verifies the HMAC-SHA512 callback (?hmac=), rejects tampering, a wrong secret and a missin\"",
       "kiorly-clinic:apps/api/src/billing-platform/payment-gateways/vendor-psp.gateways.node.test.ts:115 \"verifies the in-body SHA-256 signature and rejects tampered amounts / wrong key\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/providers.e2e.test.ts:50 \"public webhook: bad / missing / stale signatures are 401, valid applies once, replay is de\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/providers.e2e.test.ts:50 \"public webhook: bad / missing / stale signatures are 401, valid applies once, replay is de\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F6-refund",
      "scenario": "refund and partial refund",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:51 \"E30: a card refund uses a deterministic PSP idempotency key; a retry of the same return ne\"",
+      "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:85 \"E31: refunds never exceed payments on any sale of this organisation (recomputed from rows)\"",
       "kiorly-clinic:apps/api/src/billing/e25-payment-vs-clinical-state.integration.test.ts:105 \"a refund (and a refund that exceeds the payment) leaves the clinical record untouched\"",
       "kiorly-clinic:apps/api/src/billing/kx07-kiorex-deposits.integration.test.ts:145 \"a refunded deposit reverses revenue and cash correctly\"",
       "kiorly-clinic:apps/api/src/billing/kx07-kiorex-deposits.integration.test.ts:166 \"cancellation follows the policy: refundable → returned without revenue, late → kept as rev\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:51 \"E30: a card refund uses a deterministic PSP idempotency key; a retry of the same return ne\"",
+      "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:85 \"E31: refunds never exceed payments on any sale of this organisation (recomputed from rows)\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:51 \"E30: a card refund uses a deterministic PSP idempotency key; a retry of the same return ne\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:85 \"E31: refunds never exceed payments on any sale of this organisation (recomputed from rows)\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F6-chargeback",
@@ -2816,6 +3433,8 @@
       "kiorly-clinic:apps/api/src/kiorex/com3-commission-parity.integration.test.ts:86 \"PARITY: one charge reads the same in the Clinic ledger as in the Kiorex ops claim row (sta\"",
       "kiorly-clinic:apps/api/src/kiorex/cr03-commission-charge.node.test.ts:8 \"treats PENDING CONFIRMED DISPUTED BILLED as active\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -2828,6 +3447,8 @@
       "kiorly-clinic:apps/api/src/billing/pay/pay-collections.integration.test.ts:93 \"the screen views: queue with invoice labels and candidates, summary with the safety floors\"",
       "kiorly-clinic:apps/api/src/billing/pay/pay-collections.integration.test.ts:120 \"safety floors hold: the match configuration cannot be made laxer than the contract floors,\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -2836,37 +3457,139 @@
      "id": "F6-maker-checker",
      "scenario": "maker-checker on adjustments",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/e27-three-way-match.e2e.test.ts:40 \"ENFORCE: payment refused until a second person accepts; creator and receiver cannot accept\"",
       "kiorly-clinic:apps/api/src/marketplace/kiorly-admin-plans.integration.test.ts:91 \"price: a publish needs the maker-checker record and a different person; a preview needs ne\"",
       "kiorly-clinic:apps/api/src/plans/e24-price-publish-concurrency.integration.test.ts:55 \"maker-checker: the proposer cannot approve; a missing or malformed record is refused\"",
       "kiorly-clinic:apps/api/src/plans/price-approval.node.test.ts:7 \"Kiorly admin price approval record (maker-checker)\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/e27-three-way-match.e2e.test.ts:40 \"ENFORCE: payment refused until a second person accepts; creator and receiver cannot accept\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e27-three-way-match.e2e.test.ts:40 \"ENFORCE: payment refused until a second person accepts; creator and receiver cannot accept\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F6-ledger-invariant",
      "scenario": "ledger invariants (balanced, immutable)",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:71 \"seed ${seed}: 30 mixed operations keep D1 to D6 after every step\"",
+      "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:148 \"positive control: the checker detects a projection that drifted from its entries\"",
+      "kiorly-radiology:apps/api/test/ledger-gate-d.e2e.test.ts:114 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers); a negative am\"",
+      "kiorly-radiology:apps/api/test/ledger-gate-d.e2e.test.ts:121 \"D6: three seeded runs of ~30 mixed operations (deposits, payments, online, replays, concur\"",
+      "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:100 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers)\"",
+      "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:107 \"D6: three seeded runs of ~30 mixed operations (issue, payments, refunds, voids, replays, c\"",
       "kiorly-clinic:apps/api/src/credits/cr05c-credit-guards.integration.test.ts:111 \"the unit ledger is append-only too\"",
       "kiorly-clinic:apps/api/src/e31-ledger-invariants.integration.test.ts:42 \"E31 ledger invariants: A. data (read-only, whole database)\"",
       "kiorly-clinic:apps/api/src/e31-ledger-invariants.integration.test.ts:101 \"E31 ledger invariants: B. behaviour (fresh organisation)\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:71 \"seed ${seed}: 30 mixed operations keep D1 to D6 after every step\"",
+      "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:148 \"positive control: the checker detects a projection that drifted from its entries\"",
+      "kiorly-radiology:apps/api/test/ledger-gate-d.e2e.test.ts:114 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers); a negative am\"",
+      "kiorly-radiology:apps/api/test/ledger-gate-d.e2e.test.ts:121 \"D6: three seeded runs of ~30 mixed operations (deposits, payments, online, replays, concur\"",
+      "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:100 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers)\"",
+      "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:107 \"D6: three seeded runs of ~30 mixed operations (issue, payments, refunds, voids, replays, c\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:71 \"seed ${seed}: 30 mixed operations keep D1 to D6 after every step\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:148 \"positive control: the checker detects a projection that drifted from its entries\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/ledger-gate-d.e2e.test.ts:114 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers); a negative am\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/api/test/ledger-gate-d.e2e.test.ts:121 \"D6: three seeded runs of ~30 mixed operations (deposits, payments, online, replays, concur\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:100 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers)\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      },
+      {
+       "pointer": "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:107 \"D6: three seeded runs of ~30 mixed operations (issue, payments, refunds, voids, replays, c\"",
+       "repo": "kiorly-radiology",
+       "commit": "8c8a376",
+       "ranAt": "2026-12-03T13:10:17Z",
+       "result": "PASS",
+       "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy, kiorly-radiology)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F6-concurrency",
      "scenario": "concurrent captures or refunds",
      "testPointers": [
+      "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:131 \"D6: a customer credit payment retried with its idempotency key (sequential and 5 in parall\"",
+      "kiorly-pharmacy:apps/api/test/e27-three-way-match.e2e.test.ts:78 \"supplier payments: 5 parallel retries with one idempotency key post once\"",
       "kiorly-clinic:apps/api/src/billing/e25-payment-vs-clinical-state.integration.test.ts:96 \"parallel duplicate submissions with one key post exactly once\"",
       "kiorly-clinic:apps/api/src/credits/cr05-credit-wallet.integration.test.ts:93 \"concurrent consumption on the same wallet never drives balance negative\"",
       "kiorly-clinic:apps/api/src/credits/cr05b-credit-fee-drawdown.integration.test.ts:97 \"a dispute win on a billed charge returns credit exactly once under replay and concurrency;\""
      ],
-     "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
-     "relevanceReview": "NOT_DONE",
-     "status": "UNVERIFIED"
+     "reviewedPointers": [
+      "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:131 \"D6: a customer credit payment retried with its idempotency key (sequential and 5 in parall\"",
+      "kiorly-pharmacy:apps/api/test/e27-three-way-match.e2e.test.ts:78 \"supplier payments: 5 parallel retries with one idempotency key post once\""
+     ],
+     "recordedRuns": [
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:131 \"D6: a customer credit payment retried with its idempotency key (sequential and 5 in parall\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      },
+      {
+       "pointer": "kiorly-pharmacy:apps/api/test/e27-three-way-match.e2e.test.ts:78 \"supplier payments: 5 parallel retries with one idempotency key post once\"",
+       "repo": "kiorly-pharmacy",
+       "commit": "f3cafff",
+       "ranAt": "2026-12-03T13:08:52Z",
+       "result": "PASS",
+       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
+      }
+     ],
+     "coverage": "REVIEWED_AND_RUN (owner-reviewed pointers with a recorded run; other products' parts may still be candidates)",
+     "relevanceReview": "REVIEWED (kiorly-pharmacy)",
+     "status": "LOCAL_E2E_TESTED"
     },
     {
      "id": "F6-mock-never-real",
@@ -2876,6 +3599,8 @@
       "kiorly-clinic:apps/api/src/messaging/providers/providers-real-mode.node.test.ts:87 \"SMS http adapter (real mode wiring)\"",
       "kiorly-clinic:apps/api/src/messaging/providers/vendors-real-mode.node.test.ts:41 \"mobile push real mode (FCM v1 / Expo)\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -2887,6 +3612,8 @@
       "workspace-e2e:13-home-visit.e2e.ts:15 \"o. Home-visit booking, execution and unsafe abort (KXMHV, HVBK/HVEXE/HVSAF)\"",
       "workspace-e2e:13-home-visit.e2e.ts:111 \"unsafe abort is never a no-show: Kiorex gets the category only and the paid deposit goes t\""
      ],
+     "reviewedPointers": [],
+     "recordedRuns": [],
      "coverage": "CANDIDATE_POINTERS_UNREVIEWED (keyword match on titles; relevance not reviewed, nothing executed)",
      "relevanceReview": "NOT_DONE",
      "status": "UNVERIFIED"
@@ -3039,7 +3766,7 @@
   "separation": "Clinical machines never read payment status to change a clinical result. The deposit path reads the appointment status (deposit-settlement.service) to decide settlement; the reverse direction (payment failure changing a clinical state) was not found. Unsafe home-visit abort moves the booking to CANCELLED and the deposit to HOLD_FOR_REVIEW, not to NO_SHOW (booking-state.ts)."
  },
  "flagCatalogue": {
-  "count": 128,
+  "count": 131,
   "defaultState": "ON"
  }
 }

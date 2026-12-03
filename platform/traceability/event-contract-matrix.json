@@ -4,7 +4,7 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "5af9e8f7",
+    "sha": "339ce682",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
@@ -14,24 +14,24 @@
     "localHead": "f3393250"
    },
    "kiorly-pharmacy": {
-    "sha": "067ae441",
+    "sha": "cdfcdfc5",
     "ref": "origin/main",
     "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "336f6b6e",
+    "sha": "197560b1",
     "ref": "origin/main",
-    "localHead": "336f6b6e"
+    "localHead": "197560b1"
    },
    "kiorly-radiology": {
-    "sha": "3d595e51",
+    "sha": "814b70c8",
     "ref": "origin/main",
     "localHead": "3985cd49"
    },
    "kiorex-account": {
-    "sha": "282c7928",
+    "sha": "37bf2696",
     "ref": "origin/main",
-    "localHead": "fffe2eac"
+    "localHead": "37bf2696"
    },
    "kiorex-erx-core": {
     "sha": "5a36f7db",
@@ -54,14 +54,14 @@
     "localHead": "3920036b"
    },
    "kiorex-contracts": {
-    "sha": "b7cc41f7",
+    "sha": "45e159ce",
     "ref": "origin/main",
-    "localHead": "b7cc41f7"
+    "localHead": "ef09446b"
    },
    "workspace-root": {
-    "sha": "033403fc",
-    "ref": "origin/main",
-    "localHead": "6a0481ca"
+    "sha": "647f7fad",
+    "ref": "HEAD",
+    "localHead": "647f7fad"
    }
   },
   "labels": [
@@ -81,12 +81,12 @@
  },
  "contracts": {
   "path": "kiorex-contracts",
-  "version": "1.33.0",
+  "version": "1.38.0",
   "git": {
-   "head": "b7cc41f73625ae648f146fd289ebfe031e0b26f6",
-   "short": "b7cc41f7",
+   "head": "45e159cebbb54ff167acd117697d874ff75e3d29",
+   "short": "45e159ce",
    "branch": "origin/main",
-   "localHead": "b7cc41f7",
+   "localHead": "ef09446b",
    "source": "remote-tip snapshot (git archive)"
   },
   "indexCount": 171,
@@ -1478,7 +1478,7 @@
     "strictness": "open",
     "hasExample": true
    },
-   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualProducerStatus": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "actualConsumers": [
     "kiorly-clinic:HANDLER_STATIC",
     "kiorex-platform:HANDLER_STATIC",

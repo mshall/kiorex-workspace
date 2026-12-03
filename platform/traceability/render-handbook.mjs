@@ -74,7 +74,7 @@ p(`| Required consumer without handler | ${dc.counts["required-consumer-without-
 p(`| Registered, no consumer at all | ${dc.counts["registered-without-consumer"] ?? 0} | 59 are v2-draft (no consumer required yet); includes \`LabReportCorrected\`, which the Clinic handler does not switch on (G-P0-01). |`);
 p(`| Emitted but unregistered | ${dc.counts["emitted-but-unregistered"] ?? 0} | Clinic internal notification topics (9), Kiorex outbox jobs that are signed REST commands (\`kiorly.*\`, \`nurse_lab.*\`) or internal (\`pay.*\`), and \`LabFacilityRecordUpdated\` (signed REST, not an event). All classified. |`);
 p(`| Domain events local only, unregistered | ${dc.counts["domain-event-local-only-unregistered"] ?? 0} | Radiology 13 and Dental 11 domain events live in the product outbox by design (no Kiorex consumer). |`);
-p(`| Producer metadata incomplete | ${dc.counts["producer-metadata-incomplete"] ?? 0} | ${ex("producer-metadata-incomplete")}: another Kiorly product emits it and the index `producers` list does not name it. |`);
+p(`| Producer metadata incomplete | ${dc.counts["producer-metadata-incomplete"] ?? 0} | ${ex("producer-metadata-incomplete")}: another Kiorly product emits it and the index \`producers\` list does not name it. |`);
 p(`| Duplicate, orphan or missing schema | 0 | none |`);
 p();
 p("Generic status words (`COMPLETED`, `CHECKED_IN`, `NO_SHOW`, `RESCHEDULED`) make a text search ambiguous, so their producer and consumer evidence was restricted to the Clinic outbox mapper and the Kiorex `BOOKING_EVENTS` route and read by hand.");
