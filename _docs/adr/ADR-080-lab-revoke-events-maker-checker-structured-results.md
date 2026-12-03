@@ -19,3 +19,39 @@
 
 ## Evidence
 `apps/api/test/report-revocation.e2e.test.ts` (6 tests), `release/revoke-policy.node.test.ts` (3), updated `report-verification.e2e.test.ts`; Playwright `apps/web/e2e/verify.spec.ts` (14, private stack).
+
+## Amendment 1 (3 Dec 2026): structured values to the ordering Clinic on the direct path (founder decision G-XP-05)
+
+**Status: Implemented in kiorly-lab (not deployed; behind the existing opt-in `LAB_CLINIC_EVENTS=on`, which stays off by default). Contracts 1.34.0 (additive).**
+
+**Decision.** The ordering doctor gets the same data on both paths. On the Kiorex relay path, Kiorex already forwards `LabStructuredResultsShared` to the ordering Clinic (`CLINIC_FORWARDED` in the platform relay). A Clinic (or Nurse) that orders **directly** from the Lab now receives the structured values too, under the consent `KIORLY_CLINIC_IMPORT` (or `KIORLY_NURSE_IMPORT`), not under the vault consent.
+
+**Rationale.** With values only on the relay path, a doctor who ordered directly saw the report link and version but not trendable values. The same doctor would see different data depending on how the order was routed. The patient's release consent to the ordering Clinic already covers the report itself; the values are the same clinical content in a structured form.
+
+**Rules.**
+1. **Its own copy.** The Clinic gets its own `LabStructuredResultsShared`. Event id `evt_labstructc_<report version id>`; there is no Kiorex row. The vault copy (`evt_labstruct_<id>`, scope `KIOREX_VAULT`) is unchanged and still needs the vault consent and the vault-issued token.
+2. **Consent evidence.**
+   - `consentEvidence.channel` and `consentEvidence.scope` name the import channel. Contracts 1.34.0 adds `KIORLY_CLINIC_IMPORT` and `KIORLY_NURSE_IMPORT` to `scope`.
+   - `consentToken` is the opaque id of the release record for that channel.
+   - The copy is written only when that release record exists and the order still lists the channel. It is checked again at dispatch: a withdrawal before delivery suppresses the row and audits it (`outbox.suppressed_no_consent`).
+3. **Corrections replace values.** Each released version sends its own copy, with `reportVersion` as the sequence. The consumer keeps the values of the highest version only, so a correction's values supersede the old ones, never add to them. Per order, the outbox sends `LabResultReleased` vN, then `LabStructuredResultsShared` vN, then `LabReportCorrected` vN. `LabReportRevoked` withdraws the values of that version.
+4. **Same gates as G-P0-01 direct delivery.** These all apply:
+   - `LAB_CLINIC_EVENTS=on`;
+   - an active KIORLY_CLINIC or KIORLY_NURSE client that placed the order and configured a callback;
+   - the tenant is not STANDALONE.
+
+   The copy carries `labOrderId` (the Clinic's own order id). It carries no identity data: `patientRef` is the Clinic's opaque reference.
+5. **No other change.** Values never travel in any other event, and nothing is logged with values.
+
+**Consequences.**
+- The Clinic consumer must accept `LabStructuredResultsShared` on `/marketplace/v1/lab-order-documents/events`. It must accept only the scope that names its own channel, and replace values by `reportVersion`. This is the close-clinic consumer work.
+- DPO: confirm the patient-facing consent text for `KIORLY_CLINIC_IMPORT` covers values to the ordering Clinic (Launch Preparation Guide 19.5).
+
+**Evidence.** kiorly-lab `7ae7fb8`, `apps/api/test/g-p0-01-lab-events.e2e.test.ts`, two G-XP-05 tests:
+- v1 values, then the corrected v2 values replace them, in order;
+- Kiorex gets no copy without vault consent;
+- the copy is idempotent;
+- withdrawn consent suppresses it and audits it;
+- there is no copy without the clinic channel or with the flag off.
+
+Contracts `51d8ee0` (1.34.0), `test/lab-1.34.test.ts`.

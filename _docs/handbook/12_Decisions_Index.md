@@ -37,7 +37,7 @@
 | ADR-077 |  | Proposed | [file](../adr/ADR-077-lab-comparison-commission-blind-ranking.md) |
 | ADR-078 |  | Proposed | [file](../adr/ADR-078-lab-commission-only-for-marketplace-origin.md) |
 | ADR-079 |  | Proposed | [file](../adr/ADR-079-electronic-lab-orders-kiorex-telemedicine-and-external.md) |
-| ADR-080 | Lab report revocation events, maker-checker on revoke, structured results to a consenting vault | see file | [file](../adr/ADR-080-lab-revoke-events-maker-checker-structured-results.md) |
+| ADR-080 | Lab report revocation events, maker-checker on revoke, structured results to a consenting vault; amendment 1 (3 Dec 2026, G-XP-05): also to the ordering Clinic on the direct path under KIORLY_CLINIC_IMPORT | see file | [file](../adr/ADR-080-lab-revoke-events-maker-checker-structured-results.md) |
 | ADR-081 | Lab gateway hardening (credential, dedupe, unmatched queue) and device compatibility registry | see file | [file](../adr/ADR-081-lab-gateway-hardening-device-registry.md) |
 | ADR-082 | Result lifecycle completion (entered in error, analytical measurement range, method and equipment on reference intervals) | see file | [file](../adr/ADR-082-lab-result-lifecycle-amr-instrument-intervals.md) |
 | ADR-083 | Critical-result fallback (on-call contacts, manual escalation, outage record, failed-delivery handling) | see file | [file](../adr/ADR-083-lab-critical-result-fallback.md) |
