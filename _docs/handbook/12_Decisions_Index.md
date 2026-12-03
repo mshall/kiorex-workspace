@@ -37,7 +37,7 @@
 | ADR-077 |  | Proposed | [file](../adr/ADR-077-lab-comparison-commission-blind-ranking.md) |
 | ADR-078 |  | Proposed | [file](../adr/ADR-078-lab-commission-only-for-marketplace-origin.md) |
 | ADR-079 |  | Proposed | [file](../adr/ADR-079-electronic-lab-orders-kiorex-telemedicine-and-external.md) |
-| ADR-080 | Lab report revocation events, maker-checker on revoke, structured results to a consenting vault; amendment 1 (3 Dec 2026, G-XP-05): also to the ordering Clinic on the direct path under KIORLY_CLINIC_IMPORT | see file | [file](../adr/ADR-080-lab-revoke-events-maker-checker-structured-results.md) |
+| ADR-080 | Lab report revocation events, maker-checker on revoke, structured results to a consenting vault | see file | [file](../adr/ADR-080-lab-revoke-events-maker-checker-structured-results.md) |
 | ADR-081 | Lab gateway hardening (credential, dedupe, unmatched queue) and device compatibility registry | see file | [file](../adr/ADR-081-lab-gateway-hardening-device-registry.md) |
 | ADR-082 | Result lifecycle completion (entered in error, analytical measurement range, method and equipment on reference intervals) | see file | [file](../adr/ADR-082-lab-result-lifecycle-amr-instrument-intervals.md) |
 | ADR-083 | Critical-result fallback (on-call contacts, manual escalation, outage record, failed-delivery handling) | see file | [file](../adr/ADR-083-lab-critical-result-fallback.md) |
@@ -57,4 +57,9 @@
 | ADR-097 | Patient identity engine as a shared pure package, per-product registries | Accepted | [file](../adr/ADR-097-patient-identity-engine-shared-package.md) |
 | ADR-098 | Radiology PACS over DICOMweb and Google Drive export | Accepted | [file](../adr/ADR-098-radiology-pacs-dicomweb-and-google-drive-export.md) |
 | ADR-099 | Shared engines package (`@kiorex/engines`) | Accepted | [file](../adr/ADR-099-shared-engines-package.md) |
+| ADR-100 | Shared runtime engines, a fixtures-only test kit and architecture fitness | Accepted | [file](../adr/ADR-100-shared-runtime-engines-and-architecture-fitness.md) |
+| ADR-101 | Single communication layer (the Kiorex MessagingHub sends for every product) | Accepted | [file](../adr/ADR-101-single-communication-layer.md) |
+| ADR-102 | Kiorex consumes three of the fourteen Clinic patient identity events | Accepted | [file](../adr/ADR-102-kiorex-consumes-three-clinic-identity-events.md) |
+| ADR-103 | Kiorex adopts the shared inbox runner and audit chain; the flag control plane keeps its evaluator under a parity test | Accepted | [file](../adr/ADR-103-kiorex-adopts-shared-inbox-and-audit-chain.md) |
+| ADR-104 | clinic-engine-adoption-waivers | Proposed | [file](../adr/ADR-104-clinic-engine-adoption-waivers.md) |
 <!-- ADR-TABLE:END -->
