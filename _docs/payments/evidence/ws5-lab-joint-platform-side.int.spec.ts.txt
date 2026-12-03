@@ -1,0 +1,57 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import type { AddressInfo } from 'node:net';
+import { createCtx, TestCtx } from './harness';
+import { OutboxService } from '../src/outbox/outbox-public';
+import { SyntheticPspAdapter } from '../src/pay/orchestration/adapter-registry';
+import { PayOrchestratorService } from '../src/pay/orchestration/pay-orchestrator.service';
+import { GrowthConfigService } from '../src/growth/growth-public';
+import { ALL_SANDBOX, activate, baseDoc } from './pay-orchestration-fixtures';
+
+/**
+ * JOINT RUN (Kiorly Pay WS5, close-lab, not committed): the real kiorex-platform product API (KX_PAY_ORCHESTRATION=true, SIMULATED synthetic provider,
+ * pay-core's fixtures) serving the real Kiorly Lab API in another process. Files in JOINT_DIR coordinate the two: lab-url / lab-org (Lab) -> platform-url /
+ * token-id (here) -> done (Lab). The synthetic provider plays the patient: each lab pay link is captured by a signed synthetic webhook, amounts ending in
+ * 13 piastres fail. Product callbacks go to https://lab-joint.example.org and are forwarded to the Lab's local URL.
+ */
+const DIR = process.env.JOINT_DIR as string;
+const wait = async (f: string, ms = 120_000) => { const end = Date.now() + ms; while (!existsSync(`${DIR}/${f}`)) { if (Date.now() > end) throw new Error(`timeout waiting for ${f}`); await new Promise((r) => setTimeout(r, 200)); } return readFileSync(`${DIR}/${f}`, 'utf8').trim(); };
+jest.setTimeout(15 * 60_000);
+
+describe('joint run: Kiorly Lab against the Kiorly Pay product API', () => {
+  let c: TestCtx; const orig = globalThis.fetch;
+  afterAll(async () => { globalThis.fetch = orig; await c?.close(); });
+  it('serves the Lab until it is done', async () => {
+    process.env.KX_PAY_ORCHESTRATION = 'true'; process.env.GROWTH_CONFIG_DAILY_VERSION_BUDGET = '50'; process.env.KX_JOINT_LAB_CB_SECRET = 'kp_joint_cb_secret_0123456789';
+    c = await createCtx(); await c.reset(); SyntheticPspAdapter.reset(); c.get(GrowthConfigService).invalidate();
+    const server = c.app.getHttpServer(); await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()));
+    const labUrl = await wait('lab-url'); const labOrg = await wait('lab-org');
+    globalThis.fetch = (async (u: unknown, init?: RequestInit) => { const url = String(u); if (url.startsWith('https://lab-joint.example.org')) return orig(`${labUrl}${new URL(url).pathname}`, init); return orig(u as never, init); }) as typeof fetch;
+    const d = baseDoc();
+    d.providerAccounts[1].capabilities.push({ capability: 'TOKEN_CHARGE', methods: ['card'], layers: { ...ALL_SANDBOX } });
+    d.merchants.push(
+      { id: 'm_lab_joint', tenantRef: labOrg, product: 'kiorly-lab', country: 'EG', operatingModel: 'STANDALONE', status: 'ACTIVE', kybStatus: 'PROVIDER_MANAGED_PENDING', accounts: [{ providerAccountId: 'acct_synth_eg', status: 'ACTIVE' }] } as never,
+      { id: 'm_kiorly_saas', tenantRef: 'kiorly-saas-joint', product: 'kiorly-lab', country: 'EG', operatingModel: 'SAAS', status: 'ACTIVE', kybStatus: 'PROVIDER_MANAGED_PENDING', accounts: [{ providerAccountId: 'acct_synth_eg', status: 'ACTIVE' }] } as never,
+    );
+    d.routing.rules = [{ id: 'joint', match: {}, order: ['acct_synth_eg'] }] as never;
+    (d as { productCallbacks?: unknown }).productCallbacks = [{ product: 'kiorly-lab', url: 'https://lab-joint.example.org/api/v1/integration/v1/kiorly-pay/events', secretRef: 'env:KX_JOINT_LAB_CB_SECRET' }];
+    await activate(c, d);
+    const tok = await c.get(PayOrchestratorService).registerToken({ ownerKind: 'ORGANISATION', ownerRef: labOrg, providerAccountId: 'acct_synth_eg', providerTokenRef: 'syn_token_lab_joint', brand: 'VISA', last4: '4242', mitConsentRef: `consent:${labOrg}:joint` });
+    writeFileSync(`${DIR}/token-id`, tok.id);
+    writeFileSync(`${DIR}/platform-url`, `http://127.0.0.1:${(server.address() as AddressInfo).port}`);
+    const handled = new Set<string>(); const log: string[] = [];
+    while (!existsSync(`${DIR}/done`)) {
+      for (const p of await c.prisma.paymentIntent.findMany({ where: { purpose: 'ORCHESTRATED', product: 'kiorly-lab', productRef: { startsWith: 'lab_paylink:' }, status: 'CREATED' } })) {
+        if (handled.has(p.id) || !p.pspRef) continue; handled.add(p.id);
+        const type = p.amountMinor % 100 === 13 ? 'payment.failed' : 'payment.captured';
+        const ev = JSON.stringify({ eventId: `joint_${type}_${p.id}`, type, pspRef: p.pspRef, paymentId: p.id, amountMinor: p.amountMinor, currency: p.currency, occurredAt: new Date().toISOString() });
+        const r = await c.http().post('/api/v1/pay/webhooks/synth').set('content-type', 'application/json').set('x-synthetic-signature', SyntheticPspAdapter.sign(ev)).send(ev);
+        log.push(`${type} ${p.id} ${p.amountMinor} -> ${r.status}`);
+      }
+      await c.get(OutboxService).processBatch(200);
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    const delivered = await c.prisma.outboxEvent.findMany({ where: { type: 'kiorly_pay.product_event' }, select: { status: true, attempts: true, payload: true } });
+    writeFileSync(`${DIR}/platform-report.json`, JSON.stringify({ synthetic: log, productEvents: delivered.map((e) => ({ status: e.status, attempts: e.attempts, event: (e.payload as { eventType: string; data: { status: string; subject: { type: string } } }).eventType, state: (e.payload as { data: { status: string } }).data.status, subject: (e.payload as { data: { subject: { type: string } } }).data.subject.type })) }, null, 1));
+    expect(delivered.every((e) => e.status === 'DELIVERED' || e.status === 'SENT' || e.status === 'DONE')).toBe(true);
+  });
+});

@@ -1,0 +1,14 @@
+{
+ "payLink": {
+  "intent": "pay_mx80kmq578b2bbee32cd2768",
+  "paid": 70,
+  "refunded": 20
+ },
+ "failed": {
+  "intent": "pay_mx80kndlc4c74477629a73a4"
+ },
+ "renewal": {
+  "intent": "pay_mx80knln03bc1e7806ed9d70",
+  "total": "100.00"
+ }
+}

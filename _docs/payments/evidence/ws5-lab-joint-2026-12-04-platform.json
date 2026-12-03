@@ -1,0 +1,57 @@
+{
+ "synthetic": [
+  "payment.captured pay_mx80kmq578b2bbee32cd2768 7000 -> 200",
+  "payment.failed pay_mx80kndlc4c74477629a73a4 1013 -> 200"
+ ],
+ "productEvents": [
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "event": "PaymentIntentStatusChanged",
+   "state": "REQUIRES_ACTION",
+   "subject": "lab_paylink"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "event": "PaymentIntentStatusChanged",
+   "state": "SUCCEEDED",
+   "subject": "lab_paylink"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "event": "PaymentRefundStatusChanged",
+   "state": "SUCCEEDED",
+   "subject": "lab_paylink"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "event": "PaymentIntentStatusChanged",
+   "state": "FAILED",
+   "subject": "lab_paylink"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "event": "PaymentIntentStatusChanged",
+   "state": "PARTIALLY_REFUNDED",
+   "subject": "lab_paylink"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "event": "PaymentIntentStatusChanged",
+   "state": "REQUIRES_ACTION",
+   "subject": "lab_paylink"
+  },
+  {
+   "status": "SENT",
+   "attempts": 1,
+   "event": "PaymentIntentStatusChanged",
+   "state": "SUCCEEDED",
+   "subject": "lab_subscription_invoice"
+  }
+ ]
+}
