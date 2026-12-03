@@ -4,34 +4,34 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "b29e964c",
+    "sha": "18fd4043",
     "ref": "origin/main",
-    "localHead": "aa197ff5"
+    "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "3af9dc9b",
+    "sha": "995324c3",
     "ref": "origin/main",
-    "localHead": "d8a52363"
+    "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "cdfcdfc5",
+    "sha": "c7c17df6",
     "ref": "origin/main",
-    "localHead": "b25a7e66"
+    "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "197560b1",
+    "sha": "13823ed8",
     "ref": "origin/main",
-    "localHead": "197560b1"
+    "localHead": "13823ed8"
    },
    "kiorly-radiology": {
-    "sha": "a1ba3e63",
+    "sha": "a407f75b",
     "ref": "origin/main",
-    "localHead": "3985cd49"
+    "localHead": "a10c6169"
    },
    "kiorex-account": {
-    "sha": "37bf2696",
+    "sha": "ef397341",
     "ref": "origin/main",
-    "localHead": "37bf2696"
+    "localHead": "ef397341"
    },
    "kiorex-erx-core": {
     "sha": "5a36f7db",
@@ -49,19 +49,19 @@
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "42f6d6bd",
+    "sha": "a8e0b649",
     "ref": "origin/main",
-    "localHead": "3920036b"
+    "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "3e3b9fcc",
+    "sha": "c90fa2c8",
     "ref": "origin/main",
-    "localHead": "3e3b9fcc"
+    "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "c0e7e1e9",
+    "sha": "84efbaa5",
     "ref": "origin/main",
-    "localHead": "c0e7e1e9"
+    "localHead": "1fac9ad4"
    }
   },
   "labels": [
@@ -98,7 +98,7 @@
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": "2026-12-03T15:17:27.405Z",
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
@@ -126,7 +126,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -147,7 +147,7 @@
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": "2026-12-03T15:17:27.405Z",
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
@@ -174,7 +174,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -194,7 +194,7 @@
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": "2026-12-03T15:17:27.405Z",
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
@@ -221,7 +221,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -241,7 +241,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -262,7 +262,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -283,7 +283,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -303,7 +303,7 @@
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": "2026-12-03T15:17:27.405Z",
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
@@ -331,7 +331,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -351,7 +351,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -372,7 +372,7 @@
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": "2026-12-03T15:17:27.405Z",
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
@@ -399,7 +399,7 @@
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": "2026-12-03T15:17:27.405Z",
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
@@ -426,7 +426,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -437,7 +437,8 @@
    "scenario": "radiology referral to report (cross-product)",
    "testPath": [
     "e2e/test/44-edge-vertical.e2e.ts",
-    "e2e/test/xp/xp-05-radiology.xp.ts"
+    "e2e/test/xp/xp-05-radiology.xp.ts",
+    "e2e/test/xp/xp-11-radiology-pacs.xp.ts"
    ],
    "titlePointers": [
     "e2e/test/44-edge-vertical.e2e.ts:55",
@@ -447,7 +448,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -467,7 +468,7 @@
    "result": "PASSED",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": "2026-12-03T15:17:27.405Z",
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "LOCAL_E2E_TESTED",
@@ -495,7 +496,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -516,7 +517,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"
@@ -536,7 +537,7 @@
    "result": "NOT_RUN_BY_THIS_AUDIT",
    "lastKnownResult": "Historical reports E2E_FULL_PASS_2026-11-28.md and FINAL_TEST_REPORT.md are referenced by _docs/phase0/TEST_EVIDENCE.md but are not in the tree; nothing is claimed from them",
    "runTimestamp": null,
-   "commit": "c0e7e1e9",
+   "commit": "84efbaa5",
    "environment": "local multi-service stack (not deployed); required services: Passport 4400, Clinic 3010, Kiorex 4000, Pharmacy 3100, Lab 3200, Postgres 5433",
    "flags": "see flow flags",
    "evidenceLabel": "UNVERIFIED"

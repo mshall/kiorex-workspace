@@ -58,6 +58,7 @@ export const EVENT_DISPOSITIONS = {
   PromotionReviewDecided: { class: "CONTRACT_WITHOUT_EMISSION", rationale: "Single mention in kiorex-platform promotion-review.service.ts; no outbox emission found." },
   AssistantConversationEscalated: { class: "CONTRACT_ONLY", rationale: "v2-draft; no mention in any scanned source." },
   LifecycleDecisionRecorded: { class: "CONTRACT_ONLY", rationale: "v2-draft; no mention in any scanned source." },
+  "lab_result.held": { class: "LOG_ALERT_NOT_AN_EVENT", rationale: "kiorex-platform lab-identity.service: a structured, PHI-free ERROR log line (term LAB_RESULT_HELD) that a CloudWatch metric filter can alarm on when a lab result is held for review (G-P1-07 Lab merges, ADR-102 amendment 3 Dec 2026). It is not a domain event and never leaves the process; the domain events are LabResultDeliveryHeld and LabResultDeliveryResolved (contracts 1.42.0)." },
   ProductAcquisitionFact: { class: "CONTRACT_ONLY", rationale: "v2-draft; no mention in any scanned source." },
   FraudCaseOpened: { class: "CONTRACT_ONLY", rationale: "v2-draft; no mention in any scanned source." },
   FraudCaseResolved: { class: "CONTRACT_ONLY", rationale: "v2-draft; no mention in any scanned source." },

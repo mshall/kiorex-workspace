@@ -44,7 +44,9 @@ for (const r of REPOS) {
 }
 
 // ---- 2. identifier -> string constants that look like event names
-const constMap = new Map(); // IDENT -> Set(values)
+const constMap = new Map(); // IDENT -> Set(values), across repos (the constant-reference tier below)
+const constByRepo = new Map(); // "repo::IDENT" -> Set(values): an identifier resolves only to constants of the SAME repo (3 Dec 2026: a Clinic `type: event` was
+// resolved to a platform log line's `event: 'lab_result.held'` and the web analytics `event: 'gtm.js'`, two other repos' object keys)
 const constRe = /\b([A-Za-z_$][\w$]*)\s*[:=]\s*(['"`])([A-Za-z][A-Za-z0-9_.-]{2,80})\2/g;
 for (const f of files) {
   if (f.test) continue;
@@ -52,6 +54,7 @@ for (const f of files) {
     const [, id, , val] = m;
     if (!constMap.has(id)) constMap.set(id, new Set());
     constMap.get(id).add(val);
+    const rk = `${f.repo}::${id}`; if (!constByRepo.has(rk)) constByRepo.set(rk, new Set()); constByRepo.get(rk).add(val);
   }
 }
 const lineOf = (text, idx) => { let n = 1; for (let i = 0; i < idx; i++) if (text.charCodeAt(i) === 10) n++; return n; };
@@ -79,7 +82,7 @@ function splitTop(args) {
   return out;
 }
 /** resolve a token (literal, ident, A.B.C, ternary) to candidate event names */
-function resolveToken(tok, fileText) {
+function resolveToken(tok, fileText, repo) {
   const out = new Set();
   const t = tok.trim();
   for (const m of t.matchAll(/(['"`])([A-Za-z][A-Za-z0-9_.-]{2,80})\1/g)) out.add(m[2]);
@@ -88,6 +91,7 @@ function resolveToken(tok, fileText) {
     // a constant declared in the same file wins over same-named identifiers elsewhere (e.g. `const PUSH = 'nurse_lab.status_push'` vs a channel map key PUSH: 'PUSH')
     const local = idm && fileText ? fileText.match(new RegExp(`\\b(?:const|let|var)\\s+${idm[1].replace(/\$/g, '\\$')}\\s*=\\s*(['"\`])([A-Za-z][A-Za-z0-9_.-]{2,80})\\1`)) : null;
     if (local) out.add(local[2]);
+    else if (idm && repo) { for (const v of constByRepo.get(`${repo}::${idm[1]}`) ?? []) out.add(v); }
     else if (idm && constMap.has(idm[1])) for (const v of constMap.get(idm[1])) out.add(v);
   }
   return [...out];
@@ -110,8 +114,8 @@ for (const f of files) {
       const parts = splitTop(args);
       let cands = [];
       const tm = args.match(/\btype\s*:\s*([^,}\n]+)/);
-      if (tm) cands = resolveToken(tm[1], f.text);
-      if (!cands.length) for (const p of parts.slice(0, 3)) { const c = resolveToken(p); if (c.length && /^[A-Za-z][A-Za-z0-9_.]*$/.test(c[0]) && (known.has(c[0]) || /[A-Z]/.test(c[0]))) { cands = c; break; } }
+      if (tm) cands = resolveToken(tm[1], f.text, f.repo);
+      if (!cands.length) for (const p of parts.slice(0, 3)) { const c = resolveToken(p, undefined, f.repo); if (c.length && /^[A-Za-z][A-Za-z0-9_.]*$/.test(c[0]) && (known.has(c[0]) || /[A-Z]/.test(c[0]))) { cands = c; break; } }
       for (const type of cands) {
         producers.push({ type, registered: known.has(type), repo: f.repo, rel: f.rel, line: lineOf(f.text, m.index), method: m[1] });
       }
@@ -129,7 +133,7 @@ for (const f of files) {
     const open = m.index + m[0].length - 1;
     const parts = splitTop(balanced(f.text, open, 1200));
     for (const part of parts.slice(0, 4)) {
-      for (const c of resolveToken(part)) if (known.has(c)) {
+      for (const c of resolveToken(part, undefined, f.repo)) if (known.has(c)) {
         const line = lineOf(f.text, m.index);
         if (seen.has(line + ":" + c)) continue; seen.add(line + ":" + c);
         producers.push({ type: c, registered: true, repo: f.repo, rel: f.rel, line, method: m[1] + "(helper)" });
@@ -169,7 +173,7 @@ for (const f of files) {
   for (const re of [caseRe, eqRe]) {
     re.lastIndex = 0;
     for (const m of f.text.matchAll(re)) {
-      const vals = m[2] ? [m[2]] : resolveToken(m[3] ?? "");
+      const vals = m[2] ? [m[2]] : resolveToken(m[3] ?? "", undefined, f.repo);
       for (const v of vals) if (known.has(v)) consumers.push({ type: aliasOf.get(v) ?? v, repo: f.repo, rel: f.rel, line: lineOf(f.text, m.index), form: re === caseRe ? "case" : "type-compare" });
     }
   }

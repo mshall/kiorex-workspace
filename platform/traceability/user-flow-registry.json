@@ -4,34 +4,34 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "b29e964c",
+    "sha": "18fd4043",
     "ref": "origin/main",
-    "localHead": "aa197ff5"
+    "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "3af9dc9b",
+    "sha": "995324c3",
     "ref": "origin/main",
-    "localHead": "d8a52363"
+    "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "cdfcdfc5",
+    "sha": "c7c17df6",
     "ref": "origin/main",
-    "localHead": "b25a7e66"
+    "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "197560b1",
+    "sha": "13823ed8",
     "ref": "origin/main",
-    "localHead": "197560b1"
+    "localHead": "13823ed8"
    },
    "kiorly-radiology": {
-    "sha": "a1ba3e63",
+    "sha": "a407f75b",
     "ref": "origin/main",
-    "localHead": "3985cd49"
+    "localHead": "a10c6169"
    },
    "kiorex-account": {
-    "sha": "37bf2696",
+    "sha": "ef397341",
     "ref": "origin/main",
-    "localHead": "37bf2696"
+    "localHead": "ef397341"
    },
    "kiorex-erx-core": {
     "sha": "5a36f7db",
@@ -49,19 +49,19 @@
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "42f6d6bd",
+    "sha": "a8e0b649",
     "ref": "origin/main",
-    "localHead": "3920036b"
+    "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "3e3b9fcc",
+    "sha": "c90fa2c8",
     "ref": "origin/main",
-    "localHead": "3e3b9fcc"
+    "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "c0e7e1e9",
+    "sha": "84efbaa5",
     "ref": "origin/main",
-    "localHead": "c0e7e1e9"
+    "localHead": "1fac9ad4"
    }
   },
   "labels": [
@@ -223,14 +223,14 @@
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/patients/passport/redeem",
-       "source": "apps/api/src/patient-onboarding/passport.controller.ts:27",
+       "source": "apps/api/src/patient-onboarding/passport.controller.ts:28",
        "resolved": true
       },
       {
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/patients/passport/confirm",
-       "source": "apps/api/src/patient-onboarding/passport.controller.ts:46",
+       "source": "apps/api/src/patient-onboarding/passport.controller.ts:47",
        "resolved": true
       }
      ]
@@ -475,8 +475,8 @@
      "scenario": "revoked consent blocks record access",
      "testPointers": [
       "kiorly-clinic:apps/api/src/patient-identity/patient-onboarding.integration.test.ts:222 \"respects messaging consent: a revoked channel is skipped, and with none left nothing is cr\"",
-      "kiorex-platform:apps/api/test/patient-identity-events.int.spec.ts:70 \"PatientConsentRevoked for MARKETPLACE_SHARING stops every relay for that link; PatientCons\"",
-      "kiorex-platform:apps/api/test/patient-identity-events.int.spec.ts:87 \"a consent grant never re-opens a link that is STALE, in conflict or merge review; a revoke\""
+      "kiorex-platform:apps/api/test/g-p0-02-consent-revoked.int.spec.ts:17 \"G-P0-02 Kiorex acts on the Clinic PatientConsentRevoked\"",
+      "kiorex-platform:apps/api/test/patient-identity-events.int.spec.ts:70 \"PatientConsentRevoked for MARKETPLACE_SHARING stops every relay for that link; PatientCons\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -549,6 +549,12 @@
     },
     {
      "key": "pharmacy.identity_events",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "kiorex.lab_identity_events",
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -1906,7 +1912,7 @@
        "repo": "kiorly-lab",
        "method": "POST",
        "path": "/integration/v1/lab-order-events",
-       "source": "apps/api/src/integration/electronic-orders-intake.controller.ts:33",
+       "source": "apps/api/src/integration/electronic-orders-intake.controller.ts:47",
        "resolved": true
       }
      ]
@@ -2287,6 +2293,18 @@
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "lab.device_gateway",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "lab.supplier_order_link",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     }
    ]
   },
@@ -2469,14 +2487,14 @@
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/upload",
-       "source": "apps/api/src/http.ts:87",
+       "source": "apps/api/src/http.ts:88",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/image-access",
-       "source": "apps/api/src/http.ts:88",
+       "source": "apps/api/src/http.ts:89",
        "resolved": true
       }
      ]
@@ -2497,28 +2515,28 @@
        "repo": "kiorly-radiology",
        "method": "PUT",
        "path": "/v1/reports/:id/draft",
-       "source": "apps/api/src/http.ts:90",
-       "resolved": true
-      },
-      {
-       "repo": "kiorly-radiology",
-       "method": "POST",
-       "path": "/v1/reports/:id/sign",
        "source": "apps/api/src/http.ts:91",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
-       "path": "/v1/reports/:id/release",
+       "path": "/v1/reports/:id/sign",
        "source": "apps/api/src/http.ts:92",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
-       "path": "/v1/reports/:id/amend",
+       "path": "/v1/reports/:id/release",
        "source": "apps/api/src/http.ts:93",
+       "resolved": true
+      },
+      {
+       "repo": "kiorly-radiology",
+       "method": "POST",
+       "path": "/v1/reports/:id/amend",
+       "source": "apps/api/src/http.ts:94",
        "resolved": true
       }
      ]
@@ -2539,14 +2557,14 @@
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/reports/:id/critical",
-       "source": "apps/api/src/http.ts:95",
+       "source": "apps/api/src/http.ts:96",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/critical/:id/acknowledge",
-       "source": "apps/api/src/http.ts:96",
+       "source": "apps/api/src/http.ts:97",
        "resolved": true
       }
      ]
@@ -2748,17 +2766,17 @@
      "id": "F5-screening",
      "scenario": "safety screening blocks unsafe examination",
      "testPointers": [
-      "kiorly-radiology:apps/api/test/web-ris.e2e.test.ts:95 \"Pre-exam in the browser: ID checked, safety screening by the radiologist (technologist ref\"",
+      "kiorly-radiology:apps/api/test/web-ris.e2e.test.ts:97 \"Pre-exam in the browser: ID checked, safety screening by the radiologist (technologist ref\"",
       "kiorex-platform:apps/ops/e2e/screens.spec.ts:5 \"screenshots for visual review (EN default, AR/RTL)\"",
       "kiorex-platform:apps/web/e2e/new-screens.spec.ts:59 \"new screens: Arabic RTL, ${mode} mode, no overflow, no error state, screenshots\"",
       "kiorly-radiology:apps/api/test/safety-rule-approval.e2e.test.ts:26 \"OFF by default: drafting is refused and the configured list screens exactly as before\""
      ],
      "reviewedPointers": [
-      "kiorly-radiology:apps/api/test/web-ris.e2e.test.ts:95 \"Pre-exam in the browser: ID checked, safety screening by the radiologist (technologist ref\""
+      "kiorly-radiology:apps/api/test/web-ris.e2e.test.ts:97 \"Pre-exam in the browser: ID checked, safety screening by the radiologist (technologist ref\""
      ],
      "recordedRuns": [
       {
-       "pointer": "kiorly-radiology:apps/api/test/web-ris.e2e.test.ts:95 \"Pre-exam in the browser: ID checked, safety screening by the radiologist (technologist ref\"",
+       "pointer": "kiorly-radiology:apps/api/test/web-ris.e2e.test.ts:97 \"Pre-exam in the browser: ID checked, safety screening by the radiologist (technologist ref\"",
        "repo": "kiorly-radiology",
        "commit": "8c8a376",
        "ranAt": "2026-12-03T13:10:17Z",
@@ -2883,7 +2901,7 @@
      "testPointers": [
       "kiorly-radiology:apps/api/test/security.e2e.test.ts:151 \"image access: needs permission and a reconciled study; token bound to user, study and time\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:130 \"every write route needs orders.lab_radiology; issue and amend are behind the clinic.radiol\"",
-      "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:124 \"booking goes to the linked centre with a scoped service token and the patient pseudonym on\"",
+      "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:145 \"booking goes to the linked centre with a scoped service token and the patient pseudonym on\"",
       "kiorex-platform:apps/mobile/src/__tests__/imaging-results.test.tsx:12 \"opens the viewer only for https links\""
      ],
      "reviewedPointers": [
@@ -2908,8 +2926,8 @@
      "scenario": "PACS outage and retry",
      "testPointers": [
       "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\"",
-      "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:159 \"a patient the centre has not linked is refused with the centre\\'s code and the referral is\"",
-      "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:171 \"failure paths: centre down = retryable 503 and the list marks it unavailable; service iden\"",
+      "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:214 \"a patient the centre has not linked is refused with the centre\\'s code and the referral is\"",
+      "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:226 \"failure paths: centre down = retryable 503 and the list marks it unavailable; service iden\"",
       "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:53 \"a malformed event is dead at once (retrying cannot fix it); replay needs permission, a rea\""
      ],
      "reviewedPointers": [
@@ -2935,7 +2953,7 @@
      "testPointers": [
       "kiorly-radiology:apps/api/test/partner-api.e2e.test.ts:132 \"1.36.0 read-through: released reports of the linked patient only, no name or date of birth\"",
       "kiorly-radiology:apps/api/test/security.e2e.test.ts:218 \"no PHI leaks into the outbox: events carry ids only\"",
-      "kiorex-platform:apps/api/src/webhooks/patient-identity-events.unit.spec.ts:37 \"a payload that carries PII (extra fields) fails the contract and is NOT stored\"",
+      "kiorex-platform:apps/api/src/webhooks/patient-identity-events.unit.spec.ts:46 \"a payload that carries PII (extra fields) fails the contract and is NOT stored\"",
       "kiorex-platform:apps/api/test/commission-policy.int.spec.ts:47 \"ships NO sign-off and NO wording: NOT_REVIEWED, every real-money gate blocked with a reaso\"",
       "kiorex-platform:apps/api/test/comms-ingress.int.spec.ts:34 \"flag OFF (default): 403 COMMS_DISABLED, nothing stored or sent\""
      ],
@@ -3766,7 +3784,7 @@
   "separation": "Clinical machines never read payment status to change a clinical result. The deposit path reads the appointment status (deposit-settlement.service) to decide settlement; the reverse direction (payment failure changing a clinical state) was not found. Unsafe home-visit abort moves the booking to CANCELLED and the deposit to HOLD_FOR_REVIEW, not to NO_SHOW (booking-state.ts)."
  },
  "flagCatalogue": {
-  "count": 132,
+  "count": 137,
   "defaultState": "ON"
  }
 }

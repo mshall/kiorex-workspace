@@ -12,7 +12,7 @@ export const EVENT_OWNERS = {
   E13: ["APPOINTMENT_CONFIRMED", "RESCHEDULED", "CANCELLED_BY_CLINIC", "CANCELLED_BY_PATIENT", "CHECKED_IN", "CHECK_IN_REVERTED", "COMPLETED", "NO_SHOW", "SLOTS_CHANGED", "WAITLIST_OFFER", "WAITLIST_OFFER_CREATED", "WAITLIST_OFFER_EXPIRED", "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT", "RadiologyAppointmentBooked", "RadiologyPatientCheckedIn", "DentalAppointmentStateChanged"],
   E15: ["LabOrderPlaced", "LabOrderIssued", "LabOrderCancelled", "LabOrderSuperseded", "MedicationOrderShared", "RadiologyExaminationStarted", "RadiologyExaminationCompleted", "DentalImagingRequested", "DentalWorkOrderStateChanged"],
   E16: ["PrescriptionIssued", "PrescriptionCancelled", "PrescriptionSuperseded", "PRESCRIPTION_SHARED", "DispenseCompleted", "DentalPrescriptionIssued"],
-  E17: ["LabResultReleased", "LabReportCorrected", "LabReportRevoked", "LabStructuredResultsShared", "RadiologyReportReleased", "RadiologyReportSigned", "RadiologyReportAmended", "ImagingQualityCheckCompleted"],
+  E17: ["LabResultReleased", "LabResultDeliveryHeld", "LabResultDeliveryResolved", "LabReportCorrected", "LabReportRevoked", "LabStructuredResultsShared", "RadiologyReportReleased", "RadiologyReportSigned", "RadiologyReportAmended", "ImagingQualityCheckCompleted"],
   E18: ["ReferralIssued", "RadiologyReferralIssued", "RadiologyReferralCancelled", "RadiologyReferralSuperseded", "RadiologyReferralCreated", "RadiologyReferralVerified"],
   E19: ["PatientConsentUpdated", "PatientConsentGranted", "PatientConsentRevoked", "CommunicationOptOutRecorded", "RadiologyReportShared", "DentalConsentSigned"],
   E21: ["CARE_PLAN_SUGGESTED", "CARE_PLAN_CONFIRMED", "CARE_PLAN_ENDED", "DentalTreatmentPlanAccepted", "DentalTreatmentItemCompleted"],

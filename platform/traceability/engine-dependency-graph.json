@@ -4,34 +4,34 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "b29e964c",
+    "sha": "18fd4043",
     "ref": "origin/main",
-    "localHead": "aa197ff5"
+    "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "3af9dc9b",
+    "sha": "995324c3",
     "ref": "origin/main",
-    "localHead": "d8a52363"
+    "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "cdfcdfc5",
+    "sha": "c7c17df6",
     "ref": "origin/main",
-    "localHead": "b25a7e66"
+    "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "197560b1",
+    "sha": "13823ed8",
     "ref": "origin/main",
-    "localHead": "197560b1"
+    "localHead": "13823ed8"
    },
    "kiorly-radiology": {
-    "sha": "a1ba3e63",
+    "sha": "a407f75b",
     "ref": "origin/main",
-    "localHead": "3985cd49"
+    "localHead": "a10c6169"
    },
    "kiorex-account": {
-    "sha": "37bf2696",
+    "sha": "ef397341",
     "ref": "origin/main",
-    "localHead": "37bf2696"
+    "localHead": "ef397341"
    },
    "kiorex-erx-core": {
     "sha": "5a36f7db",
@@ -49,19 +49,19 @@
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "42f6d6bd",
+    "sha": "a8e0b649",
     "ref": "origin/main",
-    "localHead": "3920036b"
+    "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "3e3b9fcc",
+    "sha": "c90fa2c8",
     "ref": "origin/main",
-    "localHead": "3e3b9fcc"
+    "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "c0e7e1e9",
+    "sha": "84efbaa5",
     "ref": "origin/main",
-    "localHead": "c0e7e1e9"
+    "localHead": "1fac9ad4"
    }
   },
   "labels": [
@@ -2519,6 +2519,11 @@
    },
    {
     "from": "@kiorex/dev-idp",
+    "to": "@kiorex/engines",
+    "repo": "kiorex-account"
+   },
+   {
+    "from": "@kiorex/dev-idp",
     "to": "@kiorex/otp-sender",
     "repo": "kiorex-account"
    },
@@ -2537,6 +2542,7 @@
   ],
   "repoToSharedPackage": [
    "kiorex-account->@kiorex/backchannel",
+   "kiorex-account->@kiorex/engines",
    "kiorex-account->@kiorex/otp-sender",
    "kiorex-platform->@kiorex/contracts",
    "kiorex-platform->@kiorex/engines",

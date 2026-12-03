@@ -4,34 +4,34 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "b29e964c",
+    "sha": "18fd4043",
     "ref": "origin/main",
-    "localHead": "aa197ff5"
+    "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "3af9dc9b",
+    "sha": "995324c3",
     "ref": "origin/main",
-    "localHead": "d8a52363"
+    "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "cdfcdfc5",
+    "sha": "c7c17df6",
     "ref": "origin/main",
-    "localHead": "b25a7e66"
+    "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "197560b1",
+    "sha": "13823ed8",
     "ref": "origin/main",
-    "localHead": "197560b1"
+    "localHead": "13823ed8"
    },
    "kiorly-radiology": {
-    "sha": "a1ba3e63",
+    "sha": "a407f75b",
     "ref": "origin/main",
-    "localHead": "3985cd49"
+    "localHead": "a10c6169"
    },
    "kiorex-account": {
-    "sha": "37bf2696",
+    "sha": "ef397341",
     "ref": "origin/main",
-    "localHead": "37bf2696"
+    "localHead": "ef397341"
    },
    "kiorex-erx-core": {
     "sha": "5a36f7db",
@@ -49,19 +49,19 @@
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "42f6d6bd",
+    "sha": "a8e0b649",
     "ref": "origin/main",
-    "localHead": "3920036b"
+    "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "3e3b9fcc",
+    "sha": "c90fa2c8",
     "ref": "origin/main",
-    "localHead": "3e3b9fcc"
+    "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "c0e7e1e9",
+    "sha": "84efbaa5",
     "ref": "origin/main",
-    "localHead": "c0e7e1e9"
+    "localHead": "1fac9ad4"
    }
   },
   "labels": [
@@ -113,6 +113,7 @@
     "revoked-consent negative test per flows F1, F3, F4, F5"
    ],
    "effort": "L (2-3 weeks incl. propagation tests)",
+   "progress": "Kiorex consumer CLOSED 3 Dec 2026 (kiorex-platform 5a9fb742): MARKETPLACE_SHARING stops relays and revokes wallet viewer tokens, RECORD_SHARE_<scope> purges the scope, RECORD_SHARE_RADIOLOGY_REFERRALS cancels live referrals, the Clinic own purposes are acknowledged only; test 4/4 (red 3 first). Lab, Radiology and Pharmacy consumers remain with their owners.",
    "evidence": "event-discrepancies registered-without-emission-site; flows F1 and F5 failure paths. 2 Dec 2026: Radiology and Dental CONSUMERS built and LOCAL_E2E_TESTED (kiorly-radiology a6ee3c9: announced referrals tombstoned, shares to others revoked, Dental patient-app link revoked; marketing/analytics ignored); the Clinic producer is still open | Clinic side LOCAL_E2E_TESTED 2 Dec 2026: PatientConsentGranted/Revoked on every consent state change in the same transaction (record-share, purpose and messaging consents; opaque ids, assertNoPii, schema-validated); revocation cancels queued governed shares (outbox CANCELLED) and the dispatcher re-checks the grant; staff revocation works with clinic.record_share_patient_app OFF (was 403). Tests g-p0-02-consent-events.integration (7, red then green), e2e close-clinic-g-p0. Consumers (Kiorex, Lab, Radiology, Pharmacy) acting on Revoked still open."
   },
   {
@@ -183,7 +184,7 @@
     "fitness check passes with no UNCLASSIFIED disposition"
    ],
    "effort": "M (1 week triage, then per-event)",
-   "progress": "Kiorex-owned: 7 INTERNAL events now emitted at their decision points (kiorex-platform 3e9fdfa5); remaining: ProductAcquisitionFact, PromotionReviewDecided, ProviderVerificationDecided travel as signed REST bodies (documented), LifecycleDecisionRecorded has no aggregation job (contract-only), session.revoked is the OIDC back-channel logout token event (kiorex-account packages/backchannel, tested), MedicationOrderShared Clinic-owned. Pharmacy: every Pharmacy-owned event (DispenseCompleted, OrderReady, OrderRejected, OrderOutForDelivery) is emitted with tests; nothing Pharmacy-owned without an emit site (3 Dec 2026).",
+   "progress": "Kiorex-owned: 7 INTERNAL events now emitted at their decision points (kiorex-platform 3e9fdfa5); remaining: ProductAcquisitionFact, PromotionReviewDecided, ProviderVerificationDecided travel as signed REST bodies (documented), LifecycleDecisionRecorded has no aggregation job (contract-only), session.revoked is the OIDC back-channel logout token event (kiorex-account packages/backchannel, tested), MedicationOrderShared Clinic-owned. Pharmacy: every Pharmacy-owned event (DispenseCompleted, OrderReady, OrderRejected, OrderOutForDelivery) is emitted with tests; nothing Pharmacy-owned without an emit site (3 Dec 2026). | Kiorex-owned remainder CLOSED 3 Dec 2026 (kiorex-platform baef7db3): PromotionReviewDecided, ProductAcquisitionFact and LifecycleDecisionRecorded emitted at their decision points through the INTERNAL contract emitter (red 3 first). session.revoked is the Passport back-channel token (kiorex-account, tested); MedicationOrderShared is Clinic-owned (documented-future).",
    "evidence": "event-discrepancies registered-without-emission-site | Clinic 2 Dec 2026: PatientConsentRevoked, PatientIdentityVerified (LIVE partner MATCH only) and PatientRecordLinked emitted with tests; MedicationOrderShared documented-future. | Radiology/Dental CLOSED 3 Dec 2026: no registered event owned by Radiology or Dental lacks an emission site; their registered-without-consumer events are local by design or wait for Kiorex consumers (not an emission gap)."
   },
   {
@@ -269,7 +270,7 @@
     "flow F1 as-built converges to intended"
    ],
    "effort": "L",
-   "progress": "Kiorex: merge and MARKETPLACE_SHARING consent behaviour, other 11 events not consumed (ADR-102, kiorex-platform bedc6a61). Adoption by Pharmacy, Lab, Radiology remains with their owners. Pharmacy adopted 3 Dec 2026 behind pharmacy.identity_events (launch-locked, OFF; kiorly-pharmacy f3cafff, contracts 1.38.0): PatientIdentityMerged on a pharmacist's merge (permission customer.merge, audited; no unmerge, the source is kept) and PatientIdentityConflictDetected (SHARED_PHONE_NEW_RECORD) for review. Turning it on needs PDPL counsel and a Kiorex consumer for Pharmacy identity events.",
+   "progress": "Kiorex: merge and MARKETPLACE_SHARING consent behaviour, other 11 events not consumed (ADR-102, kiorex-platform bedc6a61). Adoption by Pharmacy, Lab, Radiology remains with their owners. Pharmacy adopted 3 Dec 2026 behind pharmacy.identity_events (launch-locked, OFF; kiorly-pharmacy f3cafff, contracts 1.38.0): PatientIdentityMerged on a pharmacist's merge (permission customer.merge, audited; no unmerge, the source is kept) and PatientIdentityConflictDetected (SHARED_PHONE_NEW_RECORD) for review. Turning it on needs PDPL counsel and a Kiorex consumer for Pharmacy identity events. | Kiorex CLOSED 3 Dec 2026: per-event disposition for all 14 Clinic identity events in code with a routing test (kiorex-platform 21e2ff52); Lab merges consumed behind kiorex.lab_identity_events (off): survivor resolution, a lab result never crosses accounts (held, super-admin review EN/AR, ops alert, Lab told signed; contracts 1.42.0 efbf507; kiorex-platform 83aa5f8f; contracts 1.45.0 lab.supplier_order_link 306e2cd0).",
    "evidence": "flow F1 differences | Radiology/Dental CLOSED 3 Dec 2026 (920de31): Radiology consumes PatientIdentityMerged (re-points announced referrals to the survivor; a self-merge is dead-lettered) and PatientConsentGranted (audit only; never revives) behind radiology.inbound_inbox (OFF). Radiology performs no merges, so it emits none. Dental: NOT_APPLICABLE (holds no Clinic identity; links by Kiorex reference)."
   },
   {
@@ -347,6 +348,7 @@
     "xp-05 patient-view FINDING turns into a passing read-through"
    ],
    "effort": "M",
+   "progress": "CLOSED 3 Dec 2026: kiorex-platform d8a52363 (HTTP adapter behind KX_IMAGING_HTTP_ENABLED, off; ops facility links), af18fd8c (pseudonym keyed by the partner registration, as the Passport redeem: close-e2e defect), 2042f832 + af18fd8c (licence evidence: super admin with issuer, author cannot confirm; contracts 1.39.0 centre licence fields, cleared when absent; close-e2e G-XP-06); kiorex-account 37bf269 (service identity, gty); contracts 1.35.0/1.36.0/1.39.0; Radiology 8294d10, 4668884, a1ba3e6. xp-05 F5 unbridged 13/13 at platform 9dd6dc9c (workspace 5e2d135).",
    "evidence": "xp-run-results.json xp-05; kiorex-platform imaging.module.ts MockImagingAdapter",
    "decision": "Founder, 3 Dec 2026: 2a-A Radiology publishes a signed booking API for Kiorex; 2b-A Kiorex calls it with a Passport client-credentials service identity; 2c-A facility-to-partner mapping is set in the ops console. Implementation: close-rad-dental (Radiology API), close-platform (contract, Passport identity, Kiorex HTTP adapter behind a flag, default off). Acceptance unchanged: xp-05 without HARNESS_BRIDGED."
   },
