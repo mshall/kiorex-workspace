@@ -1,7 +1,7 @@
 {
  "synthetic": [
-  "payment.captured pay_mx80kmq578b2bbee32cd2768 7000 -> 200",
-  "payment.failed pay_mx80kndlc4c74477629a73a4 1013 -> 200"
+  "payment.captured pay_mx8105lf72ff462c93b4c3b8 7000 -> 200",
+  "payment.failed pay_mx8106g4e01fafd73274c9fd 1013 -> 200"
  ],
  "productEvents": [
   {

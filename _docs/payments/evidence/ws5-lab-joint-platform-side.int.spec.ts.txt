@@ -35,7 +35,7 @@ describe('joint run: Kiorly Lab against the Kiorly Pay product API', () => {
     d.routing.rules = [{ id: 'joint', match: {}, order: ['acct_synth_eg'] }] as never;
     (d as { productCallbacks?: unknown }).productCallbacks = [{ product: 'kiorly-lab', url: 'https://lab-joint.example.org/api/v1/integration/v1/kiorly-pay/events', secretRef: 'env:KX_JOINT_LAB_CB_SECRET' }];
     await activate(c, d);
-    const tok = await c.get(PayOrchestratorService).registerToken({ ownerKind: 'ORGANISATION', ownerRef: labOrg, providerAccountId: 'acct_synth_eg', providerTokenRef: 'syn_token_lab_joint', brand: 'VISA', last4: '4242', mitConsentRef: `consent:${labOrg}:joint` });
+    const tok = await c.get(PayOrchestratorService).registerToken({ ownerKind: 'ORGANISATION', ownerRef: labOrg, merchantId: 'm_kiorly_saas', providerAccountId: 'acct_synth_eg', providerTokenRef: 'syn_token_lab_joint', brand: 'VISA', last4: '4242', mitConsentRef: `consent:${labOrg}:joint` });
     writeFileSync(`${DIR}/token-id`, tok.id);
     writeFileSync(`${DIR}/platform-url`, `http://127.0.0.1:${(server.address() as AddressInfo).port}`);
     const handled = new Set<string>(); const log: string[] = [];
