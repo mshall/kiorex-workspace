@@ -216,7 +216,8 @@
       "pharmacy.identity_events [locked]",
       "pharmacy.insurer_claims",
       "pharmacy.kiorex_orders",
-      "pharmacy.module"
+      "pharmacy.module",
+      "pharmacy.supplier_order_link [locked]"
     ],
     "events": [
       "DispenseCompleted@1.0.0",
