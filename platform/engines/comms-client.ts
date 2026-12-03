@@ -1,4 +1,4 @@
-// E38/E39 single communication layer, product side (ADR-101; wire contract @kiorex/contracts 1.28.0, SUPPLIER_ORDER since 1.32.0 openapi/kiorex-communications.v1.openapi.json).
+// E38/E39 single communication layer, product side (ADR-101; wire contract @kiorex/contracts 1.28.0, SUPPLIER_ORDER since 1.32.0, WEB_PUSH since 1.40.0 openapi/kiorex-communications.v1.openapi.json).
 // Every product calls the Kiorex MessagingHub through THIS client instead of its own SMS / WhatsApp / e-mail / push sender:
 //   - signCommsRequest: the existing product-key HMAC (byte-identical to signControlPlaneRequest in @kiorex/contracts; no new crypto, the secret is never sent),
 //   - CommsClient: one signed call with a bounded in-request retry (full jitter) behind a circuit breaker, mapped to three outcomes (accepted | rejected | retry),
@@ -12,7 +12,7 @@ import { CircuitBreaker } from "./provider-breaker.ts";
 import { fullJitterDelay } from "./provider-retry.ts";
 import { ProviderCallError } from "./provider-types.ts";
 
-export const COMMS_CONTRACT_VERSION = "1.32.0";
+export const COMMS_CONTRACT_VERSION = "1.40.0";
 export const COMMS_PATHS = {
   requests: "/api/v1/comms/v1/requests",
   request: (id: string) => `/api/v1/comms/v1/requests/${encodeURIComponent(id)}`,
@@ -23,7 +23,7 @@ export const COMMS_PATHS = {
 /** Default product-side receiver paths (configurable per product key at the hub). */
 export const COMMS_RECEIVER_PATHS = { status: "/api/v1/webhooks/kiorex/communications", replies: "/api/v1/webhooks/kiorex/communications/replies", recipientLookup: "/api/v1/comms/recipients/:contactRef" } as const;
 
-export type CommsChannel = "WHATSAPP" | "SMS" | "EMAIL" | "PUSH";
+export type CommsChannel = "WHATSAPP" | "SMS" | "EMAIL" | "PUSH" | "WEB_PUSH";
 /** Purpose code (the closed catalogue is COMMS_PURPOSES in @kiorex/contracts; the hub refuses unknown codes). */
 export type CommsPurposeCode = string;
 /** Default expiry and the local-fallback rule per purpose; MUST equal the contracts catalogue (parity test in platform/test/comms-client.test.ts). */
@@ -43,7 +43,8 @@ export const PURPOSE_RUNTIME: Readonly<Record<string, { ttlSeconds: number; loca
 /** The request body (CommunicationRequest in the contract). Kept structural so products pass what the contract allows; the hub validates fully. */
 export interface CommsRequest {
   idempotencyKey: string; orgId: string; branchId?: string; market?: string; purpose: CommsPurposeCode; templateKey: string; templateVersion?: number; locale?: "ar" | "en";
-  recipient: { ref: string; kind: string; subjectRef?: string; phone?: string; email?: string; push?: Array<{ deviceRef: string; token: string; platform: string; app?: string }>; contactRef?: string; firstName?: string; preferredChannels?: CommsChannel[]; quietHours?: { start?: string; end?: string; timezone?: string } };
+  recipient: { ref: string; kind: string; subjectRef?: string; phone?: string; email?: string; push?: Array<{ deviceRef: string; token: string; platform: string; app?: string }>;
+    /** Browser Web Push (contracts 1.40.0). Endpoint and keys only ever travel in this signed request; events return subscriptionRef. */ webPush?: Array<{ subscriptionRef: string; endpoint: string; keys: { p256dh: string; auth: string } }>; contactRef?: string; firstName?: string; preferredChannels?: CommsChannel[]; quietHours?: { start?: string; end?: string; timezone?: string } };
   variables?: Record<string, string | number>; consent: { basis: string; consentRef?: string; capturedAt?: string }; channels?: CommsChannel[];
   notBefore?: string; expiresAt?: string; dedupe?: { key: string; windowSeconds?: number }; deepLink?: { kind: string; ref?: string };
   correlationId?: string; causationId?: string; dryRun?: boolean;
@@ -191,7 +192,7 @@ export function localProblem(r: CommsRequest): string | null {
   if (!r.orgId || !r.templateKey || !r.recipient?.ref || !r.consent?.basis) return "VALIDATION_FAILED";
   if (!(r.purpose in PURPOSE_RUNTIME)) return "VALIDATION_FAILED";
   if ("body" in (r as unknown as Record<string, unknown>) || "text" in (r as unknown as Record<string, unknown>)) return "VALIDATION_FAILED"; // products never send rendered text
-  const rc = r.recipient; if (!rc.phone && !rc.email && !rc.push?.length && !rc.contactRef && !rc.subjectRef) return "RECIPIENT_UNREACHABLE";
+  const rc = r.recipient; if (!rc.phone && !rc.email && !rc.push?.length && !rc.webPush?.length && !rc.contactRef && !rc.subjectRef) return "RECIPIENT_UNREACHABLE";
   return null;
 }
 
