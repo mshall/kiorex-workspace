@@ -1,6 +1,6 @@
 # Egypt tax documents: what official sources say about healthcare (WS3 research note, 3 Dec 2026)
 
-Status: research for the founder and a licensed Egyptian tax adviser. **Not legal or tax advice, and not a build plan.** Founder decision ADR-011 / FD-02 (no product integrates with or reports to any tax authority) stands. Its review is with the founder (asked 3 Dec 2026, see `PAY_PROGRAMME_TRACKER.md` WS3). This note records only what official sources say, so the decision can be made on facts.
+Status: reference research. **Not legal or tax advice, and not a build plan.** On 3 Dec 2026 the founder reaffirmed ADR-011 / FD-02: starting with Egypt, every healthcare provider is responsible for its own tax, and no product integrates with the Egyptian tax authority (or ZATCA, UAE FTA). This note records only what official sources say; the provider questions in section 5 are for each provider and its own adviser. Question 8 (Kiorex's own B2B invoices) is the one that concerns Kiorex.
 
 Method: only official sources (eta.gov.eg, sdk.invoicing.eta.gov.eg, sdk.preprod.invoicing.eta.gov.eg, the ETA's official translation of VAT Law 67/2016). Each point has a label: **OFFICIAL-CONFIRMED** (read on an official page), **OFFICIAL-UNCLEAR** (the official source is ambiguous or could not be read in full), **NOT-FOUND** (no official source found). Search-engine snippets and consultancy pages were not relied on. Pages were read on 3 Dec 2026 and the publication dates shown are the ones printed on the pages.
 

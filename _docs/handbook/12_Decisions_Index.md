@@ -11,6 +11,7 @@
 | 26 to 27 Nov 2026 | Commission: two-way visibility, bank-only payouts, cash visits netted; counsel gate stays. Cash-type tenders recorded as `CASH_TRANSFER`. |
 | 29 to 30 Nov 2026 | eRx fail-safe defaults; eRx validity configurable (default 14 days); `erx-core` in its own repo; AWS test, Huawei Egypt production. |
 | 30 Nov 2026 | Push finished work in non-Clinic repos without asking; Clinic `main` only with `[skip ci]`. |
+| 3 Dec 2026 | ADR-011 reaffirmed for Kiorly Pay: starting with Egypt, every healthcare provider handles its own tax; no integration with the Egyptian tax authority (or ZATCA, UAE FTA). Pay gaps G6 and G20 are UNSUPPORTED; guards stay. Allowed: VAT lines, tax registration numbers on documents, AR and EN financial documents, accountant exports. |
 
 ## ADR table
 

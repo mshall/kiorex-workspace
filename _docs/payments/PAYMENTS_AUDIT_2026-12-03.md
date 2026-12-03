@@ -1,5 +1,8 @@
 # Kiorly Pay and platform payments audit, 3 December 2026
 
+> **Correction, 3 Dec 2026 (WS3):** this audit missed founder decision ADR-011 / FD-02 (no tax-authority integration in any product, reaffirmed 19 Nov 2026 and again by the founder on 3 Dec 2026), which build-failing `no-tax-authority` guard tests enforce in Clinic, Platform, Pharmacy, Lab and `platform/test/fitness.test.ts`. G6, G20, J18, PAY-B07 and PAY-B18 below are therefore **not gaps**: they are UNSUPPORTED by founder decision. Where this audit recommends an e-invoice port, an ETA adapter, ETA registration and signer, or a ZATCA or FTA adapter, read it as excluded. What remains in scope is configurable VAT lines, tax registration numbers on documents, Arabic and English financial documents (G22) and accountant exports; see `PAY_PROGRAMME_TRACKER.md` WS3.
+
+
 Role: Principal Payments Architect and Fintech Engineering Lead (Kiorex and Kiorly).
 Scope: every repository in the workspace at its `origin/main` tip on 3 Dec 2026 (Clinic `kiorex`/`main` b29e964c and later, kiorex-platform 6ac88516, kiorly-pharmacy ffa4bac, kiorly-lab 15d5d1a, kiorly-radiology a407f75, kiorex-pay-contract 243b3d1 (0.2.0), kiorex-contracts c90fa2c, kiorex-engines ac7b3fe, kiorly staff app a8e0b64, kiorex-account ef39734, infra).
 Method: read-only. Every claim cites a path. Labels: BUILT (code exists), LOCAL_TESTED (tests run on a private database or with fixtures), FIXTURE_TESTED (vendor wire format tested against documentation-derived fixtures, never against the vendor), NOT_BUILT, NEEDS_HUMAN (decision, account or counsel). **No payment vendor has ever been called from any environment.** Nothing here is legal advice.
@@ -60,7 +63,7 @@ Method: read-only. Every claim cites a path. Labels: BUILT (code exists), LOCAL_
 | | Subscriptions: trial, renewal, proration, dunning (idempotent), seat billing, access guard | `apps/api/src/subscriptions/*` (E33, score 80) | BUILT, LOCAL_TESTED |
 | | Patient billing and invoices (E29), front-desk collections, pay links, matching, deposit routing through pay-contract | `apps/api/src/billing/*`, `invoices/*`, `billing/pay/*`, `appointments/deposit-routing.ts` | BUILT |
 | | Credits and wallet, usage bundles | `apps/api/src/credits/*` | BUILT |
-| | Egypt ETA e-receipts | only the feature flag `eta_receipts` (migration `20261116200000_tenant_feature_flags`) and a text reference | **NOT_BUILT** |
+| | Egypt ETA e-receipts | only the feature flag `eta_receipts` (migration `20261116200000_tenant_feature_flags`) and a text reference | **UNSUPPORTED (ADR-011)** (corrected 3 Dec; originally NOT_BUILT) |
 | | Gate D money checks (desk payment idempotency, nine ledger rules) | workspace `e2e/test/xp/xp-98-gate-d-clinic.xp.ts` | LOCAL_TESTED |
 | **Pharmacy** | POS (cash, shifts, held carts, sales, receipts, promotions), customer credit and pay-by-link, payer claims, supplier order links | `apps/api/src/modules/pos/*`, `providers/payment-provider.ts`, `providers/host/payer-claims.service.ts` | BUILT |
 | | Vendor wire code is the shared package | `providers/vendors/paymob.ts`, `fawry.ts` re-export `@kiorex/pay-contract/psp-vendors` | BUILT |
@@ -127,7 +130,7 @@ Version drift: platform and Clinic vendor `kiorex-pay-contract-0.1.0.tgz`, Pharm
 | J15 | Corporate sponsor and rewards tenders | Kiorex Pay | BUILT; posting decision NEEDS_HUMAN |
 | J16 | Chargeback received and resolved | Kiorex Pay | BUILT for card gateway events and settlement lines |
 | J17 | Settlement file import and daily reconciliation | Kiorex Pay, Lab | BUILT |
-| J18 | Tax receipt or e-invoice to the tax authority | all | **NOT_BUILT** |
+| J18 | Tax receipt or e-invoice to the tax authority | all | **UNSUPPORTED (ADR-011)** (corrected 3 Dec; originally NOT_BUILT) |
 | J19 | Insurance payer claim | Pharmacy | BUILT (provider host, fixture) |
 
 ## 6. Gap analysis
@@ -141,7 +144,7 @@ Priority: P0 blocks sandbox integration or Egypt go-live by configuration; P1 ne
 | G3 | No payout or disbursement rail; `Payout` is a record | Bank payout is a manual step today; no payout file, no bank API port, no payout confirmation webhook | P0 |
 | G4 | No saved-method (token) charge in real mode: commissions (LG-COM-4) and subscriptions (LG-SUB-5) | Recurring SaaS revenue and commission auto-collection cannot go live by configuration | P0 |
 | G5 | Radiology and Dental have no online payment path | J6 and J7 missing; imaging bookings through Kiorex cannot be prepaid | P0 |
-| G6 | Egypt ETA e-receipt (B2C) and e-invoice (B2B) not built | Mandatory tax reporting for Egyptian businesses; flag exists without code | P0 (Egypt) |
+| G6 | ~~Egypt ETA e-receipt (B2C) and e-invoice (B2B) not built~~ **Not a gap: UNSUPPORTED by founder decision ADR-011** (corrected 3 Dec 2026; the audit originally missed ADR-011) | Healthcare providers handle their own tax | n/a |
 | G7 | `pay-contract` version drift (0.1.0 vs 0.2.0), Radiology not using it | Shared fixes don't reach every product | P0 |
 | G8 | Paymob and Fawry dispute notices unknown | Chargebacks arrive only through settlement files or ops entry | P1 |
 | G9 | Capture at booking confirmation not wired (manual capture exists) | Authorise-then-capture flows need ops action | P1 |
@@ -155,7 +158,7 @@ Priority: P0 blocks sandbox integration or Egypt go-live by configuration; P1 ne
 | G17 | PCI DSS SAQ-A evidence pack absent | Acquirers ask for it at onboarding | P1 |
 | G18 | No Saudi rails: mada, Apple Pay, a Saudi acquirer (for example HyperPay, Checkout.com, Moyasar, PayTabs or Tap), SADAD | Saudi launch | P2 |
 | G19 | No UAE rails: a UAE acquirer (for example Network International, Checkout.com, Telr or Tap), Apple Pay | UAE launch | P2 |
-| G20 | No ZATCA Fatoora (KSA) or UAE FTA e-invoicing | Mandatory in those markets | P2 |
+| G20 | ~~No ZATCA Fatoora (KSA) or UAE FTA e-invoicing~~ **Not a gap: UNSUPPORTED by founder decision ADR-011** (corrected 3 Dec 2026) | Providers handle their own tax in every market | n/a |
 | G21 | No BNPL (valU in Egypt; Tabby, Tamara in the Gulf) | Common for higher-value dental and imaging | P2 |
 | G22 | Arabic PDF missing on the Kiorex side | Statements and receipts in Arabic | P2 |
 | G23 | Marketplace split settlement (sub-merchant or PSP-managed split) not modelled | May be required by counsel instead of Kiorex collecting and paying out | Depends on counsel (LG-INT-PAY-19) |
@@ -259,13 +262,13 @@ The objective is to finish every sandbox integration before company registration
 2. Paymob saved-card tokens for subscriptions and commissions; Fawry and InstaPay as non-recurring rails.
 3. Apple Pay and Google Pay through Paymob (configuration of integration ids, no new adapter).
 4. Payout port with two adapters: a bank-agnostic payout file (CSV the bank uploads) and a generic bank API adapter; confirmation by bank statement through the existing IPN and matching.
-5. Egypt ETA e-receipt and e-invoice adapter against the ETA pre-production environment, using the tax document service, signing through a pluggable signer (HSM or token supplied later).
+5. ~~Egypt ETA e-receipt and e-invoice adapter~~ Excluded by ADR-011 (corrected 3 Dec 2026).
 6. InstaPay or Meeza QR through the acquirer's QR API where offered.
 7. Huawei Cloud CSMS and KMS secret binding beside AWS, chosen by environment.
 8. SAQ-A evidence pack and payment runbooks per vendor.
 
 **Phase C: Egypt go-live by configuration (after registration)**
-Founder and finance: merchant accounts, keys into secret references, fee values, refund windows, settlement layouts, payout bank, ETA registration and signer. Counsel and CBE: funds flow and licensing. Then `INTEGRATION_MODES` real approval per PSP, Gate D closure with the real sandbox run, market flag on.
+Founder and finance: merchant accounts, keys into secret references, fee values, refund windows, settlement layouts, payout bank (ETA registration and signer removed: ADR-011). Counsel and CBE: funds flow and licensing. Then `INTEGRATION_MODES` real approval per PSP, Gate D closure with the real sandbox run, market flag on.
 
 **Phase D: Saudi Arabia**
 Choose one acquirer with mada, Apple Pay and SADAD; add its adapter to pay-contract; ZATCA Fatoora phase 2 adapter on the e-invoice port; SAMA-compliant funds flow by counsel; data residency for payment records.
@@ -283,7 +286,7 @@ One UAE acquirer, Apple Pay, FTA e-invoicing when mandated, CBUAE review. Every 
 | PAY-B04 | Radiology and Dental on Kiorex Pay (intent, link, refund, release, ledger mirror) | A | P0 | M | B03 |
 | PAY-B05 | Payout port: payout file and bank API adapters, confirmation by matching | A, B | P0 | M | B01 |
 | PAY-B06 | Sandbox contract-test suite in CI, live sandbox when secrets resolve | B | P0 | M | B01 |
-| PAY-B07 | Egypt ETA e-receipt and e-invoice adapter against pre-production | B | P0 | L | tax document service |
+| PAY-B07 | ~~Egypt ETA e-receipt and e-invoice adapter against pre-production~~ Excluded by ADR-011 (corrected 3 Dec 2026) | - | - | - | - |
 | PAY-B08 | Huawei Cloud secret and KMS binding | B | P0 | S | infra |
 | PAY-B09 | Platform ledger append-only at the database | A | P1 | S | none |
 | PAY-B10 | Capture at booking confirmation; deposit checkout on unified routing | A | P1 | S | none |
@@ -294,7 +297,7 @@ One UAE acquirer, Apple Pay, FTA e-invoicing when mandated, CBUAE review. Every 
 | PAY-B15 | SAQ-A evidence pack and per-vendor runbooks | B | P1 | S | none |
 | PAY-B16 | Arabic PDFs on the Kiorex side | B | P2 | S | none |
 | PAY-B17 | Saudi acquirer, mada, Apple Pay, SADAD adapters | D | P2 | L | market decision |
-| PAY-B18 | ZATCA Fatoora adapter on the e-invoice port | D | P2 | L | B07 |
+| PAY-B18 | ~~ZATCA Fatoora adapter on the e-invoice port~~ Excluded by ADR-011 (corrected 3 Dec 2026) | - | - | - | - |
 | PAY-B19 | UAE acquirer and FTA e-invoicing | E | P2 | L | market decision |
 | PAY-B20 | BNPL adapters (valU, Tabby, Tamara) | D, E | P2 | M | commercial |
 | PAY-B21 | Marketplace split settlement model, if counsel requires it | C | depends | L | LG-INT-PAY-19 |
