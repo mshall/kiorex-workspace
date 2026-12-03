@@ -19,7 +19,7 @@ Also in place (WS2, checked by WS4 in the code): real mode is refused for every 
 
 Residual notes (not couplings):
 - Closed by WS2 in kiorex-platform `0a074a4c`: an environment is production-class when `SECRET_ENVIRONMENT` is `pilot` or `prod`, or when it is unset and `NODE_ENV=production`, so a production deploy with no store bound refuses real mode. Test deployments set `SECRET_ENVIRONMENT=test` to use the `env:` route; the deployment templates should still set it explicitly.
-- `channel-config` keeps its own resolver class for the comms API, so it duplicates the engine resolver (ADR-100 D1). This is a follow-up for the comms owners.
+- Closed 4 Dec 2026 by WS4 in kiorex-platform `9a8582c7`: `channel-config` (comms, providers, web-push) now resolves through the same engine `secretStore`, with its public API and strict grammar unchanged, so there is one resolver (ADR-100 D1). Huawei CSMS needs an explicit `HUAWEI_CSMS_ENDPOINT`. Rerun at `9a8582c7`: J1-J6 PASS.
 
 ## First run, 3 Dec 2026: PARTIAL (FIXTURE_TESTED)
 

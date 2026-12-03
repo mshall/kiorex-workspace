@@ -108,7 +108,7 @@ Huawei facts used (official API reference, read 3 Dec 2026): ShowSecretVersion `
 - **Expire:** where the store reports an expiry (CSMS `expire_time`, or a recorded vendor key expiry), the resolver warns 7 days ahead (alert at 14 days) and refuses the value after expiry.
 - **Revoke:** disable the key at the provider first, then put a new value and invalidate. The incident runbook covers suspected compromise.
 
-Integration status: adopted by WS2 on 3 Dec 2026 (kiorex-platform `47203bba`, `9facb911`): `pay/pay-secrets.ts` resolves every PSP secret through `secretStore`. A reference must name its store (`secret:` or `env:`); bare paths and cloud-pinned references are refused. Pilot and production refuse real mode when no store is bound. Scenario J passes (`PAY_SCENARIO_J_EVIDENCE.md`).
+Integration status: adopted by WS2 on 3 Dec 2026 (kiorex-platform `47203bba`, `9facb911`): `pay/pay-secrets.ts` resolves every PSP secret through `secretStore`. A reference must name its store (`secret:` or `env:`); bare paths and cloud-pinned references are refused. Pilot and production refuse real mode when no store is bound. Scenario J passes (`PAY_SCENARIO_J_EVIDENCE.md`). Comms and provider channel configuration use the same resolver since 4 Dec 2026 (kiorex-platform `9a8582c7`).
 
 ## 7. Webhook authentication and replay
 
