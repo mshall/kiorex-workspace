@@ -162,3 +162,4 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 ### WS5
 ### WS6
 ### WS7
+- 3 Dec, part 1 (WS3 session took WS7): `README.md` index and seven documents written from the code and the WS1, WS2, WS4 documents, with Mermaid diagrams: `PAY_ARCHITECTURE.md`, `PAY_CAPABILITY_MATRICES.md`, `PAY_STATE_MACHINES_AND_FLOWS.md`, `PAY_ONBOARDING_GUIDES.md`, `PAY_FINANCIAL_INTEGRITY.md`, `PAY_MIGRATION_STRATEGY.md`. Pending: sandbox setup and production activation (32, 33), external dependency register (34), detailed G1-G23 traceability (35), founder checklist from official provider sources (43; research not finished, stopped at the usage limit), final status and maturity score (36, 45). Not yet reviewed against the WS5 and WS6 landings.
