@@ -11,8 +11,8 @@ t() { # name expected_exit registry [env] [extra --tag args...]
 t "display name without dot or slash is refused" 65 "kx-test"
 t "full registry URL passes" 0 "123456789012.dkr.ecr.eu-central-1.amazonaws.com/kx-test"
 t "local registry with slash passes" 0 "registry.local/kx"
-t "radiology api and web tags together pass" 0 "registry.local/kx" test --tag radiology-api=t --tag radiology-web=t
+t "radiology tags without a registry service are refused (no URL file)" 65 "registry.local/kx" test --tag radiology-api=t --tag radiology-web=t
 t "radiology api tag without its web tag is refused" 65 "registry.local/kx" test --tag radiology-api=t
-t "dental pair on test passes" 0 "registry.local/kx" test --tag dental-api=t --tag dental-web=t
+t "dental tags without a registry service are refused (no URL file)" 65 "registry.local/kx" test --tag dental-api=t --tag dental-web=t
 t "dental outside test is refused (no production mode)" 65 "registry.local/kx" pilot --tag dental-api=t --tag dental-web=t
 exit $fails

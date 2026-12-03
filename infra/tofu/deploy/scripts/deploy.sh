@@ -98,10 +98,15 @@ done
 
 # 2. URLs come from the registry, never typed: one env file per product (deployment unit)
 node "$ws/_docs/registry/validate-registry.mjs" --emit env --env "$env_id" | while IFS=$'\t' read -r svc kv; do
-  case "$svc" in kiorex.api|kiorex.webhooks) f=platform;; kiorex.passport) f=passport;; kiorly.pharmacies) f=pharmacy;; kiorly.labs) f=lab;; *) continue;; esac
+  case "$svc" in kiorex.api|kiorex.webhooks) f=platform;; kiorex.passport) f=passport;; kiorly.pharmacies) f=pharmacy;; kiorly.labs) f=lab;; kiorly.radiology) f=radiology;; kiorly.dental) f=dental;; *) continue;; esac
   echo "$kv" >> "$rel/urls/$f.env"
 done
 touch "$rel/urls/"{platform,passport,pharmacy,lab}.env
+# Radiology / Dental (dormant, G-P1-08): their URL file is required only when the release carries their tags (the registry must then emit their service).
+for pair in "RADIOLOGY:radiology" "DENTAL:dental"; do
+  grep -q "^${pair%%:*}_API_TAG=." "$rel/release.env" || continue
+  [ -s "$rel/urls/${pair#*:}.env" ] || { echo "urls/${pair#*:}.env is empty: add kiorly.${pair#*:} to the URL registry for $env_id before releasing it" >&2; exit 65; }
+done
 # an empty url file means the registry emitted nothing for that product (typo in the environment, missing services): the containers would start without their host names
 for f in platform passport pharmacy lab; do [ -s "$rel/urls/$f.env" ] || { echo "urls/$f.env is empty: the URL registry emitted no values for $f in env $env_id; refusing to release" >&2; exit 65; }; done
 
