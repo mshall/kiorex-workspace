@@ -1,0 +1,21 @@
+200 https://api.test.kiorex.com/api/v1/health/live
+200 https://api.test.kiorex.com/api/v1/health/ready
+200 https://pharmacies.test.kiorly.com/api/v1/health/live
+200 https://pharmacies.test.kiorly.com/api/v1/health/ready
+200 https://labs.test.kiorly.com/api/v1/health/live
+200 https://labs.test.kiorly.com/api/v1/health/ready
+200 https://passport.test.kiorex.com/.well-known/openid-configuration
+200 https://test.kiorex.com/
+200 https://test.kiorex.com/login
+200 https://admin.test.kiorex.com/
+200 https://admin.test.kiorex.com/login
+200 https://admin.test.kiorly.com/
+200 https://admin.test.kiorly.com/login
+200 https://pharmacies.test.kiorly.com/
+200 https://pharmacies.test.kiorly.com/login
+200 https://labs.test.kiorly.com/
+200 https://labs.test.kiorly.com/login
+200 https://test.kiorly.com/ar/
+200 https://test.kiorly.com/en/
+versions: {"status":"ready"}
+SMOKE_FAILS=0

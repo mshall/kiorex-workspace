@@ -1,0 +1,7 @@
+concurrency=10 duration_s=180 requests=55218 rate=306.7/s status_codes={"200":55218}
+| Group | Requests | P50 ms | P95 ms | P99 ms | Max ms | Errors |
+|---|---|---|---|---|---|---|
+| api health (origin: platform, pharmacy, lab) | 20079 | 27 | 52 | 95 | 425 | 0.00% |
+| passport discovery (origin) | 5017 | 25 | 45 | 92 | 423 | 0.00% |
+| public pages (CDN) | 30122 | 22 | 95 | 136 | 525 | 0.00% |
+| all | 55218 | 25 | 85 | 130 | 525 | 0.00% |

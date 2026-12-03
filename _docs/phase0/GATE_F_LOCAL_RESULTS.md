@@ -56,3 +56,5 @@ Still **not passed**. Now measured locally: DB tier at three sizes, rollback, AP
 | `deploy.sh test --rollback` | reported "deploy applied", host stayed on the new tags | **Rollback unproven**; cause not found; investigate before relying on it |
 | New routes after release | 401 without a login (registered and protected) | Not exercised with a signed-in user |
 | Load, failover, availability | not run on kx-test | Still open |
+
+**Update 3 Dec 2026:** the kx-test restore, rollback and light load drills were rerun with timings in [GATE_F_KXTEST_EVIDENCE.md](GATE_F_KXTEST_EVIDENCE.md). The "rollback unproven" row above had a cause: `deploy.sh` promoted the release with `aws s3 sync`, which copied nothing. That is now fixed and verified (rollback 67 s, roll forward 68 s). Gate F is still not marked passed.

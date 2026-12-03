@@ -1,0 +1,46 @@
+13:07:19
+ 13:07:19 up 6 days, 10:49,  0 user,  load average: 1.29, 1.24, 0.66
+Mem:            3824        1548         121         145        2492        2275
+kx-test-caddy-1 cpu=10.19% mem=19.83MiB / 128MiB
+kx-test-platform-jobs cpu=0.44% mem=192.9MiB / 512MiB
+kx-test-platform-api-1 cpu=18.39% mem=172.5MiB / 640MiB
+kx-test-pharmacy-api-1 cpu=5.75% mem=147.5MiB / 384MiB
+kx-test-lab-api-1 cpu=24.55% mem=171.5MiB / 384MiB
+kx-test-passport-1 cpu=3.83% mem=84.87MiB / 384MiB
+kx-test-postgres-1 cpu=5.82% mem=197.6MiB / 640MiB
+
+13:07:23
+ 13:07:23 up 6 days, 10:49,  0 user,  load average: 1.67, 1.32, 0.69
+Mem:            3824        1585          84         145        2493        2238
+kx-test-caddy-1 cpu=9.80% mem=20.88MiB / 128MiB
+kx-test-platform-jobs cpu=0.34% mem=193.2MiB / 512MiB
+kx-test-platform-api-1 cpu=10.39% mem=165.9MiB / 640MiB
+kx-test-pharmacy-api-1 cpu=6.51% mem=146MiB / 384MiB
+kx-test-lab-api-1 cpu=6.71% mem=171.5MiB / 384MiB
+kx-test-passport-1 cpu=3.11% mem=86.4MiB / 384MiB
+kx-test-postgres-1 cpu=3.12% mem=202.1MiB / 640MiB
+
+13:07:28
+ 13:07:28 up 6 days, 10:49,  0 user,  load average: 1.53, 1.30, 0.68
+Mem:            3824        1579          90         145        2493        2244
+kx-test-caddy-1 cpu=7.71% mem=21.34MiB / 128MiB
+kx-test-platform-jobs cpu=0.00% mem=193.4MiB / 512MiB
+kx-test-platform-api-1 cpu=13.70% mem=169.3MiB / 640MiB
+kx-test-pharmacy-api-1 cpu=7.20% mem=146.2MiB / 384MiB
+kx-test-lab-api-1 cpu=7.07% mem=173MiB / 384MiB
+kx-test-passport-1 cpu=3.87% mem=90.09MiB / 384MiB
+kx-test-postgres-1 cpu=2.00% mem=217.9MiB / 640MiB
+
+13:08:33
+ 13:08:33 up 6 days, 10:50,  0 user,  load average: 0.79, 1.13, 0.67
+Mem:            3824        1586         103         145        2473        2237
+kx-test-caddy-1 cpu=12.49% mem=22.57MiB / 128MiB
+kx-test-platform-jobs cpu=0.01% mem=187.5MiB / 512MiB
+kx-test-platform-api-1 cpu=13.36% mem=175.6MiB / 640MiB
+kx-test-pharmacy-api-1 cpu=4.40% mem=150.9MiB / 384MiB
+kx-test-lab-api-1 cpu=4.72% mem=178MiB / 384MiB
+kx-test-passport-1 cpu=2.53% mem=94.59MiB / 384MiB
+kx-test-postgres-1 cpu=5.22% mem=227.7MiB / 640MiB
+34
+
+[status=Success]

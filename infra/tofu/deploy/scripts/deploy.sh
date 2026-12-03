@@ -19,12 +19,17 @@ fi
 : "${DEPLOY_BUCKET:?set DEPLOY_BUCKET (tofu output deploy)}"
 
 cp_obj() { if [ "$provider" = aws ]; then aws s3 cp "$1" "$2" --only-show-errors --sse AES256; else obsutil cp "$1" "$2" -f >/dev/null; fi; }
-sync_up() { if [ "$provider" = aws ]; then aws s3 sync "$1" "$2" --only-show-errors --delete --sse AES256; else obsutil sync "$1" "$2" -f >/dev/null; fi; }
+# Upload a release tree so the destination ends up EXACTLY equal to the source. Not `aws s3 sync` alone: sync skips a file when the size is
+# equal and the local copy is not newer, and release files have the same byte length from one release to the next (fixed-width tags and
+# release id). A rollback promotes a downloaded copy that is older than releases/current, so sync copied nothing and the host re-applied the
+# release it was already on (found by the Gate F rollback drill on kx-test, 3 Dec 2026). cp overwrites every file; sync --delete then only
+# removes keys that are not in the source.
+sync_up() { if [ "$provider" = aws ]; then aws s3 cp "$1" "$2" --recursive --only-show-errors --sse AES256 && aws s3 sync "$1" "$2" --only-show-errors --delete --sse AES256; else obsutil sync "$1" "$2" -f >/dev/null; fi; }
 sync_dn() { if [ "$provider" = aws ]; then aws s3 sync "$1" "$2" --only-show-errors --delete; else obsutil sync "$1" "$2" -f >/dev/null; fi; }
 scheme() { if [ "$provider" = aws ]; then echo "s3://$DEPLOY_BUCKET"; else echo "obs://$DEPLOY_BUCKET"; fi; }
 
 trigger() {
-  local mode="$1"
+  local mode="$1" want="${2:-}"
   if [ "$provider" = aws ]; then
     : "${SSM_DOCUMENT:?set SSM_DOCUMENT}"
     cid="$(aws ssm send-command --document-name "$SSM_DOCUMENT" --parameters "mode=$mode" --targets "Key=tag:KxEnv,Values=$env_id" --comment "kx deploy $env_id" --query Command.CommandId --output text)"
@@ -32,7 +37,13 @@ trigger() {
     for _ in $(seq 1 90); do
       sleep 10
       st="$(aws ssm list-command-invocations --command-id "$cid" --query 'CommandInvocations[0].Status' --output text)"
-      case "$st" in Success) echo "deploy applied"; return 0;; Failed|Cancelled|TimedOut) aws ssm list-command-invocations --command-id "$cid" --details --query 'CommandInvocations[0].CommandPlugins[0].Output' --output text | tail -40; return 1;; esac
+      case "$st" in Success)
+        # the host writes the id it applied to state/<env>/applied; "Success" alone does not prove the intended release is running
+        if [ -n "$want" ]; then
+          got="$(aws s3 cp "$(scheme)/state/$env_id/applied" - 2>/dev/null || echo unknown)"
+          [ "$got" = "$want" ] || { echo "host reports release $got applied, expected $want" >&2; return 1; }
+        fi
+        echo "deploy applied${want:+ ($want)}"; return 0;; Failed|Cancelled|TimedOut) aws ssm list-command-invocations --command-id "$cid" --details --query 'CommandInvocations[0].CommandPlugins[0].Output' --output text | tail -40; return 1;; esac
     done; echo "timed out waiting for the host" >&2; return 1
   else
     echo "pull-based deploy: the host applies the new release id within about 60 seconds (kx-deploy-poll.timer)."
@@ -45,7 +56,7 @@ if [ "$rollback" = 1 ]; then
   sync_dn "$(scheme)/releases/previous/" "$rb/prev"; [ -f "$rb/prev/RELEASE_ID" ] || { echo "no previous release to roll back to" >&2; exit 66; }
   # promote in object storage first, so a pull-mode host (which follows releases/current) does not flip back to the bad release
   sync_up "$rb/prev/" "$(scheme)/releases/current/"
-  trigger apply; exit $?
+  trigger apply "$(cat "$rb/prev/RELEASE_ID")"; exit $?
 fi
 
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT; rel="$work/release"; mkdir -p "$rel/urls"
@@ -100,4 +111,4 @@ echo "release $rid"; sed 's/^/  /' "$rel/release.env"
 [ "$dry" = 1 ] && { echo "dry run: nothing uploaded"; exit 0; }
 if [ -d "$work/prev" ] && [ -f "$work/prev/RELEASE_ID" ]; then sync_up "$work/prev/" "$(scheme)/releases/previous/"; fi
 sync_up "$rel/" "$(scheme)/releases/current/"
-trigger apply
+trigger apply "$rid"

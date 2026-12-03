@@ -1,0 +1,39 @@
+=== platform
+NOTICE:  database "drill_platform" does not exist, skipping
+dump_time=2026-12-03T01:30:22+00:00 size=762967 download_s=0.2 load_s=6.6 load_rc=0 errors=0
+applied_in_dump=81 applied_live=91 pending_vs_live=10 status_before: Following migrations have not yet been applied:
+migrate_rc=0 migrate_s=2.6 status_after: Database schema is up to date!
+schema_live=806b791b1ade schema_drill=806b791b1ade
+tables_live=235 tables_drill=235 rows_live=30431 rows_drill=28274 tables_with_diff=9
+diff_tables: AnalyticsEvent(live 110, dump 109) AuditLog(live 779, dump 771) AuthSession(live 152, dump 149) GrowthConfigReader(live 230, dump 225) GrowthJobRun(live 27920, dump 25809) ReconciliationRun(live 18, dump 16) RewardReconcileRun(live 6, dump 5) SeoIndexationSnapshot(live 28, dump 24) SeoQualityReport(live 201, dump 179) 
+rto_total_s=15.9 data_age_at_restore=41457s
+=== passport
+NOTICE:  database "drill_passport" does not exist, skipping
+dump_time=2026-12-03T01:30:24+00:00 size=265177 download_s=0.1 load_s=1.0 load_rc=0 errors=0
+pending_before=n/a (idempotent migrate.ts, no ledger) migrate_rc=0 migrate_s=0.6
+schema_live=bf4e48dc7104 schema_drill=bf4e48dc7104
+tables_live=31 tables_drill=31 rows_live=3903 rows_drill=3846 tables_with_diff=7
+diff_tables: audit_events(live 1183, dump 1166) delivery_status(live 367, dump 361) dev_inbox(live 322, dump 316) oidc_payloads(live 849, dump 839) otp_challenges(live 367, dump 361) otp_send_log(live 367, dump 361) session_meta(live 280, dump 274) 
+rto_total_s=2.4 data_age_at_restore=41457s
+=== pharmacy
+NOTICE:  database "drill_pharmacy" does not exist, skipping
+dump_time=2026-12-03T01:30:25+00:00 size=247856 download_s=0.1 load_s=3.5 load_rc=0 errors=0
+applied_in_dump=47 applied_live=52 pending_vs_live=5 status_before: Following migrations have not yet been applied:
+migrate_rc=0 migrate_s=3.5 status_after: Database schema is up to date!
+schema_live=63945004b030 schema_drill=63945004b030
+tables_live=118 tables_drill=118 rows_live=5814 rows_drill=5809 tables_with_diff=4
+diff_tables: AuditLog(live 782, dump 780) PassportRevocation(live 42, dump 41) PassportSession(live 82, dump 81) RateLimitBucket(live 154, dump 153) 
+rto_total_s=14.7 data_age_at_restore=41471s
+=== lab
+NOTICE:  database "drill_lab" does not exist, skipping
+dump_time=2026-12-03T01:30:28+00:00 size=1398972 download_s=0.2 load_s=5.3 load_rc=0 errors=0
+applied_in_dump=51 applied_live=63 pending_vs_live=12 status_before: Following migrations have not yet been applied:
+migrate_rc=0 migrate_s=4.7 status_after: Database schema is up to date!
+schema_live=18bb0523f7fe schema_drill=95edecbc8d5d
+tables_live=184 tables_drill=184 rows_live=37931 rows_drill=37927 tables_with_diff=2
+diff_tables: AuditLog(live 17742, dump 17740) PassportSession(live 43, dump 41) 
+rto_total_s=20.5 data_age_at_restore=41489s
+scratch_dbs_left=0
+DRILL_DONE
+
+[status=Success]
