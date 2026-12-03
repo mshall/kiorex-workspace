@@ -301,6 +301,12 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
   - Dental payments in the patient app: there is no patient route for dental invoices or payments (the platform's `dental-care` serves plan, visits and recalls only). Patients pay a dental invoice through the 72-hour Kiorly Pay link the desk sends (web). An in-app list needs a patient dental-payments route (close-platform / dental).
   - Clinic and Nurse payment status in the staff app: the Clinic's staff Pay routes are not checked yet.
   - Imaging payment through Kiorex stays off until FD-R05 is decided.
+- 4 Dec, dental payments in the patient app (kiorex-platform main `bcdcd224`, `8cd942d0`). Routes: the dental-care proxy confirmed by close-platform (`me/dental/links/:linkId/invoices`, `.../invoices/:invoiceId/payments` with Idempotency-Key, `.../payments[/:intentId]`, `.../refunds`). These are served by close-platform's mock adapter today. Real mode uses Dental's service-plane routes (kiorly-radiology `ad3a1b2`), wired by close-platform.
+  - My dental care lists open invoices with balance and what is already being paid. The patient pays all or part, up to `payableMinor`, with a method family.
+  - The payment screen renders the server's checkout action. When the action is null it falls back to the https link, otherwise pending. Paid comes only from the status read; refunds are shown.
+  - Hidden when the practice has `dental.kiorly_pay` off.
+  - Jest 47 suites, 397 pass. Playwright 20/20 (dental pay flow EN/AR included). Label: FIXTURE_TESTED.
+- WS5 mobile: every item in the brief is done. Remaining outside the apps: Clinic and Nurse payment status in the staff app (Clinic staff Pay routes not checked); imaging payment through Kiorex stays off (FD-R05).
 
 
 ### WS6
