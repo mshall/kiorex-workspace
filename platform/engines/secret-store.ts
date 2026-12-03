@@ -82,6 +82,9 @@ export function redactText(text: string, secrets: Array<string | SecretHandle>):
 
 // ---------- port ----------
 
+/** Placeholder a cloud container holds before the founder puts the real value (Huawei CSMS needs an initial value; see infra/tofu/modules/payment_secrets). Resolves as NOT_FOUND. */
+export const UNSET_SENTINEL = '__UNSET__';
+
 export interface StoredSecret { value: string; versionId?: string; /** epoch ms */ createdAt?: number; /** epoch ms; after it the value is refused */ expiresAt?: number; stages?: string[] }
 /** What a cloud adapter implements. `get` returns null when the secret does not exist; it throws on any other failure. */
 export interface SecretStorePort {
@@ -173,7 +176,7 @@ export class SecretResolver {
       if (stale) { this.emit({ type: 'stale_served', ref: ref.raw, store: kind, ageMs: now - hit.fetchedAt }); return new SecretHandle(this.pick(ref, kind, hit.value), ref.raw, kind, hit.versionId, hit.expiresAt); }
       return this.fail(ref.raw, kind, 'BACKEND_ERROR');
     }
-    if (!got || !got.value) { this.cache.delete(key); return this.fail(ref.raw, kind, 'NOT_FOUND'); }
+    if (!got || !got.value || got.value === UNSET_SENTINEL) { this.cache.delete(key); return this.fail(ref.raw, kind, 'NOT_FOUND'); }
     if (got.expiresAt !== undefined && got.expiresAt <= now) { this.cache.delete(key); return this.fail(ref.raw, kind, 'EXPIRED'); }
     if (got.expiresAt !== undefined && got.expiresAt - now <= (this.o.expiryWarningMs ?? 7 * 86_400_000)) this.emit({ type: 'expiring', ref: ref.raw, store: kind, expiresAt: got.expiresAt });
     if (this.versions.has(key) && this.versions.get(key) !== got.versionId) this.emit({ type: 'rotated', ref: ref.raw, store: kind, fromVersion: this.versions.get(key), toVersion: got.versionId });

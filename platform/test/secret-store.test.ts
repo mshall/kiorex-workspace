@@ -73,6 +73,7 @@ test("fail closed: missing, backend error, unknown store, bad ref, wrong environ
   const { r, s } = mk();
   assert.equal(await code(r.resolve("secret:/kiorex/prod/missing")), "NOT_FOUND");
   s.data.set("/kiorex/prod/k", { value: "" }); assert.equal(await code(r.resolve("secret:/kiorex/prod/k")), "NOT_FOUND");
+  s.data.set("/kiorex/prod/k", { value: "__UNSET__", versionId: "v1" }); assert.equal(await code(r.resolve("secret:/kiorex/prod/k")), "NOT_FOUND"); // empty IaC container
   s.fail = true; assert.equal(await code(r.resolve("secret:/kiorex/prod/other")), "BACKEND_ERROR");
   assert.equal(await code(r.resolve("aws-sm:/kiorex/prod/k")), "NO_STORE");
   assert.equal(await code(r.resolve("sk_live_xxx")), "BAD_REF");
