@@ -1,0 +1,50 @@
+{
+ "before en-desktop": {
+  "pages": 30,
+  "violations": 0,
+  "maxCLS": 0,
+  "overflow": 0
+ },
+ "before en-phone": {
+  "pages": 30,
+  "violations": 0,
+  "maxCLS": 0,
+  "overflow": 0
+ },
+ "before ar-desktop": {
+  "pages": 30,
+  "violations": 0,
+  "maxCLS": 0,
+  "overflow": 0
+ },
+ "before ar-phone": {
+  "pages": 30,
+  "violations": 0,
+  "maxCLS": 0,
+  "overflow": 0
+ },
+ "after en-desktop": {
+  "pages": 30,
+  "violations": 0,
+  "maxCLS": 0,
+  "overflow": 0
+ },
+ "after en-phone": {
+  "pages": 30,
+  "violations": 0,
+  "maxCLS": 0,
+  "overflow": 0
+ },
+ "after ar-desktop": {
+  "pages": 30,
+  "violations": 0,
+  "maxCLS": 0,
+  "overflow": 0
+ },
+ "after ar-phone": {
+  "pages": 30,
+  "violations": 0,
+  "maxCLS": 0,
+  "overflow": 0
+ }
+}

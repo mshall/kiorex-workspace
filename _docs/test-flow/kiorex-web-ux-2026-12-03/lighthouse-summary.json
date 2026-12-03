@@ -1,0 +1,74 @@
+{
+ "welcome-mobile": {
+  "performance": 79,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP_ms": 1054,
+  "CLS": 0.483,
+  "TBT_ms": 13
+ },
+ "welcome-mobile-after": {
+  "performance": 84,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP_ms": 4569,
+  "CLS": 0.002,
+  "TBT_ms": 15
+ },
+ "signin-mobile": {
+  "performance": 64,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP_ms": 4567,
+  "CLS": 0.442,
+  "TBT_ms": 13
+ },
+ "signin-mobile-after": {
+  "performance": 84,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP_ms": 4570,
+  "CLS": 0.002,
+  "TBT_ms": 15
+ },
+ "welcome-desktop": {
+  "performance": 100,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP_ms": 283,
+  "CLS": 0.02,
+  "TBT_ms": 0
+ },
+ "signin-desktop": {
+  "performance": 100,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP_ms": 283,
+  "CLS": 0.006,
+  "TBT_ms": 0
+ },
+ "hub-mobile": {
+  "performance": 100,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 66,
+  "LCP_ms": 656,
+  "CLS": 0.0,
+  "TBT_ms": 0
+ },
+ "hub-desktop": {
+  "performance": 100,
+  "accessibility": 100,
+  "best-practices": 96,
+  "seo": 66,
+  "LCP_ms": 170,
+  "CLS": 0.011,
+  "TBT_ms": 0
+ }
+}
