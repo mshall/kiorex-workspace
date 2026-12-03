@@ -121,3 +121,12 @@ All copy is hand-written, Arabic first, then English, reviewed by the CMO; anyth
 ## 10. Founder-only list
 
 DNS and registrar edits (verification TXT records, apex delegation, redirects); Search Console and Bing accounts; approving `tofu apply` for the launch environment; the production API origin for the live plans and lead endpoints; analytics vendor choice and consent wording; counsel and CMO sign-off on regulated and marketing copy; real prices; deciding whether Clinic booking pages should become server-rendered public profiles; the image resizer (`SITE_IMAGE_CDN`) and CDN purge credentials.
+
+## 11. Marketing-editable SEO settings (3 Dec 2026)
+
+Summary in `../handbook/11_SEO_and_Growth.md`. Launch additions to the checklist in section 7:
+- Set `SEO_SETTINGS_SIGNING_KEY` (32 or more characters) in the API secret bag of each environment, and the same value as `KIORLY_SEO_SETTINGS_KEY` in the Kiorly site build (a build-time secret, never committed). **[H]** creates the secret.
+- Paste the Search Console, Bing and Yandex tokens in SEO settings > Verification (no deploy for the marketplace; the Kiorly site picks them up at its next build).
+- Analytics ids: enter them only after the consent wording is signed off. The Kiorly site has no consent banner, so it emits no analytics at all even when ids are set.
+- Redirects on the Kiorly site (a static bucket) are written to `dist/_seo/redirects.json` for the edge; a CloudFront function that applies them is still to be built. On the marketplace they are applied by the renderer.
+- Not done: OpenAPI export regeneration for the new routes (needs a fresh install; ops calls them through `rawApi`), the edge function for Kiorly-site redirects, MedicalTest or ImagingTest markup and public templates for imaging and dental centres (no such public pages exist yet), the platform's own CI job for the SSR Lighthouse budgets (the script `apps/web/scripts/lighthouse-audit.mjs` and `lighthouserc.json` exist and need a seeded stack).
