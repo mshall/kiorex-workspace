@@ -83,6 +83,20 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 - 4 Dec, step 5, after WS2 served links and saved methods (kiorex-platform 518c0ed3): kiorex-contracts `main` 32d2e0b (1.52.0, 588 tests) adds payment links, saved-method list/charge/revoke, `Customer` {kiorexPatientRef}|{orgRef}, the new error codes and the one-counter-per-payment event sequence; kiorex-pay-contract `main` e20932a, tag `v1.3.0` (136 tests) adds the matching client calls. Also fixed: `api:check` ignored type-only exports; the baseline now tracks 481 exports.
 - Open for WS1: move a second provider's wire format into `/psp-vendors` when WS2 picks one with official docs; a workspace-level CI job running `compat-check.mjs --workspace` (needs all siblings checked out in one job).
 ### WS2
+- 4 Dec, kiorex-platform main (all [skip ci]):
+  - `c8d4e576` + `d6d3a42f`: the three WS5 limits are closed.
+    - Standard checkout actions (mandate section 24): contract CheckoutAction, validated before storing.
+    - Payment links in the product API (create, get, cancel; `/pay/links` kept).
+    - Patient saved methods owned by the Passport subject: products use their kiorexPatientRef and need an active Passport grant; patients use `/me/saved-methods`.
+  - `a13c228f`: Kiorex marketplace deposits and orders can be orchestrated while keeping their purpose and legacy accounting (`KX_PAY_MARKETPLACE_ORCHESTRATED`). Fulfilment hook `onSubjectEvent`, which also covers a late success.
+  - `518c0ed3`:
+    - Fix: event `sequence` is one counter per payment (a second refund could repeat a number).
+    - 422 MERCHANT_AMBIGUOUS.
+    - SaaS payer `customer.orgRef`.
+  - `91b0efce`: WS6 Control Center read API (summary, transactions, detail, refunds, payouts, reconciliation exceptions, credential status) and the role matrix with MFA step-up on governance actions.
+- Tests: unit 2366 passed; internal-roles, openapi-contract, pay, patient, commission and flag-off integration suites green (33 suites, 260 tests). New suites: actions and links 2, marketplace-bound 2, control center 1, saved methods 3, callbacks 3.
+- WS5 consumers answered: Clinic, Radiology/Dental, Lab, Pharmacy, mobile and platform. WS1 shipped client 1.3.0 (links, saved-method charges) and contracts 1.52.0.
+- Still open: Paymob native-SDK init (docs not verified); real token charging (no vendor token API verified); FD-R05 keeps Kiorex marketplace imaging payment off.
 - 3 Dec, second round. Pushed to kiorex-platform main `2632d396..a399a9ac`, 9 commits, [skip ci].
   - `47203bba`: payment secrets go through `@kiorex/engines` 0.11.1 secretStore (scenario J J-OPEN-1 and J-OPEN-2).
     - A reference must name its store (`secret:` or `env:`); bare and cloud-pinned references are refused; channel-config has no bare-path AWS fallback.
