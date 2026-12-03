@@ -77,14 +77,14 @@ These scores do not change the verdict: NO-GO for an unconditional baseline; con
 
 ## Cross-product runtime evidence (3 Dec 2026, no score changed)
 
-The cross-product harness (`e2e/scripts/xp-run.sh`, results in `platform/traceability/xp-run-results.json`, run `xp-2026-12-03T00-01-02-501Z`) exercised the engines below end to end across Passport, Clinic, Kiorex, Pharmacy, Lab and Radiology built from their origin tips, on a private stack with synthetic data. Scores are unchanged here: the scoring rules above decide when evidence moves a score; this section records the runtime evidence the next scoring pass should read. Per engine, the readiness matrix dimension `crossProductE2E` says which flows passed.
+The cross-product harness (`e2e/scripts/xp-run.sh`, results in `platform/traceability/xp-run-results.json`, run `xp-2026-12-03T00-24-08-576Z`) exercised the engines below end to end across Passport, Clinic, Kiorex, Pharmacy, Lab and Radiology built from their origin tips, on a private stack with synthetic data. Scores are unchanged here: the scoring rules above decide when evidence moves a score; this section records the runtime evidence the next scoring pass should read. Per engine, the readiness matrix dimension `crossProductE2E` says which flows passed.
 
 | Flow | Engines exercised | Result | Defects found and fixed during the closure pass |
 |---|---|---|---|
 | F1 registration | E01, E03, E04, E10, E11, E19, E46 | LOCAL_E2E_TESTED | none in the flow; RECEPTIONIST lacks QR-registration rights (G-XP-04, founder decision) |
 | F2 booking | E13, E14, E25, E30, E31, E46 | LOCAL_E2E_TESTED | none |
 | F3 eRx | E15, E16, E19, E26, E46 | LOCAL_E2E_TESTED | none in this pass (E16 P0 closed earlier) |
-| F4 lab | E15, E17, E18, E46 | LOCAL_E2E_TESTED | G-XP-02 Kiorex wallet kept the corrected report's v1 current (platform dd5122d6); Clinic relay shape for corrections (Clinic 2c51572b) |
+| F4 lab | E15, E17, E18, E46 | LOCAL_E2E_TESTED (correction proven on both paths: relay via Kiorex, xp-04; direct Lab -> Clinic with LAB_CLINIC_EVENTS=on, xp-04b) | G-XP-02 Kiorex wallet kept the corrected report's v1 current (platform dd5122d6); Clinic relay shape for corrections (Clinic 2c51572b); Lab callback path now checked when set and blocked orders visible to operators (Lab 336f6b6); structured values on the direct path are a founder decision (G-XP-05) |
 | F5 radiology | E18, E36, E37, E46 | UNVERIFIED | Radiology outbound dispatcher, identity confirmation and manual upload (Radiology 7a02e2c, deb8a7d); Kiorex -> Radiology still mock-only (G-XP-01, three decisions needed) |
 | F6 payment | E29, E30, E31, E32, E35 | LOCAL_E2E_TESTED | none in the flow; Gate D suites on all four ledgers (`GATE_D_EVIDENCE.md`) |
 | ADR-101 communication layer | E38, E19, E46, E48 | F1-F9 pass except F4b (no product queues OTP) | hub FAILED receipt did not fall back to SMS (platform c921f036); Pharmacy staff alerts outside the purpose chain (Pharmacy 7e57730); Lab recipient kind DOCTOR refused and phone used as recipientRef (Lab 213c09a, 1c1c3e3) |

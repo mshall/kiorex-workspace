@@ -4,7 +4,7 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "49f89028",
+    "sha": "5af9e8f7",
     "ref": "origin/main",
     "localHead": "aa197ff5"
    },
@@ -19,9 +19,9 @@
     "localHead": "b25a7e66"
    },
    "kiorly-lab": {
-    "sha": "1c1c3e35",
+    "sha": "336f6b6e",
     "ref": "origin/main",
-    "localHead": "1c1c3e35"
+    "localHead": "336f6b6e"
    },
    "kiorly-radiology": {
     "sha": "3d595e51",
@@ -33,35 +33,15 @@
     "ref": "origin/main",
     "localHead": "fffe2eac"
    },
-   "kiorex-erx-core": {
-    "sha": "5a36f7db",
-    "ref": "origin/main",
-    "localHead": "5a36f7db"
-   },
-   "kiorex-patient-identity": {
-    "sha": "104865c8",
-    "ref": "origin/main",
-    "localHead": "957a246a"
-   },
-   "kiorex-pay-contract": {
-    "sha": "243b3d1b",
-    "ref": "origin/main",
-    "localHead": "578d8fba"
-   },
-   "kiorly-staff-app": {
-    "sha": "176de92c",
-    "ref": "origin/main",
-    "localHead": "3920036b"
-   },
    "kiorex-contracts": {
     "sha": "b7cc41f7",
     "ref": "origin/main",
     "localHead": "b7cc41f7"
    },
    "workspace-root": {
-    "sha": "16be57f7",
+    "sha": "5c267e58",
     "ref": "HEAD",
-    "localHead": "16be57f7"
+    "localHead": "5c267e58"
    }
   },
   "labels": [
@@ -236,7 +216,7 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/web/src/lib (24)",
+     "kiorly-clinic:apps/web/src/lib (25)",
      "kiorly-clinic:apps/api/src/scope-of-practice (11)",
      "kiorly-clinic:apps/api/src/common (7)",
      "kiorly-clinic:apps/api/src/assistant (5)"
@@ -938,7 +918,7 @@
    "codePathsExistAtAuditedCommit": [
     {
      "path": "kiorex-patient-identity",
-     "exists": true
+     "exists": false
     },
     {
      "path": "kiorly-clinics-management/apps/api/src/patient-identity",
@@ -1703,7 +1683,7 @@
    "codePathsExistAtAuditedCommit": [
     {
      "path": "kiorex-erx-core",
-     "exists": true
+     "exists": false
     },
     {
      "path": "_docs/erx/ERX_STATUS.md",
@@ -3186,7 +3166,7 @@
     },
     {
      "path": "kiorex-pay-contract",
-     "exists": true
+     "exists": false
     }
    ],
    "detectedLocations": {
@@ -5106,7 +5086,7 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/audit (13)",
+     "kiorly-clinic:apps/api/src/audit (14)",
      "kiorly-clinic:apps/api/src/common (2)",
      "kiorly-clinic:apps/api/src/platform/adapters (2)",
      "kiorly-clinic:apps/api/scripts (1)"

@@ -114,9 +114,12 @@ describe.skipIf(!XP)('xp-04 F4 lab: order -> release (KIOREX_VAULT) -> CORRECTIO
     const vault = (await kiorex(p1, 'GET', `/me/vault/${done.resultRecordId}`)).body;
     expect(JSON.stringify(vault)).not.toMatch(/"valueNumeric"|\b85\b/);
     const wallet = await waitFor('wallet report', async () => { const w = (await kiorex(p1, 'GET', '/me/wallet/reports')).body; return Array.isArray(w) && w.length ? w : (w?.items?.length ? w.items : false); }, 30_000, 500) as any[];
-    const detail = (await kiorex(p1, 'GET', `/me/wallet/reports/${wallet[0].id}`)).body;
+    // this report's own wallet record (the synthetic patient may hold records from other suites in a full run)
+    const recId = (await waitFor('wallet record of this report', async () => (await sql('kiorex_platform', `select id from "SharedRecord" where kind = 'LAB_STRUCTURED' and "sourceRef" = $1`, [reportId]))[0]?.id ?? false, 30_000, 500)) as string;
+    const mine = wallet.find((w: any) => w.id === recId) ?? { id: recId };
+    const detail = (await kiorex(p1, 'GET', `/me/wallet/reports/${recId}`)).body;
     expect(JSON.stringify(detail)).toMatch(/\b85\b/); // the original value, kept verbatim, with the lab's unit
-    expect(detail.verifyStatus ?? wallet[0].verifyStatus ?? 'VERIFIED').not.toBe('WITHDRAWN');
+    expect(detail.verifyStatus ?? mine.verifyStatus ?? 'VERIFIED').not.toBe('WITHDRAWN');
     // the ordering doctor sees the report: link and structured values
     const imp = await waitFor('Clinic result import', async () => (await sql('kiorly', `select id, status, "secureLink", "structuredReceivedAt" from "LabResultImport" where "orderId" = $1`, [orderId]))[0] ?? false, 40_000, 500) as any;
     expect(imp.status).not.toBe('WITHDRAWN'); expect(imp.secureLink).toMatch(/\/r\//);

@@ -1,15 +1,15 @@
 {
- "runId": "xp-2026-12-03T00-01-02-501Z",
- "startedAt": "2026-12-03T00:01:02.501Z",
- "finishedAt": "2026-12-03T00:04:58.311Z",
- "workspaceCommit": "16be57f",
+ "runId": "xp-2026-12-03T00-24-08-576Z",
+ "startedAt": "2026-12-03T00:24:08.576Z",
+ "finishedAt": "2026-12-03T00:28:04.939Z",
+ "workspaceCommit": "5c267e5",
  "workspaceDirty": true,
  "environment": "private local cross-product stack (e2e/scripts/xp-stack.sh): own Postgres cluster :5499, FRESH databases migrated and seeded with the products' synthetic demo seeds, services on :4950-:4956 built from throw-away clones of each repository's origin tip. Not kx-test, not the live Clinic, no Dr Ahmed data, no real provider, no real money.",
  "sources": [
   {
    "repo": "clinics-management",
    "ref": "refs/remotes/origin/kiorex",
-   "sha": "2c51572b0c"
+   "sha": "33c6883e2e"
   },
   {
    "repo": "kiorex-platform",
@@ -24,7 +24,7 @@
   {
    "repo": "kiorly-lab",
    "ref": "refs/remotes/origin/main",
-   "sha": "1c1c3e3571"
+   "sha": "336f6b6e53"
   },
   {
    "repo": "kiorly-radiology",
@@ -51,9 +51,9 @@
   "Synthetic market deny-list word for the E16 test only (real Egypt list is a founder/regulator action)"
  ],
  "totals": {
-  "files": 18,
-  "tests": 175,
-  "passed": 174,
+  "files": 19,
+  "tests": 179,
+  "passed": 178,
   "failed": 0,
   "skipped": 1
  },
@@ -136,6 +136,13 @@
    "skipped": 0
   },
   {
+   "key": "xp-04b-lab-correction-direct",
+   "file": "e2e/test/xp/xp-04b-lab-correction-direct.xp.ts",
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0
+  },
+  {
    "key": "xp-05-radiology",
    "file": "e2e/test/xp/xp-05-radiology.xp.ts",
    "passed": 10,
@@ -200,7 +207,7 @@
    "file": "01-passport",
    "title": "logs in +201000000001 with the seeded 000000 OTP and gets an access token for kiorex-api",
    "status": "passed",
-   "durationMs": 41,
+   "durationMs": 42,
    "flows": [
     "F1-registration"
    ],
@@ -230,7 +237,7 @@
    "file": "03-booking-golden",
    "title": "holds a slot, confirms with an Idempotency-Key, and Kiorly owns the appointment",
    "status": "passed",
-   "durationMs": 1099,
+   "durationMs": 1104,
    "flows": [
     "F2-appointment-booking"
    ],
@@ -240,7 +247,7 @@
    "file": "03-booking-golden",
    "title": "the Kiorly marketplace API itself is idempotent on the booking id (BK-03)",
    "status": "passed",
-   "durationMs": 77,
+   "durationMs": 76,
    "flows": [
     "F2-appointment-booking"
    ],
@@ -250,7 +257,7 @@
    "file": "03-booking-golden",
    "title": "requires marketplace consent to confirm",
    "status": "passed",
-   "durationMs": 41,
+   "durationMs": 35,
    "flows": [
     "F2-appointment-booking"
    ],
@@ -260,7 +267,7 @@
    "file": "03-booking-golden",
    "title": "another patient cannot read or confirm someone else's booking",
    "status": "passed",
-   "durationMs": 41,
+   "durationMs": 37,
    "flows": [
     "F2-appointment-booking"
    ],
@@ -270,7 +277,7 @@
    "file": "03-booking-golden",
    "title": "one wins the hold; the other gets 409 SLOT_TAKEN with alternatives (BK-04)",
    "status": "passed",
-   "durationMs": 85,
+   "durationMs": 84,
    "flows": [
     "F2-appointment-booking"
    ],
@@ -280,7 +287,7 @@
    "file": "03-booking-golden",
    "title": "a slot already booked is reported SLOT_TAKEN on a later hold",
    "status": "passed",
-   "durationMs": 84,
+   "durationMs": 79,
    "flows": [
     "F2-appointment-booking"
    ],
@@ -290,7 +297,7 @@
    "file": "07-cancellation-refund",
    "title": "patient cancels within policy -> Kiorex CANCELLED(PATIENT) and Kiorly appointment CANCELLED",
    "status": "passed",
-   "durationMs": 99,
+   "durationMs": 98,
    "flows": [
     "F2-appointment-booking",
     "F6-payment"
@@ -301,7 +308,7 @@
    "file": "07-cancellation-refund",
    "title": "outside the clinic cancellation window Kiorly refuses with CANCELLATION_WINDOW_CLOSED (422)",
    "status": "passed",
-   "durationMs": 74,
+   "durationMs": 75,
    "flows": [
     "F2-appointment-booking",
     "F6-payment"
@@ -312,7 +319,7 @@
    "file": "07-cancellation-refund",
    "title": "clinic cancels (reason required) -> Kiorex CANCELLED(CLINIC) with the apology notification",
    "status": "passed",
-   "durationMs": 583,
+   "durationMs": 576,
    "flows": [
     "F2-appointment-booking",
     "F6-payment"
@@ -323,7 +330,7 @@
    "file": "07-cancellation-refund",
    "title": "deposit is captured by the fake PSP and recorded in Kiorly as a held PatientDeposit (PAY-01)",
    "status": "passed",
-   "durationMs": 616,
+   "durationMs": 614,
    "flows": [
     "F2-appointment-booking",
     "F6-payment"
@@ -334,7 +341,7 @@
    "file": "07-cancellation-refund",
    "title": "patient cancels within policy -> deposit refunded (PAY-02)",
    "status": "passed",
-   "durationMs": 1121,
+   "durationMs": 1106,
    "flows": [
     "F2-appointment-booking",
     "F6-payment"
@@ -345,7 +352,7 @@
    "file": "07-cancellation-refund",
    "title": "clinic cancels -> deposit always refunded (PAY-02)",
    "status": "passed",
-   "durationMs": 2139,
+   "durationMs": 1631,
    "flows": [
     "F2-appointment-booking",
     "F6-payment"
@@ -356,7 +363,7 @@
    "file": "11-nurse-lab",
    "title": "the nurse transcribes a doctor's lab request (never on her own authority); the collection is refused without consent",
    "status": "passed",
-   "durationMs": 24,
+   "durationMs": 23,
    "flows": [
     "F4-lab"
    ],
@@ -366,7 +373,7 @@
    "file": "11-nurse-lab",
    "title": "safety refusals before anything leaves the clinic: identifier mismatch, one identifier, future time, bad hand-over, bad label (never flagged)",
    "status": "passed",
-   "durationMs": 39,
+   "durationMs": 38,
    "flows": [
     "F4-lab"
    ],
@@ -376,7 +383,7 @@
    "file": "11-nurse-lab",
    "title": "hand-over: LabOrderPlaced -> Kiorex relays with the KIORLY_NURSE client -> lab order with custody starting at the nurse's collection time; clinic is told ACCEPTED",
    "status": "passed",
-   "durationMs": 534,
+   "durationMs": 1041,
    "flows": [
     "F4-lab"
    ],
@@ -396,7 +403,7 @@
    "file": "11-nurse-lab",
    "title": "lab receipt by scan (a wrong label is blocked and recorded), results, validation, release on the Kiorly Nurse channel -> status, custody and the secure link reach the nurse",
    "status": "passed",
-   "durationMs": 4202,
+   "durationMs": 4211,
    "flows": [
     "F4-lab"
    ],
@@ -406,7 +413,7 @@
    "file": "40-edge-money",
    "title": "M1 the same capture event delivered 8x concurrently: every delivery answers 200, exactly one capture ledger tx, one outbox event",
    "status": "passed",
-   "durationMs": 22,
+   "durationMs": 24,
    "flows": [
     "F6-payment"
    ],
@@ -446,7 +453,7 @@
    "file": "40-edge-money",
    "title": "M5 bad signature, truncated signature, tampered body and wrong-key are refused; nothing is recorded",
    "status": "passed",
-   "durationMs": 5,
+   "durationMs": 6,
    "flows": [
     "F6-payment"
    ],
@@ -456,7 +463,7 @@
    "file": "40-edge-money",
    "title": "M6 a validly signed but malformed body is a 4xx (not a 500)",
    "status": "passed",
-   "durationMs": 5,
+   "durationMs": 6,
    "flows": [
     "F6-payment"
    ],
@@ -476,7 +483,7 @@
    "file": "40-edge-money",
    "title": "M8 a capture for an unknown payment is 404 and stays retryable (no PROCESSED receipt)",
    "status": "passed",
-   "durationMs": 1,
+   "durationMs": 2,
    "flows": [
     "F6-payment"
    ],
@@ -626,7 +633,7 @@
    "file": "40-edge-money",
    "title": "N5 concurrent checkouts of one link create ONE payment intent",
    "status": "passed",
-   "durationMs": 10,
+   "durationMs": 11,
    "flows": [
     "F6-payment"
    ],
@@ -636,7 +643,7 @@
    "file": "40-edge-money",
    "title": "N6 PSP failure then retry: after a failed payment the link can be paid again (a NEW intent), and an expired link is not payable",
    "status": "passed",
-   "durationMs": 16,
+   "durationMs": 15,
    "flows": [
     "F6-payment"
    ],
@@ -656,7 +663,7 @@
    "file": "40-edge-money",
    "title": "R1 partial refunds of an odd amount add up to exactly the capture (3 + 3 + remainder), then one more minor unit is refused",
    "status": "passed",
-   "durationMs": 18,
+   "durationMs": 16,
    "flows": [
     "F6-payment"
    ],
@@ -666,7 +673,7 @@
    "file": "40-edge-money",
    "title": "R2 refund amounts that are not positive whole minor units, or exceed the remainder, are 4xx and move no money",
    "status": "passed",
-   "durationMs": 15,
+   "durationMs": 19,
    "flows": [
     "F6-payment"
    ],
@@ -676,7 +683,7 @@
    "file": "40-edge-money",
    "title": "R3 refunding an uncaptured or failed payment is NOT_REFUNDABLE; an unknown payment is 404",
    "status": "passed",
-   "durationMs": 11,
+   "durationMs": 9,
    "flows": [
     "F6-payment"
    ],
@@ -686,7 +693,7 @@
    "file": "40-edge-money",
    "title": "R4 ten concurrent \"refund the rest\" requests with different reasons refund the payment exactly once in total",
    "status": "passed",
-   "durationMs": 17,
+   "durationMs": 16,
    "flows": [
     "F6-payment"
    ],
@@ -696,7 +703,7 @@
    "file": "40-edge-money",
    "title": "R5 the same refund request replayed returns the SAME refund and posts one ledger entry; a late refund.settled webhook cannot double-settle",
    "status": "passed",
-   "durationMs": 523,
+   "durationMs": 518,
    "flows": [
     "F6-payment"
    ],
@@ -706,7 +713,7 @@
    "file": "40-edge-money",
    "title": "R6 a refund settled by webhook BEFORE the worker picked it up settles once; the worker then does nothing",
    "status": "passed",
-   "durationMs": 3027,
+   "durationMs": 3025,
    "flows": [
     "F6-payment"
    ],
@@ -726,7 +733,7 @@
    "file": "40-edge-money",
    "title": "D1 six concurrent deposit-checkouts (double click, two tabs) create ONE payment intent for the booking",
    "status": "passed",
-   "durationMs": 80,
+   "durationMs": 79,
    "flows": [
     "F6-payment"
    ],
@@ -736,7 +743,7 @@
    "file": "40-edge-money",
    "title": "D2 a deposit cannot be started on a held-only, released, cancelled or somebody else's booking",
    "status": "passed",
-   "durationMs": 94,
+   "durationMs": 104,
    "flows": [
     "F6-payment"
    ],
@@ -746,7 +753,7 @@
    "file": "40-edge-money",
    "title": "D3 the PSP captures AFTER the patient cancelled: the money is refunded automatically, once, and the books balance",
    "status": "passed",
-   "durationMs": 2079,
+   "durationMs": 2081,
    "flows": [
     "F6-payment"
    ],
@@ -756,7 +763,7 @@
    "file": "40-edge-money",
    "title": "D4 the PSP reports a different amount or currency than the intent: refused (409), no capture, audit trail written",
    "status": "passed",
-   "durationMs": 106,
+   "durationMs": 116,
    "flows": [
     "F6-payment"
    ],
@@ -766,7 +773,7 @@
    "file": "40-edge-money",
    "title": "D5 refund AFTER release (visit completed, deposit already owed to the clinic) is refused: it must not drive the clinic HELD account negative",
    "status": "passed",
-   "durationMs": 605,
+   "durationMs": 599,
    "flows": [
     "F6-payment"
    ],
@@ -776,7 +783,7 @@
    "file": "40-edge-money",
    "title": "D6 no-show forfeits a PAID deposit to the clinic exactly once; replaying the NO_SHOW event changes nothing",
    "status": "passed",
-   "durationMs": 1133,
+   "durationMs": 1110,
    "flows": [
     "F6-payment"
    ],
@@ -786,7 +793,7 @@
    "file": "41-lab-orders-cross-product",
    "title": "B1. the doctor issues an electronic order; it reaches Kiorex as the issuer signed it and the linked patient sees it",
    "status": "passed",
-   "durationMs": 1042,
+   "durationMs": 1039,
    "flows": [
     "F4-lab"
    ],
@@ -796,7 +803,7 @@
    "file": "41-lab-orders-cross-product",
    "title": "B2. the patient books exactly the ordered test at the lab; the lab verifies the order (digest, version, validity) and creates it linked; the Clinic learns the lab order id",
    "status": "passed",
-   "durationMs": 1563,
+   "durationMs": 1551,
    "flows": [
     "F4-lab"
    ],
@@ -806,7 +813,7 @@
    "file": "41-lab-orders-cross-product",
    "title": "B3. collection, result, validation and release at the lab (KIOREX_VAULT); structured values reach the wallet and the Clinic; the PHI-free link reaches the vault",
    "status": "passed",
-   "durationMs": 635,
+   "durationMs": 634,
    "flows": [
     "F4-lab"
    ],
@@ -816,7 +823,7 @@
    "file": "41-lab-orders-cross-product",
    "title": "H. a critical result escalates to the ordering doctor; the doctor acknowledges in the Clinic; the lab alert is acknowledged by the issuer and stops escalating",
    "status": "passed",
-   "durationMs": 3659,
+   "durationMs": 3683,
    "flows": [
     "F4-lab"
    ],
@@ -826,7 +833,7 @@
    "file": "41-lab-orders-cross-product",
    "title": "I. revoking the released report withdraws it in the Kiorex wallet and at the ordering doctor; nothing is deleted",
    "status": "passed",
-   "durationMs": 525,
+   "durationMs": 528,
    "flows": [
     "F4-lab"
    ],
@@ -836,7 +843,7 @@
    "file": "41-lab-orders-cross-product",
    "title": "F. facility verification: the lab posts every decision to Kiorex over the signed product-key route; Kiorex shows VERIFIED, then REVOKED (Kiorex never decides)",
    "status": "passed",
-   "durationMs": 2058,
+   "durationMs": 2051,
    "flows": [
     "F4-lab"
    ],
@@ -846,7 +853,7 @@
    "file": "41-lab-orders-cross-product",
    "title": "N. mode switch: a STANDALONE lab sends nothing to Kiorex; back to INTEGRATED, events flow again",
    "status": "passed",
-   "durationMs": 21,
+   "durationMs": 30,
    "flows": [
     "F4-lab"
    ],
@@ -866,7 +873,7 @@
    "file": "58-erx-relay",
    "title": "Clinic issue -> Kiorex relay -> Pharmacy receives the signed e-Rx (and only the pharmacy it was bound to)",
    "status": "passed",
-   "durationMs": 601,
+   "durationMs": 588,
    "flows": [
     "F3-erx"
    ],
@@ -876,7 +883,7 @@
    "file": "58-erx-relay",
    "title": "an unbound prescription is parked at Kiorex and never reaches any pharmacy",
    "status": "passed",
-   "durationMs": 3041,
+   "durationMs": 3039,
    "flows": [
     "F3-erx"
    ],
@@ -886,7 +893,7 @@
    "file": "58-erx-relay",
    "title": "Clinic cancel -> the pharmacy blocks the prescription (no new dispensing, no validation)",
    "status": "passed",
-   "durationMs": 2116,
+   "durationMs": 2103,
    "flows": [
     "F3-erx"
    ],
@@ -896,7 +903,7 @@
    "file": "58-erx-relay",
    "title": "Clinic amend -> the old version is blocked as SUPERSEDED, the re-issued new version is validated and dispensable",
    "status": "passed",
-   "durationMs": 2652,
+   "durationMs": 3185,
    "flows": [
     "F3-erx"
    ],
@@ -906,7 +913,7 @@
    "file": "58-erx-relay",
    "title": "duplicate delivery changes nothing: a replayed Clinic event is a Kiorex duplicate, a replayed relay delivery is a pharmacy duplicate",
    "status": "passed",
-   "durationMs": 1056,
+   "durationMs": 1061,
    "flows": [
     "F3-erx"
    ],
@@ -916,7 +923,7 @@
    "file": "58-erx-relay",
    "title": "out-of-order delivery: a cancellation that arrives before its PrescriptionIssued is remembered, and the prescription is born cancelled at the pharmacy",
    "status": "passed",
-   "durationMs": 1034,
+   "durationMs": 1038,
    "flows": [
     "F3-erx"
    ],
@@ -926,7 +933,7 @@
    "file": "58-erx-relay",
    "title": "relay failure then recovery: with the pharmacy down the cancellation backs off and retries; when it is back it is delivered and the prescription is blocked",
    "status": "passed",
-   "durationMs": 9466,
+   "durationMs": 8964,
    "flows": [
     "F3-erx"
    ],
@@ -936,7 +943,7 @@
    "file": "58-erx-relay",
    "title": "a free-text Clinic drug reaches the pharmacy WITHOUT a guessed ingredient: the line needs a pharmacist to identify the medicine; validation and dispensing refuse until then",
    "status": "passed",
-   "durationMs": 568,
+   "durationMs": 1088,
    "flows": [
     "F3-erx"
    ],
@@ -946,7 +953,7 @@
    "file": "58-erx-relay",
    "title": "the PATIENT chooses the pharmacy (real Passport sign-in): eligible list without commission or rank, share confirmation required, the parked prescription is delivered to that pharmacy and branch, and once it is dispensed the choice is locked",
    "status": "passed",
-   "durationMs": 1725,
+   "durationMs": 2225,
    "flows": [
     "F3-erx"
    ],
@@ -986,7 +993,7 @@
    "file": "xp-00-bootstrap",
    "title": "ops (TOTP) and patient sign in through the PRIVATE Passport; Kiorex accepts both tokens",
    "status": "passed",
-   "durationMs": 85,
+   "durationMs": 83,
    "flows": [
     "BOOTSTRAP"
    ],
@@ -1016,7 +1023,7 @@
    "file": "xp-01-registration",
    "title": "QR link: staff create a branch link; the public page answers for it and the same 404 for a tampered token",
    "status": "passed",
-   "durationMs": 15,
+   "durationMs": 16,
    "flows": [
     "F1-registration"
    ],
@@ -1026,7 +1033,7 @@
    "file": "xp-01-registration",
    "title": "a resubmission with the same idempotency key is ONE request (no duplicate side effect); no patient is created by submitting",
    "status": "passed",
-   "durationMs": 28,
+   "durationMs": 15,
    "flows": [
     "F1-registration"
    ],
@@ -1036,7 +1043,7 @@
    "file": "xp-01-registration",
    "title": "reception accepts as a NEW patient; the Clinic emits PatientRegistrationCompleted and it reaches Kiorex without name, phone or date of birth",
    "status": "passed",
-   "durationMs": 1028,
+   "durationMs": 1027,
    "flows": [
     "F1-registration"
    ],
@@ -1046,7 +1053,7 @@
    "file": "xp-01-registration",
    "title": "the SAME person registering again (no national id) is never auto-merged: matching offers a possible match only, staff link it; one patient in total",
    "status": "passed",
-   "durationMs": 41,
+   "durationMs": 38,
    "flows": [
     "F1-registration"
    ],
@@ -1056,7 +1063,7 @@
    "file": "xp-01-registration",
    "title": "two receptionists accept the same request at the same moment: exactly one wins, one patient is created",
    "status": "passed",
-   "durationMs": 19,
+   "durationMs": 23,
    "flows": [
     "F1-registration"
    ],
@@ -1066,7 +1073,7 @@
    "file": "xp-01-registration",
    "title": "reject deletes the form data and emits PatientRegistrationFailed (no PHI)",
    "status": "passed",
-   "durationMs": 12,
+   "durationMs": 10,
    "flows": [
     "F1-registration"
    ],
@@ -1076,7 +1083,7 @@
    "file": "xp-01-registration",
    "title": "cross-tenant: another clinic group cannot see, match, accept or reject these requests, and its identity search does not return tenant A patients",
    "status": "passed",
-   "durationMs": 21,
+   "durationMs": 18,
    "flows": [
     "F1-registration"
    ],
@@ -1086,7 +1093,7 @@
    "file": "xp-01-registration",
    "title": "Health Passport: the patient issues a QR token at Kiorex, the Clinic redeems it through the real signed partner route, the patient approves, staff create; a replayed token is refused",
    "status": "passed",
-   "durationMs": 73,
+   "durationMs": 80,
    "flows": [
     "F1-registration"
    ],
@@ -1106,7 +1113,7 @@
    "file": "xp-03-erx",
    "title": "E16 hop 2 (Kiorex relay): a correctly SIGNED PrescriptionIssued that carries a controlled item is never forwarded; the pharmacy stores nothing",
    "status": "passed",
-   "durationMs": 3027,
+   "durationMs": 3033,
    "flows": [
     "F3-erx"
    ],
@@ -1116,7 +1123,7 @@
    "file": "xp-03-erx",
    "title": "E16 hop 3 (Pharmacy): a signed delivery straight to the pharmacy with a controlled line is refused 422 and nothing is stored",
    "status": "passed",
-   "durationMs": 43,
+   "durationMs": 45,
    "flows": [
     "F3-erx"
    ],
@@ -1126,7 +1133,7 @@
    "file": "xp-03-erx",
    "title": "race: cancel and amend fired at the same moment at the Clinic -> the pharmacy copy ends blocked (never dispensable) and at most one new version exists",
    "status": "passed",
-   "durationMs": 2126,
+   "durationMs": 2134,
    "flows": [
     "F3-erx"
    ],
@@ -1136,7 +1143,7 @@
    "file": "xp-03-erx",
    "title": "race: the pharmacist completes a dispensing while the cancellation arrives -> never more than one completed dispensing; a dispensing after the cancel is refused",
    "status": "passed",
-   "durationMs": 2151,
+   "durationMs": 2163,
    "flows": [
     "F3-erx"
    ],
@@ -1146,7 +1153,7 @@
    "file": "xp-03-erx",
    "title": "single dispense: the same completion twice (same key) is one dispensing and one stock movement; a second dispensing of the same line beyond the prescribed quantity is refused",
    "status": "passed",
-   "durationMs": 1119,
+   "durationMs": 1111,
    "flows": [
     "F3-erx"
    ],
@@ -1156,7 +1163,7 @@
    "file": "xp-04-lab-correction",
    "title": "setup B1. the doctor issues an electronic order; it reaches Kiorex as the issuer signed it and the linked patient sees it",
    "status": "passed",
-   "durationMs": 1050,
+   "durationMs": 1047,
    "flows": [
     "F4-lab"
    ],
@@ -1166,7 +1173,7 @@
    "file": "xp-04-lab-correction",
    "title": "setup B2. the patient books exactly the ordered test at the lab; the lab verifies the order (digest, version, validity) and creates it linked; the Clinic learns the lab order id",
    "status": "passed",
-   "durationMs": 1574,
+   "durationMs": 1584,
    "flows": [
     "F4-lab"
    ],
@@ -1176,7 +1183,7 @@
    "file": "xp-04-lab-correction",
    "title": "setup B3. collection, result, validation and release at the lab (KIOREX_VAULT); structured values reach the wallet and the Clinic; the PHI-free link reaches the vault",
    "status": "passed",
-   "durationMs": 1210,
+   "durationMs": 1225,
    "flows": [
     "F4-lab"
    ],
@@ -1186,7 +1193,7 @@
    "file": "xp-04-lab-correction",
    "title": "correction: the lab corrects the released result (85 -> 92), signs version 2 and releases it; LabReportCorrected and the v2 release leave the lab once each",
    "status": "passed",
-   "durationMs": 582,
+   "durationMs": 585,
    "flows": [
     "F4-lab"
    ],
@@ -1206,7 +1213,47 @@
    "file": "xp-04-lab-correction",
    "title": "G-P0-01: the correction reaches the ORDERING CLINIC: the doctor sees 92, the 85 is withdrawn or superseded",
    "status": "passed",
-   "durationMs": 4,
+   "durationMs": 3012,
+   "flows": [
+    "F4-lab"
+   ],
+   "qualifier": null
+  },
+  {
+   "file": "xp-04b-lab-correction-direct",
+   "title": "the Clinic doctor issues the order; the Clinic integration places it at the Lab (KIORLY_CLINIC client, sourceRef = the Clinic order id, consent KIORLY_CLINIC_IMPORT)",
+   "status": "passed",
+   "durationMs": 29,
+   "flows": [
+    "F4-lab"
+   ],
+   "qualifier": null
+  },
+  {
+   "file": "xp-04b-lab-correction-direct",
+   "title": "v1: collection, result 85, validation and release on KIORLY_CLINIC_IMPORT; the Lab signs it to the Clinic callback and the doctor sees 85",
+   "status": "passed",
+   "durationMs": 1101,
+   "flows": [
+    "F4-lab"
+   ],
+   "qualifier": null
+  },
+  {
+   "file": "xp-04b-lab-correction-direct",
+   "title": "correction: 85 -> 92, version 2 signed and released; LabReportCorrected and the v2 release leave the Lab for the Clinic once each, SENT",
+   "status": "passed",
+   "durationMs": 591,
+   "flows": [
+    "F4-lab"
+   ],
+   "qualifier": null
+  },
+  {
+   "file": "xp-04b-lab-correction-direct",
+   "title": "the ordering Clinic shows v2 current and v1 SUPERSEDED, the doctor sees 92 (85 withdrawn), exactly one correction applied",
+   "status": "passed",
+   "durationMs": 3016,
    "flows": [
     "F4-lab"
    ],
@@ -1216,7 +1263,7 @@
    "file": "xp-05-radiology",
    "title": "Clinic: the verified doctor issues an electronic referral (immutable digest, version 1); RadiologyReferralIssued leaves the Clinic signed and Kiorex records it",
    "status": "passed",
-   "durationMs": 1035,
+   "durationMs": 533,
    "flows": [
     "F5-radiology"
    ],
@@ -1246,7 +1293,7 @@
    "file": "xp-05-radiology",
    "title": "Health Passport at the centre: the patient issues a QR at Kiorex, Radiology redeems it through the real signed partner route, the patient approves, staff LINK it to the centre's patient (the per-centre Kiorex reference a release needs)",
    "status": "passed",
-   "durationMs": 69,
+   "durationMs": 72,
    "flows": [
     "F5-radiology"
    ],
@@ -1256,7 +1303,7 @@
    "file": "xp-05-radiology",
    "title": "Radiology RIS end to end on the referral: booking, check-in, ID sighted, screening, acquisition, DICOM upload into the in-process SIMULATED PACS (RM_MODE=simulated; no real PACS), QC, report drafted, signed, released",
    "status": "passed",
-   "durationMs": 36,
+   "durationMs": 35,
    "flows": [
     "F5-radiology"
    ],
@@ -1276,7 +1323,7 @@
    "file": "xp-05-radiology",
    "title": "Radiology -> Kiorex: the centre's own signed dispatcher delivers RadiologyReportReleased (contract envelope) to the Kiorex radiology webhook once; only report and critical events leave the centre",
    "status": "passed",
-   "durationMs": 504,
+   "durationMs": 1009,
    "flows": [
     "F5-radiology"
    ],
@@ -1286,7 +1333,7 @@
    "file": "xp-05-radiology",
    "title": "Kiorex radiology consumer refuses a forged signature (401), a non-report type from the radiology key (403), and answers a replay as DUPLICATE",
    "status": "passed",
-   "durationMs": 13,
+   "durationMs": 17,
    "flows": [
     "F5-radiology"
    ],
@@ -1296,7 +1343,7 @@
    "file": "xp-05-radiology",
    "title": "FINDING: the patient view at Kiorex (/me/imaging/reports) reads through the MOCK imaging port: no real centre data can appear there",
    "status": "passed",
-   "durationMs": 4,
+   "durationMs": 5,
    "flows": [
     "F5-radiology"
    ],
@@ -1316,7 +1363,7 @@
    "file": "xp-06-payment",
    "title": "deposit: checkout -> fake PSP captures once -> ledger CAPTURE balanced into HELD -> the Clinic records ONE held deposit",
    "status": "passed",
-   "durationMs": 584,
+   "durationMs": 590,
    "flows": [
     "F6-payment"
    ],
@@ -1326,7 +1373,7 @@
    "file": "xp-06-payment",
    "title": "visit completed at the Clinic -> Kiorex releases the deposit to the clinic payable (HELD -> PAYABLE, once)",
    "status": "passed",
-   "durationMs": 558,
+   "durationMs": 555,
    "flows": [
     "F6-payment"
    ],
@@ -1336,7 +1383,7 @@
    "file": "xp-06-payment",
    "title": "payout run pays the released deposit out ONCE, the Clinic records the payout (signed marketplace API), a second run pays nothing more",
    "status": "passed",
-   "durationMs": 2028,
+   "durationMs": 2032,
    "flows": [
     "F6-payment"
    ],
@@ -1346,7 +1393,7 @@
    "file": "xp-06-payment",
    "title": "reconciliation: a PSP settlement file is imported idempotently (same hash, same file); the matched capture raises no discrepancy, an unknown PSP line and a wrong amount are reported",
    "status": "passed",
-   "durationMs": 26,
+   "durationMs": 33,
    "flows": [
     "F6-payment"
    ],
@@ -1356,7 +1403,7 @@
    "file": "xp-06-payment",
    "title": "provider timeout / callback never arrives: the intent stays CREATED after the status poll, the booking deposit is not PAID, no capture is posted (never success without a verified outcome)",
    "status": "passed",
-   "durationMs": 1620,
+   "durationMs": 1616,
    "flows": [
     "F6-payment"
    ],
@@ -1396,7 +1443,7 @@
    "file": "xp-07-failure-injection",
    "title": "Clinic marketplace API: a replayed nonce and a stale signature are refused; nothing is booked",
    "status": "passed",
-   "durationMs": 6,
+   "durationMs": 7,
    "flows": [
     "F2-appointment-booking"
    ],
@@ -1406,7 +1453,7 @@
    "file": "xp-07-failure-injection",
    "title": "provider outage: the Clinic is stopped while Kiorex confirms a held booking -> no false CONFIRMED; after restart exactly one appointment exists for the booking",
    "status": "passed",
-   "durationMs": 3622,
+   "durationMs": 3629,
    "flows": [
     "F2-appointment-booking"
    ],
@@ -1416,7 +1463,7 @@
    "file": "xp-07-failure-injection",
    "title": "consent revoked BEFORE the hand-off: the Clinic refuses to hand the prescription to any pharmacy; nothing goes on the outbox",
    "status": "passed",
-   "durationMs": 118,
+   "durationMs": 110,
    "flows": [
     "F3-erx"
    ],
@@ -1426,7 +1473,7 @@
    "file": "xp-07-failure-injection",
    "title": "G-P0-02: consent revoked AFTER the hand-off is published to Kiorex (PatientConsentRevoked on the Clinic outbox), so downstream copies can be withdrawn",
    "status": "passed",
-   "durationMs": 3059,
+   "durationMs": 3047,
    "flows": [
     "F3-erx"
    ],
@@ -1436,7 +1483,7 @@
    "file": "xp-07-failure-injection",
    "title": "cross-tenant (Clinic): another clinic group cannot read, change or cancel this patient, encounter or prescription",
    "status": "passed",
-   "durationMs": 26,
+   "durationMs": 31,
    "flows": [
     "F3-erx"
    ],
@@ -1446,7 +1493,7 @@
    "file": "xp-07-failure-injection",
    "title": "cross-patient (Kiorex): patient 2 cannot read or cancel patient 1 bookings, prescriptions or lab orders",
    "status": "passed",
-   "durationMs": 15,
+   "durationMs": 13,
    "flows": [
     "F3-erx"
    ],
@@ -1476,7 +1523,7 @@
    "file": "xp-08-comms",
    "title": "F1 OTP: the WhatsApp attempt FAILS, the hub falls back to SMS, SMS is delivered, and exactly one CommunicationDelivered is produced",
    "status": "passed",
-   "durationMs": 37,
+   "durationMs": 34,
    "flows": [
     "COMMS-ADR-101"
    ],
@@ -1486,7 +1533,7 @@
    "file": "xp-08-comms",
    "title": "F4 hub DOWN: the Pharmacy keeps working; a WhatsApp staff alert (shift variance) is outside the STAFF_ALERT hub chain, so the existing sender delivers it and nothing waits for or queues to the hub (kiorly-pharmacy 7e57730)",
    "status": "passed",
-   "durationMs": 5730,
+   "durationMs": 5737,
    "flows": [
     "COMMS-ADR-101"
    ],
@@ -1506,7 +1553,7 @@
    "file": "xp-08-comms",
    "title": "F5 Lab critical value with the hub DOWN: the alert row and its escalation proceed and no request waits on the hub; the Lab queues the SAFETY_ALERT; after the restart it is delivered exactly once",
    "status": "passed",
-   "durationMs": 5868,
+   "durationMs": 37876,
    "flows": [
     "COMMS-ADR-101"
    ],
@@ -1516,7 +1563,7 @@
    "file": "xp-08-comms",
    "title": "F6 STOP on WhatsApp: the hub suppresses the number, CommunicationOptOutRecorded reaches the Clinic, the next REVIEW_INVITATION is SUPPRESSED, the next APPOINTMENT_REMINDER still goes",
    "status": "passed",
-   "durationMs": 19646,
+   "durationMs": 17673,
    "flows": [
     "COMMS-ADR-101"
    ],
@@ -1526,7 +1573,7 @@
    "file": "xp-08-comms",
    "title": "F2 Clinic reminder in SHADOW mode: one legacy send, the hub gets one dry run (nothing sent by the hub), the comparison is kept on the Clinic row, nothing queued",
    "status": "passed",
-   "durationMs": 8045,
+   "durationMs": 8051,
    "flows": [
     "COMMS-ADR-101"
    ],
@@ -1536,7 +1583,7 @@
    "file": "xp-08-comms",
    "title": "F3 Clinic reminder in PRIMARY mode: the legacy sender is not called, the Clinic outbox hands it to the hub once, the hub accepts it with the Clinic key and its signed status callback reaches the Clinic",
    "status": "passed",
-   "durationMs": 32147,
+   "durationMs": 32197,
    "flows": [
     "COMMS-ADR-101"
    ],
@@ -1546,7 +1593,7 @@
    "file": "xp-08-comms",
    "title": "F7 tenant isolation: a product key cannot read or cancel another product's communication, cannot send for an unbound organisation, and cannot use another product's template",
    "status": "passed",
-   "durationMs": 23,
+   "durationMs": 48,
    "flows": [
     "COMMS-ADR-101"
    ],
@@ -1556,7 +1603,7 @@
    "file": "xp-08-comms",
    "title": "F8 replay: the same signed request twice = NONCE_REUSED; the same idempotency key re-signed = DUPLICATE; the same key with another body = IDEMPOTENCY_KEY_REUSED; one communication row",
    "status": "passed",
-   "durationMs": 29,
+   "durationMs": 26,
    "flows": [
     "COMMS-ADR-101"
    ],
@@ -1566,7 +1613,7 @@
    "file": "xp-08-comms",
    "title": "F9 no PHI: no log line of any service and no Kiorex event, audit row or communication column of this run carries the run's phone numbers, OTP code or variable values",
    "status": "passed",
-   "durationMs": 60,
+   "durationMs": 82,
    "flows": [
     "COMMS-ADR-101"
    ],
@@ -1576,7 +1623,7 @@
    "file": "xp-98-gate-d-clinic",
    "title": "a desk payment replayed with the same Idempotency-Key (twice in parallel, then again) posts ONE payment and one revenue row per method; the same key with another body is refused",
    "status": "passed",
-   "durationMs": 40,
+   "durationMs": 34,
    "flows": [
     "UNMAPPED"
    ],
@@ -1586,7 +1633,7 @@
    "file": "xp-98-gate-d-clinic",
    "title": "Clinic ledger invariants hold over the whole private database (CL1-CL9 credit wallets, lots, reservations, usage units, allocations, refunds, idempotency; C1-C2 deposits)",
    "status": "passed",
-   "durationMs": 8,
+   "durationMs": 6,
    "flows": [
     "UNMAPPED"
    ],
@@ -1596,7 +1643,7 @@
    "file": "xp-99-invariants",
    "title": "Gate D: Kiorex Pay ledger invariants hold (D1 balanced tx, D2 trial balance, D3 single capture, D4 no negative liability, D5 refund bounds, D6/D7 no money without a capture)",
    "status": "passed",
-   "durationMs": 8,
+   "durationMs": 7,
    "flows": [
     "F6-payment"
    ],
@@ -1606,7 +1653,7 @@
    "file": "xp-99-invariants",
    "title": "Gate D: Clinic deposits and Pharmacy stock invariants hold",
    "status": "passed",
-   "durationMs": 10,
+   "durationMs": 9,
    "flows": [
     "F6-payment"
    ],
@@ -1636,7 +1683,7 @@
    "file": "30-security",
    "title": "Kiorex: dev inbox / payment simulators / whatsapp conversation / swagger are gone",
    "status": "passed",
-   "durationMs": 11,
+   "durationMs": 10,
    "flows": [
     "SECURITY"
    ],
@@ -1646,7 +1693,7 @@
    "file": "30-security",
    "title": "Clinic: dev inbox, swagger, fixed signup OTP and dev reset links are off even though the env tries to enable them",
    "status": "passed",
-   "durationMs": 19,
+   "durationMs": 21,
    "flows": [
     "SECURITY"
    ],
@@ -1656,7 +1703,7 @@
    "file": "30-security",
    "title": "Pharmacy / Lab: dev provider tools, dev login and swagger are refused",
    "status": "passed",
-   "durationMs": 26,
+   "durationMs": 22,
    "flows": [
     "SECURITY"
    ],
@@ -1706,7 +1753,7 @@
    "file": "30-security",
    "title": "forged and tampered access tokens are refused by all four APIs",
    "status": "passed",
-   "durationMs": 60,
+   "durationMs": 35,
    "flows": [
     "SECURITY"
    ],
@@ -1716,7 +1763,7 @@
    "file": "30-security",
    "title": "a Kiorex patient token is not accepted by the Clinic, Pharmacy or Lab APIs",
    "status": "passed",
-   "durationMs": 2,
+   "durationMs": 1,
    "flows": [
     "SECURITY"
    ],
@@ -1746,7 +1793,7 @@
    "file": "30-security",
    "title": "implicit / token response types are refused and refresh-token reuse is rejected",
    "status": "passed",
-   "durationMs": 28,
+   "durationMs": 23,
    "flows": [
     "SECURITY"
    ],
@@ -1756,7 +1803,7 @@
    "file": "30-security",
    "title": "accepts one valid call and refuses every replay / forgery",
    "status": "passed",
-   "durationMs": 206,
+   "durationMs": 211,
    "flows": [
     "SECURITY"
    ],
@@ -1776,7 +1823,7 @@
    "file": "30-security",
    "title": "another patient and anonymous callers cannot read, confirm, cancel or pay for a booking",
    "status": "passed",
-   "durationMs": 7,
+   "durationMs": 9,
    "flows": [
     "SECURITY"
    ],
@@ -1786,7 +1833,7 @@
    "file": "30-security",
    "title": "a patient token never reaches ops / admin / control-plane routes",
    "status": "passed",
-   "durationMs": 7,
+   "durationMs": 6,
    "flows": [
     "SECURITY"
    ],
@@ -1796,7 +1843,7 @@
    "file": "30-security",
    "title": "clinic staff of one tenant cannot read another tenant (cross-tenant ids, anonymous, forged tenantId)",
    "status": "passed",
-   "durationMs": 154,
+   "durationMs": 152,
    "flows": [
     "SECURITY"
    ],
@@ -1806,7 +1853,7 @@
    "file": "30-security",
    "title": "12 parallel holds on one slot create exactly one hold",
    "status": "passed",
-   "durationMs": 126,
+   "durationMs": 125,
    "flows": [
     "SECURITY"
    ],
@@ -1816,7 +1863,7 @@
    "file": "30-security",
    "title": "parallel capture + parallel cancel: one capture, exactly one full refund, replayed completion is inert",
    "status": "passed",
-   "durationMs": 1345,
+   "durationMs": 1357,
    "flows": [
     "SECURITY"
    ],
@@ -1826,7 +1873,7 @@
    "file": "30-security",
    "title": "ops partial refunds: bad amounts are rejected, parallel refunds can never exceed what was captured",
    "status": "passed",
-   "durationMs": 1111,
+   "durationMs": 1109,
    "flows": [
     "SECURITY"
    ],
@@ -1836,7 +1883,7 @@
    "file": "30-security",
    "title": "ON CONFLICT DO UPDATE / INSERT..SELECT / Tenant / FeatureFlag / cross-tenant rows never execute",
    "status": "passed",
-   "durationMs": 574,
+   "durationMs": 573,
    "flows": [
     "SECURITY"
    ],
@@ -1846,7 +1893,7 @@
    "file": "30-security",
    "title": "rotating X-Forwarded-For for one e-mail is throttled per account",
    "status": "passed",
-   "durationMs": 1031,
+   "durationMs": 1019,
    "flows": [
     "SECURITY"
    ],
@@ -1876,7 +1923,7 @@
    "file": "30-security",
    "title": "webhook targets that are internal, metadata, loopback or non-https are refused at creation",
    "status": "passed",
-   "durationMs": 274,
+   "durationMs": 280,
    "flows": [
     "SECURITY"
    ],
@@ -1886,7 +1933,7 @@
    "file": "30-security",
    "title": "GET path and query parameters",
    "status": "passed",
-   "durationMs": 373,
+   "durationMs": 365,
    "flows": [
     "SECURITY"
    ],
@@ -1896,7 +1943,7 @@
    "file": "30-security",
    "title": "malformed and oversized JSON bodies on public POST endpoints",
    "status": "passed",
-   "durationMs": 52,
+   "durationMs": 48,
    "flows": [
     "SECURITY"
    ],
@@ -1916,7 +1963,7 @@
    "file": "30-security",
    "title": "every growth route read from the controllers: non-public routes need a session (401), admin routes refuse a patient (403), public routes answer without a 5xx and never hand out a stack",
    "status": "passed",
-   "durationMs": 234,
+   "durationMs": 225,
    "flows": [
     "SECURITY"
    ],

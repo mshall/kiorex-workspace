@@ -88,18 +88,14 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 
 | Repo | Commit | Local checkout was |
 |---|---|---|
-| kiorly-clinic | `49f89028` | `aa197ff5` |
+| kiorly-clinic | `5af9e8f7` | `aa197ff5` |
 | kiorex-platform | `c921f036` | `f3393250` |
 | kiorly-pharmacy | `067ae441` | `b25a7e66` |
-| kiorly-lab | `1c1c3e35` | `1c1c3e35` |
+| kiorly-lab | `336f6b6e` | `336f6b6e` |
 | kiorly-radiology | `3d595e51` | `3985cd49` |
 | kiorex-account | `282c7928` | `fffe2eac` |
-| kiorex-erx-core | `5a36f7db` | `5a36f7db` |
-| kiorex-patient-identity | `104865c8` | `957a246a` |
-| kiorex-pay-contract | `243b3d1b` | `578d8fba` |
-| kiorly-staff-app | `176de92c` | `3920036b` |
 | kiorex-contracts | `b7cc41f7` | `b7cc41f7` |
-| workspace-root | `16be57f7` | `16be57f7` |
+| workspace-root | `5c267e58` | `5c267e58` |
 
 ### What is in the registries
 
@@ -179,7 +175,7 @@ Pinned shared packages (`@kiorex/engines` source is 0.9.1): kiorly-clinic 0.9.0,
 
 ### Dependencies and cycles
 
-Reference design: 219 declared engine edges; observed from shared-module imports: 17. **Package cycles: 0 runtime, 0 including dev. Module import cycles inside `@kiorex/engines`: 0. Radiology-family package cycles: 0.** 43 workspace packages were read. Business-level cycles in the reference design (4 component(s)) are expected because workflows run both ways; they are not package cycles. Three observed shared-module edges are not in the reference design (E09 to E45, E10 to E45, E28 to E45, all through the shared webhook and transport helpers); the `providers.ts` aggregator edges are listed as aggregator imports.
+Reference design: 219 declared engine edges; observed from shared-module imports: 17. **Package cycles: 0 runtime, 0 including dev. Module import cycles inside `@kiorex/engines`: 0. Radiology-family package cycles: 0.** 38 workspace packages were read. Business-level cycles in the reference design (4 component(s)) are expected because workflows run both ways; they are not package cycles. Three observed shared-module edges are not in the reference design (E09 to E45, E10 to E45, E28 to E45, all through the shared webhook and transport helpers); the `providers.ts` aggregator edges are listed as aggregator imports.
 
 ### Events: registered vs real
 
@@ -847,6 +843,7 @@ Dimensions are independent and never averaged. `tests` uses the Phase 0 evidence
 | G-XP-02 | P1 | Lab correction: the Kiorex wallet keeps the version-1 LAB_STRUCTURED record VERIFIED after a corrected version 2 is released | close-platform (Kiorex wallet), close-lab (event shape) | LabReportCorrected relay (G-P0-01) | The patient sees an outdated value as current | xp-04 'correction reaches Kiorex' passes: v1 not VERIFIED once v2 is released | S |
 | G-XP-03 | P2 | Clinic identity and registration events leave the Clinic only with PATIENT_IDENTITY_EVENTS_OUTBOX=on (default off) | Founder decision, close-clinic | ADR-102 consumer set | With the default, Kiorex never hears registration outcomes; the xp harness runs with the switch on and says so | decision recorded: default stays off or on per environment | S |
 | G-XP-04 | P2 | RECEPTIONIST cannot manage QR self-registration without a nav-tab grant (not in PATIENT_MUTATE_ROLES) | Founder decision, close-clinic | none | The front desk may be unable to run the registration inbox it is designed for | decision recorded; role matrix test updated either way | S |
+| G-XP-05 | P2 | Founder decision: should a DIRECT Clinic lab order (Lab -> Clinic, LAB_CLINIC_EVENTS=on, consent KIORLY_CLINIC_IMPORT) also receive structured result values? | Founder decision, close-lab, close-clinic | ADR-080 amendment if yes (today LabStructuredResultsShared goes only to a consenting Kiorex vault) | On the direct path the ordering doctor gets the signed report link and version (correction and supersede proven) but no trended values; on the relay path values arrive | decision recorded; if yes: ADR-080 amended, Lab fan-out of LabStructuredResultsShared under KIORLY_CLINIC_IMPORT, xp-04b asserts the corrected value at the Clinic | M |
 
 ### Keeping it honest: the fitness check
 
