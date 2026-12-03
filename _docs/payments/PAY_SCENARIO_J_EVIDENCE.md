@@ -2,7 +2,7 @@
 
 Mandate 37 J: provider execution and payment configuration are not coupled to AWS-specific secrets or services. Owner: WS4. Check: `platform/test/pay-cloud-portability.test.ts` (run `cd platform && node --test test/pay-cloud-portability.test.ts`; `WRITE_EVIDENCE=1` refreshes `platform/ops/results/pay-scenario-j.json`).
 
-## Result, 3 Dec 2026: PARTIAL (FIXTURE_TESTED)
+## First run, 3 Dec 2026: PARTIAL (FIXTURE_TESTED)
 
 Scanned: kiorex-platform working tree `6ac88516`, kiorex-pay-contract `578d8fb`, workspace `bff9588`.
 
@@ -23,8 +23,19 @@ Scanned: kiorex-platform working tree `6ac88516`, kiorex-pay-contract `578d8fb`,
 | J-OPEN-3 | `pay-connection.service.ts` shows sandbox references as `/kiorex/staging/...`. The infrastructure and the store use `test`, `pilot` and `prod`. | Take the segment from `SECRET_ENVIRONMENT`. |
 | J-OPEN-4 | `PAY_LINK_SECRET` is read from the environment but is missing from the `PSP_SECRETS` catalogue, so it has no reference, no container and no readiness check. | Add the purpose `pay-link-secret` to the catalogue and to the module's `purposes`. |
 
-## Status update, 3 Dec 2026 (later)
-WS2 accepted the integration and reports J-OPEN-3 and J-OPEN-4 fixed on branch `pay/ws2`. They are not on main yet, so the result above stands. `pay-link-secret` now has a container in `payment_secrets`. J2 also checks that per-account references `/kiorex/<env>/<name>` (control-plane `ProviderAccount.secretRefs`) are neutral.
+## Rerun, 3 Dec 2026 (later): still PARTIAL, 2 open
+
+Scanned: kiorex-platform origin/main `f6358d36` (WS2 fixes in `0879bade`), workspace `8f08c64`. WS4 reran the check independently in a clean checkout of that commit.
+
+| Check | Result |
+|---|---|
+| J1 | PASS (89 files) |
+| J2 | PASS (17 purposes, `pay-link-secret` included; per-account `/kiorex/<env>/<name>` references are neutral) |
+| J3 | PASS (17 x 3 stores) |
+| J4 | PASS |
+| J5 | OPEN: J-OPEN-1, J-OPEN-2 |
+
+Closed: J-OPEN-3 (`secretEnvSegment()` reads `SECRET_ENVIRONMENT`) and J-OPEN-4 (`pay-link-secret` added to `PSP_SECRETS`, with a container in `payment_secrets`). Still open: J-OPEN-1 and J-OPEN-2, which WS2 is doing next on engines 0.11.1. Step 7 (`channel-config`) is coordinated by WS4 if that area is busy.
 
 ## What is not claimed
 - No real call to AWS or Huawei Cloud was made. Huawei facts come from the official API reference read on 3 Dec 2026. The Egypt region, the CSMS endpoint host, the IAM action names and the event type names are unverified (founder actions in `PAY_SECURITY_ARCHITECTURE.md` section 5).

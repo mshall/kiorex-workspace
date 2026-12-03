@@ -2,11 +2,11 @@
   "scenario": "J cloud portability",
   "date": "2026-12-03",
   "checks": {
-    "J1": "PASS 75 files scanned",
-    "J2": "PASS 16 PSP secret purposes neutral; containers on AWS and Huawei; CSMS names within 64",
-    "J3": "PASS 16 references x 3 stores resolved from one configuration",
+    "J1": "PASS 89 files scanned",
+    "J2": "PASS 17 PSP secret purposes neutral; containers on AWS and Huawei; CSMS names within 64; per-account bare refs /kiorex/<env>/<name> neutral",
+    "J3": "PASS 17 references x 3 stores resolved from one configuration",
     "J4": "PASS payment_secrets aws/huawei identical variables and outputs; kx-lib.sh secret contract on both clouds (Huawei path UNVERIFIED at runtime)",
-    "J5": "OPEN J-OPEN-1, J-OPEN-2, J-OPEN-3, J-OPEN-4"
+    "J5": "OPEN J-OPEN-1, J-OPEN-2"
   },
   "open": [
     {
@@ -20,24 +20,12 @@
       "what": "pay reads provider secrets straight from process.env by variable name; no resolver, so no readiness gate on the reference, no rotation awareness, no expiry, no environment pinning",
       "owner": "WS2",
       "fix": "resolve PSP_SECRETS through secretStore (assertAll at boot, resolve at adapter construction, resolveForVerification for webhooks)"
-    },
-    {
-      "id": "J-OPEN-3",
-      "what": "pay-connection.service.ts builds references with environment segment 'staging' for sandbox; infra and the secret store use test | pilot | prod, so the displayed reference names a secret that the IaC never creates",
-      "owner": "WS2",
-      "fix": "take the segment from SECRET_ENVIRONMENT"
-    },
-    {
-      "id": "J-OPEN-4",
-      "what": "PAY_LINK_SECRET (pay-link signing) is read from process.env but is not in the PSP_SECRETS catalogue, so it has no reference, no IaC container and no readiness check",
-      "owner": "WS2",
-      "fix": "add purpose pay-link-secret to PSP_SECRETS and to infra payment_secrets purposes"
     }
   ],
   "scanned": {
-    "kiorex-platform": "6ac88516",
+    "kiorex-platform": "f6358d36",
     "kiorex-pay-contract": "578d8fb",
-    "workspace": "bff9588"
+    "workspace": "8f08c64"
   },
   "result": "PARTIAL: no AWS service or SDK coupling in provider execution; open configuration couplings listed"
 }
