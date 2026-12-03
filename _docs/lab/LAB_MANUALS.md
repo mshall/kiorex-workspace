@@ -162,6 +162,7 @@ Menu entries appear only for roles allowed to use them. If something is missing,
 
 ### 3. Analyzer results
 - Messages arrive through the Lab Gateway. **Devices** (`/devices`): keys (shown once; rotate gives a grace period; revoke is final), the device registry badge, and **unmatched results**.
+- **Connection and mapping** (Devices > Device registry, per instrument; Lab Device Gateway, ADR-106, off until each model is validated): how the gateway reaches the analyzer, a credential **reference** only (never the password), and the device code mapping with unit and measuring range. Results from a gateway arrive preliminary; a held result (unknown code, wrong unit, outside the measuring range) waits in **Unmatched results** with its reason. Vendor checklist: `_docs/lab/LAB_DEVICE_ONBOARDING.md`.
 - An unmatched result is never applied automatically. Link it to a specimen only after the patient-safety check, or dismiss it with a reason.
 - The badge says exactly what was tested. Today every model is "simulated only": do not treat any instrument link as validated.
 
