@@ -27,7 +27,7 @@ Externally blocked items are never marked complete. Architectural readiness is n
 | G19 Gulf local methods | P2 | 24 | WS1 | `card.mada`, `cash_reference.sadad` in the catalogue | pay-contract tests | Catalogue ready; adapters BLOCKED_EXTERNAL | Adapters | D21 |
 | G20 ZATCA and UAE e-invoicing | n/a | 26 | WS3 | none, by decision | guard tests | UNSUPPORTED (ADR-011) | none | none |
 | G21 BNPL abstraction | P2 | 24 | WS1 | `BnplPort`; `bnpl.valu`, `tabby`, `tamara` | pay-contract tests | Port done; adapters BLOCKED_EXTERNAL | Adapters | D20 |
-| G22 Arabic financial documents | P2 | 26 | WS3 | `kiorex-platform/apps/api/src/finance-documents`; `commissions/bilingual-pdf.ts` | `finance-documents.unit.spec.ts` (36) | FIXTURE_TESTED | DB integration test; copyable Arabic text (ToUnicode map, Clinic and platform copies) | none |
+| G22 Arabic financial documents | P2 | 26 | WS3 | `kiorex-platform/apps/api/src/finance-documents`; `commissions/bilingual-pdf.ts` | `finance-documents.unit.spec.ts` (37), `test/finance-documents.int.spec.ts` (5, private Postgres) | VERIFIED_IMPLEMENTED | Copyable Arabic text (ToUnicode map, Clinic and platform copies) | none |
 | G23 marketplace split settlement | depends on counsel | 20 | WS2, counsel | control plane refuses production approval of MARKETPLACE_SPLIT; separate ledger books | scenarios | BLOCKED_EXTERNAL | Counsel decision, then a provider split capability | D17 |
 
 ## Acceptance scenarios (mandate section 37)

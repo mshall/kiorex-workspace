@@ -16,7 +16,7 @@ On 3 December 2026 the audit found four separate payment stacks (G1), three copi
 | Clinic (and Nurse) | Its own `PaymentGateway` with a mock-shaped Paymob gateway, bridged to pay-contract 0.1.0. It is not yet a client of the product API | FIXTURE_TESTED; migration is WS5 |
 | Pharmacy, Lab | `PaymentProvider` re-exports pay-contract 0.2.0 vendor code. The subscription charge port fails closed (`LG-SUB-5`) | FIXTURE_TESTED; migration is WS5 |
 | Radiology, Dental | Local append-only ledgers only. No online payment (G5) | NOT_IMPLEMENTED; WS5 |
-| Tax authority documents | Excluded by founder decision ADR-011 (reaffirmed 3 Dec 2026). Kiorex issues bilingual receipts, commission invoices with configurable VAT, and accountant exports | UNSUPPORTED (G6, G20); G22 FIXTURE_TESTED |
+| Tax authority documents | Excluded by founder decision ADR-011 (reaffirmed 3 Dec 2026). Kiorex issues bilingual receipts, commission invoices with configurable VAT, and accountant exports | UNSUPPORTED (G6, G20); G22 VERIFIED_IMPLEMENTED (private DB) |
 
 ```mermaid
 flowchart LR
@@ -82,7 +82,7 @@ Rules of the target, each already enforced in code where the label says so:
 | Payouts and disputes | `pay/pay-payouts.service.ts`; flag `KX_PAY_PAYOUT_LIFECYCLE` | WS2 | SIMULATED (payout-file rail) |
 | Saved methods (G4) | `PaymentMethodToken`; product API `saved-methods` | WS2 | SIMULATED |
 | Commissions | `kiorex-platform/apps/api/src/commissions` | WS2 | VERIFIED_IMPLEMENTED; split settlement BLOCKED_EXTERNAL (counsel) |
-| Financial documents (receipts, commission invoices, accountant CSV) | `kiorex-platform/apps/api/src/finance-documents` | WS3 | FIXTURE_TESTED |
+| Financial documents (receipts, commission invoices, accountant CSV) | `kiorex-platform/apps/api/src/finance-documents` | WS3 | VERIFIED_IMPLEMENTED (private DB) |
 | Payment secrets | `pay/pay-secrets.ts` over `@kiorex/engines` `secretStore` | WS2, WS4 | FIXTURE_TESTED |
 | Metrics and alerts | `pay/pay-metrics.service.ts`; `platform/observability/payments` | WS2, WS4 | BUILT, not deployed |
 | Provider Adapter SDK, client SDK, test kit | `kiorex-pay-contract` (`ports.ts`, `manifest.ts`, `sdk/`, `testkit/`, `client/`, `reference/`) | WS1 | VERIFIED_IMPLEMENTED |
