@@ -358,7 +358,9 @@ services:
     core: false
     envs: [test]
     status: planned
-    note: "3 Dec 2026 (founder approval): kx-test only. dental-web serves /app/ and proxies dental-api on the same origin. No URL env needed today (KD_CORS_ORIGINS optional)."
+    note: "3 Dec 2026 (founder approval): kx-test only. dental-web serves /app/ and proxies dental-api on the same origin. KD_CORS_ORIGINS is its own origin only (same-origin calls need no CORS; it gives the deploy tool the required dental URL file)."
+    env:
+      KD_CORS_ORIGINS: "{url:kiorly.dental}"
   - id: kiorly.admin
     domain: kiorly
     label: admin
