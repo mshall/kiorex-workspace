@@ -29,24 +29,7 @@
  },
  "kiorly-lab": {
   "engineImports": [],
-  "modules": [
-   "apps/api/src/modules/analysis-qc/results.service.ts: analysis-qc -> specimens/specimen-state (not a public surface of specimens)",
-   "apps/api/src/modules/catalogue/catalogue-import.service.ts: catalogue -> analysis-qc/formula (not a public surface of analysis-qc)",
-   "apps/api/src/modules/catalogue/catalogue.service.ts: catalogue -> analysis-qc/formula (not a public surface of analysis-qc)",
-   "apps/api/src/modules/critical/critical.service.ts: critical -> compliance/policy.rules (not a public surface of compliance)",
-   "apps/api/src/modules/mobile/mobile-modules.ts: mobile -> growth/growth-access (not a public surface of growth)",
-   "apps/api/src/modules/mobile/mobile.service.ts: mobile -> specimens/specimen-state (not a public surface of specimens)",
-   "apps/api/src/modules/orders/home-collection.service.ts: orders -> field-safety/field-visit-map (not a public surface of field-safety)",
-   "apps/api/src/modules/orders/orders.service.ts: orders -> compliance/policy.rules (not a public surface of compliance)",
-   "apps/api/src/modules/orders/orders.service.ts: orders -> field-safety/field-visit-map (not a public surface of field-safety)",
-   "apps/api/src/modules/registry/cumulative-pdf.ts: registry -> release/report-pdf (not a public surface of release)",
-   "apps/api/src/modules/registry/patient-registry.service.ts: registry -> release/report-pdf (not a public surface of release)",
-   "apps/api/src/modules/release/report-pdf.ts: release -> specimens/qr (not a public surface of specimens)",
-   "apps/api/src/modules/release/reports.service.ts: release -> analysis-qc/qc-gate (not a public surface of analysis-qc)",
-   "apps/api/src/modules/release/reports.service.ts: release -> growth/acquisition-fact (not a public surface of growth)",
-   "apps/api/src/modules/storefront/storefront.service.ts: storefront -> compliance/policy.rules (not a public surface of compliance)",
-   "apps/api/src/modules/storefront/storefront.service.ts: storefront -> compliance/policy.rules (not a public surface of compliance)"
-  ],
+  "modules": [],
   "duplicates": []
  },
  "clinics-management": {

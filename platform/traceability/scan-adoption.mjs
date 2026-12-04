@@ -115,7 +115,8 @@ for (const [repo, pk] of Object.entries(importUse)) out.imports[repo] = Object.f
 for (const r of REPOS) {
   const pins = {};
   const stack = [r.path];
-  for (const base of [r.path, join(r.path, "apps/api"), join(r.path, "apps/web"), join(r.path, "apps/dental-api"), join(r.path, "apps"), join(r.path, "packages/dental-domain"), join(r.path, "packages/radiology-domain")]) {
+  const sub = (d) => { try { return readdirSync(join(r.path, d)).map((x) => join(r.path, d, x)); } catch { return []; } };
+  for (const base of [r.path, ...sub("apps"), ...sub("packages")]) {
     try { const j = JSON.parse(readFileSync(join(base, "package.json"), "utf8")); for (const k of ["dependencies", "devDependencies"]) for (const [n, v] of Object.entries(j[k] ?? {})) if (/^@(kiorex|kiorly)\//.test(n)) pins[n] = v; } catch {}
   }
   out.pinned[r.id] = pins;

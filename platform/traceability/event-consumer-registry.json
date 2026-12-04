@@ -4,12 +4,12 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "4628c001",
+    "sha": "d7f63581",
     "ref": "origin/main",
     "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "67c4d367",
+    "sha": "452020b9",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "0a795daa",
+    "sha": "a4239a06",
     "ref": "origin/main",
-    "localHead": "17d947dd"
+    "localHead": "2c81a4a4"
    }
   },
   "labels": [
@@ -5294,6 +5294,7 @@
   {
    "eventType": "VerticalVisitOutcome",
    "aliases": [],
+   "ownerEngine": "E13",
    "registryProducer": "kiorly-dental",
    "contractStatus": "v2-draft",
    "aggregateType": "VerticalBooking",
@@ -5308,7 +5309,16 @@
     }
    ],
    "requiredConsumerMissing": [],
-   "expectedConsumerEngines": [],
+   "expectedConsumerEngines": [
+    "E14",
+    "E29",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E40",
+    "E41"
+   ],
    "inboxDedupe": "KX: WebhookReceipt by eventId (webhooks.service receive); verified by static read",
    "failureHandling": "processing error drops the receipt so the producer retries; unknown types acknowledged (default IGNORED)",
    "disposition": null
@@ -5425,13 +5435,18 @@
   {
    "eventType": "ProviderRatingUpdated",
    "aliases": [],
+   "ownerEngine": "E41",
    "registryProducer": "kiorex",
    "contractStatus": "v2-draft",
    "aggregateType": "ProviderRating",
    "requiredConsumers": [],
    "consumers": [],
    "requiredConsumerMissing": [],
-   "expectedConsumerEngines": [],
+   "expectedConsumerEngines": [
+    "E36",
+    "E37",
+    "E40"
+   ],
    "inboxDedupe": "UNVERIFIED",
    "failureHandling": "UNVERIFIED",
    "disposition": null

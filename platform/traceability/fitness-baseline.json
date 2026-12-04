@@ -5,6 +5,7 @@
   "CommunicationRequested",
   "MedicationOrderShared",
   "ProviderVerificationDecided",
+  "VerticalVisitOutcome",
   "session.revoked"
  ],
  "gapRefs": {
@@ -17,17 +18,24 @@
   "kiorex-platform:comms.status_callback": "ADR-101: outbox job name that carries the registered Communication* envelopes; not an event",
   "inboundWithoutSignature": "G-P2-02 (route side, 3 Dec 2026): empty at creation; a public cross-product route without a signature needs an ADR",
   "adoption": "R12 (4 Dec 2026): engine x product adoption may only grow; missing cells are REAL_GAP or NOT_REQUIRED in curated/adoption-classification.mjs",
-  "localDuplicates": "R12 (4 Dec 2026): candidate local re-implementations of shared engine functions at that date; may only shrink"
+  "localDuplicates": "R12 (4 Dec 2026): candidate local re-implementations of shared engine functions at that date; may only shrink",
+  "VerticalVisitOutcome": "4 Dec 2026: contract and Kiorex consumer (verticals/vertical-events.service) built ahead of the product producers; emitted once the KVF vertical API lands in the verticals",
+  "kiorex-platform:feedback.rating_push": "4 Dec 2026: outbox job (signed REST push of a provider rating), payload contract ProviderRatingUpdated; not an event",
+  "KX:provider-onboarding.enterpriseApplicationDraft": "4 Dec 2026: @kiorex/engines provider-onboarding (E09) was extracted from this Kiorex function by the provider onboarding work in progress; Kiorex should import the engine and delete its copy (close-platform)"
  },
  "unregisteredEmitted": [
   "kiorex-platform:comms.status_callback",
+  "kiorex-platform:feedback.rating_push",
   "kiorex-platform:kiorly.commission_collection",
   "kiorex-platform:kiorly.commission_rate",
   "kiorex-platform:kiorly.deposit_paid",
   "kiorex-platform:kiorly.payout_recorded",
   "kiorex-platform:kiorly.record_share_consent",
   "kiorex-platform:kiorly.reviews_sync",
+  "kiorex-platform:kiorly_pay.product_event",
+  "kiorex-platform:kiorly_pay.subject_event",
   "kiorex-platform:nurse_lab.status_push",
+  "kiorex-platform:pay.capture_on_confirm",
   "kiorex-platform:pay.corporate_move",
   "kiorex-platform:pay.deposit_captured",
   "kiorex-platform:pay.order_captured",
@@ -44,10 +52,7 @@
   "kiorly-clinic:billing.trial_notification",
   "kiorly-clinic:rep.owner_welcome",
   "kiorly-clinic:staff.invitation",
-  "kiorly-lab:LabFacilityRecordUpdated",
-  "kiorex-platform:kiorly_pay.product_event",
-  "kiorex-platform:kiorly_pay.subject_event",
-  "kiorex-platform:pay.capture_on_confirm"
+  "kiorly-lab:LabFacilityRecordUpdated"
  ],
  "contractPins": {
   "kiorly-clinic": "1.29.0",
@@ -472,11 +477,12 @@
   "KX:arabic-text.shapeArabic:apps/api/src/commissions/bilingual-pdf.ts",
   "KX:audit-chain.stableJson:apps/api/src/seo-settings/seo-settings.schema.ts",
   "KX:pdf-document.parseTrueType:apps/api/src/commissions/bilingual-pdf.ts",
+  "KX:provider-onboarding.enterpriseApplicationDraft:apps/api/src/partner-onboarding/guided-onboarding.ts",
   "KX:secret-store.looksLikeSecretValue:apps/api/src/channel-config/secret-ref.ts",
   "KX:secret-store.parseSecretRef:apps/api/src/channel-config/secret-ref.ts",
   "L:qr-code.formatBits:apps/api/src/modules/specimens/qr.ts",
   "PP:provider-webhook.verifySignature:apps/kiorly-site/src/seo-settings.ts",
-  "R:provider-onboarding.transition:apps/api/src/queue.ts",
-  "R:pdf-document.documentHash:packages/radiology-domain/src/referral.ts"
+  "R:pdf-document.documentHash:packages/radiology-domain/src/referral.ts",
+  "R:provider-onboarding.transition:apps/api/src/queue.ts"
  ]
 }

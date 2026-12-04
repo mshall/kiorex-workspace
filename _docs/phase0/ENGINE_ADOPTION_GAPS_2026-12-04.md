@@ -111,3 +111,20 @@ Functions defined in product source under the exact name of an exported `@kiorex
 | workspace-root | `363fa09d` (origin/main) | `363fa09d` |
 
 Regenerate: see `platform/traceability/README.md` (`snapshot.mjs`, `scan-*.mjs`, `build.mjs`, `render-handbook.mjs`, `check.mjs`).
+
+## Update, 4 Dec 2026 afternoon (regenerated at the tips below)
+
+REAL_GAP count: **6** (was 13). Closed since the morning run, now import-proven: E20:R and E32:R (kiorly-radiology ec65eb2), E32:P (kiorly-pharmacy a925df8), E31:L and E34:L (kiorly-lab 181d57a), E48:PP and E50:PP (Passport on @kiorex/engines 0.10.1). `@kiorly/commerce-kernel` 0.1.0 is mapped (E06, E24, E31, E33); no product imports it yet, so E33:R stays open until Radiology adopts it.
+
+| Engine | Product | Owner | Size |
+|---|---|---|---|
+| E10 Patient Identity | D | dental-prod | M |
+| E20 Clinical Terminology | D | dental-prod | M |
+| E22 Clinical Safety | D | dental-prod | M |
+| E27 Procurement | D | dental-prod | S |
+| E32 Reconciliation and Settlement | D | dental-prod | M |
+| E33 Subscription | R | close-rad-dental | M |
+
+Detector changes in this run: generic identifiers such as `e.type` no longer resolve to every same-named string in a repo (94 false event names from the Clinic's new vertical-events emitter); `provider-onboarding` (E09) mapped; Passport pins read from `apps/*/package.json`. New ratchet entries, each with its reason in `fitness-baseline.json` gapRefs: VerticalVisitOutcome (registered with a Kiorex consumer, no product producer yet), `feedback.rating_push` (outbox job), Kiorex `enterpriseApplicationDraft` (the shared provider-onboarding engine was extracted from it; Kiorex should import the engine).
+
+Tips: kiorly-clinic `d7f63581`, kiorex-platform `452020b9`, kiorly-pharmacy `a925df88`, kiorly-lab `181d57a2`, kiorly-radiology `ec65eb26`, kiorly-dental `1b2a6061`, kiorex-account `2b6231b4`, kiorex-erx-core `5a36f7db`, kiorex-patient-identity `104865c8`, kiorex-pay-contract `b64dbd6d`, kiorly-staff-app `606cc4cb`, kiorex-contracts `203b0658`, workspace-root `a4239a06`.

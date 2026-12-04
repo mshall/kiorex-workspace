@@ -91,8 +91,18 @@ function resolveToken(tok, fileText, repo) {
     // a constant declared in the same file wins over same-named identifiers elsewhere (e.g. `const PUSH = 'nurse_lab.status_push'` vs a channel map key PUSH: 'PUSH')
     const local = idm && fileText ? fileText.match(new RegExp(`\\b(?:const|let|var)\\s+${idm[1].replace(/\$/g, '\\$')}\\s*=\\s*(['"\`])([A-Za-z][A-Za-z0-9_.-]{2,80})\\1`)) : null;
     if (local) out.add(local[2]);
-    else if (idm && repo) { for (const v of constByRepo.get(`${repo}::${idm[1]}`) ?? []) out.add(v); }
-    else if (idm && constMap.has(idm[1])) for (const v of constMap.get(idm[1])) out.add(v);
+    // otherwise resolve only constant-like identifiers (UPPER_SNAKE, PascalCase or a long camelCase name): a generic property such as
+    // `e.type`, `kind` or `name` would pull in every string ever assigned to a key of that name in the repository (4 Dec 2026: 94 false names)
+    else if (idm && (/^[A-Z][A-Z0-9_]{2,}$/.test(idm[1]) || /^[A-Z][A-Za-z0-9]+$/.test(idm[1]) || idm[1].length >= 8)) {
+      if (repo) for (const v of constByRepo.get(`${repo}::${idm[1]}`) ?? []) out.add(v);
+      else if (constMap.has(idm[1])) for (const v of constMap.get(idm[1])) out.add(v);
+    } else if (idm) {
+      // generic identifier (`type`, `kind`, `e.type`): a string-literal union annotation of that name in the same file (e.g.
+      // `type: "ProviderCreditGranted" | "ProviderCreditConsumed"`), plus registered event names only from same-named keys in the repo
+      const ann = fileText ? fileText.match(new RegExp(`\\b${idm[1]}\\??\\s*:\\s*((?:['"][A-Za-z][A-Za-z0-9_.-]{2,80}['"]\\s*\\|?\\s*)+)`)) : null;
+      if (ann) for (const m of ann[1].matchAll(/['"]([A-Za-z][A-Za-z0-9_.-]{2,80})['"]/g)) out.add(m[1]);
+      else for (const v of (repo ? constByRepo.get(`${repo}::${idm[1]}`) : constMap.get(idm[1])) ?? []) if (known.has(v) || /^[a-z][a-z0-9]*(\.[a-z0-9_]+)+$/.test(v)) out.add(v); // registered names, or dotted topic names such as auth.password_reset
+    }
   }
   return [...out];
 }

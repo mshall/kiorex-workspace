@@ -27,19 +27,27 @@ jobs:
         with: { path: kiorex-v2 }
       - name: check out the product repositories next to the workspace
         run: |
-          set -euo pipefail
+          set -uo pipefail
           cd kiorex-v2
-          for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab kiorly-radiology kiorly kiorex-patient-identity kiorex-erx-core; do
-            git clone --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r" || echo "::warning::could not clone $r"
+          : > ../missing-repos.txt
+          # kiorly-dental: own repository since ADR-107 (the vertical registry loads its manifest)
+          for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab kiorly-radiology kiorly-dental kiorly kiorex-patient-identity kiorex-erx-core; do
+            git clone --quiet --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r" || { echo "::warning::could not clone $r (the read token has no access to it)"; echo "$r" >> ../missing-repos.txt; }
           done
-          git clone --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/clinics-management.git" clinics-management
+          git clone --quiet --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/clinics-management.git" clinics-management || { echo "::warning::could not clone clinics-management"; echo clinics-management >> ../missing-repos.txt; }
           # the contract compatibility gate compares HEAD with the previous release tag, so contracts needs its tags
           git -C kiorex-contracts fetch --quiet --tags --unshallow || git -C kiorex-contracts fetch --quiet --tags
+          if [ -s ../missing-repos.txt ]; then echo "Missing: $(paste -sd' ' ../missing-repos.txt)"; fi
       - uses: actions/setup-node@v7
         with: { node-version: 26 }
-      - name: link the Radiology workspace packages (no install scripts)
-        run: cd kiorex-v2/kiorly-radiology && npm ci --ignore-scripts --no-audit --no-fund
-      - name: registry, conformance and fitness functions
-        run: cd kiorex-v2/platform && npm test
+      - name: link the Radiology and Dental workspace packages (no install scripts)
+        run: |
+          for d in kiorly-radiology kiorly-dental; do
+            if [ -d "kiorex-v2/$d" ]; then (cd "kiorex-v2/$d" && npm ci --ignore-scripts --no-audit --no-fund); else echo "::warning::$d not cloned: tests that load it are skipped"; fi
+          done
+      - name: registry, conformance, fitness functions and traceability (all files, or the files that do not need a missing repository)
+        run: cd kiorex-v2/platform && bash ci-test.sh ../../missing-repos.txt
       - name: KPI baseline
-        run: cd kiorex-v2 && node platform/kpi/baseline.ts | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          if grep -qE "kiorly-radiology|kiorly-dental" missing-repos.txt; then echo "::warning::KPI baseline skipped: it loads the Radiology and Dental manifests"; exit 0; fi
+          cd kiorex-v2 && node platform/kpi/baseline.ts | tee -a "$GITHUB_STEP_SUMMARY"

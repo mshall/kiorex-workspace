@@ -4,12 +4,12 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "4628c001",
+    "sha": "d7f63581",
     "ref": "origin/main",
     "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "67c4d367",
+    "sha": "452020b9",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "0a795daa",
+    "sha": "a4239a06",
     "ref": "origin/main",
-    "localHead": "17d947dd"
+    "localHead": "2c81a4a4"
    }
   },
   "labels": [
@@ -1405,6 +1405,7 @@
     "sourceVersion": "0.13.4"
    },
    "eventsOwned": [
+    "VerticalVisitOutcome",
     "VerticalBookingHeld",
     "VerticalBookingHoldResolved",
     "APPOINTMENT_CONFIRMED",
@@ -1425,6 +1426,10 @@
     "DentalAppointmentStateChanged"
    ],
    "eventsEmitsEvidence": [
+    {
+     "event": "VerticalVisitOutcome",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
     {
      "event": "VerticalBookingHeld",
      "emission": "EMITTED_DIRECT_SITE"
@@ -4660,10 +4665,15 @@
     "sourceVersion": "0.13.4"
    },
    "eventsOwned": [
+    "ProviderRatingUpdated",
     "REVIEW_INVITATION_ELIGIBLE",
     "REVIEW_REPLY_POSTED"
    ],
    "eventsEmitsEvidence": [
+    {
+     "event": "ProviderRatingUpdated",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
     {
      "event": "REVIEW_INVITATION_ELIGIBLE",
      "emission": "EMITTED_DIRECT_SITE"

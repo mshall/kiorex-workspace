@@ -222,7 +222,7 @@ for (const d of ENGINES) {
     const pr = AD.proven?.[d.id]?.[p]; const c = per[p]; const src = c ? c.srcApi + c.srcUi : 0; const repo = productRepo[p];
     if (pr) {
       const vers = new Set();
-      for (const v of pr.via) { const pkg = v.startsWith("KVF:") ? "@kiorly/vertical-framework" : v.split(":")[0].replace(/\/[a-z-]+$/, ""); const ver = pinVer(repo, pkg); vers.add(`${pkg} ${ver && ver !== "*" ? ver : pkg === "@kiorly/vertical-framework" && repo === "kiorly-radiology" ? AD.kvfVersion + " (workspace source)" : ver ?? "UNVERIFIED"}`); }
+      for (const v of pr.via) { const pkg = v.startsWith("KVF:") ? "@kiorly/vertical-framework" : v.split(":")[0].replace(/^(@[^/]+\/[^/]+)\/.*$/, "$1"); const ver = pinVer(repo, pkg); vers.add(`${pkg} ${ver && ver !== "*" ? ver : pkg === "@kiorly/vertical-framework" && repo === "kiorly-radiology" ? AD.kvfVersion + " (workspace source)" : ver ?? "UNVERIFIED"}`); }
       return { adoption: "BUILT", basis: "IMPORT_PROVEN", why: `imports ${pr.via.join(", ")} in ${pr.files} file(s)`, version: [...vers].join("; "), files: pr.sample, src };
     }
     if (d.id === "E05" && AD.workspaceManifests?.[p]) return { adoption: "BUILT", basis: "WORKSPACE_MANIFEST", why: `vertical manifest registered in the workspace KVF registry (${AD.workspaceManifests[p]}, ADR-096)`, version: null, files: [AD.workspaceManifests[p]], src };
