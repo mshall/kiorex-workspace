@@ -2,7 +2,7 @@
 // Usage: node platform/observability/payments/generate.ts   (the test fails when generated/ is stale)
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ALERTS, DASHBOARDS, LABELS, METRICS, type Dashboard } from "./definitions.ts";
+import { ALERTS, CLOUDWATCH_ALARMS, CLOUDWATCH_METRICS, DASHBOARDS, LABELS, METRICS, type Dashboard } from "./definitions.ts";
 
 const q = (s: string) => JSON.stringify(s); // a JSON string is a valid YAML double-quoted scalar
 
@@ -35,9 +35,9 @@ export function grafana(d: Dashboard): unknown {
 }
 
 export function catalogueMd(): string {
-  const out = ["# Kiorly Pay metrics catalogue (GENERATED from definitions.ts; do not edit)", "", "Emitters wire these; WS4 defines them. Labels are bounded vocabularies or opaque ids only; no patient, card, amount, reference or free text.", "",
-    "| Metric | Type | Labels | Emitter | Meaning |", "|---|---|---|---|---|"];
-  for (const m of METRICS) out.push(`| \`${m.name}\` | ${m.type} | ${m.labels.map((l) => `\`${l}\``).join(", ") || "none"} | ${m.emitter} | ${m.help} |`);
+  const out = ["# Kiorly Pay metrics catalogue (GENERATED from definitions.ts; do not edit)", "", "Emitters wire these; WS4 defines them. Status `emitted` = kiorex-platform PayMetricsService exposes it today under this name; `planned` = specified, not yet emitted (rules on it cannot fire yet). Labels are bounded vocabularies or opaque ids only; no patient, card, amount, reference or free text.", "",
+    "| Metric | Type | Labels | Emitter | Status | Meaning |", "|---|---|---|---|---|---|"];
+  for (const m of METRICS) out.push(`| \`${m.name}\` | ${m.type} | ${m.labels.map((l) => `\`${l}\``).join(", ") || "none"} | ${m.emitter} | ${m.emitted ? "emitted" : "planned"} | ${m.help} |`);
   out.push("", "## Label vocabularies", "", "| Label | Values |", "|---|---|", ...Object.entries(LABELS).map(([k, v]) => `| \`${k}\` | ${v} |`));
   out.push("", "## Alerts", "", "| Alert | Severity | Covers (mandate 38) | Owner | For | Runbook |", "|---|---|---|---|---|---|", ...ALERTS.map((a) => `| ${a.name} | ${a.severity} | ${a.covers} | ${a.owner} | ${a.for} | \`${a.runbook}\` |`));
   return out.join("\n") + "\n";
@@ -46,6 +46,7 @@ export function catalogueMd(): string {
 export function artefacts(): Record<string, string> {
   const files: Record<string, string> = { "prometheus-rules.yaml": rulesYaml(), "METRICS.md": catalogueMd() };
   for (const d of DASHBOARDS) files[`grafana/${d.uid}.json`] = JSON.stringify(grafana(d), null, 2) + "\n";
+  files["cloudwatch-alarms.json"] = JSON.stringify({ _generated: "from platform/observability/payments/definitions.ts by generate.ts; read by infra/tofu/modules/payment_alarms", metrics: CLOUDWATCH_METRICS, alarms: CLOUDWATCH_ALARMS }, null, 2) + "\n";
   return files;
 }
 

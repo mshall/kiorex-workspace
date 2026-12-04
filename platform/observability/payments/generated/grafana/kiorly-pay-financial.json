@@ -73,7 +73,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "max by (currency) (kiorly_pay_ledger_imbalance)"
+          "expr": "max by (currency) (kiorly_pay_ledger_imbalance_minor)"
         }
       ]
     },

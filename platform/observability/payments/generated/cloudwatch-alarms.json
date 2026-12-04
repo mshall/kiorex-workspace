@@ -1,0 +1,157 @@
+{
+  "_generated": "from platform/observability/payments/definitions.ts by generate.ts; read by infra/tofu/modules/payment_alarms",
+  "metrics": [
+    {
+      "name": "kiorly_pay_metrics_scrape_ok",
+      "from": "(publisher: 1 when the scrape returned HTTP 200 and parsed, else 0)",
+      "reduce": "heartbeat",
+      "unit": "Count"
+    },
+    {
+      "name": "kiorly_pay_ledger_imbalance_minor",
+      "from": "kiorly_pay_ledger_imbalance_minor",
+      "reduce": "max_abs",
+      "unit": "None"
+    },
+    {
+      "name": "kiorly_pay_unknown_attempts",
+      "from": "kiorly_pay_unknown_attempts",
+      "reduce": "sum",
+      "unit": "Count"
+    },
+    {
+      "name": "kiorly_pay_unknown_oldest_age_seconds",
+      "from": "kiorly_pay_unknown_oldest_age_seconds",
+      "reduce": "sum",
+      "unit": "Seconds"
+    },
+    {
+      "name": "kiorly_pay_webhook_invalid_signatures_increase",
+      "from": "kiorly_pay_webhook_invalid_signatures_total",
+      "reduce": "increase",
+      "unit": "Count"
+    },
+    {
+      "name": "kiorly_pay_payout_in_transit_oldest_age_seconds",
+      "from": "kiorly_pay_payout_in_transit_oldest_age_seconds",
+      "reduce": "sum",
+      "unit": "Seconds"
+    },
+    {
+      "name": "kiorly_pay_refunds_requested_over_24h",
+      "from": "kiorly_pay_refunds_requested_over_24h",
+      "reduce": "sum",
+      "unit": "Count"
+    },
+    {
+      "name": "kiorly_pay_disputes_evidence_due_soon",
+      "from": "kiorly_pay_disputes_evidence_due_soon",
+      "reduce": "sum",
+      "unit": "Count"
+    },
+    {
+      "name": "kiorly_pay_kill_switches_active",
+      "from": "kiorly_pay_kill_switches_active",
+      "reduce": "sum",
+      "unit": "Count"
+    }
+  ],
+  "alarms": [
+    {
+      "name": "pay-metrics-feed-missing",
+      "alert": "KiorlyPayMetricsFeedMissing",
+      "metric": "kiorly_pay_metrics_scrape_ok",
+      "statistic": "Minimum",
+      "period": 300,
+      "evaluationPeriods": 2,
+      "threshold": 1,
+      "comparison": "LessThanThreshold",
+      "missing": "breaching",
+      "description": "The pay metrics publisher has not scraped successfully for 10 minutes: every other payment alarm is blind (PAY_INCIDENT_RUNBOOK.md#metrics-feed-missing)"
+    },
+    {
+      "name": "pay-ledger-imbalance",
+      "alert": "KiorlyPayLedgerImbalance",
+      "metric": "kiorly_pay_ledger_imbalance_minor",
+      "statistic": "Maximum",
+      "period": 60,
+      "evaluationPeriods": 1,
+      "threshold": 0,
+      "comparison": "GreaterThanThreshold",
+      "missing": "missing",
+      "description": "Ledger debits differ from credits in some currency (PAY_INCIDENT_RUNBOOK.md#ledger-imbalance)"
+    },
+    {
+      "name": "pay-unknown-outcomes-accumulating",
+      "alert": "KiorlyPayUnknownOutcomesAccumulating",
+      "metric": "kiorly_pay_unknown_attempts",
+      "statistic": "Minimum",
+      "period": 300,
+      "evaluationPeriods": 3,
+      "threshold": 5,
+      "comparison": "GreaterThanThreshold",
+      "missing": "missing",
+      "description": "More than 5 attempts with unknown outcome for 15 minutes (PAY_INCIDENT_RUNBOOK.md#unknown-outcomes)"
+    },
+    {
+      "name": "pay-unknown-outcome-stale",
+      "alert": "KiorlyPayUnknownOutcomeStale",
+      "metric": "kiorly_pay_unknown_oldest_age_seconds",
+      "statistic": "Minimum",
+      "period": 300,
+      "evaluationPeriods": 1,
+      "threshold": 3600,
+      "comparison": "GreaterThanThreshold",
+      "missing": "missing",
+      "description": "An unknown outcome is older than 1 hour (PAY_INCIDENT_RUNBOOK.md#unknown-outcomes)"
+    },
+    {
+      "name": "pay-invalid-webhook-spike",
+      "alert": "KiorlyPayInvalidWebhookSpike",
+      "metric": "kiorly_pay_webhook_invalid_signatures_increase",
+      "statistic": "Sum",
+      "period": 600,
+      "evaluationPeriods": 1,
+      "threshold": 10,
+      "comparison": "GreaterThanThreshold",
+      "missing": "notBreaching",
+      "description": "More than 10 rejected webhook signatures in 10 minutes (PAY_INCIDENT_RUNBOOK.md#invalid-webhooks)"
+    },
+    {
+      "name": "pay-payout-in-transit-stale",
+      "alert": "KiorlyPayPayoutInTransitStale",
+      "metric": "kiorly_pay_payout_in_transit_oldest_age_seconds",
+      "statistic": "Minimum",
+      "period": 3600,
+      "evaluationPeriods": 1,
+      "threshold": 259200,
+      "comparison": "GreaterThanThreshold",
+      "missing": "missing",
+      "description": "A submitted payout is unconfirmed after 3 days (PAY_INCIDENT_RUNBOOK.md#payout-failure)"
+    },
+    {
+      "name": "pay-refunds-stuck",
+      "alert": "KiorlyPayRefundsStuck",
+      "metric": "kiorly_pay_refunds_requested_over_24h",
+      "statistic": "Minimum",
+      "period": 1800,
+      "evaluationPeriods": 1,
+      "threshold": 0,
+      "comparison": "GreaterThanThreshold",
+      "missing": "missing",
+      "description": "Refunds still REQUESTED after 24 hours (PAY_INCIDENT_RUNBOOK.md#refunds-stuck)"
+    },
+    {
+      "name": "pay-dispute-evidence-due",
+      "alert": "KiorlyPayDisputeEvidenceDue",
+      "metric": "kiorly_pay_disputes_evidence_due_soon",
+      "statistic": "Minimum",
+      "period": 1800,
+      "evaluationPeriods": 1,
+      "threshold": 0,
+      "comparison": "GreaterThanThreshold",
+      "missing": "missing",
+      "description": "Open disputes need evidence within 3 days (PAY_INCIDENT_RUNBOOK.md#dispute-evidence-due)"
+    }
+  ]
+}

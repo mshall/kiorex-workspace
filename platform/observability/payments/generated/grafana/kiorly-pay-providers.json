@@ -155,8 +155,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (provider) (kiorly_pay_unknown_outcome_open{provider=~\"$provider\"})",
-          "legendFormat": "{{provider}}"
+          "expr": "kiorly_pay_unknown_attempts",
+          "legendFormat": "unknown"
         }
       ]
     },

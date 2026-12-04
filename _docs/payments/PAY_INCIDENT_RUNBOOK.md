@@ -97,3 +97,25 @@ Triggered manually or from any of the above (SEV1).
 2. Preserve evidence: cloud audit trail (CloudTrail or Huawei CTS), application audit chain, inbox payloads. Do not wipe hosts before an image is taken.
 3. If cardholder data may be involved (a compromised checkout page or redirect), notify the acquirer and the affected providers without delay, following their contracts, and engage a PCI Forensic Investigator if they require one. The founder decides on regulator, data-protection and customer notification with counsel (Egypt Personal Data Protection Law; card brand rules).
 4. Review: root cause, fixes, the PCI readiness gaps involved, and updates to this runbook.
+
+## Refunds stuck
+Alert: `KiorlyPayRefundsStuck` (SEV3; payments ops).
+1. List refunds still `REQUESTED` after 24 hours (ops API). Each one is a patient waiting for money.
+2. Check the provider dashboard for the refund reference. If the provider executed it, the status update was lost: run the status sweep. If not, retry through Kiorly Pay with the original idempotency key.
+3. If the provider refused it (for example the capture is too old), use the refund destination flow and tell the patient (template approved by the founder).
+
+## Dispute evidence due
+Alert: `KiorlyPayDisputeEvidenceDue` (SEV3; finance ops).
+1. List disputes due soon (`GET admin/payments/disputes-due`).
+2. Collect the evidence (booking, attendance, invoice, communication log) without medical detail, and submit it before the provider's deadline. A missed deadline loses the dispute by default.
+
+## Kill switch active
+Alert: `KiorlyPayKillSwitchActive` (SEV3, awareness).
+1. Confirm that the stop is intended: look up who set it, when and why in the control-plane audit.
+2. If nobody owns it, treat it as an unauthorised config change (above). Lift it only through the control plane with maker-checker.
+
+## Metrics feed missing
+Alert: `pay-metrics-feed-missing` (CloudWatch, kx-test; SEV3). Every other payment alarm is blind while this is firing.
+1. On the host: `systemctl status kx-pay-metrics.timer` and `journalctl -u kx-pay-metrics -n 20`. The log shows the HTTP status only, never the token.
+2. HTTP 404: the platform has no `PAY_METRICS_TOKEN` (env reference unset, so the route stays closed). HTTP 401: the token in the `platform` secret bag differs from the one the running API loaded; re-render the env and restart the API, or rotate both (rotation runbook).
+3. No status at all: the platform API is down; that is a platform incident first.

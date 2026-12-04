@@ -1,0 +1,6 @@
+[Unit]
+Description=Kiorly Pay metrics to CloudWatch (one scrape)
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/kx/kx-pay-metrics.sh

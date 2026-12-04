@@ -44,24 +44,24 @@ groups:
           summary: "Provider {{ $labels.provider }} p95 latency above 8s"
           runbook: "_docs/payments/PAY_INCIDENT_RUNBOOK.md#provider-outage"
       - alert: KiorlyPayUnknownOutcomesAccumulating
-        expr: "sum by (provider) (kiorly_pay_unknown_outcome_open) > 5"
+        expr: "kiorly_pay_unknown_attempts > 5"
         for: 15m
         labels:
           severity: page
           team: "payments on-call"
           covers: "unknown-outcome accumulation"
         annotations:
-          summary: "{{ $value }} unresolved unknown outcomes on {{ $labels.provider }} (no failover allowed until resolved)"
+          summary: "{{ $value }} unresolved unknown outcomes (no failover allowed until resolved)"
           runbook: "_docs/payments/PAY_INCIDENT_RUNBOOK.md#unknown-outcomes"
       - alert: KiorlyPayUnknownOutcomeStale
-        expr: "max by (provider) (kiorly_pay_unknown_outcome_oldest_seconds) > 3600"
+        expr: "kiorly_pay_unknown_oldest_age_seconds > 3600"
         for: 5m
         labels:
           severity: page
           team: "payments on-call"
           covers: "unknown-outcome accumulation"
         annotations:
-          summary: "An unknown outcome on {{ $labels.provider }} is older than 1 hour"
+          summary: "An unknown outcome is older than 1 hour"
           runbook: "_docs/payments/PAY_INCIDENT_RUNBOOK.md#unknown-outcomes"
       - alert: KiorlyPayDuplicateChargeSuspected
         expr: "sum by (provider, country) (increase(kiorly_pay_duplicate_charge_suspects_total[15m])) > 0 or sum by (provider, country) (increase(kiorly_pay_financial_exceptions_total{exception=\"duplicate_capture\"}[15m])) > 0"
@@ -74,17 +74,17 @@ groups:
           summary: "Possible duplicate charge on {{ $labels.provider }}"
           runbook: "_docs/payments/PAY_INCIDENT_RUNBOOK.md#duplicate-charge"
       - alert: KiorlyPayInvalidWebhookSpike
-        expr: "sum by (provider) (increase(kiorly_pay_webhooks_total{result=~\"invalid_signature|replayed\"}[10m])) > 10"
+        expr: "sum by (psp) (increase(kiorly_pay_webhook_invalid_signatures_total[10m])) > 10"
         for: 10m
         labels:
           severity: page
           team: "security + payments on-call"
           covers: "invalid webhook spike"
         annotations:
-          summary: "Invalid or replayed webhooks for {{ $labels.provider }} (possible forgery or a rotated secret)"
+          summary: "Invalid webhook signatures for {{ $labels.psp }} (possible forgery or a rotated secret)"
           runbook: "_docs/payments/PAY_INCIDENT_RUNBOOK.md#invalid-webhooks"
       - alert: KiorlyPayLedgerImbalance
-        expr: "max by (currency) (kiorly_pay_ledger_imbalance) != 0"
+        expr: "max by (currency) (abs(kiorly_pay_ledger_imbalance_minor)) != 0"
         for: 0m
         labels:
           severity: page
@@ -193,3 +193,43 @@ groups:
         annotations:
           summary: "Payment queue {{ $labels.queue }} oldest item older than 30 minutes"
           runbook: "_docs/payments/PAY_INCIDENT_RUNBOOK.md#queue-backlog"
+      - alert: KiorlyPayPayoutInTransitStale
+        expr: "kiorly_pay_payout_in_transit_oldest_age_seconds > 259200"
+        for: 1h
+        labels:
+          severity: ticket
+          team: "finance ops"
+          covers: "payout failure"
+        annotations:
+          summary: "A submitted payout has not been confirmed for 3 days"
+          runbook: "_docs/payments/PAY_INCIDENT_RUNBOOK.md#payout-failure"
+      - alert: KiorlyPayRefundsStuck
+        expr: "kiorly_pay_refunds_requested_over_24h > 0"
+        for: 30m
+        labels:
+          severity: ticket
+          team: "payments ops"
+          covers: "payout failure"
+        annotations:
+          summary: "{{ $value }} refunds still REQUESTED after 24 hours"
+          runbook: "_docs/payments/PAY_INCIDENT_RUNBOOK.md#refunds-stuck"
+      - alert: KiorlyPayDisputeEvidenceDue
+        expr: "kiorly_pay_disputes_evidence_due_soon > 0"
+        for: 30m
+        labels:
+          severity: ticket
+          team: "finance ops"
+          covers: "settlement delay"
+        annotations:
+          summary: "{{ $value }} open disputes need evidence within 3 days"
+          runbook: "_docs/payments/PAY_INCIDENT_RUNBOOK.md#dispute-evidence-due"
+      - alert: KiorlyPayKillSwitchActive
+        expr: "kiorly_pay_kill_switches_active > 0"
+        for: 0m
+        labels:
+          severity: ticket
+          team: "payments on-call"
+          covers: "unauthorised config change"
+        annotations:
+          summary: "{{ $value }} payment kill switches in force"
+          runbook: "_docs/payments/PAY_INCIDENT_RUNBOOK.md#kill-switch-active"

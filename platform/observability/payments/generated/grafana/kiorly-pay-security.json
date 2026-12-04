@@ -51,7 +51,7 @@
     {
       "id": 2,
       "type": "timeseries",
-      "title": "Invalid or replayed webhooks",
+      "title": "Invalid webhook signatures",
       "datasource": {
         "uid": "${datasource}"
       },
@@ -68,8 +68,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (provider) (increase(kiorly_pay_webhooks_total{result=~\"invalid_signature|replayed\"}[10m]))",
-          "legendFormat": "{{provider}}"
+          "expr": "sum by (psp) (increase(kiorly_pay_webhook_invalid_signatures_total[10m]))",
+          "legendFormat": "{{psp}}"
         }
       ]
     },
