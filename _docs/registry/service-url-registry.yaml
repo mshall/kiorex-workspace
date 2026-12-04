@@ -21,7 +21,8 @@
 #                                  optional: alias_of, live_envs (envs where status live is true), env (map of ENV_VAR -> template), note
 #   env templates                  {url:<id>} https origin of a service, {host:<id>}, {issuer}, {cors}, {env}, {env_tag}, {plane}
 #   cors.<service id>              list of service ids whose origin may call that service (browser CORS allow-list)
-#   oidc_clients[]                 id, service (web host), redirect_paths, post_logout_paths, optional backchannel_service + backchannel_path, kind web|native
+#   oidc_clients[]                 id, service (web host), redirect_paths, post_logout_paths, optional backchannel_service + backchannel_path, kind web|native,
+#                                  optional envs (default test, pilot, prod) for a client whose service exists only in some environments
 #   native_clients[]               id, custom scheme(s) and redirect paths (not hosts; PKCE protects, universal links preferred in production)
 #   app_links                      mobile universal-link / app-link host services per app
 #   legacy_hosts[]                 hosts that exist today and must keep working: host, env, service, status, keep_until, note
@@ -465,6 +466,18 @@ oidc_clients:
     post_logout_paths: [/]
     backchannel_service: kiorly.api
     backchannel_path: /labs/api/v1/auth/oidc/backchannel-logout
+  # 4 Dec 2026: Kiorly Radiology and Kiorly Dental staff web (Passport public clients, PKCE; the page is /app/ on the product host; no back-channel logout yet:
+  # product sessions are 1 hour). Hosts follow the services above (kx-test only today; staging and production wait on their hostnames, D15).
+  - id: kiorly-radiology-web
+    service: kiorly.radiology
+    redirect_paths: [/app/]
+    post_logout_paths: [/app/]
+    envs: [test]
+  - id: kiorly-dental-web
+    service: kiorly.dental
+    redirect_paths: [/app/]
+    post_logout_paths: [/app/]
+    envs: [test]
   - id: passport-account
     service: kiorex.passport
     redirect_paths: [/account/callback]

@@ -237,7 +237,8 @@ function checkAll(reg) {
     if (!svc.has(c.service)) err(`oidc client ${c.id}: unknown service ${c.service}`);
     if (c.backchannel_service && !svc.has(c.backchannel_service)) err(`oidc client ${c.id}: unknown backchannel service`);
     for (const p of [...c.redirect_paths, ...c.post_logout_paths, ...(c.backchannel_path ? [c.backchannel_path] : [])]) if (!p.startsWith("/") || /^[a-z]+:/.test(p)) err(`oidc client ${c.id}: path ${p} must start with / (host and https come from the registry)`);
-    for (const e of ["test", "pilot", "prod"]) if (!hostOf(reg, c.service, e)) err(`oidc client ${c.id}: service ${c.service} has no host in ${e}`);
+    // optional `envs`: a client that only exists where its service has a host yet (Radiology and Dental: kx-test only until their hostnames are decided)
+    for (const e of c.envs ?? ["test", "pilot", "prod"]) if (!hostOf(reg, c.service, e)) err(`oidc client ${c.id}: service ${c.service} has no host in ${e}`);
   }
   for (const r of ["prod", "test"]) for (const x of redirectsFor(reg, r)) for (const u of [...x.redirect_uris, ...x.post_logout_redirect_uris]) if (!u.startsWith("https://")) err(`non-https redirect ${u}`);
   for (const [sid, list] of Object.entries(reg.cors ?? {})) { if (!svc.has(sid)) err(`cors: unknown service ${sid}`); for (const x of list) if (!svc.has(x)) err(`cors ${sid}: unknown service ${x}`); }
