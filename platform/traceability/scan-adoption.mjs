@@ -23,7 +23,8 @@ function productsOf(repo, rel) {
   if (repo === "kiorly-pharmacy") return ["P"];
   if (repo === "kiorly-lab") return ["L"];
   if (repo === "kiorex-account") return ["PP"];
-  if (repo === "kiorly-radiology") return /(dental)/i.test(rel) ? ["D"] : /(vertical-framework|provider-host|edge-gateway|adapters|interop-fhir)/.test(rel) ? ["R", "D"] : ["R"];
+  if (repo === "kiorly-dental") return ["D"];
+  if (repo === "kiorly-radiology") return /(vertical-framework|provider-host|edge-gateway|adapters|interop-fhir)/.test(rel) ? ["R", "D"] : ["R"];
   return [];
 }
 const layerOf = (rel) => (/(^|\/)apps\/(web|mobile|ops|widget|passport-ui|kiorly-home|kiorly-site|dental-web)\//.test(rel) || /^(src\/(components|modules|hooks|theme|i18n))/.test(rel) ? "ui" : "api");

@@ -2877,17 +2877,17 @@
    ]
   },
   "kiorly-radiology": {
-   "commit": "ad3a1b24",
-   "routes": 171,
-   "crossProduct": 11,
-   "verified": 11,
+   "commit": "14a5ab3",
+   "routes": 163,
+   "crossProduct": 10,
+   "verified": 10,
    "missing": 0,
    "handshakes": 0,
    "rows": [
     {
      "method": "POST",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:156",
+     "source": "apps/api/src/http.ts:166",
      "handler": " ({ p, body }) => app.deliverInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -2901,7 +2901,7 @@
     {
      "method": "GET",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:157",
+     "source": "apps/api/src/http.ts:167",
      "handler": " ({ p, query }) => app.listInbound(p, query.get(\"state\") ?? undefined)",
      "guards": [],
      "userSession": true,
@@ -2915,7 +2915,7 @@
     {
      "method": "POST",
      "path": "/v1/inbound/events/replay",
-     "source": "apps/api/src/http.ts:158",
+     "source": "apps/api/src/http.ts:168",
      "handler": " ({ p, body }) => app.replayInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -2929,7 +2929,7 @@
     {
      "method": "POST",
      "path": "/api/v1/webhooks/kiorex/communications",
-     "source": "apps/api/src/http.ts:223",
+     "source": "apps/api/src/http.ts:233",
      "handler": " ({ raw, headers }) => app.receiveCommsStatus(raw, headers), false",
      "guards": [],
      "userSession": false,
@@ -2946,7 +2946,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities",
-     "source": "apps/api/src/http.ts:233",
+     "source": "apps/api/src/http.ts:243",
      "handler": " partner(({ auth }) => app.partnerListFacilities(auth)), false",
      "guards": [],
      "userSession": false,
@@ -2965,7 +2965,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/services",
-     "source": "apps/api/src/http.ts:234",
+     "source": "apps/api/src/http.ts:244",
      "handler": " partner(({ auth, params }) => app.partnerListServices(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -2984,7 +2984,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/slots",
-     "source": "apps/api/src/http.ts:235",
+     "source": "apps/api/src/http.ts:245",
      "handler": " partner(({ auth, params, query }) => app.partnerListSlots(auth, params[0]!, { s",
      "guards": [],
      "userSession": false,
@@ -3003,7 +3003,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings",
-     "source": "apps/api/src/http.ts:236",
+     "source": "apps/api/src/http.ts:246",
      "handler": " partner(({ auth, body }) => app.partnerBook(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3022,7 +3022,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/bookings/:id",
-     "source": "apps/api/src/http.ts:237",
+     "source": "apps/api/src/http.ts:247",
      "handler": " partner(({ auth, params }) => app.partnerBookingStatus(auth, params[0]!)), fals",
      "guards": [],
      "userSession": false,
@@ -3041,7 +3041,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings/:id/cancel",
-     "source": "apps/api/src/http.ts:238",
+     "source": "apps/api/src/http.ts:248",
      "handler": " partner(({ auth, params }) => app.partnerCancel(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -3060,7 +3060,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/inbound/events",
-     "source": "apps/api/src/http.ts:239",
+     "source": "apps/api/src/http.ts:249",
      "handler": " partner(({ auth, body }) => app.partnerRelayEvent(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3079,7 +3079,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports",
-     "source": "apps/api/src/http.ts:240",
+     "source": "apps/api/src/http.ts:250",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReports(auth, params[0]!",
      "guards": [],
      "userSession": false,
@@ -3098,7 +3098,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports/:id",
-     "source": "apps/api/src/http.ts:241",
+     "source": "apps/api/src/http.ts:251",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReport(auth, params[0]!,",
      "guards": [],
      "userSession": false,
@@ -3113,11 +3113,21 @@
       "verifySig"
      ],
      "status": "VERIFIED"
-    },
+    }
+   ]
+  },
+  "kiorly-dental": {
+   "commit": "a4b1e5e",
+   "routes": 15,
+   "crossProduct": 1,
+   "verified": 1,
+   "missing": 0,
+   "handshakes": 0,
+   "rows": [
     {
      "method": "POST",
      "path": "/api/v1/webhooks/kiorex/communications",
-     "source": "apps/dental-api/src/http.ts:66",
+     "source": "apps/dental-api/src/http.ts:76",
      "handler": " async () => ({}), { auth: false, read: true }",
      "guards": [],
      "userSession": false,
@@ -3126,7 +3136,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "receiveCommsStatus (apps/api/src/comms.ts:111)",
+      "receiveCommsStatus (apps/dental-api/src/comms.ts:69)",
       "verifyCommsCallback"
      ],
      "status": "VERIFIED"

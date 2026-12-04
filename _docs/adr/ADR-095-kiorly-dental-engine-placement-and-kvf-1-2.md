@@ -1,6 +1,6 @@
 # ADR-095: Kiorly Dental engine placement, and KVF 1.2.0
 
-**Status: Proposed (30 Nov 2026).** Engineering decision from the dental golden-path run. Founder signature pending. Builds on ADR-005, ADR-025, ADR-070 to ADR-074.
+**Status: Proposed (30 Nov 2026); clause 2 (Phase 0 hosting) and the extraction criteria superseded by ADR-107 (4 Dec 2026: Dental in its own repository, kiorly-dental).** Engineering decision from the dental golden-path run. Founder signature pending. Builds on ADR-005, ADR-025, ADR-070 to ADR-074.
 
 ## Context
 

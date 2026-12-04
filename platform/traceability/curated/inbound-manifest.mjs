@@ -14,7 +14,8 @@ export const INBOUND = {
   "kiorly-pharmacy": { src: ["apps/api/src"], auth: "global-public-optout", prefixes: [/^\/webhooks\//, /^\/kiorex-orders\//, /^\/integration\//, /^\/partner\//] },
   "kiorly-lab": { src: ["apps/api/src"], auth: "global-public-optout", prefixes: [/^\/integration\//, /^\/webhooks\//, /^\/partner\//, /^\/lab-network\/inbound/] },
   // injections: a function received as a parameter -> the provider wired at the composition root (app.ts:41 passes passportVerifier as `verify`)
-  "kiorly-radiology": { src: ["apps/api/src", "apps/dental-api/src"], auth: "router-flag", injections: { verify: "passportVerifier" }, prefixes: [/^\/partner\//, /^(\/api)?\/v1\/inbound\//, /^(\/api)?\/v1\/webhooks\//, /^\/webhooks\//] },
+  "kiorly-radiology": { src: ["apps/api/src"], auth: "router-flag", injections: { verify: "passportVerifier" }, prefixes: [/^\/partner\//, /^(\/api)?\/v1\/inbound\//, /^(\/api)?\/v1\/webhooks\//, /^\/webhooks\//] },
+  "kiorly-dental": { src: ["apps/dental-api/src"], auth: "router-flag", injections: { verify: "passportVerifier" }, prefixes: [/^\/partner\//, /^(\/api)?\/v1\/inbound\//, /^(\/api)?\/v1\/webhooks\//, /^\/webhooks\//] },
 };
 
 /** Calls that prove a signature or token signature is checked (crypto primitive level, not names of our own helpers). */

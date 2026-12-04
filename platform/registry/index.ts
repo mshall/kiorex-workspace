@@ -3,7 +3,7 @@ import { VerticalRegistry } from "../../kiorly-radiology/packages/vertical-frame
 import type { VerticalManifest } from "../../kiorly-radiology/packages/vertical-framework/src/index.ts";
 import { referenceVerticalManifest } from "../../kiorly-radiology/packages/vertical-framework/reference/reference-vertical.ts";
 import { radiologyManifest } from "../../kiorly-radiology/packages/radiology-domain/src/manifest.ts";
-import { dentalManifest } from "../../kiorly-radiology/packages/dental-domain/src/manifest.ts";
+import { dentalManifest } from "../../kiorly-dental/packages/dental-domain/src/manifest.ts"; // own repository since ADR-107
 import { clinicManifest } from "./manifests/clinic.ts";
 import { labManifest } from "./manifests/lab.ts";
 import { pharmacyManifest } from "./manifests/pharmacy.ts";

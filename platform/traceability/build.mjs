@@ -29,7 +29,7 @@ const write = (name, obj) => writeFileSync(join(OUT, name), JSON.stringify({ _au
 const fileText = (repoId, rel) => { const m = REPOS.find((r) => r.id === repoId); if (!m) return null; const p = join(m.path, rel); return existsSync(p) ? readFileSync(p, "utf8") : null; };
 const lineOf = (t, i) => { let n = 1; for (let k = 0; k < i; k++) if (t.charCodeAt(k) === 10) n++; return n; };
 const uniq = (a) => [...new Set(a)];
-const REPO_OF_PRODUCER = { "kiorly-clinic": "kiorly-clinic", kiorex: "kiorex-platform", "kiorex-control-plane": "kiorex-platform", "kiorly-pharmacy": "kiorly-pharmacy", "kiorly-lab": "kiorly-lab", "kiorex-account": "kiorex-account", "kiorly-radiology": "kiorly-radiology", "kiorly-dental": "kiorly-radiology" };
+const REPO_OF_PRODUCER = { "kiorly-clinic": "kiorly-clinic", kiorex: "kiorex-platform", "kiorex-control-plane": "kiorex-platform", "kiorly-pharmacy": "kiorly-pharmacy", "kiorly-lab": "kiorly-lab", "kiorex-account": "kiorex-account", "kiorly-radiology": "kiorly-radiology", "kiorly-dental": "kiorly-dental" };
 const GENERIC = new Set(["APPOINTMENT_CONFIRMED", "RESCHEDULED", "CANCELLED_BY_CLINIC", "CANCELLED_BY_PATIENT", "CHECKED_IN", "CHECK_IN_REVERTED", "COMPLETED", "NO_SHOW", "SLOTS_CHANGED", "WAITLIST_OFFER", "WAITLIST_OFFER_CREATED", "WAITLIST_OFFER_EXPIRED"]);
 const UI = /(^|\/)(apps\/(web|mobile|ops|widget|dental-web)|components|hooks|theme)\//;
 const discrepancies = [];
@@ -121,7 +121,7 @@ for (const e of index) {
   if (status === "NO_EMISSION_SITE_FOUND" || status === "OTHER_REPO_ONLY_UNVERIFIED_ROLE") disc({ kind: "registered-without-emission-site", event: t, registryStatus: e.status, registryProducer: e.producer, otherRepos: other, disposition: disp ?? null });
   if (!cons.length) disc({ kind: "registered-without-consumer", event: t, registryStatus: e.status, registryProducer: e.producer, emission: status, wireLive, disposition: disp ?? null });
   if (reqMissing.length) disc({ kind: "required-consumer-without-handler", event: t, consumers: reqMissing, disposition: disp ?? null });
-  const KIORLY = new Set(["kiorly-clinic", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology"]);
+  const KIORLY = new Set(["kiorly-clinic", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental"]);
   const otherKiorlyDirect = uniq(allDirect.filter((p) => KIORLY.has(p.repo) && p.repo !== declaredRepo && !(e.producers ?? []).includes(p.repo) && keep(p) && p.method !== "(helper)" && !/helper/.test(p.method)).map((p) => p.repo));
   if (!GENERIC.has(t) && KIORLY.has(declaredRepo) && otherKiorlyDirect.length) disc({ kind: "producer-metadata-incomplete", event: t, registryProducer: e.producer, alsoEmittedBy: otherKiorlyDirect, note: "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)" });
   events.push(t);
@@ -149,7 +149,7 @@ const realUnreg = unregistered.filter((u) => !u.noise);
 for (const u of realUnreg) disc({ kind: "emitted-but-unregistered", event: u.type, repo: u.repo, classification: u.classification, sites: u.sites });
 // local-only domain events (declared in domain packages, never in contracts)
 const localDomain = [];
-for (const [pkgRepo, rel, label] of [["kiorly-radiology", "packages/radiology-domain/src/events.ts", "RADIOLOGY_EVENTS"], ["kiorly-radiology", "packages/dental-domain/src/events.ts", "DENTAL_EVENTS"]]) {
+for (const [pkgRepo, rel, label] of [["kiorly-radiology", "packages/radiology-domain/src/events.ts", "RADIOLOGY_EVENTS"], ["kiorly-dental", "packages/dental-domain/src/events.ts", "DENTAL_EVENTS"]]) {
   const t = fileText(pkgRepo, rel) ?? "";
   const body = t.slice(t.indexOf(`export const ${label}`));
   const names = [...body.slice(0, body.indexOf("} as const")).matchAll(/^\s{2}([A-Z][A-Za-z]+):/gm)].map((m) => m[1]);
@@ -199,7 +199,7 @@ write("user-flow-registry.json", { flows, stateModels: STATE_MODELS, flagCatalog
 const invById = Object.fromEntries(inventory.engines.map((x) => [x.id, x]));
 const engineExists = (m) => existsSync(join(wsRoot, "platform/engines", `${m}.ts`));
 const pins = (repo) => AD.pinned[repo] ?? {};
-const productRepo = { C: "kiorly-clinic", N: "kiorly-clinic", P: "kiorly-pharmacy", L: "kiorly-lab", R: "kiorly-radiology", D: "kiorly-radiology", KX: "kiorex-platform", PP: "kiorex-account" };
+const productRepo = { C: "kiorly-clinic", N: "kiorly-clinic", P: "kiorly-pharmacy", L: "kiorly-lab", R: "kiorly-radiology", D: "kiorly-dental", KX: "kiorex-platform", PP: "kiorex-account" };
 const enginesPkgVersion = JSON.parse(readFileSync(join(wsRoot, "kiorex-engines/package.json") && existsSync(join(wsRoot, "kiorex-engines/package.json")) ? join(wsRoot, "kiorex-engines/package.json") : join(WORKSPACE, "kiorex-engines/package.json"), "utf8")).version;
 const PKG_OF = { E16: "@kiorex/erx-core", E10: "@kiorex/patient-identity", E30: "@kiorex/pay-contract", E45: "@kiorex/contracts", E46: "@kiorex/contracts", E28: "@kiorly/field-visit" };
 const pinVer = (repo, pkg) => { const v = (pins(repo)[pkg] ?? ""); return v ? v.replace(/.*-([0-9][0-9.]*)\.tgz/, "$1") : null; };

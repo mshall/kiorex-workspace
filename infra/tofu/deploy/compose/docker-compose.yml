@@ -126,7 +126,7 @@ services:
     mem_limit: 512m
     logging: *logging
 
-  # Kiorly Radiology and Kiorly Dental (repository kiorly-radiology; G-P1-08 deployability). DORMANT: each pair runs only under its compose profile, which
+  # Kiorly Radiology (repository kiorly-radiology) and Kiorly Dental (repository kiorly-dental since 4 Dec 2026, ADR-107; images dental-api and dental-web built from its root; G-P1-08 deployability). DORMANT: each pair runs only under its compose profile, which
   # host/kx-deploy.sh enables only when release.env carries the product's image tags AND the product is in KX_PRODUCTS (set by OpenTofu; not set today).
   # There is no CDN behaviour, DNS name or registry service for them yet: the Caddy routes key on service ids no distribution sends. Founder approval first.
   # Each API runs its own additive migrations on boot (role rm_app / kd_app is pre-created by host/kx-pg-reconcile.sh). Each web is a non-root nginx that

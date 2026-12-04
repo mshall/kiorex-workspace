@@ -9,13 +9,14 @@ import { WORKSPACE } from "../registry/facts.ts";
 import { archFitness as a } from "../testkit/index.ts";
 
 const ENGINES = join(WORKSPACE, "platform", "engines");
-const TS_FROM = [WORKSPACE, ...["kiorly-pharmacy", "kiorly-lab", "clinics-management", "kiorly-radiology", "kiorex-platform"].map((r) => join(WORKSPACE, r))];
+const TS_FROM = [WORKSPACE, ...["kiorly-pharmacy", "kiorly-lab", "clinics-management", "kiorly-radiology", "kiorly-dental", "kiorex-platform"].map((r) => join(WORKSPACE, r))];
 const BASELINE = JSON.parse(readFileSync(join(import.meta.dirname, "arch-baseline.json"), "utf8")) as Record<string, { engineImports?: string[]; modules?: string[]; duplicates?: string[] }>;
 const PRODUCT_CFG: Record<string, { moduleRoots: Array<string | { dir: string; kernel?: string[] }> }> = {
   "kiorly-pharmacy": { moduleRoots: ["apps/api/src/modules"] },
   "kiorly-lab": { moduleRoots: ["apps/api/src/modules"] },
   "clinics-management": { moduleRoots: [{ dir: "apps/api/src", kernel: a.DEFAULT_KERNEL }] },
   "kiorly-radiology": { moduleRoots: [] },
+  "kiorly-dental": { moduleRoots: [] },
 };
 
 test("E1: engines import nothing but other engines and the allow-listed std lib (no framework, ORM, HTTP, fs, env)", () => {

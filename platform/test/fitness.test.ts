@@ -14,6 +14,7 @@ export const PRODUCTS: Record<string, { db: string | null; kind: "vertical" | "p
   "kiorly-pharmacy": { db: "kiorly_pharmacy", kind: "vertical" },
   "kiorly-lab": { db: "kiorly_lab", kind: "vertical" },
   "kiorly-radiology": { db: "kiorly_radiology", kind: "vertical" },
+  "kiorly-dental": { db: "kiorly_dental", kind: "vertical" },
   "kiorex-platform": { db: "kiorex_platform", kind: "platform" },
   "kiorex-account": { db: "kiorex_account", kind: "identity" },
   "kiorly": { db: null, kind: "app" },
@@ -64,7 +65,7 @@ test("R2: no product imports another product's source (relative path escaping it
 /** Products that may name another product's npm package: only published contract/kernel packages, never internals. */
 const ALLOWED_CROSS_PACKAGES = [/^@kiorex\/contracts(\/|$)/, /^@kiorex\/pay-contract(\/|$)/, /^@kiorly\/commerce-kernel(\/|$)/, /^@kiorly\/field-visit(\/|$)/, /^@kiorex\/patient-identity(\/|$)/, /^@kiorex\/erx-core(\/|$)/, /^@kiorex\/engines$/, /^@kiorly\/vertical-framework$/];
 test("R2: cross-product package imports are limited to published contract and kernel packages", { skip }, () => {
-  const own: Record<string, RegExp> = { "kiorly-radiology": /^@kiorly\/(radiology|vertical-framework|edge-gateway|interop-fhir|dental)/ };
+  const own: Record<string, RegExp> = { "kiorly-radiology": /^@kiorly\/(radiology|vertical-framework|edge-gateway|interop-fhir)/, "kiorly-dental": /^@kiorly\/(dental|vertical-framework)/ };
   const bad: string[] = [];
   for (const repo of present) for (const f of sourcesOf(repo)) for (const i of importsOf(readFileSync(f, "utf8"))) {
     if (!/^@(kiorex|kiorly)\//.test(i)) continue;
@@ -139,7 +140,7 @@ test("tenant-isolation and authorization tests exist in every product that owns 
 
 test("R4: every vertical product repo has a registered KVF manifest", { skip }, () => {
   const ids = new Set(PHASE0_MANIFESTS.map((m) => m.productKey ?? `kiorly-${m.id}`));
-  const repoToProduct: Record<string, string> = { "clinics-management": "kiorly-clinic", "kiorly-pharmacy": "kiorly-pharmacy", "kiorly-lab": "kiorly-lab", "kiorly-radiology": "kiorly-radiology" };
+  const repoToProduct: Record<string, string> = { "clinics-management": "kiorly-clinic", "kiorly-pharmacy": "kiorly-pharmacy", "kiorly-lab": "kiorly-lab", "kiorly-radiology": "kiorly-radiology", "kiorly-dental": "kiorly-dental" };
   for (const repo of present.filter((r) => PRODUCTS[r]?.kind === "vertical")) assert.ok(ids.has(repoToProduct[repo] as string), `${repo}: no manifest in platform/registry`);
 });
 

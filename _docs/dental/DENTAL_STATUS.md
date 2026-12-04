@@ -1,5 +1,7 @@
 # Kiorly Dental: status, gaps and completion
 
+> **4 Dec 2026: Kiorly Dental now lives in its own repository, `mshall/kiorly-dental` (ADR-107).** Paths below that say `kiorly-radiology/packages/dental-domain` or `kiorly-radiology/apps/dental-*` are the history before the move; the same paths now live in `kiorly-dental`.
+
 Dental is BETA with dental.* flags off.
 
 > Consolidated 1 Dec 2026 from 3 documents (see `_docs/DOC_MAP.md`). Status labels in each part are unchanged; the earlier files stay in git history.

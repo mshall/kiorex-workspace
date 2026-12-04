@@ -95,8 +95,8 @@ start_svc() {
     wait_ready lab "http://localhost:$P_LAB/api/v1/health/$HEALTH" ;;
   radiology) start radiology "$(S kiorly-radiology)/apps/api" env NODE_ENV=development PORT=$P_RAD DATABASE_URL="$(DB ${TAG}_kiorly_radiology)" RM_PUBLIC_BASE_URL="http://localhost:$P_RAD" $RAD_ENV $(payenv "$PAY_RAD") node src/main.ts
     wait_ready radiology "http://localhost:$P_RAD/v1/auth/dev-orgs" ;;
-  # Kiorly Dental (kiorly-radiology/apps/dental-api, its own schema on its own database, migrates on boot): in-process imaging and messaging simulators only
-  dental) start dental "$(S kiorly-radiology)/apps/dental-api" env NODE_ENV=development KD_MODE=simulated KX_ENV=dev PORT=$P_DENTAL DATABASE_URL="$(DB ${TAG}_kiorly_dental)" KD_TOKEN_SECRET=xp_kd_token_secret_0123456789abcdef0123 $(payenv "$PAY_DENTAL") node src/main.ts
+  # Kiorly Dental (kiorly-dental/apps/dental-api, own repository since ADR-107, its own schema on its own database, migrates on boot): in-process imaging and messaging simulators only
+  dental) start dental "$(S kiorly-dental)/apps/dental-api" env NODE_ENV=development KD_MODE=simulated KX_ENV=dev PORT=$P_DENTAL DATABASE_URL="$(DB ${TAG}_kiorly_dental)" KD_TOKEN_SECRET=xp_kd_token_secret_0123456789abcdef0123 $(payenv "$PAY_DENTAL") node src/main.ts
     wait_ready dental "http://localhost:$P_DENTAL/v1/auth/dev-orgs" ;;
   payfwd) tls_cert; start payfwd "$ROOT/e2e" env XP_PAY_FORWARDER_LOG="$LOGS/$TAG-payfwd-requests.log" node scripts/xp-pay-forwarder.mjs $P_PAYFWD "$TLS/key.pem" "$TLS/cert.pem" clinic=http://localhost:$P_CLINIC pharmacy=http://localhost:$P_PHARMACY lab=http://localhost:$P_LAB radiology=http://localhost:$P_RAD dental=http://localhost:$P_DENTAL
     for i in $(seq 1 30); do [ -n "$(port_pid $P_PAYFWD)" ] && { echo "payfwd ready"; break; }; sleep 0.5; done ;;

@@ -3249,7 +3249,7 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/charts.ts:54"
+    "kiorly-dental:apps/dental-api/src/charts.ts:54"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3269,7 +3269,7 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/plans.ts:58"
+    "kiorly-dental:apps/dental-api/src/plans.ts:58"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3289,7 +3289,7 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/plans.ts:72"
+    "kiorly-dental:apps/dental-api/src/plans.ts:72"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3309,7 +3309,7 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/clinicops.ts:41"
+    "kiorly-dental:apps/dental-api/src/clinicops.ts:41"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3329,7 +3329,7 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/clinicops.ts:59"
+    "kiorly-dental:apps/dental-api/src/clinicops.ts:59"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3349,7 +3349,7 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/clinicops.ts:180"
+    "kiorly-dental:apps/dental-api/src/clinicops.ts:180"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3369,10 +3369,10 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/schedule.ts:59",
-    "kiorly-radiology:apps/dental-api/src/schedule.ts:77",
-    "kiorly-radiology:apps/dental-api/src/schedule.ts:94",
-    "kiorly-radiology:apps/dental-api/src/schedule.ts:95"
+    "kiorly-dental:apps/dental-api/src/schedule.ts:59",
+    "kiorly-dental:apps/dental-api/src/schedule.ts:77",
+    "kiorly-dental:apps/dental-api/src/schedule.ts:94",
+    "kiorly-dental:apps/dental-api/src/schedule.ts:95"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3392,7 +3392,7 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/records.ts:84"
+    "kiorly-dental:apps/dental-api/src/records.ts:84"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3412,7 +3412,7 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/money.ts:89"
+    "kiorly-dental:apps/dental-api/src/money.ts:89"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3432,7 +3432,7 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/money.ts:39"
+    "kiorly-dental:apps/dental-api/src/money.ts:39"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3452,7 +3452,7 @@
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/dental-api/src/records.ts:109"
+    "kiorly-dental:apps/dental-api/src/records.ts:109"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -4520,57 +4520,57 @@
   },
   {
    "event": "DentalExamSigned",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   },
   {
    "event": "DentalTreatmentPlanAccepted",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   },
   {
    "event": "DentalTreatmentItemCompleted",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   },
   {
    "event": "DentalWorkOrderStateChanged",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   },
   {
    "event": "DentalSterilizationRecallRaised",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   },
   {
    "event": "DentalImagingRequested",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   },
   {
    "event": "DentalAppointmentStateChanged",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   },
   {
    "event": "DentalConsentSigned",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   },
   {
    "event": "DentalInvoiceIssued",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   },
   {
    "event": "DentalPaymentRecorded",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   },
   {
    "event": "DentalPrescriptionIssued",
-   "declaredIn": "kiorly-radiology:packages/dental-domain/src/events.ts",
+   "declaredIn": "kiorly-dental:packages/dental-domain/src/events.ts",
    "registeredInContracts": true
   }
  ],

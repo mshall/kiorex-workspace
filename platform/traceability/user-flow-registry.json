@@ -889,7 +889,7 @@
      "testPointers": [
       "kiorly-clinic:apps/api/src/scheduling/kx03-slot-performance.node.test.ts:67 \"50 concurrent slot generations keep p95 under 150ms (QA-07 rps proxy)\"",
       "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:30 \"turnaround: back-to-back is refused inside the machine's turnaround and allowed outside it\"",
-      "kiorly-radiology:apps/dental-api/test/scheduling-invariants.e2e.test.ts:30 \"one dentist cannot be in two chairs at once, also when the requests race\""
+      "kiorly-dental:apps/dental-api/test/scheduling-invariants.e2e.test.ts:30 \"one dentist cannot be in two chairs at once, also when the requests race\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -1441,8 +1441,8 @@
      "testPointers": [
       "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:101 \"controlled: a controlled eRx line at dispensing is 422 CONTROLLED_NOT_PERMITTED and no dis\"",
       "kiorly-pharmacy:apps/api/test/e16-controlled-erx.e2e.test.ts:27 \"an item flagged controlled by the issuer is refused and nothing is stored\"",
-      "kiorly-radiology:apps/dental-api/test/practice.e2e.test.ts:134 \"E16: controlled medicines are never drafted, issued or handed to eRx (flag, schedule, conf\"",
-      "kiorly-radiology:packages/dental-domain/test/controlled-rx.test.ts:28 \"issue re-checks: a draft that became controlled under a newer list cannot be issued\"",
+      "kiorly-dental:apps/dental-api/test/practice.e2e.test.ts:134 \"E16: controlled medicines are never drafted, issued or handed to eRx (flag, schedule, conf\"",
+      "kiorly-dental:packages/dental-domain/test/controlled-rx.test.ts:28 \"issue re-checks: a draft that became controlled under a newer list cannot be issued\"",
       "kiorly-clinic:apps/api/src/clinical/e16-erx-claims.node.test.ts:55 \"a controlled or unclassified drug is never allowed once enforcement is on, whatever the ma\"",
       "kiorly-clinic:apps/api/src/clinical/e16-erx-claims.node.test.ts:64 \"E16 controlled medication guard (pure)\"",
       "kiorly-clinic:apps/api/src/clinical/erx-policy.node.test.ts:21 \"market pack validation rejects bad validity and trust policy (controlled is never configur\""
@@ -1450,8 +1450,8 @@
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:101 \"controlled: a controlled eRx line at dispensing is 422 CONTROLLED_NOT_PERMITTED and no dis\"",
       "kiorly-pharmacy:apps/api/test/e16-controlled-erx.e2e.test.ts:27 \"an item flagged controlled by the issuer is refused and nothing is stored\"",
-      "kiorly-radiology:apps/dental-api/test/practice.e2e.test.ts:134 \"E16: controlled medicines are never drafted, issued or handed to eRx (flag, schedule, conf\"",
-      "kiorly-radiology:packages/dental-domain/test/controlled-rx.test.ts:28 \"issue re-checks: a draft that became controlled under a newer list cannot be issued\""
+      "kiorly-dental:apps/dental-api/test/practice.e2e.test.ts:134 \"E16: controlled medicines are never drafted, issued or handed to eRx (flag, schedule, conf\"",
+      "kiorly-dental:packages/dental-domain/test/controlled-rx.test.ts:28 \"issue re-checks: a draft that became controlled under a newer list cannot be issued\""
      ],
      "recordedRuns": [
       {
@@ -1471,7 +1471,7 @@
        "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
       },
       {
-       "pointer": "kiorly-radiology:apps/dental-api/test/practice.e2e.test.ts:134 \"E16: controlled medicines are never drafted, issued or handed to eRx (flag, schedule, conf\"",
+       "pointer": "kiorly-dental:apps/dental-api/test/practice.e2e.test.ts:134 \"E16: controlled medicines are never drafted, issued or handed to eRx (flag, schedule, conf\"",
        "repo": "kiorly-radiology",
        "commit": "8c8a376",
        "ranAt": "2026-12-03T13:10:17Z",
@@ -1479,7 +1479,7 @@
        "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
       },
       {
-       "pointer": "kiorly-radiology:packages/dental-domain/test/controlled-rx.test.ts:28 \"issue re-checks: a draft that became controlled under a newer list cannot be issued\"",
+       "pointer": "kiorly-dental:packages/dental-domain/test/controlled-rx.test.ts:28 \"issue re-checks: a draft that became controlled under a newer list cannot be issued\"",
        "repo": "kiorly-radiology",
        "commit": "8c8a376",
        "ranAt": "2026-12-03T13:10:17Z",
@@ -3497,8 +3497,8 @@
       "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:148 \"positive control: the checker detects a projection that drifted from its entries\"",
       "kiorly-radiology:apps/api/test/ledger-gate-d.e2e.test.ts:114 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers); a negative am\"",
       "kiorly-radiology:apps/api/test/ledger-gate-d.e2e.test.ts:121 \"D6: three seeded runs of ~30 mixed operations (deposits, payments, online, replays, concur\"",
-      "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:100 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers)\"",
-      "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:107 \"D6: three seeded runs of ~30 mixed operations (issue, payments, refunds, voids, replays, c\"",
+      "kiorly-dental:apps/dental-api/test/ledger-gate-d.e2e.test.ts:100 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers)\"",
+      "kiorly-dental:apps/dental-api/test/ledger-gate-d.e2e.test.ts:107 \"D6: three seeded runs of ~30 mixed operations (issue, payments, refunds, voids, replays, c\"",
       "kiorly-clinic:apps/api/src/credits/cr05c-credit-guards.integration.test.ts:111 \"the unit ledger is append-only too\"",
       "kiorly-clinic:apps/api/src/e31-ledger-invariants.integration.test.ts:42 \"E31 ledger invariants: A. data (read-only, whole database)\"",
       "kiorly-clinic:apps/api/src/e31-ledger-invariants.integration.test.ts:101 \"E31 ledger invariants: B. behaviour (fresh organisation)\""
@@ -3508,8 +3508,8 @@
       "kiorly-pharmacy:apps/api/test/gate-d-financial-invariants.e2e.test.ts:148 \"positive control: the checker detects a projection that drifted from its entries\"",
       "kiorly-radiology:apps/api/test/ledger-gate-d.e2e.test.ts:114 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers); a negative am\"",
       "kiorly-radiology:apps/api/test/ledger-gate-d.e2e.test.ts:121 \"D6: three seeded runs of ~30 mixed operations (deposits, payments, online, replays, concur\"",
-      "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:100 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers)\"",
-      "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:107 \"D6: three seeded runs of ~30 mixed operations (issue, payments, refunds, voids, replays, c\""
+      "kiorly-dental:apps/dental-api/test/ledger-gate-d.e2e.test.ts:100 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers)\"",
+      "kiorly-dental:apps/dental-api/test/ledger-gate-d.e2e.test.ts:107 \"D6: three seeded runs of ~30 mixed operations (issue, payments, refunds, voids, replays, c\""
      ],
      "recordedRuns": [
       {
@@ -3545,7 +3545,7 @@
        "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
       },
       {
-       "pointer": "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:100 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers)\"",
+       "pointer": "kiorly-dental:apps/dental-api/test/ledger-gate-d.e2e.test.ts:100 \"D5: ledger rows cannot be updated, deleted or truncated (database triggers)\"",
        "repo": "kiorly-radiology",
        "commit": "8c8a376",
        "ranAt": "2026-12-03T13:10:17Z",
@@ -3553,7 +3553,7 @@
        "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
       },
       {
-       "pointer": "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts:107 \"D6: three seeded runs of ~30 mixed operations (issue, payments, refunds, voids, replays, c\"",
+       "pointer": "kiorly-dental:apps/dental-api/test/ledger-gate-d.e2e.test.ts:107 \"D6: three seeded runs of ~30 mixed operations (issue, payments, refunds, voids, replays, c\"",
        "repo": "kiorly-radiology",
        "commit": "8c8a376",
        "ranAt": "2026-12-03T13:10:17Z",

@@ -266,7 +266,7 @@
    "adoptionBasis": "only 1 matching file(s): weak signal, not counted as adoption",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-api/src"
+    "kiorly-dental:apps/dental-api/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -497,8 +497,8 @@
     "uiFiles": 0,
     "testFiles": 2,
     "testSample": [
-     "kiorly-radiology:apps/dental-api/test/policy-parity.node.test.ts",
-     "kiorly-radiology:apps/dental-api/test/route-policy-coverage.e2e.test.ts"
+     "kiorly-dental:apps/dental-api/test/policy-parity.node.test.ts",
+     "kiorly-dental:apps/dental-api/test/route-policy-coverage.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -710,7 +710,7 @@
     "uiFiles": 0,
     "testFiles": 1,
     "testSample": [
-     "kiorly-radiology:apps/dental-api/test/tenant-isolation-sweep.e2e.test.ts"
+     "kiorly-dental:apps/dental-api/test/tenant-isolation-sweep.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -893,7 +893,7 @@
    "adoptionBasis": "only 1 matching file(s): weak signal, not counted as adoption",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-api/src"
+    "kiorly-dental:apps/dental-api/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -1101,7 +1101,7 @@
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
     "kiorly-radiology:packages/vertical-framework/src",
-    "kiorly-radiology:packages/dental-domain/src",
+    "kiorly-dental:packages/dental-domain/src",
     "kiorly-radiology:packages/vertical-framework/reference"
    ],
    "sharedEngineImports": [],
@@ -1323,7 +1323,7 @@
     "uiFiles": 0,
     "testFiles": 1,
     "testSample": [
-     "kiorly-radiology:apps/dental-api/test/flag-gate.test.ts"
+     "kiorly-dental:apps/dental-api/test/flag-gate.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -1714,8 +1714,8 @@
    "adoptionBasis": "2 source file(s) match the engine signature",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-web/public/js",
-    "kiorly-radiology:packages/dental-domain/src"
+    "kiorly-dental:apps/dental-web/public/js",
+    "kiorly-dental:packages/dental-domain/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -2336,9 +2336,9 @@
    "adoptionBasis": "3 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-api/src",
-    "kiorly-radiology:apps/dental-web/public/js/views",
-    "kiorly-radiology:packages/dental-domain/src"
+    "kiorly-dental:apps/dental-api/src",
+    "kiorly-dental:apps/dental-web/public/js/views",
+    "kiorly-dental:packages/dental-domain/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -2534,8 +2534,8 @@
    "adoptionBasis": "3 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-web/public/js",
-    "kiorly-radiology:packages/dental-domain/src",
+    "kiorly-dental:apps/dental-web/public/js",
+    "kiorly-dental:packages/dental-domain/src",
     "kiorly-radiology:packages/vertical-framework/src"
    ],
    "sharedEngineImports": [],
@@ -2746,8 +2746,8 @@
    "adoptionBasis": "3 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
-    "kiorly-radiology:packages/dental-domain/src",
-    "kiorly-radiology:apps/dental-api/src"
+    "kiorly-dental:packages/dental-domain/src",
+    "kiorly-dental:apps/dental-api/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -2759,7 +2759,7 @@
     "uiFiles": 0,
     "testFiles": 1,
     "testSample": [
-     "kiorly-radiology:apps/dental-api/test/scheduling-invariants.e2e.test.ts"
+     "kiorly-dental:apps/dental-api/test/scheduling-invariants.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -2958,7 +2958,7 @@
    "adoptionBasis": "2 source file(s) match the engine signature",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-api/src",
+    "kiorly-dental:apps/dental-api/src",
     "kiorly-radiology:packages/edge-gateway/src"
    ],
    "sharedEngineImports": [],
@@ -2971,7 +2971,7 @@
     "uiFiles": 0,
     "testFiles": 1,
     "testSample": [
-     "kiorly-radiology:apps/dental-api/test/queue.e2e.test.ts"
+     "kiorly-dental:apps/dental-api/test/queue.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -3584,7 +3584,7 @@
    "adoptionBasis": "only 1 matching file(s): weak signal, not counted as adoption",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-web/public/js/views"
+    "kiorly-dental:apps/dental-web/public/js/views"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -3792,7 +3792,7 @@
    "adoptionBasis": "only 1 matching file(s): weak signal, not counted as adoption",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:packages/dental-domain/src"
+    "kiorly-dental:packages/dental-domain/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -4399,8 +4399,8 @@
    "adoptionBasis": "3 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
-    "kiorly-radiology:packages/dental-domain/src",
-    "kiorly-radiology:apps/dental-web/public/js/views"
+    "kiorly-dental:packages/dental-domain/src",
+    "kiorly-dental:apps/dental-web/public/js/views"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -4832,7 +4832,7 @@
    "adoptionBasis": "2 source file(s) match the engine signature",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-api/src"
+    "kiorly-dental:apps/dental-api/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -6073,8 +6073,8 @@
    "adoptionBasis": "2 source file(s) match the engine signature",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-web/public/js/views",
-    "kiorly-radiology:packages/dental-domain/src"
+    "kiorly-dental:apps/dental-web/public/js/views",
+    "kiorly-dental:packages/dental-domain/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -6086,7 +6086,7 @@
     "uiFiles": 1,
     "testFiles": 1,
     "testSample": [
-     "kiorly-radiology:apps/dental-api/test/billing.e2e.test.ts"
+     "kiorly-dental:apps/dental-api/test/billing.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -6286,7 +6286,7 @@
     "uiFiles": 0,
     "testFiles": 1,
     "testSample": [
-     "kiorly-radiology:packages/dental-domain/test/refund-method.test.ts"
+     "kiorly-dental:packages/dental-domain/test/refund-method.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -6495,8 +6495,8 @@
     "uiFiles": 0,
     "testFiles": 2,
     "testSample": [
-     "kiorly-radiology:apps/dental-api/test/ledger-gate-d.e2e.test.ts",
-     "kiorly-radiology:apps/dental-api/test/ledger-invariants.e2e.test.ts"
+     "kiorly-dental:apps/dental-api/test/ledger-gate-d.e2e.test.ts",
+     "kiorly-dental:apps/dental-api/test/ledger-invariants.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -6900,9 +6900,9 @@
    "adoptionBasis": "4 source file(s) match the engine signature",
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-api/src",
-    "kiorly-radiology:apps/dental-web/public/js/views",
-    "kiorly-radiology:packages/dental-domain/src"
+    "kiorly-dental:apps/dental-api/src",
+    "kiorly-dental:apps/dental-web/public/js/views",
+    "kiorly-dental:packages/dental-domain/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -7522,7 +7522,7 @@
    "adoptionBasis": "only 1 matching file(s): weak signal, not counted as adoption",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:packages/dental-domain/src"
+    "kiorly-dental:packages/dental-domain/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -9630,7 +9630,7 @@
    "confidence": "PATH_SIGNATURE",
    "adapterPath": [
     "kiorly-radiology:packages/vertical-framework/src",
-    "kiorly-radiology:apps/dental-api/src"
+    "kiorly-dental:apps/dental-api/src"
    ],
    "sharedEngineImports": [
     "eventInbox",
@@ -9645,7 +9645,7 @@
     "uiFiles": 0,
     "testFiles": 1,
     "testSample": [
-     "kiorly-radiology:apps/dental-api/test/inbox.e2e.test.ts"
+     "kiorly-dental:apps/dental-api/test/inbox.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -9853,7 +9853,7 @@
    "adoptionBasis": "only 1 matching file(s): weak signal, not counted as adoption",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:packages/dental-domain/src"
+    "kiorly-dental:packages/dental-domain/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -10067,7 +10067,7 @@
    "adoptionBasis": "only 1 matching file(s): weak signal, not counted as adoption; imports @kiorex/engines: auditChain",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-api/src"
+    "kiorly-dental:apps/dental-api/src"
    ],
    "sharedEngineImports": [
     "auditChain"
@@ -10081,7 +10081,7 @@
     "uiFiles": 0,
     "testFiles": 1,
     "testSample": [
-     "kiorly-radiology:apps/dental-api/test/audit-chain.e2e.test.ts"
+     "kiorly-dental:apps/dental-api/test/audit-chain.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -10283,7 +10283,7 @@
    "adoptionBasis": "only 1 matching file(s): weak signal, not counted as adoption",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-api/src"
+    "kiorly-dental:apps/dental-api/src"
    ],
    "sharedEngineImports": [],
    "version": null,
@@ -10508,7 +10508,7 @@
    "adoptionBasis": "only 1 matching file(s): weak signal, not counted as adoption; imports @kiorex/engines: requestStats",
    "confidence": "WEAK",
    "adapterPath": [
-    "kiorly-radiology:apps/dental-api/src"
+    "kiorly-dental:apps/dental-api/src"
    ],
    "sharedEngineImports": [
     "requestStats"
@@ -10522,7 +10522,7 @@
     "uiFiles": 0,
     "testFiles": 1,
     "testSample": [
-     "kiorly-radiology:apps/dental-api/test/slo.e2e.test.ts"
+     "kiorly-dental:apps/dental-api/test/slo.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }

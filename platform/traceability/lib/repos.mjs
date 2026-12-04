@@ -18,7 +18,8 @@ export const REPOS_RAW = [
   { id: "kiorex-platform", path: join(WORKSPACE, "kiorex-platform"), product: "KX" },
   { id: "kiorly-pharmacy", path: join(WORKSPACE, "kiorly-pharmacy"), product: "P" },
   { id: "kiorly-lab", path: join(WORKSPACE, "kiorly-lab"), product: "L" },
-  { id: "kiorly-radiology", path: join(WORKSPACE, "kiorly-radiology"), product: "R+D" },
+  { id: "kiorly-radiology", path: join(WORKSPACE, "kiorly-radiology"), product: "R" },
+  { id: "kiorly-dental", path: join(WORKSPACE, "kiorly-dental"), product: "D" }, // own repository since 4 Dec 2026 (ADR-107)
   { id: "kiorex-account", path: join(WORKSPACE, "kiorex-account"), product: "PP" },
   { id: "kiorex-erx-core", path: join(WORKSPACE, "kiorex-erx-core"), product: "PKG" },
   { id: "kiorex-patient-identity", path: join(WORKSPACE, "kiorex-patient-identity"), product: "PKG" },

@@ -113,7 +113,7 @@
      "kiorly-radiology:apps/api/src (3)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-api/src (1)"
+     "kiorly-dental:apps/dental-api/src (1)"
     ],
     "PP": [
      "kiorex-account:apps/passport-ui/src/pages (13)",
@@ -403,7 +403,7 @@
      "kiorly-lab:apps/web/src/features/auth (1)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-api/src (1)"
+     "kiorly-dental:apps/dental-api/src (1)"
     ],
     "PP": [
      "kiorex-account:apps/dev-idp/src (2)",
@@ -492,7 +492,7 @@
     ],
     "D": [
      "kiorly-radiology:packages/vertical-framework/src (20)",
-     "kiorly-radiology:packages/dental-domain/src (1)",
+     "kiorly-dental:packages/dental-domain/src (1)",
      "kiorly-radiology:packages/vertical-framework/reference (1)",
      "kiorly-radiology:packages/vertical-framework/scripts (1)"
     ],
@@ -757,8 +757,8 @@
      "kiorly-lab:apps/web/src/lib (1)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-web/public/js (1)",
-     "kiorly-radiology:packages/dental-domain/src (1)"
+     "kiorly-dental:apps/dental-web/public/js (1)",
+     "kiorly-dental:packages/dental-domain/src (1)"
     ],
     "PP": [
      "kiorex-account:apps/kiorly-home/src (1)",
@@ -1104,9 +1104,9 @@
      "kiorly-lab:apps/web/src/components (1)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-api/src (1)",
-     "kiorly-radiology:apps/dental-web/public/js/views (1)",
-     "kiorly-radiology:packages/dental-domain/src (1)"
+     "kiorly-dental:apps/dental-api/src (1)",
+     "kiorly-dental:apps/dental-web/public/js/views (1)",
+     "kiorly-dental:packages/dental-domain/src (1)"
     ]
    },
    "interfaces": [],
@@ -1191,8 +1191,8 @@
      "kiorly-pharmacy:apps/api/src/modules/clinical (7)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-web/public/js (1)",
-     "kiorly-radiology:packages/dental-domain/src (1)",
+     "kiorly-dental:apps/dental-web/public/js (1)",
+     "kiorly-dental:packages/dental-domain/src (1)",
      "kiorly-radiology:packages/vertical-framework/src (1)"
     ],
     "R": [
@@ -1314,8 +1314,8 @@
      "kiorly-radiology:packages/radiology-domain/src (1)"
     ],
     "D": [
-     "kiorly-radiology:packages/dental-domain/src (2)",
-     "kiorly-radiology:apps/dental-api/src (1)"
+     "kiorly-dental:packages/dental-domain/src (2)",
+     "kiorly-dental:apps/dental-api/src (1)"
     ]
    },
    "interfaces": [
@@ -1488,7 +1488,7 @@
      "kiorly-radiology:packages/edge-gateway/src (1)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-api/src (1)",
+     "kiorly-dental:apps/dental-api/src (1)",
      "kiorly-radiology:packages/edge-gateway/src (1)"
     ]
    },
@@ -1841,7 +1841,7 @@
      "kiorly-radiology:packages/radiology-domain/src (1)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-web/public/js/views (1)"
+     "kiorly-dental:apps/dental-web/public/js/views (1)"
     ]
    },
    "interfaces": [
@@ -1983,7 +1983,7 @@
      "kiorly-radiology:packages/radiology-domain/src (1)"
     ],
     "D": [
-     "kiorly-radiology:packages/dental-domain/src (1)"
+     "kiorly-dental:packages/dental-domain/src (1)"
     ]
    },
    "interfaces": [
@@ -2293,8 +2293,8 @@
      "kiorly-pharmacy:apps/api/src/modules/suppliers (1)"
     ],
     "D": [
-     "kiorly-radiology:packages/dental-domain/src (2)",
-     "kiorly-radiology:apps/dental-web/public/js/views (1)"
+     "kiorly-dental:packages/dental-domain/src (2)",
+     "kiorly-dental:apps/dental-web/public/js/views (1)"
     ]
    },
    "interfaces": [],
@@ -2550,7 +2550,7 @@
      "kiorly-lab:apps/api/src/modules/analyzers (6)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-api/src (2)"
+     "kiorly-dental:apps/dental-api/src (2)"
     ],
     "PP": [
      "kiorex-account:apps/dev-idp/src (1)"
@@ -3106,8 +3106,8 @@
      "kiorly-lab:apps/web/src/features/billing (1)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-web/public/js/views (1)",
-     "kiorly-radiology:packages/dental-domain/src (1)"
+     "kiorly-dental:apps/dental-web/public/js/views (1)",
+     "kiorly-dental:packages/dental-domain/src (1)"
     ]
    },
    "interfaces": [],
@@ -3496,9 +3496,9 @@
      "kiorly-lab:apps/api/src/modules/setup (1)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-api/src (1)",
-     "kiorly-radiology:apps/dental-web/public/js/views (1)",
-     "kiorly-radiology:packages/dental-domain/src (1)",
+     "kiorly-dental:apps/dental-api/src (1)",
+     "kiorly-dental:apps/dental-web/public/js/views (1)",
+     "kiorly-dental:packages/dental-domain/src (1)",
      "kiorly-radiology:packages/vertical-framework/src (1)"
     ],
     "R": [
@@ -3770,7 +3770,7 @@
      "kiorly-lab:apps/api/src/outbox (1)"
     ],
     "D": [
-     "kiorly-radiology:packages/dental-domain/src (1)"
+     "kiorly-dental:packages/dental-domain/src (1)"
     ],
     "PP": [
      "kiorex-account:packages/otp-sender/src (2)",
@@ -4954,7 +4954,7 @@
     ],
     "D": [
      "kiorly-radiology:packages/vertical-framework/src (4)",
-     "kiorly-radiology:apps/dental-api/src (2)"
+     "kiorly-dental:apps/dental-api/src (2)"
     ]
    },
    "interfaces": [
@@ -5043,7 +5043,7 @@
      "kiorly-radiology:apps/api/src (1)"
     ],
     "D": [
-     "kiorly-radiology:packages/dental-domain/src (1)"
+     "kiorly-dental:packages/dental-domain/src (1)"
     ]
    },
    "interfaces": [
@@ -5143,7 +5143,7 @@
      "kiorly-radiology:apps/api/src (1)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-api/src (1)"
+     "kiorly-dental:apps/dental-api/src (1)"
     ],
     "PP": [
      "kiorex-account:apps/dev-idp/src (1)"
@@ -5242,7 +5242,7 @@
      "kiorly-lab:apps/api/src/modules/observability (1)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-api/src (1)"
+     "kiorly-dental:apps/dental-api/src (1)"
     ]
    },
    "interfaces": [],
@@ -5323,7 +5323,7 @@
      "kiorly-lab:apps/api/src/modules/reception (1)"
     ],
     "D": [
-     "kiorly-radiology:apps/dental-api/src (1)"
+     "kiorly-dental:apps/dental-api/src (1)"
     ]
    },
    "interfaces": [

@@ -133,7 +133,7 @@ export function runChecks({ live = true, data = null } = {}) {
   else {
     const allowed = new Set(baseline.inboundWithoutSignature ?? []);
     const seen = new Set();
-    for (const id of ["kiorly-clinic", "kiorex-platform", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology"]) if (!inbound.products[id]) fail("R11", `${id} missing from inbound-route-registry.json`);
+    for (const id of ["kiorly-clinic", "kiorex-platform", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental"]) if (!inbound.products[id]) fail("R11", `${id} missing from inbound-route-registry.json`);
     let n = 0;
     for (const [id, p] of Object.entries(inbound.products)) for (const r of p.rows) {
       if (!r.crossProduct) continue; n++;
