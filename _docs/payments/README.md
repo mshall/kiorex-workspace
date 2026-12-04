@@ -20,7 +20,7 @@ The one entry point for the Kiorly Pay documents (mandate section 42). Live stat
 | 32-33 | Sandbox setup, production activation | [`PAY_SANDBOX_AND_ACTIVATION.md`](PAY_SANDBOX_AND_ACTIVATION.md) | written 4 Dec |
 | 34 | External dependency register | [`PAY_EXTERNAL_DEPENDENCIES.md`](PAY_EXTERNAL_DEPENDENCIES.md) | written 4 Dec |
 | 35 | G1-G23 traceability | [`PAY_GAP_TRACEABILITY.md`](PAY_GAP_TRACEABILITY.md) (live status: tracker gap table) | written 4 Dec |
-| 36 | Final status report and maturity score (and mandate section 45) | [`PAY_FINAL_STATUS_REPORT.md`](PAY_FINAL_STATUS_REPORT.md) | written 4 Dec, rescored the same day (83.5/100; sandbox not verified; production not ready) |
+| 36 | Final status report and maturity score (and mandate section 45) | [`PAY_FINAL_STATUS_REPORT.md`](PAY_FINAL_STATUS_REPORT.md) | written 4 Dec, rescored twice the same day (85.5/100; sandbox not verified; production not ready) |
 | 43 | Founder checklist | [`FOUNDER_CHECKLIST.md`](FOUNDER_CHECKLIST.md), official sources only | written 4 Dec |
 
 Other: Kiorly Pay WS2 reference [`WS2_ORCHESTRATION_CORE.md`](WS2_ORCHESTRATION_CORE.md); load results [`PAY_LOAD_RESULTS_2026-12-03.md`](PAY_LOAD_RESULTS_2026-12-03.md); scenario J [`PAY_SCENARIO_J_EVIDENCE.md`](PAY_SCENARIO_J_EVIDENCE.md); Egypt tax research [`EGYPT_TAX_DOCUMENT_SCOPE.md`](EGYPT_TAX_DOCUMENT_SCOPE.md) (ADR-011 stands).

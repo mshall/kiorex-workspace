@@ -1,6 +1,6 @@
 # Kiorly Pay final status report and maturity assessment
 
-Mandate section 42, items 1 (executive assessment) and 36 (final status report), and section 45 (final maturity assessment). Part of the set indexed in [`README.md`](README.md). Written on 4 December 2026, after the coordinator reported that all workstreams (WS1 to WS7) were done. **Rescored the same day** after four engineering fixes landed in kiorex-platform (section 2.1): 81 became 83.5.
+Mandate section 42, items 1 (executive assessment) and 36 (final status report), and section 45 (final maturity assessment). Part of the set indexed in [`README.md`](README.md). Written on 4 December 2026, after the coordinator reported that all workstreams (WS1 to WS7) were done. **Rescored twice the same day**: after four engineering fixes in kiorex-platform (section 2.1), 81 became 83.5; after threat 5 across all products, the alerts on kx-test and the DR drill (section 2.2), 83.5 became 85.5.
 
 **Evidence baseline.**
 - Final cross-product run `xp-2026-12-03T22-14-40-076Z` (workspace `d16f9d9`): 222/222 passed, security 31/31, Kiorly Pay block xp-20 to xp-28 30/30.
@@ -25,7 +25,7 @@ Mandate section 42, items 1 (executive assessment) and 36 (final status report),
 
 | Measure | Result |
 |---|---|
-| Architecture maturity | **83.5 / 100** (81 before the fixes in section 2.1). The target of 95 is not met. Section 2 explains each deduction; section 2.2 lists what blocks 100 |
+| Architecture maturity | **85.5 / 100** (81 when first written, 83.5 after section 2.1). The target of 95 is not met. Section 2 explains each deduction; section 2.3 lists what blocks 100 |
 | Sandbox readiness | **Ready to start, not verified.** 0 of 3 Egypt providers SANDBOX_VERIFIED. Blocked only on provider accounts |
 | Production readiness | **Not ready.** 0 of 10 activation preconditions met. Activation fails closed, as designed |
 
@@ -40,14 +40,14 @@ Each area is scored on built and tested evidence only. Points are taken off for 
 | Configuration-driven | 15 | 14 | Control plane `PAY_CONTROL_PLANE`: maker-checker, dry run, last-known-good, rollback, kill switch with second-person lift (`485de343`). Scenarios B, G, I PASS; xp-20 (second super admin with MFA step-up over HTTP); xp-27 (drain mid-run by an approved version). Apple Pay and Google Pay by configuration (`bf1224ac`). Issuer, tax registration and VAT from configuration as in force at issue (G22, `7585c901`) | Fees, refund windows, capture and 3-D Secure policies have no values yet (D08, D09). They are correctly null, but an unset production configuration has not been exercised end to end |
 | Multi-country | 10 | 8 | Scenario D PASS: a synthetic country added by configuration, with KWD three-decimal amounts in integer minor units and the ledger per currency. ISO 4217 exponents 0, 2, 3 and 4 in pay-contract. Country profiles and legal entities per country | Only Egypt has adapters. Saudi Arabia has none, and the UAE only a Stripe manifest (G18, G19). Gulf methods exist only in the catalogue |
 | Financial integrity | 10 | 9 | G16 append-only ledger by database triggers, VERIFIED_IMPLEMENTED (`test/pay-ledger-immutable.int.spec.ts`). Scenario H; xp-28 across every product (balanced per currency, captured once, refunds bounded, mirrors equal). Concurrency defects found red and fixed: 5 parallel refunds give 2 accepted; the Clinic SaaS refund lock (6 connections, `33ad1030`); one event sequence per payment (`518c0ed3`); a payout failure releases its commission netting (`9b258c6a`) | Real payouts, settlement files and dispute notices are SIMULATED or manual (G3, G8, D10, D11, D13) |
-| Scalability and resilience | 10 | 7 | Load test (in-process, SIMULATED): 219 payments/s at stress, create p95 412 ms, 0 errors, 0 duplicate attempts, ledger balanced (`PAY_LOAD_RESULTS_2026-12-03.md`). Durable webhook inbox with dead-letter queue and authorised replay. Scenario F and xp-26: timeout is UNKNOWN and never failed over | Load not run on deployed infrastructure. The DR runbook has not been drilled, and RPO and RTO are not approved (D26). Provider latency and availability are unmeasured |
-| Security and compliance | 10 | 8 | Cloud-neutral secret store with strict references (`47203bba`, `9a8582c7`); scenario J1 to J6 PASS. Pilot and production refuse real mode without a bound store (`9facb911`). Two-person real-mode approval. Product-key HMAC, signed callbacks, MFA step-up on governance. Security suite 31/31. Threat model (25 threats), PCI readiness pack. ADR-011 guards kept | Since the rescore, threat 6 is enforced: port and wire allow-lists on every adapter, checked in CI (`3cb53efe`). Threat 5 is partly closed: a strict CSP with hashed inline scripts on the Kiorex patient web app (`4c779a90`). Still open: the checkout redirect host allow-list and running `e2e/csp` in CI. No `script-src` policy was found in the Clinic, Pharmacy or Lab apps (searched 4 Dec), so their pay-link pages are not covered. SAQ or ROC not determined (D22). IaC not applied. The scheduled CI secret and code scans are not set up |
+| Scalability and resilience | 10 | 8 | Load test (in-process, SIMULATED): 219 payments/s at stress, create p95 412 ms, 0 errors, 0 duplicate attempts, ledger balanced (`PAY_LOAD_RESULTS_2026-12-03.md`). Durable webhook inbox with dead-letter queue and authorised replay. Scenario F and xp-26: timeout is UNKNOWN and never failed over. DR drill on kx-test (DEPLOYED, synthetic data, [`PAY_DR_DRILL_2026-12-04.md`](PAY_DR_DRILL_2026-12-04.md)): restore to a usable database in 37 s, ledger balanced (EGP debit = credit, 0 unbalanced transactions, 0 orphans), 103 migrations applied, 712 indexes checked; the daily DLM snapshots now run (first `snap-0acfb76a`, 02:41 UTC) | Load not run on deployed infrastructure (deferred by the founder until a provider sandbox exists). RPO and RTO are not approved (D26). kx-test RPO is about 24 h against a 15-minute payment target; pilot and production need WAL archiving or point-in-time recovery. The IaC root-cause fix for the snapshot tag (`1845204a`) is not applied. Provider latency and availability are unmeasured |
+| Security and compliance | 10 | 8.5 | Cloud-neutral secret store with strict references (`47203bba`, `9a8582c7`); scenario J1 to J6 PASS. Pilot and production refuse real mode without a bound store (`9facb911`). Two-person real-mode approval. Product-key HMAC, signed callbacks, MFA step-up on governance. Security suite 31/31. Threat model (25 threats), PCI readiness pack. ADR-011 guards kept | Threat 6 is enforced: port and wire allow-lists on every adapter, checked in CI (`3cb53efe`). Threat 5 is closed in every product (section 2.2): strict CSP with hashed scripts and the `PAY_REDIRECT_HOSTS` allow-list. Weekly gitleaks, semgrep and npm audit scans run in 8 repos (workspace `40e5cb15`). Still open: the scans' first run was red in 7 of 8 repos and its real findings are not fixed (`cross-spawn` 7.0.6 in four lockfiles, AES-GCM without `authTagLength` in Radiology, `sslmode=no-verify` accepted in the platform, no reviewed gitleaks baseline). SAQ or ROC not determined (D22). IaC not applied |
 | Multi-tenant | 5 | 5 | Scenario E: two merchants, two accounts, separate secret references; cross-tenant and cross-product reads give 404 or 403. Saved methods are bound to their merchant (`c4f93d02`) and patient methods to a Passport grant (`c8d4e576`). Partner scoping on documents (G22 integration test) | Full marks since the rescore. Merchant choice is offered (`3cb53efe`, `test/pay-threat6-merchant-choice.int.spec.ts`): `methods` lists the organisation's own merchants with their methods and the one selected. A control-plane rule (`merchantSelection`) or `isDefault` picks one; otherwise the 422 carries the choices. Another organisation's merchant is never shown. Showing the choice in the Clinic UI is product work (section 5.4) |
-| Operational management | 5 | 4 | Payment Control Center: every panel on a WS2 API; run on the real stack (real API, private Postgres, pay-core fixtures, SIMULATED provider; `0159fdec`), Playwright with axe 48/48 in EN and AR including maker-checker, emergency stop with step-up and credential status. Metrics emitters (WS2), 24 metrics, 19 alerts and 4 dashboards as code. Incident, rotation and DR runbooks | Since the rescore, the console has run on the real API with a private database (`0159fdec`). Still open: not run on deployed infrastructure or with a real provider. The API refuses finance access to disputes, settlements and reconciliation runs (OpsOnly; decision open). Alerts are not deployed and have no named owners (D26). `kiorly_finance` access is undecided (D32) |
+| Operational management | 5 | 4.5 | Payment Control Center: every panel on a WS2 API; run on the real stack (real API, private Postgres, pay-core fixtures, SIMULATED provider; `0159fdec`), Playwright with axe 48/48 in EN and AR including maker-checker, emergency stop with step-up and credential status. Metrics emitters (WS2), 24 metrics, 19 alerts and 4 dashboards as code. Incident, rotation and DR runbooks | Since the rescore, the console has run on the real API with a private database (`0159fdec`). Payment alerts are live on kx-test (DEPLOYED, workspace `dccc89a4`): 8 CloudWatch alarms in OK, a dashboard, and a publisher reading the token-protected `GET /api/v1/pay/metrics.prom` (kiorex-platform `6265ad6f`) every minute. Still open: the console has not run on deployed infrastructure or with a real provider. The alert topic has 0 subscribers, so no one is paged yet (named owners, D26). The API refuses finance access to disputes, settlements and reconciliation runs (OpsOnly; decision open). `kiorly_finance` access is undecided (D32) |
 | Testing and production readiness | 5 | 2.5 | Unit, integration on private databases, contract kit, fixtures, scenarios A to J, load, and the cross-product E2E (222/222). Defects the suites found were fixed by their owners before the final run | No real sandbox test has run, and the isolated sandbox pipeline (G14) cannot run until secret references resolve. Production readiness evidence is nil |
-| **Total** | **100** | **83.5** | | |
+| **Total** | **100** | **85.5** | | |
 
-**Result: 83.5 / 100 against a target of 95** (81 when first written).
+**Result: 85.5 / 100 against a target of 95** (81 when first written, 83.5 after the first rescore).
 
 ### 2.1 Rescore after the four engineering fixes (4 Dec)
 
@@ -62,28 +62,41 @@ WS7 checked each fix against the code at kiorex-platform `origin/main` `457b0a93
 
 WS7 did not check the kx-test redeploy. Nothing in this rescore is SANDBOX_VERIFIED.
 
-### 2.2 What blocks 100
+### 2.2 Second rescore: threat 5, scans, alerts, DR drill (4 Dec)
 
-16.5 points are still missing: **11.5 need someone outside engineering and 5 are engineering work.**
+WS7 checked each claim against the code on each repository's origin branch and against the kx-test records. WS7 has no read access to the kx-test AWS account (blocked by an organisation policy), so the kx-test items rest on the WS4 records, not on a WS7 check.
+
+| Item | Commits | What WS7 ran or checked | Score change |
+|---|---|---|---|
+| Threat 5 in every product: strict CSP with hashed scripts, and checkout redirects only to `PAY_REDIRECT_HOSTS` or the configured pay hosts (https only, strict in production) | Clinic `c0d86beb` (main) and `440eadb3` (kiorex); Pharmacy `6419551`; Lab `6418f26`; Radiology and Dental `c4a8e24`; Kiorex `4c779a90`, `9cbcaab0` | All on their origin branches. WS7 ran the allow-list tests from origin: Clinic 3/3, Pharmacy 3/3, Lab 3/3, Clinic safe-checkout 2/2, platform `pay-redirect-allowlist.unit.spec.ts` 3/3. The `e2e/csp` step is in GitHub CI for Pharmacy, Lab and Kiorex (no green run of it yet, the commits were `[skip ci]`), and in the `checkout-integrity` workflow for Radiology and Dental (Dental green, Radiology green on `666554c6`). For the Clinic it runs in the local CI gate (`scripts/ci-test-local.sh`), not in GitHub Actions | Security +0.5 (threat 5 complete) |
+| Weekly secret and code scans | workspace `40e5cb15`; `security-scan.yml` in 8 repos | `security-scan.yml` is on origin in the workspace, kiorex-platform, pay-contract, Clinic, Pharmacy, Lab, Radiology and Dental (Mondays 03:23 UTC). Not in kiorex-account, kiorly (staff app), kiorex-contracts or kiorex-erx-core. The first run was red in 7 of 8 repos, and on 4 Dec the real findings were still unfixed in origin (see the security row) | none: the 0.5 stays open until the scans pass |
+| Payment alerts live on kx-test | kiorex-platform `6265ad6f`; workspace `dccc89a4` | The route and the record are on origin. 8 alarms OK, publisher `http=200`, SNS topic with 0 subscribers (WS4 record; not checked by WS7) | Operational +0.5 |
+| DR drill | workspace `bcb174f`, `dccc89a4`; `PAY_DR_DRILL_2026-12-04.md` | Record read: RTO 37 s, ledger balanced, cleanup proven, DLM snapshot proof. RPO about 24 h on kx-test | Scalability +1 |
+
+Not scored: the kx-test load test (deferred by the founder until a provider sandbox exists), retiring the legacy paths, and the sandbox CI job (both blocked on a provider sandbox). Nothing in this rescore is SANDBOX_VERIFIED.
+
+### 2.3 What blocks 100
+
+14.5 points are still missing: **11.5 need someone outside engineering and 3 are engineering work.** Of those 3, only 0.5 (the scan findings) can be done today; the other 2.5 wait on a provider sandbox.
 
 | Area | Points missing | External (owner) | Engineering |
 |---|---|---|---|
-| Provider independence | 2 | 1: a provider token API, so real-mode Clinic renewals stop using the legacy card charge (D18, provider) | 1: retire the legacy paths after cutover (migration S6). This comes after the first sandbox runs and product flags |
+| Provider independence | 2 | 1: a provider token API, so real-mode Clinic renewals stop using the legacy card charge (D18, provider) | 1: retire the legacy paths after cutover (migration S6). **Blocked** on the first sandbox runs |
 | Plug-and-play | 2 | 2: a provider passes the contract kit in SANDBOX mode (D02-D04, founder and provider) | none |
 | Configuration-driven | 1 | 1: production fees and policies set and exercised end to end (D08, D09, finance) | none |
 | Multi-country | 2 | 2: a Gulf acquirer and local methods (D21, founder and provider) | none |
 | Financial integrity | 1 | 1: real payouts, settlement files and dispute notices (D10, D11, D13, provider and bank) | none |
-| Scalability and resilience | 3 | 1: approve RPO and RTO (D26, founder) | 2: a load test on deployed infrastructure (kx-test) and a DR drill |
-| Security and compliance | 2 | 1: SAQ or ROC in writing, and IaC applied (D22, D25, founder and acquirer) | 1: the rest of threat 5 (redirect host allow-list, `e2e/csp` in CI, script CSP on the Clinic, Pharmacy and Lab pay-link pages) and scheduled secret and code scans |
-| Operational management | 1 | 0.5: named alert owners and the finance access decisions (D26, D32, founder) | 0.5: deploy the alert rules and dashboards |
-| Testing and production readiness | 2.5 | 2: real sandbox runs (the same dependency as plug-and-play) | 0.5: switch on the isolated sandbox CI job once references resolve (G14) |
-| **Total** | **16.5** | **11.5** | **5** |
+| Scalability and resilience | 2 | 1: approve RPO and RTO (D26, founder) | 1: a load test on kx-test. **Deferred** by the founder until a sandbox exists |
+| Security and compliance | 1.5 | 1: SAQ or ROC in writing, and IaC applied (D22, D25, founder and acquirer) | 0.5: fix the scan findings so the weekly scans pass (`cross-spawn` lockfiles, Radiology GCM tag length, platform `no-verify` refusal, gitleaks baseline). **Can start now** |
+| Operational management | 0.5 | 0.5: named alert owners subscribed to the topic, and the finance access decisions (D26, D32, founder) | none |
+| Testing and production readiness | 2.5 | 2: real sandbox runs (the same dependency as plug-and-play) | 0.5: switch on the isolated sandbox CI job (G14). **Blocked** on a sandbox |
+| **Total** | **14.5** | **11.5** | **3** |
 
 With all the engineering done the score would be 88.5. It cannot go higher until the external items move.
 
 ## 3. Readiness verdicts
 
-### 3.1 Architecture maturity: 81 / 100 (section 2)
+### 3.1 Architecture maturity: 85.5 / 100 (section 2)
 
 The design meets the mandate's structure:
 - one execution architecture;
@@ -191,11 +204,11 @@ D17 funds flow, aggregation, sub-merchants, payouts and stored value: Gate D and
 |---|---|---|
 | ~~Run the Payment Control Center against a real API and database~~ DONE 4 Dec (SIMULATED, `0159fdec`): 48/48 Playwright + axe on a private stack seeded with pay-core fixtures; two console fixes (dispute reference, settlement file fields); finance role gaps recorded | WS6, kiorex-platform ops | WS6 log |
 | ~~Checkout script inventory and integrity detection (threat 5, PCI gap 3)~~ DONE 4 Dec (FIXTURE_TESTED): strict document CSP on every patient web document (script-src 'self' + sha256 of each inline script, no unsafe-inline/eval, script-src-attr 'none', object-src 'none'), written at build time; `scripts/check-csp.mjs` fails the build on an unhashed inline script, an inline handler or a third-party script without SRI (none loaded today); `e2e/csp` fails if a checkout or payment page loads an unlisted script origin and proves injection is blocked; API sandbox page `script-src 'none'`. Hashes stand in for nonces (static hosting) | WS5, web | kiorex-platform `4c779a90`; `apps/web/scripts/csp.mjs` |
-| Checkout redirect host allow-list (rest of threat 5 / T-S2): the web follows only https redirects the server validated (`validateCheckoutAction`), but not yet only to the providers' configured checkout hosts; serve the allowed hosts from the control plane and refuse others. Also run `e2e/csp` in CI | WS2 (hosts in the control plane), WS5 (web check) | `PAY_THREAT_MODEL.md` top risk 5 |
+| ~~Checkout redirect host allow-list (rest of threat 5 / T-S2), and `e2e/csp` in CI~~ DONE 4 Dec: `PAY_REDIRECT_HOSTS` in every product and the orchestrator (section 2.2). Left: run the Clinic `e2e/csp` in GitHub Actions, not only in the local gate | WS2, WS5, Clinic | Rescore 2.2 |
 | ~~Enforcing test for the provider field allow-list, so no medical data is sent (threat 6)~~ DONE `3cb53efe`, BUILT and enforced in CI | WS2 | `PAY_THREAT_MODEL.md` T-I3 |
-| Script CSP with hashed inline scripts on the Clinic (both branches), Pharmacy and Lab pay-link pages; no `script-src` policy found in those apps on 4 Dec | Clinic, Pharmacy, Lab | Rescore 2.1 |
-| Load test on deployed infrastructure (kx-test); a DR drill; deploy the alert rules and dashboards | WS2, WS4 | Rescore 2.2 |
-| Scheduled gitleaks, semgrep and dependency scans on payment paths; wire `payment_secrets` into `modules/stack` | WS4, infra | WS4 follow-ups |
+| ~~Script CSP with hashed inline scripts on the Clinic (both branches), Pharmacy and Lab pay-link pages~~ DONE 4 Dec (Clinic `c0d86beb`/`440eadb3`, Pharmacy `6419551`, Lab `6418f26`) | Clinic, Pharmacy, Lab | Rescore 2.2 |
+| Load test on deployed infrastructure (kx-test), deferred by the founder until a sandbox exists. ~~DR drill~~ DONE (RTO 37 s); ~~deploy the alerts~~ DONE on kx-test. Left: apply the snapshot-tag IaC fix (`1845204a`) with its caveat; WAL archiving or point-in-time recovery for pilot and production | WS2, WS4, infra | Rescore 2.2; DR record |
+| ~~Schedule gitleaks, semgrep and dependency scans~~ DONE in 8 repos (`40e5cb15`). Left: fix the first-run findings so they pass (`cross-spawn` 7.0.6 lockfiles in platform, Clinic, Pharmacy, Lab; GCM `authTagLength` in Radiology `secrets.ts` and `queue.ts`; refuse `sslmode=no-verify` in production-class platform environments; a reviewed gitleaks baseline); add the scan to kiorex-account, kiorly, kiorex-contracts and kiorex-erx-core; wire `payment_secrets` into `modules/stack` | WS4, infra | WS4 log |
 | Isolated sandbox CI job for the contract kit (ready to switch on with references) | WS1, WS2 | G14 |
 | Workspace-level `kiorly-pay-compat --workspace` CI job | WS1 | G7 |
 | Clinic: show the `cash_reference` reference on SaaS billing; re-enrol cards saved before migration; use the merchant choice the API now offers (`methods.merchants`, or 422 MERCHANT_AMBIGUOUS with `merchants`; platform `3cb53efe`), or have ops set a `merchantSelection` rule or `isDefault`; test E49 fails between 20:00 and 24:00 UTC on non-UTC machines | Clinic | WS5 log |
