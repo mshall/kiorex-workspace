@@ -49,6 +49,20 @@ Shared by two or more of Dental, Radiology, Pharmacy, Nurse and Physio (gap tabl
 
 `providerSigv4` gained `payloadHash` (binary bodies) and `presignV4` (query-string URLs), both checked against AWS's published S3 examples. `dayMath` holds the shared calendar-date helpers.
 
+### Provider onboarding and credentialing (0.14.0, ADR-109; backlog OB-01, OB-02 loader, OB-03, OB-06, OB-07, OB-08)
+
+| Import | What it gives |
+|---|---|
+| `providerOnboarding` | `adviceFor` (ONE advice helper for every product; replaces the six copied adapters), `activationDecision` / `activationGates` (closed with no tasks, on REJECTED/WITHDRAWN/EXPIRED/SUSPENDED, or with any unmet mandatory requirement; reason codes), `resolvePolicy` / `packFor` (the market is honoured, unknown markets fail closed), EXPIRED renewal path, SANCTIONS_HIT blocks, `analyseDocumentFixture(i, { mode: "FIXTURE" })` (refuses otherwise and in production) |
+| `providerPolicyPacks` | versioned, effective-dated layers (country, vertical, organisation type, operating mode, organisation) with two-approver and rollback metadata; `PolicyPackRegistry`, `loadPolicyPackJson`; the Egypt layers with a separate syndicate per profession, all NEEDS_COUNSEL_REVIEW; tax registration is document evidence only (ADR-011) |
+| `providerOnboardingWorkflow` | durable workflow: versioned state machine, application state separate from task state, parallel tasks with dependencies, person-only verification, idempotent commands, optimistic concurrency through `OnboardingStore` (`MemoryOnboardingStore` reference), credential lapse restricts only the capabilities it backs, expiry and renewal, compensation, workflow-version migration |
+| `providerOcr` | `DocumentIntelligencePort` with confidence and provenance, routing (low confidence to manual review; nothing ever verified), fixture adapter only in simulated mode outside production |
+| `providerRiskSignals` | configurable, explainable risk engine over Kiorex-held records only (duplicates by blind index, reused documents, inconsistencies, expired credentials, failed attempts, bank ownership conflicts, sanctions); `blindIndex` |
+| `providerSanctions` | sanctions screening port, mock only (a fixture "no match" is never a clearance) |
+| `credentialExpiry` | `ONBOARDING_REMINDER_DAYS` (90/60/30/14/7/0), `capabilityRestrictions` (narrows to the affected capability, never suspends the organisation) |
+
+Adopting `adviceFor` removes the product copies that the duplicate check (D1) now reports in Lab, Pharmacy, Radiology and Dental.
+
 ### Feature flags (`flagGate`), 0.13.1 safety fix
 
 `flagGate.evaluate` honours the contracts 1.56.0 `orgScope`: a `FlagDefinition` may carry `orgScope {editions, packs}` and `FlagContext` carries `edition` and `packs`. An organisation outside the scope, or a call with no context, gets OFF with `scope: "org"` and `reason: "out_of_org_scope"`, whatever the snapshot says, so Nurse and Physiotherapy flags never reach general clinics. Unscoped flags evaluate exactly as before. Build definitions from the contracts catalogue **including `orgScope`**, and pass the organisation's edition and packs on every call. Parity with contracts `evaluateFlag` is tested over the whole 1.57.0 catalogue (`platform/test/e06-flag-gate-orgscope.test.ts`).

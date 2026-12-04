@@ -127,10 +127,10 @@ describe("provider-onboarding state machine", () => {
 
 describe("document intelligence fixture", () => {
   it("always sets decisionRequired and never treats OCR as approval", () => {
-    const ok = analyseDocumentFixture({ documentRef: "d1", mimeType: "image/jpeg", byteLength: 1200, label: "national_id" });
+    const ok = analyseDocumentFixture({ documentRef: "d1", mimeType: "image/jpeg", byteLength: 1200, label: "national_id" }, { mode: "FIXTURE" });
     assert.equal(ok.decisionRequired, true);
     assert.equal(ok.recommendation, "ACCEPT");
-    const bad = analyseDocumentFixture({ documentRef: "d2", mimeType: "image/jpeg", byteLength: 1200, label: "licence#mismatch" });
+    const bad = analyseDocumentFixture({ documentRef: "d2", mimeType: "image/jpeg", byteLength: 1200, label: "licence#mismatch" }, { mode: "FIXTURE" });
     assert.equal(bad.recommendation, "REVIEW");
     assert.ok(bad.tamperIndicators.includes("NAME_MISMATCH"));
     assert.ok(documentNextActions(ok).includes("RECORD_VERIFY_LICENCE_AFTER_HUMAN_CHECK"));
@@ -147,7 +147,7 @@ describe("government registry gate + Mode D + Passport scaffold", () => {
     const live = governmentRegistryStatus({ registry: "EDA", kycWireEnabled: true, liveConfirmedByFounder: true });
     assert.equal(live.integrationStatus, "LIVE_ENABLED");
     assert.equal(live.humanVerificationRequired, true);
-    assert.deepEqual(defaultRegistriesForVertical("PHARMACY"), ["EDA"]);
+    assert.deepEqual(defaultRegistriesForVertical("PHARMACY"), ["EDA", "PHARMACISTS_SYNDICATE"]); // N-5: the pharmacist's syndicate, not only the premises
   });
 
   it("seeds Mode D multi-vertical draft as FIXTURE only", () => {

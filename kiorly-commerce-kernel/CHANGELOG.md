@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (4 Dec 2026)
+
+- `SubscriptionEngine.readiness(orgId)` (provider onboarding, ADR-109 OB-16): subscription readiness for the software-subscription activation gate. Ready when the subscription is ACTIVE and either on Lite or with a payment method on file. Reason codes: ORG_NOT_FOUND, PAST_DUE, SUSPENDED, NO_PAYMENT_METHOD.
+
 ## 0.1.2 (4 Dec 2026)
 
 Requested by close-pharmacy for its price books.

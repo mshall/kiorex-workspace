@@ -34,7 +34,10 @@
       "size": "S",
       "dependsOn": [],
       "owner": "pay-sdk",
-      "wave": 1
+      "wave": 1,
+      "status": {
+        "pay-sdk": "FIXTURE_TESTED (pay-sdk, @kiorex/engines 0.14.0): activationDecision with reason codes; gates closed with no tasks, on REJECTED/WITHDRAWN/EXPIRED/SUSPENDED, on an unknown market or any unmet mandatory requirement (N-6); EXPIRED reachable and renewable, SANCTIONS_HIT its own BLOCK reason (N-7); durable workflow providerOnboardingWorkflow (versioned state machine, task state separate, parallel tasks with dependencies, person-only verification, idempotent commands, optimistic concurrency via OnboardingStore, compensation, migration). Red on 0.13.4, green now. Products and platform supply the store (OB-09). Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts."
+      }
     },
     {
       "id": "OB-02",
@@ -55,7 +58,10 @@
         "OB-01"
       ],
       "owner": "close-platform (contracts) then pay-sdk (engine loader)",
-      "wave": 1
+      "wave": 1,
+      "status": {
+        "pay-sdk": "ENGINE LOADER FIXTURE_TESTED (pay-sdk, @kiorex/engines 0.14.0): providerPolicyPacks: versioned, effective-dated layers (country, vertical, organisation type, operating mode, organisation) with two-approver and rollback metadata, PolicyPackRegistry, loadPolicyPackJson ({ layers: PolicyLayer[] }), unknown market fails closed (N-8). The contracts schema and EG.json are close-platform's; the JSON shape is the engine's PolicyLayer. Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts."
+      }
     },
     {
       "id": "OB-03",
@@ -74,7 +80,10 @@
         "OB-02"
       ],
       "owner": "pay-sdk (code); counsel (content sign-off)",
-      "wave": 1
+      "wave": 1,
+      "status": {
+        "pay-sdk": "CODE DONE (pay-sdk, @kiorex/engines 0.14.0); CONTENT AWAITS COUNSEL: Egypt layers map nurses, physiotherapists, dentists and pharmacists to their own syndicates, give pharmacists and lab directors credentials, require an MOH facility credential for an independent radiologist (N-5); every regulator row and layer is NEEDS_COUNSEL_REVIEW; tax registration is document evidence only (ADR-011). Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts."
+      }
     },
     {
       "id": "OB-04",
@@ -134,7 +143,10 @@
         "OB-01"
       ],
       "owner": "pay-sdk",
-      "wave": 1
+      "wave": 1,
+      "status": {
+        "pay-sdk": "ENGINE DONE (pay-sdk, @kiorex/engines 0.14.0): providerOnboarding.adviceFor is the one shared helper (market honoured, Kiorex-held verification only, multi-vertical union). Product copies are now reported by the D1 duplicate check in Lab, Pharmacy, Radiology and Dental until they adopt it (OB-23, OB-26, OB-28, OB-29, OB-30); not baselined. Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts."
+      }
     },
     {
       "id": "OB-07",
@@ -155,7 +167,10 @@
         "OB-01"
       ],
       "owner": "pay-sdk",
-      "wave": 1
+      "wave": 1,
+      "status": {
+        "pay-sdk": "ENGINE DONE (pay-sdk, @kiorex/engines 0.14.0): providerOcr DocumentIntelligencePort with confidence and provenance, routing (low confidence to manual review, nothing ever verified), fixture adapter only in simulated mode outside production; analyseDocumentFixture refuses without an explicit FIXTURE mode and in production (N-1). No vendor (OB-39). Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts."
+      }
     },
     {
       "id": "OB-08",
@@ -175,7 +190,10 @@
         "OB-01"
       ],
       "owner": "pay-sdk",
-      "wave": 1
+      "wave": 1,
+      "status": {
+        "pay-sdk": "ENGINE DONE (pay-sdk, @kiorex/engines 0.14.0): providerRiskSignals configurable, explainable risk engine over Kiorex-held records only (duplicates by blind index, reused documents, inconsistencies, expired credentials, failed attempts, bank ownership conflicts, sanctions); providerSanctions port, mock only (a fixture result is never a clearance). Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts."
+      }
     },
     {
       "id": "OB-09",
@@ -336,7 +354,10 @@
         "OB-09"
       ],
       "owner": "close-platform (records) + pay-sdk (kernel readiness)",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "pay-sdk": "KERNEL PART DONE (pay-sdk, @kiorly/commerce-kernel 0.1.3): SubscriptionEngine.readiness(orgId) with reason codes for the software-subscription gate. Records half (terms acceptance, Kiorly Pay readiness) is close-platform's. Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts."
+      }
     },
     {
       "id": "OB-17",

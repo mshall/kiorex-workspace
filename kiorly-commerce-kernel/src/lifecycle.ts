@@ -90,6 +90,19 @@ export class SubscriptionEngine<C extends string = string> {
     };
   }
 
+  /**
+   * Subscription readiness for provider onboarding (ADR-109 OB-16, the software-subscription activation gate): ready when the subscription is ACTIVE (not
+   * past due or suspended) and either on the free plan or with a payment method on file for the next renewal. Reason codes explain a "not ready".
+   */
+  async readiness(orgId: string): Promise<{ ready: boolean; edition: string; status: string; onFreePlan: boolean; hasPaymentMethod: boolean; reasons: Array<"ORG_NOT_FOUND" | "PAST_DUE" | "SUSPENDED" | "NO_PAYMENT_METHOD"> }> {
+    const o = await this.d.store.org(orgId);
+    if (!o) return { ready: false, edition: FREE_EDITION, status: "UNKNOWN", onFreePlan: true, hasPaymentMethod: false, reasons: ["ORG_NOT_FOUND"] };
+    const sub = await this.ensure(orgId); const onFree = isFree(o.edition); const reasons: Array<"PAST_DUE" | "SUSPENDED" | "NO_PAYMENT_METHOD"> = [];
+    if (sub.status === "PAST_DUE") reasons.push("PAST_DUE"); if (sub.status === "SUSPENDED") reasons.push("SUSPENDED");
+    if (!onFree && !sub.paymentTokenRef) reasons.push("NO_PAYMENT_METHOD");
+    return { ready: reasons.length === 0, edition: o.edition, status: sub.status, onFreePlan: onFree, hasPaymentMethod: !!sub.paymentTokenRef, reasons };
+  }
+
   async setAutoRenew(orgId: string, body: { enabled: boolean; confirmDowngrade?: boolean }, actorId: string): Promise<void> {
     const sub = await this.ensure(orgId); const o = await this.org(orgId); const policy = this.policy();
     if (isFree(o.edition)) throw new KernelError("AUTO_RENEW_NOT_APPLICABLE", "The free plan has nothing to renew");

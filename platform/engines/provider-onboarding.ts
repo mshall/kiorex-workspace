@@ -1,3 +1,4 @@
+import { composeLayers, defaultPolicyRegistry, EGYPT_POLICY_LAYERS, PolicyPackError, type PolicyPackRegistry, type ResolvedPolicy } from "./provider-policy-packs.ts";
 /**
  * E09 shared Provider Onboarding orchestration (pure, no I/O).
  *
@@ -66,14 +67,22 @@ export interface DocumentRequirement {
   verticals?: VerticalKind[];
   organizationTypes?: OrganizationType[];
   operatingModes?: OperatingMode[];
+  /** TAX_REGISTRATION documents are evidence only (ADR-011): never sent to or checked with a tax authority. */
+  evidence?: "DOCUMENT_ONLY";
 }
 
 export interface CredentialRequirement {
   key: string;
   kind: "PROFESSIONAL_LICENCE" | "SYNDICATE_REGISTRATION" | "SPECIALTY_CERTIFICATE" | "RADIATION_SAFETY" | "FACILITY_LICENCE" | "COMMERCIAL_REGISTRATION" | "OTHER";
   required: boolean;
-  registry?: "EMS" | "EDA" | "MOH" | "COMMERCIAL_REGISTRY" | "OTHER";
+  registry?: "EMS" | "EDA" | "MOH" | "COMMERCIAL_REGISTRY" | "OTHER" | "DENTAL_SYNDICATE" | "NURSING_SYNDICATE" | "PHYSIO_SYNDICATE" | "PHARMACISTS_SYNDICATE";
   verticals?: VerticalKind[];
+  organizationTypes?: OrganizationType[];
+  operatingModes?: OperatingMode[];
+  /** Document task keys that evidence this credential: the credential task waits for them (workflow dependencies). */
+  evidence?: string[];
+  /** Regulator mappings stay NEEDS_COUNSEL_REVIEW until counsel signs them off (N-5). */
+  review?: "NEEDS_COUNSEL_REVIEW" | "COUNSEL_APPROVED";
 }
 
 export interface CountryPolicyPack {
@@ -91,48 +100,36 @@ export interface CountryPolicyPack {
   marketplaceTwoPersonApproval: boolean;
   /** Straight-through only when risk is LOW and every required task is VERIFIED by a non-fixture source. */
   allowStraightThrough: boolean;
-  manualReviewWhen: Array<"HIGH_RISK" | "FIXTURE_VERIFICATION" | "LOW_OCR_CONFIDENCE" | "NAME_MISMATCH" | "DUPLICATE_SIGNAL" | "EXPIRED_CREDENTIAL">;
+  manualReviewWhen: Array<"HIGH_RISK" | "FIXTURE_VERIFICATION" | "LOW_OCR_CONFIDENCE" | "NAME_MISMATCH" | "DUPLICATE_SIGNAL" | "EXPIRED_CREDENTIAL" | "SANCTIONS_HIT">;
 }
 
-/** Egypt launch pack — configuration only; no fabricated government API. */
-export const EGYPT_POLICY_PACK_V1: CountryPolicyPack = {
-  countryCode: "EG",
-  version: "eg-provider-onboarding-1.0.0",
-  effectiveFrom: "2026-12-04",
-  supportedVerticals: ["CLINIC", "NURSE", "PHYSIO", "PHARMACY", "LAB", "RADIOLOGY", "DENTAL"],
-  supportedOrganizationTypes: [
-    "INDEPENDENT_PROFESSIONAL",
-    "SINGLE_BRANCH",
-    "MULTI_BRANCH",
-    "MULTI_VERTICAL",
-    "ENTERPRISE_GROUP",
-    "HOSPITAL",
-    "DEPARTMENT",
-    "FRANCHISE",
-  ],
-  supportedOperatingModes: ["KIORLY_STANDALONE", "KIOREX_MARKETPLACE", "COMBINED"],
-  renewalOpenDays: 90,
-  marketplaceTwoPersonApproval: true,
-  allowStraightThrough: true,
-  manualReviewWhen: ["HIGH_RISK", "FIXTURE_VERIFICATION", "LOW_OCR_CONFIDENCE", "NAME_MISMATCH", "DUPLICATE_SIGNAL", "EXPIRED_CREDENTIAL"],
-  documents: [
-    { key: "national_id", kind: "NATIONAL_ID", required: true },
-    { key: "commercial_registration", kind: "COMMERCIAL_REGISTRATION", required: true, organizationTypes: ["SINGLE_BRANCH", "MULTI_BRANCH", "MULTI_VERTICAL", "ENTERPRISE_GROUP", "HOSPITAL", "FRANCHISE"] },
-    { key: "facility_licence", kind: "FACILITY_LICENCE", required: true, organizationTypes: ["SINGLE_BRANCH", "MULTI_BRANCH", "MULTI_VERTICAL", "ENTERPRISE_GROUP", "HOSPITAL", "FRANCHISE", "DEPARTMENT"] },
-    { key: "professional_licence", kind: "PROFESSIONAL_LICENCE", required: true },
-    { key: "syndicate_card", kind: "SYNDICATE_REGISTRATION", required: true, verticals: ["CLINIC", "NURSE", "PHYSIO", "DENTAL", "PHARMACY"] },
-    { key: "pharmacy_licence", kind: "PHARMACY_LICENCE", required: true, verticals: ["PHARMACY"] },
-    { key: "lab_licence", kind: "LAB_LICENCE", required: true, verticals: ["LAB"] },
-    { key: "radiation_safety", kind: "RADIATION_SAFETY", required: true, verticals: ["RADIOLOGY"] },
-    { key: "bank_proof", kind: "BANK_OWNERSHIP", required: true, operatingModes: ["KIOREX_MARKETPLACE", "COMBINED"] },
-  ],
-  credentials: [
-    { key: "ems_licence", kind: "PROFESSIONAL_LICENCE", required: true, registry: "EMS", verticals: ["CLINIC", "NURSE", "PHYSIO", "DENTAL"] },
-    { key: "eda_pharmacy", kind: "PROFESSIONAL_LICENCE", required: true, registry: "EDA", verticals: ["PHARMACY"] },
-    { key: "moh_facility", kind: "FACILITY_LICENCE", required: true, registry: "MOH" },
-    { key: "radiation", kind: "RADIATION_SAFETY", required: true, registry: "MOH", verticals: ["RADIOLOGY"] },
-  ],
-};
+/**
+ * Egypt launch pack, flattened from the versioned layers in provider-policy-packs.ts (EGYPT_POLICY_LAYERS) so existing callers keep working. New code
+ * resolves through `packFor(market)` / `resolvePolicy(...)`, which apply effective dates, organisation layers and fail closed for unknown markets.
+ * Regulator mappings are NEEDS_COUNSEL_REVIEW (N-5); tax registration is document evidence only (ADR-011).
+ */
+export const EGYPT_POLICY_PACK_V1: CountryPolicyPack = (() => {
+  const p = composeLayers(EGYPT_POLICY_LAYERS, "EG", "2026-12-04");
+  return { countryCode: "EG", version: "eg-provider-onboarding-1.1.0", effectiveFrom: "2026-12-04", supportedVerticals: p.supportedVerticals, supportedOrganizationTypes: p.supportedOrganizationTypes, supportedOperatingModes: p.supportedOperatingModes, documents: p.documents, credentials: p.credentials, renewalOpenDays: p.renewalOpenDays, marketplaceTwoPersonApproval: p.marketplaceTwoPersonApproval, allowStraightThrough: p.allowStraightThrough, manualReviewWhen: p.manualReviewWhen };
+})();
+
+let REGISTRY: PolicyPackRegistry | null = null;
+/** The engine's policy registry (Egypt layers built in). Products may load more markets with `loadPolicyPackJson(json, policyRegistry())`. */
+export const policyRegistry = (): PolicyPackRegistry => (REGISTRY ??= defaultPolicyRegistry());
+/** Replace the registry (tests, or a product that loads packs from contracts at boot). */
+export const usePolicyRegistry = (r: PolicyPackRegistry): void => { REGISTRY = r; };
+/** Resolve the policy for an applicant (N-8: the market is honoured; an unknown market throws PolicyPackError UNKNOWN_MARKET, fail closed). */
+export function resolvePolicy(q: { country: string; verticals: VerticalKind[]; organizationType: OrganizationType; operatingMode: OperatingMode; orgRef?: string; on?: string }): ResolvedPolicy {
+  return policyRegistry().resolve({ ...q, on: q.on ?? new Date().toISOString().slice(0, 10) });
+}
+/** The full country pack for a market (all verticals, organisation types and modes the market supports). Unknown market: throws (fail closed). */
+export function packFor(market: string, on: string = new Date().toISOString().slice(0, 10)): ResolvedPolicy {
+  const r = policyRegistry(); const base = r.active({ country: market.toUpperCase() }, on);
+  if (!base) throw new PolicyPackError("UNKNOWN_MARKET", `no approved onboarding policy for market ${market.toUpperCase()} on ${on}`);
+  const sup = base.patch.supports ?? {};
+  const layers = [base, ...(sup.verticals ?? []).map((v) => r.active({ country: market.toUpperCase(), vertical: v }, on)).filter((x): x is NonNullable<typeof x> => !!x)];
+  return composeLayers(layers, market.toUpperCase(), on);
+}
 
 export interface ProviderApplicationDraft {
   applicationId: string;
@@ -166,7 +163,10 @@ export interface ActivationGates {
   regulatedClinical: boolean;
 }
 
-const TERMINAL: ApplicationStatus[] = ["ACTIVATED", "REJECTED", "WITHDRAWN", "EXPIRED", "SUSPENDED"];
+/** Statuses no ordinary transition leaves (EXPIRED is not one: its renewal path EXPIRED -> AWAITING_SUBMISSION is reachable, N-7). */
+const TERMINAL: ApplicationStatus[] = ["ACTIVATED", "REJECTED", "WITHDRAWN", "SUSPENDED"];
+/** Statuses whose activation gates are always closed (N-6). */
+export const GATE_CLOSED_STATUSES: readonly ApplicationStatus[] = ["REJECTED", "WITHDRAWN", "EXPIRED", "SUSPENDED"];
 
 export function requirementsFor(
   pack: CountryPolicyPack,
@@ -176,9 +176,11 @@ export function requirementsFor(
     (!row.verticals || row.verticals.some((v) => q.verticals.includes(v))) &&
     (!row.organizationTypes || row.organizationTypes.includes(q.organizationType)) &&
     (!row.operatingModes || row.operatingModes.includes(q.operatingMode));
+  // one row per key: the last matching row wins (a more specific layer's row comes later)
+  const dedupe = <T extends { key: string }>(rows: T[]): T[] => [...new Map(rows.map((r) => [r.key, r] as const)).values()];
   return {
-    documents: pack.documents.filter(match),
-    credentials: pack.credentials.filter(match),
+    documents: dedupe(pack.documents.filter(match)),
+    credentials: dedupe(pack.credentials.filter(match)),
   };
 }
 
@@ -190,7 +192,7 @@ export function assessRisk(app: ProviderApplicationDraft, pack: CountryPolicyPac
   if (app.riskSignals.includes("NAME_MISMATCH")) reasons.push("NAME_MISMATCH");
   if (app.riskSignals.includes("EXPIRED_CREDENTIAL")) reasons.push("EXPIRED_CREDENTIAL");
   if (app.riskSignals.includes("SUSPICIOUS_DOCUMENT")) reasons.push("HIGH_RISK");
-  if (app.riskSignals.includes("SANCTIONS_HIT")) reasons.push("HIGH_RISK");
+  if (app.riskSignals.includes("SANCTIONS_HIT")) reasons.push("SANCTIONS_HIT"); // its own reason: BLOCK (was pushed as HIGH_RISK, so the SANCTIONS branch below was dead, N-7)
 
   let tier: RiskTier = "LOW";
   if (reasons.includes("HIGH_RISK") || reasons.includes("SANCTIONS_HIT")) tier = "BLOCK";
@@ -205,18 +207,46 @@ export function assessRisk(app: ProviderApplicationDraft, pack: CountryPolicyPac
   return { tier, reasons, forceManualReview };
 }
 
-export function activationGates(app: ProviderApplicationDraft, risk: { tier: RiskTier; forceManualReview: boolean }): ActivationGates {
-  const requiredOk = Object.values(app.tasks).every((t) => t === "VERIFIED" || t === "NOT_REQUESTED" || t === "SUPERSEDED");
-  const productionOk = app.verificationMode === "PRODUCTION";
-  const base = requiredOk && !risk.forceManualReview && risk.tier !== "BLOCK" && productionOk && app.agreementsSigned === true;
+export type GateName = keyof ActivationGates;
+export type GateReason =
+  | "NO_TASKS" | "STATUS_NOT_ELIGIBLE" | "UNKNOWN_MARKET" | "MANDATORY_UNMET" | "NOT_PRODUCTION_VERIFIED" | "RISK_BLOCK" | "MANUAL_REVIEW_REQUIRED"
+  | "AGREEMENTS_UNSIGNED" | "SUBSCRIPTION_NOT_READY" | "WORKSPACE_NOT_PROVISIONED" | "PAY_NOT_READY" | "MARKETPLACE_NOT_REQUESTED" | "MARKETPLACE_NOT_ELIGIBLE";
+export interface ActivationDecision { gates: ActivationGates; reasons: Record<GateName, Array<{ code: GateReason; detail?: string }>>; unmetMandatory: string[] }
+/**
+ * Deterministic activation policy with reason codes (N-6). A gate opens only when ALL hold: the status is eligible (never REJECTED, WITHDRAWN, EXPIRED or
+ * SUSPENDED); the application has tasks; every mandatory requirement of the pack for this applicant is VERIFIED (missing = unmet); verification is
+ * PRODUCTION; risk is not BLOCK and needs no manual review; agreements are signed; plus the gate's own prerequisites. Without a pack the market's pack is
+ * resolved; an unknown market closes every gate.
+ */
+export function activationDecision(app: ProviderApplicationDraft, risk: { tier: RiskTier; forceManualReview: boolean }, pack?: CountryPolicyPack): ActivationDecision {
+  const common: Array<{ code: GateReason; detail?: string }> = [];
+  let p = pack;
+  if (!p) { try { p = packFor(app.countryCode); } catch { common.push({ code: "UNKNOWN_MARKET", detail: app.countryCode }); } }
+  if (GATE_CLOSED_STATUSES.includes(app.status)) common.push({ code: "STATUS_NOT_ELIGIBLE", detail: app.status });
+  if (Object.keys(app.tasks).length === 0) common.push({ code: "NO_TASKS" });
+  const unmet: string[] = [];
+  if (p) { const req = requirementsFor(p, app); for (const r of [...req.documents, ...req.credentials]) if (r.required && app.tasks[r.key] !== "VERIFIED") unmet.push(r.key); }
+  for (const [k, t] of Object.entries(app.tasks)) if (t !== "VERIFIED" && t !== "NOT_REQUESTED" && t !== "SUPERSEDED" && !unmet.includes(k)) unmet.push(k);
+  if (unmet.length) common.push({ code: "MANDATORY_UNMET", detail: unmet.sort().join(",") });
+  if (app.verificationMode !== "PRODUCTION") common.push({ code: "NOT_PRODUCTION_VERIFIED", detail: app.verificationMode });
+  if (risk.tier === "BLOCK") common.push({ code: "RISK_BLOCK" });
+  if (risk.forceManualReview) common.push({ code: "MANUAL_REVIEW_REQUIRED" });
+  if (app.agreementsSigned !== true) common.push({ code: "AGREEMENTS_UNSIGNED" });
   const marketplaceWanted = app.operatingMode === "KIOREX_MARKETPLACE" || app.operatingMode === "COMBINED";
-  return {
-    softwareSubscription: !!(base && app.subscriptionReady && app.workspaceProvisioned),
-    marketplaceParticipation: !!(base && marketplaceWanted && app.marketplaceEligible && app.payReady),
-    paymentAcceptance: !!(base && app.payReady),
-    payoutEligibility: !!(base && app.payReady && marketplaceWanted),
-    regulatedClinical: !!(base && requiredOk && productionOk),
+  const own: Record<GateName, Array<{ code: GateReason; detail?: string }>> = {
+    softwareSubscription: [...(app.subscriptionReady ? [] : [{ code: "SUBSCRIPTION_NOT_READY" as const }]), ...(app.workspaceProvisioned ? [] : [{ code: "WORKSPACE_NOT_PROVISIONED" as const }])],
+    marketplaceParticipation: [...(marketplaceWanted ? [] : [{ code: "MARKETPLACE_NOT_REQUESTED" as const }]), ...(app.marketplaceEligible ? [] : [{ code: "MARKETPLACE_NOT_ELIGIBLE" as const }]), ...(app.payReady ? [] : [{ code: "PAY_NOT_READY" as const }])],
+    paymentAcceptance: app.payReady ? [] : [{ code: "PAY_NOT_READY" }],
+    payoutEligibility: [...(app.payReady ? [] : [{ code: "PAY_NOT_READY" as const }]), ...(marketplaceWanted ? [] : [{ code: "MARKETPLACE_NOT_REQUESTED" as const }])],
+    regulatedClinical: [],
   };
+  const reasons = Object.fromEntries((Object.keys(own) as GateName[]).map((g) => [g, [...common, ...own[g]]])) as ActivationDecision["reasons"];
+  const gates = Object.fromEntries((Object.keys(own) as GateName[]).map((g) => [g, reasons[g].length === 0])) as unknown as ActivationGates;
+  return { gates, reasons, unmetMandatory: unmet.sort() };
+}
+/** The five gates as booleans (see activationDecision for the reasons). Closed for an application with no tasks, an ineligible status or any unmet mandatory requirement. */
+export function activationGates(app: ProviderApplicationDraft, risk: { tier: RiskTier; forceManualReview: boolean }, pack?: CountryPolicyPack): ActivationGates {
+  return activationDecision(app, risk, pack).gates;
 }
 
 /** Idempotent status transition. Returns null when the transition is illegal. */
@@ -249,6 +279,8 @@ export function transition(app: ProviderApplicationDraft, to: ApplicationStatus,
     WITHDRAWN: [],
     EXPIRED: ["AWAITING_SUBMISSION"],
   };
+  // stale applications expire (N-7: something now enters EXPIRED); renewal then reopens them
+  for (const st of ["DRAFT", "AWAITING_SUBMISSION", "AWAITING_DOCUMENTS", "AWAITING_PROVIDER_ACTION", "AWAITING_AGREEMENT", "AWAITING_PAYMENT"] as ApplicationStatus[]) allowed[st] = [...(allowed[st] ?? []), "EXPIRED"];
   if (risk.tier === "BLOCK" && to === "ACTIVATED") return null;
   if (risk.forceManualReview && to === "ACTIVATED") return null;
   if (app.verificationMode !== "PRODUCTION" && to === "ACTIVATED") return null;
@@ -293,8 +325,18 @@ export interface DocumentIntelligenceResult {
   tamperIndicators: string[];
 }
 
-/** Deterministic document intelligence fixture (no model call). */
-export function analyseDocumentFixture(i: DocumentIntelligenceInput): DocumentIntelligenceResult {
+/**
+ * Deterministic document-intelligence FIXTURE (no model call; it never reads the document). It runs only when the caller says `{ mode: "FIXTURE" }` and the
+ * environment is not production (N-1); otherwise it refuses with a REVIEW result carrying no extracted fields. Real analysis goes through the
+ * DocumentIntelligencePort (provider-ocr.ts). Either way nothing is verified from it: `decisionRequired` is always true.
+ */
+export function analyseDocumentFixture(i: DocumentIntelligenceInput, opts: { mode?: VerificationMode; environment?: string } = {}): DocumentIntelligenceResult & { source: "FIXTURE" | "FIXTURE_REFUSED" } {
+  if (opts.mode !== "FIXTURE" || /^prod/i.test(opts.environment ?? "")) {
+    return { classification: "UNKNOWN", quality: "OK", confidence: 0, extracted: {}, recommendation: "REVIEW", decisionRequired: true, tamperIndicators: [], source: "FIXTURE_REFUSED" };
+  }
+  return { ...analyseDocumentFixtureUnguarded(i), source: "FIXTURE" };
+}
+function analyseDocumentFixtureUnguarded(i: DocumentIntelligenceInput): DocumentIntelligenceResult {
   if (i.byteLength <= 0 || i.byteLength > 15_000_000) {
     return { classification: "UNKNOWN", quality: "UNSUPPORTED", confidence: 0, extracted: {}, recommendation: "REPLACE", decisionRequired: true, tamperIndicators: ["SIZE"] };
   }
@@ -403,15 +445,16 @@ export function governmentRegistryStatus(input: {
   };
 }
 
+/** Registries a vertical's professionals and premises are checked against in Egypt (N-5: each profession its own syndicate). NEEDS_COUNSEL_REVIEW. */
 export function defaultRegistriesForVertical(vertical: VerticalKind): GovernmentRegistry[] {
   switch (vertical) {
-    case "PHARMACY":
-      return ["EDA"];
-    case "LAB":
-    case "RADIOLOGY":
-      return ["MOH"];
-    default:
-      return ["EMS"];
+    case "PHARMACY": return ["EDA", "PHARMACISTS_SYNDICATE"];
+    case "LAB": return ["MOH"];
+    case "RADIOLOGY": return ["MOH", "EMS"];
+    case "DENTAL": return ["DENTAL_SYNDICATE"];
+    case "NURSE": return ["NURSING_SYNDICATE"];
+    case "PHYSIO": return ["PHYSIO_SYNDICATE"];
+    default: return ["EMS"];
   }
 }
 
@@ -441,10 +484,11 @@ export function enterpriseApplicationDraft(input: {
   operatingMode?: OperatingMode;
   countryCode?: string;
 }): ProviderApplicationDraft {
-  const pack = EGYPT_POLICY_PACK_V1;
+  const countryCode = (input.countryCode ?? "EG").toUpperCase().slice(0, 2) || "EG";
+  const pack = countryCode === "EG" ? EGYPT_POLICY_PACK_V1 : packFor(countryCode); // N-8: the market is honoured; unknown markets throw
   const draft: ProviderApplicationDraft = {
     applicationId: input.applicationId,
-    countryCode: (input.countryCode ?? "EG").toUpperCase().slice(0, 2) || "EG",
+    countryCode,
     verticals: input.verticals.length ? input.verticals : ["CLINIC"],
     organizationType: input.organizationType,
     operatingMode: input.operatingMode ?? "COMBINED",
@@ -471,5 +515,65 @@ export function providerPassportShareEligibility(_input?: {
     allowed: false,
     humanConfirmationRequired: true,
     note: "Reusable Provider Passport credentials across organisations await counsel and consent design.",
+  };
+}
+
+// ─────────────────────────────── shared advice (OB-06) ───────────────────────────────
+/**
+ * What only KIOREX may say about a provider: verification mode, risk signals, scores, task outcomes and activation facts, from Kiorex-held records. Never
+ * from partner input (a partner could otherwise declare PRODUCTION and clear manual review). Absent records mean FIXTURE: manual review, no activation.
+ */
+export interface KiorexVerification {
+  verificationMode?: VerificationMode; riskSignals?: string[]; duplicateScore?: number; ocrConfidenceMin?: number;
+  tasks?: Record<string, TaskStatus>; agreementsSigned?: boolean; subscriptionReady?: boolean; payReady?: boolean; workspaceProvisioned?: boolean; marketplaceEligible?: boolean;
+}
+export interface ProviderPolicyAdvice {
+  policyVersion: string; countryCode: string; vertical: VerticalKind; verticals: VerticalKind[]; operatingMode: OperatingMode; organizationType: OrganizationType;
+  documents: Array<{ key: string; kind: string; required: boolean }>;
+  credentials: Array<{ key: string; kind: string; required: boolean; registry?: string }>;
+  risk: { tier: RiskTier; reasons: string[]; forceManualReview: boolean };
+  activationGates: ActivationGates; gateReasons: ActivationDecision["reasons"]; unmetMandatory: string[];
+  straightThroughEligible: boolean;
+  regulatoryReview: ResolvedPolicy["regulatoryReview"]; provenance: ResolvedPolicy["provenance"];
+  /** Advice is display only: products never auto-activate, and FIXTURE / SIMULATED never count as production. */
+  productionVerificationRequired: true; decisionRequired: true;
+  governmentRegistryIntegration: GovernmentRegistryIntegrationStatus;
+}
+const ORG_TYPES: readonly OrganizationType[] = ["INDEPENDENT_PROFESSIONAL", "SINGLE_BRANCH", "MULTI_BRANCH", "MULTI_VERTICAL", "ENTERPRISE_GROUP", "HOSPITAL", "DEPARTMENT", "FRANCHISE"];
+const MODES: readonly OperatingMode[] = ["KIORLY_STANDALONE", "KIOREX_MARKETPLACE", "COMBINED"];
+/**
+ * One helper for every product (replaces the six copied adapters: platform, Clinic, Pharmacy, Lab, Radiology, Dental). The product maps its own kind to
+ * the verticals, passes what the applicant SAID about itself (organisation type, operating mode, as untrusted strings) and what KIOREX recorded
+ * (`verification`). The market is honoured (N-8); an unknown market throws PolicyPackError UNKNOWN_MARKET (fail closed).
+ */
+export function adviceFor(input: {
+  verticals: VerticalKind[]; market?: string | null; organizationType?: string | null; operatingMode?: string | null;
+  defaultOperatingMode?: OperatingMode; verification?: KiorexVerification | null; status?: ApplicationStatus; orgRef?: string; on?: string;
+  governmentRegistry?: { kycWireEnabled?: boolean; liveConfirmedByFounder?: boolean };
+}): ProviderPolicyAdvice {
+  const verticals = [...new Set(input.verticals.length ? input.verticals : (["CLINIC"] as VerticalKind[]))];
+  const country = (input.market ?? "EG").toUpperCase().slice(0, 2) || "EG";
+  const organizationType: OrganizationType = ORG_TYPES.includes(input.organizationType as OrganizationType) ? (input.organizationType as OrganizationType) : verticals.length > 1 ? "MULTI_VERTICAL" : "SINGLE_BRANCH";
+  const operatingMode: OperatingMode = MODES.includes(input.operatingMode as OperatingMode) ? (input.operatingMode as OperatingMode) : (input.defaultOperatingMode ?? "KIOREX_MARKETPLACE");
+  const pack = resolvePolicy({ country, verticals, organizationType, operatingMode, ...(input.orgRef ? { orgRef: input.orgRef } : {}), ...(input.on ? { on: input.on } : {}) });
+  const v = input.verification ?? {};
+  const num = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? x : undefined);
+  const draft = seedRequiredTasks({
+    applicationId: "advice", countryCode: country, verticals, organizationType, operatingMode, status: input.status ?? "SUBMITTED",
+    verificationMode: v.verificationMode === "PRODUCTION" || v.verificationMode === "SIMULATED" ? v.verificationMode : "FIXTURE",
+    tasks: { ...(v.tasks ?? {}) }, riskSignals: Array.isArray(v.riskSignals) ? v.riskSignals.filter((x): x is string => typeof x === "string").slice(0, 20) : [],
+    ocrConfidenceMin: num(v.ocrConfidenceMin), duplicateScore: num(v.duplicateScore),
+    agreementsSigned: v.agreementsSigned === true, subscriptionReady: v.subscriptionReady === true, payReady: v.payReady === true, workspaceProvisioned: v.workspaceProvisioned === true, marketplaceEligible: v.marketplaceEligible === true,
+    policyVersion: pack.version,
+  }, pack);
+  const risk = assessRisk(draft, pack); const decision = activationDecision(draft, risk, pack); const req = requirementsFor(pack, draft);
+  return {
+    policyVersion: pack.version, countryCode: country, vertical: verticals[0]!, verticals, operatingMode, organizationType,
+    documents: req.documents.map((d) => ({ key: d.key, kind: d.kind, required: d.required })),
+    credentials: req.credentials.map((c) => ({ key: c.key, kind: c.kind, required: c.required, ...(c.registry ? { registry: c.registry } : {}) })),
+    risk, activationGates: decision.gates, gateReasons: decision.reasons, unmetMandatory: decision.unmetMandatory,
+    straightThroughEligible: straightThroughEligible(draft, pack), regulatoryReview: pack.regulatoryReview, provenance: pack.provenance,
+    productionVerificationRequired: true, decisionRequired: true,
+    governmentRegistryIntegration: governmentRegistryStatus({ registry: defaultRegistriesForVertical(verticals[0]!)[0]!, ...(input.governmentRegistry ?? {}) }).integrationStatus,
   };
 }

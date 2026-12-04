@@ -55,3 +55,15 @@ Counts: 40 rows; MUST 20, SHOULD 14, NICE 6.
 | OB-38 | 4 | 10 | Live government registries (MoHP, syndicates, EDA, Commercial Registry) | BLOCKED externally: no confirmed API access or terms, and counsel is needed. The gate (governmentRegistryStatus, KX_GOV_REGISTRY_LIVE) is built. Human verify_licence stays mandatory even when live. | MUST | shared | provider-kyc LicencePort, government-registry-gate | kiorex-workspace + kiorex-platform: `platform/engines/provider-kyc.ts (vendor adapters)` | L | external: regulator access, counsel | close-platform (when unblocked) |
 | OB-39 | 4 | 8, 9, 22 | Vendor selection: KYC, OCR, e-signature | BLOCKED externally: no KYC/liveness, OCR or e-signature vendor is contracted. The ports exist as MOCK or fixture only. | MUST | shared | provider-kyc, provider-esign, OB-07 OCR port | -: - | - | external: founder vendor decision, counsel | founder |
 | OB-40 | 2 | hygiene | Committed build output in kiorex-platform | apps/api/dist-w9a3 holds 1,711 committed build files (since 25 Nov, before Cursor). Scan noise; .gitignore lists dist-w8a2 but not w9a3. | NICE | product | - | kiorex-platform: `apps/api/dist-w9a3/**`, `.gitignore` | S | - | close-platform |
+
+## Status: wave 1 engines (pay-sdk, 4 Dec 2026)
+
+Details are in the JSON (`status["pay-sdk"]` on each row). Everything below is FIXTURE_TESTED; nothing is verified against a real registry, OCR, KYC or sanctions provider.
+
+- **OB-01: done in `@kiorex/engines` 0.14.0.** Activation gates with reason codes (N-6), the EXPIRED renewal path and the SANCTIONS_HIT block (N-7), and the durable workflow `providerOnboardingWorkflow`.
+- **OB-02: the engine loader is done.** Versioned, effective-dated policy layers, with unknown markets failing closed (N-8). The contracts schema and `EG.json` are close-platform's.
+- **OB-03: code done; content awaits counsel.** Each profession has its own syndicate (N-5), and every row is NEEDS_COUNSEL_REVIEW.
+- **OB-06: the shared `adviceFor` helper is done.** The D1 duplicate check now reports the product copies until each product adopts the helper.
+- **OB-07: the document-intelligence port is done.** The fixture is fenced (N-1).
+- **OB-08: the risk engine and the mock sanctions port are done.**
+- **OB-16: the kernel half is done.** `SubscriptionEngine.readiness` ships in `@kiorly/commerce-kernel` 0.1.3.

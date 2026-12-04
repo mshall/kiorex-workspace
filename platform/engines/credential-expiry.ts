@@ -72,3 +72,25 @@ export function verify(c: Credential, by: { verifierRef: string; at: string; on:
 
 /** The renewal window: on or after `days` before expiry a renewal may be uploaded without losing the current right. */
 export const renewalOpensOn = (c: Credential, days = 90): string | null => (c.expiresOn ? addDays(c.expiresOn, -days) : null);
+
+// ─────────────────────────────── provider onboarding lifecycle (ADR-109) ───────────────────────────────
+/** Onboarding reminder offsets (days before expiry). The policy pack can set its own (ResolvedPolicy.credentialReminderDays); pass them to expiryAlerts. */
+export const ONBOARDING_REMINDER_DAYS: readonly number[] = [90, 60, 30, 14, 7, 0];
+export interface CapabilityRule { capability: string; requires: RightRule["requires"] }
+export interface CapabilityRestrictions {
+  allowed: string[]; restricted: Array<{ capability: string; reasons: string[]; expiresOn?: string }>;
+  /** Credential gaps narrow capabilities; they never suspend the whole organisation (a suspension is a separate, human decision). */
+  organisationSuspended: false;
+}
+/**
+ * Which capabilities a staff member (or the organisation's responsible professional) keeps on a date: each capability is decided on its own credentials,
+ * so an expired radiation-safety certificate restricts imaging and nothing else.
+ */
+export function capabilityRestrictions(rules: readonly CapabilityRule[], credentials: Credential[], q: { orgRef: string; staffRef: string; on: string }): CapabilityRestrictions {
+  const allowed: string[] = []; const restricted: CapabilityRestrictions["restricted"] = [];
+  for (const r of rules) {
+    const d = decideRight({ right: r.capability, requires: r.requires }, credentials, q);
+    if (d.allowed) allowed.push(r.capability); else restricted.push({ capability: r.capability, reasons: d.reasons });
+  }
+  return { allowed: allowed.sort(), restricted: restricted.sort((a, b) => (a.capability < b.capability ? -1 : 1)), organisationSuspended: false };
+}

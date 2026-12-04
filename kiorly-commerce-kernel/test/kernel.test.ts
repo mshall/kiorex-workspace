@@ -284,6 +284,14 @@ test("invariants over 400 simulated days for 6 organisations with random charge 
   const types = new Set(w.store.events.map((e) => e.type)); assert.ok(paidTotals(w.store).length > 10, `paid ${paidTotals(w.store).length}`); for (const t of ["renewed", "renewal_failed", "renewal_pending", "downgraded_to_lite", "reactivated"]) assert.ok(types.has(t), `the run exercised ${t}`);
 });
 
+test("readiness for provider onboarding (OB-16): ACTIVE with a payment method, or on Lite; past due or no card is not ready, with reasons", async () => {
+  const w = world(); assert.deepEqual((await w.engine.readiness("org1")).ready, true);
+  const n = world({ token: null }); assert.deepEqual((await n.engine.readiness("org1")).reasons, ["NO_PAYMENT_METHOD"]);
+  const f = world({ token: "tok_fail" }); await f.engine.runDaily(f.at("2026-12-05T01:00:00Z")); assert.deepEqual((await f.engine.readiness("org1")).reasons, ["PAST_DUE"]);
+  const l = world({ edition: "LITE", token: null }); const r = await l.engine.readiness("org1"); assert.deepEqual([r.ready, r.onFreePlan], [true, true]);
+  assert.deepEqual((await w.engine.readiness("nobody")).reasons, ["ORG_NOT_FOUND"]);
+});
+
 // ───────────── ledger, wallet, settlement ─────────────
 test("ledger balances sum to zero per currency; wallet idempotent and never negative; settlement fee half-up and recorded once", async () => {
   const e = (o: object) => ({ orgId: "o", refType: "invoice", refId: "i1", debit: "AR", credit: "REVENUE", amountMinor: 1000, currency: "EGP", ...o });

@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/commerce-kernel",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Kiorly commerce kernel (E33, with E06 entitlements and E24 price book): plans and entitlements, price book, billing port to Kiorly Pay (live payments OFF by default), plan activation, renewal, dunning, downgrade to Lite with read-only grace, ledger, credit wallet and order settlement seams. Ports and adapters, integer minor units, no framework, no database, no vendor SDK, no environment reads, no tax-authority code. Extracted from the Lab and Pharmacy local kernels.",
   "license": "UNLICENSED",
   "private": true,

@@ -5,7 +5,7 @@
 /** @kiorex/engines module (file in platform/engines, imported as its camelCase namespace) -> engines it implements. */
 export const ENGINE_MODULES = {
   "policy": ["E02"], "flag-gate": ["E06"], "config-resolver": ["E07"], "config-store": ["E07"], "secret-store": ["E07", "E45"],
-  "arabic-text": ["E08"], "credential-expiry": ["E09"], "provider-onboarding": ["E09"], "provider-kyc": ["E09"], "provider-nid": ["E10"], "qr-code": ["E47"],
+  "arabic-text": ["E08"], "credential-expiry": ["E09"], "provider-onboarding": ["E09"], "provider-policy-packs": ["E09"], "provider-onboarding-workflow": ["E09", "E44"], "provider-ocr": ["E09", "E47"], "provider-risk-signals": ["E09"], "provider-sanctions": ["E09"], "provider-kyc": ["E09"], "provider-nid": ["E10"], "qr-code": ["E47"],
   "day-math": ["E13"], "provider-esign": ["E16"], "consent": ["E19"], "data-protection": ["E19", "E48"], "terminology": ["E20"],
   "pathway": ["E21"], "followup-reminders": ["E21", "E40"], "safety-rules": ["E22"], "inventory-core": ["E26"],
   "procurement": ["E27"], "maker-checker": ["E27", "E44"], "route-planner": ["E28"], "provider-maps": ["E28"], "provider-maps-amazon": ["E28"],
