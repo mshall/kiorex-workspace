@@ -144,7 +144,8 @@
       "status": {
         "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `forms`): templates checked like contracts form-template (bilingual, field kinds, options); a form that is signed cannot be published without the legal-review reference (human gate kept); drafts and retired forms cannot be filled; typed answers, guardian for minors, signature kept as a digest bound to the wording digest; diff since the last submission; FormSubmitted payload valid and carries no answers. Dental consent records still in dental-domain until wave 2 adopts KVF forms. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, KVF forms): bilingual form templates, publish of a signed form needs a legal-review reference, versioning, submissions with answer hash and change list against the previous one, minors signed by a guardian. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "Clinic read FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 80921c77 / main cfd45788; contracts 1.56.0, engines 0.12.0; integration tests on a private DB, browser test on a private stack): /vertical/v1 forms-due lists the outcome questionnaires the physio asked for with the patient's own scores; Nurse has no forms engine yet (empty); form submission through Kiorex not served yet. Flags nurse.digital_forms, clinic.physio_digital_forms."
+        "wc-clinic-nurse-physio": "Clinic read FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 80921c77 / main cfd45788; contracts 1.56.0, engines 0.12.0; integration tests on a private DB, browser test on a private stack): /vertical/v1 forms-due lists the outcome questionnaires the physio asked for with the patient's own scores; Nurse has no forms engine yet (empty); form submission through Kiorex not served yet. Flags nurse.digital_forms, clinic.physio_digital_forms.",
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 990b615, 9bb94a8): KVF forms (vendored 1.4.0): bilingual templates authored by the pharmacy, signed forms published only with the legal-review reference, versions, counter and tablet filling with signature digest, changes highlighted for review; FormSubmitted (no answers) only with KX_EMIT_VERTICAL_EVENTS. Evidence: wc-forms.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
       }
     },
     {
@@ -235,7 +236,8 @@
       "status": {
         "wc-engines": "FIXTURE_TESTED (wc-engines, `insuranceCore`, core): payer and plan registry, contracted price lists by date (plan beats payer; no price is never zero), patient share (copay, coverage, annual limit, exclusions; sums exact), eligibility MANUAL or deterministic MOCK (REAL refused), pre-authorisation and claim state machines equal to contracts 1.56.0 enums, idempotent ClaimBook, adjudication, remittance, short payment, resubmission, denialSummary, InsuranceClaimStateChanged data without member number. Remaining: product sides in wave 2; real payer adapters stay OFF until sandbox evidence (NPHIES/UHI not built). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines insuranceCore): eligibility MANUAL or MOCK only (LIVE refused), exact payer/patient share, pre-authorisation state machine. Real payers stay OFF. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet."
+        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 7b6e216): insuranceCore used for payers (REAL refused), contracted prices, splitShare, eligibility (MANUAL answer required, MOCK fixture), pre-authorisation state machine, claim transitions, mock adjudication, remittance, resubmission, denialSummary; InsuranceClaimStateChanged without member number only with KX_EMIT_VERTICAL_EVENTS. Evidence: wc-insurance.e2e 11/11; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
       }
     },
     {
@@ -266,7 +268,8 @@
       "status": {
         "wc-engines": "FIXTURE_TESTED (wc-engines, `followupReminders`): periodic, supply-refill, next-session and recommended-date rules; due list (UPCOMING/DUE/OVERDUE/LAPSED, booked subjects skipped); consent-aware MessagingHub requests with idempotent keys, attempt cap and spacing; outcome conversion. Remaining: products supply anchors and send through commsClient (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines followupReminders): six-monthly check-up due list and reminder plan with consent per channel. Recorded, not sent. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet."
+        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy e0ee0be): followupReminders dueList, planReminders (consent, cap, spacing, idempotent keys) and outcomeStats for the medication-sync collection rule, sent through NotificationsService (hub purpose RECALL_REMINDER), every 6 hours. Evidence: wc-care.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
       }
     },
     {
@@ -300,7 +303,8 @@
       "status": {
         "wc-engines": "FIXTURE_TESTED (wc-engines, `feedback`): survey validation, NPS and satisfaction, low-score rule, one REVIEW_INVITATION per visit, complaint desk with SLA, overdue list and reopen. Remaining: product screens (wave 2); hub template approval (Meta) is a human step; general clinics OFF (founder list). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines feedback): post-visit NPS survey, one response per visit, a low score opens a complaint with acknowledge and resolve due times; NPS summary. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet."
+        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy bed962d): invitation per sale with consent, public survey, NPS and satisfaction, low score opens one complaint per visit (24 h acknowledge, 72 h resolve, reopen). Remaining: kiorly-pharmacy REVIEW_INVITATION hub template is not in the contracts catalogue, so invitations use the Pharmacy sender. Evidence: wc-feedback-ledger.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
       }
     },
     {
@@ -333,7 +337,8 @@
       "status": {
         "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `reporting` definitions): six KPIs with explicit numerator and denominator (utilisation, no-show, cancellation, charges per provider, collection, average wait) per branch, provider, resource or day; zero denominator is no data, not 0%; formula-safe RFC 4180 CSV. Dashboards, schedules and XLSX are wave 2 product work. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, KVF reporting): KPIs by branch, dentist, chair or day with numerator and denominator, CSV export (formula-safe) in #/practice/kpis. Scheduled report e-mail not built. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet."
+        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 9539506): 8 pharmacy KPIs in the KVF KpiDef shape with numerator and denominator per branch and all branches (summed facts), CSV (KVF toCsv) and XLSX export (writer in apps/api/src/common/xlsx-writer.ts, candidate for engines), scheduled staff e-mails. Evidence: wc-analytics.e2e 5/5, analytics.node; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
       }
     },
     {
@@ -428,7 +433,8 @@
         "wc-passport": "NOT_NEEDED (ADR-029): licences and verification evidence stay in the Kiorly products (KA-13 forbiddenClaims); Passport unchanged. Coordinator decision 4 Dec 2026 option A. Credential store and signing check move to wc-radiology (wave 2), expiry rule stays with wc-engines.",
         "wc-engines": "FIXTURE_TESTED (wc-engines, `credentialExpiry`, rule): effective status on a date, decideRight (fail-safe: unverified, suspended, revoked, expired or missing never grant; earliest expiry bounds the decision; organisation-scoped), expiry alerts at 90/60/30/7/0 days with dedupe keys, verification by another person only; kinds and statuses equal to contracts 1.56.0. Remaining: credential store and signing check in wc-radiology wave 2 (see wc-passport entry). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines credentialExpiry): staff credentials recorded UNVERIFIED, verified by another named person, number masked in answers, effective status, expiry alerts (flag dental.credential_alerts), recorded not sent. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet."
+        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy b761c5e): StaffCredential with verification by another person, credentialExpiry decideRight on pharmacist sign-off (safety control: WARN default audits and alerts, ENFORCE refuses), expiry alerts 90/60/30/7/0. Remaining: founder decides when pharmacies switch to ENFORCE. Evidence: wc-credentials.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
       }
     },
     {
@@ -571,7 +577,8 @@
       "size": "M",
       "todayEvidence": "Radiology: Latin PDF + HTML print (E-13). Pharmacy: print-to-PDF of HTML.",
       "status": {
-        "wc-engines": "FIXTURE_TESTED (wc-engines, `pdfDocument` + `arabicText` + `qrCode`): Arabic contextual shaping and lam-alef, bidi for mixed Arabic/Latin/numbers, RTL layout (title, heading, paragraph, fields, table) with pagination, embedded TrueType subset with ToUnicode, verification QR (Reed-Solomon, format and version bits equal the published reference values) and seal footer with documentHash for the seal hook; missing glyphs refused. Also checked locally: rendered with the system Arial Unicode font and the QR decoded from the rendered page by macOS CoreImage. Remaining: licensed Arabic font file (human/vendor); products switch from print-to-PDF (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `pdfDocument` + `arabicText` + `qrCode`): Arabic contextual shaping and lam-alef, bidi for mixed Arabic/Latin/numbers, RTL layout (title, heading, paragraph, fields, table) with pagination, embedded TrueType subset with ToUnicode, verification QR (Reed-Solomon, format and version bits equal the published reference values) and seal footer with documentHash for the seal hook; missing glyphs refused. Also checked locally: rendered with the system Arial Unicode font and the QR decoded from the rendered page by macOS CoreImage. Remaining: licensed Arabic font file (human/vendor); products switch from print-to-PDF (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 5de863c): pdfDocument sale invoice and medication sheet (Arabic shaped, embedded subset, ToUnicode, QR), DocumentSeal with verification code, public verify page. Remaining: licensed font file (KX_PDF_FONT_PATH); engine note: on A5 the hash line overlaps the QR. Evidence: wc-documents.e2e 3/3; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
       }
     },
     {
@@ -604,7 +611,8 @@
       "todayEvidence": "Each product has its own CSV (three implementations).",
       "status": {
         "wc-engines": "FIXTURE_TESTED (wc-engines, `ledgerExport`): one column set for every product, configurable VAT categories (inclusive or exclusive, exact per line), credit notes and refunds negative and linked, tax numbers as recorded, unknown VAT category reported (never zero), CSV with BOM and formula neutralising; records only, ADR-011 scan in the test. Remaining: products map documents and retire their own CSVs (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
-        "wc-dental": "FIXTURE_TESTED (wc-dental, engines ledgerExport): monthly accountant CSV of issued invoices with configured VAT categories (default exempt). No tax-authority filing (ADR-011). Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone)."
+        "wc-dental": "FIXTURE_TESTED (wc-dental, engines ledgerExport): monthly accountant CSV of issued invoices with configured VAT categories (default exempt). No tax-authority filing (ADR-011). Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy bed962d): ledgerExport buildExport per branch and month, invoices and negative credit notes, configured VAT categories (unknown rate = problem), tax number as recorded; records only (ADR-011). Evidence: wc-feedback-ledger.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
       }
     },
     {
@@ -638,7 +646,8 @@
       "status": {
         "wc-engines": "FIXTURE_TESTED (wc-engines, `dataProtection`): retention per market and record type (no counsel-approved period = retain, legal hold always wins), disposal run, data-subject requests (deadline and one extension from the market pack, identity first, reasons for refusal and withholding), erasure plan, export manifest with hashes. Remaining: counsel retention periods; product disposal jobs and screens (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines dataProtection): data requests (access, portability, correction, erasure, objection) with identity check before export; export manifest with per-record hashes; retention review retains everything until counsel-approved periods exist. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet."
+        "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy ca2f333): dataProtection requests (identity first, deadline, one extension), hashed access/portability ZIP, erasure plan and disposal run (no counsel period = keep, legal hold wins), anonymisation of profile, form answers and delivery addresses only. Remaining: counsel periods and deadlines. Evidence: wc-privacy.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
       }
     },
     {
@@ -812,7 +821,8 @@
       "todayEvidence": "Nurse: list view + travel legs (mock matrix); map view not built. Pharmacy: none.",
       "status": {
         "wc-engines": "FIXTURE_TESTED (wc-engines, `routePlanner`): cheapest insertion plus 2-opt over a travel matrix, visit windows, shifts, skills and capacity, unassigned stops reported with the reason, deterministic; estimatedMatrix (haversine) labels plans ESTIMATED. Remaining: maps provider stays mock; Nurse map view and Pharmacy driver list (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
-        "wc-clinic-nurse-physio": "NOT BUILT (wc-clinic-nurse-physio): flag nurse.route_planning registered (orgScope NURSE, pending); today's list view and mock travel legs unchanged."
+        "wc-clinic-nurse-physio": "NOT BUILT (wc-clinic-nurse-physio): flag nurse.route_planning registered (orgScope NURSE, pending); today's list view and mock travel legs unchanged.",
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 6ff7ae7): routePlanner planRoutes over estimatedMatrix sequences each driver run (ESTIMATED; unlocated or unreachable stops last with the reason; route_planning OFF = order given). Remaining: maps provider stays mock. Evidence: wc-delivery.e2e, delivery.node; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
       }
     },
     {
@@ -1336,7 +1346,10 @@
       "clinicAffecting": false,
       "dependencies": "Official integration specs per country (EDA guideline, SFDA DTTS guide, Tatmeen) to be read by a human; credentials",
       "size": "L",
-      "todayEvidence": "Barcode scanning BUILT; serial/DataMatrix partly (11 files mention serial); no national adapter."
+      "todayEvidence": "Barcode scanning BUILT; serial/DataMatrix partly (11 files mention serial); no national adapter.",
+      "status": {
+        "wc-pharmacy": "FIXTURE_TESTED (wc-pharmacy 0e4284c, 9b8968e): GS1 DataMatrix scan at receipt and dispensing (raw form with symbology id, check digit, GTIN-14), SerialisedPack per (org, GTIN, serial), duplicate receipt and already-dispensed refused with a CRITICAL possible-counterfeit alert, expired/quarantined/returned/other-branch refused, parallel dispense scans dispense once; national adapters EDA, SFDA RSD, Tatmeen are scaffolds behind KX_WIRE_TRACK_TRACE (off; mock gives VERIFIED_MOCK); SerialDispensed only with KX_EMIT_VERTICAL_EVENTS. Remaining: official specs and credentials (human). Evidence: wc-serials.e2e 11/11, serials.node; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+      }
     },
     {
       "id": "P02",
@@ -1356,7 +1369,10 @@
       "clinicAffecting": false,
       "dependencies": "S25; NH-PH-001 discovery confirms workflow",
       "size": "M",
-      "todayEvidence": "Not built (delivery keyword hits are outbox delivery only)."
+      "todayEvidence": "Not built (delivery keyword hits are outbox delivery only).",
+      "status": {
+        "wc-pharmacy": "FIXTURE_TESTED (wc-pharmacy 6ff7ae7): delivery orders, one open run per driver, handover code (digest) and exact cash on delivery, reconciliation into the open shift as DELIVERY_COD with the variance, driver phone view. Evidence: wc-delivery.e2e 5/5; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+      }
     },
     {
       "id": "P03",
@@ -1376,7 +1392,10 @@
       "clinicAffecting": false,
       "dependencies": "S07",
       "size": "M",
-      "todayEvidence": "Refills and reminders BUILT; no sync or adherence."
+      "todayEvidence": "Refills and reminders BUILT; no sync or adherence.",
+      "status": {
+        "wc-pharmacy": "FIXTURE_TESTED (wc-pharmacy e0ee0be): sync plan per customer (short fill to one date, cycle units), adherence as PDC over 180 days, low-adherence list; controlled medicines never synced. Evidence: wc-care.e2e, care.node; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+      }
     },
     {
       "id": "P04",
@@ -1396,7 +1415,10 @@
       "clinicAffecting": false,
       "dependencies": "`kiorex.comms_ingress` (OFF) and hub reply routing",
       "size": "M",
-      "todayEvidence": "Not built."
+      "todayEvidence": "Not built.",
+      "status": {
+        "wc-pharmacy": "FIXTURE_TESTED (wc-pharmacy e0ee0be): refill request queue; staff phone/counter; signed Kiorex ingress for patient app (Passport ref) and WhatsApp replies (refill words EN/AR only, idempotent, unknown patients ignored). Remaining: platform hub ingress (kiorex.comms_ingress) OFF on the platform. Evidence: wc-care.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+      }
     },
     {
       "id": "P05",
@@ -1416,7 +1438,10 @@
       "clinicAffecting": false,
       "dependencies": "Clinical pharmacist advisor (NH-PH-002) for templates",
       "size": "M",
-      "todayEvidence": "Counselling on Rx BUILT; no service records."
+      "todayEvidence": "Counselling on Rx BUILT; no service records.",
+      "status": {
+        "wc-pharmacy": "FIXTURE_TESTED (wc-pharmacy e0ee0be): medication review, blood pressure, glucose and counselling records by a licensed pharmacist; plausibility checks only, never interpreted. Remaining: templates and ranges (NH-PH-002). Evidence: wc-care.e2e, care.node; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+      }
     },
     {
       "id": "P06",
@@ -1436,7 +1461,10 @@
       "clinicAffecting": false,
       "dependencies": "Counsel memo NH-PH-004",
       "size": "L",
-      "todayEvidence": "Not built."
+      "todayEvidence": "Not built.",
+      "status": {
+        "wc-pharmacy": "FIXTURE_TESTED, flag OFF (wc-pharmacy f922044): own storefront per branch (in-stock OTC only, priced), click-and-collect orders paid at the counter, staff queue; launch-locked pharmacy.storefront answers FEATURE_DISABLED until NH-PH-004. Evidence: wc-storefront.e2e 2/2; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+      }
     },
     {
       "id": "P07",
@@ -1456,7 +1484,10 @@
       "clinicAffecting": false,
       "dependencies": "S06",
       "size": "M",
-      "todayEvidence": "Claims amount + copay only; contracted prices not modelled."
+      "todayEvidence": "Claims amount + copay only; contracted prices not modelled.",
+      "status": {
+        "wc-pharmacy": "FIXTURE_TESTED (wc-pharmacy 7b6e216): formulary and contracted prices per payer or plan by date, INSURANCE tender at till and dispensing with the server-computed share (copay, annual limit, pre-authorisation, eligibility), DRAFT claim in the sale transaction, TPA batch per payer and period (idempotent reference, CSV file). Remaining: payer price lists and return rules (human). Evidence: wc-insurance.e2e 11/11; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+      }
     },
     {
       "id": "P08",
@@ -1476,7 +1507,10 @@
       "clinicAffecting": false,
       "dependencies": "None",
       "size": "S",
-      "todayEvidence": "Not modelled (schema default)."
+      "todayEvidence": "Not modelled (schema default).",
+      "status": {
+        "wc-pharmacy": "FIXTURE_TESTED (existed before wave 2; wc-pharmacy checked): Prescription.priority NORMAL/URGENT, queue urgent first then oldest, set at intake or by annotation. The audit's 'not modelled' was wrong. Evidence: rx-suite.e2e"
+      }
     },
     {
       "id": "P09",
@@ -1498,7 +1532,8 @@
       "size": "S",
       "todayEvidence": "Patch in session notes, not applied (handoff 12).",
       "status": {
-        "wc-staff-app": "FIXTURE_TESTED (wc-staff-app): closure patch already on kiorly main 42f6d6b; finished with owner screens: stock levels for the branch (GET /inventory/stock, low-only filter, sellable vs blocked, next expiry) from Expiry, draft purchase orders with approval tiers (GET /purchasing/purchase-orders/:id/approvals) and Approve (POST .../approve; REQUESTER_CANNOT_APPROVE, ALREADY_APPROVED, PO_NOT_DRAFT worded) from Receiving. Never queued offline. Evidence: kiorly main e04769f (src/__tests__/wc-staff-logic.test.ts 27, wc-staff-screens.test.tsx 12 rendered screens with the product API mocked, exact request bodies, EN and AR); full staff-app jest 76 suites, 665 pass, 2 skipped; typecheck clean. Not run against a live product server, no device screenshots yet."
+        "wc-staff-app": "FIXTURE_TESTED (wc-staff-app): closure patch already on kiorly main 42f6d6b; finished with owner screens: stock levels for the branch (GET /inventory/stock, low-only filter, sellable vs blocked, next expiry) from Expiry, draft purchase orders with approval tiers (GET /purchasing/purchase-orders/:id/approvals) and Approve (POST .../approve; REQUESTER_CANNOT_APPROVE, ALREADY_APPROVED, PO_NOT_DRAFT worded) from Receiving. Never queued offline. Evidence: kiorly main e04769f (src/__tests__/wc-staff-logic.test.ts 27, wc-staff-screens.test.tsx 12 rendered screens with the product API mocked, exact request bodies, EN and AR); full staff-app jest 76 suites, 665 pass, 2 skipped; typecheck clean. Not run against a live product server, no device screenshots yet.",
+        "wc-pharmacy": "Pharmacy side present (wc-pharmacy checked): the staff app screens by wc-staff-app (kiorly 42f6d6b closure patch applied, e04769f stock levels and PO approval) call /inventory/stock and /purchasing/purchase-orders/:id/approvals|approve, which exist."
       }
     },
     {
