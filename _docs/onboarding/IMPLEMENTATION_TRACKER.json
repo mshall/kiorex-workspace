@@ -1,0 +1,91 @@
+{
+  "initiative": "Provider Onboarding, Credentialing & Activation Engine",
+  "updatedAt": "2026-12-04",
+  "phase": "0",
+  "tasks": [
+    {
+      "task": "Discovery + gap analysis",
+      "repository": "kiorex-workspace",
+      "component": "_docs/onboarding/PROVIDER_ONBOARDING_GAP_ANALYSIS_2026-12-04.md",
+      "priority": "P0",
+      "dependencies": [],
+      "implementationStatus": "BUILT",
+      "testStatus": "NOT_APPLICABLE",
+      "remainingRisks": [],
+      "evidence": "Gap matrix reuses E09; no duplicate engine",
+      "blockers": []
+    },
+    {
+      "task": "Shared pure provider-onboarding engine (EG policy, risk, gates, doc fixture)",
+      "repository": "kiorex-engines / platform/engines",
+      "component": "provider-onboarding.ts",
+      "priority": "P0",
+      "dependencies": [],
+      "implementationStatus": "BUILT",
+      "testStatus": "FIXTURE_TESTED",
+      "remainingRisks": ["Not yet vendored into every product"],
+      "evidence": "platform/test/provider-onboarding.test.ts",
+      "blockers": []
+    },
+    {
+      "task": "Extend partner ConnKind to RADIOLOGY + DENTAL",
+      "repository": "kiorex-platform",
+      "component": "partner-onboarding/steps.ts",
+      "priority": "P0",
+      "dependencies": ["radiology.partner_api", "dental.marketplace flags"],
+      "implementationStatus": "BUILT",
+      "testStatus": "FIXTURE_TESTED",
+      "remainingRisks": ["Ops UI kind pickers may still list four kinds until i18n update"],
+      "evidence": "steps.unit.spec.ts RADIOLOGY/DENTAL case",
+      "blockers": []
+    },
+    {
+      "task": "Wire Clinic/Dental/Pharmacy/Lab/Radiology self-serve wizard to shared engine",
+      "repository": "multi",
+      "component": "product adapters",
+      "priority": "P0",
+      "dependencies": ["engines pack"],
+      "implementationStatus": "PLANNED",
+      "testStatus": "UNVERIFIED",
+      "remainingRisks": ["Large surface; do not fork partner-onboarding"],
+      "evidence": "",
+      "blockers": []
+    },
+    {
+      "task": "Real EMS/EDA/MOH / Commercial Registry adapters",
+      "repository": "platform/engines provider-kyc",
+      "component": "kyc_licence vendors",
+      "priority": "P0",
+      "dependencies": ["Founder vendor + legal"],
+      "implementationStatus": "BLOCKED",
+      "testStatus": "FIXTURE_TESTED (fixture only)",
+      "remainingRisks": ["Mock must never approve production"],
+      "evidence": "provider-kyc.ts decisionRequired: true",
+      "blockers": ["EXTERNAL_REGISTRY_ACCESS"]
+    },
+    {
+      "task": "WhatsApp provider onboarding via MessagingHub",
+      "repository": "kiorex-platform",
+      "component": "comms",
+      "priority": "P1",
+      "dependencies": ["ADR-101", "templates"],
+      "implementationStatus": "PLANNED",
+      "testStatus": "UNVERIFIED",
+      "remainingRisks": [],
+      "evidence": "",
+      "blockers": []
+    },
+    {
+      "task": "Provider Passport reusable credentials",
+      "repository": "kiorex-account",
+      "component": "credential claims",
+      "priority": "P2",
+      "dependencies": ["Counsel", "consent"],
+      "implementationStatus": "PLANNED",
+      "testStatus": "UNVERIFIED",
+      "remainingRisks": ["Cross-org disclosure"],
+      "evidence": "",
+      "blockers": ["COUNSEL"]
+    }
+  ]
+}
