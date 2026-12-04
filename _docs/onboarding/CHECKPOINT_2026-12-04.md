@@ -8,13 +8,13 @@
 
 | Repo | Branch | Tip | Notes |
 |---|---|---|---|
-| `kiorex-workspace` | `main` | `d58ed31` | engines 0.13.4 + this checkpoint / handoff |
+| `kiorex-workspace` | `main` | `26173ee` | engines 0.13.4 (`d58ed31`) + handoff sync |
 | `kiorex-platform` | `main` | `e99690ba` | PR [#2](https://github.com/mshall/kiorex-platform/pull/2) merged — E09 adapters |
 | `kiorly-pharmacy` | `main` | `f156812` | Connect `providerPolicy` + engines 0.13.4 |
 | `kiorly-lab` | `main` | `c565c90` | Connect `providerPolicy` + engines 0.13.4 |
 | `kiorly-radiology` | `main` | `4570fcb` | Mode B `kiorex-connect` + E09 policy + engines 0.13.4 |
 | `kiorly-dental` | `main` | `1b2a606` | Mode B `kiorex-connect` + E09 policy + engines 0.13.4 |
-| `clinics-management` | `main` + `kiorex` | main `caed2b6e` / kiorex `3d06cf9d` | ON-04 + document-intelligence + engines 0.13.4; always `[skip ci]` on Clinic `main` |
+| `clinics-management` | `main` + `kiorex` | main `4628c001` / kiorex `3f139d2b` | ON-04 + document-intelligence + engines 0.13.4; always `[skip ci]` on Clinic `main` |
 
 ## Where we are (evidence labels)
 
