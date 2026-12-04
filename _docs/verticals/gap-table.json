@@ -1,0 +1,1709 @@
+{
+  "audit": "WORLD_CLASS_GAP_AUDIT_2026-12-04",
+  "generated": "2026-12-04",
+  "sizeScale": {
+    "S": "up to 1 agent-day",
+    "M": "1-3 agent-days",
+    "L": "3-6 agent-days",
+    "XL": "more than 6 agent-days"
+  },
+  "rules": "Founder rules 11-13 (LLM_HANDOFF section 9); flag defaults per section 8; safety controls are never flags (ADR-025); no tax-authority filing (ADR-011)",
+  "totals": {
+    "rows": 74,
+    "byPriority": {
+      "MUST": 29,
+      "SHOULD": 40,
+      "NICE": 5
+    },
+    "byScope": {
+      "SHARED": 26,
+      "VERTICAL-ONLY": 48
+    },
+    "perVertical": {
+      "Dental": {
+        "MUST": 14,
+        "SHOULD": 18,
+        "NICE": 1,
+        "total": 33
+      },
+      "Radiology": {
+        "MUST": 14,
+        "SHOULD": 16,
+        "NICE": 2,
+        "total": 32
+      },
+      "Nurse": {
+        "MUST": 14,
+        "SHOULD": 14,
+        "NICE": 2,
+        "total": 30
+      },
+      "Physio": {
+        "MUST": 14,
+        "SHOULD": 17,
+        "NICE": 1,
+        "total": 32
+      },
+      "Pharmacy": {
+        "MUST": 11,
+        "SHOULD": 10,
+        "NICE": 2,
+        "total": 23
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Online self-booking for vertical products (web widget + Kiorex patient app), with deposits recorded, not charged",
+      "scenario": "Patient books a dental chair, an imaging slot, a physio session or a nurse visit at 11 pm without calling; the slot is held and confirmed by the provider's rules",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "KVF `scheduling` (slots, holds) + contracts booking-hold schema; patient side in kiorex-platform",
+      "reuse": "Clinic slot-engine rules as the reference (ADR-005 holds); KVF `capabilities`; Radiology `scheduling.ts`",
+      "flag": "`<vertical>.online_booking`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "G-XP-01 2a-A Radiology booking API (decided 3 Dec); Passport service identity; S25",
+      "size": "L",
+      "todayEvidence": "Dental: not built (clinic books after a request). Radiology: Kiorex booking behind launch-locked `kiorex.radiology_bookings`. Nurse/Physio: visit plans via Kiorex (LOCAL tested)."
+    },
+    {
+      "id": "S02",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Physio"
+      ],
+      "feature": "Waitlist and cancellation backfill (offer a freed slot to the next patient)",
+      "scenario": "A 4 pm implant consult cancels; the system offers it to waitlisted patients by WhatsApp through the hub and the first acceptance books it",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "KVF `waitlist` module",
+      "reuse": "`@kiorex/engines` engagement (E40) for the consent-aware send plan; `commsClient` (ADR-101)",
+      "flag": "`<vertical>.waitlist`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S01; MessagingHub replies (`kiorex.comms_ingress`, OFF)",
+      "size": "M",
+      "todayEvidence": "Dental: not built (DENTAL_STATUS). Radiology: none. Clinic has its own waitlist (Clinic-only code)."
+    },
+    {
+      "id": "S03",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Digital intake: medical-history, consent and questionnaire forms filled at home or on a clinic tablet, signed, versioned",
+      "scenario": "Patient completes the medical history and imaging-safety questionnaire before arriving; staff see changes highlighted; consent is signed on a tablet",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "KVF `forms` (move Dental consent-form engine from `dental-domain/src/records.ts` here); patient side in kiorex-platform",
+      "reuse": "`@kiorex/engines` consent (E19); Dental legal-review gate on form approval",
+      "flag": "`<vertical>.digital_forms`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "pharmacy": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)",
+        "generalClinic": "OFF (founder list)"
+      },
+      "clinicAffecting": true,
+      "dependencies": "S17 (documents); counsel wording per form kind stays a human gate (forms cannot be signed until approved)",
+      "size": "L",
+      "todayEvidence": "Dental: consent forms BUILT (DRAFT text cannot be signed). Radiology: screening questions in `screening.ts`. Clinic: no consent-form engine found."
+    },
+    {
+      "id": "S04",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Pay-by-link and portal balance payment through Kiorly Pay",
+      "scenario": "Patient receives a payment link for an outstanding invoice and pays on the phone",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/pay-contract` + each product's Kiorly Pay client (already migrated behind OFF flags)",
+      "reuse": "Kiorly Pay product payment API (platform `src/pay`)",
+      "flag": "`<vertical>.kiorly_pay` (existing)",
+      "defaults": {
+        "dental": "OFF (always-off: live payments)",
+        "radiology": "OFF (always-off: live payments)",
+        "pharmacy": "OFF (always-off: live payments)",
+        "nurse": "OFF (always-off: live payments)",
+        "physio": "OFF (always-off: live payments)",
+        "generalClinic": "OFF"
+      },
+      "clinicAffecting": false,
+      "dependencies": "PSP sandbox (founder checklist); Gate D",
+      "size": "S",
+      "todayEvidence": "Product clients BUILT and FIXTURE/SIMULATED tested (Kiorly Pay final report); no live provider."
+    },
+    {
+      "id": "S05",
+      "verticals": [
+        "Dental",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Instalment schedules and treatment financing records (no stored money, no auto-charge)",
+      "scenario": "Ortho case of EGP 30,000 split into 12 monthly instalments; reception sees due and overdue instalments",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "KVF `ledger` (instalment schedule on an invoice)",
+      "reuse": "KVF `ledger.ts`; Dental `money.ts`",
+      "flag": "`<vertical>.instalments`",
+      "defaults": {
+        "dental": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Recurring charging stays OFF (live payments)",
+      "size": "M",
+      "todayEvidence": "Dental: `dental.kiorly_pay` mentions instalments as a payment option (OFF); no schedule. Nurse: monthly subscription renews schedule only, payment per visit."
+    },
+    {
+      "id": "S06",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Physio"
+      ],
+      "feature": "Insurance: payer and plan registry, contracted price lists, eligibility check, pre-authorisation, claim lifecycle, remittance and denial tracking",
+      "scenario": "Insured patient: reception checks eligibility, requests pre-approval for an MRI or a crown, submits the claim, records partial approval and patient share",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` claims (grow E34 from a 24-line reference into a full module) + `insurer` provider family; KVF adapter",
+      "reuse": "`platform/engines/claims.ts` (E34), `provider-insurance.ts`, Pharmacy `payer-claims.service.ts` as merge source",
+      "flag": "`<vertical>.insurance_claims` (manual/mock); real payer adapters under `KX_WIRE_INSURANCE` + `PROVIDERS_INSURANCE_ENABLED`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "pharmacy": "ON",
+        "physio": "ON (pack_physio orgs only)",
+        "generalClinic": "OFF (founder list)",
+        "realPayer": "OFF (integration, sandbox evidence)"
+      },
+      "clinicAffecting": true,
+      "dependencies": "Saudi NPHIES and Egypt UHI adapters are scaffolds only (official specs not verified); payer contracts",
+      "size": "XL",
+      "todayEvidence": "Dental: manual claims BUILT. Pharmacy: claims hold amount + copay only; contracted prices not modelled (NEEDS_HUMAN defaults). Radiology: not built (E-7). Physio: none."
+    },
+    {
+      "id": "S07",
+      "verticals": [
+        "Dental",
+        "Pharmacy",
+        "Radiology",
+        "Physio"
+      ],
+      "feature": "Recall, refill and re-book campaigns from one engine (rules, due lists, consent-aware sends, outcome tracking)",
+      "scenario": "6-month hygiene recall, chronic-refill reminder, 'book your next physio session', follow-up imaging recommendation",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` engagement (extend E40 with due-list rules) + KVF adapter",
+      "reuse": "E40 engagement, `commsClient`; merge Dental `recall.ts` and Pharmacy refill reminders",
+      "flag": "`<vertical>.recalls`",
+      "defaults": {
+        "dental": "ON",
+        "pharmacy": "ON",
+        "radiology": "ON",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "MessagingHub (`<vertical>.comms_via_hub`, launch-locked)",
+      "size": "M",
+      "todayEvidence": "Dental recall BUILT. Pharmacy refill reminders BUILT. Radiology/Physio: none."
+    },
+    {
+      "id": "S08",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Patient feedback: post-visit survey, NPS, complaint ticket with follow-up",
+      "scenario": "After a visit the patient rates the experience; a low score opens a complaint for the manager",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` engagement (survey + score) + hub template",
+      "reuse": "E40; MessagingHub",
+      "flag": "`<vertical>.feedback`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "pharmacy": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)",
+        "generalClinic": "OFF (founder list)"
+      },
+      "clinicAffecting": true,
+      "dependencies": "Hub templates approval (Meta) is a human step",
+      "size": "M",
+      "todayEvidence": "Not built in any vertical (keyword scan found none)."
+    },
+    {
+      "id": "S09",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Management analytics: multi-branch dashboards, provider production, scheduled report e-mails, CSV/XLSX export",
+      "scenario": "Owner of three branches compares chair utilisation, revenue per dentist and no-show rate by branch",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "KVF `reporting` (KPI definitions with denominators) + shared staff UI chart kit",
+      "reuse": "Radiology KPIs (`ris.ts`), Dental reports, Pharmacy 32 reports as sources",
+      "flag": "`<vertical>.analytics`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "pharmacy": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "L",
+      "todayEvidence": "Dental: single-practice dashboard BUILT; consolidated multi-branch not built. Radiology: KPIs BUILT. Pharmacy: dashboard + 32 reports BUILT. Nurse: summary report BUILT."
+    },
+    {
+      "id": "S10",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Clinic inventory and consumables: lots, expiry, min/max reorder, usage per procedure, supplier orders",
+      "scenario": "Implant and composite stock drops on each procedure; reorder list on Monday; expired anaesthetic blocked",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` inventory core (lot, FEFO, movements) + procurement (E27); KVF port binding",
+      "reuse": "`procurement.ts` (E27); Pharmacy inventory as the reference design (Pharmacy keeps its own until merged)",
+      "flag": "`<vertical>.inventory`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "L",
+      "todayEvidence": "Dental: implant/anaesthetic lot capture only, inventory is a port. Radiology: inventory port only. Nurse/Physio: none."
+    },
+    {
+      "id": "S11",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Physio"
+      ],
+      "feature": "Equipment register, preventive maintenance and calibration reminders, downtime log",
+      "scenario": "Autoclave, X-ray unit, CT, ultrasound therapy device: due service alerts; a machine down blocks its slots",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "KVF `assets` module",
+      "reuse": "Radiology `machines.ts`; Dental `resources.ts` (next service date stored)",
+      "flag": "`<vertical>.equipment`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S01 (block slots on downtime)",
+      "size": "M",
+      "todayEvidence": "Dental stores next service date, no alerts. Radiology machines BUILT, no maintenance."
+    },
+    {
+      "id": "S12",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Staff licence and credential tracking with expiry alerts; credential claim used for signing rights",
+      "scenario": "A radiologist whose syndicate licence lapsed cannot sign; a nurse's licence expires in 30 days and the agency is warned",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "`kiorex-account` (Passport) credential claims + `@kiorex/engines` credential-expiry rule",
+      "reuse": "Clinic `clinician-verification` (PRVER) as the reference; Passport staff links",
+      "flag": "none for the block (safety, ADR-025); alerts `<vertical>.credential_alerts`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "pharmacy": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)",
+        "generalClinic": "OFF (founder list)"
+      },
+      "clinicAffecting": true,
+      "dependencies": "Handoff 11(c): radiologists via Passport carry no verified credential today",
+      "size": "L",
+      "todayEvidence": "Clinic: profession verification BUILT. Radiology/Dental: Passport sign-in has no credential, so radiologists cannot sign (fail-safe). Pharmacy: none."
+    },
+    {
+      "id": "S13",
+      "verticals": [
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Staff-app field module for Nurse and Physio: today's route, visit record, vitals, photos, SOS, family update, HEP share",
+      "scenario": "A home nurse or home physio works the whole day from the phone",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "`kiorly` staff app new module `field` (both editions)",
+      "reuse": "Staff app module registry; Clinic nurse and home-visit APIs (BUILT)",
+      "flag": "module visible for NURSE edition and pack_physio orgs",
+      "defaults": {
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)",
+        "generalClinic": "OFF (module hidden)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S14",
+      "size": "L",
+      "todayEvidence": "Staff app modules: clinic, dental, lab, pay, pharmacy, radiology. No nurse or physio module. Nurse web is mobile-first PWA."
+    },
+    {
+      "id": "S14",
+      "verticals": [
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Offline field documentation with safe sync (queue writes, conflict rules, never lose a signed record)",
+      "scenario": "Nurse in a basement with no signal records vitals and signs; it syncs later",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "`kiorly` `src/offline` (exists) extended for clinical writes",
+      "reuse": "Staff app offline queue; idempotency keys on Clinic APIs",
+      "flag": "`clinic.field_offline`",
+      "defaults": {
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)",
+        "generalClinic": "OFF"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S13; clinical review of what may be written offline",
+      "size": "L",
+      "todayEvidence": "Staff app offline queue BUILT for non-clinical writes; Dental refuses clinical writes offline by design."
+    },
+    {
+      "id": "S15",
+      "verticals": [
+        "Dental",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Video consultation for follow-ups (tele-rehab, tele-nursing check, dental tele-triage)",
+      "scenario": "Physio reviews a home exercise session by video; dentist triages a swelling photo by video",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` telehealth session core + contracts `telehealth.session.*` (registered in 1.29.0)",
+      "reuse": "Clinic `telehealth/` module (Clinic-only today)",
+      "flag": "`<vertical>.telehealth`",
+      "defaults": {
+        "dental": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Video provider stays mock; clinic-side reuse for Nurse/Physio is in Clinic already",
+      "size": "L",
+      "todayEvidence": "Clinic telehealth BUILT (Clinic-only). Dental: none."
+    },
+    {
+      "id": "S16",
+      "verticals": [
+        "Dental",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Patient app: view, accept and e-sign treatment plans and estimates; see remaining sessions",
+      "scenario": "Patient reviews the 3-phase dental plan at home, accepts phase 1, signs consent; physio patient sees 6 of 10 sessions left",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "kiorex-platform patient plans view (generic `plan` card) + contracts",
+      "reuse": "Dental patient plane (`/v1/me/*`), Clinic visit plans",
+      "flag": "`kiorex.patient_plan_acceptance`",
+      "defaults": {
+        "dental": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S03 consent; counsel on remote acceptance (dental.patient_app gate)",
+      "size": "M",
+      "todayEvidence": "Dental: patient app shows plan (read only), no acceptance. Visit plans: booking only."
+    },
+    {
+      "id": "S17",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Document engine: Arabic-shaped server PDF (invoices, reports, letters, labels) with QR verification",
+      "scenario": "Arabic radiology report or dental invoice as a real PDF, not print-to-PDF; QR verifies it",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` documents (font shaping, templates, seal hook)",
+      "reuse": "Radiology `sealed-document.ts` as the source",
+      "flag": "none (infrastructure)",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "pharmacy": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)",
+        "generalClinic": "n/a (opt-in per document)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Licensed Arabic font file",
+      "size": "M",
+      "todayEvidence": "Radiology: Latin PDF + HTML print (E-13). Pharmacy: print-to-PDF of HTML."
+    },
+    {
+      "id": "S18",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Uniform accountant export and configurable VAT lines, tax numbers on documents (no tax-authority filing)",
+      "scenario": "Accountant receives one monthly export per branch in the same columns from every Kiorly product",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` ledger-export (columns, VAT lines, tax-number field)",
+      "reuse": "Dental CSV, Radiology CSV, Pharmacy CSV as merge sources; ADR-011 test",
+      "flag": "none (records only)",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "pharmacy": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)",
+        "generalClinic": "OFF (founder list)"
+      },
+      "clinicAffecting": true,
+      "dependencies": "ADR-011 tax-authority scan must stay green",
+      "size": "M",
+      "todayEvidence": "Each product has its own CSV (three implementations)."
+    },
+    {
+      "id": "S19",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Data-protection operations: patient data export, retention schedules per market, legal hold, deletion requests (Egypt PDPL first)",
+      "scenario": "Patient asks for a copy of their dental record; old records reach the retention date",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` retention + DSAR workflow; KVF adapter",
+      "reuse": "Audit chain, consent ledger (E19)",
+      "flag": "none for retention enforcement (compliance); export `<vertical>.data_requests`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "pharmacy": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)",
+        "generalClinic": "OFF (founder list)"
+      },
+      "clinicAffecting": true,
+      "dependencies": "Counsel: retention periods per record type (Dental action 2)",
+      "size": "M",
+      "todayEvidence": "Not built as a workflow in any vertical."
+    },
+    {
+      "id": "S20",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Accessibility and theme parity: screen-reader pass, light default, grey dark, phone layout across all staff UIs",
+      "scenario": "A visually impaired receptionist uses the screen reader in Arabic",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "Shared staff UI kit (`kiorly-ui.css` tokens) consumed by every web",
+      "reuse": "Radiology/Dental redesign tokens",
+      "flag": "none",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "pharmacy": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)",
+        "generalClinic": "OFF (founder list)"
+      },
+      "clinicAffecting": true,
+      "dependencies": "Handoff 11(a) theme work for Clinic, Pharmacy, Lab",
+      "size": "M",
+      "todayEvidence": "Radiology and Dental done (axe only). Clinic, Pharmacy: not yet."
+    },
+    {
+      "id": "S21",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Physio"
+      ],
+      "feature": "Referrer portal: external doctors send referrals, see status and released results, receive discharge letters",
+      "scenario": "A GP refers a patient to the imaging centre and gets the report link when released",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "KVF `referrals` (inbound + referrer view)",
+      "reuse": "Radiology sharing (consent, expiry, revoke) BUILT; Clinic referral contracts",
+      "flag": "`<vertical>.referrer_portal`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Passport identity for referrers",
+      "size": "M",
+      "todayEvidence": "Radiology: share links BUILT, no referrer account. Physio: PT04 referral in (API)."
+    },
+    {
+      "id": "S22",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Speech dictation for notes and reports (AR/EN)",
+      "scenario": "Radiologist dictates findings; physio dictates a SOAP note",
+      "priority": "NICE",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` speech provider family (port + mock)",
+      "reuse": "ProviderHost pattern",
+      "flag": "`<vertical>.dictation`",
+      "defaults": {
+        "dental": "OFF (provider + clinical-use decision)",
+        "radiology": "OFF (provider + clinical-use decision)",
+        "nurse": "OFF",
+        "physio": "OFF",
+        "generalClinic": "OFF"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Speech provider contract; not clinical AI but needs a decision",
+      "size": "L",
+      "todayEvidence": "Not built (Radiology gap list)."
+    },
+    {
+      "id": "S23",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Physio"
+      ],
+      "feature": "Front-desk queue, QR self check-in and waiting-room display from one module",
+      "scenario": "Patient scans a QR at the door, joins the queue, screen calls the ticket",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "KVF `queue` (merge Dental `queue.ts` and Radiology `queue.ts`)",
+      "reuse": "Clinic kiosk as the reference",
+      "flag": "`<vertical>.self_checkin`",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S25",
+      "size": "M",
+      "todayEvidence": "Dental and Radiology each have a queue.ts (87 and 126 lines, different)."
+    },
+    {
+      "id": "S24",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Merge duplicated infrastructure into shared packages (see section 4)",
+      "scenario": "One bug fix in inbox or comms reaches every product",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "KVF (`inbox-store`, `comms-outbox-store`, `sql-outbox`, `online-pay`, `passport-signin`) + engines",
+      "reuse": "Existing KVF stores and engines runners",
+      "flag": "none (refactor, behaviour neutral)",
+      "defaults": {
+        "dental": "ON",
+        "radiology": "ON",
+        "generalClinic": "n/a (no Clinic code moves in this row)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Rule 11",
+      "size": "M",
+      "todayEvidence": "Dental and Radiology API files with the same names differ by 15 to 283 lines each."
+    },
+    {
+      "id": "S25",
+      "verticals": [
+        "Nurse",
+        "Pharmacy"
+      ],
+      "feature": "Route planning: order the day's home visits or deliveries, travel legs, map view",
+      "scenario": "Agency dispatcher plans 6 nurses' days; pharmacy driver gets an ordered delivery list",
+      "priority": "SHOULD",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` route planner over the maps provider family",
+      "reuse": "`provider-maps.ts`, `provider-maps-amazon.ts`; Clinic travel matrix (mock)",
+      "flag": "`<vertical>.route_planning`",
+      "defaults": {
+        "nurse": "ON (NURSE edition orgs only)",
+        "pharmacy": "ON",
+        "generalClinic": "OFF (`clinic.home_route_view` stays as is)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Maps provider stays mock until approved",
+      "size": "M",
+      "todayEvidence": "Nurse: list view + travel legs (mock matrix); map view not built. Pharmacy: none."
+    },
+    {
+      "id": "S26",
+      "verticals": [
+        "Dental",
+        "Radiology",
+        "Pharmacy",
+        "Nurse",
+        "Physio"
+      ],
+      "feature": "Clinical photo and file store outside the database (object store port, size limits, virus scan)",
+      "scenario": "Dental intraoral photos, wound photos, physio videos larger than 6 MB",
+      "priority": "MUST",
+      "scope": "SHARED",
+      "sharedPackage": "`@kiorex/engines` object-store port + adapter (AWS SDK only in adapters)",
+      "reuse": "`provider-malware.ts`; secret store",
+      "flag": "none (infrastructure)",
+      "defaults": {
+        "dental": "ON",
+        "nurse": "ON (NURSE edition orgs only)",
+        "physio": "ON (pack_physio orgs only)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Bucket per environment (founder/infra approval for kx-test)",
+      "size": "M",
+      "todayEvidence": "Dental: attachments in DB, 6 MB cap. Clinic: storage module exists (Clinic-only)."
+    },
+    {
+      "id": "D01",
+      "verticals": [
+        "Dental"
+      ],
+      "feature": "Drag-and-drop multi-chair calendar with colour-coded procedures and provider columns",
+      "scenario": "Reception drags a filling to chair 2 at 11:00; conflicts are refused live",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Radiology drag-reschedule pattern; KVF scheduling (S01)",
+      "flag": "none (core)",
+      "defaults": {
+        "dental": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S01",
+      "size": "M",
+      "todayEvidence": "Not built: booking and rescheduling by dialog (DENTAL_STATUS)."
+    },
+    {
+      "id": "D02",
+      "verticals": [
+        "Dental"
+      ],
+      "feature": "Plan revisions and alternative plans side by side (option A/B/C) with per-option estimates",
+      "scenario": "Dentist presents implant vs bridge vs partial denture; patient picks one",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "`treatment-plan.ts`, API `supersedesPlanId`",
+      "flag": "none (core)",
+      "defaults": {
+        "dental": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "M",
+      "todayEvidence": "API supports supersede; web revision UI not built; no alternatives."
+    },
+    {
+      "id": "D03",
+      "verticals": [
+        "Dental"
+      ],
+      "feature": "Case acceptance and unscheduled-treatment worklist",
+      "scenario": "Front desk calls patients with accepted but unscheduled treatment; owner tracks acceptance rate",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "S09 KPI definitions",
+      "flag": "none (core)",
+      "defaults": {
+        "dental": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S09",
+      "size": "S",
+      "todayEvidence": "Not built."
+    },
+    {
+      "id": "D04",
+      "verticals": [
+        "Dental"
+      ],
+      "feature": "Associate dentist production and percentage splits (records and statements, no payout execution)",
+      "scenario": "Owner pays a visiting endodontist 40% of collected fees monthly",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "KVF ledger; Clinic revenue-share as the reference design",
+      "flag": "`dental.provider_splits`",
+      "defaults": {
+        "dental": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Payouts stay bank-only and OFF (rule 4)",
+      "size": "M",
+      "todayEvidence": "Not built in Dental."
+    },
+    {
+      "id": "D05",
+      "verticals": [
+        "Dental"
+      ],
+      "feature": "Imaging workspace: viewer link for intraoral, OPG and CBCT through the Radiology ImagingPort, measurement and annotation, before/after photo compare",
+      "scenario": "Dentist measures bone height on the OPG and compares pre/post-whitening photos",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Radiology OHIF proxy and image tokens; S26",
+      "flag": "`dental.imaging` (existing, OFF until a real adapter)",
+      "defaults": {
+        "dental": "ON for photo compare; ImagingPort real adapter OFF (hardware validation)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Real sensor/CBCT vendor (external)",
+      "size": "L",
+      "todayEvidence": "Imaging requests via simulated port; 'open in viewer' and measurement not built."
+    },
+    {
+      "id": "D06",
+      "verticals": [
+        "Dental"
+      ],
+      "feature": "Perio: full six-site grid with bleeding/plaque on the staff app, exam-to-exam comparison chart, voice entry",
+      "scenario": "Hygienist charts alone on a tablet; dentist sees pocket-depth change since last year",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "`perio.ts`",
+      "flag": "none (core)",
+      "defaults": {
+        "dental": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S22 for voice",
+      "size": "M",
+      "todayEvidence": "Web six-site BUILT; phone is probing depth only; no comparison view."
+    },
+    {
+      "id": "D07",
+      "verticals": [
+        "Dental"
+      ],
+      "feature": "Staff-app screens for registration, billing and form approval",
+      "scenario": "Receptionist registers and bills from a phone in a small practice",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Staff app dental module",
+      "flag": "`dental.staff_app` (existing, ON)",
+      "defaults": {
+        "dental": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "M",
+      "todayEvidence": "Not built (DENTAL_STATUS 'Not built')."
+    },
+    {
+      "id": "D08",
+      "verticals": [
+        "Dental"
+      ],
+      "feature": "Dental lab case due-date check linked to the fitting appointment",
+      "scenario": "Crown not back from the lab: the fitting visit is flagged two days ahead",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "`lab-work-orders.ts`",
+      "flag": "none (core)",
+      "defaults": {
+        "dental": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "S",
+      "todayEvidence": "Lab work orders BUILT; no link to appointments."
+    },
+    {
+      "id": "D09",
+      "verticals": [
+        "Dental"
+      ],
+      "feature": "Prescription templates for common dental regimens (records only; eRx hand-off stays OFF)",
+      "scenario": "After an extraction the dentist prints the usual analgesic + antibiotic regimen in one click",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "`@kiorex/erx-core` rules (controlled block stays)",
+      "flag": "`dental.rx_templates`; `dental.erx_handoff` OFF",
+      "defaults": {
+        "dental": "ON (templates); eRx hand-off OFF (always-off: eRx legal validity)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Template content review by dental lead",
+      "size": "S",
+      "todayEvidence": "Prescription records BUILT with 'not an electronic prescription' notice."
+    },
+    {
+      "id": "D10",
+      "verticals": [
+        "Dental"
+      ],
+      "feature": "Production mode (KD_MODE=production): Passport sign-in only, real notifier through the hub, object store",
+      "scenario": "Dental can be deployed beyond kx-test",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "KVF passport-signin; S26; hub",
+      "flag": "none",
+      "defaults": {
+        "dental": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "D15 hostnames; Passport client; GDN1 stays human for `dental.enabled`",
+      "size": "M",
+      "todayEvidence": "KD_MODE=simulated only (rad-dental gap report)."
+    },
+    {
+      "id": "R01",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Prior studies: auto-fetch and show relevant priors in the worklist and report editor",
+      "scenario": "Radiologist compares today's chest CT with last year's before reporting",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "PACS DICOMweb adapter (QIDO)",
+      "flag": "none (core)",
+      "defaults": {
+        "radiology": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "PACS adapter (FIXTURE today)",
+      "size": "M",
+      "todayEvidence": "Not built (no prior-study logic found)."
+    },
+    {
+      "id": "R02",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Structured reporting: coded templates for BI-RADS, TI-RADS, LI-RADS, Lung-RADS with category-driven follow-up",
+      "scenario": "Mammography report chooses BI-RADS 4 and a biopsy recommendation is created",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Per-centre templates (BUILT); KVF charting",
+      "flag": "`radiology.structured_reporting`",
+      "defaults": {
+        "radiology": "ON (structure); built-in clinical template content OFF until E-10 review"
+      },
+      "clinicAffecting": false,
+      "dependencies": "E-10 clinical review of template content",
+      "size": "M",
+      "todayEvidence": "Free-text templates BUILT; one BI-RADS mention, no coded scheme."
+    },
+    {
+      "id": "R03",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Radiation dose tracking: ingest dose reports, cumulative patient dose, reference-level alerts",
+      "scenario": "CT dose above the local reference level is flagged for the physicist",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Edge gateway; PACS adapter",
+      "flag": "`radiology.dose_tracking`",
+      "defaults": {
+        "radiology": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Reference levels set by the centre's physicist (human input)",
+      "size": "L",
+      "todayEvidence": "Not built."
+    },
+    {
+      "id": "R04",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Protocolling worklist: radiologist approves or changes the scan protocol before the exam",
+      "scenario": "MRI brain: radiologist adds contrast protocol after reading the history",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "`state-machine.ts`, `screening.ts`",
+      "flag": "`radiology.protocolling`",
+      "defaults": {
+        "radiology": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "M",
+      "todayEvidence": "Not built."
+    },
+    {
+      "id": "R05",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Contrast safety: renal function and allergy check before contrast, premedication record",
+      "scenario": "Patient with low eGFR is stopped before IV contrast until the radiologist decides",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "`screening.ts`; Lab results via contracts",
+      "flag": "none (safety, ADR-025: never a flag)",
+      "defaults": {
+        "radiology": "n/a (safety rule, always active once built; thresholds from the centre)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Thresholds approved by the centre's radiologist",
+      "size": "S",
+      "todayEvidence": "Screening has contrast and pregnancy questions; no renal value check."
+    },
+    {
+      "id": "R06",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Outside imaging import: CD/DVD and patient or referrer upload into the study list",
+      "scenario": "Patient brings a CD from another centre; reception imports it before the consult",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Edge gateway; PACS STOW adapter",
+      "flag": "`radiology.outside_import`",
+      "defaults": {
+        "radiology": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "PACS adapter",
+      "size": "M",
+      "todayEvidence": "Not built."
+    },
+    {
+      "id": "R07",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "DICOM listener on the edge gateway (C-STORE/C-FIND/MPPS over the network)",
+      "scenario": "Modalities send images and worklist queries directly to the centre gateway",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Edge gateway package; MWL and MPPS handlers (BUILT)",
+      "flag": "`radiology.edge_gateway` (integration)",
+      "defaults": {
+        "radiology": "OFF until a modality validation record exists (E-3)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Real modality or vendor simulator (external)",
+      "size": "L",
+      "todayEvidence": "MWL/MPPS BUILT in API; network listener not built (E-3)."
+    },
+    {
+      "id": "R08",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Report editor with embedded viewer pane, key images and annotations in the report",
+      "scenario": "Radiologist marks a nodule and the key image appears in the released report",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "OHIF proxy; CSP rules",
+      "flag": "none (core)",
+      "defaults": {
+        "radiology": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "CSP decision for embedding (frame-ancestors)",
+      "size": "M",
+      "todayEvidence": "Viewer opens in a new tab; no embedding (deliberate)."
+    },
+    {
+      "id": "R09",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Teleradiology: shared reading worklist across centres with licensing checks",
+      "scenario": "A night radiologist reads for two centres",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "KVF operating modes; S12 credentials",
+      "flag": "`radiology.teleradiology` (launch-locked)",
+      "defaults": {
+        "radiology": "OFF (human gate FD-R07)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "FD-R07 licensing and liability",
+      "size": "L",
+      "todayEvidence": "Flag only; not built."
+    },
+    {
+      "id": "R10",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Turnaround and radiologist productivity analytics; modality utilisation",
+      "scenario": "Manager sees report TAT by modality and urgent exams past target",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Radiology KPIs; S09",
+      "flag": "none (core)",
+      "defaults": {
+        "radiology": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S09",
+      "size": "S",
+      "todayEvidence": "KPIs BUILT (Overview); no TAT targets or utilisation view."
+    },
+    {
+      "id": "R11",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Exam preparation instructions sent before the appointment (fasting, contrast, clothing)",
+      "scenario": "Patient gets AR/EN prep instructions for an abdominal ultrasound the day before",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Hub; reminders (BUILT)",
+      "flag": "`radiology.prep_instructions`",
+      "defaults": {
+        "radiology": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Hub",
+      "size": "S",
+      "todayEvidence": "Appointment reminders BUILT; no prep content."
+    },
+    {
+      "id": "R12",
+      "verticals": [
+        "Radiology"
+      ],
+      "feature": "Screening programme tracking (mammography recall letters, results tracking for BI-RADS 0/3)",
+      "scenario": "Women with BI-RADS 3 are recalled at 6 months",
+      "priority": "NICE",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "S07 recalls, R02",
+      "flag": "`radiology.screening_programme`",
+      "defaults": {
+        "radiology": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "R02, S07",
+      "size": "M",
+      "todayEvidence": "Not built."
+    },
+    {
+      "id": "P01",
+      "verticals": [
+        "Pharmacy"
+      ],
+      "feature": "Track-and-trace: GS1 DataMatrix scan at receiving and dispensing; national system adapters (Egypt EDA, Saudi SFDA RSD, UAE Tatmeen) as mock scaffolds",
+      "scenario": "Pharmacist scans each pack; the serial is checked and reported as dispensed when the national adapter is approved",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Pharmacy barcode module, ProviderHost family pattern",
+      "flag": "scan `pharmacy.serial_scan`; national adapters `KX_WIRE_TRACK_TRACE`",
+      "defaults": {
+        "pharmacy": "ON (scan and store serials); national adapters OFF (integration, specs to verify)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Official integration specs per country (EDA guideline, SFDA DTTS guide, Tatmeen) to be read by a human; credentials",
+      "size": "L",
+      "todayEvidence": "Barcode scanning BUILT; serial/DataMatrix partly (11 files mention serial); no national adapter."
+    },
+    {
+      "id": "P02",
+      "verticals": [
+        "Pharmacy"
+      ],
+      "feature": "Home delivery management: delivery orders, driver assignment, proof of delivery, cash-on-delivery reconciliation",
+      "scenario": "Customer orders by phone; driver delivers 8 orders and returns cash, reconciled at shift close",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "S25 route planner; POS shifts",
+      "flag": "`pharmacy.delivery`",
+      "defaults": {
+        "pharmacy": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S25; NH-PH-001 discovery confirms workflow",
+      "size": "M",
+      "todayEvidence": "Not built (delivery keyword hits are outbox delivery only)."
+    },
+    {
+      "id": "P03",
+      "verticals": [
+        "Pharmacy"
+      ],
+      "feature": "Medication synchronisation and adherence (align chronic refills to one date, adherence score, late-refill list)",
+      "scenario": "Diabetic patient on 4 medicines collects all on the 1st of the month",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "S07 recalls; refills (BUILT)",
+      "flag": "`pharmacy.med_sync`",
+      "defaults": {
+        "pharmacy": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S07",
+      "size": "M",
+      "todayEvidence": "Refills and reminders BUILT; no sync or adherence."
+    },
+    {
+      "id": "P04",
+      "verticals": [
+        "Pharmacy"
+      ],
+      "feature": "Refill requests by WhatsApp reply and patient app, queued for the pharmacist",
+      "scenario": "Patient replies 'refill' to the reminder and the order is prepared",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Hub ingress replies; S07",
+      "flag": "`pharmacy.refill_requests`",
+      "defaults": {
+        "pharmacy": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "`kiorex.comms_ingress` (OFF) and hub reply routing",
+      "size": "M",
+      "todayEvidence": "Not built."
+    },
+    {
+      "id": "P05",
+      "verticals": [
+        "Pharmacy"
+      ],
+      "feature": "Pharmacy clinical services records: medication review, BP and glucose checks, counselling notes",
+      "scenario": "Pharmacist records a medication review for an elderly patient on 9 medicines",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Customer profile, clinical module",
+      "flag": "`pharmacy.clinical_services`",
+      "defaults": {
+        "pharmacy": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Clinical pharmacist advisor (NH-PH-002) for templates",
+      "size": "M",
+      "todayEvidence": "Counselling on Rx BUILT; no service records."
+    },
+    {
+      "id": "P06",
+      "verticals": [
+        "Pharmacy"
+      ],
+      "feature": "Own online storefront (OTC catalogue, click-and-collect) separate from the Kiorex marketplace",
+      "scenario": "Customer orders OTC items from the pharmacy's own link",
+      "priority": "NICE",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Catalogue, POS, S04",
+      "flag": "`pharmacy.storefront`",
+      "defaults": {
+        "pharmacy": "OFF (human gate NH-PH-004 online ordering rules)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Counsel memo NH-PH-004",
+      "size": "L",
+      "todayEvidence": "Not built."
+    },
+    {
+      "id": "P07",
+      "verticals": [
+        "Pharmacy"
+      ],
+      "feature": "Insurance formularies and contracted prices per payer plan; claim batches to TPAs",
+      "scenario": "Insured customer pays the copay; the rest goes on the monthly TPA batch",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "S06 claims core",
+      "flag": "part of `pharmacy.insurance_claims`",
+      "defaults": {
+        "pharmacy": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S06",
+      "size": "M",
+      "todayEvidence": "Claims amount + copay only; contracted prices not modelled."
+    },
+    {
+      "id": "P08",
+      "verticals": [
+        "Pharmacy"
+      ],
+      "feature": "Rx priority (routine, urgent) and verification queue ordering",
+      "scenario": "Urgent antibiotic Rx jumps the queue",
+      "priority": "NICE",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Rx queue",
+      "flag": "none (core)",
+      "defaults": {
+        "pharmacy": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "S",
+      "todayEvidence": "Not modelled (schema default)."
+    },
+    {
+      "id": "P09",
+      "verticals": [
+        "Pharmacy"
+      ],
+      "feature": "Apply the saved staff-app closure patch and finish pharmacy staff-app screens",
+      "scenario": "Owner checks stock and approves a PO from the phone",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "`kiorly` pharmacy module; session-notes `pharmacy-staff-app-closure.patch`",
+      "flag": "existing",
+      "defaults": {
+        "pharmacy": "ON"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "S",
+      "todayEvidence": "Patch in session notes, not applied (handoff 12)."
+    },
+    {
+      "id": "N01",
+      "verticals": [
+        "Nurse"
+      ],
+      "feature": "Standard nursing assessments with scores: fall risk, pressure-injury risk, nutrition screen, pain scales, consciousness",
+      "scenario": "First home visit to a bed-bound elderly patient scores high pressure-injury risk and adds repositioning to the plan",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Visit record (KNREC01); `@kiorex/engines` pathway (E21) for triggered tasks",
+      "flag": "assessments `nurse.assessments`; triggered safety prompts never flagged (ADR-025)",
+      "defaults": {
+        "nurse": "ON (NURSE edition orgs only)",
+        "generalClinic": "OFF (edition-gated)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Licensing check for any proprietary scale wording (human)",
+      "size": "M",
+      "todayEvidence": "Not built (no Braden/Morton/falls scan hits)."
+    },
+    {
+      "id": "N02",
+      "verticals": [
+        "Nurse"
+      ],
+      "feature": "Wound care: wound record, measurements, photos, healing trend",
+      "scenario": "Diabetic foot ulcer measured weekly with photos; trend shared with the doctor",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "S26 object store; vitals trend pattern",
+      "flag": "`nurse.wound_care`",
+      "defaults": {
+        "nurse": "ON (NURSE edition orgs only)",
+        "generalClinic": "OFF (edition-gated)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S26",
+      "size": "M",
+      "todayEvidence": "Wound care exists only as a service name in the catalogue."
+    },
+    {
+      "id": "N03",
+      "verticals": [
+        "Nurse"
+      ],
+      "feature": "Visit verification: time + coarse location + patient or family confirmation (code or signature) at visit end",
+      "scenario": "Agency proves to the family that the 2-hour visit happened",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Geostamps (BUILT), shifts check-in/out",
+      "flag": "`nurse.visit_verification`",
+      "defaults": {
+        "nurse": "ON (NURSE edition orgs only)",
+        "generalClinic": "OFF (edition-gated)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "S",
+      "todayEvidence": "Geostamped check-in/out BUILT; no patient confirmation."
+    },
+    {
+      "id": "N04",
+      "verticals": [
+        "Nurse"
+      ],
+      "feature": "Family portal in the Kiorex patient app: schedule, care plan, visit summaries, invoices, messages",
+      "scenario": "Daughter abroad follows her father's care plan and pays invoices",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "kiorex-platform homecare screens; family-update token (BUILT); S16",
+      "flag": "`nurse.family_portal`",
+      "defaults": {
+        "nurse": "ON (NURSE edition orgs only)",
+        "generalClinic": "OFF"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Consent model for family access (counsel)",
+      "size": "M",
+      "todayEvidence": "Family update link (one summary per visit) BUILT; no portal."
+    },
+    {
+      "id": "N05",
+      "verticals": [
+        "Nurse"
+      ],
+      "feature": "Incident register: falls, medication errors, near misses, with review and actions",
+      "scenario": "A patient falls during a visit; the incident is logged and reviewed by the agency manager",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Clinic `ClinicalIncident` (used by unsafe-abort)",
+      "flag": "none (safety, ADR-025)",
+      "defaults": {
+        "nurse": "n/a (safety, active for NURSE edition)",
+        "generalClinic": "OFF (founder list if exposed to clinics)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "S",
+      "todayEvidence": "Only unsafe-abort writes an incident."
+    },
+    {
+      "id": "N06",
+      "verticals": [
+        "Nurse"
+      ],
+      "feature": "Versioned amendments (addenda) to signed visit records",
+      "scenario": "Nurse corrects a vitals value after signing; the original stays visible",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Encounter amendment pattern (BUILT for encounters)",
+      "flag": "none (record integrity)",
+      "defaults": {
+        "nurse": "ON (edition-gated)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "S",
+      "todayEvidence": "Signed visit records are locked; amendments are a follow-up (NURSE_EDITION)."
+    },
+    {
+      "id": "N07",
+      "verticals": [
+        "Nurse"
+      ],
+      "feature": "Open-shift offers to agency nurses and acceptance from the phone",
+      "scenario": "Agency posts a 12-hour night shift; the first verified nurse in zone accepts",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Dispatch guard (BUILT), shifts",
+      "flag": "`nurse.shift_offers`",
+      "defaults": {
+        "nurse": "ON (NURSE edition orgs only)",
+        "generalClinic": "OFF"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S13",
+      "size": "M",
+      "todayEvidence": "Manual assignment and dispatch BUILT; no offers."
+    },
+    {
+      "id": "N08",
+      "verticals": [
+        "Nurse"
+      ],
+      "feature": "Specialised procedure checklists: IV/cannula, catheter, NG tube, tracheostomy, injections",
+      "scenario": "Nurse follows the catheter-change checklist and records size and next change date",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Visit record checklist",
+      "flag": "`nurse.procedure_checklists`",
+      "defaults": {
+        "nurse": "ON for structure; built-in clinical content OFF until CMO review (NH-034 style)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "CMO review of checklist content",
+      "size": "M",
+      "todayEvidence": "Generic checklist BUILT."
+    },
+    {
+      "id": "N09",
+      "verticals": [
+        "Nurse"
+      ],
+      "feature": "Visit plans: pause and extend (today only end and stop-renewal)",
+      "scenario": "Patient travels for two weeks; the plan pauses and resumes",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "`visit-plan.service.ts`; care-plan pause (BUILT for care plans)",
+      "flag": "`nurse.care_plans` / `clinic.session_plans` (existing)",
+      "defaults": {
+        "nurse": "ON (edition-gated)",
+        "physio": "ON (pack_physio)",
+        "generalClinic": "OFF (`clinic.session_plans` stays OFF for general clinics)"
+      },
+      "clinicAffecting": true,
+      "dependencies": "None",
+      "size": "S",
+      "todayEvidence": "Handoff 11(d)."
+    },
+    {
+      "id": "N10",
+      "verticals": [
+        "Nurse"
+      ],
+      "feature": "Doctor-order photo upload on the web and agency timesheet export",
+      "scenario": "Nurse photographs the doctor's paper order; agency exports monthly timesheets",
+      "priority": "NICE",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Patient documents; pay statements (BUILT)",
+      "flag": "existing `nurse.mar`",
+      "defaults": {
+        "nurse": "ON (NURSE edition orgs only)",
+        "generalClinic": "OFF"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S26",
+      "size": "S",
+      "todayEvidence": "Not built (NURSE_EDITION follow-ups)."
+    },
+    {
+      "id": "T01",
+      "verticals": [
+        "Physio"
+      ],
+      "feature": "Physio workspace web UI: assessment, plan, progress notes, discharge, outcome trend",
+      "scenario": "Physiotherapist works the whole episode in the browser, not through the API",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Clinic web feature folder (new `features/physio`); PT01-05 API (BUILT)",
+      "flag": "`clinic.specialty_templates.physio` (launch-locked) for the built-in template; UI scoped to pack_physio",
+      "defaults": {
+        "physio": "ON for the workspace (pack_physio orgs); built-in template OFF (human gate GPR2)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "None",
+      "size": "L",
+      "todayEvidence": "API only (CL07). Web types generated, no screens."
+    },
+    {
+      "id": "T02",
+      "verticals": [
+        "Physio"
+      ],
+      "feature": "Validated outcome measures with scoring (pain/function questionnaires per body region) and patient self-completion",
+      "scenario": "Low-back-pain patient fills the questionnaire on the phone at visits 1, 6 and discharge; scores chart over time",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Outcome points (PAIN_NRS, ROM, STRENGTH, FUNCTION) BUILT; S03 forms for self-completion",
+      "flag": "`clinic.physio_outcomes`",
+      "defaults": {
+        "physio": "ON (pack_physio); each instrument enabled only after its licence is confirmed (human)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "Licence check per instrument (some are copyrighted)",
+      "size": "M",
+      "todayEvidence": "Four generic outcome kinds BUILT; no instruments."
+    },
+    {
+      "id": "T03",
+      "verticals": [
+        "Physio"
+      ],
+      "feature": "Exercise library and home programme builder with images/video, sets/reps, patient adherence log in the patient app",
+      "scenario": "Patient opens today's exercises, ticks them off; physio sees adherence before the next session",
+      "priority": "MUST",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "PT05 HEP + public token (BUILT); S26 media; kiorex-platform patient app",
+      "flag": "`clinic.physio_hep_app`",
+      "defaults": {
+        "physio": "ON (pack_physio); clinic uploads its own media, no third-party content shipped"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S26; Meta approval of `physio_hep_link` (human)",
+      "size": "L",
+      "todayEvidence": "HEP list + share link BUILT; no library, media or adherence."
+    },
+    {
+      "id": "T04",
+      "verticals": [
+        "Physio"
+      ],
+      "feature": "Body chart (pain map) on assessment",
+      "scenario": "Patient marks radiating pain; it is saved with the assessment",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "SVG pattern from Dental odontogram (keyboard, not colour-only)",
+      "flag": "none (part of workspace)",
+      "defaults": {
+        "physio": "ON (pack_physio)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "T01",
+      "size": "M",
+      "todayEvidence": "Not built."
+    },
+    {
+      "id": "T05",
+      "verticals": [
+        "Physio"
+      ],
+      "feature": "Group classes with capacity (Pilates, hydrotherapy, post-op groups)",
+      "scenario": "Six patients book a Thursday class; the seventh joins the waitlist",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "Clinic appointment series; S02 waitlist",
+      "flag": "`clinic.group_sessions`",
+      "defaults": {
+        "physio": "ON (pack_physio)",
+        "generalClinic": "OFF (founder list: touches the shared appointment model)"
+      },
+      "clinicAffecting": true,
+      "dependencies": "Appointment model change in Clinic",
+      "size": "M",
+      "todayEvidence": "Not built."
+    },
+    {
+      "id": "T06",
+      "verticals": [
+        "Physio"
+      ],
+      "feature": "Discharge letter to the referrer and episode summary",
+      "scenario": "At discharge the referring orthopaedic surgeon receives the summary with outcome change",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "PT03 discharge (BUILT); S17 documents; S21 referrer portal",
+      "flag": "part of workspace",
+      "defaults": {
+        "physio": "ON (pack_physio)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S17",
+      "size": "S",
+      "todayEvidence": "Discharge record BUILT; no letter."
+    },
+    {
+      "id": "T07",
+      "verticals": [
+        "Physio"
+      ],
+      "feature": "Episode-level package and insurance visit caps (sessions authorised vs used)",
+      "scenario": "Insurer authorised 12 sessions; booking the 13th warns",
+      "priority": "SHOULD",
+      "scope": "VERTICAL-ONLY",
+      "sharedPackage": null,
+      "reuse": "PT02 package counter (BUILT); S06",
+      "flag": "part of `clinic.physio_insurance`",
+      "defaults": {
+        "physio": "ON (pack_physio)"
+      },
+      "clinicAffecting": false,
+      "dependencies": "S06",
+      "size": "S",
+      "todayEvidence": "Package counter BUILT; no authorisation cap."
+    }
+  ]
+}
