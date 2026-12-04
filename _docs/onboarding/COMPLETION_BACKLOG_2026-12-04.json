@@ -580,7 +580,10 @@
         "OB-06"
       ],
       "owner": "close-pharmacy",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "close-pharmacy": "PARTLY DONE (wc-pharmacy for close-pharmacy), FIXTURE_TESTED. kiorly-pharmacy, CI green: (1) helper adoption: dbc3b20/630688d, engines 0.14.0; Connect advice from providerOnboarding.adviceFor; local adapter deleted; parity with the removed adapter over 32 combinations (differences: policyVersion names the resolved layers, document order, an unknown market gives no advice instead of Egypt's). (2) credential events: 935fccc, contracts 1.76.0; ProviderCredentialStatusChanged through the outbox (VERIFIED, REVOKED; EXPIRING/EXPIRED from the expiry scan; ids and states only, no PHI, contract-validated, same transaction as the state change) behind launch-locked pharmacy.credential_events, OFF. SUSPENDED is not sent: the contract has no such state. (3) lapsed licence scope: c2e9f76; only that pharmacist's own clinical acts are refused under ENFORCE (sign-off, safety override, substitution, counselling). Evidence: ob26-credential-events.e2e, ob26-licence-scope.e2e (3 of 4 red before), provider-advice*.node; full e2e 563/563. OPEN: the Connect setup plan (computePharmacySteps) is not yet driven by the policy pack."
+      }
     },
     {
       "id": "OB-27",
