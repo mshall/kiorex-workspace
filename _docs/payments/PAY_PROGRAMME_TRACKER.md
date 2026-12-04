@@ -101,6 +101,10 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 - 4 Dec, step 5, after WS2 served links and saved methods (kiorex-platform 518c0ed3): kiorex-contracts `main` 32d2e0b (1.52.0, 588 tests) adds payment links, saved-method list/charge/revoke, `Customer` {kiorexPatientRef}|{orgRef}, the new error codes and the one-counter-per-payment event sequence; kiorex-pay-contract `main` e20932a, tag `v1.3.0` (136 tests) adds the matching client calls. Also fixed: `api:check` ignored type-only exports; the baseline now tracks 481 exports.
 - Open for WS1: move a second provider's wire format into `/psp-vendors` when WS2 picks one with official docs; a workspace-level CI job running `compat-check.mjs --workspace` (needs all siblings checked out in one job).
 ### WS2
+- 4 Dec, kx-test load test prepared, not run (kiorex-platform main `fa20a972`, [skip ci]):
+  - `apps/api/scripts/pay-load-http.mjs` is a separate HTTP load generator. It uses the synthetic provider only, is restricted to localhost or `*.test.kiorex.com`, and accepts only an org named `loadtest-*`. Ceilings: concurrency 10, 400 payments, 20 creates/s, 180 s. It aborts above 5 % errors, and its preflight is read-only and stops if a flag is off.
+  - It is FIXTURE_TESTED over real HTTP against a local API (`test/pay-load-http.int.spec.ts`, 2/2): 26 payments, idempotency and webhook replays, no double charge, and the guards stop before any write.
+  - Run plan: `PAY_LOAD_KXTEST_RUN_PLAN.md`. It waits for kx-test to be reported healthy and for preconditions P2 to P5: orchestration flag, synthetic secret, a `loadtest-` merchant in the control plane, and a test product key.
 - 4 Dec, final-report gaps (kiorex-platform main `3cb53efe`, [skip ci]):
   - Threat 6 (T-I3) is BUILT and enforced in CI. Provider-bound port and wire allow-lists cover every adapter (`provider-bound.ts`). The CI test plants clinical text in every input, includes a control case that catches a leaky adapter, and checks that every adapter has a fixture.
   - Merchant choice replaces the bare 422 MERCHANT_AMBIGUOUS:
