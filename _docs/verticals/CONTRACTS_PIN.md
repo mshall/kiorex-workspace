@@ -1,6 +1,23 @@
 # Contracts version for the vertical world-class programme
 
-**Every wave pins `@kiorex/contracts` 1.56.0 or later** (`kiorex-contracts` commit `33ae82e`, 4 Dec 2026, wave 0). Consumers install the vendored tarball, as for earlier versions.
+**Wave 2 sessions pin `@kiorex/contracts` 1.57.0** (`kiorex-contracts` commit `fbc3b47`, 4 Dec 2026, coordinator decision; wave 1 pinned 1.56.0, commit `33ae82e`). Consumers install the vendored tarball, as for earlier versions (`npm run pack:local` in kiorex-contracts, copy `dist-pack/kiorex-contracts-1.57.0.tgz` into the product's `vendor/`).
+
+## 1.57.0 (wave 2, additive to 1.56.0; owner of contracts in wave 2: wc-patient)
+
+The patient-side reads of `openapi/kiorly-verticals.v1.openapi.json` (fragment 0.2.0). Each product implements them on `/vertical/v1`, HMAC-signed like the marketplace API, behind its own flag, with organisation-local patient keys only:
+
+| Route | Row | Flag the product checks | Implemented by |
+|---|---|---|---|
+| `GET /providers?product=` | S01 | `<vertical>.online_booking` | wc-dental, wc-radiology, wc-clinic-nurse-physio |
+| `GET /services`, `GET /slots?serviceRef&from&to` | S01 | `<vertical>.online_booking` | same |
+| `GET /patients/{patientRef}/forms-due` | S03, T02 | `<vertical>.digital_forms` (Physio: `clinic.physio_digital_forms`) | same |
+| `GET /patients/{patientRef}/plans` | S16 | `kiorex.patient_plan_acceptance` at Kiorex; the product's own plan rules | wc-dental, wc-clinic-nurse-physio |
+| `GET /patients/{patientRef}/programmes`, `POST /programmes/{programmeRef}/adherence` | T03 | `clinic.physio_hep_app` | wc-clinic-nurse-physio |
+| `GET /patients/{patientRef}/family-view?grantRef=` | N04 | `nurse.family_portal`; the product checks the Kiorex family grant (owner, member, VIEW, unexpired) and answers only the FamilyView fields | wc-clinic-nurse-physio |
+
+`X-Kiorly-Org-Ref` names the organisation (required on the new organisation routes, optional on the 1.56.0 routes). Kiorex (wc-patient) calls all of them through `apps/api/src/verticals` and keeps its mock products (`VERTICALS_MODE=mock`) as the default until the products serve them.
+
+## 1.56.0 (wave 0)
 
 What 1.56.0 adds (all additive; details in `kiorex-contracts/CHANGELOG.md` and `docs/FLAGS.md`):
 
