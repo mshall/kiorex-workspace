@@ -187,6 +187,13 @@ test("Kiorly Pay adapter: refusal codes fail (dunning), 5xx and timeouts stay pe
   await assert.rejects(new KiorlyPayBillingCharge(async () => { throw pe(400, "IDEMPOTENCY_KEY_REUSED"); }, async () => true).charge(req), /IDEMPOTENCY_KEY_REUSED/);
   await assert.rejects(new KiorlyPayBillingCharge(async () => ({ id: "x", status: "SUCCEEDED" }), async () => false).charge(req), BillingDisabledError);
   assert.deepEqual(await new KiorlyPayBillingCharge(async () => ({ id: "pi", status: "SUCCEEDED" }), async () => true).charge(req), { providerRef: "pi", status: "pending" }, "never 'succeeded' without the signed callback");
+  // close-lab report: a product's own configuration error must reach an operator, not read as pending
+  class ProviderError extends Error { constructor(m: string) { super(m); this.name = "ProviderError"; } }
+  assert.equal(classifyPayError(new ProviderError("KIORLY_PAY_SAAS_ORG_ID missing")), "pending", "unknown names stay pending (safe for money)");
+  assert.equal(classifyPayError(new ProviderError("x"), (e) => e instanceof ProviderError), "rethrow");
+  assert.deepEqual([classifyPayError(Object.assign(new Error("x"), { code: "KIORLY_PAY_NOT_CONFIGURED" })), classifyPayError(Object.assign(new Error("x"), { name: "SettingsNotConfiguredError" }))], ["rethrow", "rethrow"]);
+  await assert.rejects(new KiorlyPayBillingCharge(async () => { throw new ProviderError("no merchant id"); }, async () => true, { isConfigError: (e) => e instanceof ProviderError }).charge(req), /no merchant id/);
+  assert.deepEqual(await new KiorlyPayBillingCharge(async () => { throw new ProviderError("no merchant id"); }, async () => true).charge(req), { providerRef: "", status: "pending" });
   let real = 0; const sel = new ModeSelectedBillingCharge(() => undefined, () => { real++; return new MockBillingCharge(); });
   assert.equal((await sel.charge(req)).status, "succeeded"); assert.equal(real, 0, "no mode = mock");
 });

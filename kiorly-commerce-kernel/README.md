@@ -44,7 +44,9 @@ It was extracted from the `local-kernel.ts`, `subscription-policy.ts`, `billing.
    | `planPrice` | `planPrice` |
 
    Money columns are Decimal today. Convert with `toMinor` / `toDecimal` at the adapter. A minor-unit column migration is optional and additive.
-4. Wire the engine: `new SubscriptionEngine({ store, billing, catalog, policy: () => policyFromJson(env.SUBSCRIPTION_POLICY_JSON), usage, hooks })`. For `billing`, pass `new ModeSelectedBillingCharge(() => env.BILLING_MODE, () => new KiorlyPayBillingCharge(chargeSavedMethodCall, (orgId) => flags.isOn("<product>.kiorly_pay", orgId)))`. The hooks send notices through the MessagingHub and write audit rows.
+
+   **Postgres:** implement `createInvoice` and `addNotice` with `INSERT ... ON CONFLICT DO NOTHING` (Prisma: `createMany({ skipDuplicates: true })` and check the count, or `$executeRaw`), and return `DUPLICATE` when nothing was inserted. Do not catch P2002 inside the transaction: in Postgres a unique violation aborts the whole transaction, so every later statement in it fails (found by close-lab while adopting 0.1.0).
+4. Wire the engine: `new SubscriptionEngine({ store, billing, catalog, policy: () => policyFromJson(env.SUBSCRIPTION_POLICY_JSON), usage, hooks })`. For `billing`, pass `new ModeSelectedBillingCharge(() => env.BILLING_MODE, () => new KiorlyPayBillingCharge(chargeSavedMethodCall, (orgId) => flags.isOn("<product>.kiorly_pay", orgId), { isConfigError: (e) => e instanceof ProviderError }))`. Pass `isConfigError` for your own "not configured" errors: otherwise they read as an unknown outcome (pending), which is safe for money but hides the problem from operators. The hooks send notices through the MessagingHub and write audit rows.
 5. Delete `kernel-adapter/local*` entitlements and plans, `subscription/subscription-policy.ts`, `subscription/billing.port.ts`, and the lifecycle half of `subscription.service.ts`. Keep the controllers and the owner check (authorisation stays in the product).
 6. Products with no subscription yet (Radiology E33:R, Dental): define a catalogue, add the SUB-01 tables (additive migration) and wire the engine. Activation refuses without a plan price (`NO_ACTIVE_PRICE`, NEEDS_HUMAN).
 
@@ -62,6 +64,10 @@ It was extracted from the `local-kernel.ts`, `subscription-policy.ts`, `billing.
 - **`resolvePrice` returns null rather than 0** when nothing is priced. Lab's adapter keeps its catalogue-price fallback.
 - **The settlement fee rate is a parameter in basis points.** Pharmacy's 4% default stays NEEDS_HUMAN in the product's configuration.
 - **Kiorly Pay is identified with `payerOrgRef`**, the `@kiorex/pay-contract` 1.3.0 `CustomerRef` name. Pharmacy's local wrapper called it `ownerRef`.
+
+## Known limits
+
+- `LedgerPort.post` takes no transaction handle and no posting key, so a product whose ledger posts inside its own transaction keeps its own ledger for now (Lab does). Planned for a later minor version: an optional `tx` and an idempotent `postingKey`.
 
 ## Versioning
 

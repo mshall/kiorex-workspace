@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (4 Dec 2026)
+
+Additive, from close-lab's adoption of 0.1.0 (kiorly-lab b13d1f6).
+
+- `KiorlyPayBillingCharge` accepts `opts.isConfigError`, and `classifyPayError` also recognises `CONFIG_ERROR_CODES` and error names like `*NotConfigured*`. Before, only the code `PROVIDER_NOT_CONFIGURED` was recognised, so another product's configuration error read as "pending". That was safe for money, but an operator never saw it. Now the renewal records `renewal_charge_error` and withdraws the invoice.
+- README: Postgres stores insert invoices and notices with `ON CONFLICT DO NOTHING`, and never catch P2002 inside the transaction (it aborts the transaction). The known ledger limit (no transaction handle, no posting key) is listed.
+
 ## 0.1.0 (4 Dec 2026)
 
 First published version, extracted from the Kiorly Lab and Kiorly Pharmacy local kernels and subscription services.
