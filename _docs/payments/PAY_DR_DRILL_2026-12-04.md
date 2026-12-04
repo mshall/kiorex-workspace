@@ -66,6 +66,18 @@ A temporary RDS restore was not possible without changing kx-test's managed netw
 3. The daily S3 dumps are not exercised by this drill. `platform/ops/kxtest-restore-drill.sh` covers them (Gate F).
 4. **Wording in `PAY_DR_RUNBOOK.md`:** the ledger integrity check described there ("balanced per currency") was run here as SQL. When WS2 ships the integrity tool, the drill should call it instead.
 
+
+### Finding 1: cause and prepared fix (not applied; awaiting founder approval)
+
+- **Cause:** `modules/compute_host/aws` set `volume_tags` on the EC2 instance. With that argument the AWS provider manages the tags of every volume attached to the instance, including the separately managed data volume. CloudTrail shows the OpenTofu provider deleting `KxSnapshot` from `vol-05b6476d966eb1c15` at 04:38 and 05:00 UTC on 27 Nov 2026, with the volume resource re-adding it at 04:51 in between. The volume's state still records the tag, so ordinary plans never showed the drift on the volume itself.
+- **Fix (pushed, not applied):** the root volume tags move to `root_block_device.tags` and `volume_tags` is removed, so the instance only tags its own root volume.
+- **Targeted plan** (targets: the instance, `aws_ebs_volume.data`, `aws_dlm_lifecycle_policy.data`): **0 to add, 2 to change, 0 to destroy**, nothing replaced.
+  - The instance moves the same 7 tags from `volume_tags` to `root_block_device.tags`.
+  - The data volume gets `KxSnapshot = kx-test`.
+  - The DLM policy has no change.
+- **Applying it:** apply that plan, then run `tofu plan -target=...aws_ebs_volume.data[0]` again. Removing `volume_tags` may make the provider delete those keys from the attached volumes, so a second volume-only apply may be needed to restore the data volume's tags. Then confirm a `kx-test-data` snapshot appears after the next 02:15 UTC run.
+- **Snapshot storage cost:** the volume holds about 230 MB, with about 0.9 GB written per day (block writes since boot). 7 retained daily incremental snapshots come to roughly 0.3 to 6.5 GB, so **about USD 0.02 to 0.35 a month** at the eu-central-1 list price of USD 0.054 per GB-month. The lower end is likely, because Postgres rewrites the same blocks.
+
 ## Commands used (secrets and hosts omitted)
 
 From a laptop with the kx-test AWS profile (region eu-central-1):

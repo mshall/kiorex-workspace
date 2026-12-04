@@ -195,6 +195,10 @@ resource "aws_instance" "host" {
     encrypted             = true
     kms_key_id            = var.kms_key_id
     delete_on_termination = true
+    # Root volume tags live HERE, not in `volume_tags`: the instance-level `volume_tags` makes the provider own the tags of EVERY volume
+    # attached to the instance, so each apply deleted the data volume's KxSnapshot tag (set by modules/database) and the daily DLM
+    # snapshot policy, which targets that tag, never ran (found in the kx-test DR drill, 4 Dec 2026; CloudTrail DeleteTags on 27 Nov).
+    tags = merge(var.tags, { Name = "${var.name_prefix}-root-${count.index}" })
   }
   user_data = templatefile("${path.module}/../../../deploy/host/cloud-init.yaml.tftpl", {
     provider       = "aws", env = var.env, region = var.region, deploy_bucket = var.deploy_bucket_name, backup_bucket = var.backup_bucket_name,
@@ -205,7 +209,6 @@ resource "aws_instance" "host" {
     Name  = "${var.name_prefix}-host-${count.index}"
     KxEnv = var.env
   })
-  volume_tags = merge(var.tags, { Name = "${var.name_prefix}-root-${count.index}" })
 
   lifecycle {
     ignore_changes = [ami, user_data] # a new AMI or edited bootstrap never replaces a host that holds data; see RUNBOOK (host replacement)
