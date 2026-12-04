@@ -4,37 +4,37 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "a3c4a9de",
+    "sha": "4628c001",
     "ref": "origin/main",
-    "localHead": "2ae35430"
+    "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "0c6fb45b",
+    "sha": "e99690ba",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "a15d6fef",
+    "sha": "f1568127",
     "ref": "origin/main",
-    "localHead": "5b5d8449"
+    "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "6418f263",
+    "sha": "c565c90b",
     "ref": "origin/main",
-    "localHead": "8ccbffb3"
+    "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "666554c6",
+    "sha": "4570fcbf",
     "ref": "origin/main",
-    "localHead": "a10c6169"
+    "localHead": "4570fcbf"
    },
    "kiorly-dental": {
-    "sha": "f9039a09",
+    "sha": "1b2a6061",
     "ref": "origin/main",
-    "localHead": "b8ecf2fc"
+    "localHead": "1b2a6061"
    },
    "kiorex-account": {
-    "sha": "c4235cd7",
+    "sha": "2b6231b4",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
@@ -59,14 +59,14 @@
     "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "edb7e890",
+    "sha": "24166ac3",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "363fa09d",
+    "sha": "c3e5e538",
     "ref": "origin/main",
-    "localHead": "363fa09d"
+    "localHead": "c3e5e538"
    }
   },
   "labels": [
@@ -204,7 +204,7 @@
       "P": "PATH_SIGNATURE",
       "L": "PATH_SIGNATURE",
       "R": "IMPORT_PROVEN",
-      "D": "CONTENT_SIGNATURE",
+      "D": "IMPORT_PROVEN",
       "KX": "PATH_SIGNATURE",
       "PP": "PATH_SIGNATURE"
      }
@@ -212,7 +212,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 69,
+     "testFilesFoundStatic": 73,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -380,7 +380,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 41,
+     "testFilesFoundStatic": 50,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -452,7 +452,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 16,
+     "testFilesFoundStatic": 26,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -764,7 +764,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 19,
+     "testFilesFoundStatic": 26,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1361,7 +1361,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 43,
+     "testFilesFoundStatic": 44,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1511,7 +1511,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 30,
+     "testFilesFoundStatic": 31,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1758,7 +1758,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 27,
+     "testFilesFoundStatic": 28,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2062,7 +2062,7 @@
      "basisByProduct": {
       "P": "PATH_SIGNATURE",
       "L": "PATH_SIGNATURE",
-      "C": "PATH_SIGNATURE",
+      "C": "IMPORT_PROVEN",
       "D": "IMPORT_PROVEN",
       "R": "IMPORT_PROVEN"
      }
@@ -2447,7 +2447,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 22,
+     "testFilesFoundStatic": 24,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2549,7 +2549,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 8,
+     "testFilesFoundStatic": 9,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2705,19 +2705,19 @@
       }
      ],
      "basisByProduct": {
-      "C": "PATH_SIGNATURE",
+      "C": "IMPORT_PROVEN",
       "P": "IMPORT_PROVEN",
       "L": "NONE",
       "R": "IMPORT_PROVEN",
       "D": "IMPORT_PROVEN",
-      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
       "KX": "PATH_SIGNATURE"
      }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 15,
+     "testFilesFoundStatic": 17,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -2867,7 +2867,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 89,
+     "testFilesFoundStatic": 91,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2923,7 +2923,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 31,
+     "testFilesFoundStatic": 32,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3194,7 +3194,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 21,
+     "testFilesFoundStatic": 23,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3492,7 +3492,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 294,
+     "testFilesFoundStatic": 310,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3577,7 +3577,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 27,
+     "testFilesFoundStatic": 29,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3663,7 +3663,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 19,
+     "testFilesFoundStatic": 23,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3714,7 +3714,8 @@
       "L",
       "R",
       "D",
-      "KX"
+      "KX",
+      "PP"
      ],
      "requiredProducts": [
       "C",
@@ -3726,20 +3727,9 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "PP"
-     ],
+     "missingProducts": [],
      "notRequired": [],
-     "realGaps": [
-      {
-       "product": "PP",
-       "class": "REAL_GAP",
-       "localCode": "kiorex-account apps/dev-idp/src/audit.ts (own hash-chained audit_events table)",
-       "adopt": "@kiorex/engines auditChain (verify-then-seal) with a Postgres AuditStore",
-       "size": "S",
-       "owner": "close-platform"
-      }
-     ],
+     "realGaps": [],
      "basisByProduct": {
       "C": "IMPORT_PROVEN",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
@@ -3748,13 +3738,13 @@
       "R": "IMPORT_PROVEN",
       "D": "IMPORT_PROVEN",
       "KX": "IMPORT_PROVEN",
-      "PP": "WEAK_PATH_SIGNATURE"
+      "PP": "IMPORT_PROVEN"
      }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 20,
+     "testFilesFoundStatic": 21,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3764,7 +3754,8 @@
      "N",
      "P",
      "L",
-     "KX"
+     "KX",
+     "PP"
     ],
     "signedInVerified": "UNVERIFIED",
     "activation": "UNVERIFIED",
@@ -3888,7 +3879,8 @@
       "L",
       "R",
       "D",
-      "KX"
+      "KX",
+      "PP"
      ],
      "requiredProducts": [
       "C",
@@ -3900,20 +3892,9 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "PP"
-     ],
+     "missingProducts": [],
      "notRequired": [],
-     "realGaps": [
-      {
-       "product": "PP",
-       "class": "REAL_GAP",
-       "localCode": "kiorex-account apps/dev-idp/src/app.ts (/healthz only)",
-       "adopt": "@kiorex/engines requestStats and slo (per-route latency and error budget), as Lab, Pharmacy and Clinic do",
-       "size": "S",
-       "owner": "close-platform"
-      }
-     ],
+     "realGaps": [],
      "basisByProduct": {
       "C": "IMPORT_PROVEN",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
@@ -3922,13 +3903,13 @@
       "R": "IMPORT_PROVEN",
       "D": "IMPORT_PROVEN",
       "KX": "PATH_SIGNATURE",
-      "PP": "NONE"
+      "PP": "IMPORT_PROVEN"
      }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 40,
+     "testFilesFoundStatic": 41,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3938,7 +3919,8 @@
      "N",
      "P",
      "L",
-     "KX"
+     "KX",
+     "PP"
     ],
     "signedInVerified": "UNVERIFIED",
     "activation": "UNVERIFIED",

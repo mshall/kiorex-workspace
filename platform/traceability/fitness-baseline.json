@@ -436,6 +436,7 @@
    "L",
    "N",
    "P",
+   "PP",
    "R"
   ],
   "E49": [
@@ -454,6 +455,7 @@
    "L",
    "N",
    "P",
+   "PP",
    "R"
   ]
  },
@@ -469,7 +471,7 @@
   "KX:secret-store.parseSecretRef:apps/api/src/channel-config/secret-ref.ts",
   "L:qr-code.formatBits:apps/api/src/modules/specimens/qr.ts",
   "PP:provider-webhook.verifySignature:apps/kiorly-site/src/seo-settings.ts",
-  "R:claims.transition:apps/api/src/queue.ts",
+  "R:provider-onboarding.transition:apps/api/src/queue.ts",
   "R:pdf-document.documentHash:packages/radiology-domain/src/referral.ts"
  ]
 }
