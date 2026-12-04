@@ -501,3 +501,16 @@ test("S09 XLSX workbook: valid package, typed cells, formulas stay text, bold fr
   assert.equal(unzip(zipStore([["a.txt", Buffer.from("hello")]])).get("a.txt"), "hello");
   assert.doesNotMatch(readFileSync(join(import.meta.dirname, "..", "engines", "xlsx-writer.ts"), "utf8"), /from\s+["']node:zlib/, "engines import only node:crypto");
 });
+
+// ───────────── shared CSV writer (built on ledgerExport.csvCell) ─────────────
+import { csvDocument, csvField, moneyCell, toCsv } from "../engines/csv-writer.ts";
+import { neutraliseFormula } from "../engines/ledger-export.ts";
+test("CSV writer: formula guard, minimal or full quoting, Pharmacy's toCsv output byte for byte, delimiters, BOM, exact money", () => {
+  assert.equal(toCsv([["a", "b"], ["=SUM(A1)", 'he said "hi", ok'], ["-12.5", "ok"]]), "﻿a,b\r\n'=SUM(A1),\"he said \"\"hi\"\", ok\"\r\n-12.5,ok\r\n", "same bytes as Pharmacy's catalogue toCsv");
+  for (const [v, want] of [["=1+1", "'=1+1"], ["+1", "+1"], ["-12.50", "-12.50"], ["-1+cmd", "'-1+cmd"], ["@SUM(A1)", "'@SUM(A1)"], ["\tx", "'\tx"], ["plain", "plain"], ["٣٥ جنيه", "٣٥ جنيه"]] as const) assert.equal(neutraliseFormula(v), want, v);
+  assert.equal(csvField("-1+cmd", { quote: "all" }), `"'-1+cmd"`); assert.equal(csvField("a;b", { delimiter: ";" }), '"a;b"'); assert.equal(csvField("a;b"), "a;b");
+  assert.equal(csvField(" padded "), '" padded "'); assert.equal(csvField("line\nbreak"), '"line\nbreak"'); assert.equal(csvField(null), ""); assert.equal(csvField(true, { booleans: ["yes", "no"] }), "yes");
+  assert.throws(() => csvField(Number.NaN), /finite/);
+  assert.equal(csvDocument(["SKU", "Cost"], [["A1", moneyCell(150050)], ["B2", moneyCell(-5)]], { delimiter: ";", bom: false, eol: "\n" }), "SKU;Cost\nA1;1500.50\nB2;-0.05\n");
+  assert.equal(moneyCell(1250, 3), "1.250"); assert.equal(toCsv([], { bom: false }), "");
+});

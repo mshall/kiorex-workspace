@@ -32,8 +32,13 @@ export const formatMinor = (m: number, exponent: number): string => {
   const neg = m < 0; const a = BigInt(Math.abs(m)); const d = 10n ** BigInt(exponent);
   const s = exponent === 0 ? `${a}` : `${a / d}.${String(a % d).padStart(exponent, "0")}`; return neg ? `-${s}` : s;
 };
-/** Neutralises spreadsheet formulas (= + - @ tab CR at the start) and quotes every field (RFC 4180). */
-export const csvCell = (v: string): string => { const s = /^[=+\-@\t\r]/.test(v) && !/^-\d/.test(v) ? `'${v}` : v; return `"${s.replace(/"/g, '""')}"`; };
+/**
+ * Spreadsheet formula guard: a value starting with = + - @ tab or CR is opened as a formula by spreadsheet programs, so it gets a leading apostrophe.
+ * Plain numbers (-12.50, +3) are left as they are so amounts stay numeric; anything else ("-1+cmd", "=SUM(A1)", "@x") is neutralised.
+ */
+export const neutraliseFormula = (v: string): string => (/^[=+\-@\t\r]/.test(v) && !/^[-+]?\d+(\.\d+)?$/.test(v) ? `'${v}` : v);
+/** Neutralises spreadsheet formulas and quotes every field (RFC 4180). The shared CSV writer (`csvWriter`) builds on this. */
+export const csvCell = (v: string): string => `"${neutraliseFormula(v).replace(/"/g, '""')}"`;
 
 export interface ExportResult { rows: Array<Record<LedgerColumn, string>>; csv: string; totals: Record<string, { netMinor: number; vatMinor: number; grossMinor: number }>; problems: string[] }
 /**
