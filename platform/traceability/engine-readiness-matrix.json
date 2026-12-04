@@ -9,7 +9,7 @@
     "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "e99690ba",
+    "sha": "67c4d367",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
@@ -19,7 +19,7 @@
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "c565c90b",
+    "sha": "181d57a2",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
@@ -59,14 +59,14 @@
     "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "24166ac3",
+    "sha": "203b0658",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "596c7dbc",
-    "ref": "HEAD",
-    "localHead": "596c7dbc"
+    "sha": "0a795daa",
+    "ref": "origin/main",
+    "localHead": "17d947dd"
    }
   },
   "labels": [
@@ -2399,6 +2399,7 @@
       "C",
       "N",
       "P",
+      "L",
       "R",
       "D",
       "KX"
@@ -2412,25 +2413,14 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "L"
-     ],
+     "missingProducts": [],
      "notRequired": [],
-     "realGaps": [
-      {
-       "product": "L",
-       "class": "REAL_GAP",
-       "localCode": "kiorly-lab apps/api/src/modules/business/billing.service.ts and providers/kiorly-pay-events.service.ts (invoices and payments, no balanced posting)",
-       "adopt": "a balanced E31 ledger (the KVF `ledger` pattern or the platform pay-ledger port) written in the same transaction as each payment, refund and invoice (Gate D)",
-       "size": "M",
-       "owner": "close-lab"
-      }
-     ],
+     "realGaps": [],
      "basisByProduct": {
       "C": "PATH_SIGNATURE",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
       "P": "IMPORT_PROVEN",
-      "L": "NONE",
+      "L": "PATH_SIGNATURE",
       "R": "IMPORT_PROVEN",
       "D": "IMPORT_PROVEN",
       "KX": "PATH_SIGNATURE"
@@ -2439,7 +2429,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 24,
+     "testFilesFoundStatic": 26,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2448,6 +2438,7 @@
      "C",
      "N",
      "P",
+     "L",
      "KX"
     ],
     "signedInVerified": "UNVERIFIED",
@@ -2653,6 +2644,7 @@
      "adoptedProducts": [
       "C",
       "P",
+      "L",
       "R",
       "D",
       "N",
@@ -2667,24 +2659,13 @@
       "N",
       "KX"
      ],
-     "missingProducts": [
-      "L"
-     ],
+     "missingProducts": [],
      "notRequired": [],
-     "realGaps": [
-      {
-       "product": "L",
-       "class": "REAL_GAP",
-       "localCode": "none: Lab invoices carry no payer, eligibility or claim (modules/business/billing.service.ts)",
-       "adopt": "@kiorex/engines insuranceCore (payer registry, contracted prices, eligibility, claims), as Pharmacy, Radiology and Dental import it",
-       "size": "M",
-       "owner": "close-lab"
-      }
-     ],
+     "realGaps": [],
      "basisByProduct": {
       "C": "IMPORT_PROVEN",
       "P": "IMPORT_PROVEN",
-      "L": "NONE",
+      "L": "IMPORT_PROVEN",
       "R": "IMPORT_PROVEN",
       "D": "IMPORT_PROVEN",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
@@ -2694,7 +2675,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 17,
+     "testFilesFoundStatic": 18,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -2702,6 +2683,7 @@
     "deployedIn": [
      "C",
      "P",
+     "L",
      "N",
      "KX"
     ],

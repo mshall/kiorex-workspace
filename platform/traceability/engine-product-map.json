@@ -9,7 +9,7 @@
     "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "e99690ba",
+    "sha": "67c4d367",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
@@ -19,7 +19,7 @@
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "c565c90b",
+    "sha": "181d57a2",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
@@ -59,14 +59,14 @@
     "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "24166ac3",
+    "sha": "203b0658",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "596c7dbc",
-    "ref": "HEAD",
-    "localHead": "596c7dbc"
+    "sha": "0a795daa",
+    "ref": "origin/main",
+    "localHead": "17d947dd"
    }
   },
   "labels": [
@@ -810,7 +810,7 @@
    "productName": "Kiorly Laboratory",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "115 source file(s) carry the engine's code identifiers (product-local by design)",
+   "adoptionBasis": "117 source file(s) carry the engine's code identifiers (product-local by design)",
    "basis": "CONTENT_SIGNATURE",
    "confidence": "NONE",
    "classification": null,
@@ -5267,7 +5267,7 @@
    "productName": "Kiorly Laboratory",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "124 source file(s) match the engine signature (no shared-package import)",
+   "adoptionBasis": "125 source file(s) match the engine signature (no shared-package import)",
    "basis": "PATH_SIGNATURE",
    "confidence": "PATH_SIGNATURE",
    "classification": null,
@@ -5281,7 +5281,7 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 117,
+    "sourceFiles": 118,
     "uiFiles": 7,
     "testFiles": 7,
     "testSample": [
@@ -7048,29 +7048,26 @@
    "productId": "L",
    "productName": "Kiorly Laboratory",
    "required": true,
-   "adoptionStatus": "UNVERIFIED",
-   "adoptionBasis": "no shared-package import and no path-signature match",
-   "basis": "NONE",
-   "confidence": "NONE",
-   "classification": {
-    "class": "REAL_GAP",
-    "localCode": "kiorly-lab apps/api/src/modules/business/billing.service.ts and providers/kiorly-pay-events.service.ts (invoices and payments, no balanced posting)",
-    "adopt": "a balanced E31 ledger (the KVF `ledger` pattern or the platform pay-ledger port) written in the same transaction as each payment, refund and invoice (Gate D)",
-    "size": "M",
-    "owner": "close-lab"
-   },
-   "adapterPath": [],
+   "adoptionStatus": "BUILT",
+   "adoptionBasis": "2 source file(s) match the engine signature (no shared-package import)",
+   "basis": "PATH_SIGNATURE",
+   "confidence": "PATH_SIGNATURE",
+   "classification": null,
+   "adapterPath": [
+    "kiorly-lab:apps/api/src/ledger"
+   ],
    "version": null,
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 0,
+    "sourceFiles": 2,
     "uiFiles": 0,
-    "testFiles": 2,
+    "testFiles": 4,
     "testSample": [
-     "kiorly-lab:apps/api/test/ledger-gate-d.e2e.test.ts",
-     "kiorly-lab:apps/api/test/ledger-invariants.e2e.test.ts"
+     "kiorly-lab:apps/api/src/ledger/ledger-posting.node.test.ts",
+     "kiorly-lab:apps/api/test/ledger-e31-posting.e2e.test.ts",
+     "kiorly-lab:apps/api/test/ledger-gate-d.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -7744,28 +7741,25 @@
    "productId": "L",
    "productName": "Kiorly Laboratory",
    "required": true,
-   "adoptionStatus": "UNVERIFIED",
-   "adoptionBasis": "no shared-package import and no path-signature match",
-   "basis": "NONE",
-   "confidence": "NONE",
-   "classification": {
-    "class": "REAL_GAP",
-    "localCode": "none: Lab invoices carry no payer, eligibility or claim (modules/business/billing.service.ts)",
-    "adopt": "@kiorex/engines insuranceCore (payer registry, contracted prices, eligibility, claims), as Pharmacy, Radiology and Dental import it",
-    "size": "M",
-    "owner": "close-lab"
-   },
-   "adapterPath": [],
-   "version": null,
+   "adoptionStatus": "BUILT",
+   "adoptionBasis": "imports @kiorex/engines:insurance-core in 1 file(s)",
+   "basis": "IMPORT_PROVEN",
+   "confidence": "IMPORT_PROVEN",
+   "classification": null,
+   "adapterPath": [
+    "apps/api/src/modules/insurance/insurance.service.ts"
+   ],
+   "version": "@kiorex UNVERIFIED",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 0,
+    "sourceFiles": 3,
     "uiFiles": 0,
-    "testFiles": 1,
+    "testFiles": 2,
     "testSample": [
-     "kiorly-lab:apps/api/test/e39-outbox-claim.e2e.test.ts"
+     "kiorly-lab:apps/api/test/e39-outbox-claim.e2e.test.ts",
+     "kiorly-lab:apps/api/test/insurance-claims.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }

@@ -9,7 +9,7 @@
     "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "e99690ba",
+    "sha": "67c4d367",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
@@ -19,7 +19,7 @@
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "c565c90b",
+    "sha": "181d57a2",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
@@ -59,14 +59,14 @@
     "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "24166ac3",
+    "sha": "203b0658",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "596c7dbc",
-    "ref": "HEAD",
-    "localHead": "596c7dbc"
+    "sha": "0a795daa",
+    "ref": "origin/main",
+    "localHead": "17d947dd"
    }
   },
   "labels": [
@@ -86,10 +86,10 @@
  },
  "contracts": {
   "path": "kiorex-contracts",
-  "version": "1.69.0",
+  "version": "1.70.0",
   "git": {
-   "head": "24166ac3a1084e2829b2bbedb686230b311028e7",
-   "short": "24166ac3",
+   "head": "203b0658c81607ae94b0becd1581a8a40c99d0ee",
+   "short": "203b0658",
    "branch": "origin/main",
    "localHead": "c90fa2c8",
    "source": "remote-tip snapshot (git archive)"
