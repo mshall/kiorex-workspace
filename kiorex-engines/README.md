@@ -24,6 +24,27 @@ Before writing reusable runtime code in a product, look here. If it is missing, 
 | E22/E24 maker-checker | `makerChecker` | none | `decideMakerChecker({state, makerId}, {id, qualified}, pendingState)`, map the codes to your messages |
 | E02 parity | `policy` | none | `policy.parityMismatches(roleTable, permissions)` must be `[]` |
 
+### Vertical world-class engines (0.12.0, wave 1 `wc-engines`, contracts pin 1.56.0)
+
+Shared by two or more of Dental, Radiology, Pharmacy, Nurse and Physio (gap table rows in `_docs/verticals/gap-table.json`). Products bind them through the KVF adapter or directly; flags stay in the products (`<vertical>.*`, contracts 1.56.0). All provider adapters are FIXTURE_TESTED; none is verified against a real provider.
+
+| Row | Import | What it gives | Product supplies |
+|---|---|---|---|
+| S06 core | `insuranceCore` | payer and plan registry, contracted price lists by date (plan beats payer, no price is never zero), patient share (copay, coverage, annual limit), eligibility (MANUAL or deterministic MOCK; REAL refused), pre-authorisation and claim state machines matching contracts 1.56.0, idempotent `ClaimBook`, adjudication, remittance, short payment, resubmission, `denialSummary`, `claimStateChangedData` for `InsuranceClaimStateChanged` (no member number) | storage of payers, price lists and claims; staff screens to record payer answers |
+| S07 | `followupReminders` | rules (periodic, supply refill, next session, recommended date), `dueList`, consent-aware `planReminders` producing MessagingHub requests with idempotent keys, attempt caps, `outcomeStats` | subject anchors from its own data; send each planned item with `commsClient` |
+| S08 | `feedback` | survey validation, `nps`, `csatBps`, low-score rule, one `planInvitation` per visit (REVIEW_INVITATION), `ComplaintDesk` with SLA and overdue list | survey storage, the patient form, the manager queue |
+| S10 core | `inventoryCore` | items, lots with expiry, append-only movement ledger, FEFO, expired/quarantined lots never consumed (safety, not a flag), kits per procedure (all or nothing), adjustments with reason, `expireLots`, `nearExpiry`, `reorderSuggestions` (lines for `procurement`), `usageByProcedure` | persistence of items, lots and movements |
+| S12 rule | `credentialExpiry` | `effectiveStatus`, `decideRight` (fail-safe; earliest expiry bounds the decision), `expiryAlerts` (90/60/30/7/0 days, dedupe keys), `verify` (no self-verification) | credentials (from Passport claims or its own records), the right rules per act |
+| S15 core | `telehealthSession` | session window, consent before join, ACTIVE with both parties, MISSED and overrun handling, recording only with everyone's consent, join tokens (hash stored), `sessionEventData` for `telehealth.session.*`; `videoFamily` fixture port | the video room adapter once a provider is approved; event publishing |
+| S17 | `pdfDocument`, `arabicText`, `qrCode` | server PDFs: Arabic shaping and bidi, RTL layout (title, heading, paragraph, fields, table), pagination, embedded TrueType subset with ToUnicode, verification QR and seal footer, `documentHash` for the seal hook; missing glyphs refused | a licensed Arabic TrueType font (bytes), the seal service (code + verify URL) |
+| S18 | `ledgerExport` | `LEDGER_EXPORT_COLUMNS` (same in every product), configurable VAT categories (inclusive or exclusive, exact half-up per line), credit notes negative, tax numbers as recorded, CSV with formula neutralising; records only (ADR-011) | its documents mapped to `LedgerDoc` |
+| S19 | `dataProtection` | retention decisions per market and record type (no counsel-approved period = retain; legal hold wins), `disposalRun`, data-subject requests with market deadlines, identity first, one extension, `erasurePlan`, `exportManifest` with hashes | market pack periods and deadlines; the actual disposal and export |
+| S22 port | `providerSpeech` | `SpeechPort`, fixture adapter, `acceptDraft` (only the author accepts; nothing reaches a record automatically) | nothing until a provider and the clinical-use decision; flags stay OFF |
+| S25 | `routePlanner` | `planRoutes` (cheapest insertion + 2-opt, windows, shifts, skills, capacity, unassigned with reason), `estimatedMatrix` (haversine; plans labelled ESTIMATED) | stops and workers; a maps-provider matrix once approved |
+| S26 port | `objectStore` | `ObjectStorePort`, upload policy (sniffed type, size per category, fail-closed malware scan, keys without patient data), `readFor` (tenant check + hash check), fixture and S3-compatible SigV4 REST adapter (no `@aws-sdk`) | a bucket per environment (infra approval), `malware` adapter |
+
+`providerSigv4` gained `payloadHash` (binary bodies) and `presignV4` (query-string URLs), both checked against AWS's published S3 examples. `dayMath` holds the shared calendar-date helpers.
+
 ### Test kit: `import { tenantSweep, routePolicy, ledger, archFitness } from "@kiorex/engines/testkit"`
 
 - `tenantSweep` (E03): `routesFromOpenApi`, `buildInventory`, `makeLeakDetector`, `assertCoverage`, `detectorSeesOwnData`, `crossTenantSweep`, `lowPrivilegeSweep`, `wideningSweep`, `unauthenticatedSweep`, `assertUnchanged`. You supply two seeded tenants, the OpenAPI document and a bound `Caller` per actor.
