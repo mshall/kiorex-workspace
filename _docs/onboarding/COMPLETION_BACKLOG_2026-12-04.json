@@ -60,7 +60,8 @@
       "owner": "close-platform (contracts) then pay-sdk (engine loader)",
       "wave": 1,
       "status": {
-        "pay-sdk": "ENGINE LOADER FIXTURE_TESTED (pay-sdk, @kiorex/engines 0.14.0): providerPolicyPacks: versioned, effective-dated layers (country, vertical, organisation type, operating mode, organisation) with two-approver and rollback metadata, PolicyPackRegistry, loadPolicyPackJson ({ layers: PolicyLayer[] }), unknown market fails closed (N-8). The contracts schema and EG.json are close-platform's; the JSON shape is the engine's PolicyLayer. Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts."
+        "pay-sdk": "ENGINE LOADER FIXTURE_TESTED (pay-sdk, @kiorex/engines 0.14.0): providerPolicyPacks: versioned, effective-dated layers (country, vertical, organisation type, operating mode, organisation) with two-approver and rollback metadata, PolicyPackRegistry, loadPolicyPackJson ({ layers: PolicyLayer[] }), unknown market fails closed (N-8). The contracts schema and EG.json are close-platform's; the JSON shape is the engine's PolicyLayer. Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts.",
+        "close-platform": "CONTRACTS DONE (close-platform): kiorex-contracts 1.72.0 (e4964de) flat pack schema and EG.json, 1.73.0 (5428e92) the engine's layer shape: types/provider-policy-layers.schema.json, policy-packs/provider-onboarding/EG.layers.json (EGYPT_POLICY_LAYERS 1.1.0 from engines 0.14.0, sha256 checked), providerPolicyLayers(market) fails closed, validateProviderPolicyLayers. FIXTURE_TESTED (contracts tests)."
       }
     },
     {
@@ -103,7 +104,10 @@
       "size": "M",
       "dependsOn": [],
       "owner": "close-platform",
-      "wave": 1
+      "wave": 1,
+      "status": {
+        "close-platform": "DONE (close-platform): kiorex-contracts 1.72.0 (e4964de): types/provider-domain.schema.json with nine distinct entities (legal entity, facility, tenant, professional, employee, affiliation, marketplace provider, billing account, settlement beneficiary) plus ProviderApplication, ApplicationTask, CredentialEvidence, ActivationGate; ids only between entities, no national ids, bank numbers or revenue-filing fields; validateProviderDomain. FIXTURE_TESTED."
+      }
     },
     {
       "id": "OB-05",
@@ -124,7 +128,10 @@
         "OB-04"
       ],
       "owner": "close-platform",
-      "wave": 1
+      "wave": 1,
+      "status": {
+        "close-platform": "DONE (close-platform): kiorex-contracts 1.72.0: ProviderApplicationStatusChanged, ProviderCredentialStatusChanged (Kiorex and every product), ProviderActivationChanged, each with eventVersion, correlationId (required), causationId, ids and codes only (NO_PATIENT_REFERENCE). Platform emits all three (kiorex-platform 9b3e9a70); Clinic emits ProviderCredentialStatusChanged under clinic.credential_events (close-clinic)."
+      }
     },
     {
       "id": "OB-06",
@@ -145,7 +152,8 @@
       "owner": "pay-sdk",
       "wave": 1,
       "status": {
-        "pay-sdk": "ENGINE DONE (pay-sdk, @kiorex/engines 0.14.0): providerOnboarding.adviceFor is the one shared helper (market honoured, Kiorex-held verification only, multi-vertical union). Product copies are now reported by the D1 duplicate check in Lab, Pharmacy, Radiology and Dental until they adopt it (OB-23, OB-26, OB-28, OB-29, OB-30); not baselined. Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts."
+        "pay-sdk": "ENGINE DONE (pay-sdk, @kiorex/engines 0.14.0): providerOnboarding.adviceFor is the one shared helper (market honoured, Kiorex-held verification only, multi-vertical union). Product copies are now reported by the D1 duplicate check in Lab, Pharmacy, Radiology and Dental until they adopt it (OB-23, OB-26, OB-28, OB-29, OB-30); not baselined. Evidence: kiorex-workspace platform/test/provider-onboarding-engine.test.ts (14 tests) and provider-onboarding.test.ts.",
+        "close-platform": "PLATFORM ADOPTED (close-platform): kiorex-platform bc2e8fba: partner-onboarding adapter delegates to providerOnboarding.adviceFor (engines 0.14.0); an unknown market yields closed advice; registry panel lists the professional syndicates (N-5)."
       }
     },
     {
@@ -216,7 +224,10 @@
         "OB-05"
       ],
       "owner": "close-platform",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform): kiorex-platform 9b3e9a70 + 1361a1a3: ProviderApplication table on the engine workflow (compare-and-set store, retries), idempotent create per Idempotency-Key (replay 200, other body 409), one open application per organisation/market/vertical set (partial unique index; 8 parallel creates leave one), unknown market 422, person-only task verification, audit, lifecycle events. Routes are operator-only until the applicant portal (OB-14). Evidence: apps/api/test/provider-applications.int.spec.ts. CI: pushed, run 47390518554."
+      }
     },
     {
       "id": "OB-10",
@@ -256,7 +267,10 @@
         "OB-09"
       ],
       "owner": "close-platform",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform): activation gates computed server side with the engine's reason codes (GET /provider-applications/:id/activation-gates); partner go-live refused (409 ACTIVATION_GATES_CLOSED) while a linked application's MARKETPLACE_PARTICIPATION gate is closed; FIXTURE never opens a gate. DECISION TAKEN: connections without an application keep the existing two-person go-live, so kx-test partners are not blocked; enforcing gates on every legacy connection needs a founder decision."
+      }
     },
     {
       "id": "OB-12",
@@ -274,7 +288,10 @@
       "size": "S",
       "dependsOn": [],
       "owner": "close-platform",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "DONE (close-platform): kiorex-platform a9719ccf: guided WhatsApp only with launch-locked kiorex.onboarding_whatsapp, an opt-in recorded by ops with evidence (audited) and an APPROVED WhatsappTemplate; never a partner-supplied number; MessagingHub only. Red then green: apps/api/test/onboarding-safety.int.spec.ts (N-3)."
+      }
     },
     {
       "id": "OB-13",
@@ -294,7 +311,10 @@
         "OB-09"
       ],
       "owner": "close-platform",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "DONE (close-platform): kiorex-platform a9719ccf: Kiorex-only PartnerConnection.verification record; reserved keys dropped from partner readiness at intake; ops reads document advice only from the record; adviceFor's verification input comes only from Kiorex (N-2)."
+      }
     },
     {
       "id": "OB-14",
@@ -398,7 +418,10 @@
         "OB-09"
       ],
       "owner": "close-platform",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "PLATFORM PART BUILT, FIXTURE_TESTED (close-platform): kiorex-platform 9b3e9a70: an expired (hourly sweep) or revoked (ops route) credential restricts only the capabilities it backs (an expired MOH facility licence restricts marketplace.listing, not clinical services), emits ProviderCredentialStatusChanged and ProviderActivationChanged RESTRICTED per service, never re-activates by itself. OPEN: catalog visibility does not yet read restrictedCapabilities (listing hide), and product credential events are not yet consumed into applications."
+      }
     },
     {
       "id": "OB-19",
@@ -436,7 +459,10 @@
       "size": "S",
       "dependsOn": [],
       "owner": "close-platform",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "DOCUMENTED (close-platform): kiorex-platform Docs/CI_MERGE_GATE.md (ba4cc8b2) with the seven required checks and the exact gh command; branch protection is a repository setting the founder applies (main is not protected today). CI fixes this session: 5d9c435d, 61abdd31, 70a4902f, 9e0b83e7, 498b3994, c550a6ca, 070e0a56, d23fb128, 4ecdf947."
+      }
     },
     {
       "id": "OB-21",
@@ -827,7 +853,10 @@
       "size": "S",
       "dependsOn": [],
       "owner": "close-platform",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "DONE (close-platform): kiorex-platform ba4cc8b2 removed the 1,711 committed files of apps/api/dist-w9a3 and ignores dist-w*/ (N-9)."
+      }
     }
   ]
 }
