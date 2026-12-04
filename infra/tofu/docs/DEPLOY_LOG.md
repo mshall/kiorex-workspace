@@ -617,3 +617,45 @@ Specs: `07-clinic-wiring.spec.ts` "throwaway organisation" (owner login on both 
 
 ### Verification of A (28 Nov 2026)
 Deploy to AWS run `46037079764` (main `80af55f0`) green: CI test, deploy, seed ("existing database content detected", dev client deactivated), smoke with `SMOKE_LOGIN_*` secrets (login, assistant, 12 organisation users). Sign-in with the NEW password returns 200 and the old one 401 on `https://clinics.test.kiorly.com` and `https://d92iz83i79c05.cloudfront.net` for `admin@drahmedshall.com` and `superadmin@kiorly.com`. The organisation still lists 12 users after the run (same as before). RDS snapshots `pre-password-rotation-20261127` and `pre-clinic-access-20261127` stay until the founder says otherwise.
+
+## kx-test releases 3 to 4 Dec 2026 (deploy.sh, product units as they finished)
+
+All through `infra/tofu/deploy/scripts/deploy.sh test --tag ...` from fresh clones at the stated commits; no tofu apply, no new paid resources, no secret values written, live Clinic not touched. Before every release unit all kx-test databases were dumped (platform, passport, pharmacy, lab on 3 Dec; plus radiology and dental from 3 Dec 22:40) to `/srv/kx/backups/<db>-pre-deploy<label>-<HHMM>.dump` (checked with `pg_restore -l`). Smoke = `platform/ops/kxtest-smoke.sh` (19 checks) plus product checks, run after every release unit (c1f8bb07 and 3447ff42 share one run); every run ended `SMOKE_FAILS=0` (19/19), all containers healthy, 0 restarts, 0 OOM kills in December. Rollback for any row: `deploy.sh test --rollback` returns to the row above it (migrations are additive and stay). Flags: every flag at its catalogued default (platform `FlagValue` 0 rows, Dental `flag_state` 0 enabled); payments mock; Radiology, Dental and Pharmacy secrets (vertical, check-in, Kiorex connect and webhooks, PDF fonts) unset.
+
+Release ids and image tags (lab-api `8ccbffb` from 3 Dec 22:40 on; passport `f1803e08` from 4 Dec 01:25 on):
+
+| Release id | platform | passport | pharmacy-api | lab-api | radiology-api/web | dental-api/web | Notes |
+|---|---|---|---|---|---|---|---|
+| `20261203T164633Z-c1f8bb07` | 995324c | 282c7928 | c7c17df | 13823ed | a407f75 |  | Radiology first (memory checked), Dental not yet |
+| `20261203T165053Z-3447ff42` | 995324c | 282c7928 | c7c17df | 13823ed | a407f75 | a407f75 | Radiology + Dental first release; Passport held at 282c7928 |
+| `20261203T165838Z-997feaee` | 32b5d02 | 39692552 | c7c17df | 13823ed | a407f75 | a407f75 | platform 32b5d02 + Passport 39692552 |
+| `20261203T180755Z-d1693d4a` | 0a074a4 | 39692552 | c7c17df | 13823ed | a407f75 | a407f75 | first apply hit SSM ipc timeout at 94% root disk; 9 unused images removed (43%), same release re-applied through SSM, applied marker matched |
+| `20261203T224047Z-5471043d` | fe8ef6a | 39692552 | 8d94a2a | 8ccbffb | ad3a1b2 | ad3a1b2 | fresh clones at 4 Dec tips (cross-product run 222/222) |
+| `20261204T012500Z-5e875e89` | 457b0a9 | f1803e08 | 8d94a2a | 8ccbffb | 80550ff | 80550ff | checkout CSP 4c779a9: 4 checkout/sign-in pages, 0 CSP violations |
+| `20261204T014022Z-4ccd6ffc` | 457b0a9 | f1803e08 | 8d94a2a | 8ccbffb | 80550ff | a4b1e5e | Dental from kiorly-dental (ADR-107) |
+| `20261204T015006Z-2f531882` | 6265ad6 | f1803e08 | 8d94a2a | 8ccbffb | 80550ff | a4b1e5e | pay metrics route; PAY_METRICS_TOKEN already in bag: metrics.prom 401 unauthenticated |
+| `20261204T032005Z-dd265534` | 6265ad6 | f1803e08 | 8d94a2a | 8ccbffb | 6564c18 | a4b1e5e | migration 021 credentials |
+| `20261204T032845Z-31e12eda` | 6265ad6 | f1803e08 | 8d94a2a | 8ccbffb | 37dd3e7 | a4b1e5e | migration 022; no eGFR thresholds seeded |
+| `20261204T034911Z-c2d77b2a` | 6265ad6 | f1803e08 | 8d94a2a | 8ccbffb | ffc6e70 | a4b1e5e | migrations 023-027; partner holds 503 (not configured) |
+| `20261204T040411Z-fc2a7daf` | 6265ad6 | f1803e08 | e0ee0be | 8ccbffb | ffc6e70 | a4b1e5e | Pharmacy 11 migrations (9 MUST rows) |
+| `20261204T040707Z-ca6f1d82` | 6265ad6 | f1803e08 | e0ee0be | 8ccbffb | 9dc758e | a4b1e5e | vertical router; /vertical/v1/services unsigned 401 |
+| `20261204T062322Z-4817893a` | 6265ad6 | f1803e08 | e0ee0be | 8ccbffb | 9dc758e | 764fc1b | Dental migration 012 |
+| `20261204T063448Z-3461aa89` | 6265ad6 | f1803e08 | e0ee0be | 8ccbffb | 9dc758e | 54acc5a |  |
+| `20261204T065729Z-9c3285f5` | 6265ad6 | f1803e08 | e0ee0be | 8ccbffb | 9dc758e | e3f9766 | workspace 363fa09 COMMS_SURVEY_BASE_URL recreated platform-api (same image) |
+| `20261204T070041Z-75a6e60a` | 6265ad6 | f1803e08 | e0ee0be | 8ccbffb | 71e585d | e3f9766 | Radiology first green GitHub CI (run 47284899036); migrations 028-033 |
+| `20261204T071304Z-7b0715da` | 6265ad6 | f1803e08 | d7a62ce | 8ccbffb | 71e585d | e3f9766 | Pharmacy first green GitHub CI (run 47285946340), credit-refund fix 3b986d9 |
+| `20261204T071548Z-7b0715da` | 6265ad6 | f1803e08 | d7a62ce | 8ccbffb | 71e585d | e3f9766 | same images; workspace 226a78d KIOREX_SURVEY_BASE_URL for Pharmacy; /feedback 410 |
+| `20261204T071939Z-695490ea` | 6265ad6 | f1803e08 | d7a62ce | 8ccbffb | 71e585d | cb0d658 |  |
+| `20261204T072150Z-09057f02` | 6265ad6 | f1803e08 | d7a62ce | 8ccbffb | f1e7f9b | cb0d658 |  |
+| `20261204T074109Z-3ab5bd6c` | 6265ad6 | f1803e08 | d7a62ce | 8ccbffb | 122362f | 310c2ee |  |
+| `20261204T075305Z-e4552560` | 6265ad6 | f1803e08 | 1e2c3cc | 8ccbffb | 122362f | 310c2ee | Pharmacy migration wc_provider_rating; CDN does not route /vertical/* on pharmacies host (403) |
+| `20261204T075904Z-7c3d7f1a` | 6265ad6 | f1803e08 | 1e2c3cc | 8ccbffb | 122362f | 241ebfa |  |
+| `20261204T081231Z-47acc2a5` | 6265ad6 | f1803e08 | 1e2c3cc | 8ccbffb | 122362f | 8bfdbfd |  |
+| `20261204T082302Z-4f89675d` | 6265ad6 | f1803e08 | 1e2c3cc | 8ccbffb | bc4fa79 | 8bfdbfd | Radiology migrations 034-037 |
+| `20261204T114155Z-52fa8a39` | 6265ad6 | f1803e08 | a925df8 | 8ccbffb | bc4fa79 | 8bfdbfd | Pharmacy bank reconciliation migration |
+| `20261204T120022Z-0dcfb9c8` | 6265ad6 | f1803e08 | a925df8 | 8ccbffb | a2e3cb0 | 8bfdbfd | Radiology migrations 038-040 |
+| `20261204T120517Z-313d3aa2` | 6265ad6 | f1803e08 | 2e6623e | 8ccbffb | a2e3cb0 | 8bfdbfd |  |
+| `20261204T121323Z-46ca37a6` | 6265ad6 | f1803e08 | 2e6623e | 8ccbffb | fda0d0d | 8bfdbfd | INTEGRATION_KEK fail-closed fix; host image prune (64% -> 42%) |
+| `20261204T122657Z-4f321c7e` | 6265ad6 | f1803e08 | 0f110a8 | 8ccbffb | fda0d0d | 8bfdbfd |  |
+
+Held, not shipped: platform after `6265ad6` (no green GitHub CI run on kiorex-platform yet; `6265ad6` itself also never had one, flagged by the 4 Dec verification); Dental `1b2a606` and later (D-0 deadlock, CI). Passport web sign-in for Radiology and Dental on kx-test needs the `/kx/test/passport` client overrides (secret write, founder-gated). Live Clinic candidate `8e0454d6` prepared (snapshot `pre-deploy-20261204-8e0454d6-0755`), not dispatched.
