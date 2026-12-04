@@ -4,44 +4,69 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "ad3ee064",
+    "sha": "a3c4a9de",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "fe8ef6aa",
+    "sha": "0c6fb45b",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "8d94a2a2",
+    "sha": "a15d6fef",
     "ref": "origin/main",
     "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "8ccbffb3",
+    "sha": "6418f263",
     "ref": "origin/main",
     "localHead": "8ccbffb3"
    },
    "kiorly-radiology": {
-    "sha": "ad3a1b24",
+    "sha": "666554c6",
     "ref": "origin/main",
     "localHead": "a10c6169"
    },
+   "kiorly-dental": {
+    "sha": "f9039a09",
+    "ref": "origin/main",
+    "localHead": "b8ecf2fc"
+   },
    "kiorex-account": {
-    "sha": "39692552",
+    "sha": "c4235cd7",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
+   "kiorex-erx-core": {
+    "sha": "5a36f7db",
+    "ref": "origin/main",
+    "localHead": "5a36f7db"
+   },
+   "kiorex-patient-identity": {
+    "sha": "104865c8",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "b64dbd6d",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "606cc4cb",
+    "ref": "origin/main",
+    "localHead": "a8e0b649"
+   },
    "kiorex-contracts": {
-    "sha": "6b097437",
+    "sha": "edb7e890",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "1018c76d",
-    "ref": "HEAD",
-    "localHead": "1018c76d"
+    "sha": "363fa09d",
+    "ref": "origin/main",
+    "localHead": "363fa09d"
    }
   },
   "labels": [
@@ -70,9 +95,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
       "R",
+      "D",
       "KX",
       "PP"
      ],
@@ -86,22 +113,31 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "N",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE",
+      "PP": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 92,
+     "testFilesFoundStatic": 95,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX",
@@ -141,8 +177,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
+      "D",
       "KX",
       "PP"
      ],
@@ -156,12 +195,19 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "CONTENT_SIGNATURE",
+      "KX": "PATH_SIGNATURE",
+      "PP": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -173,6 +219,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX",
@@ -214,7 +261,13 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
-      "P"
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
+      "KX",
+      "PP"
      ],
      "requiredProducts": [
       "C",
@@ -226,15 +279,19 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "N",
-      "L",
-      "R",
-      "D",
-      "KX",
-      "PP"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "CONTENT_SIGNATURE",
+      "R": "CONTENT_SIGNATURE",
+      "D": "CONTENT_SIGNATURE",
+      "KX": "CONTENT_SIGNATURE",
+      "PP": "CONTENT_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -246,7 +303,11 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
-     "P"
+     "N",
+     "P",
+     "L",
+     "KX",
+     "PP"
     ],
     "signedInVerified": "UNVERIFIED",
     "activation": "UNVERIFIED",
@@ -284,7 +345,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
+      "L",
+      "R",
+      "D",
       "KX",
       "PP"
      ],
@@ -298,13 +363,19 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "N",
-      "L",
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "CONTENT_SIGNATURE",
+      "R": "CONTENT_SIGNATURE",
+      "D": "CONTENT_SIGNATURE",
+      "KX": "PATH_SIGNATURE",
+      "PP": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -316,7 +387,9 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
+     "L",
      "KX",
      "PP"
     ],
@@ -349,9 +422,12 @@
     "adoption": {
      "label": "BUILT",
      "adoptedProducts": [
+      "C",
+      "P",
       "L",
       "R",
-      "D"
+      "D",
+      "KX"
      ],
      "requiredProducts": [
       "C",
@@ -361,23 +437,31 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "C",
-      "P",
-      "KX"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "WORKSPACE_MANIFEST",
+      "P": "WORKSPACE_MANIFEST",
+      "L": "WORKSPACE_MANIFEST",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "CONTENT_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 6,
+     "testFilesFoundStatic": 16,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
     "deployment": "DEPLOYED",
     "deployedIn": [
-     "L"
+     "C",
+     "P",
+     "L",
+     "KX"
     ],
     "signedInVerified": "UNVERIFIED",
     "activation": "UNVERIFIED",
@@ -406,8 +490,12 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
-      "L"
+      "L",
+      "R",
+      "D",
+      "KX"
      ],
      "requiredProducts": [
       "C",
@@ -416,30 +504,40 @@
       "L",
       "R",
       "D",
-      "KX",
-      "PP"
+      "KX"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D",
-      "KX",
-      "PP"
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "PP",
+       "reason": "Passport exposes no Kiorex feature-flagged capability; its policy switches (MFA policy, public mode, promotion mode) are configuration (E07), and products evaluate the flag catalogue"
+      }
      ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 22,
+     "testFilesFoundStatic": 23,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
-     "L"
+     "L",
+     "KX"
     ],
     "signedInVerified": "UNVERIFIED",
     "activation": "UNVERIFIED",
@@ -475,9 +573,13 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
-      "KX"
+      "R",
+      "D",
+      "KX",
+      "PP"
      ],
      "requiredProducts": [
       "C",
@@ -489,13 +591,19 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D",
-      "PP"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "IMPORT_PROVEN",
+      "PP": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -507,9 +615,11 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
-     "KX"
+     "KX",
+     "PP"
     ],
     "signedInVerified": "UNVERIFIED",
     "activation": "UNVERIFIED",
@@ -544,6 +654,10 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
+      "P",
+      "L",
+      "R",
       "D",
       "KX",
       "PP"
@@ -558,24 +672,33 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "N",
-      "P",
-      "L",
-      "R"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "CONTENT_SIGNATURE",
+      "L": "CONTENT_SIGNATURE",
+      "R": "CONTENT_SIGNATURE",
+      "D": "PATH_SIGNATURE",
+      "KX": "PATH_SIGNATURE",
+      "PP": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 17,
+     "testFilesFoundStatic": 18,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
+     "P",
+     "L",
      "KX",
      "PP"
     ],
@@ -609,6 +732,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -620,25 +748,32 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "N",
-      "P",
-      "L",
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "CONTENT_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 17,
+     "testFilesFoundStatic": 19,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
+     "P",
+     "L",
      "KX"
     ],
     "signedInVerified": "UNVERIFIED",
@@ -674,8 +809,10 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
       "KX"
      ],
      "requiredProducts": [
@@ -688,11 +825,29 @@
       "KX"
      ],
      "missingProducts": [
-      "N",
-      "R",
       "D"
      ],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [
+      {
+       "product": "D",
+       "class": "REAL_GAP",
+       "localCode": "kiorly-dental apps/dental-api/src/patients.ts (own registry, no matching or blind-index tokens)",
+       "adopt": "@kiorex/patient-identity (0.1.x: matchRecords, blind-index tokens, import planner)",
+       "size": "M",
+       "owner": "dental-prod",
+       "note": "Radiology, Lab, Pharmacy and Clinic already import it"
+      }
+     ],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "NONE",
+      "KX": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -704,6 +859,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX"
@@ -745,8 +901,10 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
       "D",
       "KX"
      ],
@@ -759,11 +917,18 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "N",
-      "R"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "CONTENT_SIGNATURE",
+      "D": "PATH_SIGNATURE",
+      "KX": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -775,6 +940,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX"
@@ -812,34 +978,45 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
+      "R",
       "D",
       "KX"
      ],
      "requiredProducts": [
       "C",
       "N",
-      "L",
       "R",
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "N",
-      "L",
-      "R"
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "L",
+       "reason": "Lab keeps no encounter or chart: its clinical output is the result report, owned by E17 Diagnostic Results"
+      }
      ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 55,
+     "testFilesFoundStatic": 57,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "KX"
     ],
     "signedInVerified": "UNVERIFIED",
@@ -877,6 +1054,7 @@
       "C",
       "N",
       "L",
+      "R",
       "D",
       "KX"
      ],
@@ -888,15 +1066,22 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "R"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 56,
+     "testFilesFoundStatic": 57,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -938,9 +1123,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "L",
       "R",
-      "D"
+      "D",
+      "P"
      ],
      "requiredProducts": [
       "C",
@@ -950,23 +1137,31 @@
       "D",
       "P"
      ],
-     "missingProducts": [
-      "N",
-      "P"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "P": "CONTENT_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 16,
+     "testFilesFoundStatic": 17,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
-     "L"
+     "N",
+     "L",
+     "P"
     ],
     "signedInVerified": "UNVERIFIED",
     "activation": "UNVERIFIED",
@@ -998,8 +1193,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -1011,12 +1209,18 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "PATH_SIGNATURE",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -1028,6 +1232,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX"
@@ -1063,6 +1268,7 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "D",
       "P",
       "KX"
      ],
@@ -1072,10 +1278,15 @@
       "P",
       "KX"
      ],
-     "missingProducts": [
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "KX": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -1125,6 +1336,8 @@
      "adoptedProducts": [
       "C",
       "L",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -1134,16 +1347,21 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "PATH_SIGNATURE",
+      "D": "PATH_SIGNATURE",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 42,
+     "testFilesFoundStatic": 43,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1186,7 +1404,10 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "L",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -1197,12 +1418,17 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -1214,6 +1440,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "L",
      "KX"
     ],
@@ -1247,8 +1474,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -1258,16 +1488,25 @@
       "L",
       "R",
       "D",
-      "KX",
-      "PP"
+      "KX"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D",
-      "PP"
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "PP",
+       "reason": "data-sharing consent is owned by each product and the Kiorex vault; Passport's consent is OIDC protocol consent (first-party auto-grant, interactions.ts) and terms acceptance is audited"
+      }
      ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -1279,6 +1518,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX"
@@ -1318,6 +1558,9 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
+      "P",
+      "L",
       "KX"
      ],
      "requiredProducts": [
@@ -1330,13 +1573,37 @@
       "KX"
      ],
      "missingProducts": [
-      "N",
-      "P",
-      "L",
       "R",
       "D"
      ],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [
+      {
+       "product": "R",
+       "class": "REAL_GAP",
+       "localCode": "kiorly-radiology packages/radiology-domain/src/modalities.ts and priors.ts (local modality and procedure codes)",
+       "adopt": "@kiorex/engines terminology (code lookup) fed by the Kiorex reference catalogue, as Pharmacy and Lab do through catalogue/reference/reference-sync.ts",
+       "size": "M",
+       "owner": "close-rad-dental"
+      },
+      {
+       "product": "D",
+       "class": "REAL_GAP",
+       "localCode": "kiorly-dental packages/dental-domain/src/procedures.ts, treatment-plan.ts (local procedure codes)",
+       "adopt": "@kiorex/engines terminology fed by the Kiorex reference catalogue",
+       "size": "M",
+       "owner": "dental-prod"
+      }
+     ],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "CONTENT_SIGNATURE",
+      "L": "CONTENT_SIGNATURE",
+      "R": "NONE",
+      "D": "NONE",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -1348,6 +1615,9 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
+     "P",
+     "L",
      "KX"
     ],
     "signedInVerified": "UNVERIFIED",
@@ -1395,7 +1665,14 @@
       "KX"
      ],
      "missingProducts": [],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -1457,12 +1734,31 @@
      "missingProducts": [
       "D"
      ],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [
+      {
+       "product": "D",
+       "class": "REAL_GAP",
+       "localCode": "kiorly-dental packages/dental-domain/src/patient-profile.ts (allergies, conditions, medications, anticoagulant: stored, no rule evaluation), apps/dental-api/src/wc-clinical.ts",
+       "adopt": "@kiorex/engines safetyRules (versioned rule sets with approval) for allergy and anticoagulant alerts before procedures and prescriptions",
+       "size": "M",
+       "owner": "dental-prod"
+      }
+     ],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "PATH_SIGNATURE",
+      "D": "NONE",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 25,
+     "testFilesFoundStatic": 27,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1510,6 +1806,7 @@
       "N",
       "P",
       "L",
+      "R",
       "D",
       "KX"
      ],
@@ -1520,19 +1817,30 @@
       "L",
       "R",
       "D",
-      "KX",
-      "PP"
+      "KX"
      ],
-     "missingProducts": [
-      "R",
-      "PP"
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "PP",
+       "reason": "Passport sells and lists nothing"
+      }
      ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "CONTENT_SIGNATURE",
+      "D": "PATH_SIGNATURE",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 28,
+     "testFilesFoundStatic": 29,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1576,8 +1884,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
+      "D",
       "KX",
       "PP"
      ],
@@ -1591,12 +1902,19 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "CONTENT_SIGNATURE",
+      "D": "CONTENT_SIGNATURE",
+      "KX": "PATH_SIGNATURE",
+      "PP": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -1608,6 +1926,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX",
@@ -1646,6 +1965,8 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
+      "P",
       "L",
       "KX"
      ],
@@ -1654,28 +1975,40 @@
       "N",
       "P",
       "L",
-      "R",
-      "D",
       "KX"
      ],
-     "missingProducts": [
-      "N",
-      "P",
-      "R",
-      "D"
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "R",
+       "reason": "Radiology sells scheduled examinations: booking (E13, KVF scheduling) plus invoice (E29); there is no goods order or quote"
+      },
+      {
+       "product": "D",
+       "reason": "Dental sells scheduled procedures and treatment plans: booking (E13) plus invoice and instalments (E29); there is no goods order"
+      }
      ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 6,
+     "testFilesFoundStatic": 7,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
+     "P",
      "L",
      "KX"
     ],
@@ -1712,7 +2045,9 @@
      "adoptedProducts": [
       "P",
       "L",
-      "C"
+      "C",
+      "D",
+      "R"
      ],
      "requiredProducts": [
       "P",
@@ -1721,16 +2056,21 @@
       "D",
       "R"
      ],
-     "missingProducts": [
-      "D",
-      "R"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "C": "PATH_SIGNATURE",
+      "D": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 17,
+     "testFilesFoundStatic": 18,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1770,21 +2110,40 @@
      "label": "BUILT",
      "adoptedProducts": [
       "P",
-      "L"
+      "L",
+      "R"
      ],
      "requiredProducts": [
       "P",
       "L",
-      "C",
       "D",
       "R"
      ],
      "missingProducts": [
-      "C",
-      "D",
-      "R"
+      "D"
      ],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [
+      {
+       "product": "C",
+       "reason": "a general clinic keeps no stock or supplier purchasing (engine intended 'as needed'); nurse supplies are recorded as expenses"
+      }
+     ],
+     "realGaps": [
+      {
+       "product": "D",
+       "class": "REAL_GAP",
+       "localCode": "kiorly-dental apps/dental-api/src/wc-practice.ts (inventory-core reorder list, no purchase order)",
+       "adopt": "@kiorex/engines procurement (+ makerChecker) for consumable purchase orders from the reorder list",
+       "size": "S",
+       "owner": "dental-prod"
+      }
+     ],
+     "basisByProduct": {
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "D": "NONE",
+      "R": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -1826,6 +2185,7 @@
     "adoption": {
      "label": "BUILT",
      "adoptedProducts": [
+      "P",
       "N",
       "L",
       "KX"
@@ -1836,20 +2196,26 @@
       "L",
       "KX"
      ],
-     "missingProducts": [
-      "P"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "P": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 23,
+     "testFilesFoundStatic": 25,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
+     "P",
      "N",
      "L",
      "KX"
@@ -1884,8 +2250,10 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
       "D",
       "KX"
      ],
@@ -1898,22 +2266,30 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "N",
-      "R"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "IMPORT_PROVEN",
+      "L": "PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 63,
+     "testFilesFoundStatic": 64,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX"
@@ -1950,6 +2326,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
+      "P",
+      "L",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -1961,25 +2342,32 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "N",
-      "P",
-      "L",
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 20,
+     "testFilesFoundStatic": 25,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
+     "P",
+     "L",
      "KX"
     ],
     "signedInVerified": "UNVERIFIED",
@@ -2017,6 +2405,10 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
+      "P",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -2029,24 +2421,41 @@
       "KX"
      ],
      "missingProducts": [
-      "N",
-      "P",
-      "L",
-      "R",
-      "D"
+      "L"
      ],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [
+      {
+       "product": "L",
+       "class": "REAL_GAP",
+       "localCode": "kiorly-lab apps/api/src/modules/business/billing.service.ts and providers/kiorly-pay-events.service.ts (invoices and payments, no balanced posting)",
+       "adopt": "a balanced E31 ledger (the KVF `ledger` pattern or the platform pay-ledger port) written in the same transaction as each payment, refund and invoice (Gate D)",
+       "size": "M",
+       "owner": "close-lab"
+      }
+     ],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "IMPORT_PROVEN",
+      "L": "NONE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 21,
+     "testFilesFoundStatic": 22,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
+     "P",
      "KX"
     ],
     "signedInVerified": "UNVERIFIED",
@@ -2082,6 +2491,7 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "L",
       "KX"
      ],
@@ -2095,12 +2505,46 @@
       "KX"
      ],
      "missingProducts": [
-      "N",
       "P",
       "R",
       "D"
      ],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [
+      {
+       "product": "P",
+       "class": "REAL_GAP",
+       "localCode": "kiorly-pharmacy shift cash-up only (kernel-adapter/local/local-kernel.ts); no bank statement matching",
+       "adopt": "@kiorex/engines reconcile (bank statement matching with maker-checker close), as Lab adopted in modules/business",
+       "size": "M",
+       "owner": "close-pharmacy"
+      },
+      {
+       "product": "R",
+       "class": "REAL_GAP",
+       "localCode": "kiorly-radiology apps/api/src/online-payments.ts (Kiorly Pay intents and receipts; payouts never matched to invoices)",
+       "adopt": "@kiorex/engines reconcile over Kiorly Pay payout and bank lines",
+       "size": "M",
+       "owner": "close-rad-dental"
+      },
+      {
+       "product": "D",
+       "class": "REAL_GAP",
+       "localCode": "kiorly-dental apps/dental-api/src/online-payments.ts (same as Radiology)",
+       "adopt": "@kiorex/engines reconcile over Kiorly Pay payout and bank lines",
+       "size": "M",
+       "owner": "dental-prod"
+      }
+     ],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "NONE",
+      "L": "IMPORT_PROVEN",
+      "R": "NONE",
+      "D": "NONE",
+      "KX": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2112,6 +2556,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "L",
      "KX"
     ],
@@ -2165,12 +2610,31 @@
      "missingProducts": [
       "R"
      ],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [
+      {
+       "product": "R",
+       "class": "REAL_GAP",
+       "localCode": "none: Radiology declares the subscription capability in its manifest (radiology-domain/src/manifest.ts) but has no plan activation, renewal or Lite downgrade",
+       "adopt": "the Kiorly subscription kernel used by Lab and Pharmacy (@kiorly/commerce-kernel adapters, billing port) or the Clinic billing-platform API",
+       "size": "M",
+       "owner": "close-rad-dental"
+      }
+     ],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "WEAK_PATH_SIGNATURE",
+      "D": "PATH_SIGNATURE",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 59,
+     "testFilesFoundStatic": 64,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -2212,6 +2676,9 @@
      "adoptedProducts": [
       "C",
       "P",
+      "R",
+      "D",
+      "N",
       "KX"
      ],
      "requiredProducts": [
@@ -2224,17 +2691,33 @@
       "KX"
      ],
      "missingProducts": [
-      "L",
-      "R",
-      "D",
-      "N"
+      "L"
      ],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [
+      {
+       "product": "L",
+       "class": "REAL_GAP",
+       "localCode": "none: Lab invoices carry no payer, eligibility or claim (modules/business/billing.service.ts)",
+       "adopt": "@kiorex/engines insuranceCore (payer registry, contracted prices, eligibility, claims), as Pharmacy, Radiology and Dental import it",
+       "size": "M",
+       "owner": "close-lab"
+      }
+     ],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "P": "IMPORT_PROVEN",
+      "L": "NONE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 12,
+     "testFilesFoundStatic": 15,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -2242,6 +2725,7 @@
     "deployedIn": [
      "C",
      "P",
+     "N",
      "KX"
     ],
     "signedInVerified": "UNVERIFIED",
@@ -2275,6 +2759,7 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
       "KX"
@@ -2284,16 +2769,27 @@
       "N",
       "P",
       "L",
-      "R",
-      "D",
       "KX"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D"
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "R",
+       "reason": "deferred: marketplace payments (model B) are refused until founder decision FD-R05 (listing, price display, commission), so no commission is charged (online-payments.ts)"
+      },
+      {
+       "product": "D",
+       "reason": "deferred: marketplace payments (model B) are refused until founder decision FD-R05, as in Radiology (online-payments.ts)"
+      }
      ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "KX": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2305,6 +2801,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX"
@@ -2343,7 +2840,9 @@
       "KX",
       "C",
       "P",
-      "L"
+      "L",
+      "R",
+      "D"
      ],
      "requiredProducts": [
       "KX",
@@ -2353,11 +2852,17 @@
       "R",
       "D"
      ],
-     "missingProducts": [
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "KX": "PATH_SIGNATURE",
+      "C": "PATH_SIGNATURE",
+      "P": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2409,7 +2914,11 @@
       "KX"
      ],
      "missingProducts": [],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2452,8 +2961,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
+      "D",
       "KX",
       "PP"
      ],
@@ -2467,12 +2979,19 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "IMPORT_PROVEN",
+      "PP": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2484,6 +3003,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX",
@@ -2526,6 +3046,7 @@
      "adoptedProducts": [
       "KX",
       "C",
+      "N",
       "P",
       "L"
      ],
@@ -2536,10 +3057,16 @@
       "P",
       "L"
      ],
-     "missingProducts": [
-      "N"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "KX": "PATH_SIGNATURE",
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2552,6 +3079,7 @@
     "deployedIn": [
      "KX",
      "C",
+     "N",
      "P",
      "L"
     ],
@@ -2595,7 +3123,14 @@
       "L"
      ],
      "missingProducts": [],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "KX": "PATH_SIGNATURE",
+      "C": "IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2649,7 +3184,12 @@
       "C"
      ],
      "missingProducts": [],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "KX": "PATH_SIGNATURE",
+      "C": "IMPORT_PROVEN"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2698,17 +3238,29 @@
      "requiredProducts": [
       "KX",
       "C",
-      "L",
-      "P",
-      "R",
-      "D"
+      "L"
      ],
-     "missingProducts": [
-      "P",
-      "R",
-      "D"
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "P",
+       "reason": "deferred: AI orchestration is launch-gated and clinical AI is OFF by default; Pharmacy has no approved AI feature (re-add when an AI flag is approved)"
+      },
+      {
+       "product": "R",
+       "reason": "deferred: S22 dictation is launch-locked OFF (contracts 1.56.0) and clinical AI is OFF by default"
+      },
+      {
+       "product": "D",
+       "reason": "deferred: S22 dictation and dental.ai are launch-locked OFF; clinical AI is OFF by default"
+      }
      ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {
+      "KX": "PATH_SIGNATURE",
+      "C": "PATH_SIGNATURE",
+      "L": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2751,25 +3303,38 @@
    "dimensions": {
     "build": "PLANNED",
     "adoption": {
-     "label": "PLANNED",
+     "label": "BUILT",
      "adoptedProducts": [],
-     "requiredProducts": [
-      "KX",
-      "C",
-      "L",
-      "P",
-      "R",
-      "D"
+     "requiredProducts": [],
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "KX",
+       "reason": "no RAG engine exists (reference primitive only) and no product feature needs one; founder decision pending on whether RAG is in launch scope"
+      },
+      {
+       "product": "C",
+       "reason": "as E43:KX"
+      },
+      {
+       "product": "L",
+       "reason": "as E43:KX"
+      },
+      {
+       "product": "P",
+       "reason": "as E43:KX"
+      },
+      {
+       "product": "R",
+       "reason": "as E43:KX"
+      },
+      {
+       "product": "D",
+       "reason": "as E43:KX"
+      }
      ],
-     "missingProducts": [
-      "KX",
-      "C",
-      "L",
-      "P",
-      "R",
-      "D"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {}
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2808,9 +3373,12 @@
     "adoption": {
      "label": "BUILT",
      "adoptedProducts": [
+      "C",
+      "N",
       "P",
       "L",
       "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -2820,16 +3388,25 @@
       "L",
       "R",
       "D",
-      "KX",
-      "PP"
+      "KX"
      ],
-     "missingProducts": [
-      "C",
-      "N",
-      "D",
-      "PP"
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "PP",
+       "reason": "Passport has no domain workflow beyond protocol and account states; maker-checker approvals live in the products and the Kiorex ops console"
+      }
      ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "CONTENT_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / CONTENT_SIGNATURE",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2840,6 +3417,8 @@
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
+     "C",
+     "N",
      "P",
      "L",
      "KX"
@@ -2878,6 +3457,7 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
       "R",
@@ -2895,21 +3475,31 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "N"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "IMPORT_PROVEN",
+      "PP": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 275,
+     "testFilesFoundStatic": 294,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX",
@@ -2952,11 +3542,13 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
       "R",
       "D",
-      "KX"
+      "KX",
+      "PP"
      ],
      "requiredProducts": [
       "C",
@@ -2968,11 +3560,19 @@
       "KX",
       "PP"
      ],
-     "missingProducts": [
-      "N",
-      "PP"
-     ],
-     "basis": "PATH_SIGNATURE"
+     "missingProducts": [],
+     "notRequired": [],
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "IMPORT_PROVEN",
+      "PP": "CONTENT_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -2984,9 +3584,11 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
-     "KX"
+     "KX",
+     "PP"
     ],
     "signedInVerified": "UNVERIFIED",
     "activation": "UNVERIFIED",
@@ -3024,8 +3626,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -3035,27 +3640,37 @@
       "L",
       "R",
       "D",
-      "KX",
-      "PP"
+      "KX"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D",
-      "PP"
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "PP",
+       "reason": "Passport stores no documents or media"
+      }
      ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 17,
+     "testFilesFoundStatic": 19,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX"
@@ -3094,8 +3709,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -3109,12 +3727,29 @@
       "PP"
      ],
      "missingProducts": [
-      "N",
-      "R",
-      "D",
       "PP"
      ],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [
+      {
+       "product": "PP",
+       "class": "REAL_GAP",
+       "localCode": "kiorex-account apps/dev-idp/src/audit.ts (own hash-chained audit_events table)",
+       "adopt": "@kiorex/engines auditChain (verify-then-seal) with a Postgres AuditStore",
+       "size": "S",
+       "owner": "close-platform"
+      }
+     ],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "IMPORT_PROVEN",
+      "PP": "WEAK_PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
@@ -3126,6 +3761,7 @@
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX"
@@ -3164,8 +3800,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -3175,27 +3814,37 @@
       "L",
       "R",
       "D",
-      "KX",
-      "PP"
+      "KX"
      ],
-     "missingProducts": [
-      "N",
-      "R",
-      "D",
-      "PP"
+     "missingProducts": [],
+     "notRequired": [
+      {
+       "product": "PP",
+       "reason": "Passport has no business reporting; sign-in metrics belong to observability (E50)"
+      }
      ],
-     "basis": "PATH_SIGNATURE"
+     "realGaps": [],
+     "basisByProduct": {
+      "C": "PATH_SIGNATURE",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "P": "IMPORT_PROVEN",
+      "L": "PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 28,
+     "testFilesFoundStatic": 33,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX"
@@ -3234,8 +3883,11 @@
      "label": "BUILT",
      "adoptedProducts": [
       "C",
+      "N",
       "P",
       "L",
+      "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -3249,23 +3901,41 @@
       "PP"
      ],
      "missingProducts": [
-      "N",
-      "R",
-      "D",
       "PP"
      ],
-     "basis": "PATH_SIGNATURE"
+     "notRequired": [],
+     "realGaps": [
+      {
+       "product": "PP",
+       "class": "REAL_GAP",
+       "localCode": "kiorex-account apps/dev-idp/src/app.ts (/healthz only)",
+       "adopt": "@kiorex/engines requestStats and slo (per-route latency and error budget), as Lab, Pharmacy and Clinic do",
+       "size": "S",
+       "owner": "close-platform"
+      }
+     ],
+     "basisByProduct": {
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
+      "P": "IMPORT_PROVEN",
+      "L": "IMPORT_PROVEN",
+      "R": "IMPORT_PROVEN",
+      "D": "IMPORT_PROVEN",
+      "KX": "PATH_SIGNATURE",
+      "PP": "NONE"
+     }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 38,
+     "testFilesFoundStatic": 40,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
     "deployment": "DEPLOYED",
     "deployedIn": [
      "C",
+     "N",
      "P",
      "L",
      "KX"

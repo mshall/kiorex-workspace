@@ -4,44 +4,69 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "ad3ee064",
+    "sha": "a3c4a9de",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "fe8ef6aa",
+    "sha": "0c6fb45b",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "8d94a2a2",
+    "sha": "a15d6fef",
     "ref": "origin/main",
     "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "8ccbffb3",
+    "sha": "6418f263",
     "ref": "origin/main",
     "localHead": "8ccbffb3"
    },
    "kiorly-radiology": {
-    "sha": "ad3a1b24",
+    "sha": "666554c6",
     "ref": "origin/main",
     "localHead": "a10c6169"
    },
+   "kiorly-dental": {
+    "sha": "f9039a09",
+    "ref": "origin/main",
+    "localHead": "b8ecf2fc"
+   },
    "kiorex-account": {
-    "sha": "39692552",
+    "sha": "c4235cd7",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
+   "kiorex-erx-core": {
+    "sha": "5a36f7db",
+    "ref": "origin/main",
+    "localHead": "5a36f7db"
+   },
+   "kiorex-patient-identity": {
+    "sha": "104865c8",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "b64dbd6d",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "606cc4cb",
+    "ref": "origin/main",
+    "localHead": "a8e0b649"
+   },
    "kiorex-contracts": {
-    "sha": "6b097437",
+    "sha": "edb7e890",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "1018c76d",
-    "ref": "HEAD",
-    "localHead": "1018c76d"
+    "sha": "363fa09d",
+    "ref": "origin/main",
+    "localHead": "363fa09d"
    }
   },
   "labels": [
@@ -61,29 +86,29 @@
  },
  "contracts": {
   "path": "kiorex-contracts",
-  "version": "1.53.0",
+  "version": "1.63.0",
   "git": {
-   "head": "6b097437c5aad85fb3470070bb7812665b309f7a",
-   "short": "6b097437",
+   "head": "edb7e890cb573e2c79b3e4e8b22bd22fa6fa1356",
+   "short": "edb7e890",
    "branch": "origin/main",
    "localHead": "c90fa2c8",
    "source": "remote-tip snapshot (git archive)"
   },
-  "indexCount": 175,
+  "indexCount": 181,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 152
+   "v2-draft": 158
   },
   "byProducer": {
-   "kiorly-clinic": 74,
+   "kiorly-clinic": 75,
    "kiorex": 55,
-   "kiorly-pharmacy": 4,
+   "kiorly-pharmacy": 5,
    "kiorly-lab": 9,
    "kiorex-account": 5,
    "kiorex-control-plane": 1,
    "kiorly-radiology": 15,
-   "kiorly-dental": 11,
+   "kiorly-dental": 15,
    "kiorly-products": 1
   },
   "aliases": {
@@ -94,10 +119,10 @@
    "TelehealthSessionMissed": "telehealth.session.missed"
   }
  },
- "count": 175,
+ "count": 181,
  "byEmissionStatus": {
   "EMITTED_VIA_CONSTANT_OR_MAPPER": 13,
-  "EMITTED_DIRECT_SITE": 157,
+  "EMITTED_DIRECT_SITE": 163,
   "OTHER_REPO_ONLY_UNVERIFIED_ROLE": 1,
   "NO_EMISSION_SITE_FOUND": 4
  },
@@ -110,7 +135,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/APPOINTMENT_CONFIRMED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -121,7 +146,8 @@
     "kiorly-clinic:apps/api/src/messaging/outbox-event-types.ts:3"
    ],
    "otherReposMentioningEmission": [
-    "kiorex-platform"
+    "kiorex-platform",
+    "kiorly-radiology"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
    "disposition": null,
@@ -137,7 +163,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/APPOINTMENT_RESCHEDULED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -152,6 +178,7 @@
    "otherReposMentioningEmission": [
     "kiorex-account",
     "kiorex-platform",
+    "kiorly-dental",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
@@ -169,7 +196,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/CANCELLED_BY_CLINIC.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -195,7 +222,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/CANCELLED_BY_PATIENT.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -219,7 +246,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/CHECKED_IN.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -231,10 +258,14 @@
    ],
    "otherReposMentioningEmission": [
     "kiorex-account",
+    "kiorex-erx-core",
+    "kiorex-patient-identity",
     "kiorex-platform",
+    "kiorly-dental",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
+    "kiorly-staff-app",
     "workspace-engines"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
@@ -249,7 +280,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/CHECK_IN_REVERTED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -271,7 +302,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/COMPLETED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -283,10 +314,14 @@
    ],
    "otherReposMentioningEmission": [
     "kiorex-account",
+    "kiorex-erx-core",
+    "kiorex-patient-identity",
     "kiorex-platform",
+    "kiorly-dental",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
+    "kiorly-staff-app",
     "workspace-engines"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
@@ -301,7 +336,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/NO_SHOW.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -313,10 +348,13 @@
    ],
    "otherReposMentioningEmission": [
     "kiorex-account",
+    "kiorex-erx-core",
     "kiorex-platform",
+    "kiorly-dental",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
+    "kiorly-staff-app",
     "workspace-engines"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
@@ -331,7 +369,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Clinic",
    "schemaRef": "kiorex-contracts/events/SLOTS_CHANGED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -353,7 +391,7 @@
    "contractStatus": "emitted",
    "aggregateType": "MarketplaceListing",
    "schemaRef": "kiorex-contracts/events/PROVIDER_PROFILE_UPDATED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -379,7 +417,7 @@
    "contractStatus": "emitted",
    "aggregateType": "MarketplaceListing",
    "schemaRef": "kiorex-contracts/events/LISTING_STATUS_CHANGED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -401,7 +439,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/COMMISSION_CHARGE_CREATED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -428,7 +466,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/COMMISSION_CHARGE_REVERSED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -453,7 +491,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/COMMISSION_CHARGE_STATUS_CHANGED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -477,7 +515,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/REVIEW_INVITATION_ELIGIBLE.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -499,7 +537,7 @@
    "contractStatus": "emitted",
    "aggregateType": "KiorexReview",
    "schemaRef": "kiorex-contracts/events/REVIEW_REPLY_POSTED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -521,7 +559,7 @@
    "contractStatus": "kiorly-extra",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/MARKETPLACE_BOOKING_CONFIRM_TIMEOUT.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -551,18 +589,18 @@
    "contractStatus": "kiorly-extra",
    "aggregateType": "Encounter",
    "schemaRef": "kiorex-contracts/events/VISIT_SUMMARY_SHARED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:215",
+    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:222",
     "kiorly-clinic:apps/api/src/marketplace/record-share.service.ts:221",
     "kiorly-clinic:apps/api/src/telehealth/telehealth.service.ts:268"
    ],
    "constantOrMapperSites": [
     "kiorly-clinic:apps/api/src/compliance/consent-share-guard.service.ts:18",
     "kiorly-clinic:apps/api/src/marketplace/record-share.service.ts:221",
-    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:215"
+    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:222"
    ],
    "otherReposMentioningEmission": [],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
@@ -577,7 +615,7 @@
    "contractStatus": "kiorly-extra",
    "aggregateType": "Encounter",
    "schemaRef": "kiorex-contracts/events/PRESCRIPTION_SHARED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -602,7 +640,7 @@
    "contractStatus": "kiorly-extra",
    "aggregateType": "Patient",
    "schemaRef": "kiorex-contracts/events/RECORD_SHARE_REVOKED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -627,7 +665,7 @@
    "contractStatus": "emitted",
    "aggregateType": "WaitlistOffer",
    "schemaRef": "kiorex-contracts/events/WAITLIST_OFFER.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -639,7 +677,13 @@
     "kiorly-clinic:apps/api/src/messaging/waitlist-autofill.service.ts:211"
    ],
    "otherReposMentioningEmission": [
-    "kiorex-platform"
+    "kiorex-account",
+    "kiorex-platform",
+    "kiorly-dental",
+    "kiorly-lab",
+    "kiorly-pharmacy",
+    "kiorly-radiology",
+    "workspace-engines"
    ],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
    "disposition": {
@@ -656,7 +700,7 @@
    "contractStatus": "emitted",
    "aggregateType": "Prescription",
    "schemaRef": "kiorex-contracts/events/PrescriptionIssued.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -684,7 +728,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Prescription",
    "schemaRef": "kiorex-contracts/events/PrescriptionCancelled.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -706,11 +750,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Prescription",
    "schemaRef": "kiorex-contracts/events/PrescriptionPharmacyChosen.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -726,7 +770,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Prescription",
    "schemaRef": "kiorex-contracts/events/PrescriptionSuperseded.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -746,7 +790,7 @@
    "contractStatus": "emitted",
    "aggregateType": "LabOrder",
    "schemaRef": "kiorex-contracts/events/LabOrderPlaced.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -772,7 +816,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PharmacyOrder",
    "schemaRef": "kiorex-contracts/events/OrderReady.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-pharmacy",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -792,7 +836,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PharmacyOrder",
    "schemaRef": "kiorex-contracts/events/OrderOutForDelivery.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-pharmacy",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -812,7 +856,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PharmacyOrder",
    "schemaRef": "kiorex-contracts/events/DispenseCompleted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-pharmacy",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -832,7 +876,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PharmacyOrder",
    "schemaRef": "kiorex-contracts/events/OrderRejected.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-pharmacy",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -854,7 +898,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabReport",
    "schemaRef": "kiorex-contracts/events/LabResultReleased.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-lab",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -876,7 +920,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabReport",
    "schemaRef": "kiorex-contracts/events/LabReportRevoked.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-lab",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -898,7 +942,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabOrderDocument",
    "schemaRef": "kiorex-contracts/events/LabOrderIssued.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -924,7 +968,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabOrderDocument",
    "schemaRef": "kiorex-contracts/events/LabOrderCancelled.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -947,7 +991,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabOrderDocument",
    "schemaRef": "kiorex-contracts/events/LabOrderSuperseded.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -969,7 +1013,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabReport",
    "schemaRef": "kiorex-contracts/events/LabStructuredResultsShared.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-lab",
    "emissionStatus": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "sites": [],
@@ -989,7 +1033,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabOrder",
    "schemaRef": "kiorex-contracts/events/LabOrderCreated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-lab",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1009,7 +1053,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabOrder",
    "schemaRef": "kiorex-contracts/events/LabOrderStatusChanged.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-lab",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1032,7 +1076,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CriticalAlert",
    "schemaRef": "kiorex-contracts/events/LabCriticalEscalated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-lab",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1054,7 +1098,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CriticalAlert",
    "schemaRef": "kiorex-contracts/events/LabCriticalAcknowledged.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1076,13 +1120,13 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabResultDelivery",
    "schemaRef": "kiorex-contracts/events/LabResultDeliveryHeld.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/diagnostics/lab-identity.service.ts:97",
     "kiorex-platform:apps/api/src/diagnostics/lab-identity.service.ts:102",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -1098,7 +1142,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabResultDelivery",
    "schemaRef": "kiorex-contracts/events/LabResultDeliveryResolved.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1119,7 +1163,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LabReport",
    "schemaRef": "kiorex-contracts/events/LabReportCorrected.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-lab",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1145,7 +1189,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Invoice",
    "schemaRef": "kiorex-contracts/events/LabInvoiceIssued.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-lab",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1165,7 +1209,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Payment",
    "schemaRef": "kiorex-contracts/events/LabPaymentRecorded.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-lab",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1185,7 +1229,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Subject",
    "schemaRef": "kiorex-contracts/events/subject.deleted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-account",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -1196,6 +1240,7 @@
    "otherReposMentioningEmission": [
     "kiorex-platform",
     "kiorly-clinic",
+    "kiorly-dental",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
@@ -1213,7 +1258,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Session",
    "schemaRef": "kiorex-contracts/events/session.revoked.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-account",
    "emissionStatus": "NO_EMISSION_SITE_FOUND",
    "sites": [],
@@ -1234,7 +1279,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GuardianLink",
    "schemaRef": "kiorex-contracts/events/guardian.link.changed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-account",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1259,11 +1304,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Membership",
    "schemaRef": "kiorex-contracts/events/membership.changed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-account",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorex-account:apps/dev-idp/src/orgs.ts:60",
+    "kiorex-account:apps/dev-idp/src/orgs.ts:62",
     "kiorex-account:apps/dev-idp/src/scim.ts:270",
     "kiorex-account:apps/dev-idp/src/scim.ts:274",
     "kiorex-account:apps/dev-idp/src/scim.ts:281"
@@ -1282,7 +1327,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Account",
    "schemaRef": "kiorex-contracts/events/account.merged.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-account",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1303,12 +1348,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Flag",
    "schemaRef": "kiorex-contracts/events/flag.changed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/control-plane/flags.service.ts:308",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [
     "kiorex-platform:apps/api/prisma/demo/seed-demo.ts:18",
@@ -1334,7 +1379,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/HOME_VISIT_ASSIGNED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1358,7 +1403,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/HOME_VISIT_EN_ROUTE.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1382,7 +1427,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/HOME_VISIT_ABORTED_UNSAFE.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1406,7 +1451,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "SafetyAlert",
    "schemaRef": "kiorex-contracts/events/SAFETY_ALERT_RAISED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1430,16 +1475,19 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CarePlan",
    "schemaRef": "kiorex-contracts/events/CARE_PLAN_CONFIRMED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:101"
+    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:101",
+    "kiorly-clinic:apps/api/src/nurse/visit-plan.service.ts:164",
+    "kiorly-clinic:apps/api/src/nurse/visit-plan.service.ts:225"
    ],
    "constantOrMapperSites": [
     "kiorly-clinic:apps/api/src/messaging/outbox-event-types.ts:115",
     "kiorly-clinic:apps/api/src/messaging/outbox-event-types.ts:115",
-    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:103"
+    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:103",
+    "kiorly-clinic:apps/api/src/nurse/visit-plan.service.ts:164"
    ],
    "otherReposMentioningEmission": [
     "kiorex-platform"
@@ -1456,7 +1504,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Encounter",
    "schemaRef": "kiorex-contracts/events/CARE_PLAN_SUGGESTED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1481,16 +1529,16 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CarePlan",
    "schemaRef": "kiorex-contracts/events/CARE_PLAN_ENDED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:202"
+    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:209"
    ],
    "constantOrMapperSites": [
     "kiorly-clinic:apps/api/src/messaging/outbox-event-types.ts:116",
     "kiorly-clinic:apps/api/src/messaging/outbox-event-types.ts:116",
-    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:202"
+    "kiorly-clinic:apps/api/src/nurse/care-plan.service.ts:209"
    ],
    "otherReposMentioningEmission": [],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
@@ -1505,7 +1553,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Referral",
    "schemaRef": "kiorex-contracts/events/ReferralIssued.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -1517,6 +1565,7 @@
    ],
    "otherReposMentioningEmission": [
     "kiorex-platform",
+    "kiorly-dental",
     "kiorly-lab",
     "kiorly-pharmacy",
     "kiorly-radiology",
@@ -1534,7 +1583,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DoctorOrder",
    "schemaRef": "kiorex-contracts/events/MedicationOrderShared.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "NO_EMISSION_SITE_FOUND",
    "sites": [],
@@ -1555,7 +1604,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Appointment",
    "schemaRef": "kiorex-contracts/events/CommissionAdjusted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1578,12 +1627,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientConsent",
    "schemaRef": "kiorex-contracts/events/PatientConsentUpdated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/patient/consent/consent.service.ts:53",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -1599,13 +1648,13 @@
    "contractStatus": "v2-draft",
    "aggregateType": "BookingIntent",
    "schemaRef": "kiorex-contracts/events/AttributionAssigned.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/attribution/attribution.service.ts:105",
     "kiorex-platform:apps/api/src/growth/attribution/attribution.service.ts:166",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -1621,7 +1670,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientProfile",
    "schemaRef": "kiorex-contracts/events/PatientAcquisitionRecorded.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1641,7 +1690,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "ProviderReferralLink",
    "schemaRef": "kiorex-contracts/events/ReferralLinkCreated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1669,7 +1718,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "ProviderReferralLink",
    "schemaRef": "kiorex-contracts/events/ReferralLinkRevoked.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1696,12 +1745,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthCampaign",
    "schemaRef": "kiorex-contracts/events/CampaignCreated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/campaigns/campaign.service.ts:73",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -1717,12 +1766,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthCampaign",
    "schemaRef": "kiorex-contracts/events/CampaignStatusChanged.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/campaigns/campaign.service.ts:208",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -1738,12 +1787,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthCampaign",
    "schemaRef": "kiorex-contracts/events/CampaignBudgetThresholdReached.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/campaigns/campaign-budget.service.ts:40",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -1759,12 +1808,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthCampaign",
    "schemaRef": "kiorex-contracts/events/CampaignApprovalDecided.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/campaigns/campaign-approval.service.ts:75",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -1780,7 +1829,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "ReferralCode",
    "schemaRef": "kiorex-contracts/events/ReferralCodeIssued.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1800,7 +1849,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "ReferralRelationship",
    "schemaRef": "kiorex-contracts/events/ReferralRelationshipCreated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1820,7 +1869,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "ReferralRelationship",
    "schemaRef": "kiorex-contracts/events/ReferralQualified.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1840,7 +1889,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "ReferralRelationship",
    "schemaRef": "kiorex-contracts/events/ReferralRejected.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1862,7 +1911,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RewardLot",
    "schemaRef": "kiorex-contracts/events/RewardIssued.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1882,7 +1931,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RewardLot",
    "schemaRef": "kiorex-contracts/events/RewardRedeemed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1902,7 +1951,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RewardLot",
    "schemaRef": "kiorex-contracts/events/RewardReversed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1922,7 +1971,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RewardLot",
    "schemaRef": "kiorex-contracts/events/RewardExpired.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1942,7 +1991,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RewardLot",
    "schemaRef": "kiorex-contracts/events/RewardHeld.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -1962,12 +2011,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "AssistantSession",
    "schemaRef": "kiorex-contracts/events/AssistantConversationEscalated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/ai-gateway/assistant/assistant.orchestrator.ts:258",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -1986,7 +2035,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "AssistantUsageDaily",
    "schemaRef": "kiorex-contracts/events/AssistantBudgetBreakerTripped.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2007,12 +2056,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LifecycleJourney",
    "schemaRef": "kiorex-contracts/events/LifecycleDecisionRecorded.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/lifecycle/lifecycle.job.ts:43",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2031,12 +2080,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthIntegrationRun",
    "schemaRef": "kiorex-contracts/events/IntegrationRunFailed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/integrations/integration.service.ts:103",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2052,12 +2101,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "ProductAcquisition",
    "schemaRef": "kiorex-contracts/events/ProductAcquisitionFact.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/products/product-decision.service.ts:80",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2076,7 +2125,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "ProviderVerificationUpdate",
    "schemaRef": "kiorex-contracts/events/ProviderVerificationUpdateRequested.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2098,7 +2147,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "ProviderVerificationUpdate",
    "schemaRef": "kiorex-contracts/events/ProviderVerificationDecided.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "NO_EMISSION_SITE_FOUND",
    "sites": [],
@@ -2119,7 +2168,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "WaitlistOffer",
    "schemaRef": "kiorex-contracts/events/WAITLIST_OFFER_CREATED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2141,7 +2190,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "WaitlistOffer",
    "schemaRef": "kiorex-contracts/events/WAITLIST_OFFER_EXPIRED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2166,7 +2215,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RefundDestinationChoice",
    "schemaRef": "kiorex-contracts/events/RefundDestinationChosen.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2186,7 +2235,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RewardLot",
    "schemaRef": "kiorex-contracts/events/RewardRestored.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2206,7 +2255,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GoodwillGrant",
    "schemaRef": "kiorex-contracts/events/GoodwillGranted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2226,7 +2275,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CreditWallet",
    "schemaRef": "kiorex-contracts/events/ProviderCreditGranted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2248,7 +2297,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CreditWallet",
    "schemaRef": "kiorex-contracts/events/ProviderCreditConsumed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2269,7 +2318,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CreditWallet",
    "schemaRef": "kiorex-contracts/events/ProviderCreditExpired.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2290,7 +2339,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "SponsoredPromotion",
    "schemaRef": "kiorex-contracts/events/PROVIDER_PROMOTION_UPDATED.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2313,12 +2362,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "SponsoredPromotion",
    "schemaRef": "kiorex-contracts/events/PromotionReviewDecided.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/promotions/promotion-review.service.ts:87",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2337,7 +2386,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "SponsoredPromotion",
    "schemaRef": "kiorex-contracts/events/SponsoredDiscountReserved.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2360,7 +2409,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "SponsoredPromotion",
    "schemaRef": "kiorex-contracts/events/SponsoredDiscountDebited.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2384,7 +2433,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "SponsoredPromotion",
    "schemaRef": "kiorex-contracts/events/SponsoredDiscountReleased.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2409,7 +2458,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "SponsoredPromotion",
    "schemaRef": "kiorex-contracts/events/SponsoredDiscountReversed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2432,7 +2481,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CorporateAccount",
    "schemaRef": "kiorex-contracts/events/CorporateAccountCreated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2452,7 +2501,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CorporateAccount",
    "schemaRef": "kiorex-contracts/events/CorporateCodeRedeemed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2472,7 +2521,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "ProviderB2BReferral",
    "schemaRef": "kiorex-contracts/events/CorporateLeadReferred.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2494,12 +2543,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthExperiment",
    "schemaRef": "kiorex-contracts/events/ExperimentStarted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/experiments/experiment.service.ts:99",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2515,12 +2564,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthExperiment",
    "schemaRef": "kiorex-contracts/events/ExperimentStopped.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/experiments/experiment.service.ts:114",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2536,12 +2585,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthExperiment",
    "schemaRef": "kiorex-contracts/events/ExperimentConcluded.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/experiments/experiment.service.ts:125",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2557,12 +2606,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthExperiment",
    "schemaRef": "kiorex-contracts/events/ExperimentSrmDetected.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/experiments/experiment-evaluator.job.ts:48",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2578,12 +2627,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthExperiment",
    "schemaRef": "kiorex-contracts/events/ExperimentShipRequested.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/experiments/experiment.service.ts:156",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2599,12 +2648,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "FraudCase",
    "schemaRef": "kiorex-contracts/events/FraudCaseOpened.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/fraud/case.service.ts:59",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2623,12 +2672,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "FraudCase",
    "schemaRef": "kiorex-contracts/events/FraudCaseResolved.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/fraud/case.service.ts:120",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2647,12 +2696,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthRecommendation",
    "schemaRef": "kiorex-contracts/events/GrowthRecommendationProposed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/recommendations/recommendation.service.ts:65",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2671,13 +2720,13 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthRecommendation",
    "schemaRef": "kiorex-contracts/events/GrowthRecommendationDecided.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/recommendations/recommendation.service.ts:78",
     "kiorex-platform:apps/api/src/growth/recommendations/recommendation.service.ts:125",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2696,12 +2745,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthJourney",
    "schemaRef": "kiorex-contracts/events/GrowthJourneyPublished.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/automation/journey-definition.service.ts:130",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2720,12 +2769,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "GrowthJourney",
    "schemaRef": "kiorex-contracts/events/GrowthJourneyKilled.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/automation/journey-definition.service.ts:148",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2744,12 +2793,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "MarketOnboarding",
    "schemaRef": "kiorex-contracts/events/MarketOnboardingStateChanged.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/markets/market-onboarding.service.ts:29",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2768,12 +2817,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "SeoPage",
    "schemaRef": "kiorex-contracts/events/SeoQualityGateFailed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/seo-automation/seo-automation.service.ts:213",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2789,12 +2838,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "SeoVital",
    "schemaRef": "kiorex-contracts/events/SeoVitalBudgetBreached.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/growth/seo-automation/vitals.service.ts:63",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2810,7 +2859,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LoyaltyAccount",
    "schemaRef": "kiorex-contracts/events/LoyaltyPointsAccrued.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2831,7 +2880,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "LoyaltyAccount",
    "schemaRef": "kiorex-contracts/events/LoyaltyPointsConverted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2851,7 +2900,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PartnershipProgram",
    "schemaRef": "kiorex-contracts/events/PartnershipCodeRedeemed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2871,7 +2920,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReferral",
    "schemaRef": "kiorex-contracts/events/RadiologyReferralIssued.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2896,7 +2945,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReferral",
    "schemaRef": "kiorex-contracts/events/RadiologyReferralCancelled.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2921,7 +2970,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReferral",
    "schemaRef": "kiorex-contracts/events/RadiologyReferralSuperseded.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -2943,11 +2992,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReport",
    "schemaRef": "kiorex-contracts/events/RadiologyReportReleased.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:553"
+    "kiorly-radiology:apps/api/src/clinical.ts:583",
+    "kiorly-radiology:apps/api/src/outbox.ts:21"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2963,11 +3013,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReport",
    "schemaRef": "kiorex-contracts/events/RadiologyCriticalFindingEscalated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:641"
+    "kiorly-radiology:apps/api/src/clinical.ts:671"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -2983,11 +3033,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReferral",
    "schemaRef": "kiorex-contracts/events/RadiologyReferralCreated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:60"
+    "kiorly-radiology:apps/api/src/clinical.ts:63"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3003,11 +3053,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReferral",
    "schemaRef": "kiorex-contracts/events/RadiologyReferralVerified.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:85",
+    "kiorly-radiology:apps/api/src/clinical.ts:88",
     "kiorly-radiology:apps/api/src/inbox.ts:223"
    ],
    "constantOrMapperSites": [],
@@ -3024,11 +3074,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyBooking",
    "schemaRef": "kiorex-contracts/events/RadiologyAppointmentBooked.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:197"
+    "kiorly-radiology:apps/api/src/clinical.ts:202"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3044,11 +3094,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyBooking",
    "schemaRef": "kiorex-contracts/events/RadiologyPatientCheckedIn.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:198"
+    "kiorly-radiology:apps/api/src/clinical.ts:203"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3064,11 +3114,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyExam",
    "schemaRef": "kiorex-contracts/events/RadiologyExaminationStarted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:334"
+    "kiorly-radiology:apps/api/src/clinical.ts:345"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3084,11 +3134,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyExam",
    "schemaRef": "kiorex-contracts/events/RadiologyExaminationCompleted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:349"
+    "kiorly-radiology:apps/api/src/clinical.ts:360"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3104,12 +3154,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyExam",
    "schemaRef": "kiorex-contracts/events/ImagingStudyReceived.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:399",
-    "kiorly-radiology:apps/api/src/pacs-integration.ts:165"
+    "kiorly-radiology:apps/api/src/clinical.ts:410",
+    "kiorly-radiology:apps/api/src/pacs-integration.ts:185"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3125,11 +3175,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyExam",
    "schemaRef": "kiorex-contracts/events/ImagingQualityCheckCompleted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:459"
+    "kiorly-radiology:apps/api/src/clinical.ts:470"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3145,11 +3195,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReport",
    "schemaRef": "kiorex-contracts/events/RadiologyReportSigned.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:524"
+    "kiorly-radiology:apps/api/src/clinical.ts:542"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3165,11 +3215,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReport",
    "schemaRef": "kiorex-contracts/events/RadiologyReportAmended.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:546"
+    "kiorly-radiology:apps/api/src/clinical.ts:576"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3185,7 +3235,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyExam",
    "schemaRef": "kiorex-contracts/events/RadiologyChargeCaptured.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3205,7 +3255,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReport",
    "schemaRef": "kiorex-contracts/events/RadiologyReportShared.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3225,11 +3275,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "RadiologyReport",
    "schemaRef": "kiorex-contracts/events/CriticalFindingAcknowledged.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-radiology",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-radiology:apps/api/src/clinical.ts:620"
+    "kiorly-radiology:apps/api/src/clinical.ts:650"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3245,8 +3295,8 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalExam",
    "schemaRef": "kiorex-contracts/events/DentalExamSigned.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorly-dental:apps/dental-api/src/charts.ts:54"
@@ -3265,11 +3315,13 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalTreatmentPlan",
    "schemaRef": "kiorex-contracts/events/DentalTreatmentPlanAccepted.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-dental:apps/dental-api/src/plans.ts:58"
+    "kiorly-dental:apps/dental-api/src/plans.ts:64",
+    "kiorly-dental:apps/dental-api/src/vertical.ts:79",
+    "kiorly-dental:apps/dental-api/src/wc-clinical.ts:178"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3285,11 +3337,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalTreatmentPlan",
    "schemaRef": "kiorex-contracts/events/DentalTreatmentItemCompleted.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-dental:apps/dental-api/src/plans.ts:72"
+    "kiorly-dental:apps/dental-api/src/plans.ts:78"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3305,8 +3357,8 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalWorkOrder",
    "schemaRef": "kiorex-contracts/events/DentalWorkOrderStateChanged.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorly-dental:apps/dental-api/src/clinicops.ts:41"
@@ -3325,8 +3377,8 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalSterilizationCycle",
    "schemaRef": "kiorex-contracts/events/DentalSterilizationRecallRaised.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorly-dental:apps/dental-api/src/clinicops.ts:59"
@@ -3345,8 +3397,8 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalImagingRequest",
    "schemaRef": "kiorex-contracts/events/DentalImagingRequested.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorly-dental:apps/dental-api/src/clinicops.ts:180"
@@ -3365,14 +3417,15 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalAppointment",
    "schemaRef": "kiorex-contracts/events/DentalAppointmentStateChanged.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorly-dental:apps/dental-api/src/schedule.ts:59",
     "kiorly-dental:apps/dental-api/src/schedule.ts:77",
     "kiorly-dental:apps/dental-api/src/schedule.ts:94",
-    "kiorly-dental:apps/dental-api/src/schedule.ts:95"
+    "kiorly-dental:apps/dental-api/src/schedule.ts:95",
+    "kiorly-dental:apps/dental-api/src/wc-clinical.ts:51"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3388,11 +3441,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalConsent",
    "schemaRef": "kiorex-contracts/events/DentalConsentSigned.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-dental:apps/dental-api/src/records.ts:84"
+    "kiorly-dental:apps/dental-api/src/records.ts:88"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3408,8 +3461,8 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalInvoice",
    "schemaRef": "kiorex-contracts/events/DentalInvoiceIssued.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorly-dental:apps/dental-api/src/money.ts:89"
@@ -3428,8 +3481,8 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalInvoice",
    "schemaRef": "kiorex-contracts/events/DentalPaymentRecorded.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorly-dental:apps/dental-api/src/money.ts:39"
@@ -3448,11 +3501,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "DentalPrescription",
    "schemaRef": "kiorex-contracts/events/DentalPrescriptionIssued.schema.json",
-   "contractVersion": "1.53.0",
-   "productProducerRepo": "kiorly-radiology",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-dental:apps/dental-api/src/records.ts:109"
+    "kiorly-dental:apps/dental-api/src/records.ts:113"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3468,7 +3521,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientRegistration",
    "schemaRef": "kiorex-contracts/events/PatientRegistrationStarted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3488,7 +3541,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientRegistration",
    "schemaRef": "kiorex-contracts/events/PatientRegistrationCompleted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3508,7 +3561,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientRegistration",
    "schemaRef": "kiorex-contracts/events/PatientRegistrationFailed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3528,7 +3581,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "schemaRef": "kiorex-contracts/events/PatientIdentityCreated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3548,7 +3601,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "schemaRef": "kiorex-contracts/events/PatientIdentityVerified.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3568,7 +3621,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "schemaRef": "kiorex-contracts/events/PatientIdentityMatched.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3588,7 +3641,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "schemaRef": "kiorex-contracts/events/PatientIdentityConflictDetected.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3608,7 +3661,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "schemaRef": "kiorex-contracts/events/PatientProfileUpdated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3628,7 +3681,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "schemaRef": "kiorex-contracts/events/PatientRecordLinked.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3648,7 +3701,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "schemaRef": "kiorex-contracts/events/PatientIdentityMerged.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3670,7 +3723,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientConsent",
    "schemaRef": "kiorex-contracts/events/PatientConsentGranted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3692,7 +3745,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientConsent",
    "schemaRef": "kiorex-contracts/events/PatientConsentRevoked.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -3714,7 +3767,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientIdentity",
    "schemaRef": "kiorex-contracts/events/PatientRelationshipCreated.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3736,7 +3789,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PatientMigration",
    "schemaRef": "kiorex-contracts/events/PatientMigrationCompleted.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "sites": [],
@@ -3756,7 +3809,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "HealthPassport",
    "schemaRef": "kiorex-contracts/events/HealthPassportRedeemed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3779,7 +3832,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CommunicationRequest",
    "schemaRef": "kiorex-contracts/events/CommunicationRequested.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "emissionStatus": "NO_EMISSION_SITE_FOUND",
    "sites": [],
    "constantOrMapperSites": [],
@@ -3796,11 +3849,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Communication",
    "schemaRef": "kiorex-contracts/events/CommunicationDelivered.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3816,11 +3869,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Communication",
    "schemaRef": "kiorex-contracts/events/CommunicationRead.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3836,11 +3889,11 @@
    "contractStatus": "v2-draft",
    "aggregateType": "Communication",
    "schemaRef": "kiorex-contracts/events/CommunicationFailed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3856,12 +3909,12 @@
    "contractStatus": "v2-draft",
    "aggregateType": "CommunicationPreference",
    "schemaRef": "kiorex-contracts/events/CommunicationOptOutRecorded.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:413",
-    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:255"
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:416",
+    "kiorex-platform:apps/api/src/webhooks/webhooks.service.ts:260"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -3879,7 +3932,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
    "schemaRef": "kiorex-contracts/events/telehealth.session.created.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3910,7 +3963,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
    "schemaRef": "kiorex-contracts/events/telehealth.session.started.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3941,7 +3994,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
    "schemaRef": "kiorex-contracts/events/telehealth.session.ended.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -3972,7 +4025,7 @@
    "contractStatus": "v2-draft",
    "aggregateType": "TelehealthSession",
    "schemaRef": "kiorex-contracts/events/telehealth.session.missed.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorly-clinic",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
@@ -4001,17 +4054,17 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PaymentIntent",
    "schemaRef": "kiorex-contracts/events/PaymentIntentStatusChanged.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/pay/pay.service.ts:605"
    ],
    "constantOrMapperSites": [
-    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:74",
-    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:74",
-    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:74",
-    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:84"
+    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:75",
+    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:75",
+    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:75",
+    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:85"
    ],
    "otherReposMentioningEmission": [
     "kiorly-clinic",
@@ -4031,17 +4084,17 @@
    "contractStatus": "v2-draft",
    "aggregateType": "PaymentRefund",
    "schemaRef": "kiorex-contracts/events/PaymentRefundStatusChanged.schema.json",
-   "contractVersion": "1.53.0",
+   "contractVersion": "1.63.0",
    "productProducerRepo": "kiorex-platform",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
     "kiorex-platform:apps/api/src/pay/pay.service.ts:597"
    ],
    "constantOrMapperSites": [
-    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:74",
-    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:74",
-    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:74",
-    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:84"
+    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:75",
+    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:75",
+    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:75",
+    "kiorex-platform:apps/api/src/pay/orchestration/pay-orchestrator.service.ts:85"
    ],
    "otherReposMentioningEmission": [
     "kiorly-clinic",
@@ -4049,6 +4102,145 @@
     "kiorly-pharmacy",
     "kiorly-radiology"
    ],
+   "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
+   "disposition": null,
+   "evidenceLevel": "BUILT"
+  },
+  {
+   "eventType": "VerticalBookingHeld",
+   "aliases": [],
+   "ownerEngine": "E13",
+   "registryProducer": "kiorly-dental",
+   "contractStatus": "v2-draft",
+   "aggregateType": "VerticalBookingHold",
+   "schemaRef": "kiorex-contracts/events/VerticalBookingHeld.schema.json",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
+   "emissionStatus": "EMITTED_DIRECT_SITE",
+   "sites": [
+    "kiorly-dental:apps/dental-api/src/wc-practice.ts:49"
+   ],
+   "constantOrMapperSites": [],
+   "otherReposMentioningEmission": [
+    "kiorly-radiology"
+   ],
+   "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
+   "disposition": null,
+   "evidenceLevel": "BUILT"
+  },
+  {
+   "eventType": "VerticalBookingHoldResolved",
+   "aliases": [],
+   "ownerEngine": "E13",
+   "registryProducer": "kiorly-dental",
+   "contractStatus": "v2-draft",
+   "aggregateType": "VerticalBookingHold",
+   "schemaRef": "kiorex-contracts/events/VerticalBookingHoldResolved.schema.json",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
+   "emissionStatus": "EMITTED_DIRECT_SITE",
+   "sites": [
+    "kiorly-dental:apps/dental-api/src/wc-practice.ts:59",
+    "kiorly-dental:apps/dental-api/src/wc-practice.ts:62",
+    "kiorly-dental:apps/dental-api/src/wc-practice.ts:63"
+   ],
+   "constantOrMapperSites": [],
+   "otherReposMentioningEmission": [
+    "kiorly-radiology"
+   ],
+   "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
+   "disposition": null,
+   "evidenceLevel": "BUILT"
+  },
+  {
+   "eventType": "FormSubmitted",
+   "aliases": [],
+   "ownerEngine": "E19",
+   "registryProducer": "kiorly-dental",
+   "contractStatus": "v2-draft",
+   "aggregateType": "FormSubmission",
+   "schemaRef": "kiorex-contracts/events/FormSubmitted.schema.json",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
+   "emissionStatus": "EMITTED_DIRECT_SITE",
+   "sites": [
+    "kiorly-dental:apps/dental-api/src/wc-practice.ts:101"
+   ],
+   "constantOrMapperSites": [],
+   "otherReposMentioningEmission": [
+    "kiorly-pharmacy",
+    "kiorly-radiology"
+   ],
+   "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
+   "disposition": null,
+   "evidenceLevel": "BUILT"
+  },
+  {
+   "eventType": "InsuranceClaimStateChanged",
+   "aliases": [],
+   "ownerEngine": "E34",
+   "registryProducer": "kiorly-dental",
+   "contractStatus": "v2-draft",
+   "aggregateType": "InsuranceClaim",
+   "schemaRef": "kiorex-contracts/events/InsuranceClaimStateChanged.schema.json",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-dental",
+   "emissionStatus": "EMITTED_DIRECT_SITE",
+   "sites": [
+    "kiorly-dental:apps/dental-api/src/wc-practice.ts:132",
+    "kiorly-dental:apps/dental-api/src/wc-practice.ts:136"
+   ],
+   "constantOrMapperSites": [],
+   "otherReposMentioningEmission": [
+    "kiorly-pharmacy",
+    "kiorly-radiology"
+   ],
+   "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
+   "disposition": null,
+   "evidenceLevel": "BUILT"
+  },
+  {
+   "eventType": "SerialDispensed",
+   "aliases": [],
+   "ownerEngine": "E26",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "SerialisedPack",
+   "schemaRef": "kiorex-contracts/events/SerialDispensed.schema.json",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-pharmacy",
+   "emissionStatus": "EMITTED_DIRECT_SITE",
+   "sites": [
+    "kiorly-pharmacy:apps/api/src/modules/serials/serials.service.ts:99"
+   ],
+   "constantOrMapperSites": [],
+   "otherReposMentioningEmission": [],
+   "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
+   "disposition": null,
+   "evidenceLevel": "BUILT"
+  },
+  {
+   "eventType": "AssessmentScored",
+   "aliases": [],
+   "ownerEngine": "E12",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Assessment",
+   "schemaRef": "kiorex-contracts/events/AssessmentScored.schema.json",
+   "contractVersion": "1.63.0",
+   "productProducerRepo": "kiorly-clinic",
+   "emissionStatus": "EMITTED_DIRECT_SITE",
+   "sites": [
+    "kiorly-clinic:apps/api/src/clinical/physio-wc.service.ts:191",
+    "kiorly-clinic:apps/api/src/nurse/assessments.service.ts:94",
+    "kiorly-clinic:apps/api/src/nurse/vertical-v1.service.ts:466"
+   ],
+   "constantOrMapperSites": [
+    "kiorly-clinic:apps/api/src/clinical/physio-wc.service.ts:191",
+    "kiorly-clinic:apps/api/src/nurse/assessments.service.ts:94",
+    "kiorly-clinic:apps/api/src/nurse/vertical-v1.service.ts:466"
+   ],
+   "otherReposMentioningEmission": [],
    "transactionBoundary": "transactional outbox in the producing product (tx argument passed at the enqueue site where present)",
    "disposition": null,
    "evidenceLevel": "BUILT"
@@ -4271,9 +4463,9 @@
    "type": "comms.status_callback",
    "repo": "kiorex-platform",
    "sites": [
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:246",
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:391",
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:413"
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:249",
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:394",
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:416"
    ],
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "rationale": "ADR-101 hub: the platform outbox delivers the registered CommunicationDelivered/Read/Failed envelopes to the requesting product over signed REST (signWebhook); the job name is not an event."

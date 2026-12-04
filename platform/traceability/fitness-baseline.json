@@ -1,61 +1,475 @@
 {
-  "_comment": "RATCHET of the documented present state (not a waiver). Entries may only be removed, never added without an approved ADR; each links to a gap in gap-list.json. | 3 Dec 2026 close-e2e: three contract events gained emission sites (removed); kiorex-platform GET /public/seo-settings/:surface is a public, payload-free read whose response Kiorex signs (X-Kx-Seo-Signature): no inbound signature to verify. | 4 Dec 2026 (close-e2e): kiorly-clinic POST /webhooks/payments/:provider verifies on its call path through the selected gateway's verifyWebhookSignature (per-provider HMAC; 401 otherwise; KiorlyPaymentService.handleWebhook) which the AST proof cannot follow through the gateway registry; kiorly_pay callbacks use their own signWebhook-verified route.",
-  "requiredConsumerWithoutHandler": [],
-  "registeredWithoutEmissionSite": [
-    "CommunicationRequested",
-    "MedicationOrderShared",
-    "ProviderVerificationDecided",
-    "session.revoked"
+ "_comment": "RATCHET of the documented present state (not a waiver). Entries may only be removed, never added without an approved ADR; each links to a gap in gap-list.json. | 3 Dec 2026 close-e2e: three contract events gained emission sites (removed); kiorex-platform GET /public/seo-settings/:surface is a public, payload-free read whose response Kiorex signs (X-Kx-Seo-Signature): no inbound signature to verify. | 4 Dec 2026 (close-e2e): kiorly-clinic POST /webhooks/payments/:provider verifies on its call path through the selected gateway's verifyWebhookSignature (per-provider HMAC; 401 otherwise; KiorlyPaymentService.handleWebhook) which the AST proof cannot follow through the gateway registry; kiorly_pay callbacks use their own signWebhook-verified route.",
+ "requiredConsumerWithoutHandler": [],
+ "registeredWithoutEmissionSite": [
+  "CommunicationRequested",
+  "MedicationOrderShared",
+  "ProviderVerificationDecided",
+  "session.revoked"
+ ],
+ "gapRefs": {
+  "requiredConsumerWithoutHandler": "G-P0-03",
+  "registeredWithoutEmissionSite": "G-P1-02 (PatientConsentRevoked also G-P0-02)",
+  "unregisteredEmitted": "G-P1-03 (initialised 2 Dec 2026 at the present state; may only shrink)",
+  "contractPins": "G-P1-01 (initialised 2 Dec 2026; a pin may move forward, never back)",
+  "CommunicationRequested": "ADR-101: emitted by the Kiorly products once their briefs B to E land (comms_via_hub OFF until then)",
+  "CommunicationOptOutRecorded": "ADR-101 brief A step 4: fan-out from STOP, unsubscribe and bounce not built yet (kiorex-platform)",
+  "kiorex-platform:comms.status_callback": "ADR-101: outbox job name that carries the registered Communication* envelopes; not an event",
+  "inboundWithoutSignature": "G-P2-02 (route side, 3 Dec 2026): empty at creation; a public cross-product route without a signature needs an ADR",
+  "adoption": "R12 (4 Dec 2026): engine x product adoption may only grow; missing cells are REAL_GAP or NOT_REQUIRED in curated/adoption-classification.mjs",
+  "localDuplicates": "R12 (4 Dec 2026): candidate local re-implementations of shared engine functions at that date; may only shrink"
+ },
+ "unregisteredEmitted": [
+  "kiorex-platform:comms.status_callback",
+  "kiorex-platform:kiorly.commission_collection",
+  "kiorex-platform:kiorly.commission_rate",
+  "kiorex-platform:kiorly.deposit_paid",
+  "kiorex-platform:kiorly.payout_recorded",
+  "kiorex-platform:kiorly.record_share_consent",
+  "kiorex-platform:kiorly.reviews_sync",
+  "kiorex-platform:nurse_lab.status_push",
+  "kiorex-platform:pay.corporate_move",
+  "kiorex-platform:pay.deposit_captured",
+  "kiorex-platform:pay.order_captured",
+  "kiorex-platform:pay.refund_credit_expired",
+  "kiorex-platform:pay.refund_requested",
+  "kiorex-platform:pay.refund_settled",
+  "kiorex-platform:pay.review_resolved",
+  "kiorly-clinic:auth.password_reset",
+  "kiorly-clinic:auth.security_alert",
+  "kiorly-clinic:billing.monthly_statement_ready",
+  "kiorly-clinic:billing.price_change_applied",
+  "kiorly-clinic:billing.price_change_notice",
+  "kiorly-clinic:billing.subscription_notice",
+  "kiorly-clinic:billing.trial_notification",
+  "kiorly-clinic:rep.owner_welcome",
+  "kiorly-clinic:staff.invitation",
+  "kiorly-lab:LabFacilityRecordUpdated",
+  "kiorex-platform:kiorly_pay.product_event",
+  "kiorex-platform:kiorly_pay.subject_event",
+  "kiorex-platform:pay.capture_on_confirm"
+ ],
+ "contractPins": {
+  "kiorly-clinic": "1.29.0",
+  "kiorex-platform": "1.26.0",
+  "kiorly-pharmacy": "1.25.0",
+  "kiorly-lab": "1.27.0",
+  "kiorly-radiology": "1.26.0",
+  "kiorly-dental": "1.63.0"
+ },
+ "inboundWithoutSignature": [
+  "kiorex-platform GET /public/seo-settings/:surface",
+  "kiorly-clinic POST /webhooks/payments/:provider"
+ ],
+ "adoption": {
+  "E01": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "PP",
+   "R"
   ],
-  "gapRefs": {
-    "requiredConsumerWithoutHandler": "G-P0-03",
-    "registeredWithoutEmissionSite": "G-P1-02 (PatientConsentRevoked also G-P0-02)",
-    "unregisteredEmitted": "G-P1-03 (initialised 2 Dec 2026 at the present state; may only shrink)",
-    "contractPins": "G-P1-01 (initialised 2 Dec 2026; a pin may move forward, never back)",
-    "CommunicationRequested": "ADR-101: emitted by the Kiorly products once their briefs B to E land (comms_via_hub OFF until then)",
-    "CommunicationOptOutRecorded": "ADR-101 brief A step 4: fan-out from STOP, unsubscribe and bounce not built yet (kiorex-platform)",
-    "kiorex-platform:comms.status_callback": "ADR-101: outbox job name that carries the registered Communication* envelopes; not an event",
-    "inboundWithoutSignature": "G-P2-02 (route side, 3 Dec 2026): empty at creation; a public cross-product route without a signature needs an ADR"
-  },
-  "unregisteredEmitted": [
-    "kiorex-platform:comms.status_callback",
-    "kiorex-platform:kiorly.commission_collection",
-    "kiorex-platform:kiorly.commission_rate",
-    "kiorex-platform:kiorly.deposit_paid",
-    "kiorex-platform:kiorly.payout_recorded",
-    "kiorex-platform:kiorly.record_share_consent",
-    "kiorex-platform:kiorly.reviews_sync",
-    "kiorex-platform:nurse_lab.status_push",
-    "kiorex-platform:pay.corporate_move",
-    "kiorex-platform:pay.deposit_captured",
-    "kiorex-platform:pay.order_captured",
-    "kiorex-platform:pay.refund_credit_expired",
-    "kiorex-platform:pay.refund_requested",
-    "kiorex-platform:pay.refund_settled",
-    "kiorex-platform:pay.review_resolved",
-    "kiorly-clinic:auth.password_reset",
-    "kiorly-clinic:auth.security_alert",
-    "kiorly-clinic:billing.monthly_statement_ready",
-    "kiorly-clinic:billing.price_change_applied",
-    "kiorly-clinic:billing.price_change_notice",
-    "kiorly-clinic:billing.subscription_notice",
-    "kiorly-clinic:billing.trial_notification",
-    "kiorly-clinic:rep.owner_welcome",
-    "kiorly-clinic:staff.invitation",
-    "kiorly-lab:LabFacilityRecordUpdated",
-    "kiorex-platform:kiorly_pay.product_event",
-    "kiorex-platform:kiorly_pay.subject_event",
-    "kiorex-platform:pay.capture_on_confirm"
+  "E02": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "PP",
+   "R"
   ],
-  "contractPins": {
-    "kiorly-clinic": "1.29.0",
-    "kiorex-platform": "1.26.0",
-    "kiorly-pharmacy": "1.25.0",
-    "kiorly-lab": "1.27.0",
-    "kiorly-radiology": "1.26.0"
-  },
-  "inboundWithoutSignature": [
-    "kiorex-platform GET /public/seo-settings/:surface",
-    "kiorly-clinic POST /webhooks/payments/:provider"
+  "E03": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "PP",
+   "R"
+  ],
+  "E04": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "PP",
+   "R"
+  ],
+  "E05": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "P",
+   "R"
+  ],
+  "E06": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E07": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "PP",
+   "R"
+  ],
+  "E08": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "PP",
+   "R"
+  ],
+  "E09": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E10": [
+   "C",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E11": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E12": [
+   "C",
+   "D",
+   "KX",
+   "N",
+   "R"
+  ],
+  "E13": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "R"
+  ],
+  "E14": [
+   "C",
+   "D",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E15": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E16": [
+   "C",
+   "D",
+   "KX",
+   "P"
+  ],
+  "E17": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "R"
+  ],
+  "E18": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "R"
+  ],
+  "E19": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E20": [
+   "C",
+   "KX",
+   "L",
+   "N",
+   "P"
+  ],
+  "E21": [
+   "C",
+   "D",
+   "KX",
+   "N"
+  ],
+  "E22": [
+   "C",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E23": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E24": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "PP",
+   "R"
+  ],
+  "E25": [
+   "C",
+   "KX",
+   "L",
+   "N",
+   "P"
+  ],
+  "E26": [
+   "C",
+   "D",
+   "L",
+   "P",
+   "R"
+  ],
+  "E27": [
+   "L",
+   "P",
+   "R"
+  ],
+  "E28": [
+   "KX",
+   "L",
+   "N",
+   "P"
+  ],
+  "E29": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E30": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E31": [
+   "C",
+   "D",
+   "KX",
+   "N",
+   "P",
+   "R"
+  ],
+  "E32": [
+   "C",
+   "KX",
+   "L",
+   "N"
+  ],
+  "E33": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P"
+  ],
+  "E34": [
+   "C",
+   "D",
+   "KX",
+   "N",
+   "P",
+   "R"
+  ],
+  "E35": [
+   "C",
+   "KX",
+   "L",
+   "N",
+   "P"
+  ],
+  "E36": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "P",
+   "R"
+  ],
+  "E37": [
+   "KX"
+  ],
+  "E38": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "PP",
+   "R"
+  ],
+  "E39": [
+   "C",
+   "KX",
+   "L",
+   "N",
+   "P"
+  ],
+  "E40": [
+   "C",
+   "KX",
+   "L",
+   "P"
+  ],
+  "E41": [
+   "C",
+   "KX"
+  ],
+  "E42": [
+   "C",
+   "KX",
+   "L"
+  ],
+  "E43": [],
+  "E44": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E45": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "PP",
+   "R"
+  ],
+  "E46": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "PP",
+   "R"
+  ],
+  "E47": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E48": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E49": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
+  ],
+  "E50": [
+   "C",
+   "D",
+   "KX",
+   "L",
+   "N",
+   "P",
+   "R"
   ]
+ },
+ "localDuplicates": [
+  "C:arabic-text.shapeArabic:apps/api/src/billing-platform/bilingual-pdf.ts",
+  "C:followup-reminders.outcomeStats:apps/api/src/billing/no-show-guarantee.ts",
+  "C:pdf-document.parseTrueType:apps/api/src/billing-platform/bilingual-pdf.ts",
+  "C:xlsx-writer.minorToDecimal:apps/api/src/billing-platform/payment-gateways/kiorly-pay.gateway.ts",
+  "KX:arabic-text.shapeArabic:apps/api/src/commissions/bilingual-pdf.ts",
+  "KX:audit-chain.stableJson:apps/api/src/seo-settings/seo-settings.schema.ts",
+  "KX:pdf-document.parseTrueType:apps/api/src/commissions/bilingual-pdf.ts",
+  "KX:secret-store.looksLikeSecretValue:apps/api/src/channel-config/secret-ref.ts",
+  "KX:secret-store.parseSecretRef:apps/api/src/channel-config/secret-ref.ts",
+  "L:qr-code.formatBits:apps/api/src/modules/specimens/qr.ts",
+  "PP:provider-webhook.verifySignature:apps/kiorly-site/src/seo-settings.ts",
+  "R:claims.transition:apps/api/src/queue.ts",
+  "R:pdf-document.documentHash:packages/radiology-domain/src/referral.ts"
+ ]
 }

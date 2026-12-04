@@ -4,44 +4,69 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "ad3ee064",
+    "sha": "a3c4a9de",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "fe8ef6aa",
+    "sha": "0c6fb45b",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "8d94a2a2",
+    "sha": "a15d6fef",
     "ref": "origin/main",
     "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "8ccbffb3",
+    "sha": "6418f263",
     "ref": "origin/main",
     "localHead": "8ccbffb3"
    },
    "kiorly-radiology": {
-    "sha": "ad3a1b24",
+    "sha": "666554c6",
     "ref": "origin/main",
     "localHead": "a10c6169"
    },
+   "kiorly-dental": {
+    "sha": "f9039a09",
+    "ref": "origin/main",
+    "localHead": "b8ecf2fc"
+   },
    "kiorex-account": {
-    "sha": "39692552",
+    "sha": "c4235cd7",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
+   "kiorex-erx-core": {
+    "sha": "5a36f7db",
+    "ref": "origin/main",
+    "localHead": "5a36f7db"
+   },
+   "kiorex-patient-identity": {
+    "sha": "104865c8",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "b64dbd6d",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "606cc4cb",
+    "ref": "origin/main",
+    "localHead": "a8e0b649"
+   },
    "kiorex-contracts": {
-    "sha": "6b097437",
+    "sha": "edb7e890",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "1018c76d",
-    "ref": "HEAD",
-    "localHead": "1018c76d"
+    "sha": "363fa09d",
+    "ref": "origin/main",
+    "localHead": "363fa09d"
    }
   },
   "labels": [
@@ -296,7 +321,7 @@
    ],
    "effort": "M",
    "evidence": "engine-product-map confidence field",
-   "progress": "Route side CLOSED 3 Dec 2026: the cross-product inbound surface is an explicit manifest (curated/inbound-manifest.mjs) and scan-inbound.mjs proves signature verification per route from the TypeScript AST (call chain from guard, handler, services or injected verifier to an HMAC or JWS check); inbound-route-registry.json records 141 cross-product routes at the 3 Dec tips, all VERIFIED except 3 GET subscription handshakes; check.mjs R11 fails on any new unverified route. Still open: the engine x product adoption cells remain path-signature (engine-product-map confidence field) until each BUILT cell names an explicit adapter file."
+   "progress": "Route side CLOSED 3 Dec 2026: the cross-product inbound surface is an explicit manifest (curated/inbound-manifest.mjs) and scan-inbound.mjs proves signature verification per route from the TypeScript AST (call chain from guard, handler, services or injected verifier to an HMAC or JWS check); inbound-route-registry.json records 141 cross-product routes at the 3 Dec tips, all VERIFIED except 3 GET subscription handshakes; check.mjs R11 fails on any new unverified route. Adoption side 4 Dec 2026: cells now carry a basis, IMPORT_PROVEN first (runtime import of a shared engine module, a KVF module or a shared package, with the vendored version), then WORKSPACE_MANIFEST, PATH_SIGNATURE and CONTENT_SIGNATURE; Nurse inherits Clinic (ADR-031); Dental is read from its own repo (ADR-107). 143 missing marks became 13 REAL_GAPs (109 detector errors fixed, 21 NOT_REQUIRED with reasons, curated/adoption-classification.mjs); R12 ratchets adoption and new local duplicates of shared engine functions (_docs/phase0/ENGINE_ADOPTION_GAPS_2026-12-04.md). Remaining heuristic: 138 BUILT cells still rest on PATH_SIGNATURE or CONTENT_SIGNATURE, not on an import."
   },
   {
    "id": "G-P2-03",

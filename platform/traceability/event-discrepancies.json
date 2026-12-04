@@ -4,44 +4,69 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "ad3ee064",
+    "sha": "a3c4a9de",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "fe8ef6aa",
+    "sha": "0c6fb45b",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "8d94a2a2",
+    "sha": "a15d6fef",
     "ref": "origin/main",
     "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "8ccbffb3",
+    "sha": "6418f263",
     "ref": "origin/main",
     "localHead": "8ccbffb3"
    },
    "kiorly-radiology": {
-    "sha": "ad3a1b24",
+    "sha": "666554c6",
     "ref": "origin/main",
     "localHead": "a10c6169"
    },
+   "kiorly-dental": {
+    "sha": "f9039a09",
+    "ref": "origin/main",
+    "localHead": "b8ecf2fc"
+   },
    "kiorex-account": {
-    "sha": "39692552",
+    "sha": "c4235cd7",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
+   "kiorex-erx-core": {
+    "sha": "5a36f7db",
+    "ref": "origin/main",
+    "localHead": "5a36f7db"
+   },
+   "kiorex-patient-identity": {
+    "sha": "104865c8",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "b64dbd6d",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "606cc4cb",
+    "ref": "origin/main",
+    "localHead": "a8e0b649"
+   },
    "kiorex-contracts": {
-    "sha": "6b097437",
+    "sha": "edb7e890",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "1018c76d",
-    "ref": "HEAD",
-    "localHead": "1018c76d"
+    "sha": "363fa09d",
+    "ref": "origin/main",
+    "localHead": "363fa09d"
    }
   },
   "labels": [
@@ -60,22 +85,22 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "contracts": {
-  "version": "1.53.0",
-  "count": 175,
+  "version": "1.63.0",
+  "count": 181,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 152
+   "v2-draft": 158
   },
   "byProducer": {
-   "kiorly-clinic": 74,
+   "kiorly-clinic": 75,
    "kiorex": 55,
-   "kiorly-pharmacy": 4,
+   "kiorly-pharmacy": 5,
    "kiorly-lab": 9,
    "kiorex-account": 5,
    "kiorex-control-plane": 1,
    "kiorly-radiology": 15,
-   "kiorly-dental": 11,
+   "kiorly-dental": 15,
    "kiorly-products": 1
   }
  },
@@ -85,6 +110,7 @@
   "case-insensitive-name-collision": 4,
   "alias-in-use": 1,
   "emitted-but-unregistered": 28,
+  "failure-run-unresolved": 4,
   "observed-edge-not-in-reference-design": 3
  },
  "discrepancies": [
@@ -1198,9 +1224,9 @@
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:246",
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:391",
-    "kiorex-platform:apps/api/src/comms/comms.service.ts:413"
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:249",
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:394",
+    "kiorex-platform:apps/api/src/comms/comms.service.ts:416"
    ]
   },
   {
@@ -1355,6 +1381,38 @@
    "sites": [
     "kiorly-lab:apps/api/src/modules/compliance/facility.service.ts:35"
    ]
+  },
+  {
+   "kind": "failure-run-unresolved",
+   "flow": "F3-erx",
+   "failurePath": "F3-controlled",
+   "repo": "kiorly-radiology",
+   "file": "apps/dental-api/test/practice.e2e.test.ts",
+   "title": "E16: controlled medicines are never drafted, issued or handed to eRx"
+  },
+  {
+   "kind": "failure-run-unresolved",
+   "flow": "F3-erx",
+   "failurePath": "F3-controlled",
+   "repo": "kiorly-radiology",
+   "file": "packages/dental-domain/test/controlled-rx.test.ts",
+   "title": "issue re-checks: a draft that became controlled under a newer list cannot be issued"
+  },
+  {
+   "kind": "failure-run-unresolved",
+   "flow": "F6-payment",
+   "failurePath": "F6-ledger-invariant",
+   "repo": "kiorly-radiology",
+   "file": "apps/dental-api/test/ledger-gate-d.e2e.test.ts",
+   "title": "D5: ledger rows cannot be updated, deleted or truncated"
+  },
+  {
+   "kind": "failure-run-unresolved",
+   "flow": "F6-payment",
+   "failurePath": "F6-ledger-invariant",
+   "repo": "kiorly-radiology",
+   "file": "apps/dental-api/test/ledger-gate-d.e2e.test.ts",
+   "title": "D6: three seeded runs of ~30 mixed operations"
   },
   {
    "kind": "observed-edge-not-in-reference-design",

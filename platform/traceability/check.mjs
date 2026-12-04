@@ -13,11 +13,15 @@
 //   R9 contract pin drift regresses: a product's @kiorex/contracts pin is older than its ratchet entry, a product is missing from the ratchet, or a pin is newer than the index
 //   R11 a cross-product inbound route (inbound-route-registry.json) has no signature verification on its call path and is not in the
 //       ratchet (fitness-baseline.json inboundWithoutSignature), a ratchet entry is stale, or a manifest product is missing from the registry
+//   R12 engine adoption: a required engine x product cell is missing without a REAL_GAP classification (curated/adoption-classification.mjs),
+//       a cell recorded as adopted in fitness-baseline.json `adoption` is no longer adopted (regression) or a new adoption is not yet
+//       recorded (ratchet up), or a NEW local re-implementation of a shared @kiorex/engines function appears (`localDuplicates`)
 //   R10 runtime e2e results are inconsistent: the matrix's xpRun is not the committed xp-run-results.json run, a flow label disagrees with its tests, or a scenario claims
 //       LOCAL_E2E_TESTED with failed or skipped tests (a skipped or failed test is never a pass)
 // The baseline (fitness-baseline.json) is a RATCHET of the present, documented state with gap ids. It may only shrink: an entry that
 // is no longer a violation must be removed (the check fails on a stale baseline entry), and a new violation fails. It is not a waiver.
 import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tarjan } from "./lib/graph.mjs";
@@ -55,16 +59,28 @@ export function runChecks({ live = true, data = null } = {}) {
 
   // R2 events vs contracts index on disk
   const idxPath = [join(WS, "kiorex-contracts/events/index.json")].find(existsSync);
+  // Remote-tip mode (G-P2-03): when the shared contracts checkout lags its upstream, read the index and schema list from @{u} with git
+  // (read-only, the working tree is never touched), so a stale checkout cannot fail or pass R2/R7/R9.
+  const cdir = join(WS, "kiorex-contracts");
+  let idxJson = null, schemaFiles = null, idxSource = "working tree";
+  if (idxPath) {
+    try {
+      const git = (...a) => execFileSync("git", ["-C", cdir, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 });
+      if (Number(git("rev-list", "--count", "HEAD..@{u}").trim()) > 0) { idxJson = JSON.parse(git("show", "@{u}:events/index.json")); schemaFiles = new Set(git("ls-tree", "--name-only", "@{u}", "events/").split("\n").filter((f) => f.endsWith(".schema.json")).map((f) => f.replace(/^events\//, "").replace(".schema.json", ""))); idxSource = "upstream @{u} (local checkout lags)"; }
+    } catch { /* not a git checkout or no upstream: use the working tree */ }
+    idxJson ??= j(idxPath);
+    schemaFiles ??= new Set(readdirSync(join(WS, "kiorex-contracts/events")).filter((f) => f.endsWith(".schema.json")).map((f) => f.replace(".schema.json", "")));
+    notes.push(`contracts index read from the ${idxSource}`);
+  }
   const names = (r) => new Set(r.events.map((e) => e.eventType));
   const regNames = names(producers);
   for (const [label, r] of [["consumer", consumers], ["contract-matrix", matrix]]) { const n = names(r); for (const t of regNames) if (!n.has(t)) fail("R2", `${t} missing from event-${label}-registry`); }
   if (idxPath && live) {
-    const idx = j(idxPath).events.map((e) => e.type);
+    const idx = idxJson.events.map((e) => e.type);
     for (const t of idx) if (!regNames.has(t)) fail("R7", `contracts index has ${t} but the registries do not (rerun platform/traceability/build.mjs)`);
     for (const t of regNames) if (!idx.includes(t)) fail("R7", `registries list ${t} but the contracts index on disk does not`);
     const dup = idx.filter((t, i) => idx.indexOf(t) !== i); for (const t of dup) fail("R2", `duplicate event name ${t} in contracts index`);
-    const files = new Set(readdirSync(join(WS, "kiorex-contracts/events")).filter((f) => f.endsWith(".schema.json")).map((f) => f.replace(".schema.json", "")));
-    for (const e of j(idxPath).events) if (!files.has(e.file ?? e.type)) fail("R2", `${e.type} has no schema file`);
+    for (const e of idxJson.events) if (!schemaFiles.has(e.file ?? e.type)) fail("R2", `${e.type} has no schema file`);
   } else notes.push("contracts index not on disk: live R2/R7 skipped");
   for (const e of producers.events) if (!e.ownerEngine) fail("R2", `${e.eventType} has no owner engine`);
   if (inv && live) { const invNow = j(invPath).engines.filter((e) => /^E\d\d$/.test(e.id)).map((e) => `${e.id}:${e.name}`).sort().join("|"); const regNow = engines.engines.map((e) => `${e.engineId}:${e.canonicalName}`).sort().join("|"); if (invNow !== regNow) fail("R7", "engine names differ from the inventory (rerun build.mjs)"); }
@@ -100,7 +116,7 @@ export function runChecks({ live = true, data = null } = {}) {
   if (baseline.contractPins) {
     const ver = (s) => (String(s ?? "").match(/(\d+)\.(\d+)\.(\d+)/) ?? []).slice(1).map(Number);
     const cmp = (a, b) => { for (let i = 0; i < 3; i++) { if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) - (b[i] ?? 0); } return 0; };
-    const idxVer = idxPath ? ver(j(idxPath).version) : null;
+    const idxVer = idxJson ? ver(idxJson.version) : null;
     for (const [product, deps] of Object.entries(prod.pinned ?? {})) {
       const pin = deps?.["@kiorex/contracts"]; if (!pin) continue;
       const v = ver(pin); const base = baseline.contractPins[product];
@@ -144,6 +160,24 @@ export function runChecks({ live = true, data = null } = {}) {
     }
     for (const k of allowed) if (!seen.has(k)) fail("R11", `stale baseline entry ${k}: it now verifies a signature, remove it from fitness-baseline.json inboundWithoutSignature`);
     notes.push(`inbound cross-product routes ${n}, without signature (ratchet) ${seen.size}`);
+  }
+  // R12 adoption ratchet
+  {
+    const adoptedNow = {}; const missingUnclassified = [];
+    for (const e of ready.engines) { const a = e.dimensions.adoption; adoptedNow[e.engineId] = [...(a.adoptedProducts ?? [])].sort(); for (const g of a.realGaps ?? []) if (g.class !== "REAL_GAP") missingUnclassified.push(`${e.engineId}:${g.product}`); }
+    for (const k of missingUnclassified) fail("R12", `${k} is a required engine cell with no adoption and no REAL_GAP or NOT_REQUIRED classification (curated/adoption-classification.mjs)`);
+    const base = baseline.adoption;
+    if (!base) fail("R12", "fitness-baseline.json has no `adoption` ratchet");
+    else for (const [eng, now] of Object.entries(adoptedNow)) {
+      const was = base[eng] ?? [];
+      for (const p of was) if (!now.includes(p)) fail("R12", `${eng}:${p} regressed: it was adopted and is not any more`);
+      for (const p of now) if (!was.includes(p)) fail("R12", `${eng}:${p} is newly adopted: record it in fitness-baseline.json adoption (ratchet up)`);
+    }
+    const dupNow = new Set(Object.entries(prod.localDuplicates ?? {}).flatMap(([p, xs]) => xs.map((x) => `${p}:${x.module}.${x.name}:${x.file}`)));
+    const dupBase = new Set(baseline.localDuplicates ?? []);
+    for (const k of dupNow) if (!dupBase.has(k)) fail("R12", `new local re-implementation of a shared engine function: ${k} (adopt @kiorex/engines instead, or record a reviewed exception with an ADR)`);
+    for (const k of dupBase) if (!dupNow.has(k)) fail("R12", `stale localDuplicates entry ${k}: it is gone, remove it from fitness-baseline.json`);
+    notes.push(`adoption cells ${Object.values(adoptedNow).reduce((a, x) => a + x.length, 0)}, REAL_GAP ${ready.engines.reduce((a, e) => a + (e.dimensions.adoption.realGaps?.length ?? 0), 0)}, local duplicates ${dupNow.size}`);
   }
   notes.push(`engines ${engines.engines.length}/50, events ${producers.events.length}, flows ${flows.flows.length}, baseline: ${baseline.requiredConsumerWithoutHandler.length} required-consumer, ${baseline.registeredWithoutEmissionSite.length} no-emission`);
   return { failures, notes };

@@ -4,44 +4,69 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "ad3ee064",
+    "sha": "a3c4a9de",
     "ref": "origin/main",
     "localHead": "2ae35430"
    },
    "kiorex-platform": {
-    "sha": "fe8ef6aa",
+    "sha": "0c6fb45b",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "8d94a2a2",
+    "sha": "a15d6fef",
     "ref": "origin/main",
     "localHead": "5b5d8449"
    },
    "kiorly-lab": {
-    "sha": "8ccbffb3",
+    "sha": "6418f263",
     "ref": "origin/main",
     "localHead": "8ccbffb3"
    },
    "kiorly-radiology": {
-    "sha": "ad3a1b24",
+    "sha": "666554c6",
     "ref": "origin/main",
     "localHead": "a10c6169"
    },
+   "kiorly-dental": {
+    "sha": "f9039a09",
+    "ref": "origin/main",
+    "localHead": "b8ecf2fc"
+   },
    "kiorex-account": {
-    "sha": "39692552",
+    "sha": "c4235cd7",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
+   "kiorex-erx-core": {
+    "sha": "5a36f7db",
+    "ref": "origin/main",
+    "localHead": "5a36f7db"
+   },
+   "kiorex-patient-identity": {
+    "sha": "104865c8",
+    "ref": "origin/main",
+    "localHead": "957a246a"
+   },
+   "kiorex-pay-contract": {
+    "sha": "b64dbd6d",
+    "ref": "origin/main",
+    "localHead": "578d8fba"
+   },
+   "kiorly-staff-app": {
+    "sha": "606cc4cb",
+    "ref": "origin/main",
+    "localHead": "a8e0b649"
+   },
    "kiorex-contracts": {
-    "sha": "6b097437",
+    "sha": "edb7e890",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "1018c76d",
-    "ref": "HEAD",
-    "localHead": "1018c76d"
+    "sha": "363fa09d",
+    "ref": "origin/main",
+    "localHead": "363fa09d"
    }
   },
   "labels": [
@@ -64,10 +89,10 @@
  "packageVerifiers": [],
  "products": {
   "kiorly-clinic": {
-   "commit": "ad3ee064",
-   "routes": 1027,
-   "crossProduct": 78,
-   "verified": 76,
+   "commit": "a3c4a9de",
+   "routes": 1135,
+   "crossProduct": 79,
+   "verified": 77,
    "missing": 1,
    "handshakes": 1,
    "rows": [
@@ -83,8 +108,8 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "KiorlyPaymentService.handleKiorlyPayEvent (apps/api/src/billing-platform/kiorly-payment.service.ts:257)",
-      "KiorlyPayGateway.verifyProductCallback (apps/api/src/billing-platform/payment-gateways/kiorly-pay.gateway.ts:153)",
+      "KiorlyPaymentService.handleKiorlyPayEvent (apps/api/src/billing-platform/kiorly-payment.service.ts:258)",
+      "KiorlyPayGateway.verifyProductCallback (apps/api/src/billing-platform/payment-gateways/kiorly-pay.gateway.ts:161)",
       "verifyWebhook"
      ],
      "status": "VERIFIED"
@@ -817,7 +842,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/care-plan-requests",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:50",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:54",
      "handler": "MarketplaceController.createCarePlanRequest",
      "guards": [
       "MarketplaceAuthGuard"
@@ -836,8 +861,28 @@
     },
     {
      "method": "POST",
+     "path": "/marketplace/v1/care-plan-availability",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:63",
+     "handler": "MarketplaceController.carePlanAvailability",
+     "guards": [
+      "MarketplaceAuthGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "guard MarketplaceAuthGuard",
+     "chain": [
+      "MarketplaceAuthGuard.canActivate (apps/api/src/marketplace/marketplace-auth.guard.ts:29)",
+      "verifyMarketplaceSignature (apps/api/src/marketplace/marketplace-hmac.ts:19)",
+      "timingSafeEqual"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
      "path": "/marketplace/v1/lab-orders/:orderId/status",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:60",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:73",
      "handler": "MarketplaceController.labOrderStatus",
      "guards": [
       "MarketplaceAuthGuard"
@@ -857,7 +902,7 @@
     {
      "method": "GET",
      "path": "/marketplace/v1/auth/verify",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:67",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:80",
      "handler": "MarketplaceController.verify",
      "guards": [
       "MarketplaceAuthGuard"
@@ -877,7 +922,7 @@
     {
      "method": "GET",
      "path": "/marketplace/v1/clinics",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:73",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:86",
      "handler": "MarketplaceController.listClinics",
      "guards": [
       "MarketplaceAuthGuard"
@@ -897,7 +942,7 @@
     {
      "method": "GET",
      "path": "/marketplace/v1/providers",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:79",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:92",
      "handler": "MarketplaceController.listProviders",
      "guards": [
       "MarketplaceAuthGuard"
@@ -917,7 +962,7 @@
     {
      "method": "GET",
      "path": "/marketplace/v1/physicians",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:93",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:106",
      "handler": "MarketplaceController.listPhysicians",
      "guards": [
       "MarketplaceAuthGuard"
@@ -937,7 +982,7 @@
     {
      "method": "GET",
      "path": "/marketplace/v1/clinics/:clinicId/slots",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:99",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:112",
      "handler": "MarketplaceController.listSlots",
      "guards": [
       "MarketplaceAuthGuard"
@@ -957,7 +1002,7 @@
     {
      "method": "GET",
      "path": "/marketplace/v1/appointments/availability",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:116",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:129",
      "handler": "MarketplaceController.availability",
      "guards": [
       "MarketplaceAuthGuard"
@@ -977,7 +1022,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/holds",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:129",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:142",
      "handler": "MarketplaceController.createHold",
      "guards": [
       "MarketplaceAuthGuard"
@@ -997,7 +1042,7 @@
     {
      "method": "DELETE",
      "path": "/marketplace/v1/holds/:id",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:136",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:149",
      "handler": "MarketplaceController.releaseHold",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1017,7 +1062,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/bookings",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:142",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:155",
      "handler": "MarketplaceController.createBooking",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1037,7 +1082,7 @@
     {
      "method": "GET",
      "path": "/marketplace/v1/bookings/:externalRef",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:153",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:166",
      "handler": "MarketplaceController.getBooking",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1057,7 +1102,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/bookings/:externalRef/cancel",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:159",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:172",
      "handler": "MarketplaceController.cancelBooking",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1077,7 +1122,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/bookings/:externalRef/reschedule",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:170",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:183",
      "handler": "MarketplaceController.rescheduleBooking",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1097,7 +1142,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/bookings/:externalRef/deposit-paid",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:181",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:194",
      "handler": "MarketplaceController.depositPaid",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1117,7 +1162,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/deposit-links/:token/paid",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:192",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:205",
      "handler": "MarketplaceController.depositLinkPaid",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1137,7 +1182,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/payouts",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:199",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:212",
      "handler": "MarketplaceController.recordPayout",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1157,7 +1202,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/commission-collections",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:206",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:219",
      "handler": "MarketplaceController.recordCommissionCollection",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1177,7 +1222,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/commission-rates",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:213",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:226",
      "handler": "MarketplaceController.recordCommissionRate",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1197,7 +1242,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/analytics/profile-views",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:220",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:233",
      "handler": "MarketplaceController.syncProfileViews",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1217,7 +1262,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/reviews/aggregate",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:227",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:240",
      "handler": "MarketplaceController.syncReviews",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1237,7 +1282,7 @@
     {
      "method": "GET",
      "path": "/marketplace/v1/analytics/slot-capacity",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:234",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:247",
      "handler": "MarketplaceController.slotCapacityCounts",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1257,7 +1302,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/waitlist",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:245",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:258",
      "handler": "MarketplaceController.joinWaitlist",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1277,7 +1322,7 @@
     {
      "method": "GET",
      "path": "/marketplace/v1/waitlist/:externalRef",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:252",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:265",
      "handler": "MarketplaceController.getWaitlist",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1297,7 +1342,7 @@
     {
      "method": "DELETE",
      "path": "/marketplace/v1/waitlist/:externalRef",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:258",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:271",
      "handler": "MarketplaceController.leaveWaitlist",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1317,7 +1362,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/waitlist/offers/:offerId/accept",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:264",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:277",
      "handler": "MarketplaceController.acceptWaitlistOffer",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1337,7 +1382,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/waitlist/offers/:offerId/decline",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:271",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:284",
      "handler": "MarketplaceController.declineWaitlistOffer",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1357,7 +1402,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/appointments",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:278",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:291",
      "handler": "MarketplaceController.book",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1377,7 +1422,7 @@
     {
      "method": "GET",
      "path": "/marketplace/v1/appointments/:id",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:288",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:301",
      "handler": "MarketplaceController.getOne",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1397,7 +1442,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/appointments/:id/cancel",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:298",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:311",
      "handler": "MarketplaceController.cancel",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1417,7 +1462,7 @@
     {
      "method": "POST",
      "path": "/marketplace/v1/patients/:id/consents",
-     "source": "apps/api/src/marketplace/marketplace.controller.ts:309",
+     "source": "apps/api/src/marketplace/marketplace.controller.ts:322",
      "handler": "MarketplaceController.upsertRecordShareConsents",
      "guards": [
       "MarketplaceAuthGuard"
@@ -1601,10 +1646,10 @@
    ]
   },
   "kiorex-platform": {
-   "commit": "fe8ef6aa",
-   "routes": 926,
-   "crossProduct": 28,
-   "verified": 27,
+   "commit": "0c6fb45b",
+   "routes": 951,
+   "crossProduct": 29,
+   "verified": 28,
    "missing": 1,
    "handshakes": 0,
    "rows": [
@@ -2048,7 +2093,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:102)",
+      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:105)",
       "verifyWebhook"
      ],
      "status": "VERIFIED"
@@ -2065,7 +2110,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:102)",
+      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:105)",
       "verifyWebhook"
      ],
      "status": "VERIFIED"
@@ -2082,7 +2127,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:102)",
+      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:105)",
       "verifyWebhook"
      ],
      "status": "VERIFIED"
@@ -2099,7 +2144,24 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:102)",
+      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:105)",
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/webhooks/dental",
+     "source": "apps/api/src/webhooks/webhooks.controller.ts:60",
+     "handler": "WebhooksController.dental",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "WebhooksService.receive (apps/api/src/webhooks/webhooks.service.ts:105)",
       "verifyWebhook"
      ],
      "status": "VERIFIED"
@@ -2107,7 +2169,7 @@
     {
      "method": "GET",
      "path": "/webhooks/inbox",
-     "source": "apps/api/src/webhooks/webhooks.controller.ts:60",
+     "source": "apps/api/src/webhooks/webhooks.controller.ts:69",
      "handler": "WebhooksController.inbox",
      "guards": [],
      "userSession": true,
@@ -2121,7 +2183,7 @@
     {
      "method": "POST",
      "path": "/webhooks/inbox/replay",
-     "source": "apps/api/src/webhooks/webhooks.controller.ts:64",
+     "source": "apps/api/src/webhooks/webhooks.controller.ts:73",
      "handler": "WebhooksController.replay",
      "guards": [],
      "userSession": true,
@@ -2135,10 +2197,10 @@
    ]
   },
   "kiorly-pharmacy": {
-   "commit": "8d94a2a2",
-   "routes": 428,
-   "crossProduct": 6,
-   "verified": 5,
+   "commit": "a15d6fef",
+   "routes": 534,
+   "crossProduct": 7,
+   "verified": 6,
    "missing": 0,
    "handshakes": 1,
    "rows": [
@@ -2151,6 +2213,24 @@
      "userSession": false,
      "crossProduct": true,
      "inManifestPrefix": false,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "verifyWebhook"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/integration/v1/refill-requests",
+     "source": "apps/api/src/modules/care/care.controller.ts:65",
+     "handler": "RefillRequestsIngressController.receive",
+     "guards": [
+      "RequiresFlagGuard"
+     ],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
@@ -2259,7 +2339,7 @@
      "mechanism": "handler call path",
      "chain": [
       "MarketplaceService.accept (apps/api/src/modules/marketplace/marketplace.service.ts:228)",
-      "DispensingService.create (apps/api/src/modules/dispensing/dispensing.service.ts:66)",
+      "DispensingService.create (apps/api/src/modules/dispensing/dispensing.service.ts:68)",
       "StockLedger.post (apps/api/src/modules/inventory/stock-ledger.service.ts:59)",
       "ApprovalService.witness (apps/api/src/auth/approval.service.ts:40)",
       "verifyPassword (apps/api/src/auth/password.ts:12)",
@@ -2283,8 +2363,8 @@
      "mechanism": "handler call path",
      "chain": [
       "MarketplaceService.reject (apps/api/src/modules/marketplace/marketplace.service.ts:264)",
-      "DispensingService.cancel (apps/api/src/modules/dispensing/dispensing.service.ts:330)",
-      "DispensingService.releaseReservation (apps/api/src/modules/dispensing/dispensing.service.ts:325)",
+      "DispensingService.cancel (apps/api/src/modules/dispensing/dispensing.service.ts:334)",
+      "DispensingService.releaseReservation (apps/api/src/modules/dispensing/dispensing.service.ts:329)",
       "StockLedger.post (apps/api/src/modules/inventory/stock-ledger.service.ts:59)",
       "ApprovalService.witness (apps/api/src/auth/approval.service.ts:40)",
       "verifyPassword (apps/api/src/auth/password.ts:12)",
@@ -2429,7 +2509,7 @@
    ]
   },
   "kiorly-lab": {
-   "commit": "8ccbffb3",
+   "commit": "6418f263",
    "routes": 674,
    "crossProduct": 25,
    "verified": 24,
@@ -2877,17 +2957,17 @@
    ]
   },
   "kiorly-radiology": {
-   "commit": "14a5ab3",
-   "routes": 163,
-   "crossProduct": 10,
-   "verified": 10,
+   "commit": "666554c6",
+   "routes": 258,
+   "crossProduct": 12,
+   "verified": 12,
    "missing": 0,
    "handshakes": 0,
    "rows": [
     {
      "method": "POST",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:166",
+     "source": "apps/api/src/http.ts:266",
      "handler": " ({ p, body }) => app.deliverInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -2901,7 +2981,7 @@
     {
      "method": "GET",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:167",
+     "source": "apps/api/src/http.ts:267",
      "handler": " ({ p, query }) => app.listInbound(p, query.get(\"state\") ?? undefined)",
      "guards": [],
      "userSession": true,
@@ -2915,7 +2995,7 @@
     {
      "method": "POST",
      "path": "/v1/inbound/events/replay",
-     "source": "apps/api/src/http.ts:168",
+     "source": "apps/api/src/http.ts:268",
      "handler": " ({ p, body }) => app.replayInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -2929,7 +3009,7 @@
     {
      "method": "POST",
      "path": "/api/v1/webhooks/kiorex/communications",
-     "source": "apps/api/src/http.ts:233",
+     "source": "apps/api/src/http.ts:344",
      "handler": " ({ raw, headers }) => app.receiveCommsStatus(raw, headers), false",
      "guards": [],
      "userSession": false,
@@ -2938,7 +3018,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "receiveCommsStatus (apps/api/src/comms.ts:111)",
+      "receiveCommsStatus (apps/api/src/comms.ts:119)",
       "verifyCommsCallback"
      ],
      "status": "VERIFIED"
@@ -2946,7 +3026,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities",
-     "source": "apps/api/src/http.ts:243",
+     "source": "apps/api/src/http.ts:354",
      "handler": " partner(({ auth }) => app.partnerListFacilities(auth)), false",
      "guards": [],
      "userSession": false,
@@ -2955,8 +3035,8 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "(alias).partnerListFacilities (apps/api/src/partner.ts:179)",
-      "listFacilities (apps/api/src/partner.ts:47)",
+      "(alias).partnerListFacilities (apps/api/src/partner.ts:202)",
+      "listFacilities (apps/api/src/partner.ts:49)",
       "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
       "verifySig"
      ],
@@ -2965,7 +3045,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/services",
-     "source": "apps/api/src/http.ts:244",
+     "source": "apps/api/src/http.ts:355",
      "handler": " partner(({ auth, params }) => app.partnerListServices(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -2974,8 +3054,8 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "(alias).partnerListServices (apps/api/src/partner.ts:179)",
-      "listServices (apps/api/src/partner.ts:61)",
+      "(alias).partnerListServices (apps/api/src/partner.ts:202)",
+      "listServices (apps/api/src/partner.ts:63)",
       "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
       "verifySig"
      ],
@@ -2984,7 +3064,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/slots",
-     "source": "apps/api/src/http.ts:245",
+     "source": "apps/api/src/http.ts:356",
      "handler": " partner(({ auth, params, query }) => app.partnerListSlots(auth, params[0]!, { s",
      "guards": [],
      "userSession": false,
@@ -2993,8 +3073,8 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "(alias).partnerListSlots (apps/api/src/partner.ts:179)",
-      "listSlots (apps/api/src/partner.ts:83)",
+      "(alias).partnerListSlots (apps/api/src/partner.ts:202)",
+      "listSlots (apps/api/src/partner.ts:85)",
       "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
       "verifySig"
      ],
@@ -3003,7 +3083,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings",
-     "source": "apps/api/src/http.ts:246",
+     "source": "apps/api/src/http.ts:357",
      "handler": " partner(({ auth, body }) => app.partnerBook(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3012,8 +3092,46 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "(alias).partnerBook (apps/api/src/partner.ts:179)",
-      "book (apps/api/src/partner.ts:97)",
+      "(alias).partnerBook (apps/api/src/partner.ts:202)",
+      "book (apps/api/src/partner.ts:99)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/partner/v1/holds",
+     "source": "apps/api/src/http.ts:358",
+     "handler": " partner(({ auth, body }) => app.partnerHold(auth, body)), false",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerHold (apps/api/src/partner.ts:202)",
+      "hold (apps/api/src/partner.ts:134)",
+      "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
+      "verifySig"
+     ],
+     "status": "VERIFIED"
+    },
+    {
+     "method": "POST",
+     "path": "/partner/v1/facilities/:id/holds/:hid/release",
+     "source": "apps/api/src/http.ts:359",
+     "handler": " partner(({ auth, params }) => app.partnerReleaseHold(auth, params[0]!, params[1",
+     "guards": [],
+     "userSession": false,
+     "crossProduct": true,
+     "inManifestPrefix": true,
+     "signatureVerified": true,
+     "mechanism": "handler call path",
+     "chain": [
+      "(alias).partnerReleaseHold (apps/api/src/partner.ts:202)",
+      "releaseHold (apps/api/src/partner.ts:145)",
       "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
       "verifySig"
      ],
@@ -3022,7 +3140,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/bookings/:id",
-     "source": "apps/api/src/http.ts:247",
+     "source": "apps/api/src/http.ts:360",
      "handler": " partner(({ auth, params }) => app.partnerBookingStatus(auth, params[0]!)), fals",
      "guards": [],
      "userSession": false,
@@ -3031,8 +3149,8 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "(alias).partnerBookingStatus (apps/api/src/partner.ts:179)",
-      "status (apps/api/src/partner.ts:132)",
+      "(alias).partnerBookingStatus (apps/api/src/partner.ts:202)",
+      "status (apps/api/src/partner.ts:155)",
       "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
       "verifySig"
      ],
@@ -3041,7 +3159,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings/:id/cancel",
-     "source": "apps/api/src/http.ts:248",
+     "source": "apps/api/src/http.ts:361",
      "handler": " partner(({ auth, params }) => app.partnerCancel(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -3050,8 +3168,8 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "(alias).partnerCancel (apps/api/src/partner.ts:179)",
-      "cancel (apps/api/src/partner.ts:139)",
+      "(alias).partnerCancel (apps/api/src/partner.ts:202)",
+      "cancel (apps/api/src/partner.ts:162)",
       "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
       "verifySig"
      ],
@@ -3060,7 +3178,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/inbound/events",
-     "source": "apps/api/src/http.ts:249",
+     "source": "apps/api/src/http.ts:362",
      "handler": " partner(({ auth, body }) => app.partnerRelayEvent(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3069,8 +3187,8 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "(alias).partnerRelayEvent (apps/api/src/partner.ts:179)",
-      "relay (apps/api/src/partner.ts:150)",
+      "(alias).partnerRelayEvent (apps/api/src/partner.ts:202)",
+      "relay (apps/api/src/partner.ts:173)",
       "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
       "verifySig"
      ],
@@ -3079,7 +3197,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports",
-     "source": "apps/api/src/http.ts:250",
+     "source": "apps/api/src/http.ts:363",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReports(auth, params[0]!",
      "guards": [],
      "userSession": false,
@@ -3088,8 +3206,8 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "(alias).partnerPatientReports (apps/api/src/partner.ts:179)",
-      "patientReports (apps/api/src/partner.ts:165)",
+      "(alias).partnerPatientReports (apps/api/src/partner.ts:202)",
+      "patientReports (apps/api/src/partner.ts:188)",
       "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
       "verifySig"
      ],
@@ -3098,7 +3216,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports/:id",
-     "source": "apps/api/src/http.ts:251",
+     "source": "apps/api/src/http.ts:364",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReport(auth, params[0]!,",
      "guards": [],
      "userSession": false,
@@ -3107,8 +3225,8 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "(alias).partnerPatientReport (apps/api/src/partner.ts:179)",
-      "patientReportRead (apps/api/src/partner.ts:171)",
+      "(alias).partnerPatientReport (apps/api/src/partner.ts:202)",
+      "patientReportRead (apps/api/src/partner.ts:194)",
       "verify = passportVerifier (injected) (apps/api/src/passport-token.ts:15)",
       "verifySig"
      ],
@@ -3117,8 +3235,8 @@
    ]
   },
   "kiorly-dental": {
-   "commit": "a4b1e5e",
-   "routes": 15,
+   "commit": "f9039a09",
+   "routes": 21,
    "crossProduct": 1,
    "verified": 1,
    "missing": 0,

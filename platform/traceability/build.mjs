@@ -11,6 +11,7 @@ import { WORKSPACE, SNAP, SNAPSHOT_MANIFEST, CONTRACTS_DIR, REPOS } from "./lib/
 import { ENGINES, ALL, PRODUCT_NAMES } from "./curated/engine-defs.mjs";
 import { EVENT_OWNERS, EXPECTED_CONSUMER_ENGINES } from "./curated/event-owners.mjs";
 import { FLOWS, STATE_MODELS } from "./curated/flows.mjs";
+import { CLASSIFICATION } from "./curated/adoption-classification.mjs";
 import { READINESS, DEPLOYMENT, EVENT_DISPOSITIONS, GAPS, E2E_HISTORY, LABELS } from "./curated/readiness.mjs";
 import { tarjan } from "./lib/graph.mjs";
 import { FAILURE_RUNS } from "./curated/failure-runs.mjs";
@@ -214,31 +215,44 @@ for (const d of ENGINES) {
   const inventoryPathsFound = inv.paths.map((p) => ({ path: p, exists: !!(SNAP ? existsAny(p) : existsSync(join(WORKSPACE, p.replace(/^kiorly-clinics-management/, "../kiorly-clinics-management").replace(/^clinics-management/, "clinics-management")))) }));
   function existsAny(p) { const first = p.split("/")[0]; const alias = { "kiorly-clinics-management": "kiorly-clinic", "clinics-management": "kiorly-clinic" }[first] ?? first; const base = join(SNAP, alias); return existsSync(join(base, p.split("/").slice(1).join("/"))) || existsSync(join(SNAP, "workspace-root", p)); }
   registry.push({ engineId: d.id, canonicalName: inv.name, owningPackage: d.owner, codePaths: inv.paths, codePathsExistAtAuditedCommit: inventoryPathsFound, detectedLocations: Object.fromEntries(Object.entries(per).filter(([, c]) => c.srcApi + c.srcUi > 0).map(([p, c]) => [p, c.topDirs.map((x) => `${x.dir} (${x.files})`)])), interfaces: d.ports, ports: d.ports, stateOwner: d.stateOwner, persistenceBoundary: d.persistence, owner: "NEEDS_HUMAN (no named engineer owner is recorded in the repository)", phase: inv.phase, implementationStatus: inv.status, maturitySnapshot: { score: inv.finalScore, evidenceClass: inv.evidenceLevel }, referenceDependencies: d.deps, sharedModules: { names: sharedExisting, package: "@kiorex/engines", sourceVersion: enginesPkgVersion }, eventsOwned: EVENT_OWNERS[d.id] ?? [], eventsEmitsEvidence: (EVENT_OWNERS[d.id] ?? []).map((t) => ({ event: t, emission: producerRows.find((r) => r.eventType === t)?.emissionStatus })), eventNote: (EVENT_OWNERS[d.id] ?? []).length ? null : "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)", intendedFlows: d.flows, evidence: { inventoryNote: inv.note, testEvidence: inv.testEvidence, scanConfidence: "PATH_SIGNATURE (static; counts include noise)" }, labels: { implementation: inv.status === "MISSING" ? "PLANNED" : "BUILT", note: d.id === "E43" ? "reference primitive (@kiorex/engines rag) only; no indexed access-controlled RAG found" : undefined } });
-  // product map
+  // product map: IMPORT_PROVEN (runtime import of a shared engine, KVF module or shared package) > PATH_SIGNATURE (>= 2 files) > missing.
+  // Nurse is an edition of Clinic (ADR-031): its cell inherits the Clinic cell.
+  const cellOf = (p) => {
+    if (p === "N") { const c = cellOf("C"); return { ...c, basis: c.adoption === "BUILT" ? `INHERITED_FROM_CLINIC (ADR-031) / ${c.basis}` : c.basis, why: `Nurse is an edition of Clinic (ADR-031): ${c.why}` }; }
+    const pr = AD.proven?.[d.id]?.[p]; const c = per[p]; const src = c ? c.srcApi + c.srcUi : 0; const repo = productRepo[p];
+    if (pr) {
+      const vers = new Set();
+      for (const v of pr.via) { const pkg = v.startsWith("KVF:") ? "@kiorly/vertical-framework" : v.split(":")[0].replace(/\/[a-z-]+$/, ""); const ver = pinVer(repo, pkg); vers.add(`${pkg} ${ver && ver !== "*" ? ver : pkg === "@kiorly/vertical-framework" && repo === "kiorly-radiology" ? AD.kvfVersion + " (workspace source)" : ver ?? "UNVERIFIED"}`); }
+      return { adoption: "BUILT", basis: "IMPORT_PROVEN", why: `imports ${pr.via.join(", ")} in ${pr.files} file(s)`, version: [...vers].join("; "), files: pr.sample, src };
+    }
+    if (d.id === "E05" && AD.workspaceManifests?.[p]) return { adoption: "BUILT", basis: "WORKSPACE_MANIFEST", why: `vertical manifest registered in the workspace KVF registry (${AD.workspaceManifests[p]}, ADR-096)`, version: null, files: [AD.workspaceManifests[p]], src };
+    if (src >= 2) return { adoption: "BUILT", basis: "PATH_SIGNATURE", why: `${src} source file(s) match the engine signature (no shared-package import)`, version: null, files: c.topDirs.slice(0, 3).map((x) => x.dir), src };
+    const ct = AD.content?.[d.id]?.[p];
+    if (ct && ct.files >= 2) return { adoption: "BUILT", basis: "CONTENT_SIGNATURE", why: `${ct.files} source file(s) carry the engine's code identifiers (product-local by design)`, version: null, files: ct.sample, src };
+    if (src > 0) return { adoption: "UNVERIFIED", basis: "WEAK_PATH_SIGNATURE", why: `only ${src} matching file(s): weak signal, not counted as adoption`, version: null, files: c.topDirs.slice(0, 2).map((x) => x.dir), src };
+    return { adoption: "UNVERIFIED", basis: "NONE", why: "no shared-package import and no path-signature match", version: null, files: [], src };
+  };
+  const cls = (p) => CLASSIFICATION[`${d.id}:${p}`] ?? null;
+  const required = (p) => d.products.includes(p) && cls(p)?.class !== "NOT_REQUIRED";
+  const cells = {};
   for (const p of ALL) {
-    const c = per[p]; const required = d.products.includes(p);
-    const src = c ? c.srcApi + c.srcUi : 0;
-    const sharedUse = d.shared.length && productRepo[p] ? Object.keys(AD.imports[productRepo[p]]?.engines?.symbols ?? {}).filter((s) => d.shared.some((m) => m.replace(/-([a-z])/g, (_, x) => x.toUpperCase()) === s)) : [];
-    let adoption = "UNVERIFIED", why = "no path-signature match";
-    if (p === "N") { adoption = src > 0 ? "BUILT" : "UNVERIFIED"; why = "Nurse is an edition of Clinic: signal from Clinic paths named nurse/home-visit/field-visit/care-plan"; }
-    else if (src >= 2) { adoption = "BUILT"; why = `${src} source file(s) match the engine signature`; }
-    else if (src > 0) { adoption = "UNVERIFIED"; why = `only ${src} matching file(s): weak signal, not counted as adoption`; }
-    else if (!required) { adoption = "NOT_APPLICABLE"; why = "product not in the engine's intended consumer list and no code found"; }
-    if (sharedUse.length) why += `; imports @kiorex/engines: ${sharedUse.join(",")}`;
+    const c = per[p]; const x = (cells[p] = cellOf(p));
+    let adoption = x.adoption;
+    if (adoption !== "BUILT" && !required(p)) adoption = "NOT_APPLICABLE";
     const depl = DEPLOYMENT[p] ?? { status: "UNVERIFIED" };
-    productMap.push({ engineId: d.id, productId: p, productName: PRODUCT_NAMES[p], required, adoptionStatus: adoption, adoptionBasis: why, confidence: src >= 3 ? "PATH_SIGNATURE" : "WEAK", adapterPath: c ? c.topDirs.slice(0, 3).map((x) => x.dir) : [], sharedEngineImports: sharedUse, version: [sharedUse.length ? `@kiorex/engines ${pinVer(productRepo[p], "@kiorex/engines") ?? "UNVERIFIED"}` : null, PKG_OF[d.id] && pinVer(productRepo[p], PKG_OF[d.id]) ? `${PKG_OF[d.id]} ${pinVer(productRepo[p], PKG_OF[d.id])}` : null].filter(Boolean).join("; ") || null, flag: null, deployedSha: depl.sha ?? "UNVERIFIED", deployment: depl.status, proof: { sourceFiles: c?.srcApi ?? 0, uiFiles: c?.srcUi ?? 0, testFiles: c?.tests ?? 0, testSample: c?.testSample ?? [], testsRun: "NOT_RUN_BY_THIS_AUDIT" } });
+    productMap.push({ engineId: d.id, productId: p, productName: PRODUCT_NAMES[p], required: required(p), adoptionStatus: adoption, adoptionBasis: x.why, basis: x.basis, confidence: x.basis.includes("IMPORT_PROVEN") ? "IMPORT_PROVEN" : x.basis.includes("PATH_SIGNATURE") ? "PATH_SIGNATURE" : "NONE", classification: cls(p), adapterPath: x.files, version: x.version, flag: null, deployedSha: depl.sha ?? "UNVERIFIED", deployment: depl.status, proof: { sourceFiles: c?.srcApi ?? 0, uiFiles: c?.srcUi ?? 0, testFiles: c?.tests ?? 0, testSample: c?.testSample ?? [], testsRun: "NOT_RUN_BY_THIS_AUDIT" } });
   }
   // readiness
   const rd = READINESS[d.id] ?? {};
-  const reqProducts = d.products.filter((p) => p !== "PP" || true);
-  const built = reqProducts.filter((p) => { const c = per[p]; return c && (c.srcApi + c.srcUi) >= 2; });
+  const reqProducts = d.products.filter((p) => required(p));
+  const built = reqProducts.filter((p) => cells[p].adoption === "BUILT");
   const testsFound = reqProducts.reduce((a, p) => a + (per[p]?.tests ?? 0), 0);
   const testBacked = /^TESTED/.test(inv.evidenceLevel ?? "");
   const deployedProducts = built.filter((p) => ["DEPLOYED"].includes(DEPLOYMENT[p]?.status));
-  readiness.push({ engineId: d.id, name: inv.name, dimensions: { build: d.id === "E43" ? "PLANNED" : built.length ? "BUILT" : "UNVERIFIED", adoption: { label: built.length === reqProducts.length ? "BUILT" : built.length ? "BUILT" : "PLANNED", adoptedProducts: built, requiredProducts: reqProducts, missingProducts: reqProducts.filter((p) => !built.includes(p)), basis: "PATH_SIGNATURE" }, tests: testBacked ? "FIXTURE_TESTED" : testsFound ? "UNVERIFIED" : "PLANNED", testBasis: { inventoryEvidence: inv.evidenceLevel, testFilesFoundStatic: testsFound, ranByThisAudit: false }, e2e: rd.e2e ?? (d.flows.length ? "UNVERIFIED" : "NOT_APPLICABLE"), deployment: deployedProducts.length ? "DEPLOYED" : built.length ? "PLANNED" : "NOT_APPLICABLE", deployedIn: deployedProducts, signedInVerified: "UNVERIFIED", activation: rd.activation ?? "UNVERIFIED", clinical: rd.clinical ?? "NOT_APPLICABLE", vendor: rd.vendor ?? "NOT_APPLICABLE", legal: rd.legal ?? "NOT_APPLICABLE", ops: rd.ops ?? "UNVERIFIED" }, blockers: rd.blockers ?? [], nextAction: rd.next ?? "Run the engine's own suites in an isolated stack and record result, commit and timestamp", snapshotMaturity: inv.finalScore, notes: rd.notes ?? null });
+  readiness.push({ engineId: d.id, name: inv.name, dimensions: { build: d.id === "E43" ? "PLANNED" : built.length ? "BUILT" : "UNVERIFIED", adoption: { label: built.length === reqProducts.length ? "BUILT" : built.length ? "BUILT" : "PLANNED", adoptedProducts: built, requiredProducts: reqProducts, missingProducts: reqProducts.filter((p) => !built.includes(p)), notRequired: d.products.filter((p) => cls(p)?.class === "NOT_REQUIRED").map((p) => ({ product: p, reason: cls(p).reason })), realGaps: reqProducts.filter((p) => !built.includes(p)).map((p) => ({ product: p, ...(cls(p) ?? { class: "UNCLASSIFIED" }) })), basisByProduct: Object.fromEntries(reqProducts.map((p) => [p, cells[p].basis])) }, tests: testBacked ? "FIXTURE_TESTED" : testsFound ? "UNVERIFIED" : "PLANNED", testBasis: { inventoryEvidence: inv.evidenceLevel, testFilesFoundStatic: testsFound, ranByThisAudit: false }, e2e: rd.e2e ?? (d.flows.length ? "UNVERIFIED" : "NOT_APPLICABLE"), deployment: deployedProducts.length ? "DEPLOYED" : built.length ? "PLANNED" : "NOT_APPLICABLE", deployedIn: deployedProducts, signedInVerified: "UNVERIFIED", activation: rd.activation ?? "UNVERIFIED", clinical: rd.clinical ?? "NOT_APPLICABLE", vendor: rd.vendor ?? "NOT_APPLICABLE", legal: rd.legal ?? "NOT_APPLICABLE", ops: rd.ops ?? "UNVERIFIED" }, blockers: rd.blockers ?? [], nextAction: rd.next ?? "Run the engine's own suites in an isolated stack and record result, commit and timestamp", snapshotMaturity: inv.finalScore, notes: rd.notes ?? null });
 }
 write("engine-registry.json", { count: registry.length, engines: registry });
-write("engine-product-map.json", { products: PRODUCT_NAMES, pinned: AD.pinned, enginesPackageSource: enginesPkgVersion, rows: productMap });
+write("engine-product-map.json", { products: PRODUCT_NAMES, basisOrder: "IMPORT_PROVEN (runtime import of a shared engine module, KVF module or shared package) > WORKSPACE_MANIFEST (E05) > PATH_SIGNATURE (>= 2 files) > CONTENT_SIGNATURE (>= 2 files, product-local by design); Nurse inherits Clinic (ADR-031)", localDuplicates: AD.localDuplicates ?? {}, localDuplicatesNote: "Functions defined in product source under the exact name of an exported @kiorex/engines function (10+ characters): candidate re-implementations of a shared engine. Some are name collisions; each needs a look before it is moved. Ratchet: fitness-baseline.json localDuplicates.", kvfVersion: AD.kvfVersion, pinned: AD.pinned, enginesPackageSource: enginesPkgVersion, rows: productMap });
 write("engine-readiness-matrix.json", { dimensionsNote: "Independent dimensions, never collapsed. build/adoption are static code findings; tests uses the Phase 0 inventory evidence class (the audit ran no product suite); deployment counts only products the handbook records as deployed (kx-test or live Clinic) and never states a deployed SHA unless the DEPLOY_LOG gives one; signedInVerified is UNVERIFIED everywhere because this audit signed in nowhere.", engines: readiness });
 
 // ---------- dependency graph

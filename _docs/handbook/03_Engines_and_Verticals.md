@@ -88,14 +88,19 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 
 | Repo | Commit | Local checkout was |
 |---|---|---|
-| kiorly-clinic | `ad3ee064` | `2ae35430` |
-| kiorex-platform | `fe8ef6aa` | `6ac88516` |
-| kiorly-pharmacy | `8d94a2a2` | `5b5d8449` |
-| kiorly-lab | `8ccbffb3` | `8ccbffb3` |
-| kiorly-radiology | `ad3a1b24` | `a10c6169` |
-| kiorex-account | `39692552` | `529738fa` |
-| kiorex-contracts | `6b097437` | `c90fa2c8` |
-| workspace-root | `1018c76d` | `1018c76d` |
+| kiorly-clinic | `a3c4a9de` | `2ae35430` |
+| kiorex-platform | `0c6fb45b` | `6ac88516` |
+| kiorly-pharmacy | `a15d6fef` | `5b5d8449` |
+| kiorly-lab | `6418f263` | `8ccbffb3` |
+| kiorly-radiology | `666554c6` | `a10c6169` |
+| kiorly-dental | `f9039a09` | `b8ecf2fc` |
+| kiorex-account | `c4235cd7` | `529738fa` |
+| kiorex-erx-core | `5a36f7db` | `5a36f7db` |
+| kiorex-patient-identity | `104865c8` | `957a246a` |
+| kiorex-pay-contract | `b64dbd6d` | `578d8fba` |
+| kiorly-staff-app | `606cc4cb` | `a8e0b649` |
+| kiorex-contracts | `edb7e890` | `c90fa2c8` |
+| workspace-root | `363fa09d` | `363fa09d` |
 
 ### What is in the registries
 
@@ -120,68 +125,68 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 
 | Engine | Name | C | N | P | L | R | D | KX | PP | Shared package modules |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E01 | Identity/Authentication | B | ? | B | B | B | ? | B | B | none |
-| E02 | Authorization | B | ? | B | B | ? | ? | B | B | policy |
-| E03 | Multi-Tenancy | B | ? | B | ? | ? | ? | ? | ? | none |
-| E04 | Organization Management | B | B | B | ? | ? | ? | B | B | none |
-| E05 | Module and Vertical Registry | ? | . | ? | B | B | B | ? | - | none |
-| E06 | Entitlement and Feature Flag | B | ? | B | B | ? | ? | ? | ? | flag-gate |
-| E07 | Configuration | B | ? | B | B | ? | ? | B | ? | config-resolver, config-store |
-| E08 | Localization | B | ? | ? | ? | ? | B | B | B | none |
-| E09 | Provider Onboarding | B | ? | ? | ? | ? | ? | B | - | provider-kyc |
-| E10 | Patient Identity | B | ? | B | B | ? | ? | B | - | provider-nid |
-| E11 | Patient Management | B | ? | B | B | ? | B | B | - | none |
-| E12 | Clinical Records | B | ? | b | ? | ? | B | B | - | none |
-| E13 | Scheduling | B | B | - | B | ? | B | B | - | none |
-| E14 | Queue Management | B | ? | ? | B | B | B | b | - | none |
-| E15 | Clinical Order Engine | B | B | B | B | ? | ? | B | - | none |
-| E16 | Prescription Engine | B | . | B | - | - | ? | B | - | provider-esign |
-| E17 | Diagnostic Results | B | b | b | B | ? | ? | B | - | none |
-| E18 | Referral | B | ? | b | B | ? | ? | B | - | none |
-| E19 | Consent and Data Sharing | B | ? | B | B | ? | ? | B | ? | consent |
-| E20 | Clinical Terminology | B | ? | ? | ? | ? | ? | B | - | terminology |
-| E21 | Care Pathway | B | B | . | - | - | B | B | - | pathway |
-| E22 | Clinical Safety | B | B | B | B | B | ? | B | . | safety-rules |
-| E23 | Catalog | B | B | B | B | ? | B | B | ? | none |
-| E24 | Pricing | B | ? | B | B | ? | ? | B | B | none |
-| E25 | Commerce Order | B | ? | ? | B | ? | ? | B | b | none |
-| E26 | Inventory | B | . | B | B | ? | ? | . | - | none |
-| E27 | Procurement | ? | . | B | B | ? | ? | - | - | procurement, maker-checker |
-| E28 | Fulfillment | b | B | ? | B | - | - | B | . | provider-maps |
-| E29 | Billing and Invoicing | B | ? | B | B | ? | B | B | - | none |
-| E30 | Kiorly Pay | B | ? | ? | ? | ? | ? | B | - | none |
-| E31 | Financial Ledger | B | ? | ? | ? | ? | ? | B | - | none |
-| E32 | Reconciliation and Settlement | B | ? | ? | B | ? | ? | B | - | reconcile, provider-bank |
-| E33 | Subscription | B | B | B | B | ? | B | B | . | none |
-| E34 | Insurance and Claims | B | ? | B | ? | ? | ? | B | - | claims, provider-insurance |
-| E35 | Commission and Revenue Sharing | B | ? | B | B | ? | ? | B | - | none |
-| E36 | Marketplace | B | b | B | B | ? | ? | B | b | none |
-| E37 | Search | b | . | - | - | - | - | B | b | none |
-| E38 | Notification | B | ? | B | B | ? | ? | B | B | comms-client, provider-push, provider-apns, provider-push-sender, provider-otp |
-| E39 | Communication | B | ? | B | B | - | - | B | b | none |
-| E40 | CRM and Engagement | B | . | B | B | - | - | B | - | engagement |
-| E41 | Ratings and Reputation | B | . | b | - | . | . | B | . | none |
-| E42 | AI Orchestration | B | . | ? | B | ? | ? | B | - | ai-orchestration |
-| E43 | Knowledge and RAG | ? | . | ? | ? | ? | ? | ? | - | rag |
-| E44 | Workflow and Business Rules | ? | ? | B | B | B | ? | B | ? | maker-checker |
-| E45 | Integration and Interoperability | B | ? | B | B | B | B | B | B | provider-runtime, provider-harness, provider-pacs, provider-lab, provider-transport, provider-webhook, providers |
-| E46 | Event and Messaging | B | B | B | B | B | B | B | ? | event-inbox, inbox-runner |
-| E47 | Document and Media | B | ? | B | B | ? | ? | B | ? | provider-malware |
-| E48 | Audit and Compliance | B | ? | B | B | ? | ? | B | ? | audit-chain, provider-audit |
-| E49 | Reporting and Analytics | B | ? | B | B | ? | ? | B | ? | none |
-| E50 | Observability | B | ? | B | B | ? | ? | B | ? | slo, request-stats |
+| E01 | Identity/Authentication | B | B | B | B | B | B | B | B | none |
+| E02 | Authorization | B | B | B | B | B | B | B | B | policy |
+| E03 | Multi-Tenancy | B | B | B | B | B | B | B | B | none |
+| E04 | Organization Management | B | B | B | B | B | B | B | B | none |
+| E05 | Module and Vertical Registry | B | b | B | B | B | B | B | - | none |
+| E06 | Entitlement and Feature Flag | B | B | B | B | B | B | B | - | flag-gate |
+| E07 | Configuration | B | B | B | B | B | B | B | B | config-resolver, config-store |
+| E08 | Localization | B | B | B | B | B | B | B | B | none |
+| E09 | Provider Onboarding | B | B | B | B | B | B | B | - | provider-kyc |
+| E10 | Patient Identity | B | B | B | B | B | ? | B | - | provider-nid |
+| E11 | Patient Management | B | B | B | B | B | B | B | - | none |
+| E12 | Clinical Records | B | B | b | - | B | B | B | - | none |
+| E13 | Scheduling | B | B | - | B | B | B | B | - | none |
+| E14 | Queue Management | B | B | B | B | B | B | b | - | none |
+| E15 | Clinical Order Engine | B | B | B | B | B | B | B | - | none |
+| E16 | Prescription Engine | B | b | B | - | - | B | B | - | provider-esign |
+| E17 | Diagnostic Results | B | b | b | B | B | B | B | - | none |
+| E18 | Referral | B | B | b | B | B | B | B | - | none |
+| E19 | Consent and Data Sharing | B | B | B | B | B | B | B | - | consent |
+| E20 | Clinical Terminology | B | B | B | B | ? | ? | B | - | terminology |
+| E21 | Care Pathway | B | B | b | - | b | B | B | - | pathway |
+| E22 | Clinical Safety | B | B | B | B | B | ? | B | - | safety-rules |
+| E23 | Catalog | B | B | B | B | B | B | B | - | none |
+| E24 | Pricing | B | B | B | B | B | B | B | B | none |
+| E25 | Commerce Order | B | B | B | B | - | - | B | b | none |
+| E26 | Inventory | B | b | B | B | B | B | - | - | none |
+| E27 | Procurement | - | - | B | B | B | ? | - | - | procurement, maker-checker |
+| E28 | Fulfillment | b | B | B | B | - | - | B | - | provider-maps |
+| E29 | Billing and Invoicing | B | B | B | B | B | B | B | - | none |
+| E30 | Kiorly Pay | B | B | B | B | B | B | B | - | none |
+| E31 | Financial Ledger | B | B | B | ? | B | B | B | - | none |
+| E32 | Reconciliation and Settlement | B | B | ? | B | ? | ? | B | - | reconcile, provider-bank |
+| E33 | Subscription | B | B | B | B | ? | B | B | - | none |
+| E34 | Insurance and Claims | B | B | B | ? | B | B | B | - | claims, provider-insurance |
+| E35 | Commission and Revenue Sharing | B | B | B | B | - | - | B | - | none |
+| E36 | Marketplace | B | b | B | B | B | B | B | b | none |
+| E37 | Search | b | b | - | - | - | - | B | b | none |
+| E38 | Notification | B | B | B | B | B | B | B | B | comms-client, provider-push, provider-apns, provider-push-sender, provider-otp |
+| E39 | Communication | B | B | B | B | b | b | B | b | none |
+| E40 | CRM and Engagement | B | b | B | B | b | b | B | - | engagement |
+| E41 | Ratings and Reputation | B | b | b | - | b | b | B | - | none |
+| E42 | AI Orchestration | B | b | - | B | - | - | B | - | ai-orchestration |
+| E43 | Knowledge and RAG | - | - | - | - | - | - | - | - | rag |
+| E44 | Workflow and Business Rules | B | B | B | B | B | B | B | - | maker-checker |
+| E45 | Integration and Interoperability | B | B | B | B | B | B | B | B | provider-runtime, provider-harness, provider-pacs, provider-lab, provider-transport, provider-webhook, providers |
+| E46 | Event and Messaging | B | B | B | B | B | B | B | B | event-inbox, inbox-runner |
+| E47 | Document and Media | B | B | B | B | B | B | B | - | provider-malware |
+| E48 | Audit and Compliance | B | B | B | B | B | B | B | ? | audit-chain, provider-audit |
+| E49 | Reporting and Analytics | B | B | B | B | B | B | B | - | none |
+| E50 | Observability | B | B | B | B | B | B | B | ? | slo, request-stats |
 
-Pinned shared packages (`@kiorex/engines` source is 0.11.1): kiorly-clinic 0.10.1, kiorex-platform 0.11.1, kiorly-pharmacy 0.10.0, kiorly-lab 0.9.1, kiorly-radiology 0.10.0. Contracts pins: kiorly-clinic 1.44.0, kiorex-platform 1.53.0, kiorly-pharmacy 1.51.0, kiorly-lab 1.49.0, kiorly-radiology 1.52.0 (index on disk is 1.53.0). 202 of 400 engine-product cells are BUILT.
+Pinned shared packages (`@kiorex/engines` source is 0.13.2): kiorly-clinic 0.13.2, kiorex-platform 0.13.1, kiorly-pharmacy 0.13.2, kiorly-lab 0.9.1, kiorly-radiology 0.13.1, kiorly-dental 0.13.1. Contracts pins: kiorly-clinic 1.60.0, kiorex-platform 1.63.0, kiorly-pharmacy 1.61.0, kiorly-lab 1.49.0, kiorly-radiology 1.63.0, kiorly-dental 1.63.0 (index on disk is 1.63.0). 323 of 400 engine-product cells are BUILT.
 
 ### Dependencies and cycles
 
-Reference design: 219 declared engine edges; observed from shared-module imports: 17. **Package cycles: 0 runtime, 0 including dev. Module import cycles inside `@kiorex/engines`: 0. Radiology-family package cycles: 0.** 38 workspace packages were read. Business-level cycles in the reference design (4 component(s)) are expected because workflows run both ways; they are not package cycles. Three observed shared-module edges are not in the reference design (E09 to E45, E10 to E45, E28 to E45, all through the shared webhook and transport helpers); the `providers.ts` aggregator edges are listed as aggregator imports.
+Reference design: 219 declared engine edges; observed from shared-module imports: 17. **Package cycles: 0 runtime, 0 including dev. Module import cycles inside `@kiorex/engines`: 0. Radiology-family package cycles: 0.** 44 workspace packages were read. Business-level cycles in the reference design (4 component(s)) are expected because workflows run both ways; they are not package cycles. Three observed shared-module edges are not in the reference design (E09 to E45, E10 to E45, E28 to E45, all through the shared webhook and transport helpers); the `providers.ts` aggregator edges are listed as aggregator imports.
 
 ### Events: registered vs real
 
-Contracts `1.53.0` index on disk: **175 events** (19 emitted, 4 kiorly-extra, 152 v2-draft); producers by registry metadata: kiorly-clinic 74, kiorex 55, kiorly-pharmacy 4, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 15, kiorly-dental 11, kiorly-products 1. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
+Contracts `1.63.0` index on disk: **181 events** (19 emitted, 4 kiorly-extra, 158 v2-draft); producers by registry metadata: kiorly-clinic 75, kiorex 55, kiorly-pharmacy 5, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 15, kiorly-dental 15, kiorly-products 1. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
 
-Emission evidence in source: 13 EMITTED_VIA_CONSTANT_OR_MAPPER, 157 EMITTED_DIRECT_SITE, 1 OTHER_REPO_ONLY_UNVERIFIED_ROLE, 4 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 53 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
+Emission evidence in source: 13 EMITTED_VIA_CONSTANT_OR_MAPPER, 163 EMITTED_DIRECT_SITE, 1 OTHER_REPO_ONLY_UNVERIFIED_ROLE, 4 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 53 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
 
 | Discrepancy | Count | Examples and meaning |
 |---|---|---|
@@ -769,56 +774,56 @@ Dimensions are independent and never averaged. `tests` uses the Phase 0 evidence
 
 | Engine | Build | Adopted / required | Tests | Deployed | Activation | Clinical | Vendor | Legal | Blockers |
 |---|---|---|---|---|---|---|---|---|---|
-| E01 Identity/Authentication | BUILT | 6/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Passport MFA policy switch is founder-only (launch guide s16); per-product auth modules duplicated (inventory note) |
-| E02 Authorization | BUILT | 5/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no shared ABAC/policy engine; Clinic roles not permissions |
-| E03 Multi-Tenancy | BUILT | 2/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | WhatsAppContactWindow has no tenant column; OtpChallenge pre-auth; cross-tenant B2B tables need their own authorisation tests (TEST_EVIDENCE) |
-| E04 Organization Management | BUILT | 4/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E05 Module and Vertical Registry | BUILT | 3/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E06 Entitlement and Feature Flag | BUILT | 3/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | flag gate copied three times (G-03) |
-| E07 Configuration | BUILT | 4/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E08 Localization | BUILT | 4/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E09 Provider Onboarding | BUILT | 2/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | licence verification vendor or EMS/EDA/MOH access (PROVIDER_WIRING) |
-| E10 Patient Identity | BUILT | 4/7 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | BLOCKED | PDPL counsel; licensed NID verification partner |
-| E11 Patient Management | BUILT | 5/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E12 Clinical Records | BUILT | 3/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | Clinic FHIR export absent |
-| E13 Scheduling | BUILT | 5/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E14 Queue Management | BUILT | 4/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E15 Clinical Order Engine | BUILT | 4/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E16 Prescription Engine | BUILT | 3/4 | FIXTURE_TESTED | DEPLOYED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | managed KMS key (paid) and SDK wiring; counsel on legal meaning of signature |
-| E17 Diagnostic Results | BUILT | 3/5 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | BLOCKED | NOT_APPLICABLE | NOT_APPLICABLE | pathologist and regulator review (Lab); radiologist sign-off policy (Radiology) |
-| E18 Referral | BUILT | 3/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E19 Consent and Data Sharing | BUILT | 4/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | no single consent engine; PatientConsentRevoked has no emission site; PDPL counsel |
-| E20 Clinical Terminology | BUILT | 2/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | LOINC licence controls not verified (handbook 03); no ICD/SNOMED service |
+| E01 Identity/Authentication | BUILT | 8/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | Passport MFA policy switch is founder-only (launch guide s16); per-product auth modules duplicated (inventory note) |
+| E02 Authorization | BUILT | 8/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no shared ABAC/policy engine; Clinic roles not permissions |
+| E03 Multi-Tenancy | BUILT | 8/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | WhatsAppContactWindow has no tenant column; OtpChallenge pre-auth; cross-tenant B2B tables need their own authorisation tests (TEST_EVIDENCE) |
+| E04 Organization Management | BUILT | 8/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E05 Module and Vertical Registry | BUILT | 6/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E06 Entitlement and Feature Flag | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | flag gate copied three times (G-03) |
+| E07 Configuration | BUILT | 8/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E08 Localization | BUILT | 8/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E09 Provider Onboarding | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | licence verification vendor or EMS/EDA/MOH access (PROVIDER_WIRING) |
+| E10 Patient Identity | BUILT | 6/7 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | BLOCKED | PDPL counsel; licensed NID verification partner |
+| E11 Patient Management | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E12 Clinical Records | BUILT | 5/5 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | Clinic FHIR export absent |
+| E13 Scheduling | BUILT | 6/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E14 Queue Management | BUILT | 6/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E15 Clinical Order Engine | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E16 Prescription Engine | BUILT | 4/4 | FIXTURE_TESTED | DEPLOYED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | managed KMS key (paid) and SDK wiring; counsel on legal meaning of signature |
+| E17 Diagnostic Results | BUILT | 5/5 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | BLOCKED | NOT_APPLICABLE | NOT_APPLICABLE | pathologist and regulator review (Lab); radiologist sign-off policy (Radiology) |
+| E18 Referral | BUILT | 6/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E19 Consent and Data Sharing | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | no single consent engine; PatientConsentRevoked has no emission site; PDPL counsel |
+| E20 Clinical Terminology | BUILT | 5/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | LOINC licence controls not verified (handbook 03); no ICD/SNOMED service |
 | E21 Care Pathway | BUILT | 4/4 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | care plans only for home/nurse; foundation |
 | E22 Clinical Safety | BUILT | 6/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | BLOCKED | NOT_APPLICABLE | NOT_APPLICABLE | rule approval and versioning workflow not proven in Clinic; Pharmacy rule approval OFF |
-| E23 Catalog | BUILT | 6/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E24 Pricing | BUILT | 5/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E25 Commerce Order | BUILT | 3/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E26 Inventory | BUILT | 3/5 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E27 Procurement | BUILT | 2/5 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E28 Fulfillment | BUILT | 3/4 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E29 Billing and Invoicing | BUILT | 5/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E30 Kiorly Pay | BUILT | 2/7 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | BLOCKED | licensed PSP agreements; counsel on funds flow (founder direction 26 Nov 2026) |
-| E31 Financial Ledger | BUILT | 2/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | single ledger invariants suite across products not run (Gate D not passed) |
-| E32 Reconciliation and Settlement | BUILT | 3/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | BLOCKED | BLOCKED | bank AIS/camt.053 agreement and consent; counsel gate for maker-checker settlement |
+| E23 Catalog | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E24 Pricing | BUILT | 8/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E25 Commerce Order | BUILT | 5/5 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E26 Inventory | BUILT | 5/5 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E27 Procurement | BUILT | 3/4 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E28 Fulfillment | BUILT | 4/4 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E29 Billing and Invoicing | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E30 Kiorly Pay | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | BLOCKED | licensed PSP agreements; counsel on funds flow (founder direction 26 Nov 2026) |
+| E31 Financial Ledger | BUILT | 6/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | single ledger invariants suite across products not run (Gate D not passed) |
+| E32 Reconciliation and Settlement | BUILT | 4/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | BLOCKED | BLOCKED | bank AIS/camt.053 agreement and consent; counsel gate for maker-checker settlement |
 | E33 Subscription | BUILT | 6/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E34 Insurance and Claims | BUILT | 3/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | no insurer connectivity; port and contracts only (FOUNDATION_ONLY) |
-| E35 Commission and Revenue Sharing | BUILT | 4/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | counsel gate and FD-10 (inventory) |
-| E36 Marketplace | BUILT | 4/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E34 Insurance and Claims | BUILT | 6/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | no insurer connectivity; port and contracts only (FOUNDATION_ONLY) |
+| E35 Commission and Revenue Sharing | BUILT | 5/5 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | counsel gate and FD-10 (inventory) |
+| E36 Marketplace | BUILT | 6/6 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
 | E37 Search | BUILT | 1/1 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E38 Notification | BUILT | 5/8 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | real SMS/WhatsApp/email/push providers (FD-04); FCM/APNs credentials |
-| E39 Communication | BUILT | 4/5 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | WhatsApp and video providers mocked |
+| E38 Notification | BUILT | 8/8 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | real SMS/WhatsApp/email/push providers (FD-04); FCM/APNs credentials |
+| E39 Communication | BUILT | 5/5 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | WhatsApp and video providers mocked |
 | E40 CRM and Engagement | BUILT | 4/4 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | marketing launch-locked until counsel signs; every growth money/messaging feature launch-locked (CLAUDE.md growth block) |
 | E41 Ratings and Reputation | BUILT | 2/2 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E42 AI Orchestration | BUILT | 3/6 | FIXTURE_TESTED | DEPLOYED | SIMULATED | BLOCKED | NOT_APPLICABLE | NOT_APPLICABLE | clinical AI forced OFF by manifest rule; no agent registry or evaluation harness |
-| E43 Knowledge and RAG | PLANNED | 0/6 | FIXTURE_TESTED | NOT_APPLICABLE | PLANNED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no indexed, access-controlled RAG; only the reference primitive (@kiorex/engines rag) |
-| E44 Workflow and Business Rules | BUILT | 4/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E45 Integration and Interoperability | BUILT | 7/8 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | PACS vendor, modality/Edge listener, analyzer hardware validation; Google OAuth client for Drive export |
-| E46 Event and Messaging | BUILT | 6/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no single replay authorisation path |
-| E47 Document and Media | BUILT | 4/8 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | malware scanner (clamd) not deployed; port FIXTURE_TESTED; upload scanning wired only behind KX_WIRE_MALWARE (OFF) |
-| E48 Audit and Compliance | BUILT | 4/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E49 Reporting and Analytics | BUILT | 4/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
-| E50 Observability | BUILT | 4/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no workspace-wide OTel or SLO stack; Gate F operations not passed |
+| E42 AI Orchestration | BUILT | 3/3 | FIXTURE_TESTED | DEPLOYED | SIMULATED | BLOCKED | NOT_APPLICABLE | NOT_APPLICABLE | clinical AI forced OFF by manifest rule; no agent registry or evaluation harness |
+| E43 Knowledge and RAG | PLANNED | 0/0 | FIXTURE_TESTED | NOT_APPLICABLE | PLANNED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no indexed, access-controlled RAG; only the reference primitive (@kiorex/engines rag) |
+| E44 Workflow and Business Rules | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E45 Integration and Interoperability | BUILT | 8/8 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | PACS vendor, modality/Edge listener, analyzer hardware validation; Google OAuth client for Drive export |
+| E46 Event and Messaging | BUILT | 8/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no single replay authorisation path |
+| E47 Document and Media | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | malware scanner (clamd) not deployed; port FIXTURE_TESTED; upload scanning wired only behind KX_WIRE_MALWARE (OFF) |
+| E48 Audit and Compliance | BUILT | 7/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E49 Reporting and Analytics | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
+| E50 Observability | BUILT | 7/8 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | no workspace-wide OTel or SLO stack; Gate F operations not passed |
 
 ### Prioritised gaps
 
@@ -852,11 +857,12 @@ Every route one product exposes to another is listed in `inbound-route-registry.
 
 | Product | Cross-product routes | Signature verified | GET handshakes (no payload) | Without verification |
 |---|---|---|---|---|
-| kiorly-clinic | 78 | 76 | 1 | 1 |
-| kiorex-platform | 28 | 27 | 0 | 1 |
-| kiorly-pharmacy | 6 | 5 | 1 | 0 |
+| kiorly-clinic | 79 | 77 | 1 | 1 |
+| kiorex-platform | 29 | 28 | 0 | 1 |
+| kiorly-pharmacy | 7 | 6 | 1 | 0 |
 | kiorly-lab | 25 | 24 | 1 | 0 |
-| kiorly-radiology | 11 | 11 | 0 | 0 |
+| kiorly-radiology | 12 | 12 | 0 | 0 |
+| kiorly-dental | 1 | 1 | 0 | 0 |
 
 Check rule R11 fails when a cross-product route has no verification on its call path, unless the route is in the `inboundWithoutSignature` ratchet with an ADR (empty today).
 

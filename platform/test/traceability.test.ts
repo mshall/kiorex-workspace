@@ -92,7 +92,8 @@ test("R10 fails when a scenario claims LOCAL_E2E_TESTED with a failed or skipped
 test("R11: every cross-product inbound route verifies a signature (or is a GET handshake), with a call chain", () => {
   const d = load(); const reg = d["inbound-route-registry.json"];
   let n = 0;
-  for (const p of Object.values<any>(reg.products)) for (const r of p.rows) if (r.crossProduct) { n++; assert.ok(["VERIFIED", "HANDSHAKE_NO_PAYLOAD"].includes(r.status), `${r.method} ${r.path} ${r.status}`); if (r.status === "VERIFIED") assert.ok(r.chain.length > 0); }
+  const allowed = new Set(d["fitness-baseline.json"].inboundWithoutSignature ?? []);
+  for (const [id, p] of Object.entries<any>(reg.products)) for (const r of p.rows) if (r.crossProduct) { n++; assert.ok(["VERIFIED", "HANDSHAKE_NO_PAYLOAD"].includes(r.status) || allowed.has(`${id} ${r.method} ${r.path}`), `${r.method} ${r.path} ${r.status}`); if (r.status === "VERIFIED") assert.ok(r.chain.length > 0); }
   assert.ok(n > 100, `expected the cross-product surface to be scanned, found ${n}`);
 });
 test("R11 fails when a cross-product route loses its signature verification", () => {
@@ -105,4 +106,24 @@ test("R11 fails on VERIFIED without a chain, and on a stale ratchet entry", () =
   assert.ok(failed(d, "R11"));
   const e = load(); e["fitness-baseline.json"].inboundWithoutSignature = ["kiorly-lab POST /integration/v1/nothing"];
   assert.ok(failed(e, "R11"));
+});
+
+test("R12: every missing required engine cell is a classified REAL_GAP, and adoption is mostly import-proven", () => {
+  const d = load();
+  for (const e of d["engine-readiness-matrix.json"].engines) for (const g of e.dimensions.adoption.realGaps) assert.equal(g.class, "REAL_GAP", `${e.engineId}:${g.product}`);
+  const built = d["engine-product-map.json"].rows.filter((r: any) => r.adoptionStatus === "BUILT");
+  assert.ok(built.filter((r: any) => /IMPORT_PROVEN/.test(r.basis)).length > built.length / 3, "import-proven share collapsed");
+  for (const r of built.filter((r: any) => r.productId === "N")) assert.match(r.basis, /INHERITED_FROM_CLINIC|IMPORT_PROVEN|PATH|CONTENT/);
+});
+test("R12 fails when adoption regresses, when a new adoption is not ratcheted, or when a missing cell is unclassified", () => {
+  const a = load(); const e = a["engine-readiness-matrix.json"].engines.find((x: any) => x.dimensions.adoption.adoptedProducts.length > 1); e.dimensions.adoption.adoptedProducts = e.dimensions.adoption.adoptedProducts.slice(1);
+  assert.ok(failed(a, "R12"));
+  const b = load(); b["fitness-baseline.json"].adoption.E01 = b["fitness-baseline.json"].adoption.E01.slice(1);
+  assert.ok(failed(b, "R12"));
+  const c = load(); c["engine-readiness-matrix.json"].engines[0].dimensions.adoption.realGaps.push({ product: "KX", class: "UNCLASSIFIED" });
+  assert.ok(failed(c, "R12"));
+});
+test("R12 fails on a new local re-implementation of a shared engine function", () => {
+  const d = load(); (d["engine-product-map.json"].localDuplicates.P ??= []).push({ name: "shapeArabic", module: "arabic-text", file: "apps/api/src/x.ts" });
+  assert.ok(failed(d, "R12"));
 });
