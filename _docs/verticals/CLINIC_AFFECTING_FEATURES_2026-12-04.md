@@ -15,3 +15,7 @@ Each feature below ships **ON** for Dental, Radiology and Pharmacy, and for NURS
 - **T05** Group classes with capacity (Pilates, hydrotherapy, post-op groups). Default proposed: OFF (founder list: touches the shared appointment model).
 
 Also noted: N05 incident register (Nurse only; joins this list if exposed to general clinics); S04 pay-by-link is OFF everywhere (live payments).
+
+## Decision (4 Dec 2026)
+
+Founder, relayed by the programme coordinator: "For the clinic gaps apply them as well for the new features". Contracts 1.62.0 (`kiorex-contracts` f6e9adf) turns the general-clinic side ON with no gate: `clinic.digital_forms` (S03), `clinic.insurance_claims` (S06, new), `clinic.feedback` (S08), `clinic.credential_alerts` (S12), `clinic.data_requests` (S19), and `clinic.group_sessions` (T05) for every clinic. S18 and S20 carry no flag. N09 stays under `clinic.session_plans` (separate clinical gate GKN1). Still OFF everywhere: dictation and clinical AI, live payments, controlled drugs, eRx legal validity.

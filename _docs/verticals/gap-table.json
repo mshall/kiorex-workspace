@@ -136,7 +136,7 @@
         "pharmacy": "ON",
         "nurse": "ON (NURSE edition orgs only)",
         "physio": "ON (pack_physio orgs only)",
-        "generalClinic": "OFF (founder list)"
+        "generalClinic": "ON (FC-WC, contracts 1.62.0)"
       },
       "clinicAffecting": true,
       "dependencies": "S17 (documents); counsel wording per form kind stays a human gate (forms cannot be signed until approved)",
@@ -148,7 +148,8 @@
         "wc-clinic-nurse-physio": "Clinic read FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 80921c77 / main cfd45788; contracts 1.56.0, engines 0.12.0; integration tests on a private DB, browser test on a private stack): /vertical/v1 forms-due lists the outcome questionnaires the physio asked for with the patient's own scores; Nurse has no forms engine yet (empty); form submission through Kiorex not served yet. Flags nurse.digital_forms, clinic.physio_digital_forms.",
         "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 990b615, 9bb94a8): KVF forms (vendored 1.4.0): bilingual templates authored by the pharmacy, signed forms published only with the legal-review reference, versions, counter and tablet filling with signature digest, changes highlighted for review; FormSubmitted (no answers) only with KX_EMIT_VERTICAL_EVENTS. Evidence: wc-forms.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
         "wc-patient": "LOCAL_E2E_TESTED (wc-patient, patient side): forms due from my providers, any provider form rendered (scales, choices, text, typed signature), answers checked against the published form; Kiorex keeps the answers digest only; kiosk FormSubmitted adds a receipt (1.59.0). Counsel wording per form kind stays a human gate at the provider. Evidence: kiorex-platform 9a7c9b51, 9ff8c819, 653d7f21, 25899904, a2befd02; contracts 1.57.0 fbc3b47, 1.58.0 0c32eb8, 1.59.0 72f1e75, 1.61.0 80cc1e1. Mock vertical products by default (VERTICALS_MODE=mock) until the products serve the 1.57.0 routes; not deployed."
-      }
+      },
+      "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.digital_forms ON."
     },
     {
       "id": "S04",
@@ -231,7 +232,7 @@
         "radiology": "ON",
         "pharmacy": "ON",
         "physio": "ON (pack_physio orgs only)",
-        "generalClinic": "OFF (founder list)",
+        "generalClinic": "ON (FC-WC, contracts 1.62.0)",
         "realPayer": "OFF (integration, sandbox evidence)"
       },
       "clinicAffecting": true,
@@ -243,7 +244,8 @@
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines insuranceCore): eligibility MANUAL or MOCK only (LIVE refused), exact payer/patient share, pre-authorisation state machine. Real payers stay OFF. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone). Update 54acc5a: InsuranceClaimStateChanged (stage PREAUTHORISATION) emitted behind dental.vertical_events (OFF).",
         "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
         "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 7b6e216): insuranceCore used for payers (REAL refused), contracted prices, splitShare, eligibility (MANUAL answer required, MOCK fixture), pre-authorisation state machine, claim transitions, mock adjudication, remittance, resubmission, denialSummary; InsuranceClaimStateChanged without member number only with KX_EMIT_VERTICAL_EVENTS. Evidence: wc-insurance.e2e 11/11; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
-      }
+      },
+      "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.insurance_claims added, ON (MANUAL/MOCK payers)."
     },
     {
       "id": "S07",
@@ -299,7 +301,7 @@
         "pharmacy": "ON",
         "nurse": "ON (NURSE edition orgs only)",
         "physio": "ON (pack_physio orgs only)",
-        "generalClinic": "OFF (founder list)"
+        "generalClinic": "ON (FC-WC, contracts 1.62.0)"
       },
       "clinicAffecting": true,
       "dependencies": "Hub templates approval (Meta) is a human step",
@@ -310,7 +312,8 @@
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines feedback): post-visit NPS survey, one response per visit, a low score opens a complaint with acknowledge and resolve due times; NPS summary. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone). Update 54acc5a: POST /v1/appointments/:id/feedback-invite queues the review invitation (dental.review_invitation) after a completed visit, once per visit, per dental.comms_via_hub.",
         "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
         "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy bed962d): invitation per sale with consent, public survey, NPS and satisfaction, low score opens one complaint per visit (24 h acknowledge, 72 h resolve, reopen). Remaining: kiorly-pharmacy REVIEW_INVITATION hub template is not in the contracts catalogue, so invitations use the Pharmacy sender. Evidence: wc-feedback-ledger.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
-      }
+      },
+      "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.feedback ON."
     },
     {
       "id": "S09",
@@ -428,7 +431,7 @@
         "pharmacy": "ON",
         "nurse": "ON (NURSE edition orgs only)",
         "physio": "ON (pack_physio orgs only)",
-        "generalClinic": "OFF (founder list)"
+        "generalClinic": "ON (FC-WC, contracts 1.62.0)"
       },
       "clinicAffecting": true,
       "dependencies": "Handoff 11(c): radiologists via Passport carry no verified credential today",
@@ -440,7 +443,8 @@
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines credentialExpiry): staff credentials recorded UNVERIFIED, verified by another named person, number masked in answers, effective status, expiry alerts (flag dental.credential_alerts), recorded not sent. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
         "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
         "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy b761c5e): StaffCredential with verification by another person, credentialExpiry decideRight on pharmacist sign-off (safety control: WARN default audits and alerts, ENFORCE refuses), expiry alerts 90/60/30/7/0. Remaining: founder decides when pharmacies switch to ENFORCE. Evidence: wc-credentials.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
-      }
+      },
+      "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.credential_alerts ON."
     },
     {
       "id": "S13",
@@ -620,7 +624,8 @@
         "wc-engines": "FIXTURE_TESTED (wc-engines, `ledgerExport`): one column set for every product, configurable VAT categories (inclusive or exclusive, exact per line), credit notes and refunds negative and linked, tax numbers as recorded, unknown VAT category reported (never zero), CSV with BOM and formula neutralising; records only, ADR-011 scan in the test. Remaining: products map documents and retire their own CSVs (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines ledgerExport): monthly accountant CSV of issued invoices with configured VAT categories (default exempt). No tax-authority filing (ADR-011). Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
         "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy bed962d): ledgerExport buildExport per branch and month, invoices and negative credit notes, configured VAT categories (unknown rate = problem), tax number as recorded; records only (ADR-011). Evidence: wc-feedback-ledger.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
-      }
+      },
+      "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. no flag (accountant export follows the product)."
     },
     {
       "id": "S19",
@@ -644,7 +649,7 @@
         "pharmacy": "ON",
         "nurse": "ON (NURSE edition orgs only)",
         "physio": "ON (pack_physio orgs only)",
-        "generalClinic": "OFF (founder list)"
+        "generalClinic": "ON (FC-WC, contracts 1.62.0)"
       },
       "clinicAffecting": true,
       "dependencies": "Counsel: retention periods per record type (Dental action 2)",
@@ -655,7 +660,8 @@
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines dataProtection): data requests (access, portability, correction, erasure, objection) with identity check before export; export manifest with per-record hashes; retention review retains everything until counsel-approved periods exist. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
         "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
         "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy ca2f333): dataProtection requests (identity first, deadline, one extension), hashed access/portability ZIP, erasure plan and disposal run (no counsel period = keep, legal hold wins), anonymisation of profile, form answers and delivery addresses only. Remaining: counsel periods and deadlines. Evidence: wc-privacy.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
-      }
+      },
+      "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.data_requests ON."
     },
     {
       "id": "S20",
@@ -687,7 +693,8 @@
       "todayEvidence": "Radiology and Dental done (axe only). Clinic, Pharmacy: not yet.",
       "status": {
         "wc-dental": "PARTIAL (wc-dental): automated pass done: axe WCAG 2.2 A/AA plus best practice, no console or CSP error, no horizontal scroll, on every Dental screen including #/calendar, #/practice and the pay page, in EN and AR (RTL), light and dark, desktop and phone (web.e2e.test.ts, KX_REQUIRE_BROWSER=1); keyboard path for the drag-and-drop calendar (Move dialog). Remaining: a manual screen-reader pass in Arabic (VoiceOver/NVDA) by a person. Evidence: kiorly-dental 34aa596."
-      }
+      },
+      "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. no flag (accessibility and theme parity)."
     },
     {
       "id": "S21",
@@ -1760,7 +1767,8 @@
       "todayEvidence": "Handoff 11(d).",
       "status": {
         "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 80921c77 / main cfd45788; contracts 1.56.0, engines 0.12.0; integration tests on a private DB, browser test on a private stack): visit plans pause (future visits released, no renewal while paused), resume from a date (exactly the owed visits on the usual weekdays and time), extend by weeks or sessions after the last visit. Behind the existing launch-locked nurse.care_plans / clinic.session_plans (GKN1)."
-      }
+      },
+      "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. unchanged: clinic.session_plans keeps its separate clinical gate GKN1."
     },
     {
       "id": "N10",
@@ -1894,7 +1902,7 @@
       "flag": "`clinic.group_sessions`",
       "defaults": {
         "physio": "ON (pack_physio)",
-        "generalClinic": "OFF (founder list: touches the shared appointment model)"
+        "generalClinic": "ON (FC-WC, contracts 1.62.0)"
       },
       "clinicAffecting": true,
       "dependencies": "Appointment model change in Clinic",
@@ -1902,7 +1910,8 @@
       "todayEvidence": "Not built.",
       "status": {
         "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 80921c77 / main cfd45788; contracts 1.56.0, engines 0.12.0; integration tests on a private DB, browser test on a private stack): group classes with capacity (exact under parallel bookings), waitlist in order, a cancellation promotes the first waiting patient, attendance. Seats are not appointments or invoices yet (billing a class seat is a follow-up). Flag clinic.group_sessions."
-      }
+      },
+      "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.group_sessions available to every clinic (pack scope removed)."
     },
     {
       "id": "T06",
