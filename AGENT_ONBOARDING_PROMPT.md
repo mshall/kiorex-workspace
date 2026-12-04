@@ -1,6 +1,6 @@
 # First-read prompt for any AI agent joining Kiorex and Kiorly
 
-Paste this as the first message, or attach this file. Updated 4 Dec 2026. Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
+Paste this as the first message, or attach this file. Updated 4 Dec 2026 (evening). Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
 
 ---
 
@@ -14,7 +14,7 @@ You are joining a long-running healthcare-ecosystem build for the founder (Moham
 6. `_docs/payments/README.md` (Kiorly Pay orchestration: mandate, architecture, tracker, final status report 83.5/100, founder checklist).
 7. `_docs/guides/AGENT_WORKING_METHOD.md` (worktrees, private databases, push hooks).
 
-Products today: Kiorly Clinic (Nurse edition, Physiotherapy pack), Pharmacy, Lab, Radiology (`kiorly-radiology`, private), Dental (`kiorly-dental`, own public repo since 4 Dec), the Kiorly staff app; Kiorex marketplace and patient app, Kiorex Passport (one identity for all six Kiorly products), Kiorly Pay. Current programme: make Dental, Radiology, Pharmacy, Nurse and Physiotherapy world-class, shared-first (handoff section 9, rules 11-13).
+Products today: Kiorly Clinic (Nurse edition, Physiotherapy pack), Pharmacy, Lab, Radiology (`kiorly-radiology`, private), Dental (`kiorly-dental`, own public repo since 4 Dec), the Kiorly staff app; Kiorex marketplace and patient app, Kiorex Passport (one identity for all six Kiorly products), Kiorly Pay. Current programme: make Dental, Radiology, Pharmacy, Nurse and Physiotherapy world-class, shared-first (handoff section 9, rules 11-16; status in section 11 and `_docs/verticals/gap-table.json`). Before touching feedback, patient trust, flags, migrations or CI, read handoff rules 14-16 and the migration-naming and CI notes in section 2. Nothing is 'done' without the evidence label and the commit.
 
 ## Rules you must follow (full list in handoff section 9)
 - Evidence first: code, tests and commits beat READMEs and diagrams. Use the labels PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_E2E_TESTED, DEPLOYED, SIGNED_IN_VERIFIED, ENABLED, UNVERIFIED, BLOCKED, NOT_APPLICABLE. If you did not prove it, write UNVERIFIED. Never write "complete".
