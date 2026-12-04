@@ -16,20 +16,20 @@
  },
  "rules": "Audit only. No tax-authority filing (ADR-011); clinical AI off; controlled drugs blocked; eRx never legally valid; safety controls are never flags (ADR-025); nothing on for Dr Ahmed's organisation without the founder.",
  "totals": {
-  "rows": 39,
+  "rows": 41,
   "byPriority": {
-   "MUST": 10,
+   "MUST": 12,
    "SHOULD": 27,
    "NICE": 2
   },
   "byScope": {
-   "SHARED": 25,
-   "CLINIC-ONLY": 14
+   "SHARED": 26,
+   "CLINIC-ONLY": 15
   },
   "byPilotRisk": {
-   "LOW": 23,
+   "LOW": 24,
    "HIGH": 5,
-   "MEDIUM": 11
+   "MEDIUM": 12
   }
  },
  "top15BuildOrder": [
@@ -867,6 +867,48 @@
    "flagOrRollout": "clinic.session_plans stays launch-locked (GKN1); founder decides for general clinics",
    "size": "S",
    "coversApprovedRow": "N09",
+   "comparedWith": ""
+  },
+  {
+   "id": "CM40",
+   "area": "Onboarding: ON-04 provider-policy strip and document reading (OB-22)",
+   "today": "caed2b6e added an always-on provider-policy strip and a document-reading action to the ON-04 checklist and POST /onboarding/document-intelligence.",
+   "file": "apps/api/src/onboarding/onboarding.service.ts, onboarding.controller.ts; apps/web/src/features/onboarding/onboarding-checklist.tsx",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "Rule 16: an existing Clinic screen changed without founder approval.",
+   "modification": "Gate the strip, the action and the route behind clinic.onboarding_provider_policy (OFF = the checklist exactly as before and 403 on the route); advice through engines adviceFor (OB-23). DONE: clinics-management ee4c2f90 / 84e4750e.",
+   "priority": "MUST",
+   "scope": "CLINIC-ONLY",
+   "reuse": "engines providerOnboarding.adviceFor",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "none while OFF"
+   },
+   "flagOrRollout": "clinic.onboarding_provider_policy OFF (contracts 1.73.0)",
+   "size": "S",
+   "coversApprovedRow": "OB-22, OB-23",
+   "comparedWith": ""
+  },
+  {
+   "id": "CM41",
+   "area": "Onboarding: engine workflow, credential-led restriction, staff-invite credentials, credential events, org-import receiver (wave 3)",
+   "today": "ON-04 computed locally; PRVER is local; credential events not sent; the org-import receiver was ungated.",
+   "file": "apps/api/src/onboarding/workflow/*; clinician-verification/*; users/invitations/*; marketplace/kiorex-import.service.ts",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "Provider onboarding (ADR-109): one durable workflow, credential-led restriction, events to Kiorex.",
+   "modification": "One engine OnboardingRecord per organisation (the only state machine); a lapsed or rejected licence restricts only prescribing and listing for that clinician; invited clinicians need their licence first; ProviderCredentialStatusChanged events; the receiver behind its flag. The saved application (OB-09) is mirrored through a MOCK port until close-platform wave 2.",
+   "priority": "MUST",
+   "scope": "SHARED",
+   "reuse": "engines 0.14.0 providerOnboardingWorkflow, contracts 1.72.0 events",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "additive ProviderOnboardingRecord table",
+    "staffWorkflowChange": "clinicians invited after it is switched on need a verified licence before prescribing"
+   },
+   "flagOrRollout": "clinic.onboarding_engine, clinic.credential_events, clinic.org_import_receiver OFF (contracts 1.74.0)",
+   "size": "L",
+   "coversApprovedRow": "OB-24, OB-25, wave 3",
    "comparedWith": ""
   }
  ],
