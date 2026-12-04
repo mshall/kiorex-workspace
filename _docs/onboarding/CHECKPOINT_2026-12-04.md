@@ -8,7 +8,7 @@
 
 | Repo | Branch | Tip | Notes |
 |---|---|---|---|
-| `kiorex-workspace` | `main` | `26173ee` | engines 0.13.4 (`d58ed31`) + handoff sync |
+| `kiorex-workspace` | `main` | `d93f5ad` | engines 0.13.4 (`d58ed31`) + handoff sync |
 | `kiorex-platform` | `main` | `e99690ba` | PR [#2](https://github.com/mshall/kiorex-platform/pull/2) merged — E09 adapters |
 | `kiorly-pharmacy` | `main` | `f156812` | Connect `providerPolicy` + engines 0.13.4 |
 | `kiorly-lab` | `main` | `c565c90` | Connect `providerPolicy` + engines 0.13.4 |
