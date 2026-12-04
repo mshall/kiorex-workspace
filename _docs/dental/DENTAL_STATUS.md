@@ -2,7 +2,7 @@
 
 > **4 Dec 2026: Kiorly Dental now lives in its own repository, `mshall/kiorly-dental` (ADR-107).** Paths below that say `kiorly-radiology/packages/dental-domain` or `kiorly-radiology/apps/dental-*` are the history before the move; the same paths now live in `kiorly-dental`.
 
-Dental is BETA with dental.* flags off.
+Dental is GA (founder decision 4 Dec 2026, kiorly-dental 1079229): base capabilities are on by default, including the waiting-room queue. Each practice opens for patient and clinical work once a Kiorly admin records gate GDN1 (a credentialed dentist's clinical safety review) through `POST /v1/admin/organizations/:id/activation`; until then it shows "pending clinical safety review". Vendor-, counsel- and regulator-dependent flags stay off and launch-locked.
 
 > Consolidated 1 Dec 2026 from 3 documents (see `_docs/DOC_MAP.md`). Status labels in each part are unchanged; the earlier files stay in git history.
 
@@ -107,7 +107,7 @@ Known failures that are not from this work: `url-policy.unit.spec` fails in the 
 
 ### Honest notes on decisions
 
-The manifest says BETA, not GA, and says why. Consent approval records a legal review reference typed by the approver; the software cannot know whether the review happened. The demo seed approves forms with the reference `DEMO-DATA-NOT-A-LEGAL-REVIEW` so a test environment can be clicked through; it refuses to run in production. The patient app shows an estimate only when every item has a price and never shows zero for an unpriced plan. A prescription record is never described as an electronic or legally valid prescription. Payments are not charges; invoices are the clinic's own record and nothing is reported to a tax authority.
+The manifest says GA (4 Dec 2026); GDN1 is enforced per practice instead of by a product label, and only a Kiorly admin can record it. Consent approval records a legal review reference typed by the approver; the software cannot know whether the review happened. The demo seed approves forms with the reference `DEMO-DATA-NOT-A-LEGAL-REVIEW` so a test environment can be clicked through; it refuses to run in production. The patient app shows an estimate only when every item has a price and never shows zero for an unpriced plan. A prescription record is never described as an electronic or legally valid prescription. Payments are not charges; invoices are the clinic's own record and nothing is reported to a tax authority.
 
 ---
 

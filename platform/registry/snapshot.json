@@ -555,7 +555,7 @@
   {
     "id": "dental",
     "version": "0.1.0",
-    "status": "BETA",
+    "status": "GA",
     "permissions": [
       "dental.admin",
       "dental.assist",
@@ -603,7 +603,7 @@
       "dental.patient_app [locked]",
       "dental.provider_insurance [locked]",
       "dental.provider_splits [on]",
-      "dental.queue [locked]",
+      "dental.queue [on]",
       "dental.referrer_portal [on]",
       "dental.rx_templates [on]",
       "dental.self_checkin [on]",

@@ -16,7 +16,7 @@ Dental runs inside the Radiology repository (ADR-095). Status: `DENTAL_STATUS.md
 
 _Former file: `_docs/dental/DENTAL_PRODUCT_GUIDE.md`_
 
-Status: **BETA in the manifest, not GA.** The software is complete for the work listed below and tested locally; it is not deployed, and the clinical safety review (gate GDN1), counsel review of consent wording, real adapters and production sign-in are human or vendor actions listed in `DENTAL_STATUS.md`. Diagrams: `DENTAL_PRODUCT_GUIDE.md`. Operations: `kiorly-radiology/apps/dental-api/Docs/RUNBOOKS.md`.
+Status: **GA** (4 Dec 2026): available to every entitled practice; each practice opens for patient and clinical work once a Kiorly admin records the GDN1 clinical safety review for it, and shows "pending clinical safety review" until then. Earlier status note: The software is complete for the work listed below and tested locally; it is not deployed, and the clinical safety review (gate GDN1), counsel review of consent wording, real adapters and production sign-in are human or vendor actions listed in `DENTAL_STATUS.md`. Diagrams: `DENTAL_PRODUCT_GUIDE.md`. Operations: `kiorly-radiology/apps/dental-api/Docs/RUNBOOKS.md`.
 
 ### What it is
 
