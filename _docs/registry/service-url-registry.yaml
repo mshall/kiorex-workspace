@@ -349,6 +349,8 @@ services:
     note: "3 Dec 2026 (founder approval): kx-test only. One CDN host; the radiology-web container serves /app/ and proxies its API on the same origin (CloudFront type api, every path to the origin). PACS is fixture-only; the Orthanc image archive stays off."
     env:
       RM_PUBLIC_BASE_URL: "{url:kiorly.radiology}"
+      RM_PASSPORT_ISSUER: "{url:kiorex.passport}"
+      RM_PASSPORT_WEB_CLIENT_ID: "kiorly-radiology-web"
   - id: kiorly.dental
     domain: kiorly
     label: dental
@@ -362,6 +364,8 @@ services:
     note: "3 Dec 2026 (founder approval): kx-test only. dental-web serves /app/ and proxies dental-api on the same origin. KD_CORS_ORIGINS is its own origin only (same-origin calls need no CORS; it gives the deploy tool the required dental URL file)."
     env:
       KD_CORS_ORIGINS: "{url:kiorly.dental}"
+      KD_PASSPORT_ISSUER: "{url:kiorex.passport}"
+      KD_PASSPORT_WEB_CLIENT_ID: "kiorly-dental-web"
   - id: kiorly.admin
     domain: kiorly
     label: admin
