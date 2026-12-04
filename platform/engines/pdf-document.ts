@@ -98,13 +98,19 @@ export function documentHash(spec: DocumentSpec): string {
   return createHash("sha256").update(JSON.stringify(canon({ title: spec.title, direction: spec.direction, blocks: spec.blocks }))).digest("hex");
 }
 
-interface DrawText { x: number; y: number; size: number; gids: number[]; color?: [number, number, number] }
-interface PageOps { texts: DrawText[]; lines: Array<[number, number, number, number]>; rects: Array<[number, number, number, number]> }
+export interface DrawText { x: number; y: number; size: number; gids: number[]; width: number; color?: [number, number, number] }
+export interface PageOps { texts: DrawText[]; lines: Array<[number, number, number, number]>; rects: Array<[number, number, number, number]> }
 const SIZES = { A4: [595.28, 841.89], A5: [419.53, 595.28] } as const;
 const INK: [number, number, number] = [0.106, 0.122, 0.231]; const INDIGO: [number, number, number] = [0.216, 0.188, 0.639]; const MUTED: [number, number, number] = [0.35, 0.37, 0.45];
 
 /** Render the document. Throws FONT_MISSING_GLYPHS when the font cannot draw a character (names the code points). */
 export function renderPdf(spec: DocumentSpec, font: Font, opts: { seal?: Seal; documentId?: string } = {}): Buffer {
+  const l = layoutDocument(spec, font, opts);
+  return writePdf(spec, font, l.pages, l.used, l.toUnicode, l.width, l.height, opts.documentId);
+}
+export interface Layout { pages: PageOps[]; width: number; height: number; used: Set<number>; toUnicode: Map<number, number>; qrBox?: { x: number; y: number; w: number; h: number } }
+/** Page layout without writing bytes: every text run with its position and width, lines, QR modules (used by renderPdf, and by tests to check overlaps). */
+export function layoutDocument(spec: DocumentSpec, font: Font, opts: { seal?: Seal } = {}): Layout {
   const [W, H] = SIZES[spec.pageSize ?? "A4"]; const M = 48; const left = M; const right = W - M; const width = right - left; const rtl = spec.direction === "rtl";
   const used = new Set<number>(); const missing = new Set<number>(); const toUnicode = new Map<number, number>();
   const glyphs = (visual: string) => [...visual].map((ch) => { const cp = ch.codePointAt(0)!; const g = font.cmap.get(cp) ?? (cp === 0xa0 ? font.cmap.get(0x20) : undefined); if (!g) { if (cp !== 0x200f && cp !== 0x200e) missing.add(cp); return 0; } used.add(g); if (!toUnicode.has(g)) toUnicode.set(g, cp); return g; });
@@ -127,13 +133,22 @@ export function renderPdf(spec: DocumentSpec, font: Font, opts: { seal?: Seal; d
     return out;
   };
   const pages: PageOps[] = []; let page: PageOps = { texts: [], lines: [], rects: [] }; pages.push(page);
-  const bottom = M + (opts.seal ? 118 : 28); let y = H - M;
+  // Seal footer, measured before the body so the reserved space fits it: QR on one side, text wrapped in the column beside it (never over the QR).
+  const Q = 80; const sealX0 = rtl ? left + Q + 12 : left; const sealX1 = rtl ? right : right - Q - 12;
+  const sealL = opts.seal ? (opts.seal.labels ?? SEAL_LABELS[spec.direction]) : undefined;
+  const sealLines: Array<[string, number, [number, number, number]]> = opts.seal && sealL ? [
+    ...wrap(`${sealL.verify}: ${opts.seal.verifyUrl}`, 9, sealX1 - sealX0).map((t): [string, number, [number, number, number]] => [t, 9, INDIGO]),
+    ...wrap(`${sealL.code}: ${opts.seal.verificationCode}`, 10, sealX1 - sealX0).map((t): [string, number, [number, number, number]] => [t, 10, INK]),
+    ...wrap(`${sealL.seal}: ${documentHash(spec)}`, 7, sealX1 - sealX0).map((t): [string, number, [number, number, number]] => [t, 7, MUTED]),
+  ] : [];
+  const sealH = Math.max(Q, sealLines.reduce((a, [, sz]) => a + sz * 1.5, 0));
+  const bottom = M + (opts.seal ? sealH + 38 : 28); let y = H - M;
   const newPage = () => { page = { texts: [], lines: [], rects: [] }; pages.push(page); y = H - M; };
   const need = (h: number) => { if (y - h < bottom) newPage(); };
   /** Draw one line inside [x0, x1]; `align` start follows the line's paragraph direction. */
   const put = (s: string, size: number, x0: number, x1: number, color: [number, number, number] = INK, align: "start" | "end" = "start") => {
     const d = lineDir(s); const g = glyphs(toVisual(s, d)); const w = widthOf(g, size); const startRight = (d === "rtl") !== (align === "end");
-    page.texts.push({ x: startRight ? x1 - w : x0, y, size, gids: g, color });
+    page.texts.push({ x: startRight ? x1 - w : x0, y, size, gids: g, width: w, color });
   };
   const para = (text: string, size: number, color: [number, number, number] = INK) => { for (const l of wrap(text, size, width)) { need(size * 1.5); y -= size * 1.5; put(l, size, left, right, color); } };
   const colsX = (fr: number[]) => { const tot = fr.reduce((a, b) => a + b, 0); const xs: Array<[number, number]> = []; let acc = 0; for (const f of fr) { const a = left + (acc / tot) * width; acc += f; const b = left + (acc / tot) * width; xs.push(rtl ? [right - (b - left), right - (a - left)] : [a, b]); } return xs; };
@@ -160,18 +175,17 @@ export function renderPdf(spec: DocumentSpec, font: Font, opts: { seal?: Seal; d
   // footers: page numbers on every page, the seal on the last
   const total = pages.length;
   pages.forEach((p, i) => { page = p; y = M - 10; put(`${spec.footerText ? `${spec.footerText}  ·  ` : ""}${i + 1} / ${total}`, 8, left, right, MUTED, "end"); });
+  let qrBox: Layout["qrBox"];
   if (opts.seal) {
-    page = pages[total - 1]!; const s = opts.seal; const L = s.labels ?? SEAL_LABELS[spec.direction]; const qr = encodeQr(s.verifyUrl); const q = 80; const mod = q / (qr.size + 8);
-    const qx = rtl ? left : right - q; const qy = M + 4; // module rectangles overlap slightly so no hairline seams appear between them
+    page = pages[total - 1]!; const s = opts.seal; const qr = encodeQr(s.verifyUrl); const q = Q; const mod = q / (qr.size + 8);
+    const blockTop = M + 4 + sealH;
+    const qx = rtl ? left : right - q; const qy = blockTop - q; qrBox = { x: qx, y: qy, w: q, h: q }; // module rectangles overlap slightly so no hairline seams appear between them
     for (let r = 0; r < qr.size; r++) { let c = 0; while (c < qr.size) { if (!qr.modules[r]![c]) { c++; continue; } let e = c; while (e < qr.size && qr.modules[r]![e]) e++; page.rects.push([qx + (c + 4) * mod, qy + q - (r + 5) * mod - 0.03, (e - c) * mod + 0.03, mod + 0.06]); c = e; } }
-    const tx0 = rtl ? left + q + 12 : left; const tx1 = rtl ? right : right - q - 12;
-    page.lines.push([left, M + q + 12, right, M + q + 12]);
-    y = M + q - 2; put(`${L.verify}: ${s.verifyUrl}`, 9, tx0, tx1, INDIGO);
-    y -= 15; put(`${L.code}: ${s.verificationCode}`, 10, tx0, tx1);
-    y -= 15; put(`${L.seal}: ${documentHash(spec)}`, 7, tx0, tx1, MUTED);
+    page.lines.push([left, blockTop + 8, right, blockTop + 8]);
+    y = blockTop; for (const [t, sz, color] of sealLines) { y -= sz * 1.5; put(t, sz, sealX0, sealX1, color); }
     if (missing.size) die("FONT_MISSING_GLYPHS", `the font cannot draw: ${[...missing].map((c) => `U+${c.toString(16).toUpperCase()}`).join(", ")}`);
   }
-  return writePdf(spec, font, pages, used, toUnicode, W, H, opts.documentId);
+  return { pages, width: W, height: H, used, toUnicode, ...(qrBox ? { qrBox } : {}) };
 }
 
 const pdfHexText = (s: string) => `<FEFF${[...Buffer.from(s, "utf16le")].reduce((a, _b, i, arr) => (i % 2 ? a : a + arr[i + 1]!.toString(16).padStart(2, "0") + arr[i]!.toString(16).padStart(2, "0")), "").toUpperCase()}>`;

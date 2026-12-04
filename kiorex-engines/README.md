@@ -24,7 +24,7 @@ Before writing reusable runtime code in a product, look here. If it is missing, 
 | E22/E24 maker-checker | `makerChecker` | none | `decideMakerChecker({state, makerId}, {id, qualified}, pendingState)`, map the codes to your messages |
 | E02 parity | `policy` | none | `policy.parityMismatches(roleTable, permissions)` must be `[]` |
 
-### Vertical world-class engines (0.12.0, wave 1 `wc-engines`, contracts pin 1.56.0)
+### Vertical world-class engines (0.12.0 and 0.13.0, wave 1 `wc-engines`, contracts pin 1.56.0)
 
 Shared by two or more of Dental, Radiology, Pharmacy, Nurse and Physio (gap table rows in `_docs/verticals/gap-table.json`). Products bind them through the KVF adapter or directly; flags stay in the products (`<vertical>.*`, contracts 1.56.0). All provider adapters are FIXTURE_TESTED; none is verified against a real provider.
 
@@ -41,7 +41,10 @@ Shared by two or more of Dental, Radiology, Pharmacy, Nurse and Physio (gap tabl
 | S19 | `dataProtection` | retention decisions per market and record type (no counsel-approved period = retain; legal hold wins), `disposalRun`, data-subject requests with market deadlines, identity first, one extension, `erasurePlan`, `exportManifest` with hashes | market pack periods and deadlines; the actual disposal and export |
 | S22 port | `providerSpeech` | `SpeechPort`, fixture adapter, `acceptDraft` (only the author accepts; nothing reaches a record automatically) | nothing until a provider and the clinical-use decision; flags stay OFF |
 | S25 | `routePlanner` | `planRoutes` (cheapest insertion + 2-opt, windows, shifts, skills, capacity, unassigned with reason), `estimatedMatrix` (haversine; plans labelled ESTIMATED) | stops and workers; a maps-provider matrix once approved |
+| S09 core | `xlsxWriter` (0.13.0) | `.xlsx` workbooks without a library: several sheets, typed columns (text, integer, number, exact money from minor units with the currency exponent, real dates, percent, boolean), bold frozen header, column widths, autofilter, right-to-left sheets; text is never a formula; deterministic bytes; `xlsxSimple(name, header, rows)` keeps Pharmacy's former signature | its rows; replaces local copies (Pharmacy `common/xlsx-writer.ts`) |
 | S26 port | `objectStore` | `ObjectStorePort`, upload policy (sniffed type, size per category, fail-closed malware scan, keys without patient data), `readFor` (tenant check + hash check), fixture and S3-compatible SigV4 REST adapter (no `@aws-sdk`) | a bucket per environment (infra approval), `malware` adapter |
+
+0.13.0 also fixes the S17 seal footer on A5 (the hash and URL wrap in the column beside the QR; the footer grows to fit). `layoutDocument` exposes the page layout for checks.
 
 `providerSigv4` gained `payloadHash` (binary bodies) and `presignV4` (query-string URLs), both checked against AWS's published S3 examples. `dayMath` holds the shared calendar-date helpers.
 

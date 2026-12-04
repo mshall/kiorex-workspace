@@ -22,7 +22,7 @@ import { malwareFamily, EICAR } from "../engines/provider-malware.ts";
 import { presignV4, signV4 } from "../engines/provider-sigv4.ts";
 import { capacityBytes, encodeQr, formatBits, rsDivisor, rsRemainder, versionBits } from "../engines/qr-code.ts";
 import { baseDirection, shapeArabic, toVisual, visualOrder } from "../engines/arabic-text.ts";
-import { documentHash, parseTrueType, readCmap, renderPdf, subsetFont, DocumentError, type DocumentSpec } from "../engines/pdf-document.ts";
+import { documentHash, layoutDocument, parseTrueType, readCmap, renderPdf, subsetFont, DocumentError, type DocumentSpec } from "../engines/pdf-document.ts";
 import type { BuildCtx } from "../engines/provider-family.ts";
 
 const ctx = (values: Record<string, string> = {}, transport: BuildCtx["transport"] = async () => ({ status: 200, headers: {}, body: "" })): BuildCtx =>
@@ -385,12 +385,12 @@ test("S17 Arabic shaping and bidi: contextual forms, lam-alef, numbers and Latin
   assert.equal(visualOrder("المبلغ 1,500.00 ج.م", "rtl"), "م.ج 1,500.00 غلبملا");
 });
 // Synthetic TrueType font: head, hhea, maxp, hmtx, cmap (format 4), loca, glyf with one composite glyph.
-function testFont(): Buffer {
+function testFont(unitsPerEm = 1000): Buffer {
   const cps = [0x20, 0x41, 0x42, 0x31, 0xfeb3, 0xfefc, 0xfee1, 0x30, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x3a, 0x2f]; // space A B 1, three Arabic presentation forms, then the other hex digits, ":" and "/" for the seal
   const n = cps.length + 2; // .notdef + mapped + one composite (gid n-1, uses gid 2)
   const glyf: Buffer[] = []; const loca = [0];
   for (let g = 0; g < n; g++) { let b: Buffer; if (g === 0 || g === 1) b = Buffer.alloc(0); else if (g === n - 1) { b = Buffer.alloc(10 + 8); b.writeInt16BE(-1, 0); b.writeUInt16BE(0x0001, 10); b.writeUInt16BE(2, 12); } else { b = Buffer.alloc(12); b.writeInt16BE(1, 0); } glyf.push(b); loca.push(loca.at(-1)! + b.length); }
-  const head = Buffer.alloc(54); head.writeUInt32BE(0x00010000, 0); head.writeUInt32BE(0x5f0f3cf5, 12); head.writeUInt16BE(1000, 18); head.writeInt16BE(-50, 36); head.writeInt16BE(-200, 38); head.writeInt16BE(1000, 40); head.writeInt16BE(800, 42); head.writeInt16BE(1, 50);
+  const head = Buffer.alloc(54); head.writeUInt32BE(0x00010000, 0); head.writeUInt32BE(0x5f0f3cf5, 12); head.writeUInt16BE(unitsPerEm, 18); head.writeInt16BE(-50, 36); head.writeInt16BE(-200, 38); head.writeInt16BE(1000, 40); head.writeInt16BE(800, 42); head.writeInt16BE(1, 50);
   const hhea = Buffer.alloc(36); hhea.writeUInt32BE(0x00010000, 0); hhea.writeInt16BE(800, 4); hhea.writeInt16BE(-200, 6); hhea.writeUInt16BE(n, 34);
   const maxp = Buffer.alloc(6); maxp.writeUInt32BE(0x00005000, 0); maxp.writeUInt16BE(n, 4);
   const hmtx = Buffer.alloc(4 * n); for (let g = 0; g < n; g++) hmtx.writeUInt16BE(g === 1 ? 250 : 500 + g, 4 * g);
@@ -432,9 +432,72 @@ test("S17 PDF: valid structure, embedded subset with ToUnicode, deterministic by
   const long: DocumentSpec = { ...spec, blocks: Array.from({ length: 80 }, () => ({ kind: "paragraph" as const, text: "AB 1 AB 1 AB 1" })) };
   assert.ok((renderPdf(long, f).toString("latin1").match(/\/Type \/Page /g) ?? []).length >= 2, "paginates");
 });
+test("S17 seal footer: on A4 and A5, in both directions, no text overlaps the QR code or leaves the page (Pharmacy wave 2 report: hash line over the QR on A5)", () => {
+  const f = parseTrueType(testFont(850), "TestFont"); // about 0.6 em per glyph, like the digits of a real text font (Pharmacy's case)
+  for (const pageSize of ["A4", "A5"] as const) for (const direction of ["rtl", "ltr"] as const) {
+    const spec: DocumentSpec = { direction, pageSize, title: "AB", createdAt: "2026-12-04T10:00:00Z", blocks: [{ kind: "paragraph", text: "AB 1 سلام" }] };
+    const l = layoutDocument(spec, f, { seal: { verificationCode: "AB1AB1", verifyUrl: "AB://ABABABABAB/1/ABAB1ABAB1ABAB1ABAB1", labels: { code: "A", verify: "B", seal: "A" } } });
+    const q = l.qrBox!; const last = l.pages.at(-1)!;
+    for (const t of last.texts) {
+      const top = t.y + t.size; const bottom = t.y - t.size * 0.25;
+      const overlaps = t.x < q.x + q.w && t.x + t.width > q.x && bottom < q.y + q.h && top > q.y;
+      assert.ok(!overlaps, `${pageSize} ${direction}: text at x=${t.x.toFixed(1)}..${(t.x + t.width).toFixed(1)} y=${t.y.toFixed(1)} overlaps the QR ${q.x.toFixed(1)}..${(q.x + q.w).toFixed(1)}`);
+      assert.ok(t.x >= 47.9 && t.x + t.width <= l.width - 47.9, `${pageSize} ${direction}: text leaves the margins`);
+    }
+  }
+});
 const SYSTEM_ARABIC_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf";
 test("S17 with a real Arabic TrueType font (local only: uses the font when this machine has it)", { skip: existsSync(SYSTEM_ARABIC_FONT) ? false : "no system Arabic TrueType font on this machine" }, () => {
   const f = parseTrueType(readFileSync(SYSTEM_ARABIC_FONT), "ArialUnicodeMS");
   const pdf = renderPdf({ direction: "rtl", title: "فاتورة", createdAt: "2026-12-04T10:00:00Z", blocks: [{ kind: "title", text: "فاتورة رقم INV-2026-0042" }, { kind: "paragraph", text: "شكراً لزيارتكم، المبلغ 2,100.00 ج.م" }] }, f, { seal: { verificationCode: "KX7Q-2M4P", verifyUrl: "https://verify.kiorex.com/d/KX7Q2M4P" } });
   assert.ok(pdf.length < 200_000, `subset keeps the file small (${pdf.length} bytes from a ${f.bytes.length}-byte font)`);
+});
+
+// ───────────── S09 core: shared XLSX writer ─────────────
+import { crc32 as zlibCrc32 } from "node:zlib";
+import { columnName, crc32, dateSerial, minorToDecimal, sheetName, xlsxSimple, xlsxWorkbook, zipStore, XlsxError } from "../engines/xlsx-writer.ts";
+/** Minimal ZIP reader for the tests: walks the central directory and checks every entry's CRC with node:zlib. */
+function unzip(b: Buffer): Map<string, string> {
+  const eocd = b.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06])); const n = b.readUInt16LE(eocd + 10); let p = b.readUInt32LE(eocd + 16); const out = new Map<string, string>();
+  for (let i = 0; i < n; i++) {
+    assert.equal(b.readUInt32LE(p), 0x02014b50); const crc = b.readUInt32LE(p + 16); const size = b.readUInt32LE(p + 20); const nl = b.readUInt16LE(p + 28); const off = b.readUInt32LE(p + 42); const name = b.toString("utf8", p + 46, p + 46 + nl);
+    assert.equal(b.readUInt32LE(off), 0x04034b50); assert.equal(b.readUInt16LE(off + 8), 0, "stored"); const data = b.subarray(off + 30 + b.readUInt16LE(off + 26), off + 30 + b.readUInt16LE(off + 26) + size);
+    assert.equal(zlibCrc32(data) >>> 0, crc, `${name} CRC`); out.set(name, data.toString("utf8")); p += 46 + nl + b.readUInt16LE(p + 30) + b.readUInt16LE(p + 32);
+  }
+  return out;
+}
+test("S09 XLSX helpers: CRC-32 equals node:zlib, column letters, exact money, spreadsheet date serials, valid unique sheet names", () => {
+  for (const s of ["", "a", "123456789", "مرحبا", "x".repeat(10_000)]) assert.equal(crc32(Buffer.from(s)), zlibCrc32(Buffer.from(s)) >>> 0);
+  assert.equal(crc32(Buffer.from("123456789")), 0xcbf43926, "CRC-32 check value");
+  assert.deepEqual([0, 25, 26, 701, 702, 16383].map(columnName), ["A", "Z", "AA", "ZZ", "AAA", "XFD"]); assert.throws(() => columnName(16384));
+  assert.deepEqual([minorToDecimal(150050, 2), minorToDecimal(-5, 2), minorToDecimal(1250, 3), minorToDecimal(100, 0), minorToDecimal(9007199254740991, 2)], ["1500.50", "-0.05", "1.250", "100", "90071992547409.91"]);
+  assert.throws(() => minorToDecimal(1.5, 2), XlsxError);
+  assert.deepEqual([dateSerial("1900-03-01"), dateSerial("2024-01-01"), dateSerial("2026-12-04")], [61, 45292, 46360]); assert.throws(() => dateSerial("2026-02-30"), /no such date/);
+  const taken = new Set<string>(); assert.deepEqual([sheetName("Sales: Q4/2026", taken), sheetName("sales: q4/2026", taken), sheetName("", taken), sheetName("x".repeat(40), taken)], ["Sales  Q4 2026", "sales  q4 2026 (2)", "Sheet", "x".repeat(31)]);
+});
+test("S09 XLSX workbook: valid package, typed cells, formulas stay text, bold frozen header, RTL sheet, deterministic, limits enforced", () => {
+  const book = xlsxWorkbook([
+    { name: "مبيعات", rightToLeft: true, columns: [{ header: "التاريخ", kind: "date" }, { header: "الصنف" }, { header: "الكمية", kind: "integer" }, { header: "المبلغ", kind: "money", exponent: 2 }, { header: "الضريبة", kind: "percent" }, { header: "مرتجع", kind: "boolean" }],
+      rows: [["2026-12-04", "=cmd|' /C calc'!A0", 3, 150050, 0.14, false], ["2026-12-05", "Panadol <500mg> & co", null, -500, 0, true], [undefined, "", 7]] },
+    { name: "Stock", columns: [{ header: "SKU" }, { header: "On hand", kind: "integer" }, { header: "Cost (KWD)", kind: "money", exponent: 3 }], rows: [["LIDO", 18, 1250]], autoFilter: false, freezeHeader: false },
+  ], { title: "Pharmacy report", createdAt: "2026-12-04T10:00:00Z" });
+  const z = unzip(book);
+  assert.deepEqual([...z.keys()], ["[Content_Types].xml", "_rels/.rels", "docProps/core.xml", "xl/workbook.xml", "xl/_rels/workbook.xml.rels", "xl/styles.xml", "xl/worksheets/sheet1.xml", "xl/worksheets/sheet2.xml"]);
+  const s1 = z.get("xl/worksheets/sheet1.xml")!; const s2 = z.get("xl/worksheets/sheet2.xml")!;
+  assert.match(s1, /<c r="A2" s="7"><v>46360<\/v><\/c>/, "real date"); assert.match(s1, /<c r="D2" s="3"><v>1500\.50<\/v><\/c>/, "exact money"); assert.match(s1, /<c r="D3" s="3"><v>-5\.00<\/v><\/c>/);
+  assert.match(s1, /<c r="B2" t="inlineStr"><is><t xml:space="preserve">=cmd\|' \/C calc'!A0<\/t><\/is><\/c>/, "formula-looking text is an inline string"); assert.doesNotMatch(s1, /<f>/, "no formulas at all");
+  assert.match(s1, /Panadol &lt;500mg&gt; &amp; co/); assert.match(s1, /<c r="E2" s="8"><v>0\.14<\/v><\/c>/); assert.match(s1, /<c r="F3" t="b"><v>1<\/v><\/c>/);
+  assert.match(s1, /<row r="4"><c r="C4" s="2"><v>7<\/v><\/c><\/row>/, "empty cells are omitted");
+  assert.match(s1, /rightToLeft="1"/); assert.match(s1, /state="frozen"/); assert.match(s1, /<autoFilter ref="A1:F4"\/>/); assert.match(s1, /<c r="A1" t="inlineStr" s="1">/, "bold header");
+  assert.doesNotMatch(s2, /frozen|autoFilter|rightToLeft/); assert.match(s2, /<v>1\.250<\/v>/);
+  assert.match(z.get("xl/workbook.xml")!, /<sheet name="مبيعات" sheetId="1" r:id="rId1"\/><sheet name="Stock" sheetId="2" r:id="rId2"\/>/);
+  assert.match(z.get("xl/_rels/workbook.xml.rels")!, /Target="styles.xml"/); assert.match(z.get("docProps/core.xml")!, /<dc:title>Pharmacy report<\/dc:title>/);
+  for (const [name, xml] of z) assert.ok(xml.startsWith("<?xml") && !/[\u0000-\u0008]/.test(xml), `${name} is clean XML`);
+  assert.deepEqual(xlsxWorkbook([{ name: "a", columns: [{ header: "h" }], rows: [["x"]] }]), xlsxWorkbook([{ name: "a", columns: [{ header: "h" }], rows: [["x"]] }]), "deterministic");
+  assert.throws(() => xlsxWorkbook([]), /at least one sheet/); assert.throws(() => xlsxWorkbook([{ name: "a", columns: [{ header: "h" }], rows: [["x", "y"]] }]), /2 cells for 1 columns/);
+  assert.throws(() => xlsxWorkbook([{ name: "a", columns: [{ header: "d", kind: "date" }], rows: [["04/12/2026"]] }]), /YYYY-MM-DD/);
+  assert.throws(() => xlsxWorkbook([{ name: "a", columns: [{ header: "m", kind: "money" }], rows: [[12.5]] }]), /integer minor units/);
+  assert.match(unzip(xlsxSimple("Report", ["A", "B"], [["x", 1]])).get("xl/worksheets/sheet1.xml")!, /<c r="B2" s="9"><v>1<\/v><\/c>/, "simple form keeps Pharmacy's signature");
+  assert.equal(unzip(zipStore([["a.txt", Buffer.from("hello")]])).get("a.txt"), "hello");
+  assert.doesNotMatch(readFileSync(join(import.meta.dirname, "..", "engines", "xlsx-writer.ts"), "utf8"), /from\s+["']node:zlib/, "engines import only node:crypto");
 });
