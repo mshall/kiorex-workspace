@@ -681,7 +681,10 @@
         "OB-14"
       ],
       "owner": "mobile-sync",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "mobile-sync": "BUILT, FIXTURE_TESTED (mobile-sync): kiorly main d6f4e33. Me tab, Onboarding and credentials, behind a flag that is off by default (build EXPO_PUBLIC_KIORLY_ONBOARDING=on, or bootstrap kiorex.staff_onboarding true; proposed key, not yet catalogued in contracts). Application status, steps verified and steps that need the person, read-only activation gates; credential status from CREDENTIAL tasks, where FIXTURE or SIMULATED never reads as verified. Camera capture with quality hints (too small, over 10 MB blocked, cut off or sideways), upload to the application (object store through the platform, Idempotency-Key), then the task evidence (contract attachProviderTaskEvidence); online only, nothing kept on the phone. Passport invitations: accept or decline (served routes); one that needs a credential is accepted only after capture (credential_evidence_ref). Uses the person's Passport access token, never a Radiology or Dental product token. Evidence: src/__tests__/onboarding.test.tsx 12 (logic, and rendered screens with the platform and Passport mocked over fetch, EN and AR); full staff-app jest 687 (685 pass, 2 skipped) on 3 cold runs; typecheck clean; web export check OK; npm audit 0. Remaining: applicant routes GET /me/provider-applications, GET .../activation-gates, POST .../documents (OB-14, close-platform); credential_required on Passport invitations and acceptance with credential_evidence_ref (OB-17); a catalogued flag key; a run against kx-test once served."
+      }
     },
     {
       "id": "OB-32",
