@@ -333,7 +333,7 @@
         "OB-09",
         "OB-07"
       ],
-      "owner": "close-platform",
+      "owner": "kiorex-reviews",
       "wave": 2
     },
     {
@@ -353,7 +353,7 @@
       "dependsOn": [
         "OB-09"
       ],
-      "owner": "close-platform",
+      "owner": "super-admin-org-onboarding",
       "wave": 2
     },
     {
@@ -440,7 +440,7 @@
       "dependsOn": [
         "OB-09"
       ],
-      "owner": "close-platform",
+      "owner": "kiorex-reliability",
       "wave": 2
     },
     {
@@ -482,7 +482,7 @@
         "OB-09",
         "OB-17"
       ],
-      "owner": "close-platform",
+      "owner": "super-admin-org-onboarding",
       "wave": 2
     },
     {
@@ -721,7 +721,7 @@
         "OB-29",
         "OB-30"
       ],
-      "owner": "close-platform",
+      "owner": "close-e2e",
       "wave": 4
     },
     {
@@ -740,7 +740,7 @@
       "dependsOn": [
         "OB-09"
       ],
-      "owner": "close-platform",
+      "owner": "close-e2e",
       "wave": 4
     },
     {
@@ -759,7 +759,7 @@
       "dependsOn": [
         "OB-09"
       ],
-      "owner": "close-platform",
+      "owner": "kiorex-reviews (after OB-14)",
       "wave": 4
     },
     {
@@ -778,7 +778,7 @@
       "dependsOn": [
         "OB-19"
       ],
-      "owner": "close-platform",
+      "owner": "kiorex-reliability",
       "wave": 4
     },
     {
