@@ -503,6 +503,7 @@ Both products are built as production products and stay OFF until these close. O
 | 18.10 | Penetration test, clinical safety case, native-speaker clinical review of Arabic text | Both | F |
 | 18.11 | Hosting: deploy topology, object store, backups, scheduler, Prometheus scrape (deploy session; AWS test, Huawei Egypt for production per the environment rule) | Both | F |
 | 18.12 | Real-device and Android runs, store submission, the iOS 27 large-title check on the remaining patient screens | Apps | F, T |
+| 18.13 | **Dental and Radiology plan prices** (added 4 Dec 2026). Both products are now presented as available on the Kiorly site (Beta and pilot labels removed, kiorex-account 007627f). Prices are never invented: until the founder sets the Dental and Radiology plans in the plans contract, the site shows "Pricing to be announced" for them. Patient-app Dental plans stay unadvertised while counsel is pending. | Both | F |
 
 ## 19. Founder decisions of 3 Dec 2026 (cross-product closure pass)
 Recorded from the founder's answers to the open items of the cross-product harness (gap ids in `platform/traceability/gap-list.json`). Implementation is with the named sessions; nothing here is deployed or switched on in a live environment.
