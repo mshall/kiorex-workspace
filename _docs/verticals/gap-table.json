@@ -82,7 +82,8 @@
         "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `scheduling`): free slots from local opening hours (DST-safe), turnover buffer, lead time and horizon; holds of 1 to 30 minutes that block the slot, SLOT_TAKEN on overlap, CONFIRMED/RELEASED/EXPIRED idempotent, sweeper list; deposit recorded from a FIXED or PERCENT policy, never charged; VerticalBookingHeld and VerticalBookingHoldResolved payloads valid against 1.56.0. Not yet adopted by Dental or Radiology (wave 2); patient side is wc-patient. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, Dental side on KVF scheduling): free slots per chair from opening hours, chair bookings, downtime and live holds; hold, confirm into a booked appointment and chair booking, release, expiry sweep; deposit recorded from a configured policy, never charged. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone). Update 54acc5a: VerticalBookingHeld and VerticalBookingHoldResolved emitted behind dental.vertical_events (launch-locked OFF; Kiorex consumers in kiorex-platform 25899904), contract-validated, ids only.",
         "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): /vertical/v1 reads plus holds (Clinic SlotHold rules, idempotent on holdRef, 409 SLOT_UNAVAILABLE, home services refused) and confirmation that books the linked patient once through the marketplace booking rules. General clinics 404.",
-        "wc-patient": "LOCAL_E2E_TESTED (wc-patient, patient side): providers, services and the provider's free times; held time with countdown, idempotent on the app key, SLOT_UNAVAILABLE/HOLD_EXPIRED; confirm with deposit recorded, never charged; Kiorex launch gates kept (radiology bookings, Dental category, home visits GHV1+GHV2); web and app; hold events consumed (1.59.0). Evidence: kiorex-platform 9a7c9b51, 9ff8c819, 653d7f21, 25899904, a2befd02; contracts 1.57.0 fbc3b47, 1.58.0 0c32eb8, 1.59.0 72f1e75, 1.61.0 80cc1e1. Mock vertical products by default (VERTICALS_MODE=mock) until the products serve the 1.57.0 routes; not deployed."
+        "wc-patient": "LOCAL_E2E_TESTED (wc-patient, patient side): providers, services and the provider's free times; held time with countdown, idempotent on the app key, SLOT_UNAVAILABLE/HOLD_EXPIRED; confirm with deposit recorded, never charged; Kiorex launch gates kept (radiology bookings, Dental category, home visits GHV1+GHV2); web and app; hold events consumed (1.59.0). Evidence: kiorex-platform 9a7c9b51, 9ff8c819, 653d7f21, 25899904, a2befd02; contracts 1.57.0 fbc3b47, 1.58.0 0c32eb8, 1.59.0 72f1e75, 1.61.0 80cc1e1. Mock vertical products by default (VERTICALS_MODE=mock) until the products serve the 1.57.0 routes; not deployed.",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 85a2178, 508c01a): booking holds on the machine's slots (exclusion constraint), confirm into a KIOREX booking, sweep on expiry; contracts 1.57.0 /vertical/v1 providers, services, slots and holds through the shared KVF router (KVF 1.5.0, HTTP e2e with real signed requests). Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       }
     },
     {
@@ -111,7 +112,8 @@
       "status": {
         "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `waitlist`): candidates by priority then arrival within their window, weekday and resource; patients without contact consent listed for a phone call only; offers fan out (1 to 20) and lapse; the first acceptance wins, later ones are told TAKEN. Sending goes through the hub (product side, wave 2). Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, KVF waitlist): waitlist entries, offers to opted-in patients only (others listed for a phone call), first acceptance wins. Offers recorded; sending is the MessagingHub's job. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone). Update 54acc5a: each offer is queued to the MessagingHub (dental.waitlist_offer, OPTED_IN, Kiorex-linked patients only) per dental.comms_via_hub (launch-locked; shadow = dry run, primary with dental.messaging = sent by the hub); vertical events behind dental.vertical_events (OFF).",
-        "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): waitlist gated by the vertical flag only for a NURSE organisation or a physiotherapist in a pack_physio clinic (clinic.physio_waitlist); doctors and general clinics unchanged."
+        "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): waitlist gated by the vertical flag only for a NURSE organisation or a physiotherapist in a pack_physio clinic (clinic.physio_waitlist); doctors and general clinics unchanged.",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 16e3cd9, KVF waitlist): staff-set priority, a cancellation offers the freed slot to the best 3 consenting candidates, the first of two parallel acceptances books it (unique index), offers lapse; others listed for a phone call; hub template radiology.waitlist_offer. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       }
     },
     {
@@ -147,7 +149,8 @@
         "wc-dental": "FIXTURE_TESTED (wc-dental, KVF forms): bilingual form templates, publish of a signed form needs a legal-review reference, versioning, submissions with answer hash and change list against the previous one, minors signed by a guardian. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone). Update 54acc5a: FormSubmitted emitted behind dental.vertical_events (OFF), answers never included (hash only).",
         "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): outcome questionnaire as a form and its submission from the patient app (digest checked, scored with the shared instruments, idempotent). Nurse has no forms engine yet.",
         "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 990b615, 9bb94a8): KVF forms (vendored 1.4.0): bilingual templates authored by the pharmacy, signed forms published only with the legal-review reference, versions, counter and tablet filling with signature digest, changes highlighted for review; FormSubmitted (no answers) only with KX_EMIT_VERTICAL_EVENTS. Evidence: wc-forms.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
-        "wc-patient": "LOCAL_E2E_TESTED (wc-patient, patient side): forms due from my providers, any provider form rendered (scales, choices, text, typed signature), answers checked against the published form; Kiorex keeps the answers digest only; kiosk FormSubmitted adds a receipt (1.59.0). Counsel wording per form kind stays a human gate at the provider. Evidence: kiorex-platform 9a7c9b51, 9ff8c819, 653d7f21, 25899904, a2befd02; contracts 1.57.0 fbc3b47, 1.58.0 0c32eb8, 1.59.0 72f1e75, 1.61.0 80cc1e1. Mock vertical products by default (VERTICALS_MODE=mock) until the products serve the 1.57.0 routes; not deployed."
+        "wc-patient": "LOCAL_E2E_TESTED (wc-patient, patient side): forms due from my providers, any provider form rendered (scales, choices, text, typed signature), answers checked against the published form; Kiorex keeps the answers digest only; kiosk FormSubmitted adds a receipt (1.59.0). Counsel wording per form kind stays a human gate at the provider. Evidence: kiorex-platform 9a7c9b51, 9ff8c819, 653d7f21, 25899904, a2befd02; contracts 1.57.0 fbc3b47, 1.58.0 0c32eb8, 1.59.0 72f1e75, 1.61.0 80cc1e1. Mock vertical products by default (VERTICALS_MODE=mock) until the products serve the 1.57.0 routes; not deployed.",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 4414c43, 508c01a, 3a53249): bilingual versioned forms on KVF forms, signature only with legal-review reference, submissions from staff, kiosk or app with digest and diff; forms due and app submission over /vertical/v1; staff Operations tab. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       },
       "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.digital_forms ON."
     },
@@ -180,7 +183,8 @@
       "size": "S",
       "todayEvidence": "Product clients BUILT and FIXTURE/SIMULATED tested (Kiorly Pay final report); no live provider.",
       "status": {
-        "wc-dental": "FIXTURE_TESTED (wc-dental), behind dental.kiorly_pay (always OFF until live payments: PSP sandbox, Gate D): billing staff make an expiring (1 to 30 days), revocable pay link for one issued invoice with a balance (only the secret's sha256 stored); public page /app/pay.html shows only practice, invoice number and amount due (no patient name or items) and starts the existing Kiorly Pay patient flow for that invoice (idempotent per attempt, redirect allow-list, invoice moves only on the signed callback); staff copy the link, nothing is sent from here. Portal balance payment was already built (WS5). Evidence: kiorly-dental 34aa596, test/pay-links.e2e.test.ts against a signed stand-in of the product API, web.e2e pay-page test with axe."
+        "wc-dental": "FIXTURE_TESTED (wc-dental), behind dental.kiorly_pay (always OFF until live payments: PSP sandbox, Gate D): billing staff make an expiring (1 to 30 days), revocable pay link for one issued invoice with a balance (only the secret's sha256 stored); public page /app/pay.html shows only practice, invoice number and amount due (no patient name or items) and starts the existing Kiorly Pay patient flow for that invoice (idempotent per attempt, redirect allow-list, invoice moves only on the signed callback); staff copy the link, nothing is sent from here. Portal balance payment was already built (WS5). Evidence: kiorly-dental 34aa596, test/pay-links.e2e.test.ts against a signed stand-in of the product API, web.e2e pay-page test with axe.",
+        "wc-radiology": "UNCHANGED (wc-radiology): online payment clients BUILT behind radiology.kiorly_pay, which stays OFF (always-off: live payments; PSP sandbox and Gate D are human)."
       }
     },
     {
@@ -243,7 +247,8 @@
         "wc-engines": "FIXTURE_TESTED (wc-engines, `insuranceCore`, core): payer and plan registry, contracted price lists by date (plan beats payer; no price is never zero), patient share (copay, coverage, annual limit, exclusions; sums exact), eligibility MANUAL or deterministic MOCK (REAL refused), pre-authorisation and claim state machines equal to contracts 1.56.0 enums, idempotent ClaimBook, adjudication, remittance, short payment, resubmission, denialSummary, InsuranceClaimStateChanged data without member number. Remaining: product sides in wave 2; real payer adapters stay OFF until sandbox evidence (NPHIES/UHI not built). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines insuranceCore): eligibility MANUAL or MOCK only (LIVE refused), exact payer/patient share, pre-authorisation state machine. Real payers stay OFF. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone). Update 54acc5a: InsuranceClaimStateChanged (stage PREAUTHORISATION) emitted behind dental.vertical_events (OFF).",
         "wc-clinic-nurse-physio": "REGISTERED (wc-clinic-nurse-physio): the Nurse and Physio flags for this row are in the Clinic registry with orgScope (general clinics OFF, proven in wc-org-scope.node.test.ts and the browser test); the Nurse/Physio adoption of the shared module is not built yet.",
-        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 7b6e216): insuranceCore used for payers (REAL refused), contracted prices, splitShare, eligibility (MANUAL answer required, MOCK fixture), pre-authorisation state machine, claim transitions, mock adjudication, remittance, resubmission, denialSummary; InsuranceClaimStateChanged without member number only with KX_EMIT_VERTICAL_EVENTS. Evidence: wc-insurance.e2e 11/11; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 7b6e216): insuranceCore used for payers (REAL refused), contracted prices, splitShare, eligibility (MANUAL answer required, MOCK fixture), pre-authorisation state machine, claim transitions, mock adjudication, remittance, resubmission, denialSummary; InsuranceClaimStateChanged without member number only with KX_EMIT_VERTICAL_EVENTS. Evidence: wc-insurance.e2e 11/11; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology d7547cc, 3a53249): payers, price lists, eligibility (MOCK), pre-authorisation, claim lifecycle and denial summary on engines insuranceCore; MANUAL/MOCK payers only; staff claims list in the Operations tab. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       },
       "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.insurance_claims added, ON (MANUAL/MOCK payers)."
     },
@@ -276,7 +281,8 @@
         "wc-engines": "FIXTURE_TESTED (wc-engines, `followupReminders`): periodic, supply-refill, next-session and recommended-date rules; due list (UPCOMING/DUE/OVERDUE/LAPSED, booked subjects skipped); consent-aware MessagingHub requests with idempotent keys, attempt cap and spacing; outcome conversion. Remaining: products supply anchors and send through commsClient (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines followupReminders): six-monthly check-up due list and reminder plan with consent per channel. Recorded, not sent. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone). Update 54acc5a: POST /v1/followups/queue queues the planned recall reminders to the MessagingHub (dental.recall_reminder) per dental.comms_via_hub; each once by the plan's idempotency key.",
         "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): physiotherapy next-session due list (engines followupReminders); sending stays the hub's job.",
-        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy e0ee0be): followupReminders dueList, planReminders (consent, cap, spacing, idempotent keys) and outcomeStats for the medication-sync collection rule, sent through NotificationsService (hub purpose RECALL_REMINDER), every 6 hours. Evidence: wc-care.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy e0ee0be): followupReminders dueList, planReminders (consent, cap, spacing, idempotent keys) and outcomeStats for the medication-sync collection rule, sent through NotificationsService (hub purpose RECALL_REMINDER), every 6 hours. Evidence: wc-care.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 16e3cd9, engines followupReminders): reminders for recommended follow-up imaging from open coded follow-ups (R02), consent-aware, 3 attempts 7 days apart, outcome stats; hub template radiology.recall_reminder. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       }
     },
     {
@@ -311,7 +317,8 @@
         "wc-engines": "FIXTURE_TESTED (wc-engines, `feedback`): survey validation, NPS and satisfaction, low-score rule, one REVIEW_INVITATION per visit, complaint desk with SLA, overdue list and reopen. Remaining: product screens (wave 2); hub template approval (Meta) is a human step; general clinics OFF (founder list). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines feedback): post-visit NPS survey, one response per visit, a low score opens a complaint with acknowledge and resolve due times; NPS summary. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone). Update 54acc5a: POST /v1/appointments/:id/feedback-invite queues the review invitation (dental.review_invitation) after a completed visit, once per visit, per dental.comms_via_hub.",
         "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): post-visit feedback (engines feedback); a low score opens one complaint ticket with SLA dates; manager acknowledges and resolves with a note. The Kiorex survey page (contracts 1.63.0) is not wired yet.",
-        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy bed962d): invitation per sale with consent, public survey, NPS and satisfaction, low score opens one complaint per visit (24 h acknowledge, 72 h resolve, reopen). Remaining: kiorly-pharmacy REVIEW_INVITATION hub template is not in the contracts catalogue, so invitations use the Pharmacy sender. Evidence: wc-feedback-ledger.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy bed962d): invitation per sale with consent, public survey, NPS and satisfaction, low score opens one complaint per visit (24 h acknowledge, 72 h resolve, reopen). Remaining: kiorly-pharmacy REVIEW_INVITATION hub template is not in the contracts catalogue, so invitations use the Pharmacy sender. Evidence: wc-feedback-ledger.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 16e3cd9, 2e553a5): post-visit invitation with consent; in-app and staff NPS; a low score opens one complaint (24 h / 72 h); on the one Kiorex form (contracts 1.63.0): sv1 token per visit, answers via POST /vertical/v1/surveys/{ref}/responses in KVF 1.6.0. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       },
       "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.feedback ON."
     },
@@ -346,7 +353,8 @@
         "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `reporting` definitions): six KPIs with explicit numerator and denominator (utilisation, no-show, cancellation, charges per provider, collection, average wait) per branch, provider, resource or day; zero denominator is no data, not 0%; formula-safe RFC 4180 CSV. Dashboards, schedules and XLSX are wave 2 product work. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, KVF reporting): KPIs by branch, dentist, chair or day with numerator and denominator, CSV export (formula-safe) in #/practice/kpis. Scheduled report e-mail not built. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
         "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): manager dashboard (visits by outcome and clinician, completion and no-show rates) without patient data.",
-        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 9539506): 8 pharmacy KPIs in the KVF KpiDef shape with numerator and denominator per branch and all branches (summed facts), CSV (KVF toCsv) and XLSX export (writer in apps/api/src/common/xlsx-writer.ts, candidate for engines), scheduled staff e-mails. Evidence: wc-analytics.e2e 5/5, analytics.node; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 9539506): 8 pharmacy KPIs in the KVF KpiDef shape with numerator and denominator per branch and all branches (summed facts), CSV (KVF toCsv) and XLSX export (writer in apps/api/src/common/xlsx-writer.ts, candidate for engines), scheduled staff e-mails. Evidence: wc-analytics.e2e 5/5, analytics.node; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology c8a7408): KPIs by modality and machine, utilisation against configured capacity (none = no data), turnaround against the centre's targets, CSV. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       }
     },
     {
@@ -377,7 +385,8 @@
       "status": {
         "wc-engines": "FIXTURE_TESTED (wc-engines, `inventoryCore`, core): items, lots with expiry, append-only movement ledger, FEFO, expired and quarantined lots never consumed (safety control), kits per procedure all-or-nothing, adjustments with reason, expiry write-off, near-expiry list, min/max reorder lines for procurement, usage per procedure. Remaining: product persistence and KVF port binding (wave 2); Pharmacy keeps its own inventory until merged. Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines inventoryCore): items, lots with expiry, receive, consume per procedure, adjust; over-consumption refused; near-expiry and reorder lists. Commands are stored and replayed per organisation (the engine keeps private state). Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): stock ledger on engines inventoryCore: first expiry first, expired lots never used, a shortage refuses everything, idempotent receive and use, serialised per organisation (parallel use never below zero), reorder and near-expiry lists. Bug fixed red then green: a retried use was not detected (engine keys per lot), so stock would have been used twice."
+        "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): stock ledger on engines inventoryCore: first expiry first, expired lots never used, a shortage refuses everything, idempotent receive and use, serialised per organisation (parallel use never below zero), reorder and near-expiry lists. Bug fixed red then green: a retried use was not detected (engine keys per lot), so stock would have been used twice.",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology ffc6e70, 3a53249): lots, expiry, kits per service, append-only movements, reorder and write-off on engines inventoryCore; Operations tab receive and lists. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       }
     },
     {
@@ -406,7 +415,8 @@
       "status": {
         "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `assets`): equipment register checks, maintenance and calibration due (OK, DUE_SOON, OVERDUE, NEVER_DONE), downtime log (one open at a time), blocking intervals for the scheduler when downtime is open or a blocking calibration has lapsed. No validation or certification claim. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, KVF assets): equipment register, maintenance due list, downtime open and close; open downtime on a chair blocks booking and calendar moves. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): physiotherapy equipment: service log moves the next due date, downtime needs a reason, overdue flag."
+        "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): physiotherapy equipment: service log moves the next due date, downtime needs a reason, overdue flag.",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology e8bcc3e, KVF assets): schedules and maintenance log, CALIBRATION_LAPSED blocks booking until recorded, planned downtime occupies slots, breakdown lists affected bookings; no certification claim. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       }
     },
     {
@@ -442,7 +452,8 @@
         "wc-engines": "FIXTURE_TESTED (wc-engines, `credentialExpiry`, rule): effective status on a date, decideRight (fail-safe: unverified, suspended, revoked, expired or missing never grant; earliest expiry bounds the decision; organisation-scoped), expiry alerts at 90/60/30/7/0 days with dedupe keys, verification by another person only; kinds and statuses equal to contracts 1.56.0. Remaining: credential store and signing check in wc-radiology wave 2 (see wc-passport entry). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines credentialExpiry): staff credentials recorded UNVERIFIED, verified by another named person, number masked in answers, effective status, expiry alerts (flag dental.credential_alerts), recorded not sent. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
         "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): licence expiry alerts at 90/60/30/7 days and once expired, managers only (engines credentialExpiry); the block on expired credentials is never flagged.",
-        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy b761c5e): StaffCredential with verification by another person, credentialExpiry decideRight on pharmacist sign-off (safety control: WARN default audits and alerts, ENFORCE refuses), expiry alerts 90/60/30/7/0. Remaining: founder decides when pharmacies switch to ENFORCE. Evidence: wc-credentials.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy b761c5e): StaffCredential with verification by another person, credentialExpiry decideRight on pharmacist sign-off (safety control: WARN default audits and alerts, ENFORCE refuses), expiry alerts 90/60/30/7/0. Remaining: founder decides when pharmacies switch to ENFORCE. Evidence: wc-credentials.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 6564c18): credential register (two people), expiry alerts; report signing and screening-rule approval checked against the register, never the token. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       },
       "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.credential_alerts ON."
     },
@@ -589,7 +600,8 @@
       "status": {
         "wc-engines": "FIXTURE_TESTED (wc-engines, `pdfDocument` + `arabicText` + `qrCode`): Arabic contextual shaping and lam-alef, bidi for mixed Arabic/Latin/numbers, RTL layout (title, heading, paragraph, fields, table) with pagination, embedded TrueType subset with ToUnicode, verification QR (Reed-Solomon, format and version bits equal the published reference values) and seal footer with documentHash for the seal hook; missing glyphs refused. Also checked locally: rendered with the system Arial Unicode font and the QR decoded from the rendered page by macOS CoreImage. Remaining: licensed Arabic font file (human/vendor); products switch from print-to-PDF (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 5de863c): pdfDocument sale invoice and medication sheet (Arabic shaped, embedded subset, ToUnicode, QR), DocumentSeal with verification code, public verify page. Remaining: licensed font file (KX_PDF_FONT_PATH); engine note: on A5 the hash line overlaps the QR. Evidence: wc-documents.e2e 3/3; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
-        "wc-dental": "FIXTURE_TESTED (wc-dental, engines pdfDocument): invoices and treatment estimates as sealed PDFs in Arabic (shaped, RTL) or English with verification code and QR; issuing stores the content hash under a 10-character code and the PDF is re-rendered from the stored content; public check /v1/public/documents/:org/:code answers only valid, type, issue time and hash. Needs KD_PDF_FONT_PATH (licensed or OFL Arabic TrueType: human/infra step) and KD_PUBLIC_URL; without a font downloads answer PDF_FONT_REQUIRED. Evidence: kiorly-dental 764fc1b, test/documents.e2e.test.ts (Arabic render with a real font where present; CI runs the no-font and verification cases)."
+        "wc-dental": "FIXTURE_TESTED (wc-dental, engines pdfDocument): invoices and treatment estimates as sealed PDFs in Arabic (shaped, RTL) or English with verification code and QR; issuing stores the content hash under a 10-character code and the PDF is re-rendered from the stored content; public check /v1/public/documents/:org/:code answers only valid, type, issue time and hash. Needs KD_PDF_FONT_PATH (licensed or OFL Arabic TrueType: human/infra step) and KD_PUBLIC_URL; without a font downloads answer PDF_FONT_REQUIRED. Evidence: kiorly-dental 764fc1b, test/documents.e2e.test.ts (Arabic render with a real font where present; CI runs the no-font and verification cases).",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 4414c43): shaped Arabic PDF with RM_PDF_FONT_PATH (licensed or OFL font, human input), else Latin PDF plus printable HTML; engines 0.13.1 A5 seal fix. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       }
     },
     {
@@ -623,7 +635,8 @@
       "status": {
         "wc-engines": "FIXTURE_TESTED (wc-engines, `ledgerExport`): one column set for every product, configurable VAT categories (inclusive or exclusive, exact per line), credit notes and refunds negative and linked, tax numbers as recorded, unknown VAT category reported (never zero), CSV with BOM and formula neutralising; records only, ADR-011 scan in the test. Remaining: products map documents and retire their own CSVs (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines ledgerExport): monthly accountant CSV of issued invoices with configured VAT categories (default exempt). No tax-authority filing (ADR-011). Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy bed962d): ledgerExport buildExport per branch and month, invoices and negative credit notes, configured VAT categories (unknown rate = problem), tax number as recorded; records only (ADR-011). Evidence: wc-feedback-ledger.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy bed962d): ledgerExport buildExport per branch and month, invoices and negative credit notes, configured VAT categories (unknown rate = problem), tax number as recorded; records only (ADR-011). Evidence: wc-feedback-ledger.e2e; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology e8bcc3e, engines ledgerExport + xlsxWriter): one branch per month in the shared columns, the centre's VAT categories (none ship: unconfigured = problem, never zero), voided invoice = credit note, CSV and xlsx; no filing (ADR-011). Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       },
       "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. no flag (accountant export follows the product)."
     },
@@ -659,7 +672,8 @@
         "wc-engines": "FIXTURE_TESTED (wc-engines, `dataProtection`): retention per market and record type (no counsel-approved period = retain, legal hold always wins), disposal run, data-subject requests (deadline and one extension from the market pack, identity first, reasons for refusal and withholding), erasure plan, export manifest with hashes. Remaining: counsel retention periods; product disposal jobs and screens (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, engines dataProtection): data requests (access, portability, correction, erasure, objection) with identity check before export; export manifest with per-record hashes; retention review retains everything until counsel-approved periods exist. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
         "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): data requests on engines dataProtection: nothing released before identity is verified, one extension with a reason, overdue flag; market periods default pending counsel.",
-        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy ca2f333): dataProtection requests (identity first, deadline, one extension), hashed access/portability ZIP, erasure plan and disposal run (no counsel period = keep, legal hold wins), anonymisation of profile, form answers and delivery addresses only. Remaining: counsel periods and deadlines. Evidence: wc-privacy.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy ca2f333): dataProtection requests (identity first, deadline, one extension), hashed access/portability ZIP, erasure plan and disposal run (no counsel period = keep, legal hold wins), anonymisation of profile, form answers and delivery addresses only. Remaining: counsel periods and deadlines. Evidence: wc-privacy.e2e 4/4; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 109f020, 3a53249): data-subject requests on engines dataProtection with counsel's dsr_policy (default UNVERIFIED until set), export of the latest signed/released/superseded report, erasure plan; Operations tab. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       },
       "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. clinic.data_requests ON."
     },
@@ -692,7 +706,8 @@
       "size": "M",
       "todayEvidence": "Radiology and Dental done (axe only). Clinic, Pharmacy: not yet.",
       "status": {
-        "wc-dental": "PARTIAL (wc-dental): automated pass done: axe WCAG 2.2 A/AA plus best practice, no console or CSP error, no horizontal scroll, on every Dental screen including #/calendar, #/practice and the pay page, in EN and AR (RTL), light and dark, desktop and phone (web.e2e.test.ts, KX_REQUIRE_BROWSER=1); keyboard path for the drag-and-drop calendar (Move dialog). Remaining: a manual screen-reader pass in Arabic (VoiceOver/NVDA) by a person. Evidence: kiorly-dental 34aa596."
+        "wc-dental": "PARTIAL (wc-dental): automated pass done: axe WCAG 2.2 A/AA plus best practice, no console or CSP error, no horizontal scroll, on every Dental screen including #/calendar, #/practice and the pay page, in EN and AR (RTL), light and dark, desktop and phone (web.e2e.test.ts, KX_REQUIRE_BROWSER=1); keyboard path for the drag-and-drop calendar (Move dialog). Remaining: a manual screen-reader pass in Arabic (VoiceOver/NVDA) by a person. Evidence: kiorly-dental 34aa596.",
+        "wc-radiology": "DONE for Radiology staff web (wc-radiology 3a53249): axe WCAG 2.1 A/AA + best practice over every tab including Operations in light, dark, Arabic RTL and phone width; keyboard tab order with visible focus ring. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       },
       "founderDecision": "Founder decision FC-WC (4 Dec 2026, relayed by the programme coordinator): \"For the clinic gaps apply them as well for the new features\". Contracts 1.62.0 (kiorex-contracts f6e9adf): general clinics ON by default, no gate. no flag (accessibility and theme parity)."
     },
@@ -722,7 +737,8 @@
       "status": {
         "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `referrals`): referral lifecycle with reasons on decline and cancel, results released only after the visit, referrer link needing patient consent, 1 to 90 days, revocable, only its SHA-256 stored, constant-time open; referrer view without staff notes. Referrer identity through Passport is wave 2. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, KVF referrals): inbound referrals, state moves, a referrer link only with the patient's consent (secret, expiring), public referrer view without staff notes. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): read-only link for the referring doctor (initials only, progress, discharge letter; 60 days, hashed token, revocable). Sending the link is the hub's job."
+        "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): read-only link for the referring doctor (initials only, progress, discharge letter; 60 days, hashed token, revocable). Sending the link is the hub's job.",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology e8bcc3e, KVF referrals): referrer link per referral only with the patient's consent (1-90 days, revocable, SHA-256 only), status timeline and released reports only; referrer accounts through Passport and a referrer web page still to do. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       }
     },
     {
@@ -752,7 +768,8 @@
       "size": "L",
       "todayEvidence": "Not built (Radiology gap list).",
       "status": {
-        "wc-engines": "FIXTURE_TESTED (wc-engines, `providerSpeech`, port): SpeechPort with input checks and a fixture adapter; dictation is a draft only its author accepts, nothing reaches a record automatically. Remaining: provider and clinical-use decision; flags stay OFF; no vendor adapter. Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `providerSpeech`, port): SpeechPort with input checks and a fixture adapter; dictation is a draft only its author accepts, nothing reaches a record automatically. Remaining: provider and clinical-use decision; flags stay OFF; no vendor adapter. Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
+        "wc-radiology": "OFF (wc-radiology): dictation stays OFF (always-off: clinical AI / provider decision); nothing built."
       }
     },
     {
@@ -781,7 +798,8 @@
       "status": {
         "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `queue`, merge M2): one core for the Dental and Radiology queues (policies, aging, ranking, positions, transitions, board without patient data, average service time) plus signed, expiring QR self check-in tokens bound to organisation and branch. Dental and Radiology still use their own queue.ts until wave 2. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it).",
         "wc-dental": "FIXTURE_TESTED (wc-dental, KVF queue tokens): signed, expiring QR check-in bound to organisation, branch and visit; public check-in answers only the last four characters. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
-        "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): signed QR self check-in, on the day only, 2 h before to 30 min after, once; forged codes refused."
+        "wc-clinic-nurse-physio": "FIXTURE_TESTED (wc-clinic-nurse-physio, clinics-management kiorex 9a70cd31 / main 8792140b; contracts 1.62.0, engines 0.13.2; integration tests on a private DB, CI mirror 18 GREEN on add1d312, CI 21 all steps green except two intermittent credits tests outside this change, 7 clean reruns): signed QR self check-in, on the day only, 2 h before to 30 min after, once; forged codes refused.",
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology efdf495, KVF queue tokens): signed QR check-in code per booking, public rate-limited check-in from 2 h before to 1 h after, queue ticket when radiology.queue is on, answers only the last 4 characters; needs RM_CHECKIN_SECRET. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       }
     },
     {
@@ -811,7 +829,8 @@
       "todayEvidence": "Dental and Radiology API files with the same names differ by 15 to 283 lines each.",
       "status": {
         "wc-kvf": "PARTIAL (wc-kvf): moved into KVF 1.4.0 and tested: staff-link access over Passport (web and staff-app clients, choice ticket, hints, invite, revoke) = M1 sign-in; audit-chain storage adapter and verify-then-seal with the real @kiorex/engines auditChain = M1 audit chain; contract port from @kiorex/contracts and transactional outbox emit = M1 wire and outbox; queue core = M2; DomainError details. Still duplicated, not merged here: comms hub wiring, inbound inbox wiring, online-payment start and refund flow, provider host, mobile bootstrap. Apps keep their copies until wave 2 adopts 1.4.0 (no app edited in wave 1). Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it).",
-        "wc-dental": "PARTIAL (wc-dental): Dental now on KVF 1.4.0; audit-chain store and transactional outbox emit moved to KVF (SqlAuditChainStore, emitOutboxEvent, contractPortFrom). Still Dental copies: comms hub wiring, inbound inbox wiring, online-payment flow, staff sign-in. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone)."
+        "wc-dental": "PARTIAL (wc-dental): Dental now on KVF 1.4.0; audit-chain store and transactional outbox emit moved to KVF (SqlAuditChainStore, emitOutboxEvent, contractPortFrom). Still Dental copies: comms hub wiring, inbound inbox wiring, online-payment flow, staff sign-in. Evidence: kiorly-dental e51917b (KVF 1.4.0, contracts 1.56.0, engines 0.12.0 pinned in vendor/); tests apps/dental-api/test/world-class*.e2e.test.ts on a private database, packages/dental-domain/test/world-class.test.ts, web.e2e.test.ts with KX_REQUIRE_BROWSER=1 (axe WCAG 2.2 AA, EN/AR, light/dark, desktop/phone).",
+        "wc-radiology": "PARTIAL -> mostly merged (wc-radiology 6564c18, b3da93c): Radiology on KVF staff access, audit-chain store, outbox emit, queue core, SqlInboxStore, SqlCommsOutboxStore, online-pay core, and (KVF 1.7.0 comms-hub, M3) the hub outbox row and status callback. Still product code: inbound inbox dispatch, provider host, mobile bootstrap. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
       }
     },
     {
@@ -1123,7 +1142,10 @@
       "clinicAffecting": false,
       "dependencies": "PACS adapter (FIXTURE today)",
       "size": "M",
-      "todayEvidence": "Not built (no prior-study logic found)."
+      "todayEvidence": "Not built (no prior-study logic found).",
+      "status": {
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 37dd3e7, 2e553a5): ranked prior studies in the report editor; imported outside studies listed as OUTSIDE; archive priors need a PACS patient-level query (not built). Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "R02",
@@ -1143,7 +1165,10 @@
       "clinicAffecting": false,
       "dependencies": "E-10 clinical review of template content",
       "size": "M",
-      "todayEvidence": "Free-text templates BUILT; one BI-RADS mention, no coded scheme."
+      "todayEvidence": "Free-text templates BUILT; one BI-RADS mention, no coded scheme.",
+      "status": {
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 37dd3e7): coded assessments (BI-RADS, TI-RADS, LI-RADS, Lung-RADS) sealed with the text; follow-ups only from rules the centre approved. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "R03",
@@ -1163,7 +1188,10 @@
       "clinicAffecting": false,
       "dependencies": "Reference levels set by the centre's physicist (human input)",
       "size": "L",
-      "todayEvidence": "Not built."
+      "todayEvidence": "Not built.",
+      "status": {
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 0bd1516): dose per exam from console or gateway (RDSR/MPPS values), the physicist's reference levels (none ship), alerts reviewed with a note, cumulative record without effective dose; RDSR parsing in the edge gateway not built. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "R04",
@@ -1183,7 +1211,10 @@
       "clinicAffecting": false,
       "dependencies": "None",
       "size": "M",
-      "todayEvidence": "Not built."
+      "todayEvidence": "Not built.",
+      "status": {
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 0bd1516): protocolling worklist from the centre's library, start blocked until approved, change with reason and history, contrast flag. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "R05",
@@ -1203,7 +1234,10 @@
       "clinicAffecting": false,
       "dependencies": "Thresholds approved by the centre's radiologist",
       "size": "S",
-      "todayEvidence": "Screening has contrast and pregnancy questions; no renal value check."
+      "todayEvidence": "Screening has contrast and pregnancy questions; no renal value check.",
+      "status": {
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 37dd3e7): contrast safety screening with the centre's thresholds (human input). Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "R06",
@@ -1223,7 +1257,10 @@
       "clinicAffecting": false,
       "dependencies": "PACS adapter",
       "size": "M",
-      "todayEvidence": "Not built."
+      "todayEvidence": "Not built.",
+      "status": {
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology 2e553a5): CD/DVD import into the PACS in hashed batches under an outside accession, identity method and consent first, shown with priors; patient and referrer uploads not built. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "R07",
@@ -1243,7 +1280,10 @@
       "clinicAffecting": false,
       "dependencies": "Real modality or vendor simulator (external)",
       "size": "L",
-      "todayEvidence": "MWL/MPPS BUILT in API; network listener not built (E-3)."
+      "todayEvidence": "MWL/MPPS BUILT in API; network listener not built (E-3).",
+      "status": {
+        "wc-radiology": "PROTOCOL_TESTED (wc-radiology 8a8a9af): DICOM listener (C-ECHO, C-STORE, worklist C-FIND) against a real Orthanc modality; radiology.edge_gateway stays OFF (launch-locked). Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "R08",
@@ -1263,7 +1303,10 @@
       "clinicAffecting": false,
       "dependencies": "CSP decision for embedding (frame-ancestors)",
       "size": "M",
-      "todayEvidence": "Viewer opens in a new tab; no embedding (deliberate)."
+      "todayEvidence": "Viewer opens in a new tab; no embedding (deliberate).",
+      "status": {
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology da5fcdd): key images with labels and annotations sealed with the report and listed in the released document; embedded viewer pane BLOCKED on the CSP framing decision (human). Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "R09",
@@ -1283,7 +1326,10 @@
       "clinicAffecting": false,
       "dependencies": "FD-R07 licensing and liability",
       "size": "L",
-      "todayEvidence": "Flag only; not built."
+      "todayEvidence": "Flag only; not built.",
+      "status": {
+        "wc-radiology": "BLOCKED (wc-radiology): not built; radiology.teleradiology stays OFF (launch-locked) until FD-R07 licensing and liability is decided (human gate)."
+      }
     },
     {
       "id": "R10",
@@ -1303,7 +1349,10 @@
       "clinicAffecting": false,
       "dependencies": "S09",
       "size": "S",
-      "todayEvidence": "KPIs BUILT (Overview); no TAT targets or utilisation view."
+      "todayEvidence": "KPIs BUILT (Overview); no TAT targets or utilisation view.",
+      "status": {
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology c8a7408): turnaround against targets per priority. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "R11",
@@ -1323,7 +1372,10 @@
       "clinicAffecting": false,
       "dependencies": "Hub",
       "size": "S",
-      "todayEvidence": "Appointment reminders BUILT; no prep content."
+      "todayEvidence": "Appointment reminders BUILT; no prep content.",
+      "status": {
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology efdf495): the centre's AR/EN prep text per service or modality on the booking for staff and patient; early prep notice when asked. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "R12",
@@ -1343,7 +1395,10 @@
       "clinicAffecting": false,
       "dependencies": "R02, S07",
       "size": "M",
-      "todayEvidence": "Not built."
+      "todayEvidence": "Not built.",
+      "status": {
+        "wc-radiology": "FIXTURE_TESTED (wc-radiology f1e7f9b): screening programme view (recall rate, open 0/3 follow-ups, overdue, outcomes) and printable AR/EN recall letters without category or finding. Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+      }
     },
     {
       "id": "P01",
