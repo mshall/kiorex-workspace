@@ -223,7 +223,10 @@
       "clinicAffecting": true,
       "dependencies": "Saudi NPHIES and Egypt UHI adapters are scaffolds only (official specs not verified); payer contracts",
       "size": "XL",
-      "todayEvidence": "Dental: manual claims BUILT. Pharmacy: claims hold amount + copay only; contracted prices not modelled (NEEDS_HUMAN defaults). Radiology: not built (E-7). Physio: none."
+      "todayEvidence": "Dental: manual claims BUILT. Pharmacy: claims hold amount + copay only; contracted prices not modelled (NEEDS_HUMAN defaults). Radiology: not built (E-7). Physio: none.",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `insuranceCore`, core): payer and plan registry, contracted price lists by date (plan beats payer; no price is never zero), patient share (copay, coverage, annual limit, exclusions; sums exact), eligibility MANUAL or deterministic MOCK (REAL refused), pre-authorisation and claim state machines equal to contracts 1.56.0 enums, idempotent ClaimBook, adjudication, remittance, short payment, resubmission, denialSummary, InsuranceClaimStateChanged data without member number. Remaining: product sides in wave 2; real payer adapters stay OFF until sandbox evidence (NPHIES/UHI not built). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "S07",
@@ -249,7 +252,10 @@
       "clinicAffecting": false,
       "dependencies": "MessagingHub (`<vertical>.comms_via_hub`, launch-locked)",
       "size": "M",
-      "todayEvidence": "Dental recall BUILT. Pharmacy refill reminders BUILT. Radiology/Physio: none."
+      "todayEvidence": "Dental recall BUILT. Pharmacy refill reminders BUILT. Radiology/Physio: none.",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `followupReminders`): periodic, supply-refill, next-session and recommended-date rules; due list (UPCOMING/DUE/OVERDUE/LAPSED, booked subjects skipped); consent-aware MessagingHub requests with idempotent keys, attempt cap and spacing; outcome conversion. Remaining: products supply anchors and send through commsClient (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "S08",
@@ -278,7 +284,10 @@
       "clinicAffecting": true,
       "dependencies": "Hub templates approval (Meta) is a human step",
       "size": "M",
-      "todayEvidence": "Not built in any vertical (keyword scan found none)."
+      "todayEvidence": "Not built in any vertical (keyword scan found none).",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `feedback`): survey validation, NPS and satisfaction, low-score rule, one REVIEW_INVITATION per visit, complaint desk with SLA, overdue list and reopen. Remaining: product screens (wave 2); hub template approval (Meta) is a human step; general clinics OFF (founder list). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "S09",
@@ -335,7 +344,10 @@
       "clinicAffecting": false,
       "dependencies": "None",
       "size": "L",
-      "todayEvidence": "Dental: implant/anaesthetic lot capture only, inventory is a port. Radiology: inventory port only. Nurse/Physio: none."
+      "todayEvidence": "Dental: implant/anaesthetic lot capture only, inventory is a port. Radiology: inventory port only. Nurse/Physio: none.",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `inventoryCore`, core): items, lots with expiry, append-only movement ledger, FEFO, expired and quarantined lots never consumed (safety control), kits per procedure all-or-nothing, adjustments with reason, expiry write-off, near-expiry list, min/max reorder lines for procurement, usage per procedure. Remaining: product persistence and KVF port binding (wave 2); Pharmacy keeps its own inventory until merged. Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "S11",
@@ -393,7 +405,8 @@
       "size": "L",
       "todayEvidence": "Clinic: profession verification BUILT. Radiology/Dental: Passport sign-in has no credential, so radiologists cannot sign (fail-safe). Pharmacy: none.",
       "status": {
-        "wc-passport": "NOT_NEEDED (ADR-029): licences and verification evidence stay in the Kiorly products (KA-13 forbiddenClaims); Passport unchanged. Coordinator decision 4 Dec 2026 option A. Credential store and signing check move to wc-radiology (wave 2), expiry rule stays with wc-engines."
+        "wc-passport": "NOT_NEEDED (ADR-029): licences and verification evidence stay in the Kiorly products (KA-13 forbiddenClaims); Passport unchanged. Coordinator decision 4 Dec 2026 option A. Credential store and signing check move to wc-radiology (wave 2), expiry rule stays with wc-engines.",
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `credentialExpiry`, rule): effective status on a date, decideRight (fail-safe: unverified, suspended, revoked, expired or missing never grant; earliest expiry bounds the decision; organisation-scoped), expiry alerts at 90/60/30/7/0 days with dedupe keys, verification by another person only; kinds and statuses equal to contracts 1.56.0. Remaining: credential store and signing check in wc-radiology wave 2 (see wc-passport entry). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
       }
     },
     {
@@ -464,7 +477,10 @@
       "clinicAffecting": false,
       "dependencies": "Video provider stays mock; clinic-side reuse for Nurse/Physio is in Clinic already",
       "size": "L",
-      "todayEvidence": "Clinic telehealth BUILT (Clinic-only). Dental: none."
+      "todayEvidence": "Clinic telehealth BUILT (Clinic-only). Dental: none.",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `telehealthSession`, core): join window, consent before join, ACTIVE only with clinician and patient, MISSED (absent party, never charged) and overrun end, recording only with org permission and everyone's consent, hashed join tokens with link rotation, telehealth.session.* event data; fixture video port (never records). Remaining: video provider stays mock; Dental screens in wave 2; Nurse/Physio reuse Clinic telehealth. Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "S16",
@@ -517,7 +533,10 @@
       "clinicAffecting": false,
       "dependencies": "Licensed Arabic font file",
       "size": "M",
-      "todayEvidence": "Radiology: Latin PDF + HTML print (E-13). Pharmacy: print-to-PDF of HTML."
+      "todayEvidence": "Radiology: Latin PDF + HTML print (E-13). Pharmacy: print-to-PDF of HTML.",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `pdfDocument` + `arabicText` + `qrCode`): Arabic contextual shaping and lam-alef, bidi for mixed Arabic/Latin/numbers, RTL layout (title, heading, paragraph, fields, table) with pagination, embedded TrueType subset with ToUnicode, verification QR (Reed-Solomon, format and version bits equal the published reference values) and seal footer with documentHash for the seal hook; missing glyphs refused. Also checked locally: rendered with the system Arial Unicode font and the QR decoded from the rendered page by macOS CoreImage. Remaining: licensed Arabic font file (human/vendor); products switch from print-to-PDF (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "S18",
@@ -546,7 +565,10 @@
       "clinicAffecting": true,
       "dependencies": "ADR-011 tax-authority scan must stay green",
       "size": "M",
-      "todayEvidence": "Each product has its own CSV (three implementations)."
+      "todayEvidence": "Each product has its own CSV (three implementations).",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `ledgerExport`): one column set for every product, configurable VAT categories (inclusive or exclusive, exact per line), credit notes and refunds negative and linked, tax numbers as recorded, unknown VAT category reported (never zero), CSV with BOM and formula neutralising; records only, ADR-011 scan in the test. Remaining: products map documents and retire their own CSVs (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "S19",
@@ -575,7 +597,10 @@
       "clinicAffecting": true,
       "dependencies": "Counsel: retention periods per record type (Dental action 2)",
       "size": "M",
-      "todayEvidence": "Not built as a workflow in any vertical."
+      "todayEvidence": "Not built as a workflow in any vertical.",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `dataProtection`): retention per market and record type (no counsel-approved period = retain, legal hold always wins), disposal run, data-subject requests (deadline and one extension from the market pack, identity first, reasons for refusal and withholding), erasure plan, export manifest with hashes. Remaining: counsel retention periods; product disposal jobs and screens (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "S20",
@@ -658,7 +683,10 @@
       "clinicAffecting": false,
       "dependencies": "Speech provider contract; not clinical AI but needs a decision",
       "size": "L",
-      "todayEvidence": "Not built (Radiology gap list)."
+      "todayEvidence": "Not built (Radiology gap list).",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `providerSpeech`, port): SpeechPort with input checks and a fixture adapter; dictation is a draft only its author accepts, nothing reaches a record automatically. Remaining: provider and clinical-use decision; flags stay OFF; no vendor adapter. Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "S23",
@@ -737,7 +765,10 @@
       "clinicAffecting": false,
       "dependencies": "Maps provider stays mock until approved",
       "size": "M",
-      "todayEvidence": "Nurse: list view + travel legs (mock matrix); map view not built. Pharmacy: none."
+      "todayEvidence": "Nurse: list view + travel legs (mock matrix); map view not built. Pharmacy: none.",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `routePlanner`): cheapest insertion plus 2-opt over a travel matrix, visit windows, shifts, skills and capacity, unassigned stops reported with the reason, deterministic; estimatedMatrix (haversine) labels plans ESTIMATED. Remaining: maps provider stays mock; Nurse map view and Pharmacy driver list (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "S26",
@@ -763,7 +794,10 @@
       "clinicAffecting": false,
       "dependencies": "Bucket per environment (founder/infra approval for kx-test)",
       "size": "M",
-      "todayEvidence": "Dental: attachments in DB, 6 MB cap. Clinic: storage module exists (Clinic-only)."
+      "todayEvidence": "Dental: attachments in DB, 6 MB cap. Clinic: storage module exists (Clinic-only).",
+      "status": {
+        "wc-engines": "FIXTURE_TESTED (wc-engines, `objectStore`, port): ObjectStorePort, upload policy (type sniffed from bytes, size per category, SHA-256, fail-closed malware scan, quarantined bytes never written), keys without patient data, tenant- and hash-checked reads, signed URLs up to 15 minutes; fixture and S3-compatible SigV4 REST adapter (no @aws-sdk; SigV4 equals AWS's published S3 example signatures). Remaining: bucket per environment (infra approval); products move attachments out of the database (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`)."
+      }
     },
     {
       "id": "D01",
