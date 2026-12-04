@@ -657,5 +657,6 @@ Release ids and image tags (lab-api `8ccbffb` from 3 Dec 22:40 on; passport `f18
 | `20261204T120517Z-313d3aa2` | 6265ad6 | f1803e08 | 2e6623e | 8ccbffb | a2e3cb0 | 8bfdbfd |  |
 | `20261204T121323Z-46ca37a6` | 6265ad6 | f1803e08 | 2e6623e | 8ccbffb | fda0d0d | 8bfdbfd | INTEGRATION_KEK fail-closed fix; host image prune (64% -> 42%) |
 | `20261204T122657Z-4f321c7e` | 6265ad6 | f1803e08 | 0f110a8 | 8ccbffb | fda0d0d | 8bfdbfd |  |
+| `20261204T134136Z-59987d0b` | 6265ad6 | f1803e08 | 2952e48 | 8ccbffb | fda0d0d | 8bfdbfd | Pharmacy CI run 47344575181: report CSV on engines csvWriter, stray dist-reg removed; no migration |
 
 Held, not shipped: platform after `6265ad6` (no green GitHub CI run on kiorex-platform yet; `6265ad6` itself also never had one, flagged by the 4 Dec verification); Dental `1b2a606` and later (D-0 deadlock, CI). Passport web sign-in for Radiology and Dental on kx-test needs the `/kx/test/passport` client overrides (secret write, founder-gated). Live Clinic candidate `8e0454d6` prepared (snapshot `pre-deploy-20261204-8e0454d6-0755`), not dispatched.
