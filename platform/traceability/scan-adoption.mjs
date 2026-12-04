@@ -27,7 +27,17 @@ const engRepo = REPOS.find((r) => r.id === "workspace-engines");
 const ENGINE_EXPORTS = new Map(); // name -> module
 if (engRepo) for (const f of readdirSync(engRepo.path).filter((x) => x.endsWith(".ts"))) { const t = readFileSync(join(engRepo.path, f), "utf8"); for (const m of t.matchAll(/export\s+(?:async\s+)?function\s+([A-Za-z_$][\w$]{9,})/g)) ENGINE_EXPORTS.set(m[1], f.replace(/\.ts$/, "")); }
 const dupRe = ENGINE_EXPORTS.size ? new RegExp("(?:^|\\n)\\s*(?:export\\s+)?(?:async\\s+)?(?:function\\s+(" + [...ENGINE_EXPORTS.keys()].join("|") + ")\\s*[(<]|(?:const|let)\\s+(" + [...ENGINE_EXPORTS.keys()].join("|") + ")\\s*=\\s*(?:async\\s*)?(?:\\(|function))", "g") : null;
-const duplicates = {}; // product -> [{name, module, file}]
+const duplicates = {}; // product -> [{name, module, file, similarity}]
+// A same-name function counts as a re-implementation only when its signature and body resemble the engine's: identifier-token Jaccard
+// similarity of (parameters + body) >= DUP_SIMILARITY. A shared NAME with a different job (e.g. a promotion `resolvePolicy` vs the
+// onboarding `resolvePolicy`) is a name collision, not a copy.
+const DUP_SIMILARITY = 0.15; // calibrated 4 Dec 2026: name collisions scored 0.01-0.06, real copies 0.24-0.76
+const fnText = (src, name) => { const m = new RegExp("(?:function\\s+" + name + "\\s*[(<]|(?:const|let)\\s+" + name + "\\s*=)").exec(src); if (!m) return ""; let i = src.indexOf("{", m.index), d = 0, j = i; if (i < 0) return src.slice(m.index, m.index + 400); for (; j < src.length; j++) { if (src[j] === "{") d++; else if (src[j] === "}" && --d === 0) break; } return src.slice(m.index, j + 1); };
+const STOPTOK = new Set(["const", "let", "return", "function", "export", "if", "else", "for", "of", "in", "new", "true", "false", "null", "undefined", "string", "number", "boolean", "async", "await", "this", "type", "void"]);
+const toks = (x) => new Set((x.match(/[A-Za-z_$][\w$]{2,}/g) ?? []).filter((w) => !STOPTOK.has(w)));
+const jaccard = (a, b) => { const A = toks(a), B = toks(b); let n = 0; for (const w of A) if (B.has(w)) n++; return A.size + B.size ? n / (A.size + B.size - n) : 0; };
+const ENGINE_SRC = new Map(); if (engRepo) for (const f of readdirSync(engRepo.path).filter((x) => x.endsWith(".ts"))) ENGINE_SRC.set(f.replace(/\.ts$/, ""), readFileSync(join(engRepo.path, f), "utf8"));
+const nameCollisions = {}; // product -> [{name, module, file, similarity}] (reported, not ratcheted)
 const proven = {}; // engine -> product -> { files:Set, via:Set }
 const prove = (eng, prod, rel, via) => { const c = ((proven[eng] ??= {})[prod] ??= { files: new Set(), via: new Set() }); c.files.add(rel); c.via.add(via); };
 const importRe = /import\s+(type\s+)?([^;]*?)\s+from\s+["']([^"']+)["']|(?:import|require)\(\s*["']([^"']+)["']\s*\)/g;
@@ -73,7 +83,7 @@ for (const r of REPOS) {
       const usesEngine = sig.modules.some((m) => new RegExp("\\b" + m.replace(/-([a-z])/g, (_, c) => c.toUpperCase()) + "\\b").test(t) && /@kiorex\/engines/.test(t));
       if (hit && !usesEngine) (roleDuplicates[prod] ??= []).push({ role, file: rel, why: sig.why, modules: sig.modules });
     }
-    if (prod && dupRe && !/packages\/vertical-framework\//.test(rel)) for (const m of t.matchAll(dupRe)) { const name = m[1] ?? m[2]; (duplicates[prod] ??= []).push({ name, module: ENGINE_EXPORTS.get(name), file: rel }); }
+    if (prod && dupRe && !/packages\/vertical-framework\//.test(rel)) for (const m of t.matchAll(dupRe)) { const name = m[1] ?? m[2]; const mod = ENGINE_EXPORTS.get(name); const sim = jaccard(fnText(t, name), fnText(ENGINE_SRC.get(mod) ?? "", name)); if (sim >= DUP_SIMILARITY) (duplicates[prod] ??= []).push({ name, module: mod, file: rel, similarity: Math.round(sim * 100) / 100 }); else (nameCollisions[prod] ??= []).push({ name, module: mod, file: rel, similarity: Math.round(sim * 100) / 100 }); }
     if (prod) for (const [eng, re] of Object.entries(CONTENT_SIGNATURES)) if (re.test(t)) (((content[eng] ??= {})[prod]) ??= new Set()).add(rel);
     if (prod) for (const m of t.matchAll(importRe)) {
       if (m[1]) continue; // type-only imports prove no runtime use
@@ -102,7 +112,7 @@ for (const r of REPOS) {
     }
   }
 }
-const out = { generatedFrom: "static scan (read-only): IMPORT_PROVEN = runtime import of a shared engine module, KVF module or shared package in product source; PATH_SIGNATURE = path heuristic fallback", engines: {}, imports: {}, pinned: {}, kvfVersion, localDuplicates: duplicates, localRoleDuplicates: roleDuplicates, engineExportsChecked: ENGINE_EXPORTS.size, content: Object.fromEntries(Object.entries(content).map(([e, ps]) => [e, Object.fromEntries(Object.entries(ps).map(([p, f]) => [p, { files: f.size, sample: [...f].slice(0, 4) }]))])), workspaceManifests: Object.fromEntries(Object.entries(WORKSPACE_MANIFESTS).filter(([, f]) => existsSync(join(SNAPSHOT_MANIFEST ? join(process.env.TRACE_SNAPSHOT, "workspace-root") : WORKSPACE, "platform/registry/manifests", f))).map(([p, f]) => [p, `platform/registry/manifests/${f}`])), proven: Object.fromEntries(Object.entries(proven).map(([e, ps]) => [e, Object.fromEntries(Object.entries(ps).map(([p, c]) => [p, { files: c.files.size, sample: [...c.files].slice(0, 4), via: [...c.via].sort() }]))])) };
+const out = { generatedFrom: "static scan (read-only): IMPORT_PROVEN = runtime import of a shared engine module, KVF module or shared package in product source; PATH_SIGNATURE = path heuristic fallback", engines: {}, imports: {}, pinned: {}, kvfVersion, localDuplicates: duplicates, nameCollisions, localRoleDuplicates: roleDuplicates, engineExportsChecked: ENGINE_EXPORTS.size, content: Object.fromEntries(Object.entries(content).map(([e, ps]) => [e, Object.fromEntries(Object.entries(ps).map(([p, f]) => [p, { files: f.size, sample: [...f].slice(0, 4) }]))])), workspaceManifests: Object.fromEntries(Object.entries(WORKSPACE_MANIFESTS).filter(([, f]) => existsSync(join(SNAPSHOT_MANIFEST ? join(process.env.TRACE_SNAPSHOT, "workspace-root") : WORKSPACE, "platform/registry/manifests", f))).map(([p, f]) => [p, `platform/registry/manifests/${f}`])), proven: Object.fromEntries(Object.entries(proven).map(([e, ps]) => [e, Object.fromEntries(Object.entries(ps).map(([p, c]) => [p, { files: c.files.size, sample: [...c.files].slice(0, 4), via: [...c.via].sort() }]))])) };
 for (const e of ENGINES) {
   const per = {};
   for (const rec of records) {

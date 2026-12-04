@@ -4,6 +4,9 @@
  "registeredWithoutEmissionSite": [
   "CommunicationRequested",
   "MedicationOrderShared",
+  "ProviderActivationChanged",
+  "ProviderApplicationStatusChanged",
+  "ProviderCredentialStatusChanged",
   "ProviderVerificationDecided",
   "VerticalVisitOutcome",
   "session.revoked"
@@ -22,7 +25,12 @@
   "VerticalVisitOutcome": "4 Dec 2026: contract and Kiorex consumer (verticals/vertical-events.service) built ahead of the product producers; emitted once the KVF vertical API lands in the verticals",
   "kiorex-platform:feedback.rating_push": "4 Dec 2026: outbox job (signed REST push of a provider rating), payload contract ProviderRatingUpdated; not an event",
   "KX:provider-onboarding.enterpriseApplicationDraft": "REVIEWED EXCEPTION (4 Dec 2026, close-platform, coordinator approved): not a copy. apps/api/src/partner-onboarding/guided-onboarding.ts imports providerOnboarding from @kiorex/engines and its enterpriseApplicationDraft is a thin same-name wrapper that calls providerOnboarding.enterpriseApplicationDraft; the code belongs to the parallel provider onboarding work (ADR-109) and is not renamed here. The scanner matches by name, so this one entry is whitelisted; any other new same-name function still fails R12",
-  "localRoleDuplicates": "R12 role signatures (4 Dec 2026): local CSV and XLSX writers that do the job of @kiorex/engines csvWriter/ledgerExport/xlsxWriter under other names; present state, may only shrink"
+  "localRoleDuplicates": "R12 role signatures (4 Dec 2026): local CSV and XLSX writers that do the job of @kiorex/engines csvWriter/ledgerExport/xlsxWriter under other names; present state, may only shrink",
+  "ProviderApplicationStatusChanged": "4 Dec 2026: registered (contracts, E09 provider onboarding, producer kiorex) with no emission site in kiorex-platform yet; owner close-platform",
+  "ProviderCredentialStatusChanged": "4 Dec 2026: registered (contracts, E09 provider onboarding, producer kiorex) with no emission site in kiorex-platform yet; owner close-platform",
+  "ProviderActivationChanged": "4 Dec 2026: registered (contracts, E09 provider onboarding, producer kiorex) with no emission site in kiorex-platform yet; owner close-platform",
+  "KX:provider-risk-signals.blindIndex": "4 Dec 2026: Kiorex common/crypto.ts blindIndex (HMAC of the trimmed value) predates @kiorex/engines provider-risk-signals.blindIndex (normalised, per kind); similarity 0.26; one implementation should own blind indexing (founder -> Cursor)",
+  "localDuplicatesSimilarity": "4 Dec 2026: same-name findings need identifier-token similarity >= 0.15 with the engine function; name collisions (0.01-0.06) are reported in engine-product-map nameCollisions, not ratcheted"
  },
  "unregisteredEmitted": [
   "kiorex-platform:comms.status_callback",
@@ -478,19 +486,15 @@
  },
  "localDuplicates": [
   "C:arabic-text.shapeArabic:apps/api/src/billing-platform/bilingual-pdf.ts",
-  "C:followup-reminders.outcomeStats:apps/api/src/billing/no-show-guarantee.ts",
   "C:pdf-document.parseTrueType:apps/api/src/billing-platform/bilingual-pdf.ts",
-  "C:xlsx-writer.minorToDecimal:apps/api/src/billing-platform/payment-gateways/kiorly-pay.gateway.ts",
   "KX:arabic-text.shapeArabic:apps/api/src/commissions/bilingual-pdf.ts",
   "KX:audit-chain.stableJson:apps/api/src/seo-settings/seo-settings.schema.ts",
   "KX:pdf-document.parseTrueType:apps/api/src/commissions/bilingual-pdf.ts",
   "KX:provider-onboarding.enterpriseApplicationDraft:apps/api/src/partner-onboarding/guided-onboarding.ts",
+  "KX:provider-risk-signals.blindIndex:apps/api/src/common/crypto.ts",
   "KX:secret-store.looksLikeSecretValue:apps/api/src/channel-config/secret-ref.ts",
   "KX:secret-store.parseSecretRef:apps/api/src/channel-config/secret-ref.ts",
-  "L:qr-code.formatBits:apps/api/src/modules/specimens/qr.ts",
-  "PP:provider-webhook.verifySignature:apps/kiorly-site/src/seo-settings.ts",
-  "R:pdf-document.documentHash:packages/radiology-domain/src/referral.ts",
-  "R:provider-onboarding.transition:apps/api/src/queue.ts"
+  "L:qr-code.formatBits:apps/api/src/modules/specimens/qr.ts"
  ],
  "localRoleDuplicates": [
   "C:csv-writer:apps/api/src/admin/integration-failure-admin.service.ts",

@@ -4,37 +4,37 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "c5d4b584",
+    "sha": "f3436bcc",
     "ref": "origin/main",
     "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "498b3994",
+    "sha": "d23fb128",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "b59c49fb",
+    "sha": "630688db",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "d8eb6bf7",
+    "sha": "a997e533",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "24f3e45c",
+    "sha": "8377d01d",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
    "kiorly-dental": {
-    "sha": "29915445",
+    "sha": "b6e36658",
     "ref": "origin/main",
     "localHead": "1b2a6061"
    },
    "kiorex-account": {
-    "sha": "25a69093",
+    "sha": "007627f2",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
@@ -59,14 +59,14 @@
     "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "19843455",
+    "sha": "5428e920",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "0749ccc0",
+    "sha": "d6b5ef2c",
     "ref": "origin/main",
-    "localHead": "0749ccc0"
+    "localHead": "d6b5ef2c"
    }
   },
   "labels": [
@@ -2624,8 +2624,8 @@
    "kiorly-radiology->@kiorex/pay-contract"
   ],
   "engineModuleGraph": {
-   "modules": 73,
-   "edges": 156
+   "modules": 78,
+   "edges": 138
   },
   "radiologyFamilyEdges": [
    [

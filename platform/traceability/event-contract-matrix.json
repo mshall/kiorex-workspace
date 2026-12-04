@@ -4,37 +4,37 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "c5d4b584",
+    "sha": "f3436bcc",
     "ref": "origin/main",
     "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "498b3994",
+    "sha": "d23fb128",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "b59c49fb",
+    "sha": "630688db",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "d8eb6bf7",
+    "sha": "a997e533",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "24f3e45c",
+    "sha": "8377d01d",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
    "kiorly-dental": {
-    "sha": "29915445",
+    "sha": "b6e36658",
     "ref": "origin/main",
     "localHead": "1b2a6061"
    },
    "kiorex-account": {
-    "sha": "25a69093",
+    "sha": "007627f2",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
@@ -59,14 +59,14 @@
     "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "19843455",
+    "sha": "5428e920",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "0749ccc0",
+    "sha": "d6b5ef2c",
     "ref": "origin/main",
-    "localHead": "0749ccc0"
+    "localHead": "d6b5ef2c"
    }
   },
   "labels": [
@@ -86,23 +86,23 @@
  },
  "contracts": {
   "path": "kiorex-contracts",
-  "version": "1.70.1",
+  "version": "1.73.0",
   "git": {
-   "head": "198434553402777851b41195540080317a347e40",
-   "short": "19843455",
+   "head": "5428e920e6bc87492dd07812a06ca2a813fd3f5f",
+   "short": "5428e920",
    "branch": "origin/main",
    "localHead": "c90fa2c8",
    "source": "remote-tip snapshot (git archive)"
   },
-  "indexCount": 183,
+  "indexCount": 186,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 160
+   "v2-draft": 163
   },
   "byProducer": {
    "kiorly-clinic": 75,
-   "kiorex": 56,
+   "kiorex": 59,
    "kiorly-pharmacy": 5,
    "kiorly-lab": 9,
    "kiorex-account": 5,
@@ -6750,6 +6750,102 @@
     "E36",
     "E37",
     "E40"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "ProviderApplicationStatusChanged",
+   "aliases": [],
+   "ownerEngine": "E09",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "ProviderApplication",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/ProviderApplicationStatusChanged.schema.json",
+    "title": "ProviderApplicationStatusChanged",
+    "propertyCount": 17,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E36",
+    "E37",
+    "E48"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "ProviderCredentialStatusChanged",
+   "aliases": [],
+   "ownerEngine": "E09",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "ProviderCredential",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/ProviderCredentialStatusChanged.schema.json",
+    "title": "ProviderCredentialStatusChanged",
+    "propertyCount": 17,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E36",
+    "E37",
+    "E48"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "ProviderActivationChanged",
+   "aliases": [],
+   "ownerEngine": "E09",
+   "registryProducer": "kiorex",
+   "contractStatus": "v2-draft",
+   "aggregateType": "ProviderActivation",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/ProviderActivationChanged.schema.json",
+    "title": "ProviderActivationChanged",
+    "propertyCount": 15,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E36",
+    "E37",
+    "E48"
    ],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
    "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",

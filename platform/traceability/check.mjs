@@ -103,7 +103,7 @@ export function runChecks({ live = true, data = null } = {}) {
   if (live && existsSync(engDir)) {
     const mods = readdirSync(engDir).filter((f) => f.endsWith(".ts")).map((f) => f.replace(/\.ts$/, ""));
     const edges = [];
-    for (const m of mods) for (const x of readFileSync(join(engDir, m + ".ts"), "utf8").matchAll(/from\s+["']\.\/([\w-]+)(?:\.ts)?["']/g)) if (x[1] !== m) edges.push([m, x[1]]);
+    for (const m of mods) for (const x of readFileSync(join(engDir, m + ".ts"), "utf8").matchAll(/(?:^|\n)\s*(?:import|export)\s+(?!type\b)[^;]*?from\s+["']\.\/([\w-]+)(?:\.ts)?["']/g)) if (x[1] !== m) edges.push([m, x[1]]);
     for (const cyc of tarjan(mods, edges)) fail("R6", `import cycle among platform/engines modules: ${cyc.join(" <-> ")}`);
   }
   // R8 unregistered emitted events: ratchet

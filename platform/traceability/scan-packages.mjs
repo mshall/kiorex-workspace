@@ -53,7 +53,7 @@ if (engDir) {
   modNodes = readdirSync(engDir).filter((f) => f.endsWith(".ts")).map((f) => f.replace(/\.ts$/, ""));
   for (const m of modNodes) {
     const t = readFileSync(join(engDir, m + ".ts"), "utf8");
-    for (const x of t.matchAll(/from\s+["']\.\/([\w-]+)(?:\.ts)?["']/g)) if (x[1] !== m) modEdges.push([m, x[1]]);
+    for (const x of t.matchAll(/(?:^|\n)\s*(?:import|export)\s+(?!type\b)[^;]*?from\s+["']\.\/([\w-]+)(?:\.ts)?["']/g)) if (x[1] !== m) modEdges.push([m, x[1]]);
   }
 }
 const modCycles = tarjan(modNodes, modEdges);

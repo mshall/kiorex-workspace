@@ -5,7 +5,7 @@ export const EVENT_OWNERS = {
   E01: ["subject.deleted", "session.revoked", "guardian.link.changed", "account.merged"],
   E04: ["membership.changed", "MarketOnboardingStateChanged"],
   E06: ["flag.changed"],
-  E09: ["PROVIDER_PROFILE_UPDATED", "LISTING_STATUS_CHANGED", "ProviderVerificationUpdateRequested", "ProviderVerificationDecided"],
+  E09: ["ProviderApplicationStatusChanged", "ProviderCredentialStatusChanged", "ProviderActivationChanged", "PROVIDER_PROFILE_UPDATED", "LISTING_STATUS_CHANGED", "ProviderVerificationUpdateRequested", "ProviderVerificationDecided"],
   E10: ["PatientRegistrationStarted", "PatientRegistrationCompleted", "PatientRegistrationFailed", "PatientIdentityCreated", "PatientIdentityVerified", "PatientIdentityMatched", "PatientIdentityConflictDetected", "PatientRecordLinked", "PatientIdentityMerged", "PatientMigrationCompleted", "HealthPassportRedeemed"],
   E11: ["PatientProfileUpdated", "PatientRelationshipCreated"],
   E12: ["AssessmentScored", "VISIT_SUMMARY_SHARED", "RECORD_SHARE_REVOKED", "DentalExamSigned"],
