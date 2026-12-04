@@ -476,7 +476,7 @@ oidc_clients:
   # product sessions are 1 hour). Hosts follow the services above (kx-test only today; staging and production wait on their hostnames, D15).
   - id: kiorly-radiology-web
     service: kiorly.radiology
-    redirect_paths: [/app/]
+    redirect_paths: [/app/, /app/referrer.html]
     post_logout_paths: [/app/]
     envs: [test]
   - id: kiorly-dental-web
