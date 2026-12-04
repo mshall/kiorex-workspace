@@ -175,7 +175,10 @@
       "clinicAffecting": false,
       "dependencies": "PSP sandbox (founder checklist); Gate D",
       "size": "S",
-      "todayEvidence": "Product clients BUILT and FIXTURE/SIMULATED tested (Kiorly Pay final report); no live provider."
+      "todayEvidence": "Product clients BUILT and FIXTURE/SIMULATED tested (Kiorly Pay final report); no live provider.",
+      "status": {
+        "wc-dental": "FIXTURE_TESTED (wc-dental), behind dental.kiorly_pay (always OFF until live payments: PSP sandbox, Gate D): billing staff make an expiring (1 to 30 days), revocable pay link for one issued invoice with a balance (only the secret's sha256 stored); public page /app/pay.html shows only practice, invoice number and amount due (no patient name or items) and starts the existing Kiorly Pay patient flow for that invoice (idempotent per attempt, redirect allow-list, invoice moves only on the signed callback); staff copy the link, nothing is sent from here. Portal balance payment was already built (WS5). Evidence: kiorly-dental 34aa596, test/pay-links.e2e.test.ts against a signed stand-in of the product API, web.e2e pay-page test with axe."
+      }
     },
     {
       "id": "S05",
@@ -578,7 +581,8 @@
       "todayEvidence": "Radiology: Latin PDF + HTML print (E-13). Pharmacy: print-to-PDF of HTML.",
       "status": {
         "wc-engines": "FIXTURE_TESTED (wc-engines, `pdfDocument` + `arabicText` + `qrCode`): Arabic contextual shaping and lam-alef, bidi for mixed Arabic/Latin/numbers, RTL layout (title, heading, paragraph, fields, table) with pagination, embedded TrueType subset with ToUnicode, verification QR (Reed-Solomon, format and version bits equal the published reference values) and seal footer with documentHash for the seal hook; missing glyphs refused. Also checked locally: rendered with the system Arial Unicode font and the QR decoded from the rendered page by macOS CoreImage. Remaining: licensed Arabic font file (human/vendor); products switch from print-to-PDF (wave 2). Evidence: @kiorex/engines 0.12.0 (kiorex-workspace bdca34c, platform/test/vertical-engines.test.ts; tarball kiorex-engines/kiorex-engines-0.12.0.tgz, `node build.mjs && npm pack`).",
-        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 5de863c): pdfDocument sale invoice and medication sheet (Arabic shaped, embedded subset, ToUnicode, QR), DocumentSeal with verification code, public verify page. Remaining: licensed font file (KX_PDF_FONT_PATH); engine note: on A5 the hash line overlaps the QR. Evidence: wc-documents.e2e 3/3; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed"
+        "wc-pharmacy": "FIXTURE_TESTED Pharmacy side (wc-pharmacy 5de863c): pdfDocument sale invoice and medication sheet (Arabic shaped, embedded subset, ToUnicode, QR), DocumentSeal with verification code, public verify page. Remaining: licensed font file (KX_PDF_FONT_PATH); engine note: on A5 the hash line overlaps the QR. Evidence: wc-documents.e2e 3/3; kiorly-pharmacy main, contracts 1.56.0 / engines 0.12.0 / KVF 1.4.0; private database; nothing deployed",
+        "wc-dental": "FIXTURE_TESTED (wc-dental, engines pdfDocument): invoices and treatment estimates as sealed PDFs in Arabic (shaped, RTL) or English with verification code and QR; issuing stores the content hash under a 10-character code and the PDF is re-rendered from the stored content; public check /v1/public/documents/:org/:code answers only valid, type, issue time and hash. Needs KD_PDF_FONT_PATH (licensed or OFL Arabic TrueType: human/infra step) and KD_PUBLIC_URL; without a font downloads answer PDF_FONT_REQUIRED. Evidence: kiorly-dental 764fc1b, test/documents.e2e.test.ts (Arabic render with a real font where present; CI runs the no-font and verification cases)."
       }
     },
     {
@@ -677,7 +681,10 @@
       "clinicAffecting": true,
       "dependencies": "Handoff 11(a) theme work for Clinic, Pharmacy, Lab",
       "size": "M",
-      "todayEvidence": "Radiology and Dental done (axe only). Clinic, Pharmacy: not yet."
+      "todayEvidence": "Radiology and Dental done (axe only). Clinic, Pharmacy: not yet.",
+      "status": {
+        "wc-dental": "PARTIAL (wc-dental): automated pass done: axe WCAG 2.2 A/AA plus best practice, no console or CSP error, no horizontal scroll, on every Dental screen including #/calendar, #/practice and the pay page, in EN and AR (RTL), light and dark, desktop and phone (web.e2e.test.ts, KX_REQUIRE_BROWSER=1); keyboard path for the drag-and-drop calendar (Move dialog). Remaining: a manual screen-reader pass in Arabic (VoiceOver/NVDA) by a person. Evidence: kiorly-dental 34aa596."
+      }
     },
     {
       "id": "S21",
