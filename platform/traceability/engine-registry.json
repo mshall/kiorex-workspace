@@ -14,7 +14,7 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "a925df88",
+    "sha": "fcf5345e",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
@@ -24,7 +24,7 @@
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "ec65eb26",
+    "sha": "6b395880",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "a4239a06",
+    "sha": "4a7b2e57",
     "ref": "origin/main",
-    "localHead": "2c81a4a4"
+    "localHead": "4a7b2e57"
    }
   },
   "labels": [
@@ -3198,8 +3198,7 @@
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/growth (4)",
-     "kiorly-pharmacy:apps/api/src/modules/pos (1)",
-     "kiorly-pharmacy:apps/api/src/subscription (1)"
+     "kiorly-pharmacy:apps/api/src/modules/pos (1)"
     ],
     "L": [
      "kiorly-lab:apps/api/src/modules/growth (4)",
@@ -3598,7 +3597,7 @@
      "kiorex-platform:apps/web/src/lib (1)"
     ],
     "P": [
-     "kiorly-pharmacy:apps/api/src/subscription (5)",
+     "kiorly-pharmacy:apps/api/src/subscription (4)",
      "kiorly-pharmacy:apps/web/src/features/subscription (3)",
      "kiorly-pharmacy:apps/api/src/modules/catalogue (1)",
      "kiorly-pharmacy:apps/api/src/modules/mobile (1)"
@@ -3609,6 +3608,7 @@
      "kiorly-lab:apps/api/src/modules/setup (1)"
     ],
     "R": [
+     "kiorly-radiology:apps/api/src (1)",
      "kiorly-radiology:packages/vertical-framework/src (1)"
     ],
     "D": [

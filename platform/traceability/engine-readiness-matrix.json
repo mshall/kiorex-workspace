@@ -14,7 +14,7 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "a925df88",
+    "sha": "fcf5345e",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
@@ -24,7 +24,7 @@
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "ec65eb26",
+    "sha": "6b395880",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "a4239a06",
+    "sha": "4a7b2e57",
     "ref": "origin/main",
-    "localHead": "2c81a4a4"
+    "localHead": "4a7b2e57"
    }
   },
   "labels": [
@@ -212,7 +212,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 73,
+     "testFilesFoundStatic": 72,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2563,6 +2563,7 @@
       "N",
       "P",
       "L",
+      "R",
       "D",
       "KX"
      ],
@@ -2575,26 +2576,15 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "R"
-     ],
+     "missingProducts": [],
      "notRequired": [],
-     "realGaps": [
-      {
-       "product": "R",
-       "class": "REAL_GAP",
-       "localCode": "none: Radiology declares the subscription capability in its manifest (radiology-domain/src/manifest.ts) but has no plan activation, renewal or Lite downgrade",
-       "adopt": "the Kiorly subscription kernel used by Lab and Pharmacy (@kiorly/commerce-kernel adapters, billing port) or the Clinic billing-platform API",
-       "size": "M",
-       "owner": "close-rad-dental"
-      }
-     ],
+     "realGaps": [],
      "basisByProduct": {
       "C": "PATH_SIGNATURE",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
-      "P": "PATH_SIGNATURE",
+      "P": "IMPORT_PROVEN",
       "L": "PATH_SIGNATURE",
-      "R": "WEAK_PATH_SIGNATURE",
+      "R": "IMPORT_PROVEN",
       "D": "PATH_SIGNATURE",
       "KX": "PATH_SIGNATURE"
      }
@@ -2602,7 +2592,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 64,
+     "testFilesFoundStatic": 65,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -3451,7 +3441,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 311,
+     "testFilesFoundStatic": 312,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",

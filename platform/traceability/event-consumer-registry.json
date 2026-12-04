@@ -14,7 +14,7 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "a925df88",
+    "sha": "fcf5345e",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
@@ -24,7 +24,7 @@
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "ec65eb26",
+    "sha": "6b395880",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "a4239a06",
+    "sha": "4a7b2e57",
     "ref": "origin/main",
-    "localHead": "2c81a4a4"
+    "localHead": "4a7b2e57"
    }
   },
   "labels": [
@@ -5122,6 +5122,13 @@
     {
      "consumerProduct": "kiorly-lab",
      "handler": "apps/api/src/providers/kiorly-pay-events.service.ts:83",
+     "form": "type-compare",
+     "disposition": "HANDLER_STATIC",
+     "verification": "STATIC_GREP"
+    },
+    {
+     "consumerProduct": "kiorly-radiology",
+     "handler": "apps/api/src/subscription.ts:245",
      "form": "type-compare",
      "disposition": "HANDLER_STATIC",
      "verification": "STATIC_GREP"

@@ -14,7 +14,7 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "a925df88",
+    "sha": "fcf5345e",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
@@ -24,7 +24,7 @@
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "ec65eb26",
+    "sha": "6b395880",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "a4239a06",
+    "sha": "4a7b2e57",
     "ref": "origin/main",
-    "localHead": "2c81a4a4"
+    "localHead": "4a7b2e57"
    }
   },
   "labels": [
@@ -202,6 +202,7 @@
    "@kiorex/erx-core": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
    "@kiorex/pay-contract": "file:../../vendor/kiorex-pay-contract-1.2.0.tgz",
+   "@kiorly/commerce-kernel": "file:../../vendor/kiorly-commerce-kernel-0.1.0.tgz",
    "@kiorly/pharmacy-shared": "*",
    "@kiorly/vertical-framework": "file:../../vendor/kiorly-vertical-framework-1.4.0.tgz"
   },
@@ -218,6 +219,7 @@
    "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.69.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
    "@kiorex/pay-contract": "file:../../vendor/kiorex-pay-contract-1.3.0.tgz",
+   "@kiorly/commerce-kernel": "file:../../vendor/kiorly-commerce-kernel-0.1.0.tgz",
    "@kiorly/radiology-adapters": "*",
    "@kiorly/radiology-domain": "*",
    "@kiorly/vertical-framework": "*"
@@ -549,7 +551,7 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "10 source file(s) match the engine signature (no shared-package import)",
+   "adoptionBasis": "9 source file(s) match the engine signature (no shared-package import)",
    "basis": "PATH_SIGNATURE",
    "confidence": "PATH_SIGNATURE",
    "classification": null,
@@ -563,9 +565,9 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 9,
+    "sourceFiles": 8,
     "uiFiles": 1,
-    "testFiles": 8,
+    "testFiles": 7,
     "testSample": [
      "kiorly-pharmacy:apps/api/src/auth/mfa-policy.node.test.ts",
      "kiorly-pharmacy:apps/api/src/auth/policy-parity.node.test.ts",
@@ -844,7 +846,7 @@
    "productName": "Kiorly Radiology",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "58 source file(s) carry the engine's code identifiers (product-local by design)",
+   "adoptionBasis": "59 source file(s) carry the engine's code identifiers (product-local by design)",
    "basis": "CONTENT_SIGNATURE",
    "confidence": "NONE",
    "classification": null,
@@ -1459,15 +1461,16 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorex/contracts in 2 file(s)",
+   "adoptionBasis": "imports @kiorex/contracts, @kiorly/commerce-kernel in 3 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
     "apps/api/src/feature-flags/feature-flags.service.ts",
-    "apps/api/src/feature-flags/flag-snapshot.ts"
+    "apps/api/src/feature-flags/flag-snapshot.ts",
+    "apps/api/src/kernel-adapter/kernel/pharmacy-kernel.ts"
    ],
-   "version": "@kiorex/contracts 1.68.0",
+   "version": "@kiorex/contracts 1.68.0; @kiorly/commerce-kernel 0.1.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
@@ -1519,14 +1522,15 @@
    "productName": "Kiorly Radiology",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorex/engines:flag-gate in 1 file(s)",
+   "adoptionBasis": "imports @kiorex/engines:flag-gate, @kiorly/commerce-kernel in 2 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
-    "apps/api/src/pacs-integration.ts"
+    "apps/api/src/pacs-integration.ts",
+    "apps/api/src/subscription.ts"
    ],
-   "version": "@kiorex/engines 0.13.4",
+   "version": "@kiorex/engines 0.13.4; @kiorly/commerce-kernel 0.1.0",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -6596,7 +6600,7 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 6,
+    "sourceFiles": 5,
     "uiFiles": 0,
     "testFiles": 3,
     "testSample": [
@@ -6809,14 +6813,13 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorex/pay-contract/client in 3 file(s)",
+   "adoptionBasis": "imports @kiorex/pay-contract/client in 2 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
     "apps/api/src/platform/adapters/psp.adapter.ts",
-    "apps/api/src/providers/kiorly-pay.ts",
-    "apps/api/src/subscription/billing.port.ts"
+    "apps/api/src/providers/kiorly-pay.ts"
    ],
    "version": "@kiorex/pay-contract 1.2.0",
    "flag": null,
@@ -7029,14 +7032,15 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorex/engines:ledger-export in 1 file(s)",
+   "adoptionBasis": "imports @kiorex/engines:ledger-export, @kiorly/commerce-kernel in 2 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
+    "apps/api/src/kernel-adapter/kernel/pharmacy-kernel.ts",
     "apps/api/src/modules/accounting/accounting.service.ts"
    ],
-   "version": "@kiorex/engines 0.13.4",
+   "version": "@kiorex/engines 0.13.4; @kiorly/commerce-kernel 0.1.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
@@ -7486,26 +7490,27 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "12 source file(s) match the engine signature (no shared-package import)",
-   "basis": "PATH_SIGNATURE",
-   "confidence": "PATH_SIGNATURE",
+   "adoptionBasis": "imports @kiorly/commerce-kernel in 5 file(s)",
+   "basis": "IMPORT_PROVEN",
+   "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
-    "kiorly-pharmacy:apps/api/src/subscription",
-    "kiorly-pharmacy:apps/web/src/features/subscription",
-    "kiorly-pharmacy:apps/api/src/modules/catalogue"
+    "apps/api/src/kernel-adapter/kernel/pharmacy-kernel.ts",
+    "apps/api/src/kernel-adapter/kernel/prisma-store.ts",
+    "apps/api/src/modules/marketplace/marketplace.service.ts",
+    "apps/api/src/subscription/renewal-charge.ts"
    ],
-   "version": null,
+   "version": "@kiorly/commerce-kernel 0.1.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 8,
+    "sourceFiles": 7,
     "uiFiles": 4,
     "testFiles": 5,
     "testSample": [
      "kiorly-pharmacy:apps/api/src/modules/setup/setup-plan.node.test.ts",
-     "kiorly-pharmacy:apps/api/src/subscription/subscription-policy.node.test.ts",
+     "kiorly-pharmacy:apps/api/test/subscription-kernel.e2e.test.ts",
      "kiorly-pharmacy:apps/api/test/subscription.e2e.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
@@ -7547,29 +7552,26 @@
    "productId": "R",
    "productName": "Kiorly Radiology",
    "required": true,
-   "adoptionStatus": "UNVERIFIED",
-   "adoptionBasis": "only 1 matching file(s): weak signal, not counted as adoption",
-   "basis": "WEAK_PATH_SIGNATURE",
-   "confidence": "PATH_SIGNATURE",
-   "classification": {
-    "class": "REAL_GAP",
-    "localCode": "none: Radiology declares the subscription capability in its manifest (radiology-domain/src/manifest.ts) but has no plan activation, renewal or Lite downgrade",
-    "adopt": "the Kiorly subscription kernel used by Lab and Pharmacy (@kiorly/commerce-kernel adapters, billing port) or the Clinic billing-platform API",
-    "size": "M",
-    "owner": "close-rad-dental"
-   },
+   "adoptionStatus": "BUILT",
+   "adoptionBasis": "imports @kiorly/commerce-kernel in 2 file(s)",
+   "basis": "IMPORT_PROVEN",
+   "confidence": "IMPORT_PROVEN",
+   "classification": null,
    "adapterPath": [
-    "kiorly-radiology:packages/vertical-framework/src"
+    "apps/api/src/deps.ts",
+    "apps/api/src/subscription.ts"
    ],
-   "version": null,
+   "version": "@kiorly/commerce-kernel 0.1.0",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
    "proof": {
-    "sourceFiles": 1,
+    "sourceFiles": 2,
     "uiFiles": 0,
-    "testFiles": 0,
-    "testSample": [],
+    "testFiles": 1,
+    "testSample": [
+     "kiorly-radiology:apps/api/test/subscription.e2e.test.ts"
+    ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
   },
@@ -10165,13 +10167,13 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 54,
+    "sourceFiles": 55,
     "uiFiles": 0,
-    "testFiles": 6,
+    "testFiles": 7,
     "testSample": [
+     "kiorly-pharmacy:apps/api/src/kernel-adapter/kernel/pharmacy-kernel.node.test.ts",
      "kiorly-pharmacy:apps/api/src/providers/comms/comms-templates.node.test.ts",
-     "kiorly-pharmacy:apps/api/src/providers/consent-ai-storage.node.test.ts",
-     "kiorly-pharmacy:apps/api/src/providers/kiorly-pay.node.test.ts"
+     "kiorly-pharmacy:apps/api/src/providers/consent-ai-storage.node.test.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }

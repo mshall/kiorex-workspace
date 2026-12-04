@@ -14,7 +14,7 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "a925df88",
+    "sha": "fcf5345e",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
@@ -24,7 +24,7 @@
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "ec65eb26",
+    "sha": "6b395880",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "a4239a06",
+    "sha": "4a7b2e57",
     "ref": "origin/main",
-    "localHead": "2c81a4a4"
+    "localHead": "4a7b2e57"
    }
   },
   "labels": [
@@ -2197,7 +2197,7 @@
    ]
   },
   "kiorly-pharmacy": {
-   "commit": "a925df88",
+   "commit": "fcf5345e",
    "routes": 547,
    "crossProduct": 7,
    "verified": 6,
@@ -2338,7 +2338,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "MarketplaceService.accept (apps/api/src/modules/marketplace/marketplace.service.ts:228)",
+      "MarketplaceService.accept (apps/api/src/modules/marketplace/marketplace.service.ts:231)",
       "DispensingService.create (apps/api/src/modules/dispensing/dispensing.service.ts:68)",
       "StockLedger.post (apps/api/src/modules/inventory/stock-ledger.service.ts:59)",
       "ApprovalService.witness (apps/api/src/auth/approval.service.ts:40)",
@@ -2362,7 +2362,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "MarketplaceService.reject (apps/api/src/modules/marketplace/marketplace.service.ts:264)",
+      "MarketplaceService.reject (apps/api/src/modules/marketplace/marketplace.service.ts:267)",
       "DispensingService.cancel (apps/api/src/modules/dispensing/dispensing.service.ts:334)",
       "DispensingService.releaseReservation (apps/api/src/modules/dispensing/dispensing.service.ts:329)",
       "StockLedger.post (apps/api/src/modules/inventory/stock-ledger.service.ts:59)",
@@ -2957,8 +2957,8 @@
    ]
   },
   "kiorly-radiology": {
-   "commit": "ec65eb26",
-   "routes": 290,
+   "commit": "6b395880",
+   "routes": 297,
    "crossProduct": 12,
    "verified": 12,
    "missing": 0,
@@ -2967,7 +2967,7 @@
     {
      "method": "POST",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:292",
+     "source": "apps/api/src/http.ts:300",
      "handler": " ({ p, body }) => app.deliverInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -2981,7 +2981,7 @@
     {
      "method": "GET",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:293",
+     "source": "apps/api/src/http.ts:301",
      "handler": " ({ p, query }) => app.listInbound(p, query.get(\"state\") ?? undefined)",
      "guards": [],
      "userSession": true,
@@ -2995,7 +2995,7 @@
     {
      "method": "POST",
      "path": "/v1/inbound/events/replay",
-     "source": "apps/api/src/http.ts:294",
+     "source": "apps/api/src/http.ts:302",
      "handler": " ({ p, body }) => app.replayInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -3009,7 +3009,7 @@
     {
      "method": "POST",
      "path": "/api/v1/webhooks/kiorex/communications",
-     "source": "apps/api/src/http.ts:384",
+     "source": "apps/api/src/http.ts:392",
      "handler": " ({ raw, headers }) => app.receiveCommsStatus(raw, headers), false",
      "guards": [],
      "userSession": false,
@@ -3026,7 +3026,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities",
-     "source": "apps/api/src/http.ts:394",
+     "source": "apps/api/src/http.ts:402",
      "handler": " partner(({ auth }) => app.partnerListFacilities(auth)), false",
      "guards": [],
      "userSession": false,
@@ -3045,7 +3045,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/services",
-     "source": "apps/api/src/http.ts:395",
+     "source": "apps/api/src/http.ts:403",
      "handler": " partner(({ auth, params }) => app.partnerListServices(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -3064,7 +3064,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/slots",
-     "source": "apps/api/src/http.ts:396",
+     "source": "apps/api/src/http.ts:404",
      "handler": " partner(({ auth, params, query }) => app.partnerListSlots(auth, params[0]!, { s",
      "guards": [],
      "userSession": false,
@@ -3083,7 +3083,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings",
-     "source": "apps/api/src/http.ts:397",
+     "source": "apps/api/src/http.ts:405",
      "handler": " partner(({ auth, body }) => app.partnerBook(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3102,7 +3102,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/holds",
-     "source": "apps/api/src/http.ts:398",
+     "source": "apps/api/src/http.ts:406",
      "handler": " partner(({ auth, body }) => app.partnerHold(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3121,7 +3121,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/facilities/:id/holds/:hid/release",
-     "source": "apps/api/src/http.ts:399",
+     "source": "apps/api/src/http.ts:407",
      "handler": " partner(({ auth, params }) => app.partnerReleaseHold(auth, params[0]!, params[1",
      "guards": [],
      "userSession": false,
@@ -3140,7 +3140,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/bookings/:id",
-     "source": "apps/api/src/http.ts:400",
+     "source": "apps/api/src/http.ts:408",
      "handler": " partner(({ auth, params }) => app.partnerBookingStatus(auth, params[0]!)), fals",
      "guards": [],
      "userSession": false,
@@ -3159,7 +3159,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings/:id/cancel",
-     "source": "apps/api/src/http.ts:401",
+     "source": "apps/api/src/http.ts:409",
      "handler": " partner(({ auth, params }) => app.partnerCancel(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -3178,7 +3178,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/inbound/events",
-     "source": "apps/api/src/http.ts:402",
+     "source": "apps/api/src/http.ts:410",
      "handler": " partner(({ auth, body }) => app.partnerRelayEvent(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3197,7 +3197,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports",
-     "source": "apps/api/src/http.ts:403",
+     "source": "apps/api/src/http.ts:411",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReports(auth, params[0]!",
      "guards": [],
      "userSession": false,
@@ -3216,7 +3216,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports/:id",
-     "source": "apps/api/src/http.ts:404",
+     "source": "apps/api/src/http.ts:412",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReport(auth, params[0]!,",
      "guards": [],
      "userSession": false,

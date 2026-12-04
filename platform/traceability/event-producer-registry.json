@@ -14,7 +14,7 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "a925df88",
+    "sha": "fcf5345e",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
@@ -24,7 +24,7 @@
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "ec65eb26",
+    "sha": "6b395880",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "a4239a06",
+    "sha": "4a7b2e57",
     "ref": "origin/main",
-    "localHead": "2c81a4a4"
+    "localHead": "4a7b2e57"
    }
   },
   "labels": [
@@ -822,7 +822,7 @@
    "productProducerRepo": "kiorly-pharmacy",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:290"
+    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:293"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -842,7 +842,7 @@
    "productProducerRepo": "kiorly-pharmacy",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:320"
+    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:323"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -862,7 +862,7 @@
    "productProducerRepo": "kiorly-pharmacy",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:78"
+    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:80"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],
@@ -882,9 +882,9 @@
    "productProducerRepo": "kiorly-pharmacy",
    "emissionStatus": "EMITTED_DIRECT_SITE",
    "sites": [
-    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:272",
-    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:363",
-    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:484"
+    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:275",
+    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:366",
+    "kiorly-pharmacy:apps/api/src/modules/marketplace/marketplace.service.ts:487"
    ],
    "constantOrMapperSites": [],
    "otherReposMentioningEmission": [],

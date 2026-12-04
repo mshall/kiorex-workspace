@@ -12,7 +12,7 @@ export const CLASSIFICATION = {
   "E22:D": GAP({ localCode: "kiorly-dental packages/dental-domain/src/patient-profile.ts (allergies, conditions, medications, anticoagulant: stored, no rule evaluation), apps/dental-api/src/wc-clinical.ts", adopt: "@kiorex/engines safetyRules (versioned rule sets with approval) for allergy and anticoagulant alerts before procedures and prescriptions", size: "M", owner: "dental-prod" }),
   "E27:D": GAP({ localCode: "kiorly-dental apps/dental-api/src/wc-practice.ts (inventory-core reorder list, no purchase order)", adopt: "@kiorex/engines procurement (+ makerChecker) for consumable purchase orders from the reorder list", size: "S", owner: "dental-prod" }),
   "E32:D": GAP({ localCode: "kiorly-dental apps/dental-api/src/online-payments.ts (same as Radiology)", adopt: "@kiorex/engines reconcile over Kiorly Pay payout and bank lines", size: "M", owner: "dental-prod" }),
-  "E33:R": GAP({ localCode: "none: Radiology declares the subscription capability in its manifest (radiology-domain/src/manifest.ts) but has no plan activation, renewal or Lite downgrade", adopt: "the Kiorly subscription kernel used by Lab and Pharmacy (@kiorly/commerce-kernel adapters, billing port) or the Clinic billing-platform API", size: "M", owner: "close-rad-dental" }),
+  // E33:R closed 4 Dec 2026: kiorly-radiology 6b39588 imports @kiorly/commerce-kernel (IMPORT_PROVEN)
   // ---- NOT_REQUIRED: requiredProducts corrected
   "E06:PP": NR("Passport exposes no Kiorex feature-flagged capability; its policy switches (MFA policy, public mode, promotion mode) are configuration (E07), and products evaluate the flag catalogue"),
   "E12:L": NR("Lab keeps no encounter or chart: its clinical output is the result report, owned by E17 Diagnostic Results"),
