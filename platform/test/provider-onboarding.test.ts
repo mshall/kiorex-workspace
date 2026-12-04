@@ -5,6 +5,11 @@ import {
   activationGates,
   analyseDocumentFixture,
   assessRisk,
+  defaultRegistriesForVertical,
+  documentNextActions,
+  enterpriseApplicationDraft,
+  governmentRegistryStatus,
+  providerPassportShareEligibility,
   requirementsFor,
   seedRequiredTasks,
   straightThroughEligible,
@@ -128,5 +133,39 @@ describe("document intelligence fixture", () => {
     const bad = analyseDocumentFixture({ documentRef: "d2", mimeType: "image/jpeg", byteLength: 1200, label: "licence#mismatch" });
     assert.equal(bad.recommendation, "REVIEW");
     assert.ok(bad.tamperIndicators.includes("NAME_MISMATCH"));
+    assert.ok(documentNextActions(ok).includes("RECORD_VERIFY_LICENCE_AFTER_HUMAN_CHECK"));
+    assert.ok(documentNextActions(bad).includes("ESCALATE_MANUAL_VERIFICATION"));
+  });
+});
+
+describe("government registry gate + Mode D + Passport scaffold", () => {
+  it("defaults to awaiting human confirmation and never live without founder confirm", () => {
+    const g = governmentRegistryStatus({ registry: "EMS" });
+    assert.equal(g.integrationStatus, "AWAITING_HUMAN_CONFIRMATION");
+    assert.equal(g.liveIntegrationAllowed, false);
+    assert.equal(g.humanVerificationRequired, true);
+    const live = governmentRegistryStatus({ registry: "EDA", kycWireEnabled: true, liveConfirmedByFounder: true });
+    assert.equal(live.integrationStatus, "LIVE_ENABLED");
+    assert.equal(live.humanVerificationRequired, true);
+    assert.deepEqual(defaultRegistriesForVertical("PHARMACY"), ["EDA"]);
+  });
+
+  it("seeds Mode D multi-vertical draft as FIXTURE only", () => {
+    const d = enterpriseApplicationDraft({
+      applicationId: "ent_1",
+      verticals: ["CLINIC", "PHARMACY", "LAB"],
+      organizationType: "MULTI_VERTICAL",
+    });
+    assert.equal(d.verificationMode, "FIXTURE");
+    assert.equal(d.organizationType, "MULTI_VERTICAL");
+    assert.ok(Object.keys(d.tasks).length > 0);
+    assert.equal(straightThroughEligible(d, EGYPT_POLICY_PACK_V1), false);
+  });
+
+  it("Provider Passport share stays counsel-blocked", () => {
+    const p = providerPassportShareEligibility({ sourceOrgRef: "a", targetOrgRef: "b" });
+    assert.equal(p.status, "AWAITING_COUNSEL");
+    assert.equal(p.allowed, false);
+    assert.equal(p.humanConfirmationRequired, true);
   });
 });

@@ -913,10 +913,11 @@
    ],
    "sharedModules": {
     "names": [
-     "provider-kyc"
+     "provider-kyc",
+     "provider-onboarding"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.13.2"
+    "sourceVersion": "0.13.4"
    },
    "eventsOwned": [
     "PROVIDER_PROFILE_UPDATED",

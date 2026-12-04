@@ -339,3 +339,137 @@ export function seedRequiredTasks(app: ProviderApplicationDraft, pack: CountryPo
   }
   return { ...app, tasks, policyVersion: pack.version };
 }
+
+// ─── Government registry gate (human confirmation; no live I/O here) ─────────
+
+export type GovernmentRegistry = NonNullable<CredentialRequirement["registry"]>;
+export type GovernmentRegistryIntegrationStatus =
+  | "AWAITING_HUMAN_CONFIRMATION"
+  | "FIXTURE_ADVISORY_ONLY"
+  | "LIVE_ENABLED";
+
+export type GovernmentRegistryGate = {
+  registry: GovernmentRegistry;
+  integrationStatus: GovernmentRegistryIntegrationStatus;
+  liveIntegrationAllowed: boolean;
+  humanVerificationRequired: true;
+  note: string;
+};
+
+const GOV_NOTE: Record<GovernmentRegistryIntegrationStatus, string> = {
+  AWAITING_HUMAN_CONFIRMATION:
+    "Live government registry APIs are not confirmed. Humans verify licences; fixture advice never auto-approves.",
+  FIXTURE_ADVISORY_ONLY:
+    "KYC wire is ON in fixture/simulated mode only. A person still records verify_licence before go-live.",
+  LIVE_ENABLED:
+    "Live government registry calls are enabled after founder confirmation. Human verify_licence remains mandatory.",
+};
+
+/**
+ * Pure gate for EMS/EDA/MOH (and peers). Callers pass flags — this engine never reads env.
+ * Live enable requires both KYC wire and an explicit founder confirmation flag.
+ */
+export function governmentRegistryStatus(input: {
+  registry: GovernmentRegistry;
+  kycWireEnabled?: boolean;
+  liveConfirmedByFounder?: boolean;
+}): GovernmentRegistryGate {
+  const wire = Boolean(input.kycWireEnabled);
+  const live = Boolean(input.liveConfirmedByFounder);
+  if (wire && live) {
+    return {
+      registry: input.registry,
+      integrationStatus: "LIVE_ENABLED",
+      liveIntegrationAllowed: true,
+      humanVerificationRequired: true,
+      note: GOV_NOTE.LIVE_ENABLED,
+    };
+  }
+  if (wire) {
+    return {
+      registry: input.registry,
+      integrationStatus: "FIXTURE_ADVISORY_ONLY",
+      liveIntegrationAllowed: false,
+      humanVerificationRequired: true,
+      note: GOV_NOTE.FIXTURE_ADVISORY_ONLY,
+    };
+  }
+  return {
+    registry: input.registry,
+    integrationStatus: "AWAITING_HUMAN_CONFIRMATION",
+    liveIntegrationAllowed: false,
+    humanVerificationRequired: true,
+    note: GOV_NOTE.AWAITING_HUMAN_CONFIRMATION,
+  };
+}
+
+export function defaultRegistriesForVertical(vertical: VerticalKind): GovernmentRegistry[] {
+  switch (vertical) {
+    case "PHARMACY":
+      return ["EDA"];
+    case "LAB":
+    case "RADIOLOGY":
+      return ["MOH"];
+    default:
+      return ["EMS"];
+  }
+}
+
+/** Advisory next actions for ops after document intelligence — never closes a credential task. */
+export function documentNextActions(r: DocumentIntelligenceResult): string[] {
+  const actions = ["HUMAN_REVIEW_REQUIRED"];
+  if (r.recommendation === "REPLACE" || r.quality === "BLUR" || r.quality === "CROP" || r.quality === "UNSUPPORTED") {
+    actions.push("ASK_PROVIDER_REPLACE_DOCUMENT");
+  }
+  if (r.recommendation === "REVIEW" || r.tamperIndicators.length > 0) {
+    actions.push("ESCALATE_MANUAL_VERIFICATION");
+  }
+  if (r.recommendation === "ACCEPT") {
+    actions.push("RECORD_VERIFY_LICENCE_AFTER_HUMAN_CHECK");
+  }
+  return actions;
+}
+
+/**
+ * Mode D enterprise / multi-vertical application seed (pure).
+ * Always FIXTURE verification — never production-approves.
+ */
+export function enterpriseApplicationDraft(input: {
+  applicationId: string;
+  verticals: VerticalKind[];
+  organizationType: Extract<OrganizationType, "MULTI_VERTICAL" | "ENTERPRISE_GROUP" | "HOSPITAL" | "FRANCHISE" | "MULTI_BRANCH">;
+  operatingMode?: OperatingMode;
+  countryCode?: string;
+}): ProviderApplicationDraft {
+  const pack = EGYPT_POLICY_PACK_V1;
+  const draft: ProviderApplicationDraft = {
+    applicationId: input.applicationId,
+    countryCode: (input.countryCode ?? "EG").toUpperCase().slice(0, 2) || "EG",
+    verticals: input.verticals.length ? input.verticals : ["CLINIC"],
+    organizationType: input.organizationType,
+    operatingMode: input.operatingMode ?? "COMBINED",
+    status: "DRAFT",
+    verificationMode: "FIXTURE",
+    tasks: {},
+    riskSignals: [],
+    policyVersion: pack.version,
+  };
+  return seedRequiredTasks(draft, pack);
+}
+
+/**
+ * Provider Passport reusable-credential share (scaffold).
+ * Cross-org disclosure needs counsel — this never returns allowed:true.
+ */
+export function providerPassportShareEligibility(_input?: {
+  sourceOrgRef?: string;
+  targetOrgRef?: string;
+  credentialKey?: string;
+}): { status: "AWAITING_COUNSEL"; allowed: false; humanConfirmationRequired: true; note: string } {
+  return {
+    status: "AWAITING_COUNSEL",
+    allowed: false,
+    humanConfirmationRequired: true,
+    note: "Reusable Provider Passport credentials across organisations await counsel and consent design.",
+  };
+}

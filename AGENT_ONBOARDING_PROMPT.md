@@ -1,6 +1,6 @@
 # First-read prompt for any AI agent joining Kiorex and Kiorly
 
-Paste this as the first message, or attach this file. Updated 4 Dec 2026 (evening). Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
+Paste this as the first message, or attach this file. Updated 4 Dec 2026 (late afternoon — provider onboarding engines 0.13.4). Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
 
 ---
 
@@ -13,6 +13,7 @@ You are joining a long-running healthcare-ecosystem build for the founder (Moham
 5. `_docs/handbook/` (twelve documents with diagrams), `_docs/LAUNCH_PREPARATION_GUIDE.md`, `_docs/phase0/` (verdict NO-GO for an unconditional baseline).
 6. `_docs/payments/README.md` (Kiorly Pay orchestration: mandate, architecture, tracker, final status report 83.5/100, founder checklist).
 7. `_docs/guides/AGENT_WORKING_METHOD.md` (worktrees, private databases, push hooks).
+8. `_docs/onboarding/CHECKPOINT_2026-12-04.md` (latest provider-onboarding / E09 checkpoint: engines 0.13.4, what is BUILT vs human-gated). Also `_docs/onboarding/IMPLEMENTATION_TRACKER.json` and `PROMPT_TO_PRODUCT_MAP_2026-12-04.md`.
 
 Products today: Kiorly Clinic (Nurse edition, Physiotherapy pack), Pharmacy, Lab, Radiology (`kiorly-radiology`, private), Dental (`kiorly-dental`, own public repo since 4 Dec), the Kiorly staff app; Kiorex marketplace and patient app, Kiorex Passport (one identity for all six Kiorly products), Kiorly Pay. Current programme: make Dental, Radiology, Pharmacy, Nurse and Physiotherapy world-class, shared-first (handoff section 9, rules 11-16; status in section 11 and `_docs/verticals/gap-table.json`). Before touching feedback, patient trust, flags, migrations or CI, read handoff rules 14-16 and the migration-naming and CI notes in section 2. Nothing is 'done' without the evidence label and the commit.
 
