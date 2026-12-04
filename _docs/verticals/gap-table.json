@@ -373,7 +373,8 @@
       "clinicAffecting": true,
       "dependencies": "Handoff 11(c): radiologists via Passport carry no verified credential today",
       "size": "L",
-      "todayEvidence": "Clinic: profession verification BUILT. Radiology/Dental: Passport sign-in has no credential, so radiologists cannot sign (fail-safe). Pharmacy: none."
+      "todayEvidence": "Clinic: profession verification BUILT. Radiology/Dental: Passport sign-in has no credential, so radiologists cannot sign (fail-safe). Pharmacy: none.",
+      "status": { "wc-passport": "NOT_NEEDED (ADR-029): licences and verification evidence stay in the Kiorly products (KA-13 forbiddenClaims); Passport unchanged. Coordinator decision 4 Dec 2026 option A. Credential store and signing check move to wc-radiology (wave 2), expiry rule stays with wc-engines." }
     },
     {
       "id": "S13",
