@@ -317,6 +317,7 @@ services:
       KIORLY_HOME_ORIGINS: "{url:kiorly.app}"
       KIOREX_WEBHOOK_URL: "{url:kiorex.webhooks}/api/v1/webhooks/pharmacy"
       KIOREX_REFERENCE_FEED_URL: "{url:kiorex.api}/api/v1/reference/v1"
+      KIOREX_SURVEY_BASE_URL: "{url:kiorex.marketplace}/survey/" # 4 Dec 2026 (kiorly-pharmacy d7a62ce, S08 feedback on the shared Kiorex review page): same as COMMS_SURVEY_BASE_URL; unset = no feedback invitations. Plain URL, not a secret
       AUTH_MODE: "{provider_sign_in}"
       OIDC_PHONE_LINK: "{provider_phone_link}"
   - id: kiorly.labs
