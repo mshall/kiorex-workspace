@@ -35,7 +35,8 @@ export const PACKAGE_ENGINES = {
   "@kiorex/pay-contract": (sym) => (/match|rollup|ipn|reconcil|settle/i.test(sym) ? ["E32"] : /commission/i.test(sym) ? ["E35"] : /fraud/i.test(sym) ? ["E30"] : ["E30"]),
   "@kiorex/contracts": (sym) => (/^(FLAGS|evaluateFlag|flag|isFlag)/i.test(sym) ? ["E06"] : /notify|comms/i.test(sym) ? ["E38"] : /commission/i.test(sym) ? ["E35"] : /sign|verify|hmac|canonical/i.test(sym) ? ["E46", "E45"] : ["E45"]),
   "@kiorly/field-visit": () => ["E28"],
-  "@kiorly/commerce-kernel": () => ["E33"],
+  // workspace kiorly-commerce-kernel 0.1.0: entitlements/plans -> E06, price book -> E24, ledger/wallet/settlement -> E31, lifecycle and billing -> E33
+  "@kiorly/commerce-kernel": (sym) => (/Entitlement|PlanCatalog|checkLimit/.test(sym) ? ["E06", "E33"] : /resolvePrice|nextPrice|PriceEntry|PriceList/.test(sym) ? ["E24"] : /ledger|Wallet|Settlement|orderFee/i.test(sym) ? ["E31"] : ["E33"]),
 };
 
 /** Content signatures (CONTENT_SIGNATURE basis, >= 2 non-test source files): for engines a product owns locally BY DESIGN (owner "per product"),

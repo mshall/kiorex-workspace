@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Workspace architecture governance (ADR-074, ADR-096): the Phase 0 vertical registry, workspace fitness functions and the KPI baseline. Reads sibling product repos; imports no product runtime code. Node >= 24 (type stripping), no dependencies.",
   "scripts": {
-    "test": "node --test \"test/*.test.ts\" \"test/providers/*.test.ts\"",
+    "test": "node --test \"test/*.test.ts\" \"test/providers/*.test.ts\" \"../kiorly-commerce-kernel/test/*.test.ts\"",
     "snapshot": "UPDATE_SNAPSHOT=1 node --test test/registry.test.ts",
     "kpi": "node kpi/baseline.ts"
   }
