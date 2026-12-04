@@ -583,6 +583,7 @@
       "dental.analytics [on]",
       "dental.comms_via_hub [locked]",
       "dental.credential_alerts [on]",
+      "dental.credential_events [locked]",
       "dental.data_requests [on]",
       "dental.dictation [locked]",
       "dental.digital_forms [on]",

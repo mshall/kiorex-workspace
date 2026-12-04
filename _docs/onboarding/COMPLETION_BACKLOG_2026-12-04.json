@@ -661,7 +661,10 @@
         "OB-06"
       ],
       "owner": "dental-prod",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "dental-prod": "BUILT, FIXTURE_TESTED (dental-prod): kiorly-dental c8b8dfe + b6e3665 (adviceFor, parity test over 24 Connect states, local mapping deleted) and 1a8239b (CI green, run 47393908564). Connect screen: Settings > Kiorex Connect in the Kiorly shell (AR/EN): status, progress, steps with the practice's own actions (terms, payout label, licence, request with enrolment code), and what Kiorex will check from adviceFor (credentials incl. dental_syndicate, registries, NEEDS_COUNSEL_REVIEW, human decision, registry AWAITING_HUMAN_CONFIRMATION). Credential register (existing S12 on engines credentialExpiry): four eyes (FOUR_EYES_REQUIRED), revoke with reason, standing per person; Settings > Credentials screen. A lapsed licence restricts only that dentist's clinical writes (CREDENTIAL_LAPSED, safety control, never a flag); transition-safe: only a verified-then-lapsed/suspended/revoked licence restricts. Red-then-green invariant test. Events: ProviderCredentialStatusChanged (contracts 1.73.0 vendored) on VERIFIED, REVOKED and a daily EXPIRING/EXPIRED sweep (KD_CREDENTIAL_SWEEP=on), behind dental.credential_events (manifest, launch-locked OFF; not yet catalogued in contracts: close-platform to add like clinic.credential_events); contract-validated in tests, no licence number. Axe-clean EN/AR light/dark desktop/phone. Remaining: catalogue dental.credential_events in contracts; adopt the KVF guided tour once packed (OB-32); suspension has no event status in the 1.72.0 schema."
+      }
     },
     {
       "id": "OB-31",
