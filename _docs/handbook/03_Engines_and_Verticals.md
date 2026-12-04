@@ -89,18 +89,18 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | Repo | Commit | Local checkout was |
 |---|---|---|
 | kiorly-clinic | `d7f63581` | `4628c001` |
-| kiorex-platform | `452020b9` | `6ac88516` |
-| kiorly-pharmacy | `2e6623eb` | `f1568127` |
-| kiorly-lab | `b13d1f68` | `c565c90b` |
-| kiorly-radiology | `a2e3cb07` | `4570fcbf` |
+| kiorex-platform | `498b3994` | `6ac88516` |
+| kiorly-pharmacy | `0f110a86` | `f1568127` |
+| kiorly-lab | `ae35183c` | `c565c90b` |
+| kiorly-radiology | `fda0d0d6` | `4570fcbf` |
 | kiorly-dental | `1b2a6061` | `1b2a6061` |
-| kiorex-account | `2b6231b4` | `529738fa` |
+| kiorex-account | `57c0c1f7` | `529738fa` |
 | kiorex-erx-core | `5a36f7db` | `5a36f7db` |
 | kiorex-patient-identity | `104865c8` | `957a246a` |
-| kiorex-pay-contract | `b64dbd6d` | `578d8fba` |
-| kiorly-staff-app | `606cc4cb` | `a8e0b649` |
+| kiorex-pay-contract | `625c3a8b` | `578d8fba` |
+| kiorly-staff-app | `7abea513` | `a8e0b649` |
 | kiorex-contracts | `203b0658` | `c90fa2c8` |
-| workspace-root | `e7ca8975` | `2fe1e194` |
+| workspace-root | `4bc8658d` | `4bc8658d` |
 
 ### What is in the registries
 

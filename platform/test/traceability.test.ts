@@ -127,3 +127,9 @@ test("R12 fails on a new local re-implementation of a shared engine function", (
   const d = load(); (d["engine-product-map.json"].localDuplicates.P ??= []).push({ name: "shapeArabic", module: "arabic-text", file: "apps/api/src/x.ts" });
   assert.ok(failed(d, "R12"));
 });
+test("R12 fails on a new local CSV or XLSX writer found by role signature (any function name)", () => {
+  const d = load(); (d["engine-product-map.json"].localRoleDuplicates.P ??= []).push({ role: "csv-writer", file: "apps/api/src/new-export.ts", why: "x", modules: ["csv-writer"] });
+  assert.ok(failed(d, "R12"));
+  const e = load(); e["fitness-baseline.json"].localRoleDuplicates = [...(e["fitness-baseline.json"].localRoleDuplicates ?? []), "L:csv-writer:apps/api/src/gone.ts"];
+  assert.ok(failed(e, "R12"));
+});

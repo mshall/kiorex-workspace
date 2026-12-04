@@ -6,7 +6,8 @@ import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from "n
 import { join, relative } from "node:path";
 import { REPOS, WORKSPACE, SNAPSHOT_MANIFEST, skipDir, SRC_EXT, isTestFile } from "./lib/repos.mjs";
 import { ENGINES } from "./curated/engine-defs.mjs";
-import { ENGINE_MODULES, KVF_MODULES, PACKAGE_ENGINES, CONTENT_SIGNATURES, WORKSPACE_MANIFESTS } from "./curated/adoption-sources.mjs";
+import { ENGINE_MODULES, KVF_MODULES, PACKAGE_ENGINES, CONTENT_SIGNATURES, WORKSPACE_MANIFESTS, ROLE_SIGNATURES } from "./curated/adoption-sources.mjs";
+const roleDuplicates = {}; // product -> [{role, file, why}]
 const content = {}; // engine -> product -> Set(files)
 import { existsSync } from "node:fs";
 
@@ -67,6 +68,11 @@ for (const r of REPOS) {
     if (test) continue;
     const t = readFileSync(abs, "utf8");
     const prod = PRODUCT_OF_REPO[r.id];
+    if (prod && !/packages\/vertical-framework\//.test(rel)) for (const [role, sig] of Object.entries(ROLE_SIGNATURES)) {
+      const hit = sig.all ? sig.all.every((re) => re.test(t)) : sig.any.some((re) => re.test(t));
+      const usesEngine = sig.modules.some((m) => new RegExp("\\b" + m.replace(/-([a-z])/g, (_, c) => c.toUpperCase()) + "\\b").test(t) && /@kiorex\/engines/.test(t));
+      if (hit && !usesEngine) (roleDuplicates[prod] ??= []).push({ role, file: rel, why: sig.why, modules: sig.modules });
+    }
     if (prod && dupRe && !/packages\/vertical-framework\//.test(rel)) for (const m of t.matchAll(dupRe)) { const name = m[1] ?? m[2]; (duplicates[prod] ??= []).push({ name, module: ENGINE_EXPORTS.get(name), file: rel }); }
     if (prod) for (const [eng, re] of Object.entries(CONTENT_SIGNATURES)) if (re.test(t)) (((content[eng] ??= {})[prod]) ??= new Set()).add(rel);
     if (prod) for (const m of t.matchAll(importRe)) {
@@ -96,7 +102,7 @@ for (const r of REPOS) {
     }
   }
 }
-const out = { generatedFrom: "static scan (read-only): IMPORT_PROVEN = runtime import of a shared engine module, KVF module or shared package in product source; PATH_SIGNATURE = path heuristic fallback", engines: {}, imports: {}, pinned: {}, kvfVersion, localDuplicates: duplicates, engineExportsChecked: ENGINE_EXPORTS.size, content: Object.fromEntries(Object.entries(content).map(([e, ps]) => [e, Object.fromEntries(Object.entries(ps).map(([p, f]) => [p, { files: f.size, sample: [...f].slice(0, 4) }]))])), workspaceManifests: Object.fromEntries(Object.entries(WORKSPACE_MANIFESTS).filter(([, f]) => existsSync(join(SNAPSHOT_MANIFEST ? join(process.env.TRACE_SNAPSHOT, "workspace-root") : WORKSPACE, "platform/registry/manifests", f))).map(([p, f]) => [p, `platform/registry/manifests/${f}`])), proven: Object.fromEntries(Object.entries(proven).map(([e, ps]) => [e, Object.fromEntries(Object.entries(ps).map(([p, c]) => [p, { files: c.files.size, sample: [...c.files].slice(0, 4), via: [...c.via].sort() }]))])) };
+const out = { generatedFrom: "static scan (read-only): IMPORT_PROVEN = runtime import of a shared engine module, KVF module or shared package in product source; PATH_SIGNATURE = path heuristic fallback", engines: {}, imports: {}, pinned: {}, kvfVersion, localDuplicates: duplicates, localRoleDuplicates: roleDuplicates, engineExportsChecked: ENGINE_EXPORTS.size, content: Object.fromEntries(Object.entries(content).map(([e, ps]) => [e, Object.fromEntries(Object.entries(ps).map(([p, f]) => [p, { files: f.size, sample: [...f].slice(0, 4) }]))])), workspaceManifests: Object.fromEntries(Object.entries(WORKSPACE_MANIFESTS).filter(([, f]) => existsSync(join(SNAPSHOT_MANIFEST ? join(process.env.TRACE_SNAPSHOT, "workspace-root") : WORKSPACE, "platform/registry/manifests", f))).map(([p, f]) => [p, `platform/registry/manifests/${f}`])), proven: Object.fromEntries(Object.entries(proven).map(([e, ps]) => [e, Object.fromEntries(Object.entries(ps).map(([p, c]) => [p, { files: c.files.size, sample: [...c.files].slice(0, 4), via: [...c.via].sort() }]))])) };
 for (const e of ENGINES) {
   const per = {};
   for (const rec of records) {

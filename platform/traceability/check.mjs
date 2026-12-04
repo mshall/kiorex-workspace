@@ -177,6 +177,11 @@ export function runChecks({ live = true, data = null } = {}) {
     const dupBase = new Set(baseline.localDuplicates ?? []);
     for (const k of dupNow) if (!dupBase.has(k)) fail("R12", `new local re-implementation of a shared engine function: ${k} (adopt @kiorex/engines instead, or record a reviewed exception with an ADR)`);
     for (const k of dupBase) if (!dupNow.has(k)) fail("R12", `stale localDuplicates entry ${k}: it is gone, remove it from fitness-baseline.json`);
+    // role signatures: local code that does a shared engine's job under any name (CSV and XLSX writers today)
+    const roleNow = new Set(Object.entries(prod.localRoleDuplicates ?? {}).flatMap(([p, xs]) => xs.map((x) => `${p}:${x.role}:${x.file}`)));
+    const roleBase = new Set(baseline.localRoleDuplicates ?? []);
+    for (const k of roleNow) if (!roleBase.has(k)) fail("R12", `new local ${k.split(":")[1]} (role signature) at ${k}: use @kiorex/engines instead, or record a reviewed exception with an ADR`);
+    for (const k of roleBase) if (!roleNow.has(k)) fail("R12", `stale localRoleDuplicates entry ${k}: it is gone, remove it from fitness-baseline.json`);
     notes.push(`adoption cells ${Object.values(adoptedNow).reduce((a, x) => a + x.length, 0)}, REAL_GAP ${ready.engines.reduce((a, e) => a + (e.dimensions.adoption.realGaps?.length ?? 0), 0)}, local duplicates ${dupNow.size}`);
   }
   notes.push(`engines ${engines.engines.length}/50, events ${producers.events.length}, flows ${flows.flows.length}, baseline: ${baseline.requiredConsumerWithoutHandler.length} required-consumer, ${baseline.registeredWithoutEmissionSite.length} no-emission`);

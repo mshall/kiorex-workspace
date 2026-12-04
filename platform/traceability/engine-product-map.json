@@ -9,22 +9,22 @@
     "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "452020b9",
+    "sha": "498b3994",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "2e6623eb",
+    "sha": "0f110a86",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "b13d1f68",
+    "sha": "ae35183c",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "a2e3cb07",
+    "sha": "fda0d0d6",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -34,7 +34,7 @@
     "localHead": "1b2a6061"
    },
    "kiorex-account": {
-    "sha": "2b6231b4",
+    "sha": "57c0c1f7",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
@@ -49,12 +49,12 @@
     "localHead": "957a246a"
    },
    "kiorex-pay-contract": {
-    "sha": "b64dbd6d",
+    "sha": "625c3a8b",
     "ref": "origin/main",
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "606cc4cb",
+    "sha": "7abea513",
     "ref": "origin/main",
     "localHead": "a8e0b649"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "e7ca8975",
+    "sha": "4bc8658d",
     "ref": "origin/main",
-    "localHead": "2fe1e194"
+    "localHead": "4bc8658d"
    }
   },
   "labels": [
@@ -177,6 +177,253 @@
    }
   ]
  },
+ "localRoleDuplicates": {
+  "C": [
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/admin/integration-failure-admin.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/exports/tenant-export.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/growth/provider-marketing/statements.logic.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/kiorex/commission-collections.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/kiorex/commission-statement.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/onboarding/imports/import-parse.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   }
+  ],
+  "KX": [
+   {
+    "role": "csv-writer",
+    "file": "apps/api/scripts/loinc-import-helper.mjs",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/commissions/commission-collect.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/control-plane/flags.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/finance-documents/finance-documents.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/growth/analytics/export.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/growth/corporate/corporate-report-export.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/growth/rewards/reward-finance.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/leads/lead-csv.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/messaging/whatsapp/wa-templates.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/pay/pay-reconcile.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/reference-catalogue/reference-catalogue.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/ops/src/lib/format.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   }
+  ],
+  "P": [
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/common/csv.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/modules/insurance/insurance.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/modules/reports/reports.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "csv-writer",
+    "file": "apps/web/src/features/catalogue-maintenance/maintenance.logic.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   }
+  ],
+  "L": [
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/modules/business/exports.service.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   },
+   {
+    "role": "xlsx-writer",
+    "file": "apps/api/src/modules/catalogue/bulk/xlsx.ts",
+    "why": "writes an .xlsx workbook (OOXML parts zipped here, or a spreadsheet library) instead of @kiorex/engines xlsxWriter",
+    "modules": [
+     "xlsx-writer"
+    ]
+   }
+  ],
+  "R": [
+   {
+    "role": "csv-writer",
+    "file": "apps/api/src/ris.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   }
+  ],
+  "D": [
+   {
+    "role": "csv-writer",
+    "file": "apps/dental-api/src/money.ts",
+    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
+    "modules": [
+     "csv-writer",
+     "ledger-export"
+    ]
+   }
+  ]
+ },
  "localDuplicatesNote": "Functions defined in product source under the exact name of an exported @kiorex/engines function (10+ characters): candidate re-implementations of a shared engine. Some are name collisions; each needs a look before it is moved. Ratchet: fitness-baseline.json localDuplicates.",
  "kvfVersion": "1.11.0",
  "pinned": {
@@ -202,7 +449,7 @@
    "@kiorex/erx-core": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
    "@kiorex/pay-contract": "file:../../vendor/kiorex-pay-contract-1.2.0.tgz",
-   "@kiorly/commerce-kernel": "file:../../vendor/kiorly-commerce-kernel-0.1.1.tgz",
+   "@kiorly/commerce-kernel": "file:../../vendor/kiorly-commerce-kernel-0.1.2.tgz",
    "@kiorly/pharmacy-shared": "*",
    "@kiorly/vertical-framework": "file:../../vendor/kiorly-vertical-framework-1.4.0.tgz"
   },
@@ -1471,7 +1718,7 @@
     "apps/api/src/feature-flags/flag-snapshot.ts",
     "apps/api/src/kernel-adapter/kernel/pharmacy-kernel.ts"
    ],
-   "version": "@kiorex/contracts 1.68.0; @kiorly/commerce-kernel 0.1.1",
+   "version": "@kiorex/contracts 1.68.0; @kiorly/commerce-kernel 0.1.2",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
@@ -5484,21 +5731,19 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "8 source file(s) match the engine signature (no shared-package import)",
-   "basis": "PATH_SIGNATURE",
-   "confidence": "PATH_SIGNATURE",
+   "adoptionBasis": "imports @kiorly/commerce-kernel in 1 file(s)",
+   "basis": "IMPORT_PROVEN",
+   "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
-    "kiorly-pharmacy:apps/api/src/plan-prices",
-    "kiorly-pharmacy:apps/api/src/modules/pos",
-    "kiorly-pharmacy:apps/web/src/pages"
+    "apps/api/src/modules/catalogue/price.service.ts"
    ],
-   "version": null,
+   "version": "@kiorly/commerce-kernel 0.1.2",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 7,
+    "sourceFiles": 8,
     "uiFiles": 1,
     "testFiles": 3,
     "testSample": [
@@ -7042,7 +7287,7 @@
     "apps/api/src/kernel-adapter/kernel/pharmacy-kernel.ts",
     "apps/api/src/modules/accounting/accounting.service.ts"
    ],
-   "version": "@kiorex/engines 0.13.4; @kiorly/commerce-kernel 0.1.1",
+   "version": "@kiorex/engines 0.13.4; @kiorly/commerce-kernel 0.1.2",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
@@ -7492,17 +7737,17 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorly/commerce-kernel in 5 file(s)",
+   "adoptionBasis": "imports @kiorly/commerce-kernel in 8 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
     "apps/api/src/kernel-adapter/kernel/pharmacy-kernel.ts",
+    "apps/api/src/kernel-adapter/kernel/plan-price-at.ts",
     "apps/api/src/kernel-adapter/kernel/prisma-store.ts",
-    "apps/api/src/modules/marketplace/marketplace.service.ts",
-    "apps/api/src/subscription/renewal-charge.ts"
+    "apps/api/src/modules/catalogue/price.service.ts"
    ],
-   "version": "@kiorly/commerce-kernel 0.1.1",
+   "version": "@kiorly/commerce-kernel 0.1.2",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
@@ -10170,7 +10415,7 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 55,
+    "sourceFiles": 56,
     "uiFiles": 0,
     "testFiles": 7,
     "testSample": [

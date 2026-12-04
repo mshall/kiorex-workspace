@@ -61,3 +61,11 @@ export const CONTENT_SIGNATURES = {
 };
 /** Products whose vertical manifest is registered in the workspace KVF registry (platform/registry/manifests/<file>.ts, ADR-096): E05 adoption. */
 export const WORKSPACE_MANIFESTS = { C: "clinic.ts", P: "pharmacy.ts", L: "lab.ts" };
+
+/** Role signatures (R12, 4 Dec 2026): code that DOES what a shared engine does, whatever its function names are. A file matching `all` of a
+ *  role's patterns, in product source that does not import the owning engine module, is a candidate local re-implementation. */
+export const ROLE_SIGNATURES = {
+  "csv-writer": { modules: ["csv-writer", "ledger-export"], all: [/\.replace\(\s*\/"\/g\s*,\s*['"`]""['"`]\s*\)|\.replaceAll\(\s*['"`]"['"`]\s*,\s*['"`]""['"`]\s*\)/, /\.join\(\s*['"`][,;\t]['"`]\s*\)/], why: "quotes CSV cells (doubled quotes) and joins them with a delimiter" },
+  // writer intent: OOXML parts AND zip creation (zipSync, deflateRawSync, crc32), or a spreadsheet library's write call; a reader (unzip/inflate only) is not a writer
+  "xlsx-writer": { modules: ["xlsx-writer"], all: [/\[Content_Types\]\.xml|xl\/worksheets\/sheet|from\s+["'](exceljs|xlsx|xlsx-populate|write-excel-file)["']/, /\bzipSync\(|deflateRawSync\(|\bcrc32\b|writeBuffer\(|XLSX\.write\(|writeFile\(/], why: "writes an .xlsx workbook (OOXML parts zipped here, or a spreadsheet library) instead of @kiorex/engines xlsxWriter" },
+};

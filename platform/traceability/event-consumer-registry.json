@@ -9,22 +9,22 @@
     "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "452020b9",
+    "sha": "498b3994",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "2e6623eb",
+    "sha": "0f110a86",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "b13d1f68",
+    "sha": "ae35183c",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "a2e3cb07",
+    "sha": "fda0d0d6",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -34,7 +34,7 @@
     "localHead": "1b2a6061"
    },
    "kiorex-account": {
-    "sha": "2b6231b4",
+    "sha": "57c0c1f7",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
@@ -49,12 +49,12 @@
     "localHead": "957a246a"
    },
    "kiorex-pay-contract": {
-    "sha": "b64dbd6d",
+    "sha": "625c3a8b",
     "ref": "origin/main",
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "606cc4cb",
+    "sha": "7abea513",
     "ref": "origin/main",
     "localHead": "a8e0b649"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "e7ca8975",
+    "sha": "4bc8658d",
     "ref": "origin/main",
-    "localHead": "2fe1e194"
+    "localHead": "4bc8658d"
    }
   },
   "labels": [
