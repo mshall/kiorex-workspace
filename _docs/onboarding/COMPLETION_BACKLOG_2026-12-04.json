@@ -598,7 +598,10 @@
       "size": "M",
       "dependsOn": [],
       "owner": "close-lab",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "close-lab": "DONE (close-lab): BUILT, LOCAL_E2E_TESTED, flag lab.credential_register launch-locked OFF (contracts 1.75.0 d8ab2c3). kiorly-lab 0356408 + c9bbc85: src/modules/credentials on @kiorex/engines credentialExpiry; licences and lab-scientist registrations entered by one admin, verified by another (never the holder; DB CHECK too; racing decisions resolve once); gates via capabilityRestrictions per act: technical validation (registration or licence), medical validation and sign-off (licence), release only while the report's signatory still holds a licence (revoke never gated); a lapsed credential restricts only what it backs; reminders 90/60/30/14/7/0 then expired, raised once each, push without names. Tests: credential-rules unit 8/8, staff-credentials e2e 5/5; GitHub CI run 47394907532 green. NEEDS_COUNSEL_REVIEW: which credential backs which act. Open: web screen for the register (API only)."
+      }
     },
     {
       "id": "OB-28",
@@ -619,7 +622,10 @@
         "OB-27"
       ],
       "owner": "close-lab",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "close-lab": "DONE (close-lab): adviceFor adopted (kiorly-lab 6b03f32, parity a997e53 over 108 inputs; engines 0.14.0). Credential events: ProviderCredentialStatusChanged (VERIFIED, EXPIRING, EXPIRED, REVOKED, REJECTED) through the outbox in the same transaction, behind lab.credential_events (launch-locked OFF, depends on lab.credential_register; contracts 1.75.0), contract-validated at enqueue, ids/kinds/states/dates only (no names or licence numbers); kiorly-lab 0356408, CI run 47394907532 green. BUILT, LOCAL_E2E_TESTED; nothing sent while OFF."
+      }
     },
     {
       "id": "OB-29",
