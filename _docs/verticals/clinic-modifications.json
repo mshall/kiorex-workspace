@@ -1,0 +1,1096 @@
+{
+ "review": "CLINIC_EXISTING_FEATURES_REVIEW_2026-12-04",
+ "generated": "2026-12-04",
+ "sources": {
+  "clinicsManagementKiorex": "80921c77",
+  "clinicsManagementMain": "cfd45788",
+  "enginesWorkspace": "0.13.2 (workspace d81a6b2)",
+  "contractsPinnedInClinic": "1.57.0",
+  "enginesPinnedInClinic": "0.12.0"
+ },
+ "sizeScale": {
+  "S": "up to 1 agent-day",
+  "M": "1-3 agent-days",
+  "L": "3-6 agent-days",
+  "XL": "more than 6 agent-days"
+ },
+ "rules": "Audit only. No tax-authority filing (ADR-011); clinical AI off; controlled drugs blocked; eRx never legally valid; safety controls are never flags (ADR-025); nothing on for Dr Ahmed's organisation without the founder.",
+ "totals": {
+  "rows": 39,
+  "byPriority": {
+   "MUST": 10,
+   "SHOULD": 27,
+   "NICE": 2
+  },
+  "byScope": {
+   "SHARED": 25,
+   "CLINIC-ONLY": 14
+  },
+  "byPilotRisk": {
+   "LOW": 23,
+   "HIGH": 5,
+   "MEDIUM": 11
+  }
+ },
+ "top15BuildOrder": [
+  "CM01",
+  "CM02",
+  "CM05",
+  "CM03",
+  "CM04",
+  "CM06",
+  "CM07",
+  "CM08",
+  "CM09",
+  "CM10",
+  "CM11",
+  "CM25",
+  "CM12",
+  "CM16",
+  "CM15"
+ ],
+ "rows": [
+  {
+   "id": "CM01",
+   "area": "Platform: shared engine pin",
+   "today": "Clinic vendors @kiorex/engines 0.12.0 and contracts 1.57.0; the workspace engines are at 0.13.2 (credentialExpiry, dataProtection, feedback, followupReminders, insuranceCore, inventoryCore, ledgerExport, pdfDocument, arabicText, telehealthSession).",
+   "file": "apps/api/package.json; vendor/kiorex-engines-0.12.0.tgz",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "Every approved general-clinic row (S06, S08, S12, S18, S19) needs a 0.13.x module the Clinic does not have yet.",
+   "modification": "Bump the vendored engines to 0.13.x and run the full CI list (typecheck including tests, unit, integration, contracts-pin test) before any row below adopts a module.",
+   "priority": "MUST",
+   "scope": "SHARED",
+   "reuse": "@kiorex/engines 0.13.x",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "none"
+   },
+   "flagOrRollout": "no flag; pin change only, ship with [skip ci] on main until a planned deploy",
+   "size": "S",
+   "coversApprovedRow": "prerequisite for S06, S08, S12, S18, S19",
+   "comparedWith": ""
+  },
+  {
+   "id": "CM02",
+   "area": "Messaging: one sender (ADR-101)",
+   "today": "Two send paths: the legacy WhatsApp/SMS/email senders (Meta Cloud provider, email outbox) and the MessagingHub client behind clinic.comms_via_hub (launch-locked, per-org SHADOW/PRIMARY). Sign-in codes already go through the hub with the legacy sender as fallback (commit 2ae35430).",
+   "file": "apps/api/src/messaging/whatsapp-send.service.ts; apps/api/src/messaging/email-outbox.service.ts; apps/api/src/comms-hub/comms-hub.service.ts",
+   "todayEvidence": "FIXTURE_TESTED (hub); DEPLOYED (legacy, live pilot)",
+   "gapVsWorldClass": "Founder decision of 2 Dec: the platform MessagingHub is the only sender. Two paths mean two consent checks, two retry policies and two delivery logs.",
+   "modification": "Run the pilot in SHADOW, publish the parity report per message family (reminders, confirmations, OTP, receipts, owner digests), then switch families to PRIMARY one at a time; remove the legacy senders one release after the last family moves.",
+   "priority": "MUST",
+   "scope": "SHARED",
+   "reuse": "engines commsClient + MessagingHub (kiorex-platform), CommsOutbox already in Clinic",
+   "pilotRisk": {
+    "level": "HIGH",
+    "dataMigration": "none (CommsOutbox exists)",
+    "staffWorkflowChange": "none if parity holds; a missed reminder or OTP is the failure mode"
+   },
+   "flagOrRollout": "clinic.comms_via_hub stays launch-locked; gate = shadow parity report + hub provider go-live + founder approval; switch per family, legacy fallback kept for one release",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "Doctolib, Jane: automated reminders and messaging from one platform"
+  },
+  {
+   "id": "CM03",
+   "area": "Scheduling: opening hours and holidays",
+   "today": "Clinic hours are two strings for the whole week (Clinic.openingTime / closingTime); clinician availability is one weekly JSON template plus a blocked list.",
+   "file": "apps/api/prisma/schema.prisma (Clinic, ClinicianAvailabilityTemplate); apps/api/src/scheduling/slot-engine.ts",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "No per-weekday branch hours and no dated exceptions (Ramadan hours, Eid and national holidays, branch closures). Leading calendars (Cliniko, Jane, Epic) handle these per location.",
+   "modification": "Add per-weekday hours per branch and a dated exception calendar (market holiday pack plus branch closures, Ramadan hour sets). The slot engine reads them; with no exceptions the slots must be byte-identical to today (parity test).",
+   "priority": "MUST",
+   "scope": "CLINIC-ONLY",
+   "reuse": "KVF scheduling (DST-safe opening hours) as reference; market pack for public holidays",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "additive tables; defaults copied from the existing strings",
+    "staffWorkflowChange": "none until a clinic edits hours; existing bookings inside a new closure are listed for staff, never cancelled automatically"
+   },
+   "flagOrRollout": "clinic.branch_hours_v2 OFF; ON for the pilot only after a parity run on a copy of the demo practice",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "Cliniko flexible calendar views; Epic open scheduling"
+  },
+  {
+   "id": "CM04",
+   "area": "Patient record: demographics",
+   "today": "Patient has names (EN/AR), date of birth, gender, one phone, email, national ID and acquisition fields. No address, no emergency contact, no preferred language or channel, no insurance membership.",
+   "file": "apps/api/prisma/schema.prisma (Patient)",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "Every compared product captures insurance card and emergency contact at registration. Preferred language is needed to send Arabic or English messages per patient; insurance membership is a prerequisite for S06.",
+   "modification": "Add optional fields: address (encrypted like HomeVisit), emergency contact, preferred language and channel, and insurance memberships (payer, plan, member number, validity) linked to the S06 plan registry. Optional on every form; never mandatory for the pilot.",
+   "priority": "MUST",
+   "scope": "CLINIC-ONLY",
+   "reuse": "contracts patient schemas; engines insuranceCore for membership shape",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "additive nullable columns and one membership table; no backfill",
+    "staffWorkflowChange": "new optional fields on registration and patient profile"
+   },
+   "flagOrRollout": "fields behind clinic.patient_profile_v2 OFF; membership UI follows S06",
+   "size": "S",
+   "coversApprovedRow": "S06 (prerequisite)",
+   "comparedWith": "athenaOne eligibility at check-in; Saudi systems with NPHIES eligibility"
+  },
+  {
+   "id": "CM05",
+   "area": "EMR: signed note versions",
+   "today": "amend() moves a FINALIZED encounter to AMENDED and unlocks it; the SOAP fields are then edited in place. EncounterAmendment stores reason, who and when, but no copy of the signed content. Prescriptions do keep versioned snapshots.",
+   "file": "apps/api/src/encounters/encounters.service.ts (amend, about line 652); prisma EncounterAmendment",
+   "todayEvidence": "BUILT; whether the audit log keeps the prior text is UNVERIFIED",
+   "gapVsWorldClass": "Medico-legal standard: a signed note is immutable and corrections are visible versions or addenda. Kiorly Nurse (N06) and Kiorly Dental (sealed notes with addenda) already do this; the general Clinic does not.",
+   "modification": "Snapshot the signed note (SOAP, vitals, diagnoses, template answers) with a hash at sign and at every re-sign; show version history and a diff to clinicians; existing signed notes get a v1 snapshot labelled 'captured at migration'.",
+   "priority": "MUST",
+   "scope": "SHARED",
+   "reuse": "KVF charting (sealed notes) and the Clinic rx-snapshot pattern; engines audit-chain",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "additive snapshot table; one-off backfill of current signed notes (read-only on clinical data)",
+    "staffWorkflowChange": "none for writing notes; a history view is added"
+   },
+   "flagOrRollout": "not a flag (record integrity, ADR-025); ship dark with backfill, then show the history view",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "Epic/athena chart amendments; Dental sealed notes"
+  },
+  {
+   "id": "CM06",
+   "area": "Insurance and TPA",
+   "today": "PayerCompany (name, contract ref) with ContractServicePrice and co-pay, PayerPreAuthorization (free-text status, one amount, no lines), ClaimBatch/ClaimLine with rejection reason and resubmission, remittance matching, payer outbox; eligibility through the provider host returns SIMULATED and is OFF.",
+   "file": "apps/api/src/billing/claims.service.ts; apps/api/src/provider-host/insurance-provider.service.ts; prisma PayerCompany, PayerPreAuthorization, ClaimLine",
+   "todayEvidence": "BUILT (MN-05); eligibility FIXTURE_TESTED, OFF",
+   "gapVsWorldClass": "No plans under a payer (benefit, co-pay and price differ by plan), pre-authorisation has no requested lines or state machine, denials are free text with no coded reasons or follow-up queue, no eligibility at check-in.",
+   "modification": "Move payers onto engines insuranceCore: payer plus plan registry, prices by plan then payer, pre-authorisation state machine with lines, coded denial reasons and a denial work queue with ageing, eligibility MANUAL or MOCK at booking and check-in. Real payers stay off.",
+   "priority": "MUST",
+   "scope": "SHARED",
+   "reuse": "engines insuranceCore (0.13.x) and provider-insurance port; same core as Dental and Pharmacy",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "each existing PayerCompany becomes a payer with one default plan; existing claims and remittances untouched",
+    "staffWorkflowChange": "claims staff get a denial queue; front desk sees an eligibility answer (MANUAL/MOCK)"
+   },
+   "flagOrRollout": "clinic.payers_tpa stays as is; new behaviour under clinic.insurance_v2 OFF for general clinics until the founder turns it on",
+   "size": "L",
+   "coversApprovedRow": "S06",
+   "comparedWith": "athenaOne denial management and eligibility; NPHIES workflows (eligibility, prior auth, claims)"
+  },
+  {
+   "id": "CM07",
+   "area": "Billing: invoice lifecycle",
+   "today": "Invoice is a receipt-like document: lines carry purpose, quantity, price, discount, tax and amountPaid; there is no status (draft, issued, part-paid, paid, void) and no balance due on the invoice itself. Money moves through RevenueEntry (postRevenue only), BillingPayment allocations, deposits and packages. AR ageing exists as a report.",
+   "file": "apps/api/src/invoices/invoices.service.ts; apps/api/prisma/schema.prisma (Invoice, InvoiceLine, BillingPayment, RevenueEntry)",
+   "todayEvidence": "BUILT; DEPLOYED (pilot)",
+   "gapVsWorldClass": "Cliniko, Practo Ray and athena show per-invoice status and outstanding balance and a patient statement. Insurance claims (S06) and the accountant export (S18) both need invoice states.",
+   "modification": "Derive invoice status and balance from allocations and credit notes (computed first, stored later), add a patient account statement, and void only through a linked credit note. Keep postRevenue as the single revenue path.",
+   "priority": "MUST",
+   "scope": "SHARED",
+   "reuse": "engines ledger-export for the statement/export columns; existing revenue-single-path test stays",
+   "pilotRisk": {
+    "level": "HIGH",
+    "dataMigration": "none at first (computed in shadow); a stored status column only after the shadow numbers match the pilot's cash close",
+    "staffWorkflowChange": "cashiers see status and balance; no change to how money is taken"
+   },
+   "flagOrRollout": "clinic.invoice_lifecycle OFF; run shadow computation on the pilot for one month-end before showing it",
+   "size": "L",
+   "coversApprovedRow": "S18 (enables)",
+   "comparedWith": "Cliniko invoices with sent tracking; Practo Ray outstanding balances"
+  },
+  {
+   "id": "CM08",
+   "area": "Staff: licence expiry",
+   "today": "ProfessionalRegistration has registration number, issue and expiry dates and status; ClinicianVerification exists. Nothing alerts on expiry and signing does not check it.",
+   "file": "apps/api/prisma/schema.prisma (ProfessionalRegistration); apps/api/src/clinician-verification/",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "Approved row S12: expiry alerts and a credential claim used for signing rights.",
+   "modification": "Adopt engines credentialExpiry: alerts at 60/30/7 days to the clinician and the branch manager; at signing, warn on expired licence. Blocking signing is a second step that the founder approves separately.",
+   "priority": "MUST",
+   "scope": "SHARED",
+   "reuse": "engines credentialExpiry (0.13.x)",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "none",
+    "staffWorkflowChange": "a warning first; a block later would stop a doctor from signing if the pilot's licence data is incomplete"
+   },
+   "flagOrRollout": "clinic.credential_alerts OFF; warn-only for the pilot; block mode needs a founder decision and complete licence data",
+   "size": "M",
+   "coversApprovedRow": "S12",
+   "comparedWith": ""
+  },
+  {
+   "id": "CM09",
+   "area": "Data protection operations",
+   "today": "Consent policy per market, consent events on every change, revocation cancels queued shares, tenant export (SC05), PDPC launch gate. No per-patient access or erasure request workflow, no retention schedule, no legal hold.",
+   "file": "apps/api/src/compliance/; Docs/SC05_TENANT_EXPORT.md",
+   "todayEvidence": "BUILT; consent revocation LOCAL_E2E_TESTED",
+   "gapVsWorldClass": "Approved row S19 (Egypt PDPL first).",
+   "modification": "Adopt engines dataProtection: patient data requests (access, portability, correction, erasure, objection) with identity check, retention per market and record type where no counsel-approved period means retain, legal hold always wins. Disposal runs stay disabled until counsel sets periods.",
+   "priority": "MUST",
+   "scope": "SHARED",
+   "reuse": "engines dataProtection + consent (E19)",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "none",
+    "staffWorkflowChange": "a request queue for the owner; nothing is ever deleted automatically"
+   },
+   "flagOrRollout": "clinic.data_requests OFF; disposal permanently disabled until a counsel-approved schedule exists",
+   "size": "M",
+   "coversApprovedRow": "S19",
+   "comparedWith": ""
+  },
+  {
+   "id": "CM10",
+   "area": "Accounting export and tax lines",
+   "today": "Reports export to Excel/PDF with a weekly schedule; invoices snapshot the VAT percent and clinic tax number; market tax labels come from the market pack. No accountant-ready ledger export with standard columns.",
+   "file": "apps/api/src/reports/; apps/api/src/invoices/invoices.service.ts (withMarketTaxLabels)",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "Approved row S18. Providers file their own tax (ADR-011); the export only makes that easier.",
+   "modification": "Adopt engines ledgerExport: one accountant CSV/XLSX (invoices, credit notes, payments, VAT lines, tax numbers) shared with Dental, Radiology and Pharmacy. No submission to any authority.",
+   "priority": "MUST",
+   "scope": "SHARED",
+   "reuse": "engines ledgerExport + xlsxWriter",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "a new export button for the owner and finance"
+   },
+   "flagOrRollout": "clinic.accountant_export OFF for general clinics until the founder turns it on",
+   "size": "M",
+   "coversApprovedRow": "S18",
+   "comparedWith": ""
+  },
+  {
+   "id": "CM11",
+   "area": "Check-in: pre-arrival e-check-in",
+   "today": "Kiosk check-in, QR self-registration and passport scan exist; quick check-in at the desk creates a draft encounter. Nothing lets a booked patient confirm details, sign consent or answer questions from their phone before arriving.",
+   "file": "apps/api/src/front-desk/; apps/web/src/features/kiosk/; apps/api/src/patient-identity/",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "Epic MyChart e-check-in (verify allergies and medications, sign documents, answer questionnaires, pay) and Jane intake forms sent at booking.",
+   "modification": "Send an e-check-in link with the 24h reminder: confirm demographics (CM04), fill S03 forms, sign consent, mark 'on my way'. Front desk sees what is complete.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "KVF forms + KVF queue tokens (signed QR) + engines consent",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "front desk sees completed forms; the paper path stays"
+   },
+   "flagOrRollout": "clinic.digital_forms (S03) OFF for general clinics; e-check-in under the same flag",
+   "size": "M",
+   "coversApprovedRow": "S03",
+   "comparedWith": "Epic MyChart e-check-in; Jane intake forms at booking"
+  },
+  {
+   "id": "CM12",
+   "area": "Queue and waiting-room display",
+   "today": "Ticket numbers per clinic; the waiting-room page shows the last called ticket in large type; queue stages WAITING, CALLED, IN_EXAM; room as a free-text label.",
+   "file": "apps/web/src/features/front-desk/waiting-room-page.tsx; apps/api/src/front-desk/front-desk.service.ts",
+   "todayEvidence": "BUILT; DEPLOYED",
+   "gapVsWorldClass": "No per-doctor or per-room lanes on the display, no estimated wait, no spoken call in Arabic and English; Dental and Radiology now share one queue core.",
+   "modification": "Display per clinician and room with the ticket only (no names), estimated wait from the existing timestamps, optional bilingual chime and spoken call; move the queue logic onto KVF queue once the founder decides M2.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "KVF queue (board without patient data)",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "none",
+    "staffWorkflowChange": "the front desk calls patients from the same board; the display layout changes"
+   },
+   "flagOrRollout": "clinic.queue_display_v2 OFF; pilot opt-in after a demo",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "common practice in MENA polyclinics; KVF queue (Dental, Radiology)"
+  },
+  {
+   "id": "CM13",
+   "area": "Rooms and equipment as resources",
+   "today": "Rooms are free-text labels (Appointment.roomLabel, Clinic.frontDeskRoomLabels JSON); AppointmentType.requiresRoom exists but no room inventory backs it.",
+   "file": "apps/api/prisma/schema.prisma (Appointment, AppointmentType, Clinic); apps/api/src/front-desk/front-desk-room-assign.ts",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "Procedures needing a specific room or device (ultrasound, laser, minor OR) can be double-booked; Dental books chairs as resources with an exclusion constraint.",
+   "modification": "Add a room and equipment registry per branch; the slot engine checks resource conflicts for types that require one. Existing labels become rows; the label column stays for history.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "KVF scheduling resources (Dental chair model)",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "backfill rooms from existing labels (additive)",
+    "staffWorkflowChange": "staff pick a room from a list instead of typing"
+   },
+   "flagOrRollout": "clinic.room_resources OFF",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "Dental chair scheduling; Jane/Cliniko multi-resource calendars"
+  },
+  {
+   "id": "CM14",
+   "area": "Appointment reminders",
+   "today": "Two fixed templates (24h and 2h) through WhatsApp; confirm/cancel quick replies; waitlist offer on cancel.",
+   "file": "apps/api/src/messaging/messaging.service.ts (lines 17 and 29)",
+   "todayEvidence": "DEPLOYED",
+   "gapVsWorldClass": "Competitors let the clinic set the reminder plan per visit type (for example a 72h confirmation for procedures), with SMS or email fallback and visit preparation text.",
+   "modification": "Reminder plan per appointment type (offsets, channel order, preparation text) through the hub (CM02); today's 24h/2h plan stays the default.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "engines engagement (E40) + commsClient",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "none unless the clinic edits the plan"
+   },
+   "flagOrRollout": "clinic.reminder_plans OFF; default plan equals today's",
+   "size": "S",
+   "coversApprovedRow": null,
+   "comparedWith": "Doctolib automated SMS/email reminders; 3yadtk 24h WhatsApp confirmation"
+  },
+  {
+   "id": "CM15",
+   "area": "Vitals",
+   "today": "General clinics store vitals as columns on Encounter (heart rate, SpO2, BP, temperature, weight, height) plus vitalsJson; the Nurse module has a separate VitalsObservation model with critical-value escalation; patient-vitals-charts draws trends.",
+   "file": "apps/api/prisma/schema.prisma (Encounter, VitalsObservation); apps/web/src/components/patient-vitals-charts.tsx",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "One reading per visit, no respiratory rate, pain score or glucose, no BMI or out-of-range flag, no paediatric percentiles; two models for the same data.",
+   "modification": "Move general clinics onto timestamped VitalsObservation (several per visit, ranges, BMI, out-of-range flag shown, paediatric percentile view). Encounter columns stay read-only for one release.",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "Clinic VitalsObservation (Nurse), engines safety-rules for ranges",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "copy existing encounter vitals into observations (additive; columns kept)",
+    "staffWorkflowChange": "the vitals panel changes shape"
+   },
+   "flagOrRollout": "clinic.vitals_v2 OFF; pilot after a data copy dry run",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "athenaClinicals charting; Epic flowsheets"
+  },
+  {
+   "id": "CM16",
+   "area": "Price list and visit fees",
+   "today": "Two fee sources: AppointmentType.feeAmount (plus clinician overrides) and the service catalogue (ServiceCatalogItem/ServicePrice, tenant-wide with effective dates). Prices are not per branch.",
+   "file": "apps/api/prisma/schema.prisma (AppointmentType, ServiceCatalogItem, ServicePrice); apps/api/src/billing/billing.service.ts (resolvePrice)",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "A fee can differ between the booking and the invoice; branches in different districts cannot price differently.",
+   "modification": "Link each appointment type to a catalogue item; add branch price overrides; one resolver order: contract (plan) > branch > tenant > appointment-type fallback. Pilot prices must resolve to the same numbers (parity test).",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "engines insuranceCore price precedence (plan beats payer)",
+   "pilotRisk": {
+    "level": "HIGH",
+    "dataMigration": "map existing appointment types to catalogue items (additive); no price changes",
+    "staffWorkflowChange": "owner sets prices in one place"
+   },
+   "flagOrRollout": "clinic.price_resolver_v2 OFF; shadow-resolve and diff on the pilot before switching",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "Cliniko and Practo Ray service catalogues"
+  },
+  {
+   "id": "CM17",
+   "area": "Packages and session bundles",
+   "today": "PatientServicePackage has a free-text name, session count, paid amount and expiry; consumption is recorded per appointment by staff; it is not tied to catalogue items or appointment types. AppointmentSeries separately counts sessions with a cadence.",
+   "file": "apps/api/src/billing/patient-money.service.ts (sellPackage, consumePackage); prisma PatientServicePackage, AppointmentSeries",
+   "todayEvidence": "BUILT; DEPLOYED",
+   "gapVsWorldClass": "Leading products sell packages from a template tied to services, redeem them at checkout automatically and warn before expiry. Three plan-like models (series, package, care plan) overlap.",
+   "modification": "Package templates linked to catalogue items; checkout suggests redemption when the visit matches; expiry warnings; per-session revenue release (already a liability). Long term, one session-plan model with N09 visit plans.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "KVF plans (sessions) — same model as physio visit plans (N09)",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "existing packages stay valid without a template",
+    "staffWorkflowChange": "cashier gets a suggestion instead of a manual pick"
+   },
+   "flagOrRollout": "clinic.package_templates OFF",
+   "size": "M",
+   "coversApprovedRow": "N09 (related)",
+   "comparedWith": "Jane/Cliniko packages and memberships"
+  },
+  {
+   "id": "CM18",
+   "area": "Instalments",
+   "today": "OperationInstallment rows (due date, amount) with WhatsApp instalment reminders.",
+   "file": "apps/api/prisma/schema.prisma (OperationInstallment); apps/api/src/messaging/installment-reminders.service.ts",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "No computed status (due, overdue, part-paid) and only for operations; KVF instalments already does exact splits and statuses.",
+   "modification": "Adopt KVF instalments for status and splits on operations and packages; nothing is charged automatically.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "KVF instalments",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "statuses recomputed from existing rows; no rewrites",
+    "staffWorkflowChange": "an overdue list appears"
+   },
+   "flagOrRollout": "clinic.instalments_v2 OFF",
+   "size": "S",
+   "coversApprovedRow": null,
+   "comparedWith": "KVF (Dental)"
+  },
+  {
+   "id": "CM19",
+   "area": "Discount approval",
+   "today": "Invoice lines over a fixed 15% discount are flagged discountNeedsApproval (manager).",
+   "file": "apps/api/prisma/schema.prisma (InvoiceLine.discountNeedsApproval); Docs/CLINIC_PLATFORM_CAPABILITIES.md section 2",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "Threshold is fixed; no reason codes; approval is not a recorded maker-checker step.",
+   "modification": "Configurable threshold per organisation and role, required reason code, maker-checker approval record, discount report. Default stays 15%.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "engines maker-checker",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "only if the owner changes the threshold"
+   },
+   "flagOrRollout": "no flag needed (default equals today); UI under clinic.discount_policy",
+   "size": "S",
+   "coversApprovedRow": null,
+   "comparedWith": ""
+  },
+  {
+   "id": "CM20",
+   "area": "Doctor commission sources",
+   "today": "Commission comes from CommissionRule (per clinician, service, type, payer) and also Employee.commissionPercent.",
+   "file": "apps/api/prisma/schema.prisma (CommissionRule, Employee.commissionPercent); apps/api/src/revenue-share/",
+   "todayEvidence": "BUILT; DEPLOYED",
+   "gapVsWorldClass": "Two sources can disagree and produce different statements.",
+   "modification": "Turn every Employee.commissionPercent into an explicit CommissionRule, then make the column read-only. This is doctor revenue share (MN-02), not the Kiorex commission (which stays OFF).",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "n/a",
+   "pilotRisk": {
+    "level": "HIGH",
+    "dataMigration": "one-off conversion; statement parity report before the switch",
+    "staffWorkflowChange": "none if parity holds"
+   },
+   "flagOrRollout": "conversion behind clinic.commission_single_source OFF; founder reviews the parity report",
+   "size": "S",
+   "coversApprovedRow": null,
+   "comparedWith": ""
+  },
+  {
+   "id": "CM21",
+   "area": "Patient feedback",
+   "today": "SatisfactionSurveyResponse table exists but nothing in the API writes to it (keyword scan); the capabilities doc says 'trigger on encounter finalize (next)'.",
+   "file": "apps/api/prisma/schema.prisma (SatisfactionSurveyResponse); Docs/CLINIC_PLATFORM_CAPABILITIES.md section 3",
+   "todayEvidence": "PLANNED (table only)",
+   "gapVsWorldClass": "Approved row S08.",
+   "modification": "Replace with engines feedback: post-visit survey through the hub, NPS per clinician and branch, complaint ticket with follow-up; drop or migrate the unused table.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "engines feedback + commsClient",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none (table unused)",
+    "staffWorkflowChange": "a feedback inbox for the owner"
+   },
+   "flagOrRollout": "clinic.feedback OFF for general clinics until the founder turns it on",
+   "size": "S",
+   "coversApprovedRow": "S08",
+   "comparedWith": "Doctolib/Jane post-visit messages"
+  },
+  {
+   "id": "CM22",
+   "area": "Incident register",
+   "today": "General clinics have a ClinicalIncident table (GAHAR foundation); the full register with two-person review (N05) is answered 403 NURSE_EDITION_REQUIRED for general clinics.",
+   "file": "apps/api/src/nurse/incidents.service.ts; prisma ClinicalIncident",
+   "todayEvidence": "BUILT (Nurse); foundation only for general clinics",
+   "gapVsWorldClass": "Accreditation (GAHAR in Egypt, CBAHI in KSA) expects incident reporting and review in every clinic.",
+   "modification": "Expose the N05 register to general clinics (report, two-person review, actions, close).",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "Nurse N05 code as is",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none (same table)",
+    "staffWorkflowChange": "a new screen; reporting is voluntary"
+   },
+   "flagOrRollout": "safety control, not a flag (ADR-025); founder decides exposure (N05 is on the founder awareness list)",
+   "size": "S",
+   "coversApprovedRow": "N05 (founder awareness)",
+   "comparedWith": ""
+  },
+  {
+   "id": "CM23",
+   "area": "Recall campaigns",
+   "today": "RecallCampaign rows are seeded (check-up, lapsed, birthday) and listed; no due list, no sending.",
+   "file": "apps/api/src/messaging/messaging.service.ts (lines 198-216)",
+   "todayEvidence": "PLANNED (foundation)",
+   "gapVsWorldClass": "Practo, Jane and Dental recall: due lists by rule, consent-aware sends, re-booking.",
+   "modification": "Adopt engines followupReminders: rules (periodic check-up, chronic follow-up date set at the visit, lapsed patients), due list, marketing consent per channel, sends through the hub.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "engines followupReminders + engagement (E40)",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "a due list for reception"
+   },
+   "flagOrRollout": "clinic.recalls OFF; marketing consent required per patient",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "Practo Ray automated reminders; Dentally recalls"
+  },
+  {
+   "id": "CM24",
+   "area": "Waitlist offers",
+   "today": "AppointmentWaitlistEntry, WaitlistOpenSlot and WaitlistSlotOffer with waitlist autofill (clinic.waitlist_autofill); the Kiorex WAITLIST_OFFER handler (G-P0-03) is not built, so acceptance from the patient app does not close the loop.",
+   "file": "apps/api/src/messaging/waitlist-autofill.service.ts; apps/web/src/features/front-desk/waitlist-panel.tsx",
+   "todayEvidence": "BUILT; acceptance path UNVERIFIED end to end",
+   "gapVsWorldClass": "Epic Fast Pass and Jane: patients offered an earlier slot accept it themselves.",
+   "modification": "Finish the accept path (first acceptance wins, hold, confirm) and priority rules; share the offer logic with KVF waitlist.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "KVF waitlist; Kiorex WAITLIST_OFFER route (platform)",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "none"
+   },
+   "flagOrRollout": "clinic.waitlist_autofill stays; pilot opt-in",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "Epic MyChart Fast Pass; Jane waitlist"
+  },
+  {
+   "id": "CM25",
+   "area": "Permissions model",
+   "today": "Fixed UserRole enum plus four overlapping grant mechanisms: user nav-tab grants, role nav-tab grants, money-visibility overrides and clinic employee privilege grants; access follows nav tabs.",
+   "file": "apps/api/src/user-nav-tabs/; apps/api/src/user-money-visibility/; apps/api/src/user-clinic-privilege-grants/",
+   "todayEvidence": "BUILT; DEPLOYED (a supervisor-permission hotfix shipped 3 Dec)",
+   "gapVsWorldClass": "Permission tied to screens is hard to audit and has already needed a hotfix; leading systems use named capabilities with a permission matrix.",
+   "modification": "Introduce named capabilities (view money, refund, sign, manage patients, export) derived from today's grants; evaluate old and new side by side and publish a diff for the pilot; only then enforce capabilities and show a permission matrix screen.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "KVF staff-access and capabilities",
+   "pilotRisk": {
+    "level": "HIGH",
+    "dataMigration": "none at first (derived); a capability grant table later",
+    "staffWorkflowChange": "none if the diff is empty; wrong mapping locks staff out or shows money"
+   },
+   "flagOrRollout": "clinic.capabilities_shadow (log only) then clinic.capabilities_enforce; founder approves the diff",
+   "size": "L",
+   "coversApprovedRow": null,
+   "comparedWith": "athenaOne role-based access"
+  },
+  {
+   "id": "CM26",
+   "area": "Approved leave and availability",
+   "today": "Leave requests and attendance live in HR; clinician availability is a weekly template. Whether approved leave blocks bookable slots is UNVERIFIED.",
+   "file": "apps/api/src/hr/hr.service.ts; apps/api/src/scheduling/slot.service.ts",
+   "todayEvidence": "BUILT (each part)",
+   "gapVsWorldClass": "Approved leave should remove slots and list booked patients for rescheduling.",
+   "modification": "Approved leave blocks the clinician's slots and lists affected appointments for the front desk; nothing is cancelled automatically.",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "n/a",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "front desk receives a reschedule list"
+   },
+   "flagOrRollout": "clinic.leave_blocks_slots OFF",
+   "size": "S",
+   "coversApprovedRow": null,
+   "comparedWith": ""
+  },
+  {
+   "id": "CM27",
+   "area": "Calendar interactions",
+   "today": "Time-grid calendar; rescheduling opens a separate page; no drag-and-drop in appointment screens (keyword scan).",
+   "file": "apps/web/src/features/appointments/appointments-time-grid.tsx; appointment-reschedule-page.tsx",
+   "todayEvidence": "BUILT; DEPLOYED",
+   "gapVsWorldClass": "Leading calendars move appointments in place with conflict warnings; multi-clinician day view is common. Multi-column view is UNVERIFIED.",
+   "modification": "Drag to reschedule and resize with the existing overlap dialog and slot rules; side-by-side clinician columns for the day.",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "Radiology drag-to-reschedule as reference",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "faster rescheduling; the old page stays"
+   },
+   "flagOrRollout": "clinic.calendar_dnd OFF; pilot opt-in after a demo",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "Cliniko calendar; Doctolib agenda"
+  },
+  {
+   "id": "CM28",
+   "area": "Clinical letters and certificates",
+   "today": "Four letter types (sick leave, medical report, referral, fitness) with bilingual free-text bodies.",
+   "file": "apps/api/prisma/schema.prisma (ClinicalLetter); apps/api/src/clinical/",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "No templates with merge fields, no sealed PDF with a verify QR (sick-leave letters are a common fraud target).",
+   "modification": "Letter templates with merge fields; sealed PDF with a verification QR like prescriptions; Arabic server PDF with the shared font.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "engines pdfDocument + arabicText; Clinic rx verification token pattern",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "none"
+   },
+   "flagOrRollout": "clinic.letters_v2 OFF",
+   "size": "S",
+   "coversApprovedRow": null,
+   "comparedWith": "Radiology sealed documents with public verification"
+  },
+  {
+   "id": "CM29",
+   "area": "Order sets and in-house tests",
+   "today": "Clinical orders are LAB or IMAGING only, with lab hand-off to Kiorly Lab and radiology referrals.",
+   "file": "apps/api/prisma/schema.prisma (ClinicalOrderKind); apps/api/src/clinical/clinical-orders.service.ts",
+   "todayEvidence": "BUILT; hand-offs FIXTURE_TESTED",
+   "gapVsWorldClass": "No order sets (for example a diabetes panel), no in-clinic procedure or point-of-care test orders that charge to the invoice.",
+   "modification": "Order sets per clinician or specialty; in-house test and procedure orders linked to catalogue items so they reach the invoice.",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "contracts LabOrderPlaced unchanged",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "optional faster ordering"
+   },
+   "flagOrRollout": "clinic.order_sets OFF",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "athenaClinicals lab and diagnostic ordering"
+  },
+  {
+   "id": "CM30",
+   "area": "Clinician task inbox",
+   "today": "Lab results, critical alerts, mobile result reviews, eRx notices and unsigned notes each have their own place.",
+   "file": "apps/api/src/clinical/lab-results.service.ts; apps/api/src/mobile/; apps/api/src/clinical/erx-notices.service.ts",
+   "todayEvidence": "BUILT (parts); a unified inbox is UNVERIFIED",
+   "gapVsWorldClass": "athenaClinicals clinical task management: one inbox for results to review, unsigned notes and requests.",
+   "modification": "One clinician inbox (results to acknowledge, unsigned or amended notes, patient requests) on web and the staff app.",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "KVF inbox store",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "doctors gain one list"
+   },
+   "flagOrRollout": "clinic.task_inbox OFF",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "athenaClinicals clinical task management"
+  },
+  {
+   "id": "CM31",
+   "area": "Patient medication list",
+   "today": "Medications are recorded per encounter (EncounterMedication); allergies are patient-level; CL02 checks run on the new prescription.",
+   "file": "apps/api/prisma/schema.prisma (EncounterMedication, PatientAllergy); apps/api/src/clinical/rx-safety-check.service.ts",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "No reconciled current-medication list, so interaction checks may miss medicines prescribed elsewhere.",
+   "modification": "Patient-level active medication list with reconcile at each visit (continue, stop, external); safety checks read it. Controlled drugs stay blocked; eRx stays not legally valid.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "@kiorex/erx-core rules; engines safety-rules",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none (new list starts empty)",
+    "staffWorkflowChange": "a reconcile step the clinician can skip"
+   },
+   "flagOrRollout": "clinic.med_reconcile OFF",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": "Epic MyChart medication verification"
+  },
+  {
+   "id": "CM32",
+   "area": "Patient touchpoints for general clinics",
+   "today": "General-clinic patients reach the clinic through the Kiorex marketplace (booking, holds, reschedule links, deposit pay page) and consent-gated record share; /vertical/v1 (forms due, plans, programmes) answers 404 for general clinics.",
+   "file": "apps/api/src/nurse/vertical-v1.service.ts; apps/api/src/marketplace/; apps/web/src/features/appointments/deposit-pay-page.tsx",
+   "todayEvidence": "BUILT; record share behind clinic.record_share_patient_app",
+   "gapVsWorldClass": "MyChart and athena portals show upcoming visits, released results, receipts, forms and messages in one place.",
+   "modification": "Serve general clinics on the patient side for: upcoming visits, receipts, released results and forms due, each behind patient consent and its own flag.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "contracts vertical API (/vertical/v1) + kiorex-platform patient app",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "none",
+    "staffWorkflowChange": "none for staff"
+   },
+   "flagOrRollout": "clinic.patient_portal OFF for general clinics; consent grants checked by Kiorex (route not built yet)",
+   "size": "L",
+   "coversApprovedRow": "S03 (forms due)",
+   "comparedWith": "Epic MyChart; athenaOne patient portal"
+  },
+  {
+   "id": "CM33",
+   "area": "Inventory (consumables and products)",
+   "today": "No stock module for general clinics; operations record supplies used as free rows.",
+   "file": "apps/api/prisma/schema.prisma (OperationSupplyUsed)",
+   "todayEvidence": "BUILT (supplies record only)",
+   "gapVsWorldClass": "Practo Ray tracks reagents, films and consumables with markup; Cliniko tracks products and stock levels.",
+   "modification": "Consumables and sellable products with lots and expiry, deductions from operations and visits, low-stock alerts, product lines on invoices.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "engines inventoryCore (same as nurse.inventory / clinic.physio_inventory)",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "optional"
+   },
+   "flagOrRollout": "clinic.inventory OFF",
+   "size": "L",
+   "coversApprovedRow": null,
+   "comparedWith": "Practo Ray inventory; Cliniko stock levels"
+  },
+  {
+   "id": "CM34",
+   "area": "Specialty templates",
+   "today": "Built-in specialty templates are launch-locked until a specialty board signs off (NH010); clinics can author their own templates.",
+   "file": "apps/api/src/clinical/launch-specialty-templates.ts; Docs/CL07_SPECIALTY_PACKS.md",
+   "todayEvidence": "BUILT; locked",
+   "gapVsWorldClass": "Jane advertises a large template library; general clinics here start from generic SOAP.",
+   "modification": "Prioritise human sign-off for the five most used specialties in Egyptian polyclinics (internal medicine, paediatrics, OB/GYN, dermatology, orthopaedics); no code change beyond unlocking per sign-off.",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "n/a",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "new templates appear after sign-off"
+   },
+   "flagOrRollout": "clinic.specialty_templates.<code> per board sign-off (human gate, never set by code)",
+   "size": "S",
+   "coversApprovedRow": null,
+   "comparedWith": "Jane template library"
+  },
+  {
+   "id": "CM35",
+   "area": "Accessibility and theme",
+   "today": "26 of about 100 browser specs run axe; dark mode exists in places; AR/EN locale parity is good (no Arabic key missing, 21 stale Arabic-only keys).",
+   "file": "apps/web/e2e/; apps/web/src/locales/",
+   "todayEvidence": "PARTIAL",
+   "gapVsWorldClass": "Approved row S20: screen-reader pass, light default, grey dark, phone layout on every staff screen.",
+   "modification": "Axe on every route in both languages and themes; fix findings; light default with grey dark; remove stale keys and block hard-coded JSX text with a lint rule.",
+   "priority": "SHOULD",
+   "scope": "SHARED",
+   "reuse": "shared staff UI tokens (kiorly-ui.css)",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "visual polish; current theme default is UNVERIFIED"
+   },
+   "flagOrRollout": "theme changes behind clinic.theme_v2 OFF; a11y fixes need no flag",
+   "size": "M",
+   "coversApprovedRow": "S20",
+   "comparedWith": ""
+  },
+  {
+   "id": "CM36",
+   "area": "Staff app front-desk mode",
+   "today": "The staff app Clinic module covers schedule, visits, patients, vitals, lab, prescriptions, radiology referrals, revenue and rounds; no check-in, call-next or cash collection.",
+   "file": "kiorly app/(tabs)/(more)/clinic/",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "Small single-doctor clinics in Egypt often run the desk from a phone.",
+   "modification": "Front-desk mode in the staff app: check-in, call next, collect and print a receipt (Bluetooth thermal), all through existing APIs.",
+   "priority": "NICE",
+   "scope": "CLINIC-ONLY",
+   "reuse": "existing front-desk APIs",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "optional"
+   },
+   "flagOrRollout": "mobile bootstrap module clinic.front_desk OFF",
+   "size": "M",
+   "coversApprovedRow": null,
+   "comparedWith": ""
+  },
+  {
+   "id": "CM37",
+   "area": "Recurring series",
+   "today": "AppointmentSeries books by a fixed day cadence with a session count.",
+   "file": "apps/api/prisma/schema.prisma (AppointmentSeries)",
+   "todayEvidence": "BUILT",
+   "gapVsWorldClass": "No weekday patterns (Sunday and Wednesday), no holiday skip, no move-the-rest action.",
+   "modification": "Weekday patterns, skip closed days (CM03), and 'move this and following'.",
+   "priority": "NICE",
+   "scope": "SHARED",
+   "reuse": "KVF plans",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "optional"
+   },
+   "flagOrRollout": "clinic.series_v2 OFF",
+   "size": "S",
+   "coversApprovedRow": "T05/N09 (related)",
+   "comparedWith": ""
+  },
+  {
+   "id": "CM38",
+   "area": "Group sessions on the appointment model",
+   "today": "Appointments are one patient each; group sessions (T05) are built for pack_physio with GroupSession/GroupSessionSeat.",
+   "file": "apps/api/src/clinical/physio-wc.service.ts; prisma GroupSession, GroupSessionSeat",
+   "todayEvidence": "FIXTURE_TESTED (physio)",
+   "gapVsWorldClass": "Approved row T05 for general clinics (antenatal classes, diabetes education, post-op groups).",
+   "modification": "Keep group sessions as a separate seat model linked to a clinician slot (do not change Appointment); slots used by a group are blocked for one-to-one booking; each seat bills and checks in like a visit.",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "existing T05 code",
+   "pilotRisk": {
+    "level": "MEDIUM",
+    "dataMigration": "none to existing appointments (separate tables)",
+    "staffWorkflowChange": "front desk sees group seats on the calendar"
+   },
+   "flagOrRollout": "clinic.group_sessions orgScope widened to general clinics only when the founder turns it on",
+   "size": "M",
+   "coversApprovedRow": "T05",
+   "comparedWith": ""
+  },
+  {
+   "id": "CM39",
+   "area": "Visit plans for general clinics",
+   "today": "Visit plans (one visit, 1-3 weeks, monthly, sessions) exist behind clinic.session_plans (launch-locked, GKN1); pause/resume/extend built for Nurse and Physio (N09).",
+   "file": "apps/api/src/nurse/visit-plan.service.ts",
+   "todayEvidence": "FIXTURE_TESTED",
+   "gapVsWorldClass": "Approved row N09 for general clinics.",
+   "modification": "Expose pause, resume and extend on clinic visit plans; reuse the same service. GKN1 stays the gate.",
+   "priority": "SHOULD",
+   "scope": "CLINIC-ONLY",
+   "reuse": "existing N09 code; later KVF plans",
+   "pilotRisk": {
+    "level": "LOW",
+    "dataMigration": "none",
+    "staffWorkflowChange": "new actions on plans"
+   },
+   "flagOrRollout": "clinic.session_plans stays launch-locked (GKN1); founder decides for general clinics",
+   "size": "S",
+   "coversApprovedRow": "N09",
+   "comparedWith": ""
+  }
+ ],
+ "duplicates": [
+  {
+   "id": "D01",
+   "what": "Slot engine",
+   "where": "apps/api/src/scheduling/slot-engine.ts",
+   "mergeInto": "KVF scheduling",
+   "note": "Keep the Clinic engine (live pilot, ADR-005 reference); share one rule test suite both must pass. No swap."
+  },
+  {
+   "id": "D02",
+   "what": "Waitlist",
+   "where": "apps/api/src/messaging/waitlist-autofill.service.ts; prisma AppointmentWaitlistEntry, WaitlistSlotOffer",
+   "mergeInto": "KVF waitlist",
+   "note": "Move offer ranking and acceptance to KVF (CM24)."
+  },
+  {
+   "id": "D03",
+   "what": "Queue tickets and kiosk queue",
+   "where": "apps/api/src/front-desk/; prisma KioskQueueCounter",
+   "mergeInto": "KVF queue",
+   "note": "Founder decision M2 (CM12)."
+  },
+  {
+   "id": "D04",
+   "what": "Recall and reminders",
+   "where": "apps/api/src/messaging/messaging.service.ts; installment-reminders.service.ts",
+   "mergeInto": "engines followupReminders + engagement",
+   "note": "CM23, CM14."
+  },
+  {
+   "id": "D05",
+   "what": "Claims and payers",
+   "where": "apps/api/src/billing/claims.ts, claims.service.ts",
+   "mergeInto": "engines insuranceCore",
+   "note": "CM06 (S06)."
+  },
+  {
+   "id": "D06",
+   "what": "Accountant export and invoice numbering",
+   "where": "apps/api/src/reports/, invoices.service.ts (nextInvoiceNumber)",
+   "mergeInto": "engines ledgerExport",
+   "note": "CM10 (S18); numbering stays per clinic."
+  },
+  {
+   "id": "D07",
+   "what": "Instalments",
+   "where": "prisma OperationInstallment",
+   "mergeInto": "KVF instalments",
+   "note": "CM18."
+  },
+  {
+   "id": "D08",
+   "what": "Feedback",
+   "where": "prisma SatisfactionSurveyResponse (unused)",
+   "mergeInto": "engines feedback",
+   "note": "CM21 (S08)."
+  },
+  {
+   "id": "D09",
+   "what": "Credential expiry",
+   "where": "prisma ProfessionalRegistration",
+   "mergeInto": "engines credentialExpiry",
+   "note": "CM08 (S12)."
+  },
+  {
+   "id": "D10",
+   "what": "Telehealth sessions",
+   "where": "apps/api/src/telehealth/",
+   "mergeInto": "engines telehealthSession (M7)",
+   "note": "Adopt the session core when next touched; the Clinic copy is the original."
+  },
+  {
+   "id": "D11",
+   "what": "Message senders",
+   "where": "apps/api/src/messaging/whatsapp-*.ts, email-outbox.service.ts",
+   "mergeInto": "engines commsClient + MessagingHub (ADR-101)",
+   "note": "CM02."
+  },
+  {
+   "id": "D12",
+   "what": "Flag evaluator",
+   "where": "apps/api/src/feature-flags/",
+   "mergeInto": "engines flagGate",
+   "note": "Recorded waiver with a 1764-case parity test; keep."
+  },
+  {
+   "id": "D13",
+   "what": "Outbox",
+   "where": "prisma OutboxEvent; messaging delivery",
+   "mergeInto": "engines outbox-runner",
+   "note": "Recorded waiver (G-P1-04); revisit after the hub cut-over."
+  },
+  {
+   "id": "D14",
+   "what": "Dental chart inside the Clinic",
+   "where": "apps/api/src/dental/; prisma DentalChartTooth",
+   "mergeInto": "Kiorly Dental KDE (ADR-095)",
+   "note": "Freeze the Clinic chart; route pack_dental organisations to KDE."
+  },
+  {
+   "id": "D15",
+   "what": "Vitals (two models inside the Clinic)",
+   "where": "prisma Encounter vitals columns; VitalsObservation",
+   "mergeInto": "Clinic VitalsObservation",
+   "note": "CM15."
+  },
+  {
+   "id": "D16",
+   "what": "Upload storage",
+   "where": "apps/api/src/storage/",
+   "mergeInto": "engines objectStore (S26)",
+   "note": "Adopt the port; keep the scanning adapter."
+  },
+  {
+   "id": "D17",
+   "what": "PDF and Arabic print",
+   "where": "apps/api/src/clinical/rx-print.ts, lab-order-pdf.ts, invoices/invoice-print",
+   "mergeInto": "engines pdfDocument + arabicText",
+   "note": "CM28; one bilingual font."
+  },
+  {
+   "id": "D18",
+   "what": "Plan-like models",
+   "where": "prisma AppointmentSeries, PatientServicePackage, CarePlan",
+   "mergeInto": "KVF plans",
+   "note": "CM17, CM37, CM39; one session-plan model over time."
+  },
+  {
+   "id": "D19",
+   "what": "Data protection",
+   "where": "apps/api/src/compliance/; SC05 tenant export",
+   "mergeInto": "engines dataProtection + consent",
+   "note": "CM09 (S19); E19 parity test already exists."
+  }
+ ],
+ "keepAsIs": [
+  "Cashier shifts, Z-report and owner WhatsApp summary (MN-03): matches what MENA clinics expect.",
+  "Split payments, deposits as liabilities, refunds through postRevenue only (MN-01, MN-06).",
+  "eRx: safety checks (CL02), controlled drugs blocked, never legally valid, verification QR: keep exactly as is.",
+  "Consent: events on every change, revocation is immediate and cancels queued shares.",
+  "Patient registration: QR self-registration, kiosk, passport scan, identity match, encrypted offline drafts.",
+  "No-show risk is a labelled rule, not AI; pre-visit summary is a template. Keep the labels.",
+  "Clinical AI (assistant, scribe) stays OFF for the pilot under the founder rule.",
+  "Lab hand-off and correction handling (G-P0-01, G-XP-05) and radiology referrals."
+ ],
+ "competitorSources": [
+  {
+   "title": "Jane: intake forms",
+   "url": "https://jane.app/features/intake-forms"
+  },
+  {
+   "title": "Jane: features",
+   "url": "https://jane.app/features"
+  },
+  {
+   "title": "Jane: practice management",
+   "url": "https://meet.jane.app/practice-management/"
+  },
+  {
+   "title": "Cliniko: features",
+   "url": "https://cliniko.com/features/"
+  },
+  {
+   "title": "Cliniko: finance management",
+   "url": "https://www.cliniko.com/features/transactions/"
+  },
+  {
+   "title": "Doctolib (Capterra listing)",
+   "url": "https://www.capterra.com/p/184480/Doctolib/pricing/"
+  },
+  {
+   "title": "Doctolib Pro (SelectHub)",
+   "url": "https://www.selecthub.com/p/patient-scheduling-software/doctolib-pro/"
+  },
+  {
+   "title": "Practo: Insta clinic management",
+   "url": "https://www.practo.com/providers/clinics/insta"
+  },
+  {
+   "title": "Practo Ray (Capterra)",
+   "url": "https://www.capterra.com/p/167778/Ray/"
+  },
+  {
+   "title": "athenahealth: athenaClinicals, Collector, Communicator",
+   "url": "https://www.athenahealth.com/knowledge-hub/healthcare-technology/athenaone-athena-clinicals-collector-communicator"
+  },
+  {
+   "title": "athenahealth: denial management",
+   "url": "https://www.athenahealth.com/solutions/athenaone/enhancements/ecr-clearinghouse"
+  },
+  {
+   "title": "Epic: appointment scheduling",
+   "url": "https://epic.com/software/appointment-scheduling"
+  },
+  {
+   "title": "Epic: MyChart Fast Pass",
+   "url": "https://www.epic.com/epic/post/patients-see-doctor-30-days-sooner-mychart-fast-pass"
+  },
+  {
+   "title": "Vezeeta for Doctors (App Store)",
+   "url": "https://apps.apple.com/sa/app/id964542075"
+  },
+  {
+   "title": "Vezeeta: about",
+   "url": "https://www.vezeeta.com/en/generic/aboutus"
+  },
+  {
+   "title": "Origami: clinic systems and NPHIES in Saudi Arabia",
+   "url": "https://origami.sa/en/blog/clinic-management-system-saudi-healthcare/"
+  },
+  {
+   "title": "MocDoc: NPHIES integration (vendor)",
+   "url": "https://mocdoc.com/nphies-integration"
+  },
+  {
+   "title": "ClinicOne (Product Hunt)",
+   "url": "https://www.producthunt.com/p/clinicone"
+  },
+  {
+   "title": "3yadtk (MENA, WhatsApp-native)",
+   "url": "https://3yadtisys.netlify.app/en"
+  }
+ ]
+}
