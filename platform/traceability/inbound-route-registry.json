@@ -14,17 +14,17 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "fcf5345e",
+    "sha": "2e6623eb",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "181d57a2",
+    "sha": "b13d1f68",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "6b395880",
+    "sha": "a2e3cb07",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "4a7b2e57",
+    "sha": "e7ca8975",
     "ref": "origin/main",
-    "localHead": "4a7b2e57"
+    "localHead": "2fe1e194"
    }
   },
   "labels": [
@@ -85,7 +85,7 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "note": "Every route a product exposes to another product (curated/inbound-manifest.mjs prefixes with no user session, or a signature header). VERIFIED = a call chain from the route (guard canActivate, handler, called services, injected verifiers) reaches a crypto-level check (HMAC timingSafeEqual, JWS/JWT verify, or a verifier exported by a @kiorex package). Static reachability: it proves a verification exists on some path from the route, not that every branch takes it.",
- "typescript": "5.9.3",
+ "typescript": "6.0.3",
  "packageVerifiers": [],
  "products": {
   "kiorly-clinic": {
@@ -2197,7 +2197,7 @@
    ]
   },
   "kiorly-pharmacy": {
-   "commit": "fcf5345e",
+   "commit": "2e6623eb",
    "routes": 547,
    "crossProduct": 7,
    "verified": 6,
@@ -2509,7 +2509,7 @@
    ]
   },
   "kiorly-lab": {
-   "commit": "181d57a2",
+   "commit": "b13d1f68",
    "routes": 690,
    "crossProduct": 25,
    "verified": 24,
@@ -2957,8 +2957,8 @@
    ]
   },
   "kiorly-radiology": {
-   "commit": "6b395880",
-   "routes": 297,
+   "commit": "a2e3cb07",
+   "routes": 299,
    "crossProduct": 12,
    "verified": 12,
    "missing": 0,
@@ -2967,7 +2967,7 @@
     {
      "method": "POST",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:300",
+     "source": "apps/api/src/http.ts:303",
      "handler": " ({ p, body }) => app.deliverInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -2981,7 +2981,7 @@
     {
      "method": "GET",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:301",
+     "source": "apps/api/src/http.ts:304",
      "handler": " ({ p, query }) => app.listInbound(p, query.get(\"state\") ?? undefined)",
      "guards": [],
      "userSession": true,
@@ -2995,7 +2995,7 @@
     {
      "method": "POST",
      "path": "/v1/inbound/events/replay",
-     "source": "apps/api/src/http.ts:302",
+     "source": "apps/api/src/http.ts:305",
      "handler": " ({ p, body }) => app.replayInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -3009,7 +3009,7 @@
     {
      "method": "POST",
      "path": "/api/v1/webhooks/kiorex/communications",
-     "source": "apps/api/src/http.ts:392",
+     "source": "apps/api/src/http.ts:395",
      "handler": " ({ raw, headers }) => app.receiveCommsStatus(raw, headers), false",
      "guards": [],
      "userSession": false,
@@ -3026,7 +3026,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities",
-     "source": "apps/api/src/http.ts:402",
+     "source": "apps/api/src/http.ts:405",
      "handler": " partner(({ auth }) => app.partnerListFacilities(auth)), false",
      "guards": [],
      "userSession": false,
@@ -3045,7 +3045,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/services",
-     "source": "apps/api/src/http.ts:403",
+     "source": "apps/api/src/http.ts:406",
      "handler": " partner(({ auth, params }) => app.partnerListServices(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -3064,7 +3064,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/slots",
-     "source": "apps/api/src/http.ts:404",
+     "source": "apps/api/src/http.ts:407",
      "handler": " partner(({ auth, params, query }) => app.partnerListSlots(auth, params[0]!, { s",
      "guards": [],
      "userSession": false,
@@ -3083,7 +3083,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings",
-     "source": "apps/api/src/http.ts:405",
+     "source": "apps/api/src/http.ts:408",
      "handler": " partner(({ auth, body }) => app.partnerBook(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3102,7 +3102,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/holds",
-     "source": "apps/api/src/http.ts:406",
+     "source": "apps/api/src/http.ts:409",
      "handler": " partner(({ auth, body }) => app.partnerHold(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3121,7 +3121,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/facilities/:id/holds/:hid/release",
-     "source": "apps/api/src/http.ts:407",
+     "source": "apps/api/src/http.ts:410",
      "handler": " partner(({ auth, params }) => app.partnerReleaseHold(auth, params[0]!, params[1",
      "guards": [],
      "userSession": false,
@@ -3140,7 +3140,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/bookings/:id",
-     "source": "apps/api/src/http.ts:408",
+     "source": "apps/api/src/http.ts:411",
      "handler": " partner(({ auth, params }) => app.partnerBookingStatus(auth, params[0]!)), fals",
      "guards": [],
      "userSession": false,
@@ -3159,7 +3159,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings/:id/cancel",
-     "source": "apps/api/src/http.ts:409",
+     "source": "apps/api/src/http.ts:412",
      "handler": " partner(({ auth, params }) => app.partnerCancel(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -3178,7 +3178,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/inbound/events",
-     "source": "apps/api/src/http.ts:410",
+     "source": "apps/api/src/http.ts:413",
      "handler": " partner(({ auth, body }) => app.partnerRelayEvent(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3197,7 +3197,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports",
-     "source": "apps/api/src/http.ts:411",
+     "source": "apps/api/src/http.ts:414",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReports(auth, params[0]!",
      "guards": [],
      "userSession": false,
@@ -3216,7 +3216,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports/:id",
-     "source": "apps/api/src/http.ts:412",
+     "source": "apps/api/src/http.ts:415",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReport(auth, params[0]!,",
      "guards": [],
      "userSession": false,

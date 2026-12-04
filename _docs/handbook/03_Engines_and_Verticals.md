@@ -90,9 +90,9 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 |---|---|---|
 | kiorly-clinic | `d7f63581` | `4628c001` |
 | kiorex-platform | `452020b9` | `6ac88516` |
-| kiorly-pharmacy | `fcf5345e` | `f1568127` |
-| kiorly-lab | `181d57a2` | `c565c90b` |
-| kiorly-radiology | `6b395880` | `4570fcbf` |
+| kiorly-pharmacy | `2e6623eb` | `f1568127` |
+| kiorly-lab | `b13d1f68` | `c565c90b` |
+| kiorly-radiology | `a2e3cb07` | `4570fcbf` |
 | kiorly-dental | `1b2a6061` | `1b2a6061` |
 | kiorex-account | `2b6231b4` | `529738fa` |
 | kiorex-erx-core | `5a36f7db` | `5a36f7db` |
@@ -100,7 +100,7 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | kiorex-pay-contract | `b64dbd6d` | `578d8fba` |
 | kiorly-staff-app | `606cc4cb` | `a8e0b649` |
 | kiorex-contracts | `203b0658` | `c90fa2c8` |
-| workspace-root | `4a7b2e57` | `4a7b2e57` |
+| workspace-root | `e7ca8975` | `2fe1e194` |
 
 ### What is in the registries
 
@@ -176,7 +176,7 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E49 | Reporting and Analytics | B | B | B | B | B | B | B | - | none |
 | E50 | Observability | B | B | B | B | B | B | B | B | slo, request-stats |
 
-Pinned shared packages (`@kiorex/engines` source is 0.13.4): kiorly-clinic 0.13.4, kiorex-platform 0.13.4, kiorly-pharmacy 0.13.4, kiorly-lab 0.13.4, kiorly-radiology 0.13.4, kiorly-dental 0.13.4, kiorex-account 0.10.1. Contracts pins: kiorly-clinic 1.69.0, kiorex-platform 1.70.0, kiorly-pharmacy 1.68.0, kiorly-lab 1.49.0, kiorly-radiology 1.69.0, kiorly-dental 1.69.0 (index on disk is 1.70.0). 331 of 400 engine-product cells are BUILT.
+Pinned shared packages (`@kiorex/engines` source is 0.13.4): kiorly-clinic 0.13.4, kiorex-platform 0.13.4, kiorly-pharmacy 0.13.4, kiorly-lab 0.13.4, kiorly-radiology 0.13.4, kiorly-dental 0.13.4, kiorex-account 0.10.1. Contracts pins: kiorly-clinic 1.69.0, kiorex-platform 1.70.0, kiorly-pharmacy 1.68.0, kiorly-lab 1.49.0, kiorly-radiology 1.70.0, kiorly-dental 1.69.0 (index on disk is 1.70.0). 331 of 400 engine-product cells are BUILT.
 
 ### Dependencies and cycles
 

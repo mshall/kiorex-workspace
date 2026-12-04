@@ -14,17 +14,17 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "fcf5345e",
+    "sha": "2e6623eb",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "181d57a2",
+    "sha": "b13d1f68",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "6b395880",
+    "sha": "a2e3cb07",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "4a7b2e57",
+    "sha": "e7ca8975",
     "ref": "origin/main",
-    "localHead": "4a7b2e57"
+    "localHead": "2fe1e194"
    }
   },
   "labels": [

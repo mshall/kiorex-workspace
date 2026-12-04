@@ -14,17 +14,17 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "fcf5345e",
+    "sha": "2e6623eb",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "181d57a2",
+    "sha": "b13d1f68",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "6b395880",
+    "sha": "a2e3cb07",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "4a7b2e57",
+    "sha": "e7ca8975",
     "ref": "origin/main",
-    "localHead": "4a7b2e57"
+    "localHead": "2fe1e194"
    }
   },
   "labels": [
@@ -212,7 +212,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 72,
+     "testFilesFoundStatic": 71,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2583,7 +2583,7 @@
       "C": "PATH_SIGNATURE",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
       "P": "IMPORT_PROVEN",
-      "L": "PATH_SIGNATURE",
+      "L": "IMPORT_PROVEN",
       "R": "IMPORT_PROVEN",
       "D": "PATH_SIGNATURE",
       "KX": "PATH_SIGNATURE"
@@ -2592,7 +2592,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 65,
+     "testFilesFoundStatic": 64,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",

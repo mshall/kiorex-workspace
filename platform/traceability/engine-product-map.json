@@ -14,17 +14,17 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "fcf5345e",
+    "sha": "2e6623eb",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "181d57a2",
+    "sha": "b13d1f68",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "6b395880",
+    "sha": "a2e3cb07",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "4a7b2e57",
+    "sha": "e7ca8975",
     "ref": "origin/main",
-    "localHead": "4a7b2e57"
+    "localHead": "2fe1e194"
    }
   },
   "labels": [
@@ -202,7 +202,7 @@
    "@kiorex/erx-core": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
    "@kiorex/pay-contract": "file:../../vendor/kiorex-pay-contract-1.2.0.tgz",
-   "@kiorly/commerce-kernel": "file:../../vendor/kiorly-commerce-kernel-0.1.0.tgz",
+   "@kiorly/commerce-kernel": "file:../../vendor/kiorly-commerce-kernel-0.1.1.tgz",
    "@kiorly/pharmacy-shared": "*",
    "@kiorly/vertical-framework": "file:../../vendor/kiorly-vertical-framework-1.4.0.tgz"
   },
@@ -211,15 +211,16 @@
    "@kiorex/engines": "file:../../vendor/kiorex-engines-0.13.4.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
    "@kiorex/pay-contract": "file:../../vendor/kiorex-pay-contract-1.3.0.tgz",
+   "@kiorly/commerce-kernel": "file:../../vendor/kiorly-commerce-kernel-0.1.0.tgz",
    "@kiorly/field-visit": "file:../../vendor/kiorly-field-visit-0.1.0.tgz",
    "@kiorly/lab-shared": "*"
   },
   "kiorly-radiology": {
    "@kiorex/engines": "file:../../vendor/kiorex-engines-0.13.4.tgz",
-   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.69.0.tgz",
+   "@kiorex/contracts": "file:../../vendor/kiorex-contracts-1.70.0.tgz",
    "@kiorex/patient-identity": "file:../../vendor/kiorex-patient-identity-0.1.1.tgz",
    "@kiorex/pay-contract": "file:../../vendor/kiorex-pay-contract-1.3.0.tgz",
-   "@kiorly/commerce-kernel": "file:../../vendor/kiorly-commerce-kernel-0.1.0.tgz",
+   "@kiorly/commerce-kernel": "file:../../vendor/kiorly-commerce-kernel-0.1.1.tgz",
    "@kiorly/radiology-adapters": "*",
    "@kiorly/radiology-domain": "*",
    "@kiorly/vertical-framework": "*"
@@ -582,7 +583,7 @@
    "productName": "Kiorly Laboratory",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "7 source file(s) match the engine signature (no shared-package import)",
+   "adoptionBasis": "6 source file(s) match the engine signature (no shared-package import)",
    "basis": "PATH_SIGNATURE",
    "confidence": "PATH_SIGNATURE",
    "classification": null,
@@ -596,9 +597,9 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 7,
+    "sourceFiles": 6,
     "uiFiles": 0,
-    "testFiles": 8,
+    "testFiles": 7,
     "testSample": [
      "kiorly-lab:apps/api/src/auth/mfa-policy.node.test.ts",
      "kiorly-lab:apps/api/src/auth/policy-parity.node.test.ts",
@@ -816,7 +817,7 @@
    "productName": "Kiorly Laboratory",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "117 source file(s) carry the engine's code identifiers (product-local by design)",
+   "adoptionBasis": "118 source file(s) carry the engine's code identifiers (product-local by design)",
    "basis": "CONTENT_SIGNATURE",
    "confidence": "NONE",
    "classification": null,
@@ -1470,7 +1471,7 @@
     "apps/api/src/feature-flags/flag-snapshot.ts",
     "apps/api/src/kernel-adapter/kernel/pharmacy-kernel.ts"
    ],
-   "version": "@kiorex/contracts 1.68.0; @kiorly/commerce-kernel 0.1.0",
+   "version": "@kiorex/contracts 1.68.0; @kiorly/commerce-kernel 0.1.1",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
@@ -1492,15 +1493,17 @@
    "productName": "Kiorly Laboratory",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorex/engines:flag-gate in 2 file(s)",
+   "adoptionBasis": "imports @kiorex/engines:flag-gate, @kiorly/commerce-kernel in 4 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
     "apps/api/src/feature-flags/feature-flags.service.ts",
-    "apps/api/src/feature-flags/safety-controls.ts"
+    "apps/api/src/feature-flags/safety-controls.ts",
+    "apps/api/src/kernel-adapter/local-kernel.ts",
+    "apps/api/src/kernel-adapter/plan-catalog.ts"
    ],
-   "version": "@kiorex/engines 0.13.4",
+   "version": "@kiorex/engines 0.13.4; @kiorly/commerce-kernel 0.1.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
@@ -1530,7 +1533,7 @@
     "apps/api/src/pacs-integration.ts",
     "apps/api/src/subscription.ts"
    ],
-   "version": "@kiorex/engines 0.13.4; @kiorly/commerce-kernel 0.1.0",
+   "version": "@kiorex/engines 0.13.4; @kiorly/commerce-kernel 0.1.1",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -1969,7 +1972,7 @@
    "productName": "Kiorly Radiology",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "11 source file(s) carry the engine's code identifiers (product-local by design)",
+   "adoptionBasis": "12 source file(s) carry the engine's code identifiers (product-local by design)",
    "basis": "CONTENT_SIGNATURE",
    "confidence": "NONE",
    "classification": null,
@@ -1977,7 +1980,7 @@
     "apps/api/src/partner.ts",
     "apps/api/src/passport-scan.ts",
     "apps/api/src/patient-identity.ts",
-    "apps/api/src/ris.ts"
+    "apps/api/src/reference-sync.ts"
    ],
    "version": null,
    "flag": null,
@@ -6839,13 +6842,12 @@
    "productName": "Kiorly Laboratory",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorex/pay-contract/client in 2 file(s)",
+   "adoptionBasis": "imports @kiorex/pay-contract/client in 1 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
-    "apps/api/src/providers/kiorly-pay.ts",
-    "apps/api/src/subscription/billing.port.ts"
+    "apps/api/src/providers/kiorly-pay.ts"
    ],
    "version": "@kiorex/pay-contract 1.3.0",
    "flag": null,
@@ -7040,7 +7042,7 @@
     "apps/api/src/kernel-adapter/kernel/pharmacy-kernel.ts",
     "apps/api/src/modules/accounting/accounting.service.ts"
    ],
-   "version": "@kiorex/engines 0.13.4; @kiorly/commerce-kernel 0.1.0",
+   "version": "@kiorex/engines 0.13.4; @kiorly/commerce-kernel 0.1.1",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
@@ -7500,7 +7502,7 @@
     "apps/api/src/modules/marketplace/marketplace.service.ts",
     "apps/api/src/subscription/renewal-charge.ts"
    ],
-   "version": "@kiorly/commerce-kernel 0.1.0",
+   "version": "@kiorly/commerce-kernel 0.1.1",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
@@ -7522,27 +7524,28 @@
    "productName": "Kiorly Laboratory",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "13 source file(s) match the engine signature (no shared-package import)",
-   "basis": "PATH_SIGNATURE",
-   "confidence": "PATH_SIGNATURE",
+   "adoptionBasis": "imports @kiorly/commerce-kernel in 5 file(s)",
+   "basis": "IMPORT_PROVEN",
+   "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
-    "kiorly-lab:apps/api/src/subscription",
-    "kiorly-lab:apps/web/src/features/subscription",
-    "kiorly-lab:apps/api/src/modules/setup"
+    "apps/api/src/kernel-adapter/local-kernel.ts",
+    "apps/api/src/kernel-adapter/plan-catalog.ts",
+    "apps/api/src/subscription/billing.ts",
+    "apps/api/src/subscription/prisma-subscription-store.ts"
    ],
-   "version": null,
+   "version": "@kiorly/commerce-kernel 0.1.0",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 9,
+    "sourceFiles": 8,
     "uiFiles": 4,
-    "testFiles": 5,
+    "testFiles": 4,
     "testSample": [
      "kiorly-lab:apps/api/src/modules/setup/setup-plan.node.test.ts",
-     "kiorly-lab:apps/api/src/subscription/subscription-policy.node.test.ts",
-     "kiorly-lab:apps/api/test/subscription.e2e.test.ts"
+     "kiorly-lab:apps/api/test/subscription.e2e.test.ts",
+     "kiorly-lab:apps/web/e2e/subscription.spec.ts"
     ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
@@ -7561,7 +7564,7 @@
     "apps/api/src/deps.ts",
     "apps/api/src/subscription.ts"
    ],
-   "version": "@kiorly/commerce-kernel 0.1.0",
+   "version": "@kiorly/commerce-kernel 0.1.1",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -10199,7 +10202,7 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 72,
+    "sourceFiles": 73,
     "uiFiles": 1,
     "testFiles": 19,
     "testSample": [
@@ -10216,7 +10219,7 @@
    "productName": "Kiorly Radiology",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorex/contracts, @kiorex/engines:providers, KVF:vertical-api in 9 file(s)",
+   "adoptionBasis": "imports @kiorex/contracts, @kiorex/engines:providers, KVF:vertical-api in 11 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
@@ -10226,7 +10229,7 @@
     "apps/api/src/kiorex-connect.ts",
     "apps/api/src/main.ts"
    ],
-   "version": "@kiorex/contracts 1.69.0; @kiorex/engines 0.13.4; @kiorly/vertical-framework 1.11.0 (workspace source)",
+   "version": "@kiorex/contracts 1.70.0; @kiorex/engines 0.13.4; @kiorly/vertical-framework 1.11.0 (workspace source)",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
@@ -10461,7 +10464,7 @@
    "productName": "Kiorly Radiology",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorex/contracts, @kiorex/engines:event-inbox, @kiorex/engines:inbox-runner, @kiorex/engines:outbox-runner, KVF:inbox-store, KVF:outbox-emit, KVF:outbox-wire, KVF:sql-outbox in 12 file(s)",
+   "adoptionBasis": "imports @kiorex/contracts, @kiorex/engines:event-inbox, @kiorex/engines:inbox-runner, @kiorex/engines:outbox-runner, KVF:inbox-store, KVF:outbox-emit, KVF:outbox-wire, KVF:sql-outbox in 13 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
@@ -10471,7 +10474,7 @@
     "apps/api/src/holds.ts",
     "apps/api/src/inbox.ts"
    ],
-   "version": "@kiorex/contracts 1.69.0; @kiorex/engines 0.13.4; @kiorly/vertical-framework 1.11.0 (workspace source)",
+   "version": "@kiorex/contracts 1.70.0; @kiorex/engines 0.13.4; @kiorly/vertical-framework 1.11.0 (workspace source)",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
