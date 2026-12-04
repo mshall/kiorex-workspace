@@ -14,7 +14,7 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "f1568127",
+    "sha": "a925df88",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "b79cc358",
-    "ref": "origin/main",
-    "localHead": "c3e5e538"
+    "sha": "596c7dbc",
+    "ref": "HEAD",
+    "localHead": "596c7dbc"
    }
   },
   "labels": [
@@ -1898,7 +1898,7 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "89 source file(s) carry the engine's code identifiers (product-local by design)",
+   "adoptionBasis": "90 source file(s) carry the engine's code identifiers (product-local by design)",
    "basis": "CONTENT_SIGNATURE",
    "confidence": "NONE",
    "classification": null,
@@ -5236,7 +5236,7 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "116 source file(s) match the engine signature (no shared-package import)",
+   "adoptionBasis": "117 source file(s) match the engine signature (no shared-package import)",
    "basis": "PATH_SIGNATURE",
    "confidence": "PATH_SIGNATURE",
    "classification": null,
@@ -5250,7 +5250,7 @@
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 112,
+    "sourceFiles": 113,
     "uiFiles": 4,
     "testFiles": 7,
     "testSample": [
@@ -6128,7 +6128,7 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorex/engines:maker-checker, @kiorex/engines:procurement in 5 file(s)",
+   "adoptionBasis": "imports @kiorex/engines:maker-checker, @kiorex/engines:procurement in 6 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
@@ -7250,27 +7250,27 @@
    "productId": "P",
    "productName": "Kiorly Pharmacy",
    "required": true,
-   "adoptionStatus": "UNVERIFIED",
-   "adoptionBasis": "no shared-package import and no path-signature match",
-   "basis": "NONE",
-   "confidence": "NONE",
-   "classification": {
-    "class": "REAL_GAP",
-    "localCode": "kiorly-pharmacy shift cash-up only (kernel-adapter/local/local-kernel.ts); no bank statement matching",
-    "adopt": "@kiorex/engines reconcile (bank statement matching with maker-checker close), as Lab adopted in modules/business",
-    "size": "M",
-    "owner": "close-pharmacy"
-   },
-   "adapterPath": [],
-   "version": null,
+   "adoptionStatus": "BUILT",
+   "adoptionBasis": "imports @kiorex/engines:reconcile in 2 file(s)",
+   "basis": "IMPORT_PROVEN",
+   "confidence": "IMPORT_PROVEN",
+   "classification": null,
+   "adapterPath": [
+    "apps/api/src/modules/reconciliation/bank-reconcile.ts",
+    "apps/api/src/modules/reconciliation/reconciliation.service.ts"
+   ],
+   "version": "@kiorex UNVERIFIED",
    "flag": null,
    "deployedSha": "UNVERIFIED (kx-test, earlier code)",
    "deployment": "DEPLOYED",
    "proof": {
-    "sourceFiles": 0,
-    "uiFiles": 0,
-    "testFiles": 0,
-    "testSample": [],
+    "sourceFiles": 4,
+    "uiFiles": 1,
+    "testFiles": 2,
+    "testSample": [
+     "kiorly-pharmacy:apps/api/src/modules/reconciliation/bank-reconcile.node.test.ts",
+     "kiorly-pharmacy:apps/api/test/e32-bank-reconciliation.e2e.test.ts"
+    ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
   },
@@ -9911,14 +9911,15 @@
    "productName": "Kiorly Pharmacy",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "imports @kiorex/engines:maker-checker in 3 file(s)",
+   "adoptionBasis": "imports @kiorex/engines:maker-checker in 4 file(s)",
    "basis": "IMPORT_PROVEN",
    "confidence": "IMPORT_PROVEN",
    "classification": null,
    "adapterPath": [
     "apps/api/src/modules/catalogue/price-approval.service.ts",
     "apps/api/src/modules/clinical/safety-rule-approval.ts",
-    "apps/api/src/modules/purchasing/po-match.service.ts"
+    "apps/api/src/modules/purchasing/po-match.service.ts",
+    "apps/api/src/modules/reconciliation/reconciliation.service.ts"
    ],
    "version": "@kiorex UNVERIFIED",
    "flag": null,

@@ -14,7 +14,7 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "f1568127",
+    "sha": "a925df88",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "b79cc358",
-    "ref": "origin/main",
-    "localHead": "c3e5e538"
+    "sha": "596c7dbc",
+    "ref": "HEAD",
+    "localHead": "596c7dbc"
    }
   },
   "labels": [
@@ -3499,6 +3499,10 @@
      "kiorex-platform:apps/api/src/pay (3)",
      "kiorex-platform:apps/api/src/common (1)",
      "kiorex-platform:apps/api/src/growth/rewards (1)"
+    ],
+    "P": [
+     "kiorly-pharmacy:apps/api/src/modules/reconciliation (4)",
+     "kiorly-pharmacy:apps/web/src/pages/wc (1)"
     ],
     "L": [
      "kiorly-lab:apps/api/src/modules/business (3)"

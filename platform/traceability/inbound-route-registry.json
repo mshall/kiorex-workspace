@@ -14,7 +14,7 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "f1568127",
+    "sha": "a925df88",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "b79cc358",
-    "ref": "origin/main",
-    "localHead": "c3e5e538"
+    "sha": "596c7dbc",
+    "ref": "HEAD",
+    "localHead": "596c7dbc"
    }
   },
   "labels": [
@@ -85,7 +85,7 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "note": "Every route a product exposes to another product (curated/inbound-manifest.mjs prefixes with no user session, or a signature header). VERIFIED = a call chain from the route (guard canActivate, handler, called services, injected verifiers) reaches a crypto-level check (HMAC timingSafeEqual, JWS/JWT verify, or a verifier exported by a @kiorex package). Static reachability: it proves a verification exists on some path from the route, not that every branch takes it.",
- "typescript": "6.0.3",
+ "typescript": "5.9.3",
  "packageVerifiers": [],
  "products": {
   "kiorly-clinic": {
@@ -2197,8 +2197,8 @@
    ]
   },
   "kiorly-pharmacy": {
-   "commit": "f1568127",
-   "routes": 537,
+   "commit": "a925df88",
+   "routes": 547,
    "crossProduct": 7,
    "verified": 6,
    "missing": 0,

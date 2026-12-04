@@ -90,7 +90,7 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 |---|---|---|
 | kiorly-clinic | `4628c001` | `4628c001` |
 | kiorex-platform | `e99690ba` | `6ac88516` |
-| kiorly-pharmacy | `f1568127` | `f1568127` |
+| kiorly-pharmacy | `a925df88` | `f1568127` |
 | kiorly-lab | `c565c90b` | `c565c90b` |
 | kiorly-radiology | `ec65eb26` | `4570fcbf` |
 | kiorly-dental | `1b2a6061` | `1b2a6061` |
@@ -100,7 +100,7 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | kiorex-pay-contract | `b64dbd6d` | `578d8fba` |
 | kiorly-staff-app | `606cc4cb` | `a8e0b649` |
 | kiorex-contracts | `24166ac3` | `c90fa2c8` |
-| workspace-root | `b79cc358` | `c3e5e538` |
+| workspace-root | `596c7dbc` | `596c7dbc` |
 
 ### What is in the registries
 
@@ -156,7 +156,7 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E29 | Billing and Invoicing | B | B | B | B | B | B | B | - | none |
 | E30 | Kiorly Pay | B | B | B | B | B | B | B | - | none |
 | E31 | Financial Ledger | B | B | B | ? | B | B | B | - | none |
-| E32 | Reconciliation and Settlement | B | B | ? | B | B | ? | B | - | reconcile, provider-bank |
+| E32 | Reconciliation and Settlement | B | B | B | B | B | ? | B | - | reconcile, provider-bank |
 | E33 | Subscription | B | B | B | B | ? | B | B | - | none |
 | E34 | Insurance and Claims | B | B | B | ? | B | B | B | - | claims, provider-insurance |
 | E35 | Commission and Revenue Sharing | B | B | B | B | - | - | B | - | none |
@@ -176,7 +176,7 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E49 | Reporting and Analytics | B | B | B | B | B | B | B | - | none |
 | E50 | Observability | B | B | B | B | B | B | B | B | slo, request-stats |
 
-Pinned shared packages (`@kiorex/engines` source is 0.13.4): kiorly-clinic 0.13.4, kiorex-platform 0.13.4, kiorly-pharmacy 0.13.4, kiorly-lab 0.13.4, kiorly-radiology 0.13.4, kiorly-dental 0.13.4. Contracts pins: kiorly-clinic 1.69.0, kiorex-platform 1.68.0, kiorly-pharmacy 1.68.0, kiorly-lab 1.49.0, kiorly-radiology 1.69.0, kiorly-dental 1.69.0 (index on disk is 1.69.0). 327 of 400 engine-product cells are BUILT.
+Pinned shared packages (`@kiorex/engines` source is 0.13.4): kiorly-clinic 0.13.4, kiorex-platform 0.13.4, kiorly-pharmacy 0.13.4, kiorly-lab 0.13.4, kiorly-radiology 0.13.4, kiorly-dental 0.13.4. Contracts pins: kiorly-clinic 1.69.0, kiorex-platform 1.68.0, kiorly-pharmacy 1.68.0, kiorly-lab 1.49.0, kiorly-radiology 1.69.0, kiorly-dental 1.69.0 (index on disk is 1.69.0). 328 of 400 engine-product cells are BUILT.
 
 ### Dependencies and cycles
 
@@ -805,7 +805,7 @@ Dimensions are independent and never averaged. `tests` uses the Phase 0 evidence
 | E29 Billing and Invoicing | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
 | E30 Kiorly Pay | BUILT | 7/7 | FIXTURE_TESTED | DEPLOYED | SIMULATED | NOT_APPLICABLE | BLOCKED | BLOCKED | licensed PSP agreements; counsel on funds flow (founder direction 26 Nov 2026) |
 | E31 Financial Ledger | BUILT | 6/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | single ledger invariants suite across products not run (Gate D not passed) |
-| E32 Reconciliation and Settlement | BUILT | 5/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | BLOCKED | BLOCKED | bank AIS/camt.053 agreement and consent; counsel gate for maker-checker settlement |
+| E32 Reconciliation and Settlement | BUILT | 6/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | BLOCKED | BLOCKED | bank AIS/camt.053 agreement and consent; counsel gate for maker-checker settlement |
 | E33 Subscription | BUILT | 6/7 | FIXTURE_TESTED | DEPLOYED | UNVERIFIED | NOT_APPLICABLE | NOT_APPLICABLE | NOT_APPLICABLE | none recorded |
 | E34 Insurance and Claims | BUILT | 6/7 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | BLOCKED | NOT_APPLICABLE | no insurer connectivity; port and contracts only (FOUNDATION_ONLY) |
 | E35 Commission and Revenue Sharing | BUILT | 5/5 | FIXTURE_TESTED | DEPLOYED | BLOCKED | NOT_APPLICABLE | NOT_APPLICABLE | BLOCKED | counsel gate and FD-10 (inventory) |

@@ -14,7 +14,7 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "f1568127",
+    "sha": "a925df88",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
@@ -64,9 +64,9 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "b79cc358",
-    "ref": "origin/main",
-    "localHead": "c3e5e538"
+    "sha": "596c7dbc",
+    "ref": "HEAD",
+    "localHead": "596c7dbc"
    }
   },
   "labels": [
@@ -2484,6 +2484,7 @@
      "adoptedProducts": [
       "C",
       "N",
+      "P",
       "L",
       "R",
       "KX"
@@ -2498,19 +2499,10 @@
       "KX"
      ],
      "missingProducts": [
-      "P",
       "D"
      ],
      "notRequired": [],
      "realGaps": [
-      {
-       "product": "P",
-       "class": "REAL_GAP",
-       "localCode": "kiorly-pharmacy shift cash-up only (kernel-adapter/local/local-kernel.ts); no bank statement matching",
-       "adopt": "@kiorex/engines reconcile (bank statement matching with maker-checker close), as Lab adopted in modules/business",
-       "size": "M",
-       "owner": "close-pharmacy"
-      },
       {
        "product": "D",
        "class": "REAL_GAP",
@@ -2523,7 +2515,7 @@
      "basisByProduct": {
       "C": "IMPORT_PROVEN",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
-      "P": "NONE",
+      "P": "IMPORT_PROVEN",
       "L": "IMPORT_PROVEN",
       "R": "IMPORT_PROVEN",
       "D": "NONE",
@@ -2533,7 +2525,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 10,
+     "testFilesFoundStatic": 12,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2541,6 +2533,7 @@
     "deployedIn": [
      "C",
      "N",
+     "P",
      "L",
      "KX"
     ],
