@@ -77,7 +77,10 @@
       "clinicAffecting": false,
       "dependencies": "G-XP-01 2a-A Radiology booking API (decided 3 Dec); Passport service identity; S25",
       "size": "L",
-      "todayEvidence": "Dental: not built (clinic books after a request). Radiology: Kiorex booking behind launch-locked `kiorex.radiology_bookings`. Nurse/Physio: visit plans via Kiorex (LOCAL tested)."
+      "todayEvidence": "Dental: not built (clinic books after a request). Radiology: Kiorex booking behind launch-locked `kiorex.radiology_bookings`. Nurse/Physio: visit plans via Kiorex (LOCAL tested).",
+      "status": {
+        "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `scheduling`): free slots from local opening hours (DST-safe), turnover buffer, lead time and horizon; holds of 1 to 30 minutes that block the slot, SLOT_TAKEN on overlap, CONFIRMED/RELEASED/EXPIRED idempotent, sweeper list; deposit recorded from a FIXED or PERCENT policy, never charged; VerticalBookingHeld and VerticalBookingHoldResolved payloads valid against 1.56.0. Not yet adopted by Dental or Radiology (wave 2); patient side is wc-patient. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it)."
+      }
     },
     {
       "id": "S02",
@@ -101,7 +104,10 @@
       "clinicAffecting": false,
       "dependencies": "S01; MessagingHub replies (`kiorex.comms_ingress`, OFF)",
       "size": "M",
-      "todayEvidence": "Dental: not built (DENTAL_STATUS). Radiology: none. Clinic has its own waitlist (Clinic-only code)."
+      "todayEvidence": "Dental: not built (DENTAL_STATUS). Radiology: none. Clinic has its own waitlist (Clinic-only code).",
+      "status": {
+        "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `waitlist`): candidates by priority then arrival within their window, weekday and resource; patients without contact consent listed for a phone call only; offers fan out (1 to 20) and lapse; the first acceptance wins, later ones are told TAKEN. Sending goes through the hub (product side, wave 2). Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it)."
+      }
     },
     {
       "id": "S03",
@@ -130,7 +136,10 @@
       "clinicAffecting": true,
       "dependencies": "S17 (documents); counsel wording per form kind stays a human gate (forms cannot be signed until approved)",
       "size": "L",
-      "todayEvidence": "Dental: consent forms BUILT (DRAFT text cannot be signed). Radiology: screening questions in `screening.ts`. Clinic: no consent-form engine found."
+      "todayEvidence": "Dental: consent forms BUILT (DRAFT text cannot be signed). Radiology: screening questions in `screening.ts`. Clinic: no consent-form engine found.",
+      "status": {
+        "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `forms`): templates checked like contracts form-template (bilingual, field kinds, options); a form that is signed cannot be published without the legal-review reference (human gate kept); drafts and retired forms cannot be filled; typed answers, guardian for minors, signature kept as a digest bound to the wording digest; diff since the last submission; FormSubmitted payload valid and carries no answers. Dental consent records still in dental-domain until wave 2 adopts KVF forms. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it)."
+      }
     },
     {
       "id": "S04",
@@ -183,7 +192,10 @@
       "clinicAffecting": false,
       "dependencies": "Recurring charging stays OFF (live payments)",
       "size": "M",
-      "todayEvidence": "Dental: `dental.kiorly_pay` mentions instalments as a payment option (OFF); no schedule. Nurse: monthly subscription renews schedule only, payment per visit."
+      "todayEvidence": "Dental: `dental.kiorly_pay` mentions instalments as a payment option (OFF); no schedule. Nurse: monthly subscription renews schedule only, payment per visit.",
+      "status": {
+        "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `instalments`): exact whole-unit split (remainder on the first), month-end kept, deposit first, PAID/PART_PAID/DUE/OVERDUE/UPCOMING with grace days from the amount paid; a record only, nothing charged, no interest. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it)."
+      }
     },
     {
       "id": "S06",
@@ -294,7 +306,10 @@
       "clinicAffecting": false,
       "dependencies": "None",
       "size": "L",
-      "todayEvidence": "Dental: single-practice dashboard BUILT; consolidated multi-branch not built. Radiology: KPIs BUILT. Pharmacy: dashboard + 32 reports BUILT. Nurse: summary report BUILT."
+      "todayEvidence": "Dental: single-practice dashboard BUILT; consolidated multi-branch not built. Radiology: KPIs BUILT. Pharmacy: dashboard + 32 reports BUILT. Nurse: summary report BUILT.",
+      "status": {
+        "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `reporting` definitions): six KPIs with explicit numerator and denominator (utilisation, no-show, cancellation, charges per provider, collection, average wait) per branch, provider, resource or day; zero denominator is no data, not 0%; formula-safe RFC 4180 CSV. Dashboards, schedules and XLSX are wave 2 product work. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it)."
+      }
     },
     {
       "id": "S10",
@@ -344,7 +359,10 @@
       "clinicAffecting": false,
       "dependencies": "S01 (block slots on downtime)",
       "size": "M",
-      "todayEvidence": "Dental stores next service date, no alerts. Radiology machines BUILT, no maintenance."
+      "todayEvidence": "Dental stores next service date, no alerts. Radiology machines BUILT, no maintenance.",
+      "status": {
+        "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `assets`): equipment register checks, maintenance and calibration due (OK, DUE_SOON, OVERDUE, NEVER_DONE), downtime log (one open at a time), blocking intervals for the scheduler when downtime is open or a blocking calibration has lapsed. No validation or certification claim. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it)."
+      }
     },
     {
       "id": "S12",
@@ -374,7 +392,9 @@
       "dependencies": "Handoff 11(c): radiologists via Passport carry no verified credential today",
       "size": "L",
       "todayEvidence": "Clinic: profession verification BUILT. Radiology/Dental: Passport sign-in has no credential, so radiologists cannot sign (fail-safe). Pharmacy: none.",
-      "status": { "wc-passport": "NOT_NEEDED (ADR-029): licences and verification evidence stay in the Kiorly products (KA-13 forbiddenClaims); Passport unchanged. Coordinator decision 4 Dec 2026 option A. Credential store and signing check move to wc-radiology (wave 2), expiry rule stays with wc-engines." }
+      "status": {
+        "wc-passport": "NOT_NEEDED (ADR-029): licences and verification evidence stay in the Kiorly products (KA-13 forbiddenClaims); Passport unchanged. Coordinator decision 4 Dec 2026 option A. Credential store and signing check move to wc-radiology (wave 2), expiry rule stays with wc-engines."
+      }
     },
     {
       "id": "S13",
@@ -608,7 +628,10 @@
       "clinicAffecting": false,
       "dependencies": "Passport identity for referrers",
       "size": "M",
-      "todayEvidence": "Radiology: share links BUILT, no referrer account. Physio: PT04 referral in (API)."
+      "todayEvidence": "Radiology: share links BUILT, no referrer account. Physio: PT04 referral in (API).",
+      "status": {
+        "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `referrals`): referral lifecycle with reasons on decline and cancel, results released only after the visit, referrer link needing patient consent, 1 to 90 days, revocable, only its SHA-256 stored, constant-time open; referrer view without staff notes. Referrer identity through Passport is wave 2. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it)."
+      }
     },
     {
       "id": "S22",
@@ -659,7 +682,10 @@
       "clinicAffecting": false,
       "dependencies": "S25",
       "size": "M",
-      "todayEvidence": "Dental and Radiology each have a queue.ts (87 and 126 lines, different)."
+      "todayEvidence": "Dental and Radiology each have a queue.ts (87 and 126 lines, different).",
+      "status": {
+        "wc-kvf": "FIXTURE_TESTED (wc-kvf, KVF `queue`, merge M2): one core for the Dental and Radiology queues (policies, aging, ranking, positions, transitions, board without patient data, average service time) plus signed, expiring QR self check-in tokens bound to organisation and branch. Dental and Radiology still use their own queue.ts until wave 2. Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it)."
+      }
     },
     {
       "id": "S24",
@@ -685,7 +711,10 @@
       "clinicAffecting": false,
       "dependencies": "Rule 11",
       "size": "M",
-      "todayEvidence": "Dental and Radiology API files with the same names differ by 15 to 283 lines each."
+      "todayEvidence": "Dental and Radiology API files with the same names differ by 15 to 283 lines each.",
+      "status": {
+        "wc-kvf": "PARTIAL (wc-kvf): moved into KVF 1.4.0 and tested: staff-link access over Passport (web and staff-app clients, choice ticket, hints, invite, revoke) = M1 sign-in; audit-chain storage adapter and verify-then-seal with the real @kiorex/engines auditChain = M1 audit chain; contract port from @kiorex/contracts and transactional outbox emit = M1 wire and outbox; queue core = M2; DomainError details. Still duplicated, not merged here: comms hub wiring, inbound inbox wiring, online-payment start and refund flow, provider host, mobile bootstrap. Apps keep their copies until wave 2 adopts 1.4.0 (no app edited in wave 1). Evidence: KVF 1.4.0 (kiorly-radiology eae3bd9, tarball vendor/kiorly-vertical-framework-1.4.0.tgz, npm run pack:kvf; contracts 1.56.0 pinned as KVF dev dependency, payloads validated against it)."
+      }
     },
     {
       "id": "S25",
