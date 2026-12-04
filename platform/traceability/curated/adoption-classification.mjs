@@ -7,12 +7,8 @@ const NR = (reason) => ({ class: "NOT_REQUIRED", reason });
 const GAP = (o) => ({ class: "REAL_GAP", ...o });
 export const CLASSIFICATION = {
   // ---- REAL_GAP: the product needs the engine and carries a local copy or nothing
-  "E10:D": GAP({ localCode: "kiorly-dental apps/dental-api/src/patients.ts (own registry, no matching or blind-index tokens)", adopt: "@kiorex/patient-identity (0.1.x: matchRecords, blind-index tokens, import planner)", size: "M", owner: "dental-prod", note: "Radiology, Lab, Pharmacy and Clinic already import it" }),
-  "E20:D": GAP({ localCode: "kiorly-dental packages/dental-domain/src/procedures.ts, treatment-plan.ts (local procedure codes)", adopt: "@kiorex/engines terminology fed by the Kiorex reference catalogue", size: "M", owner: "dental-prod" }),
-  "E22:D": GAP({ localCode: "kiorly-dental packages/dental-domain/src/patient-profile.ts (allergies, conditions, medications, anticoagulant: stored, no rule evaluation), apps/dental-api/src/wc-clinical.ts", adopt: "@kiorex/engines safetyRules (versioned rule sets with approval) for allergy and anticoagulant alerts before procedures and prescriptions", size: "M", owner: "dental-prod" }),
-  "E27:D": GAP({ localCode: "kiorly-dental apps/dental-api/src/wc-practice.ts (inventory-core reorder list, no purchase order)", adopt: "@kiorex/engines procurement (+ makerChecker) for consumable purchase orders from the reorder list", size: "S", owner: "dental-prod" }),
-  "E32:D": GAP({ localCode: "kiorly-dental apps/dental-api/src/online-payments.ts (same as Radiology)", adopt: "@kiorex/engines reconcile over Kiorly Pay payout and bank lines", size: "M", owner: "dental-prod" }),
   // E33:R closed 4 Dec 2026: kiorly-radiology 6b39588 imports @kiorly/commerce-kernel (IMPORT_PROVEN)
+  // E10:D, E20:D, E22:D, E27:D, E32:D closed 4 Dec 2026: kiorly-dental imports @kiorex/patient-identity (E10) and engines terminology (E20), safetyRules (E22), procurement + makerChecker (E27), reconcile (E32)
   // ---- NOT_REQUIRED: requiredProducts corrected
   "E06:PP": NR("Passport exposes no Kiorex feature-flagged capability; its policy switches (MFA policy, public mode, promotion mode) are configuration (E07), and products evaluate the flag catalogue"),
   "E12:L": NR("Lab keeps no encounter or chart: its clinical output is the result report, owned by E17 Diagnostic Results"),

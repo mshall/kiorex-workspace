@@ -4,7 +4,7 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "d7f63581",
+    "sha": "c5d4b584",
     "ref": "origin/main",
     "localHead": "4628c001"
    },
@@ -14,27 +14,27 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "0f110a86",
+    "sha": "b59c49fb",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "ae35183c",
+    "sha": "d8eb6bf7",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "fda0d0d6",
+    "sha": "24f3e45c",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
    "kiorly-dental": {
-    "sha": "1b2a6061",
+    "sha": "29915445",
     "ref": "origin/main",
     "localHead": "1b2a6061"
    },
    "kiorex-account": {
-    "sha": "57c0c1f7",
+    "sha": "25a69093",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
@@ -49,24 +49,24 @@
     "localHead": "957a246a"
    },
    "kiorex-pay-contract": {
-    "sha": "625c3a8b",
+    "sha": "2fe92444",
     "ref": "origin/main",
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "7abea513",
+    "sha": "8b455b9f",
     "ref": "origin/main",
     "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "203b0658",
+    "sha": "19843455",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "4bc8658d",
+    "sha": "0749ccc0",
     "ref": "origin/main",
-    "localHead": "4bc8658d"
+    "localHead": "0749ccc0"
    }
   },
   "labels": [
@@ -411,7 +411,7 @@
     "C": [
      "kiorly-clinic:apps/web/src/features/patients (23)",
      "kiorly-clinic:apps/web/src/features/clinics (20)",
-     "kiorly-clinic:apps/api/src/patient-onboarding (16)",
+     "kiorly-clinic:apps/api/src/patient-onboarding (17)",
      "kiorly-clinic:apps/api/src/clinics/dto (10)"
     ],
     "N": [
@@ -868,8 +868,8 @@
     "C": [
      "kiorly-clinic:apps/api/src/clinician-verification (14)",
      "kiorly-clinic:apps/api/src/clinician-verification/dto (4)",
-     "kiorly-clinic:apps/web/src/features/clinicians (2)",
-     "kiorly-clinic:apps/api/src/clinical/instruments (1)"
+     "kiorly-clinic:apps/api/src/clinical/instruments (2)",
+     "kiorly-clinic:apps/web/src/features/clinicians (2)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/partner-onboarding (14)",
@@ -981,7 +981,7 @@
    "detectedLocations": {
     "C": [
      "kiorly-clinic:apps/api/src/patient-identity (39)",
-     "kiorly-clinic:apps/api/src/patient-onboarding (16)",
+     "kiorly-clinic:apps/api/src/patient-onboarding (17)",
      "kiorly-clinic:apps/api/src/patient-identity/dto (5)",
      "kiorly-clinic:apps/web/src/features/kiosk (5)"
     ],
@@ -1226,7 +1226,7 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/clinical (69)",
+     "kiorly-clinic:apps/api/src/clinical (71)",
      "kiorly-clinic:apps/web/src/features/clinical (11)",
      "kiorly-clinic:apps/web/src/features/encounters (7)",
      "kiorly-clinic:apps/api/src/encounters/dto (5)"
@@ -1344,13 +1344,13 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/home-visits (22)",
+     "kiorly-clinic:apps/api/src/home-visits (25)",
      "kiorly-clinic:apps/api/src/appointments (14)",
-     "kiorly-clinic:apps/api/src/scheduling (12)",
+     "kiorly-clinic:apps/api/src/scheduling (14)",
      "kiorly-clinic:apps/api/src/marketplace (11)"
     ],
     "N": [
-     "kiorly-clinic:apps/api/src/home-visits (22)",
+     "kiorly-clinic:apps/api/src/home-visits (25)",
      "kiorly-clinic:apps/api/src/home-visits/maps (3)",
      "kiorly-clinic:apps/api/src/nurse (1)",
      "kiorly-clinic:apps/api/src/provider-host (1)"
@@ -2042,7 +2042,7 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/marketplace (61)",
+     "kiorly-clinic:apps/api/src/marketplace (62)",
      "kiorly-clinic:apps/api/src/growth (7)",
      "kiorly-clinic:apps/api/src/clinical (5)",
      "kiorly-clinic:apps/web/src/features/radiology-referrals (4)"
@@ -2305,6 +2305,9 @@
     ],
     "R": [
      "kiorly-radiology:apps/api/src (1)"
+    ],
+    "D": [
+     "kiorly-dental:apps/dental-api/src (1)"
     ]
    },
    "interfaces": [],
@@ -2504,6 +2507,9 @@
     "R": [
      "kiorly-radiology:apps/api/src (2)",
      "kiorly-radiology:packages/radiology-domain/src (1)"
+    ],
+    "D": [
+     "kiorly-dental:apps/dental-api/src (1)"
     ],
     "PP": [
      "kiorex-account:apps/dev-idp/src (1)"
@@ -2900,8 +2906,8 @@
    ],
    "detectedLocations": {
     "C": [
+     "kiorly-clinic:apps/api/src/scheduling (5)",
      "kiorly-clinic:apps/api/src/marketplace (4)",
-     "kiorly-clinic:apps/api/src/scheduling (4)",
      "kiorly-clinic:apps/api/src/staging (3)",
      "kiorly-clinic:apps/api/prisma (1)"
     ],
@@ -3065,13 +3071,13 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/home-visits (22)",
+     "kiorly-clinic:apps/api/src/home-visits (25)",
      "kiorly-clinic:packages/field-visit/src (8)",
      "kiorly-clinic:apps/api/src/field-visit (4)",
      "kiorly-clinic:apps/api/src/billing/pay (3)"
     ],
     "N": [
-     "kiorly-clinic:apps/api/src/home-visits (22)",
+     "kiorly-clinic:apps/api/src/home-visits (25)",
      "kiorly-clinic:packages/field-visit/src (8)",
      "kiorly-clinic:apps/api/src/field-visit (4)",
      "kiorly-clinic:apps/api/src/home-visits/maps (3)"
@@ -3190,7 +3196,7 @@
     "C": [
      "kiorly-clinic:apps/api/src/billing-platform (37)",
      "kiorly-clinic:apps/api/src/billing (27)",
-     "kiorly-clinic:apps/api/src/billing-platform/payment-gateways (11)",
+     "kiorly-clinic:apps/api/src/billing-platform/payment-gateways (12)",
      "kiorly-clinic:apps/web/src/features/invoices (6)"
     ],
     "KX": [
@@ -3517,6 +3523,9 @@
     ],
     "R": [
      "kiorly-radiology:apps/api/src (1)"
+    ],
+    "D": [
+     "kiorly-dental:apps/dental-api/src (1)"
     ]
    },
    "interfaces": [
@@ -3584,12 +3593,12 @@
    "detectedLocations": {
     "C": [
      "kiorly-clinic:apps/api/src/billing-platform (37)",
-     "kiorly-clinic:apps/api/src/subscriptions (28)",
-     "kiorly-clinic:apps/api/src/billing-platform/payment-gateways (11)",
+     "kiorly-clinic:apps/api/src/subscriptions (31)",
+     "kiorly-clinic:apps/api/src/billing-platform/payment-gateways (12)",
      "kiorly-clinic:apps/api/src/plans (10)"
     ],
     "N": [
-     "kiorly-clinic:apps/api/src/nurse (7)"
+     "kiorly-clinic:apps/api/src/nurse (8)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/site-plans (5)",
@@ -3877,7 +3886,7 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/marketplace (61)",
+     "kiorly-clinic:apps/api/src/marketplace (62)",
      "kiorly-clinic:apps/web/src/features/kiorex (3)",
      "kiorly-clinic:apps/api/src/integrations (2)",
      "kiorly-clinic:apps/api/src/messaging (2)"
@@ -5161,7 +5170,7 @@
     "C": [
      "kiorly-clinic:apps/web/src/components (10)",
      "kiorly-clinic:apps/api/src/storage/processing (8)",
-     "kiorly-clinic:apps/api/src/storage (5)",
+     "kiorly-clinic:apps/api/src/storage (6)",
      "kiorly-clinic:apps/web/src/lib (5)"
     ],
     "KX": [

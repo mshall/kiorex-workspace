@@ -4,7 +4,7 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "d7f63581",
+    "sha": "c5d4b584",
     "ref": "origin/main",
     "localHead": "4628c001"
    },
@@ -14,27 +14,27 @@
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "0f110a86",
+    "sha": "b59c49fb",
     "ref": "origin/main",
     "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "ae35183c",
+    "sha": "d8eb6bf7",
     "ref": "origin/main",
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "fda0d0d6",
+    "sha": "24f3e45c",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
    "kiorly-dental": {
-    "sha": "1b2a6061",
+    "sha": "29915445",
     "ref": "origin/main",
     "localHead": "1b2a6061"
    },
    "kiorex-account": {
-    "sha": "57c0c1f7",
+    "sha": "25a69093",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
@@ -49,24 +49,24 @@
     "localHead": "957a246a"
    },
    "kiorex-pay-contract": {
-    "sha": "625c3a8b",
+    "sha": "2fe92444",
     "ref": "origin/main",
     "localHead": "578d8fba"
    },
    "kiorly-staff-app": {
-    "sha": "7abea513",
+    "sha": "8b455b9f",
     "ref": "origin/main",
     "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "203b0658",
+    "sha": "19843455",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "4bc8658d",
+    "sha": "0749ccc0",
     "ref": "origin/main",
-    "localHead": "4bc8658d"
+    "localHead": "0749ccc0"
    }
   },
   "labels": [
@@ -813,6 +813,7 @@
       "P",
       "L",
       "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -824,28 +825,16 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "D"
-     ],
+     "missingProducts": [],
      "notRequired": [],
-     "realGaps": [
-      {
-       "product": "D",
-       "class": "REAL_GAP",
-       "localCode": "kiorly-dental apps/dental-api/src/patients.ts (own registry, no matching or blind-index tokens)",
-       "adopt": "@kiorex/patient-identity (0.1.x: matchRecords, blind-index tokens, import planner)",
-       "size": "M",
-       "owner": "dental-prod",
-       "note": "Radiology, Lab, Pharmacy and Clinic already import it"
-      }
-     ],
+     "realGaps": [],
      "basisByProduct": {
       "C": "IMPORT_PROVEN",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
       "P": "IMPORT_PROVEN",
       "L": "IMPORT_PROVEN",
       "R": "IMPORT_PROVEN",
-      "D": "NONE",
+      "D": "IMPORT_PROVEN",
       "KX": "IMPORT_PROVEN"
      }
     },
@@ -1562,6 +1551,7 @@
       "P",
       "L",
       "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -1573,34 +1563,23 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "D"
-     ],
+     "missingProducts": [],
      "notRequired": [],
-     "realGaps": [
-      {
-       "product": "D",
-       "class": "REAL_GAP",
-       "localCode": "kiorly-dental packages/dental-domain/src/procedures.ts, treatment-plan.ts (local procedure codes)",
-       "adopt": "@kiorex/engines terminology fed by the Kiorex reference catalogue",
-       "size": "M",
-       "owner": "dental-prod"
-      }
-     ],
+     "realGaps": [],
      "basisByProduct": {
       "C": "PATH_SIGNATURE",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
       "P": "CONTENT_SIGNATURE",
       "L": "CONTENT_SIGNATURE",
       "R": "IMPORT_PROVEN",
-      "D": "NONE",
+      "D": "IMPORT_PROVEN",
       "KX": "PATH_SIGNATURE"
      }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 10,
+     "testFilesFoundStatic": 11,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1712,6 +1691,7 @@
       "P",
       "L",
       "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -1723,34 +1703,23 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "D"
-     ],
+     "missingProducts": [],
      "notRequired": [],
-     "realGaps": [
-      {
-       "product": "D",
-       "class": "REAL_GAP",
-       "localCode": "kiorly-dental packages/dental-domain/src/patient-profile.ts (allergies, conditions, medications, anticoagulant: stored, no rule evaluation), apps/dental-api/src/wc-clinical.ts",
-       "adopt": "@kiorex/engines safetyRules (versioned rule sets with approval) for allergy and anticoagulant alerts before procedures and prescriptions",
-       "size": "M",
-       "owner": "dental-prod"
-      }
-     ],
+     "realGaps": [],
      "basisByProduct": {
       "C": "PATH_SIGNATURE",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
       "P": "PATH_SIGNATURE",
       "L": "PATH_SIGNATURE",
       "R": "PATH_SIGNATURE",
-      "D": "NONE",
+      "D": "IMPORT_PROVEN",
       "KX": "PATH_SIGNATURE"
      }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 29,
+     "testFilesFoundStatic": 30,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -1832,7 +1801,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 30,
+     "testFilesFoundStatic": 31,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2103,6 +2072,7 @@
      "adoptedProducts": [
       "P",
       "L",
+      "D",
       "R"
      ],
      "requiredProducts": [
@@ -2111,36 +2081,25 @@
       "D",
       "R"
      ],
-     "missingProducts": [
-      "D"
-     ],
+     "missingProducts": [],
      "notRequired": [
       {
        "product": "C",
        "reason": "a general clinic keeps no stock or supplier purchasing (engine intended 'as needed'); nurse supplies are recorded as expenses"
       }
      ],
-     "realGaps": [
-      {
-       "product": "D",
-       "class": "REAL_GAP",
-       "localCode": "kiorly-dental apps/dental-api/src/wc-practice.ts (inventory-core reorder list, no purchase order)",
-       "adopt": "@kiorex/engines procurement (+ makerChecker) for consumable purchase orders from the reorder list",
-       "size": "S",
-       "owner": "dental-prod"
-      }
-     ],
+     "realGaps": [],
      "basisByProduct": {
       "P": "IMPORT_PROVEN",
       "L": "IMPORT_PROVEN",
-      "D": "NONE",
+      "D": "IMPORT_PROVEN",
       "R": "IMPORT_PROVEN"
      }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 13,
+     "testFilesFoundStatic": 14,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",
@@ -2478,6 +2437,7 @@
       "P",
       "L",
       "R",
+      "D",
       "KX"
      ],
      "requiredProducts": [
@@ -2489,34 +2449,23 @@
       "D",
       "KX"
      ],
-     "missingProducts": [
-      "D"
-     ],
+     "missingProducts": [],
      "notRequired": [],
-     "realGaps": [
-      {
-       "product": "D",
-       "class": "REAL_GAP",
-       "localCode": "kiorly-dental apps/dental-api/src/online-payments.ts (same as Radiology)",
-       "adopt": "@kiorex/engines reconcile over Kiorly Pay payout and bank lines",
-       "size": "M",
-       "owner": "dental-prod"
-      }
-     ],
+     "realGaps": [],
      "basisByProduct": {
       "C": "IMPORT_PROVEN",
       "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
       "P": "IMPORT_PROVEN",
       "L": "IMPORT_PROVEN",
       "R": "IMPORT_PROVEN",
-      "D": "NONE",
+      "D": "IMPORT_PROVEN",
       "KX": "IMPORT_PROVEN"
      }
     },
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 12,
+     "testFilesFoundStatic": 13,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -3765,10 +3714,10 @@
      ],
      "realGaps": [],
      "basisByProduct": {
-      "C": "PATH_SIGNATURE",
-      "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
+      "C": "IMPORT_PROVEN",
+      "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
       "P": "IMPORT_PROVEN",
-      "L": "PATH_SIGNATURE",
+      "L": "IMPORT_PROVEN",
       "R": "IMPORT_PROVEN",
       "D": "IMPORT_PROVEN",
       "KX": "PATH_SIGNATURE"
@@ -3777,7 +3726,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (executed; see _docs/phase0/ESTIMATE_PASS_RESULTS.md)",
-     "testFilesFoundStatic": 33,
+     "testFilesFoundStatic": 34,
      "ranByThisAudit": false
     },
     "e2e": "NOT_APPLICABLE",

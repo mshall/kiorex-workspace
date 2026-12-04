@@ -156,6 +156,7 @@
   ],
   "E10": [
    "C",
+   "D",
    "KX",
    "L",
    "N",
@@ -235,6 +236,7 @@
   ],
   "E20": [
    "C",
+   "D",
    "KX",
    "L",
    "N",
@@ -249,6 +251,7 @@
   ],
   "E22": [
    "C",
+   "D",
    "KX",
    "L",
    "N",
@@ -289,6 +292,7 @@
    "R"
   ],
   "E27": [
+   "D",
    "L",
    "P",
    "R"
@@ -328,6 +332,7 @@
   ],
   "E32": [
    "C",
+   "D",
    "KX",
    "L",
    "N",
@@ -489,11 +494,9 @@
  ],
  "localRoleDuplicates": [
   "C:csv-writer:apps/api/src/admin/integration-failure-admin.service.ts",
-  "C:csv-writer:apps/api/src/exports/tenant-export.service.ts",
   "C:csv-writer:apps/api/src/growth/provider-marketing/statements.logic.ts",
   "C:csv-writer:apps/api/src/kiorex/commission-collections.service.ts",
   "C:csv-writer:apps/api/src/kiorex/commission-statement.ts",
-  "C:csv-writer:apps/api/src/onboarding/imports/import-parse.ts",
   "D:csv-writer:apps/dental-api/src/money.ts",
   "KX:csv-writer:apps/api/scripts/loinc-import-helper.mjs",
   "KX:csv-writer:apps/api/src/commissions/commission-collect.ts",
@@ -508,10 +511,7 @@
   "KX:csv-writer:apps/api/src/reference-catalogue/reference-catalogue.service.ts",
   "KX:csv-writer:apps/ops/src/lib/format.ts",
   "L:csv-writer:apps/api/src/modules/business/exports.service.ts",
-  "L:xlsx-writer:apps/api/src/modules/catalogue/bulk/xlsx.ts",
-  "P:csv-writer:apps/api/src/common/csv.ts",
   "P:csv-writer:apps/api/src/modules/insurance/insurance.service.ts",
-  "P:csv-writer:apps/api/src/modules/reports/reports.service.ts",
   "P:csv-writer:apps/web/src/features/catalogue-maintenance/maintenance.logic.ts",
   "R:csv-writer:apps/api/src/ris.ts"
  ]
