@@ -17,7 +17,7 @@
       "clinic.role.receptionist"
     ],
     "flags": [
-      "clinic.ai_scribe [on]",
+      "clinic.ai_scribe [locked]",
       "clinic.commission_settlement [on]",
       "clinic.comms_via_hub [locked]",
       "clinic.credential_alerts [on]",
@@ -36,7 +36,7 @@
       "clinic.kiorly_pay_deposits [on]",
       "clinic.kiorly_pay_gateway [locked]",
       "clinic.lab_order_handoff [on]",
-      "clinic.no_show_risk [on]",
+      "clinic.no_show_risk [locked]",
       "clinic.pay_collections [locked]",
       "clinic.payers_tpa [on]",
       "clinic.physio_analytics [on]",
@@ -253,7 +253,7 @@
       "pharmacy.digital_forms",
       "pharmacy.feedback",
       "pharmacy.followup_reminders",
-      "pharmacy.forecasting",
+      "pharmacy.forecasting [locked]",
       "pharmacy.identity_events [locked]",
       "pharmacy.insurer_claims",
       "pharmacy.kiorex_orders",
