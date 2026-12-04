@@ -1,6 +1,6 @@
 # Kiorly Pay final status report and maturity assessment
 
-Mandate section 42, items 1 (executive assessment) and 36 (final status report), and section 45 (final maturity assessment). Part of the set indexed in [`README.md`](README.md). Written on 4 December 2026, after the coordinator reported that all workstreams (WS1 to WS7) were done.
+Mandate section 42, items 1 (executive assessment) and 36 (final status report), and section 45 (final maturity assessment). Part of the set indexed in [`README.md`](README.md). Written on 4 December 2026, after the coordinator reported that all workstreams (WS1 to WS7) were done. **Rescored the same day** after four engineering fixes landed in kiorex-platform (section 2.1): 81 became 83.5.
 
 **Evidence baseline.**
 - Final cross-product run `xp-2026-12-03T22-14-40-076Z` (workspace `d16f9d9`): 222/222 passed, security 31/31, Kiorly Pay block xp-20 to xp-28 30/30.
@@ -25,7 +25,7 @@ Mandate section 42, items 1 (executive assessment) and 36 (final status report),
 
 | Measure | Result |
 |---|---|
-| Architecture maturity | **81 / 100**. The target of 95 is not met; section 2 explains each deduction |
+| Architecture maturity | **83.5 / 100** (81 before the fixes in section 2.1). The target of 95 is not met. Section 2 explains each deduction; section 2.2 lists what blocks 100 |
 | Sandbox readiness | **Ready to start, not verified.** 0 of 3 Egypt providers SANDBOX_VERIFIED. Blocked only on provider accounts |
 | Production readiness | **Not ready.** 0 of 10 activation preconditions met. Activation fails closed, as designed |
 
@@ -41,15 +41,45 @@ Each area is scored on built and tested evidence only. Points are taken off for 
 | Multi-country | 10 | 8 | Scenario D PASS: a synthetic country added by configuration, with KWD three-decimal amounts in integer minor units and the ledger per currency. ISO 4217 exponents 0, 2, 3 and 4 in pay-contract. Country profiles and legal entities per country | Only Egypt has adapters. Saudi Arabia has none, and the UAE only a Stripe manifest (G18, G19). Gulf methods exist only in the catalogue |
 | Financial integrity | 10 | 9 | G16 append-only ledger by database triggers, VERIFIED_IMPLEMENTED (`test/pay-ledger-immutable.int.spec.ts`). Scenario H; xp-28 across every product (balanced per currency, captured once, refunds bounded, mirrors equal). Concurrency defects found red and fixed: 5 parallel refunds give 2 accepted; the Clinic SaaS refund lock (6 connections, `33ad1030`); one event sequence per payment (`518c0ed3`); a payout failure releases its commission netting (`9b258c6a`) | Real payouts, settlement files and dispute notices are SIMULATED or manual (G3, G8, D10, D11, D13) |
 | Scalability and resilience | 10 | 7 | Load test (in-process, SIMULATED): 219 payments/s at stress, create p95 412 ms, 0 errors, 0 duplicate attempts, ledger balanced (`PAY_LOAD_RESULTS_2026-12-03.md`). Durable webhook inbox with dead-letter queue and authorised replay. Scenario F and xp-26: timeout is UNKNOWN and never failed over | Load not run on deployed infrastructure. The DR runbook has not been drilled, and RPO and RTO are not approved (D26). Provider latency and availability are unmeasured |
-| Security and compliance | 10 | 7 | Cloud-neutral secret store with strict references (`47203bba`, `9a8582c7`); scenario J1 to J6 PASS. Pilot and production refuse real mode without a bound store (`9facb911`). Two-person real-mode approval. Product-key HMAC, signed callbacks, MFA step-up on governance. Security suite 31/31. Threat model (25 threats), PCI readiness pack. ADR-011 guards kept | SAQ or ROC not determined (D22). IaC written but not applied. Threat-model risk 5 (checkout script inventory and integrity, PCI gap 3) is open. Risk 6 (no medical data to providers) is now enforced: port and wire allow-lists on every adapter, checked in CI (`3cb53efe`). The scheduled CI secret and code scans are not set up |
-| Multi-tenant | 5 | 4.5 | Scenario E: two merchants, two accounts, separate secret references; cross-tenant and cross-product reads give 404 or 403. Saved methods are bound to their merchant (`c4f93d02`) and patient methods to a Passport grant (`c8d4e576`). Partner scoping on documents (G22 integration test) | Merchant choice offered (`3cb53efe`): `methods` lists the organisation's merchants with their methods and the one selected; a control-plane rule (`merchantSelection`) or `isDefault` picks one; otherwise 422 MERCHANT_AMBIGUOUS carries the choices. The Clinic still has to show the choice in its UI |
-| Operational management | 5 | 3 | Payment Control Center: every panel on a WS2 API; run on the real stack (real API, private Postgres, pay-core fixtures, SIMULATED provider; `0159fdec`), Playwright with axe 48/48 in EN and AR including maker-checker, emergency stop with step-up and credential status. Metrics emitters (WS2), 24 metrics, 19 alerts and 4 dashboards as code. Incident, rotation and DR runbooks | Not run on deployed infrastructure or with a real provider. Finance is refused disputes, settlements and reconciliation runs by the API (OpsOnly; decision open). Alerts are not deployed and have no named owners (D26). `kiorly_finance` access is undecided (D32) |
+| Security and compliance | 10 | 8 | Cloud-neutral secret store with strict references (`47203bba`, `9a8582c7`); scenario J1 to J6 PASS. Pilot and production refuse real mode without a bound store (`9facb911`). Two-person real-mode approval. Product-key HMAC, signed callbacks, MFA step-up on governance. Security suite 31/31. Threat model (25 threats), PCI readiness pack. ADR-011 guards kept | Since the rescore, threat 6 is enforced: port and wire allow-lists on every adapter, checked in CI (`3cb53efe`). Threat 5 is partly closed: a strict CSP with hashed inline scripts on the Kiorex patient web app (`4c779a90`). Still open: the checkout redirect host allow-list and running `e2e/csp` in CI. No `script-src` policy was found in the Clinic, Pharmacy or Lab apps (searched 4 Dec), so their pay-link pages are not covered. SAQ or ROC not determined (D22). IaC not applied. The scheduled CI secret and code scans are not set up |
+| Multi-tenant | 5 | 5 | Scenario E: two merchants, two accounts, separate secret references; cross-tenant and cross-product reads give 404 or 403. Saved methods are bound to their merchant (`c4f93d02`) and patient methods to a Passport grant (`c8d4e576`). Partner scoping on documents (G22 integration test) | Full marks since the rescore. Merchant choice is offered (`3cb53efe`, `test/pay-threat6-merchant-choice.int.spec.ts`): `methods` lists the organisation's own merchants with their methods and the one selected. A control-plane rule (`merchantSelection`) or `isDefault` picks one; otherwise the 422 carries the choices. Another organisation's merchant is never shown. Showing the choice in the Clinic UI is product work (section 5.4) |
+| Operational management | 5 | 4 | Payment Control Center: every panel on a WS2 API; run on the real stack (real API, private Postgres, pay-core fixtures, SIMULATED provider; `0159fdec`), Playwright with axe 48/48 in EN and AR including maker-checker, emergency stop with step-up and credential status. Metrics emitters (WS2), 24 metrics, 19 alerts and 4 dashboards as code. Incident, rotation and DR runbooks | Since the rescore, the console has run on the real API with a private database (`0159fdec`). Still open: not run on deployed infrastructure or with a real provider. The API refuses finance access to disputes, settlements and reconciliation runs (OpsOnly; decision open). Alerts are not deployed and have no named owners (D26). `kiorly_finance` access is undecided (D32) |
 | Testing and production readiness | 5 | 2.5 | Unit, integration on private databases, contract kit, fixtures, scenarios A to J, load, and the cross-product E2E (222/222). Defects the suites found were fixed by their owners before the final run | No real sandbox test has run, and the isolated sandbox pipeline (G14) cannot run until secret references resolve. Production readiness evidence is nil |
-| **Total** | **100** | **81** | | |
+| **Total** | **100** | **83.5** | | |
 
-**Result: 81 / 100 against a target of 95.** The 14-point shortfall breaks down as follows:
-- Roughly 9 points need things outside engineering: sandbox runs, the merchant and PCI model, approved operational targets, and Gulf access.
-- Roughly 5 points are engineering work listed in section 5.4: the console real-stack run, cutover of the legacy paths, and the PCI checkout-integrity control, and deployed alerts. The provider field allow-list test and the merchant choice were closed on 4 Dec (`3cb53efe`); the scores above are as assessed on 3 Dec.
+**Result: 83.5 / 100 against a target of 95** (81 when first written).
+
+### 2.1 Rescore after the four engineering fixes (4 Dec)
+
+WS7 checked each fix against the code at kiorex-platform `origin/main` `457b0a93`. The API unit suite passed there: 210/210 suites, 2380 tests, 3 skipped.
+
+| Fix | Commit | What the code does | What WS7 ran or checked | Score change |
+|---|---|---|---|---|
+| Threat 6: no medical data to a provider | `3cb53efe` | `pay/provider-bound.ts`. Each operation has an allow-list of opaque references, amounts, currencies and enumerated codes; any other field or value is refused (PROVIDER_FIELD_NOT_ALLOWED) before adapter code runs. Both adapter factories wrap every adapter (`psp.ts`, `orchestration/adapter-registry.ts`). Each vendor also has a wire allow-list with fixed texts. In CI, every adapter is driven with clinical text planted in its inputs, and an adapter without wire fixtures fails the test | Read the code. `provider-bound.unit.spec.ts` passed in the unit run. `test/pay-threat6-merchant-choice.int.spec.ts` passed 4/4 on a private Postgres | Security +0.5 |
+| Merchant choice instead of a bare 422 | `3cb53efe` (workspace `fd9d968`) | `merchantSelection` rules: default merchant, preferred operating model, or require a choice. Each merchant has `isDefault` and a bilingual `displayName`. When a choice is needed, the answer lists the organisation's own active merchants with their methods. Another organisation's merchant is never listed | Read the code. `merchant-selection.unit.spec.ts` passed in the unit run. The integration test above passed 4/4 | Multi-tenant +0.5 |
+| Control Center on a real API and database | `0159fdec` (workspace `9043155`) | `apps/ops/e2e/pay-control-real.spec.ts` runs against the real kiorex-platform API built from the checkout, on its own migrated Postgres. Orchestration runs in SIMULATED mode with WS2 fixtures. A local issuer signs real RS256 tokens in place of Passport | Read the code. The 48/48 Playwright with axe result is reported by the coordinator and WS6; **WS7 did not rerun it** | Operational +1 |
+| Threat 5: checkout script integrity | `4c779a90` | `apps/web/scripts/csp.mjs` writes a strict CSP into every document at build time. Scripts may come only from the same origin or match the sha256 of an inline script. There is no `unsafe-inline` or `unsafe-eval`, and inline handlers are refused. A build check and a browser test enforce it | Read the code. `src/test/csp.test.ts` passed 4/4. It covers **the Kiorex patient web app only**. Still open: the redirect host allow-list and `e2e/csp` in CI | Security +0.5 (partial) |
+
+WS7 did not check the kx-test redeploy. Nothing in this rescore is SANDBOX_VERIFIED.
+
+### 2.2 What blocks 100
+
+16.5 points are still missing: **11.5 need someone outside engineering and 5 are engineering work.**
+
+| Area | Points missing | External (owner) | Engineering |
+|---|---|---|---|
+| Provider independence | 2 | 1: a provider token API, so real-mode Clinic renewals stop using the legacy card charge (D18, provider) | 1: retire the legacy paths after cutover (migration S6). This comes after the first sandbox runs and product flags |
+| Plug-and-play | 2 | 2: a provider passes the contract kit in SANDBOX mode (D02-D04, founder and provider) | none |
+| Configuration-driven | 1 | 1: production fees and policies set and exercised end to end (D08, D09, finance) | none |
+| Multi-country | 2 | 2: a Gulf acquirer and local methods (D21, founder and provider) | none |
+| Financial integrity | 1 | 1: real payouts, settlement files and dispute notices (D10, D11, D13, provider and bank) | none |
+| Scalability and resilience | 3 | 1: approve RPO and RTO (D26, founder) | 2: a load test on deployed infrastructure (kx-test) and a DR drill |
+| Security and compliance | 2 | 1: SAQ or ROC in writing, and IaC applied (D22, D25, founder and acquirer) | 1: the rest of threat 5 (redirect host allow-list, `e2e/csp` in CI, script CSP on the Clinic, Pharmacy and Lab pay-link pages) and scheduled secret and code scans |
+| Operational management | 1 | 0.5: named alert owners and the finance access decisions (D26, D32, founder) | 0.5: deploy the alert rules and dashboards |
+| Testing and production readiness | 2.5 | 2: real sandbox runs (the same dependency as plug-and-play) | 0.5: switch on the isolated sandbox CI job once references resolve (G14) |
+| **Total** | **16.5** | **11.5** | **5** |
+
+With all the engineering done the score would be 88.5. It cannot go higher until the external items move.
 
 ## 3. Readiness verdicts
 
@@ -163,6 +193,8 @@ D17 funds flow, aggregation, sub-merchants, payouts and stored value: Gate D and
 | ~~Checkout script inventory and integrity detection (threat 5, PCI gap 3)~~ DONE 4 Dec (FIXTURE_TESTED): strict document CSP on every patient web document (script-src 'self' + sha256 of each inline script, no unsafe-inline/eval, script-src-attr 'none', object-src 'none'), written at build time; `scripts/check-csp.mjs` fails the build on an unhashed inline script, an inline handler or a third-party script without SRI (none loaded today); `e2e/csp` fails if a checkout or payment page loads an unlisted script origin and proves injection is blocked; API sandbox page `script-src 'none'`. Hashes stand in for nonces (static hosting) | WS5, web | kiorex-platform `4c779a90`; `apps/web/scripts/csp.mjs` |
 | Checkout redirect host allow-list (rest of threat 5 / T-S2): the web follows only https redirects the server validated (`validateCheckoutAction`), but not yet only to the providers' configured checkout hosts; serve the allowed hosts from the control plane and refuse others. Also run `e2e/csp` in CI | WS2 (hosts in the control plane), WS5 (web check) | `PAY_THREAT_MODEL.md` top risk 5 |
 | ~~Enforcing test for the provider field allow-list, so no medical data is sent (threat 6)~~ DONE `3cb53efe`, BUILT and enforced in CI | WS2 | `PAY_THREAT_MODEL.md` T-I3 |
+| Script CSP with hashed inline scripts on the Clinic (both branches), Pharmacy and Lab pay-link pages; no `script-src` policy found in those apps on 4 Dec | Clinic, Pharmacy, Lab | Rescore 2.1 |
+| Load test on deployed infrastructure (kx-test); a DR drill; deploy the alert rules and dashboards | WS2, WS4 | Rescore 2.2 |
 | Scheduled gitleaks, semgrep and dependency scans on payment paths; wire `payment_secrets` into `modules/stack` | WS4, infra | WS4 follow-ups |
 | Isolated sandbox CI job for the contract kit (ready to switch on with references) | WS1, WS2 | G14 |
 | Workspace-level `kiorly-pay-compat --workspace` CI job | WS1 | G7 |
