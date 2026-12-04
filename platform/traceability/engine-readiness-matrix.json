@@ -24,7 +24,7 @@
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "4570fcbf",
+    "sha": "ec65eb26",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,7 +64,7 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "c3e5e538",
+    "sha": "b79cc358",
     "ref": "origin/main",
     "localHead": "c3e5e538"
    }
@@ -1561,6 +1561,7 @@
       "N",
       "P",
       "L",
+      "R",
       "KX"
      ],
      "requiredProducts": [
@@ -1573,19 +1574,10 @@
       "KX"
      ],
      "missingProducts": [
-      "R",
       "D"
      ],
      "notRequired": [],
      "realGaps": [
-      {
-       "product": "R",
-       "class": "REAL_GAP",
-       "localCode": "kiorly-radiology packages/radiology-domain/src/modalities.ts and priors.ts (local modality and procedure codes)",
-       "adopt": "@kiorex/engines terminology (code lookup) fed by the Kiorex reference catalogue, as Pharmacy and Lab do through catalogue/reference/reference-sync.ts",
-       "size": "M",
-       "owner": "close-rad-dental"
-      },
       {
        "product": "D",
        "class": "REAL_GAP",
@@ -1600,7 +1592,7 @@
       "N": "INHERITED_FROM_CLINIC (ADR-031) / PATH_SIGNATURE",
       "P": "CONTENT_SIGNATURE",
       "L": "CONTENT_SIGNATURE",
-      "R": "NONE",
+      "R": "IMPORT_PROVEN",
       "D": "NONE",
       "KX": "PATH_SIGNATURE"
      }
@@ -1608,7 +1600,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 8,
+     "testFilesFoundStatic": 9,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",
@@ -2493,6 +2485,7 @@
       "C",
       "N",
       "L",
+      "R",
       "KX"
      ],
      "requiredProducts": [
@@ -2506,7 +2499,6 @@
      ],
      "missingProducts": [
       "P",
-      "R",
       "D"
      ],
      "notRequired": [],
@@ -2518,14 +2510,6 @@
        "adopt": "@kiorex/engines reconcile (bank statement matching with maker-checker close), as Lab adopted in modules/business",
        "size": "M",
        "owner": "close-pharmacy"
-      },
-      {
-       "product": "R",
-       "class": "REAL_GAP",
-       "localCode": "kiorly-radiology apps/api/src/online-payments.ts (Kiorly Pay intents and receipts; payouts never matched to invoices)",
-       "adopt": "@kiorex/engines reconcile over Kiorly Pay payout and bank lines",
-       "size": "M",
-       "owner": "close-rad-dental"
       },
       {
        "product": "D",
@@ -2541,7 +2525,7 @@
       "N": "INHERITED_FROM_CLINIC (ADR-031) / IMPORT_PROVEN",
       "P": "NONE",
       "L": "IMPORT_PROVEN",
-      "R": "NONE",
+      "R": "IMPORT_PROVEN",
       "D": "NONE",
       "KX": "IMPORT_PROVEN"
      }
@@ -2549,7 +2533,7 @@
     "tests": "FIXTURE_TESTED",
     "testBasis": {
      "inventoryEvidence": "TESTED this programme (local, synthetic data)",
-     "testFilesFoundStatic": 9,
+     "testFilesFoundStatic": 10,
      "ranByThisAudit": false
     },
     "e2e": "UNVERIFIED",

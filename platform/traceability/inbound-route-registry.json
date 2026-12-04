@@ -4,37 +4,37 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "a3c4a9de",
+    "sha": "4628c001",
     "ref": "origin/main",
-    "localHead": "2ae35430"
+    "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "0c6fb45b",
+    "sha": "e99690ba",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "a15d6fef",
+    "sha": "f1568127",
     "ref": "origin/main",
-    "localHead": "5b5d8449"
+    "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "6418f263",
+    "sha": "c565c90b",
     "ref": "origin/main",
-    "localHead": "8ccbffb3"
+    "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "666554c6",
+    "sha": "ec65eb26",
     "ref": "origin/main",
-    "localHead": "a10c6169"
+    "localHead": "4570fcbf"
    },
    "kiorly-dental": {
-    "sha": "f9039a09",
+    "sha": "1b2a6061",
     "ref": "origin/main",
-    "localHead": "b8ecf2fc"
+    "localHead": "1b2a6061"
    },
    "kiorex-account": {
-    "sha": "c4235cd7",
+    "sha": "2b6231b4",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
@@ -59,14 +59,14 @@
     "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "edb7e890",
+    "sha": "24166ac3",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "363fa09d",
+    "sha": "b79cc358",
     "ref": "origin/main",
-    "localHead": "363fa09d"
+    "localHead": "c3e5e538"
    }
   },
   "labels": [
@@ -85,12 +85,12 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "note": "Every route a product exposes to another product (curated/inbound-manifest.mjs prefixes with no user session, or a signature header). VERIFIED = a call chain from the route (guard canActivate, handler, called services, injected verifiers) reaches a crypto-level check (HMAC timingSafeEqual, JWS/JWT verify, or a verifier exported by a @kiorex package). Static reachability: it proves a verification exists on some path from the route, not that every branch takes it.",
- "typescript": "5.9.3",
+ "typescript": "6.0.3",
  "packageVerifiers": [],
  "products": {
   "kiorly-clinic": {
-   "commit": "a3c4a9de",
-   "routes": 1135,
+   "commit": "4628c001",
+   "routes": 1174,
    "crossProduct": 79,
    "verified": 77,
    "missing": 1,
@@ -1646,8 +1646,8 @@
    ]
   },
   "kiorex-platform": {
-   "commit": "0c6fb45b",
-   "routes": 951,
+   "commit": "e99690ba",
+   "routes": 993,
    "crossProduct": 29,
    "verified": 28,
    "missing": 1,
@@ -1945,7 +1945,7 @@
     {
      "method": "POST",
      "path": "/partners/v1/connection-requests",
-     "source": "apps/api/src/partner-onboarding/partner-onboarding.controller.ts:39",
+     "source": "apps/api/src/partner-onboarding/partner-onboarding.controller.ts:45",
      "handler": "PartnerConnectionPublicController.intake",
      "guards": [],
      "userSession": false,
@@ -1954,8 +1954,8 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "PartnerOnboardingService.intake (apps/api/src/partner-onboarding/partner-onboarding.service.ts:85)",
-      "PartnerOnboardingService.authenticateIntake (apps/api/src/partner-onboarding/partner-onboarding.service.ts:139)",
+      "PartnerOnboardingService.intake (apps/api/src/partner-onboarding/partner-onboarding.service.ts:94)",
+      "PartnerOnboardingService.authenticateIntake (apps/api/src/partner-onboarding/partner-onboarding.service.ts:149)",
       "verifyIntakeSignature"
      ],
      "status": "VERIFIED"
@@ -1974,7 +1974,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "PassportPartnerAuthService.authenticate (apps/api/src/passport/passport-partner-auth.service.ts:38)",
+      "PassportPartnerAuthService.authenticate (apps/api/src/passport/passport-partner-auth.service.ts:42)",
       "verifyKiorlyRequest"
      ],
      "status": "VERIFIED"
@@ -1993,7 +1993,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "PassportPartnerAuthService.authenticate (apps/api/src/passport/passport-partner-auth.service.ts:38)",
+      "PassportPartnerAuthService.authenticate (apps/api/src/passport/passport-partner-auth.service.ts:42)",
       "verifyKiorlyRequest"
      ],
      "status": "VERIFIED"
@@ -2197,8 +2197,8 @@
    ]
   },
   "kiorly-pharmacy": {
-   "commit": "a15d6fef",
-   "routes": 534,
+   "commit": "f1568127",
+   "routes": 537,
    "crossProduct": 7,
    "verified": 6,
    "missing": 0,
@@ -2509,7 +2509,7 @@
    ]
   },
   "kiorly-lab": {
-   "commit": "6418f263",
+   "commit": "c565c90b",
    "routes": 674,
    "crossProduct": 25,
    "verified": 24,
@@ -2957,8 +2957,8 @@
    ]
   },
   "kiorly-radiology": {
-   "commit": "666554c6",
-   "routes": 258,
+   "commit": "ec65eb26",
+   "routes": 290,
    "crossProduct": 12,
    "verified": 12,
    "missing": 0,
@@ -2967,7 +2967,7 @@
     {
      "method": "POST",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:266",
+     "source": "apps/api/src/http.ts:292",
      "handler": " ({ p, body }) => app.deliverInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -2981,7 +2981,7 @@
     {
      "method": "GET",
      "path": "/v1/inbound/events",
-     "source": "apps/api/src/http.ts:267",
+     "source": "apps/api/src/http.ts:293",
      "handler": " ({ p, query }) => app.listInbound(p, query.get(\"state\") ?? undefined)",
      "guards": [],
      "userSession": true,
@@ -2995,7 +2995,7 @@
     {
      "method": "POST",
      "path": "/v1/inbound/events/replay",
-     "source": "apps/api/src/http.ts:268",
+     "source": "apps/api/src/http.ts:294",
      "handler": " ({ p, body }) => app.replayInbound(p, body)",
      "guards": [],
      "userSession": true,
@@ -3009,7 +3009,7 @@
     {
      "method": "POST",
      "path": "/api/v1/webhooks/kiorex/communications",
-     "source": "apps/api/src/http.ts:344",
+     "source": "apps/api/src/http.ts:384",
      "handler": " ({ raw, headers }) => app.receiveCommsStatus(raw, headers), false",
      "guards": [],
      "userSession": false,
@@ -3018,7 +3018,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "receiveCommsStatus (apps/api/src/comms.ts:119)",
+      "receiveCommsStatus (apps/api/src/comms.ts:117)",
       "verifyCommsCallback"
      ],
      "status": "VERIFIED"
@@ -3026,7 +3026,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities",
-     "source": "apps/api/src/http.ts:354",
+     "source": "apps/api/src/http.ts:394",
      "handler": " partner(({ auth }) => app.partnerListFacilities(auth)), false",
      "guards": [],
      "userSession": false,
@@ -3045,7 +3045,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/services",
-     "source": "apps/api/src/http.ts:355",
+     "source": "apps/api/src/http.ts:395",
      "handler": " partner(({ auth, params }) => app.partnerListServices(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -3064,7 +3064,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/facilities/:id/slots",
-     "source": "apps/api/src/http.ts:356",
+     "source": "apps/api/src/http.ts:396",
      "handler": " partner(({ auth, params, query }) => app.partnerListSlots(auth, params[0]!, { s",
      "guards": [],
      "userSession": false,
@@ -3083,7 +3083,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings",
-     "source": "apps/api/src/http.ts:357",
+     "source": "apps/api/src/http.ts:397",
      "handler": " partner(({ auth, body }) => app.partnerBook(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3102,7 +3102,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/holds",
-     "source": "apps/api/src/http.ts:358",
+     "source": "apps/api/src/http.ts:398",
      "handler": " partner(({ auth, body }) => app.partnerHold(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3121,7 +3121,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/facilities/:id/holds/:hid/release",
-     "source": "apps/api/src/http.ts:359",
+     "source": "apps/api/src/http.ts:399",
      "handler": " partner(({ auth, params }) => app.partnerReleaseHold(auth, params[0]!, params[1",
      "guards": [],
      "userSession": false,
@@ -3140,7 +3140,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/bookings/:id",
-     "source": "apps/api/src/http.ts:360",
+     "source": "apps/api/src/http.ts:400",
      "handler": " partner(({ auth, params }) => app.partnerBookingStatus(auth, params[0]!)), fals",
      "guards": [],
      "userSession": false,
@@ -3159,7 +3159,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/bookings/:id/cancel",
-     "source": "apps/api/src/http.ts:361",
+     "source": "apps/api/src/http.ts:401",
      "handler": " partner(({ auth, params }) => app.partnerCancel(auth, params[0]!)), false",
      "guards": [],
      "userSession": false,
@@ -3178,7 +3178,7 @@
     {
      "method": "POST",
      "path": "/partner/v1/inbound/events",
-     "source": "apps/api/src/http.ts:362",
+     "source": "apps/api/src/http.ts:402",
      "handler": " partner(({ auth, body }) => app.partnerRelayEvent(auth, body)), false",
      "guards": [],
      "userSession": false,
@@ -3197,7 +3197,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports",
-     "source": "apps/api/src/http.ts:363",
+     "source": "apps/api/src/http.ts:403",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReports(auth, params[0]!",
      "guards": [],
      "userSession": false,
@@ -3216,7 +3216,7 @@
     {
      "method": "GET",
      "path": "/partner/v1/patients/:ref/reports/:id",
-     "source": "apps/api/src/http.ts:364",
+     "source": "apps/api/src/http.ts:404",
      "handler": " partner(({ auth, params, query }) => app.partnerPatientReport(auth, params[0]!,",
      "guards": [],
      "userSession": false,
@@ -3235,7 +3235,7 @@
    ]
   },
   "kiorly-dental": {
-   "commit": "f9039a09",
+   "commit": "1b2a6061",
    "routes": 21,
    "crossProduct": 1,
    "verified": 1,
@@ -3254,7 +3254,7 @@
      "signatureVerified": true,
      "mechanism": "handler call path",
      "chain": [
-      "receiveCommsStatus (apps/dental-api/src/comms.ts:69)",
+      "receiveCommsStatus (apps/dental-api/src/comms.ts:67)",
       "verifyCommsCallback"
      ],
      "status": "VERIFIED"

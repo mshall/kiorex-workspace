@@ -24,7 +24,7 @@
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "4570fcbf",
+    "sha": "ec65eb26",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,7 +64,7 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "c3e5e538",
+    "sha": "b79cc358",
     "ref": "origin/main",
     "localHead": "c3e5e538"
    }
@@ -840,7 +840,7 @@
    "productName": "Kiorly Radiology",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "56 source file(s) carry the engine's code identifiers (product-local by design)",
+   "adoptionBasis": "58 source file(s) carry the engine's code identifiers (product-local by design)",
    "basis": "CONTENT_SIGNATURE",
    "confidence": "NONE",
    "classification": null,
@@ -1961,7 +1961,7 @@
    "productName": "Kiorly Radiology",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "10 source file(s) carry the engine's code identifiers (product-local by design)",
+   "adoptionBasis": "11 source file(s) carry the engine's code identifiers (product-local by design)",
    "basis": "CONTENT_SIGNATURE",
    "confidence": "NONE",
    "classification": null,
@@ -4622,27 +4622,25 @@
    "productId": "R",
    "productName": "Kiorly Radiology",
    "required": true,
-   "adoptionStatus": "UNVERIFIED",
-   "adoptionBasis": "no shared-package import and no path-signature match",
-   "basis": "NONE",
-   "confidence": "NONE",
-   "classification": {
-    "class": "REAL_GAP",
-    "localCode": "kiorly-radiology packages/radiology-domain/src/modalities.ts and priors.ts (local modality and procedure codes)",
-    "adopt": "@kiorex/engines terminology (code lookup) fed by the Kiorex reference catalogue, as Pharmacy and Lab do through catalogue/reference/reference-sync.ts",
-    "size": "M",
-    "owner": "close-rad-dental"
-   },
-   "adapterPath": [],
-   "version": null,
+   "adoptionStatus": "BUILT",
+   "adoptionBasis": "imports @kiorex/engines:terminology in 1 file(s)",
+   "basis": "IMPORT_PROVEN",
+   "confidence": "IMPORT_PROVEN",
+   "classification": null,
+   "adapterPath": [
+    "apps/api/src/terminology.ts"
+   ],
+   "version": "@kiorex UNVERIFIED",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
    "proof": {
-    "sourceFiles": 0,
+    "sourceFiles": 1,
     "uiFiles": 0,
-    "testFiles": 0,
-    "testSample": [],
+    "testFiles": 1,
+    "testSample": [
+     "kiorly-radiology:apps/api/test/terminology.e2e.test.ts"
+    ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
   },
@@ -5300,7 +5298,7 @@
    "productName": "Kiorly Radiology",
    "required": true,
    "adoptionStatus": "BUILT",
-   "adoptionBasis": "9 source file(s) carry the engine's code identifiers (product-local by design)",
+   "adoptionBasis": "10 source file(s) carry the engine's code identifiers (product-local by design)",
    "basis": "CONTENT_SIGNATURE",
    "confidence": "NONE",
    "classification": null,
@@ -7309,27 +7307,25 @@
    "productId": "R",
    "productName": "Kiorly Radiology",
    "required": true,
-   "adoptionStatus": "UNVERIFIED",
-   "adoptionBasis": "no shared-package import and no path-signature match",
-   "basis": "NONE",
-   "confidence": "NONE",
-   "classification": {
-    "class": "REAL_GAP",
-    "localCode": "kiorly-radiology apps/api/src/online-payments.ts (Kiorly Pay intents and receipts; payouts never matched to invoices)",
-    "adopt": "@kiorex/engines reconcile over Kiorly Pay payout and bank lines",
-    "size": "M",
-    "owner": "close-rad-dental"
-   },
-   "adapterPath": [],
-   "version": null,
+   "adoptionStatus": "BUILT",
+   "adoptionBasis": "imports @kiorex/engines:reconcile in 1 file(s)",
+   "basis": "IMPORT_PROVEN",
+   "confidence": "IMPORT_PROVEN",
+   "classification": null,
+   "adapterPath": [
+    "apps/api/src/reconciliation.ts"
+   ],
+   "version": "@kiorex UNVERIFIED",
    "flag": null,
    "deployedSha": "UNVERIFIED",
    "deployment": "PLANNED",
    "proof": {
-    "sourceFiles": 0,
+    "sourceFiles": 1,
     "uiFiles": 0,
-    "testFiles": 0,
-    "testSample": [],
+    "testFiles": 1,
+    "testSample": [
+     "kiorly-radiology:apps/api/test/reconciliation.e2e.test.ts"
+    ],
     "testsRun": "NOT_RUN_BY_THIS_AUDIT"
    }
   },

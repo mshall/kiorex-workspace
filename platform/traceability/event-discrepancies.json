@@ -4,37 +4,37 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "a3c4a9de",
+    "sha": "4628c001",
     "ref": "origin/main",
-    "localHead": "2ae35430"
+    "localHead": "4628c001"
    },
    "kiorex-platform": {
-    "sha": "0c6fb45b",
+    "sha": "e99690ba",
     "ref": "origin/main",
     "localHead": "6ac88516"
    },
    "kiorly-pharmacy": {
-    "sha": "a15d6fef",
+    "sha": "f1568127",
     "ref": "origin/main",
-    "localHead": "5b5d8449"
+    "localHead": "f1568127"
    },
    "kiorly-lab": {
-    "sha": "6418f263",
+    "sha": "c565c90b",
     "ref": "origin/main",
-    "localHead": "8ccbffb3"
+    "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "666554c6",
+    "sha": "ec65eb26",
     "ref": "origin/main",
-    "localHead": "a10c6169"
+    "localHead": "4570fcbf"
    },
    "kiorly-dental": {
-    "sha": "f9039a09",
+    "sha": "1b2a6061",
     "ref": "origin/main",
-    "localHead": "b8ecf2fc"
+    "localHead": "1b2a6061"
    },
    "kiorex-account": {
-    "sha": "c4235cd7",
+    "sha": "2b6231b4",
     "ref": "origin/main",
     "localHead": "529738fa"
    },
@@ -59,14 +59,14 @@
     "localHead": "a8e0b649"
    },
    "kiorex-contracts": {
-    "sha": "edb7e890",
+    "sha": "24166ac3",
     "ref": "origin/main",
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "363fa09d",
+    "sha": "b79cc358",
     "ref": "origin/main",
-    "localHead": "363fa09d"
+    "localHead": "c3e5e538"
    }
   },
   "labels": [
@@ -85,35 +85,63 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "contracts": {
-  "version": "1.63.0",
-  "count": 181,
+  "version": "1.69.0",
+  "count": 183,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 158
+   "v2-draft": 160
   },
   "byProducer": {
    "kiorly-clinic": 75,
-   "kiorex": 55,
+   "kiorex": 56,
    "kiorly-pharmacy": 5,
    "kiorly-lab": 9,
    "kiorex-account": 5,
    "kiorex-control-plane": 1,
    "kiorly-radiology": 15,
-   "kiorly-dental": 15,
+   "kiorly-dental": 16,
    "kiorly-products": 1
   }
  },
  "counts": {
-  "registered-without-emission-site": 5,
-  "registered-without-consumer": 97,
+  "event-without-owner-engine": 2,
+  "producer-metadata-incomplete": 6,
+  "registered-without-emission-site": 6,
+  "registered-without-consumer": 98,
   "case-insensitive-name-collision": 4,
   "alias-in-use": 1,
-  "emitted-but-unregistered": 28,
+  "emitted-but-unregistered": 119,
   "failure-run-unresolved": 4,
   "observed-edge-not-in-reference-design": 3
  },
  "discrepancies": [
+  {
+   "kind": "event-without-owner-engine",
+   "event": "VerticalVisitOutcome"
+  },
+  {
+   "kind": "event-without-owner-engine",
+   "event": "ProviderRatingUpdated"
+  },
+  {
+   "kind": "producer-metadata-incomplete",
+   "event": "LabResultReleased",
+   "registryProducer": "kiorly-lab",
+   "alsoEmittedBy": [
+    "kiorly-clinic"
+   ],
+   "note": "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)"
+  },
+  {
+   "kind": "producer-metadata-incomplete",
+   "event": "LabReportRevoked",
+   "registryProducer": "kiorly-lab",
+   "alsoEmittedBy": [
+    "kiorly-clinic"
+   ],
+   "note": "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)"
+  },
   {
    "kind": "registered-without-emission-site",
    "event": "LabStructuredResultsShared",
@@ -125,6 +153,15 @@
    "disposition": null
   },
   {
+   "kind": "producer-metadata-incomplete",
+   "event": "LabStructuredResultsShared",
+   "registryProducer": "kiorly-lab",
+   "alsoEmittedBy": [
+    "kiorly-clinic"
+   ],
+   "note": "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)"
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "LabOrderCreated",
    "registryStatus": "v2-draft",
@@ -134,6 +171,24 @@
    "disposition": null
   },
   {
+   "kind": "producer-metadata-incomplete",
+   "event": "LabOrderStatusChanged",
+   "registryProducer": "kiorly-lab",
+   "alsoEmittedBy": [
+    "kiorly-clinic"
+   ],
+   "note": "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)"
+  },
+  {
+   "kind": "producer-metadata-incomplete",
+   "event": "LabCriticalEscalated",
+   "registryProducer": "kiorly-lab",
+   "alsoEmittedBy": [
+    "kiorly-clinic"
+   ],
+   "note": "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)"
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "LabResultDeliveryResolved",
    "registryStatus": "v2-draft",
@@ -141,6 +196,15 @@
    "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
    "disposition": null
+  },
+  {
+   "kind": "producer-metadata-incomplete",
+   "event": "LabReportCorrected",
+   "registryProducer": "kiorly-lab",
+   "alsoEmittedBy": [
+    "kiorly-clinic"
+   ],
+   "note": "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)"
   },
   {
    "kind": "registered-without-consumer",
@@ -1078,6 +1142,23 @@
    "disposition": null
   },
   {
+   "kind": "registered-without-emission-site",
+   "event": "VerticalVisitOutcome",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-dental",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "ProviderRatingUpdated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
    "kind": "case-insensitive-name-collision",
    "names": [
     "telehealth.session.created",
@@ -1118,6 +1199,846 @@
   },
   {
    "kind": "emitted-but-unregistered",
+   "event": "GRANT",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "CONSUME",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "SUBSCRIPTION",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "KIOREX_COMMISSION",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "TAX",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "http",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "object",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "string",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "ops_plan_set",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "open_patient",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "navigate",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "boolean",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "SAAS_INVOICE",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "none",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "cash_reference",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "redirect",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "text",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "TELEMEDICINE",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "spki",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "button",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "refund",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "number",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "collection",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "svg",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "png",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "DEPART",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "ARRIVE",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "FINISH",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "ABORT_UNSAFE",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "TEMPLATE_STATUS",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "TEMPLATE_QUALITY",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "PHONE_QUALITY",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "ACCOUNT",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "interactive",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "reply",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "template",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "body",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "header",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "document",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "payload",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "HOME_VISIT",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "PATIENT",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "LAB_ORDER",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "COLLECTED",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "VISIT",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "OPERATION",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "DOCUMENT",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "INVOICE",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "MESSAGE",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "price_migrated",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "RESERVE",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "RELEASE",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "DEBIT",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "REVERSE_DEBIT",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "function",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "rep.owner_welcome",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51",
+    "kiorly-clinic:apps/api/src/sales-reps/sales-reps.service.ts:303"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "created",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "lapse_notice_payment_failed",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "lapse_notice_downgrade_warning",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "downgraded_to_lite",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "reactivated",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "renewal_reminder_sent",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "trial_ending_notice",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "billing.trial_notification",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51",
+    "kiorly-clinic:apps/api/src/messaging/outbox-event.service.ts:70"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "staff.invitation",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_NOTIFICATION_TOPIC",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51",
+    "kiorly-clinic:apps/api/src/users/invitations/invitations.service.ts:147"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "date",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "time",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "file",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "checkbox",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "range",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "monotone",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "email",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "submit",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "month",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "radio",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "heading",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "paragraph",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "quote",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "ordered",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "unordered",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "metric",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "password",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "textarea",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "url",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "color",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "tel",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "category",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "gha",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "CONFIRM",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "CANCEL",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "MARK_NO_SHOW",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "PROMPT_CLINICIAN",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "ALERT_SAFETY_CONTACT",
+   "repo": "kiorly-clinic",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
    "event": "auth.password_reset",
    "repo": "kiorly-clinic",
    "classification": "INTERNAL_NOTIFICATION_TOPIC",
@@ -1128,15 +2049,6 @@
   {
    "kind": "emitted-but-unregistered",
    "event": "auth.security_alert",
-   "repo": "kiorly-clinic",
-   "classification": "INTERNAL_NOTIFICATION_TOPIC",
-   "sites": [
-    "kiorly-clinic:apps/api/src/messaging/outbox-event.service.ts:70"
-   ]
-  },
-  {
-   "kind": "emitted-but-unregistered",
-   "event": "billing.trial_notification",
    "repo": "kiorly-clinic",
    "classification": "INTERNAL_NOTIFICATION_TOPIC",
    "sites": [
@@ -1181,24 +2093,6 @@
   },
   {
    "kind": "emitted-but-unregistered",
-   "event": "rep.owner_welcome",
-   "repo": "kiorly-clinic",
-   "classification": "INTERNAL_NOTIFICATION_TOPIC",
-   "sites": [
-    "kiorly-clinic:apps/api/src/sales-reps/sales-reps.service.ts:303"
-   ]
-  },
-  {
-   "kind": "emitted-but-unregistered",
-   "event": "staff.invitation",
-   "repo": "kiorly-clinic",
-   "classification": "INTERNAL_NOTIFICATION_TOPIC",
-   "sites": [
-    "kiorly-clinic:apps/api/src/users/invitations/invitations.service.ts:147"
-   ]
-  },
-  {
-   "kind": "emitted-but-unregistered",
    "event": "kiorly.commission_collection",
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
@@ -1227,6 +2121,25 @@
     "kiorex-platform:apps/api/src/comms/comms.service.ts:249",
     "kiorex-platform:apps/api/src/comms/comms.service.ts:394",
     "kiorex-platform:apps/api/src/comms/comms.service.ts:416"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "kiorly.reviews_sync",
+   "repo": "kiorex-platform",
+   "classification": "OUTBOX_JOB_SIGNED_REST",
+   "sites": [
+    "kiorex-platform:apps/api/src/feedback/feedback.service.ts:291",
+    "kiorex-platform:apps/api/src/trust/trust.service.ts:75"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "feedback.rating_push",
+   "repo": "kiorex-platform",
+   "classification": "UNCLASSIFIED_NEEDS_REVIEW",
+   "sites": [
+    "kiorex-platform:apps/api/src/feedback/feedback.service.ts:309"
    ]
   },
   {
@@ -1362,15 +2275,6 @@
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
     "kiorex-platform:apps/api/src/records/records.service.ts:314"
-   ]
-  },
-  {
-   "kind": "emitted-but-unregistered",
-   "event": "kiorly.reviews_sync",
-   "repo": "kiorex-platform",
-   "classification": "OUTBOX_JOB_SIGNED_REST",
-   "sites": [
-    "kiorex-platform:apps/api/src/trust/trust.service.ts:73"
    ]
   },
   {

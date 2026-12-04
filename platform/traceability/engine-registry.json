@@ -24,7 +24,7 @@
     "localHead": "c565c90b"
    },
    "kiorly-radiology": {
-    "sha": "4570fcbf",
+    "sha": "ec65eb26",
     "ref": "origin/main",
     "localHead": "4570fcbf"
    },
@@ -64,7 +64,7 @@
     "localHead": "c90fa2c8"
    },
    "workspace-root": {
-    "sha": "c3e5e538",
+    "sha": "b79cc358",
     "ref": "origin/main",
     "localHead": "c3e5e538"
    }
@@ -2297,6 +2297,9 @@
     ],
     "L": [
      "kiorly-lab:apps/api/src/modules/reception (1)"
+    ],
+    "R": [
+     "kiorly-radiology:apps/api/src (1)"
     ]
    },
    "interfaces": [],
@@ -3499,6 +3502,9 @@
     ],
     "L": [
      "kiorly-lab:apps/api/src/modules/business (3)"
+    ],
+    "R": [
+     "kiorly-radiology:apps/api/src (1)"
     ]
    },
    "interfaces": [
