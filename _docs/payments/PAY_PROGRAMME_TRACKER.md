@@ -104,7 +104,11 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 - 4 Dec, kx-test load test prepared, not run (kiorex-platform main `fa20a972`, [skip ci]):
   - `apps/api/scripts/pay-load-http.mjs` is a separate HTTP load generator. It uses the synthetic provider only, is restricted to localhost or `*.test.kiorex.com`, and accepts only an org named `loadtest-*`. Ceilings: concurrency 10, 400 payments, 20 creates/s, 180 s. It aborts above 5 % errors, and its preflight is read-only and stops if a flag is off.
   - It is FIXTURE_TESTED over real HTTP against a local API (`test/pay-load-http.int.spec.ts`, 2/2): 26 payments, idempotency and webhook replays, no double charge, and the guards stop before any write.
-  - Run plan: `PAY_LOAD_KXTEST_RUN_PLAN.md`. It waits for kx-test to be reported healthy and for preconditions P2 to P5: orchestration flag, synthetic secret, a `loadtest-` merchant in the control plane, and a test product key.
+  - Run plan: `PAY_LOAD_KXTEST_RUN_PLAN.md`. **DEFERRED** on 4 Dec (founder: "yes skip it for now") until a provider sandbox exists. Nothing was changed on kx-test.
+  - Founder items P2 to P5: the orchestration flag on kx-test, the synthetic secret, a `loadtest-` merchant in the control plane (maker-checker), and a test product key.
+- 4 Dec, WS4 alarm feed (kiorex-platform main `6265ad6f`, [skip ci]): token-scoped `GET /api/v1/pay/metrics.prom` serves the same Prometheus text as the ops route. BUILT, FIXTURE_TESTED; not deployed.
+  - Bearer token checked in constant time against `env:PAY_METRICS_TOKEN`. Unset gives 404; a wrong token gives 401 with no detail and is never logged.
+  - Rate-limited: 60 requests per minute; 10 refusals per 10 minutes, then 429. The token opens nothing else.
 - 4 Dec, final-report gaps (kiorex-platform main `3cb53efe`, [skip ci]):
   - Threat 6 (T-I3) is BUILT and enforced in CI. Provider-bound port and wire allow-lists cover every adapter (`provider-bound.ts`). The CI test plants clinical text in every input, includes a control case that catches a leaky adapter, and checks that every adapter has a fixture.
   - Merchant choice replaces the bare 422 MERCHANT_AMBIGUOUS:

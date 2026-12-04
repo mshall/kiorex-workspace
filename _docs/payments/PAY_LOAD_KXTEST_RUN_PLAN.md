@@ -1,6 +1,12 @@
 # Kiorly Pay load test on kx-test: script and run plan (WS2, 4 December 2026)
 
-Status: **prepared, not run.** It runs only once the coordinator reports the kx-test release healthy. Never against production or the pilot.
+Status: **DEFERRED (4 December 2026, founder: "yes skip it for now").** It will run once a provider sandbox exists. Nothing was changed on kx-test and no request was sent to it. The script and its local proof stay in place (FIXTURE_TESTED). Never against production or the pilot.
+
+Founder items before the run (section 3):
+- **P2:** turn `KX_PAY_ORCHESTRATION=true` on for the kx-test platform API during the run.
+- **P3:** `KX_PAY_ENVIRONMENT=SIMULATED` and `SYNTHETIC_PSP_SECRET` in the platform secret bag.
+- **P4:** a maker-checker control-plane change adding a SIMULATED synthetic account and a `loadtest-` merchant.
+- **P5:** a kx-test test product key and the synthetic secret, handed to the operator's shell. The kiorex.api and kiorex.webhooks origins come from the registry.
 
 ## 1. The script
 
