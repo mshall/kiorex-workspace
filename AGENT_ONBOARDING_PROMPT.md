@@ -1,6 +1,6 @@
 # First-read prompt for any AI agent joining Kiorex and Kiorly
 
-Paste this as the first message, or attach this file. Updated 4 Dec 2026 (late afternoon — provider onboarding engines 0.13.4). Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
+Paste this as the first message, or attach this file. Updated 4 Dec 2026 (evening — provider onboarding synced to GitHub: engines 0.13.4, platform PR #2, all verticals Connect). Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
 
 ---
 
