@@ -430,7 +430,10 @@
       "clinicAffecting": false,
       "dependencies": "S14",
       "size": "L",
-      "todayEvidence": "Staff app modules: clinic, dental, lab, pay, pharmacy, radiology. No nurse or physio module. Nurse web is mobile-first PWA."
+      "todayEvidence": "Staff app modules: clinic, dental, lab, pay, pharmacy, radiology. No nurse or physio module. Nurse web is mobile-first PWA.",
+      "status": {
+        "wc-staff-app": "FIXTURE_TESTED (wc-staff-app, `kiorly` module `field`, route /clinic/field): today's route (open visits first, progress, sync waiting), visit steps travel/arrive/vitals/note/sign/finish on the Clinic home-visit and nurse APIs, vitals with plausibility checks (thresholds stay on the server), note and sign-off, visit photos (online only, never kept on the phone), family update to consented contacts, home exercise programme share, SOS press-and-hold (offline: emergency number), link to medicines, samples and unsafe abort. Shown for NURSE edition or pack_physio orgs next to clinic.homevisits, never for a general clinic. Remaining, asked of wc-clinic-nurse-physio through the coordinator 4 Dec: bootstrap module `clinic.field`, `org.packs` and the flags map (until then physio-pack orgs do not see the module), GET /clinical/physio/patients/:id/plans (HEP share hidden until then), POST/GET /nurse/visits/:appt/photos (photos hidden until then); a physio progress note card waits for the plans list. Evidence: kiorly main e04769f (src/__tests__/wc-staff-logic.test.ts 27, wc-staff-screens.test.tsx 12 rendered screens with the product API mocked, exact request bodies, EN and AR); full staff-app jest 76 suites, 665 pass, 2 skipped; typecheck clean. Not run against a live product server, no device screenshots yet."
+      }
     },
     {
       "id": "S14",
@@ -453,7 +456,10 @@
       "clinicAffecting": false,
       "dependencies": "S13; clinical review of what may be written offline",
       "size": "L",
-      "todayEvidence": "Staff app offline queue BUILT for non-clinical writes; Dental refuses clinical writes offline by design."
+      "todayEvidence": "Staff app offline queue BUILT for non-clinical writes; Dental refuses clinical writes offline by design.",
+      "status": {
+        "wc-staff-app": "FIXTURE_TESTED (wc-staff-app, `kiorly` src/offline extended): flag clinic.field_offline (missing = off); only vitals, visit note, sign-off, depart and finish queue, each with an Idempotency-Key and the time taken; the note carries a precondition on the record's updatedAt (conflict shown, never overwritten); a queued sign-off is chained after its note (QueuedOp.after) and never replays first; discarding a clinical write needs a second confirmation and drops its chained sign-off. Arrival, SOS, photos, family, HEP, doses and samples stay online only (Docs/FIELD_MODE.md). Remaining: Clinic API to honour Idempotency-Key, expectedRev (409 RECORD_CHANGED) and recordedAt on vitals, record PUT and sign (asked 4 Dec); the clinical review of what may be written offline is a human gate. Evidence: kiorly main e04769f (src/__tests__/wc-staff-logic.test.ts 27, wc-staff-screens.test.tsx 12 rendered screens with the product API mocked, exact request bodies, EN and AR); full staff-app jest 76 suites, 665 pass, 2 skipped; typecheck clean. Not run against a live product server, no device screenshots yet."
+      }
     },
     {
       "id": "S15",
@@ -917,7 +923,10 @@
       "clinicAffecting": false,
       "dependencies": "S22 for voice",
       "size": "M",
-      "todayEvidence": "Web six-site BUILT; phone is probing depth only; no comparison view."
+      "todayEvidence": "Web six-site BUILT; phone is probing depth only; no comparison view.",
+      "status": {
+        "wc-staff-app": "FIXTURE_TESTED (wc-staff-app, phone grid): full six-site perio grid on the staff app (depth and recession steppers, bleeding, plaque, mobility, furcation on molars and upper first premolars only, implant), save-and-next-tooth for a hygienist charting alone, sign (dental.sign, confirm), new exam after a signed one, change since the last signed exam from GET /perio/:id/compare/:other (worst sites first, bars with text). Remaining: GET /v1/patients/:ref/perio (asked of wc-dental 4 Dec; until then the comparison says it needs a newer server); voice entry waits for S22 (speech port is fixture only, flags OFF). Evidence: kiorly main e04769f (src/__tests__/wc-staff-logic.test.ts 27, wc-staff-screens.test.tsx 12 rendered screens with the product API mocked, exact request bodies, EN and AR); full staff-app jest 76 suites, 665 pass, 2 skipped; typecheck clean. Not run against a live product server, no device screenshots yet."
+      }
     },
     {
       "id": "D07",
@@ -937,7 +946,10 @@
       "clinicAffecting": false,
       "dependencies": "None",
       "size": "M",
-      "todayEvidence": "Not built (DENTAL_STATUS 'Not built')."
+      "todayEvidence": "Not built (DENTAL_STATUS 'Not built').",
+      "status": {
+        "wc-staff-app": "FIXTURE_TESTED (wc-staff-app): Dental front desk on the phone: register a patient (POST /v1/patients, medical alerts, Arabic or English, reminders opt-in), draft an invoice from unbilled plan items (POST /v1/invoices, prices from the fee schedule) and issue it (POST /v1/invoices/:id/issue with expectedRev, dental.billing.manage), consent-form approval with the legal review reference (dental.consent.manage; others read only); Home tiles derived from permissions next to dental.patients. Never queued offline. Remaining: Dental bootstrap module keys for these tiles (optional). Evidence: kiorly main e04769f (src/__tests__/wc-staff-logic.test.ts 27, wc-staff-screens.test.tsx 12 rendered screens with the product API mocked, exact request bodies, EN and AR); full staff-app jest 76 suites, 665 pass, 2 skipped; typecheck clean. Not run against a live product server, no device screenshots yet."
+      }
     },
     {
       "id": "D08",
@@ -1417,7 +1429,10 @@
       "clinicAffecting": false,
       "dependencies": "None",
       "size": "S",
-      "todayEvidence": "Patch in session notes, not applied (handoff 12)."
+      "todayEvidence": "Patch in session notes, not applied (handoff 12).",
+      "status": {
+        "wc-staff-app": "FIXTURE_TESTED (wc-staff-app): closure patch already on kiorly main 42f6d6b; finished with owner screens: stock levels for the branch (GET /inventory/stock, low-only filter, sellable vs blocked, next expiry) from Expiry, draft purchase orders with approval tiers (GET /purchasing/purchase-orders/:id/approvals) and Approve (POST .../approve; REQUESTER_CANNOT_APPROVE, ALREADY_APPROVED, PO_NOT_DRAFT worded) from Receiving. Never queued offline. Evidence: kiorly main e04769f (src/__tests__/wc-staff-logic.test.ts 27, wc-staff-screens.test.tsx 12 rendered screens with the product API mocked, exact request bodies, EN and AR); full staff-app jest 76 suites, 665 pass, 2 skipped; typecheck clean. Not run against a live product server, no device screenshots yet."
+      }
     },
     {
       "id": "N01",
