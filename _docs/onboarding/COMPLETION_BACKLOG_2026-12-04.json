@@ -1,0 +1,812 @@
+{
+  "generated": "2026-12-04",
+  "source": "_docs/onboarding/ONBOARDING_VERIFICATION_2026-12-04.md",
+  "owners": [
+    "close-platform",
+    "pay-sdk",
+    "close-clinic",
+    "close-pharmacy",
+    "close-lab",
+    "close-rad-dental",
+    "dental-prod",
+    "mobile-sync"
+  ],
+  "waves": {
+    "1": "Shared packages first. pay-sdk owns platform/engines/provider-onboarding.ts and new provider-ocr/provider-risk-signals files (OB-01, 03, 06, 07, 08, then the OB-02 loader). close-platform owns kiorex-contracts (OB-02 schema and EG pack, OB-04, OB-05). No file overlap.",
+    "2": "close-platform owns kiorex-platform (OB-09 to OB-16, OB-18 to OB-21, OB-40) and kiorex-account (OB-17). pay-sdk owns kiorly-commerce-kernel (the OB-16 readiness query). Engines 0.14.x and contracts are published and vendored first.",
+    "3": "Products in parallel, one owner per repo: close-clinic (OB-22 to OB-25; OB-22 can start now), close-pharmacy (OB-26), close-lab (OB-27, OB-28), close-rad-dental (OB-29, OB-32), dental-prod (OB-30), mobile-sync (OB-31).",
+    "4": "Cross-product proof and gated work: close-platform owns workspace e2e/ and platform/ops (OB-33, OB-34, OB-37) and the gated OB-35, OB-36, OB-38. OB-39 is a founder decision."
+  },
+  "rows": [
+    {
+      "id": "OB-01",
+      "section": "14, 6",
+      "capability": "Engine correctness: activation gates and lifecycle",
+      "gap": "activationGates() opens all five gates when tasks is empty (vacuous every()) and ignores status (a REJECTED application gets every gate). EXPIRED is in TERMINAL, so the defined EXPIRED→AWAITING_SUBMISSION renewal is unreachable and nothing enters EXPIRED. The SANCTIONS_HIT branch is dead code (it is pushed as HIGH_RISK).",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "providerOnboarding (E09)",
+      "repo": "kiorex-workspace",
+      "files": [
+        "platform/engines/provider-onboarding.ts",
+        "platform/test/provider-onboarding.test.ts"
+      ],
+      "size": "S",
+      "dependsOn": [],
+      "owner": "pay-sdk",
+      "wave": 1
+    },
+    {
+      "id": "OB-02",
+      "section": "11",
+      "capability": "Country policy packs as versioned data",
+      "gap": "EGYPT_POLICY_PACK_V1 is a TypeScript constant. No schema, no per-market lookup, and adapters ignore the market (always the EG pack). Unknown markets must fail closed. Pack edits need a release.",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "config-store / config-resolver, contracts schemas",
+      "repo": "kiorex-contracts + kiorex-workspace",
+      "files": [
+        "kiorex-contracts/policy-packs/provider-onboarding/EG.json (new)",
+        "kiorex-contracts/schemas/provider-policy-pack.schema.json (new)",
+        "platform/engines/provider-onboarding.ts (packFor)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-01"
+      ],
+      "owner": "close-platform (contracts) then pay-sdk (engine loader)",
+      "wave": 1
+    },
+    {
+      "id": "OB-03",
+      "section": "10, 11",
+      "capability": "Egypt regulator mapping (content)",
+      "gap": "NURSE, PHYSIO and DENTAL map to the EMS registry (defaultRegistriesForVertical), but Egypt has separate syndicates for dentists, pharmacists, nurses and physiotherapists. PHARMACY requires a syndicate card document with no matching credential. LAB has no professional (lab director) licence credential. An INDEPENDENT_PROFESSIONAL radiologist must hold an MOH facility credential. Mark the pack content UNVERIFIED until counsel and regulatory review.",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "providerOnboarding (E09)",
+      "repo": "kiorex-workspace",
+      "files": [
+        "platform/engines/provider-onboarding.ts"
+      ],
+      "size": "S",
+      "dependsOn": [
+        "OB-02"
+      ],
+      "owner": "pay-sdk (code); counsel (content sign-off)",
+      "wave": 1
+    },
+    {
+      "id": "OB-04",
+      "section": "6, 32",
+      "capability": "Canonical provider domain model",
+      "gap": "Only in-memory TS types exist. Each product stores onboarding differently: PartnerConnection.readiness JSON, Clinic ON-04 progress, Radiology/Dental config rows. No contract for ProviderApplication, LegalEntity, Facility, Practitioner, CredentialEvidence or ActivationGate.",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "contracts types/credential.schema.json (S12)",
+      "repo": "kiorex-contracts",
+      "files": [
+        "types/provider-application.schema.json (new)",
+        "types/legal-entity.schema.json (new)",
+        "types/facility.schema.json (new)",
+        "types/credential-evidence.schema.json (new)"
+      ],
+      "size": "M",
+      "dependsOn": [],
+      "owner": "close-platform",
+      "wave": 1
+    },
+    {
+      "id": "OB-05",
+      "section": "31",
+      "capability": "Onboarding lifecycle events",
+      "gap": "No events for the application lifecycle. Only ProviderVerificationDecided/UpdateRequested (Clinic clinician verification, pre-Cursor) and MarketOnboardingStateChanged (market launch) exist. Need ProviderApplicationStatusChanged, ProviderCredentialVerified, ProviderCredentialExpiring/Expired, ProviderActivated and ProviderRestricted, with no PHI.",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "contracts events + outbox-runner/event-inbox",
+      "repo": "kiorex-contracts",
+      "files": [
+        "events/ProviderApplicationStatusChanged.schema.json (new)",
+        "events/ProviderCredentialStatusChanged.schema.json (new)",
+        "events/ProviderActivationChanged.schema.json (new)"
+      ],
+      "size": "S",
+      "dependsOn": [
+        "OB-04"
+      ],
+      "owner": "close-platform",
+      "wave": 1
+    },
+    {
+      "id": "OB-06",
+      "section": "6 (redundant)",
+      "capability": "One advice helper instead of six adapter copies",
+      "gap": "Platform (178 lines), Clinic (93), Pharmacy (53), Lab (53), Radiology and Dental each re-implement the same vertical→pack→seed→risk→gates mapping. Add providerOnboarding.adviceFor() to the engine and delete the copies.",
+      "priority": "SHOULD",
+      "scope": "shared",
+      "reuse": "providerOnboarding (E09)",
+      "repo": "kiorex-workspace",
+      "files": [
+        "platform/engines/provider-onboarding.ts"
+      ],
+      "size": "S",
+      "dependsOn": [
+        "OB-01"
+      ],
+      "owner": "pay-sdk",
+      "wave": 1
+    },
+    {
+      "id": "OB-07",
+      "section": "8",
+      "capability": "Document intelligence: real port and fixture fencing",
+      "gap": "analyseDocumentFixture never reads the document. It pattern-matches the label and returns ACCEPT, confidence 0.93 and the fabricated fields FIXTURE NAME / EG-12345. It runs ungated in every environment (platform ops route and Clinic route). Add an OCR/classification provider family (MOCK default, vendor shell), call the malware scan and object store first, keep the fixture to non-production, and label every response with its source.",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "provider-family, provider-malware, object-store (S26)",
+      "repo": "kiorex-workspace",
+      "files": [
+        "platform/engines/provider-ocr.ts (new)",
+        "platform/engines/provider-onboarding.ts",
+        "platform/engines/providers.ts"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-01"
+      ],
+      "owner": "pay-sdk",
+      "wave": 1
+    },
+    {
+      "id": "OB-08",
+      "section": "13",
+      "capability": "Risk signal producers",
+      "gap": "assessRisk only reads signals passed in. Nothing produces duplicate scores, name matches or sanctions hits for providers. Reuse the patient-identity blind-index approach for national ID and licence-number duplicates, add a name-match between KYC and licence results, and add a sanctions-screening port (MOCK).",
+      "priority": "SHOULD",
+      "scope": "shared",
+      "reuse": "kiorex-patient-identity (E10) patterns, provider-kyc",
+      "repo": "kiorex-workspace",
+      "files": [
+        "platform/engines/provider-risk-signals.ts (new)",
+        "platform/engines/provider-sanctions.ts (new)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-01"
+      ],
+      "owner": "pay-sdk",
+      "wave": 1
+    },
+    {
+      "id": "OB-09",
+      "section": "14, 32",
+      "capability": "Durable provider application store and API",
+      "gap": "No product persists a provider application. transition() and straightThroughEligible() are called by no product. Add an additive ProviderApplication table to kiorex-platform, linked to PartnerConnection, driven by the engine's transition(). Include audit, idempotency, SLA timers on the outbox runner and a /v1/provider-applications API with documented 2xx bodies, behind a flag (default OFF).",
+      "priority": "MUST",
+      "scope": "shared (Kiorex hosts)",
+      "reuse": "providerOnboarding, outbox-runner, maker-checker, flag-gate",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/prisma/schema.prisma",
+        "apps/api/prisma/migrations/<new>_provider_applications",
+        "apps/api/src/provider-applications/** (new)"
+      ],
+      "size": "L",
+      "dependsOn": [
+        "OB-01",
+        "OB-04",
+        "OB-05"
+      ],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-10",
+      "section": "9",
+      "capability": "KYC and KYB",
+      "gap": "KYC port (kyc_identity) exists as a fixture but is never called in onboarding. KYB is missing: no beneficial-owner capture and no commercial-registry evidence step. The tax card may only be document evidence (ADR-011), never a tax-authority call.",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "provider-kyc (KycPort, LicencePort), provider-nid",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/src/provider-applications/kyb.ts (new)",
+        "apps/api/src/partner-onboarding/partner-onboarding.service.ts"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-09"
+      ],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-11",
+      "section": "23",
+      "capability": "Server-side activation gate at go-live",
+      "gap": "goLive() does not consult activationGates or providerPolicy. Advice is display-only. go-live must refuse unless the required tasks are VERIFIED by a person, two-person approval is recorded, payReady holds and verificationMode is PRODUCTION.",
+      "priority": "MUST",
+      "scope": "shared (Kiorex)",
+      "reuse": "providerOnboarding.activationGates, maker-checker",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/src/partner-onboarding/partner-onboarding.service.ts"
+      ],
+      "size": "S",
+      "dependsOn": [
+        "OB-01",
+        "OB-09"
+      ],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-12",
+      "section": "21",
+      "capability": "WhatsApp guided onboarding: consent and templates",
+      "gap": "notify() sends a WhatsApp message to any partner-supplied readiness.whatsapp number. It records no opt-in, has no flag, sends a free-text body under an internal template key that Meta never approved, and ignores the 24-hour window. Today the hub is MOCK; in real mode this would message unconsented numbers.",
+      "priority": "MUST",
+      "scope": "shared (Kiorex)",
+      "reuse": "MessagingHub (ADR-101), wa-templates, wa-window, consent engine",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/src/partner-onboarding/partner-onboarding.service.ts",
+        "apps/api/src/partner-onboarding/guided-onboarding.ts"
+      ],
+      "size": "S",
+      "dependsOn": [],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-13",
+      "section": "30, 8",
+      "capability": "Kiorex-only verification record",
+      "gap": "Document-intelligence advice is stored in the partner-writable readiness JSON. A partner can resubmit readiness.documentIntelligence and ops will see forged advice (the same class of defect as D-3). Move it into a Kiorex-held verification record, and feed adviceForConnection's `verification` from that record, which nothing feeds today.",
+      "priority": "MUST",
+      "scope": "shared (Kiorex)",
+      "reuse": "provider-policy-advice KiorexVerification",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/src/partner-onboarding/partner-onboarding.service.ts",
+        "apps/api/src/partner-onboarding/provider-policy-advice.ts"
+      ],
+      "size": "S",
+      "dependsOn": [
+        "OB-09"
+      ],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-14",
+      "section": "7, 38",
+      "capability": "Self-service applicant portal (AR/EN)",
+      "gap": "No applicant-facing portal exists. Today there is the kiorly-site join form (leads), product Connect wizards that send a readiness snapshot, and ops panels. Needed: document upload to the object store, a status and task list, a request-changes loop, RTL and accessibility checks.",
+      "priority": "MUST",
+      "scope": "shared (Kiorex)",
+      "reuse": "leads (site join), object-store, Passport sign-in",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/web/src/features/provider-application/** (new)"
+      ],
+      "size": "L",
+      "dependsOn": [
+        "OB-09",
+        "OB-07"
+      ],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-15",
+      "section": "26",
+      "capability": "Exception-driven ops centre",
+      "gap": "Queues are fragmented: partner connections, leads, verification update requests, the onboarding-import batches and the Clinic PA-03 review queue. There is no SLA ageing, no exception reasons and no single inbox.",
+      "priority": "SHOULD",
+      "scope": "shared (Kiorex)",
+      "reuse": "ops PartnerOnboardingPage, PartnerLeadsPage, OnboardingBatchPage",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/ops/src/pages/OnboardingExceptionsPage.tsx (new)",
+        "apps/api/src/provider-applications/exceptions.ts (new)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-09"
+      ],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-16",
+      "section": "22",
+      "capability": "Agreements, subscription and payment readiness",
+      "gap": "agreementsSigned, subscriptionReady and payReady are free booleans. Need a versioned terms-acceptance record (version, signer, time, document hash) through the provider-esign port (MOCK, legalValidity NOT_ASSESSED), subscription readiness read from the commerce-kernel lifecycle, and pay readiness from Kiorly Pay.",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "provider-esign, kiorly-commerce-kernel lifecycle/plans, Kiorly Pay",
+      "repo": "kiorex-platform + kiorex-workspace",
+      "files": [
+        "apps/api/src/provider-applications/agreements.ts (new)",
+        "kiorly-commerce-kernel/src/lifecycle.ts (readiness query)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-09"
+      ],
+      "owner": "close-platform (records) + pay-sdk (kernel readiness)",
+      "wave": 2
+    },
+    {
+      "id": "OB-17",
+      "section": "19, 20",
+      "capability": "Staff onboarding through Passport; Provider Passport design",
+      "gap": "Passport has orgs, workspaces, MFA policy and staff links (ka09) and products adopt staff_links. No common invite contract ties a Passport invite to a product staff link and a credential capture. Provider Passport credential reuse stays counsel-blocked. Credentials must never become token claims (ADR-029); reference-by-pointer with consent only.",
+      "priority": "SHOULD",
+      "scope": "shared",
+      "reuse": "kiorex-account orgs.ts, workspaces.ts; credentialExpiry",
+      "repo": "kiorex-account",
+      "files": [
+        "apps/dev-idp/src/orgs.ts",
+        "apps/dev-idp/src/invites.ts (new)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-04"
+      ],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-18",
+      "section": "27",
+      "capability": "Continuous credentialing reaches the marketplace",
+      "gap": "Products block expired credentials locally (credentialExpiry, Clinic PRVER reverification), but Kiorex never learns of it. A credential expiry or revocation must move the marketplace listing to RESTRICTED (never auto-reactivate).",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "credentialExpiry (S12), event-inbox",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/src/partner-onboarding/verification-update.consumer.ts",
+        "apps/api/src/provider-applications/credential-events.consumer.ts (new)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-05",
+        "OB-09"
+      ],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-19",
+      "section": "34",
+      "capability": "Onboarding funnel KPIs",
+      "gap": "Only Clinic clinician-verification review metrics exist. Missing: time to submit, verify and activate; drop-off by step; exception rate; and fixture-vs-production counts. Aggregate, no PHI.",
+      "priority": "SHOULD",
+      "scope": "shared (Kiorex)",
+      "reuse": "request-stats, slo",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/src/provider-applications/metrics.ts (new)",
+        "apps/ops/src/pages/OnboardingKpiPage.tsx (new)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-09"
+      ],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-20",
+      "section": "42",
+      "capability": "CI is a merge gate for onboarding repos",
+      "gap": "kiorex-platform CI has never been green; the 5 latest main runs failed, including tip 070e0a56. PR #1 and PR #2 were merged without checks. Branch protection must require checks, and Dental tips must not carry [skip ci].",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "-",
+      "repo": "kiorex-platform, kiorly-dental",
+      "files": [
+        ".github/workflows/ci.yml",
+        "repo branch protection (founder setting)"
+      ],
+      "size": "S",
+      "dependsOn": [],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-21",
+      "section": "15, 29",
+      "capability": "Provisioning orchestration and enterprise (Mode D)",
+      "gap": "Provisioning exists per product: Clinic onboarding-progress.provision, Lab seed onboard-org, Dental onboarding.ts, Radiology setup, Passport orgs and the super-admin SQL/file import. No approved application drives it. Mode D is advice only, with no parent/child (per-branch) applications.",
+      "priority": "SHOULD",
+      "scope": "shared",
+      "reuse": "onboarding-import (platform), product setup plans",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/src/provider-applications/provisioning.ts (new)",
+        "apps/api/src/onboarding-import/**"
+      ],
+      "size": "L",
+      "dependsOn": [
+        "OB-09",
+        "OB-17"
+      ],
+      "owner": "close-platform",
+      "wave": 2
+    },
+    {
+      "id": "OB-22",
+      "section": "44, 7, 8",
+      "capability": "Clinic: flag the ON-04 policy strip and document-intelligence route",
+      "gap": "caed2b6e added an always-on providerPolicy strip (fixture risk MEDIUM) and a sample document-intelligence action to the existing ON-04 checklist. It also added POST /onboarding/document-intelligence with no flag. Both ship to the live pilot on the next Clinic deploy, against rule 16 (existing Clinic features change only with founder approval) and 'neutral by default'. Put them behind a Clinic flag (default OFF) and add a clinic-modifications.json row.",
+      "priority": "MUST",
+      "scope": "product",
+      "reuse": "feature-flag-keys",
+      "repo": "clinics-management (main + kiorex)",
+      "files": [
+        "apps/api/src/onboarding/onboarding.controller.ts",
+        "apps/api/src/onboarding/onboarding.service.ts",
+        "apps/web/src/features/onboarding/onboarding-checklist.tsx",
+        "apps/api/src/feature-flags/feature-flag-keys.ts"
+      ],
+      "size": "S",
+      "dependsOn": [],
+      "owner": "close-clinic",
+      "wave": 3
+    },
+    {
+      "id": "OB-23",
+      "section": "3, 6",
+      "capability": "Clinic: adopt the engine helper; independent professional and Physio",
+      "gap": "The local adapter duplicates the engine. A solo doctor is classed SINGLE_BRANCH, so a commercial registration is demanded. The Physio pack never maps to vertical PHYSIO.",
+      "priority": "SHOULD",
+      "scope": "product",
+      "reuse": "providerOnboarding.adviceFor (OB-06)",
+      "repo": "clinics-management",
+      "files": [
+        "apps/api/src/onboarding/provider-policy.ts"
+      ],
+      "size": "S",
+      "dependsOn": [
+        "OB-06"
+      ],
+      "owner": "close-clinic",
+      "wave": 3
+    },
+    {
+      "id": "OB-24",
+      "section": "27, 31",
+      "capability": "Clinic: PRVER emits credential events",
+      "gap": "Clinician verification (ON-03, PA-03, profession reverification scheduler) is the strongest credentialing in the estate, but it emits nothing about provider credentials that Kiorex consumes.",
+      "priority": "SHOULD",
+      "scope": "product",
+      "reuse": "credentialExpiry, outbox",
+      "repo": "clinics-management",
+      "files": [
+        "apps/api/src/clinician-verification/profession-reverification.service.ts",
+        "apps/api/src/clinician-verification/clinician-verification.service.ts"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-05"
+      ],
+      "owner": "close-clinic",
+      "wave": 3
+    },
+    {
+      "id": "OB-25",
+      "section": "18",
+      "capability": "Clinic: receiver for platform org import",
+      "gap": "The org onboarding import hand-over (23 Nov) left the Clinic receiver unbuilt: HMAC endpoints, importBatchId tagging, MRN, and dedupe against existing records.",
+      "priority": "SHOULD",
+      "scope": "product",
+      "reuse": "onboarding-import contract (kiorex-contracts/docs/ORG_IMPORT.md)",
+      "repo": "clinics-management",
+      "files": [
+        "apps/api/src/onboarding/imports/**"
+      ],
+      "size": "M",
+      "dependsOn": [],
+      "owner": "close-clinic",
+      "wave": 3
+    },
+    {
+      "id": "OB-26",
+      "section": "27, 6",
+      "capability": "Pharmacy: helper adoption and credential events",
+      "gap": "Local advice adapter (53 lines). The wc credentials module does not emit events, and the setup plan is not driven by the policy pack.",
+      "priority": "SHOULD",
+      "scope": "product",
+      "reuse": "providerOnboarding.adviceFor, credentialExpiry",
+      "repo": "kiorly-pharmacy",
+      "files": [
+        "apps/api/src/modules/marketplace/provider-policy-advice.ts",
+        "apps/api/src/modules/credentials/credentials.service.ts"
+      ],
+      "size": "S",
+      "dependsOn": [
+        "OB-05",
+        "OB-06"
+      ],
+      "owner": "close-pharmacy",
+      "wave": 3
+    },
+    {
+      "id": "OB-27",
+      "section": "9, 27",
+      "capability": "Lab: staff credential register",
+      "gap": "Lab is the only vertical with no staff credential register: no lab director or signatory licence on credentialExpiry, and report release is not gated on a valid signatory credential.",
+      "priority": "MUST",
+      "scope": "product",
+      "reuse": "credentialExpiry (S12), the Radiology credentials.ts pattern",
+      "repo": "kiorly-lab",
+      "files": [
+        "apps/api/src/modules/credentials/** (new)",
+        "apps/api/src/modules/release/**"
+      ],
+      "size": "M",
+      "dependsOn": [],
+      "owner": "close-lab",
+      "wave": 3
+    },
+    {
+      "id": "OB-28",
+      "section": "6, 31",
+      "capability": "Lab: helper adoption and events",
+      "gap": "Local advice adapter (53 lines). No credential events.",
+      "priority": "SHOULD",
+      "scope": "product",
+      "reuse": "providerOnboarding.adviceFor",
+      "repo": "kiorly-lab",
+      "files": [
+        "apps/api/src/integration/provider-policy-advice.ts"
+      ],
+      "size": "S",
+      "dependsOn": [
+        "OB-06",
+        "OB-05",
+        "OB-27"
+      ],
+      "owner": "close-lab",
+      "wave": 3
+    },
+    {
+      "id": "OB-29",
+      "section": "7, 38",
+      "capability": "Radiology: Connect UI, helper and live handshake",
+      "gap": "The Mode B /v1/kiorex-connect API exists, but the web app has no Connect screen. The Passport handshake is simulated only (KX_RADIOLOGY_HANDSHAKE=simulated; G-XP-01 live is unverified).",
+      "priority": "SHOULD",
+      "scope": "product",
+      "reuse": "providerOnboarding.adviceFor, the Pharmacy/Lab Connect UI pattern",
+      "repo": "kiorly-radiology",
+      "files": [
+        "apps/api/src/kiorex-connect.ts",
+        "apps/web/** (connect screen)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-06"
+      ],
+      "owner": "close-rad-dental",
+      "wave": 3
+    },
+    {
+      "id": "OB-30",
+      "section": "7, 38, 42",
+      "capability": "Dental: Connect UI, helper, events and CI",
+      "gap": "No Connect screen in the web app. The local advice mapping is duplicated. wc-staff credentials emit no events. The Cursor tip 1b2a606 was pushed with [skip ci] (D-0 since fixed in 99d2bae and b213556).",
+      "priority": "SHOULD",
+      "scope": "product",
+      "reuse": "providerOnboarding.adviceFor, credentialExpiry",
+      "repo": "kiorly-dental",
+      "files": [
+        "apps/dental-api/src/kiorex-connect.ts",
+        "apps/dental-api/src/wc-staff.ts",
+        "apps/web/** (connect screen)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-05",
+        "OB-06"
+      ],
+      "owner": "dental-prod",
+      "wave": 3
+    },
+    {
+      "id": "OB-31",
+      "section": "7, 19",
+      "capability": "Staff app: onboarding tasks and document capture",
+      "gap": "The Kiorly staff app has no onboarding status, task list or camera document capture to the object store.",
+      "priority": "NICE",
+      "scope": "product",
+      "reuse": "object-store, the OB-09 API",
+      "repo": "kiorly (staff app)",
+      "files": [
+        "app/(tabs)/(more)/onboarding/** (new)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-09",
+        "OB-14"
+      ],
+      "owner": "mobile-sync",
+      "wave": 3
+    },
+    {
+      "id": "OB-32",
+      "section": "24",
+      "capability": "Training: in-product tours for every vertical",
+      "gap": "Only the Clinic has a first-run tour and help centre (gt03). Add a shared tour/help component to the staff UI kit, with AR/EN content per vertical.",
+      "priority": "NICE",
+      "scope": "shared",
+      "reuse": "Clinic first-run-tour pattern, shared staff UI kit (KVF)",
+      "repo": "kiorly-radiology (KVF/UI kit)",
+      "files": [
+        "shared staff UI kit tour component (new)"
+      ],
+      "size": "M",
+      "dependsOn": [],
+      "owner": "close-rad-dental",
+      "wave": 3
+    },
+    {
+      "id": "OB-33",
+      "section": "37",
+      "capability": "End-to-end proof across verticals and exceptions",
+      "gap": "Existing coverage: a unit 'composition smoke', the partner-intake integration test (RADIOLOGY/DENTAL), e2e 19-org-onboarding and kx-test 10/10b/10c. No Playwright run covers Modes A–D × six verticals × org structures, and no catalogue of about 30 exception scenarios exists (blur, tamper, mismatch, duplicate, expiry mid-review, rejected and resubmitted, two-person violation, flag OFF, and so on).",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "e2e harness (xp), kx-test suite",
+      "repo": "kiorex-workspace",
+      "files": [
+        "e2e/test/2x-provider-onboarding-*.e2e.ts (new)",
+        "_docs/onboarding/EXCEPTION_SCENARIOS.md (new)"
+      ],
+      "size": "L",
+      "dependsOn": [
+        "OB-09",
+        "OB-11",
+        "OB-22",
+        "OB-29",
+        "OB-30"
+      ],
+      "owner": "close-platform",
+      "wave": 4
+    },
+    {
+      "id": "OB-34",
+      "section": "33",
+      "capability": "Load scenarios for onboarding",
+      "gap": "platform/ops/api-load.k6.js is generic. Add k6 scenarios for intake bursts, document upload, ops queue reads and enterprise bulk import.",
+      "priority": "SHOULD",
+      "scope": "shared",
+      "reuse": "k6 harness",
+      "repo": "kiorex-workspace",
+      "files": [
+        "platform/ops/onboarding-load.k6.js (new)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-09"
+      ],
+      "owner": "close-platform",
+      "wave": 4
+    },
+    {
+      "id": "OB-35",
+      "section": "17, 25",
+      "capability": "AI implementation consultant (non-clinical)",
+      "gap": "Missing. Must sit on E42 ai-orchestration (approved models, PHI guard, injection screening) behind an AI-class flag, default OFF, giving recommendations only. Clinical AI stays OFF.",
+      "priority": "NICE",
+      "scope": "shared",
+      "reuse": "ai-orchestration (E42), rag",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/src/provider-applications/consultant.ts (new)"
+      ],
+      "size": "L",
+      "dependsOn": [
+        "OB-09"
+      ],
+      "owner": "close-platform",
+      "wave": 4
+    },
+    {
+      "id": "OB-36",
+      "section": "28",
+      "capability": "Provider success after activation",
+      "gap": "Missing: activation health score, first-30-days nudges through MessagingHub, and churn-risk signals.",
+      "priority": "NICE",
+      "scope": "shared",
+      "reuse": "engagement, followup-reminders, MessagingHub",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/src/provider-success/** (new)"
+      ],
+      "size": "M",
+      "dependsOn": [
+        "OB-19"
+      ],
+      "owner": "close-platform",
+      "wave": 4
+    },
+    {
+      "id": "OB-37",
+      "section": "35, 36, 43",
+      "capability": "Maturity score, cost model and final report",
+      "gap": "The mandate's target maturity scoring, cost model and final report format were not produced. This verification report supplies the first maturity matrix.",
+      "priority": "NICE",
+      "scope": "shared",
+      "reuse": "-",
+      "repo": "kiorex-workspace",
+      "files": [
+        "_docs/onboarding/COST_MODEL.md (new)",
+        "_docs/onboarding/FINAL_REPORT.md (new)"
+      ],
+      "size": "S",
+      "dependsOn": [
+        "OB-33"
+      ],
+      "owner": "close-platform",
+      "wave": 4
+    },
+    {
+      "id": "OB-38",
+      "section": "10",
+      "capability": "Live government registries (MoHP, syndicates, EDA, Commercial Registry)",
+      "gap": "BLOCKED externally: no confirmed API access or terms, and counsel is needed. The gate (governmentRegistryStatus, KX_GOV_REGISTRY_LIVE) is built. Human verify_licence stays mandatory even when live.",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "provider-kyc LicencePort, government-registry-gate",
+      "repo": "kiorex-workspace + kiorex-platform",
+      "files": [
+        "platform/engines/provider-kyc.ts (vendor adapters)"
+      ],
+      "size": "L",
+      "dependsOn": [
+        "external: regulator access, counsel"
+      ],
+      "owner": "close-platform (when unblocked)",
+      "wave": 4
+    },
+    {
+      "id": "OB-39",
+      "section": "8, 9, 22",
+      "capability": "Vendor selection: KYC, OCR, e-signature",
+      "gap": "BLOCKED externally: no KYC/liveness, OCR or e-signature vendor is contracted. The ports exist as MOCK or fixture only.",
+      "priority": "MUST",
+      "scope": "shared",
+      "reuse": "provider-kyc, provider-esign, OB-07 OCR port",
+      "repo": "-",
+      "files": [],
+      "size": "-",
+      "dependsOn": [
+        "external: founder vendor decision, counsel"
+      ],
+      "owner": "founder",
+      "wave": 4
+    },
+    {
+      "id": "OB-40",
+      "section": "hygiene",
+      "capability": "Committed build output in kiorex-platform",
+      "gap": "apps/api/dist-w9a3 holds 1,711 committed build files (since 25 Nov, before Cursor). Scan noise; .gitignore lists dist-w8a2 but not w9a3.",
+      "priority": "NICE",
+      "scope": "product",
+      "reuse": "-",
+      "repo": "kiorex-platform",
+      "files": [
+        "apps/api/dist-w9a3/**",
+        ".gitignore"
+      ],
+      "size": "S",
+      "dependsOn": [],
+      "owner": "close-platform",
+      "wave": 2
+    }
+  ]
+}
