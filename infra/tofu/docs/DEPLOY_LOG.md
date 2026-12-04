@@ -659,5 +659,6 @@ Release ids and image tags (lab-api `8ccbffb` from 3 Dec 22:40 on; passport `f18
 | `20261204T122657Z-4f321c7e` | 6265ad6 | f1803e08 | 0f110a8 | 8ccbffb | fda0d0d | 8bfdbfd |  |
 | `20261204T134136Z-59987d0b` | 6265ad6 | f1803e08 | 2952e48 | 8ccbffb | fda0d0d | 8bfdbfd | Pharmacy CI run 47344575181: report CSV on engines csvWriter, stray dist-reg removed; no migration |
 | `20261204T134415Z-803043ba` | 6265ad6 | f1803e08 | 2952e48 | 8ccbffb | fda0d0d | edce658 | Dental D-0 Connect deadlock fix 99d2bae (ci green; security-scan gitleaks 2 findings reported to owners); Connect routes answer 401 in ~0.05 s without session |
+| `20261204T135257Z-16d40d04` | 6265ad6 | f1803e08 | b59c49f | 8ccbffb | fda0d0d | edce658 | Pharmacy CI run 47346328889: audit CSV and admin export on engines csvWriter; no migration |
 
 Held, not shipped: platform after `6265ad6` (no green GitHub CI run on kiorex-platform yet; `6265ad6` itself also never had one, flagged by the 4 Dec verification); Dental `1b2a606`..`edce658` held until the D-0 fix (shipped as `edce658`). Passport web sign-in for Radiology and Dental on kx-test needs the `/kx/test/passport` client overrides (secret write, founder-gated). Live Clinic candidate `8e0454d6` prepared (snapshot `pre-deploy-20261204-8e0454d6-0755`), not dispatched.
