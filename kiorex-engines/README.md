@@ -48,6 +48,10 @@ Shared by two or more of Dental, Radiology, Pharmacy, Nurse and Physio (gap tabl
 
 `providerSigv4` gained `payloadHash` (binary bodies) and `presignV4` (query-string URLs), both checked against AWS's published S3 examples. `dayMath` holds the shared calendar-date helpers.
 
+### Feature flags (`flagGate`), 0.13.1 safety fix
+
+`flagGate.evaluate` honours the contracts 1.56.0 `orgScope`: a `FlagDefinition` may carry `orgScope {editions, packs}` and `FlagContext` carries `edition` and `packs`. An organisation outside the scope, or a call with no context, gets OFF with `scope: "org"` and `reason: "out_of_org_scope"`, whatever the snapshot says, so Nurse and Physiotherapy flags never reach general clinics. Unscoped flags evaluate exactly as before. Build definitions from the contracts catalogue **including `orgScope`**, and pass the organisation's edition and packs on every call. Parity with contracts `evaluateFlag` is tested over the whole 1.57.0 catalogue (`platform/test/e06-flag-gate-orgscope.test.ts`).
+
 ### Test kit: `import { tenantSweep, routePolicy, ledger, archFitness } from "@kiorex/engines/testkit"`
 
 - `tenantSweep` (E03): `routesFromOpenApi`, `buildInventory`, `makeLeakDetector`, `assertCoverage`, `detectorSeesOwnData`, `crossTenantSweep`, `lowPrivilegeSweep`, `wideningSweep`, `unauthenticatedSweep`, `assertUnchanged`. You supply two seeded tenants, the OpenAPI document and a bound `Caller` per actor.

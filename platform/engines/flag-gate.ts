@@ -4,10 +4,12 @@
 export type Switch = "ON" | "OFF";
 export interface SnapshotFlag { key: string; class?: string; scopes?: string[]; dependsOn?: string[]; launchLocked?: boolean; gateSatisfied?: boolean; values?: { global?: Switch; markets?: Record<string, Switch>; orgs?: Record<string, Switch> }; expiresAt?: string }
 export interface FlagSnapshot { product: string; version: number | string; generatedAt: string; flags: SnapshotFlag[]; signature?: string }
-export interface FlagDefinition { key: string; dependsOn: readonly string[]; launchLocked: boolean }
-export interface FlagContext { orgId?: string; market?: string }
+/** Contracts 1.56.0 orgScope: the flag is effective only for organisations of these Clinic editions (e.g. NURSE) or specialty packs (e.g. pack_physio). */
+export interface OrgScope { readonly editions?: readonly string[]; readonly packs?: readonly string[] }
+export interface FlagDefinition { key: string; dependsOn: readonly string[]; launchLocked: boolean; orgScope?: OrgScope }
+export interface FlagContext { orgId?: string; market?: string; /** The organisation's Clinic edition (CLINIC | NURSE); compared case-insensitively. */ edition?: string; /** Specialty packs the organisation has (exact ids). */ packs?: readonly string[] }
 export type FlagScope = "global" | "market" | "org" | "dependency" | "launch-locked";
-export interface FlagDecision { enabled: boolean; /** Which layer turned it OFF (for the 403 FEATURE_DISABLED body). */ scope?: FlagScope; key: string }
+export interface FlagDecision { enabled: boolean; /** Which layer turned it OFF (for the 403 FEATURE_DISABLED body). */ scope?: FlagScope; key: string; /** Set when an org-scoped flag is OFF because the organisation is outside its editions and packs (same reason as contracts evaluateFlag). */ reason?: "out_of_org_scope" }
 export interface GateOptions { /** Product safety-control ids (keys starting "safety." are always safety controls). */ safetyKeys?: readonly string[]; now?: () => number }
 
 export class SafetyControlNotAFlagError extends Error {
@@ -17,6 +19,18 @@ export class SafetyControlNotAFlagError extends Error {
 export const isSafetyControlKey = (key: string, safetyKeys: readonly string[] = []): boolean => key.startsWith("safety.") || safetyKeys.includes(key);
 
 // Market codes compare case-insensitively on both sides (the contract does; an exact compare would skip an OFF written as "EG" for a context "eg" and fail open).
+/**
+ * Contracts 1.56.0 rule: a flag with an orgScope is OFF for every organisation outside its editions and packs, whatever the snapshot says; no edition and no
+ * packs in the context (or no context at all) is outside the scope (fail closed). An empty orgScope restricts nothing. Same logic as contracts evaluateFlag.
+ */
+export function inOrgScope(scope: OrgScope | undefined, ctx: FlagContext): boolean {
+  if (!scope || !(scope.editions?.length || scope.packs?.length)) return true;
+  const edition = ctx.edition?.toUpperCase();
+  const inEdition = !!edition && (scope.editions ?? []).some((e) => e.toUpperCase() === edition);
+  const inPack = (scope.packs ?? []).some((p) => (ctx.packs ?? []).includes(p));
+  return inEdition || inPack;
+}
+
 const marketOff = (markets: Record<string, Switch> | undefined, market: string): boolean => Object.entries(markets ?? {}).some(([m, v]) => m.toUpperCase() === market.toUpperCase() && v === "OFF");
 function layers(key: string, v: SnapshotFlag["values"], ctx: FlagContext): FlagDecision {
   if (v?.global === "OFF") return { key, enabled: false, scope: "global" };
@@ -30,6 +44,7 @@ export function evaluate(snapshot: FlagSnapshot | null | undefined, definitions:
   if (path.includes(key)) return { key, enabled: false, scope: "dependency" }; // a dependency cycle fails closed
   const def = definitions.find((f) => f.key === key);
   if (!def) throw new Error(`Unknown flag key "${key}"`);
+  if (!inOrgScope(def.orgScope, ctx)) return { key, enabled: false, scope: "org", reason: "out_of_org_scope" }; // Nurse/Physio flags never reach general clinics
   for (const dep of def.dependsOn) if (!evaluate(snapshot, definitions, dep, ctx, opts, [...path, key]).enabled) return { key, enabled: false, scope: "dependency" };
   const row = snapshot?.flags.find((f) => f.key === key);
   const launchLocked = row?.launchLocked ?? def.launchLocked;
