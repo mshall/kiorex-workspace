@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import {
   addPeriod, applyBps, BillingDisabledError, checkLimit, classifyPayError, decideEntitlement, DEFAULT_SUBSCRIPTION_POLICY, invoiceLines, KernelEntitlements, KernelError,
   KiorlyPayBillingCharge, ledgerBalances, ledgerIsBalanced, MemoryCreditWallet, MemorySettlement, MemoryStore, MockBillingCharge, ModeSelectedBillingCharge, nextPrice, orderFee,
-  parseSubscriptionPolicy, PlanCatalog, planPriceFor, policyFromJson, resolvePrice, SubscriptionEngine, toDecimal, toMinor, type BillingChargePort, type PlanDefinition, type PriceEntry,
+  parseSubscriptionPolicy, PlanCatalog, planPriceFor, nextPlanPrice, PriceBookError, policyFromJson, resolvePrice, SubscriptionEngine, toDecimal, toMinor, type BillingChargePort, type PlanDefinition, type PriceEntry,
   type SubscriptionPolicy,
 } from "../src/index.ts";
 
@@ -74,6 +74,24 @@ test("price book: explicit list beats default, newest valid version wins, no pri
   assert.throws(() => nextPrice(rows, { orgId: "o1", priceListId: "def", itemRef: "CBC", amountMinor: 19000, currency: "USD", actorId: "u", at: D("2026-12-01") }), /EGP/);
   const pp = [{ edition: "PRO", marketCode: "EG", interval: "MONTHLY" as const, amountMinor: 99_900, currency: "EGP", validFrom: D("2026-01-01"), validTo: null }];
   assert.equal(planPriceFor(pp, "PRO", "EG", "MONTHLY", D("2026-12-01"))!.amountMinor, 99_900); assert.equal(planPriceFor(pp, "PRO", "SA", "MONTHLY", D("2026-12-01")), null);
+});
+
+test("price book writes are append-only: a new version starts strictly after the newest (no row ends before it starts); unchanged prices write nothing; plan prices follow the same rule (Pharmacy request, RED on 0.1.1)", () => {
+  const e = (o: Partial<PriceEntry>): PriceEntry => ({ orgId: "o1", priceListId: "def", itemRef: "PANADOL", amountMinor: 3500, currency: "EGP", version: 1, effectiveFrom: D("2026-06-01T00:00:00Z"), effectiveTo: null, createdBy: "u", ...o });
+  const rows = [e({ version: 1, effectiveFrom: D("2026-01-01T00:00:00Z"), effectiveTo: D("2026-06-01T00:00:00Z"), amountMinor: 3000 }), e({ version: 2 })];
+  const q = { orgId: "o1", priceListId: "def", itemRef: "PANADOL", amountMinor: 4000, currency: "EGP", actorId: "u" };
+  for (const at of [D("2026-05-01T00:00:00Z"), D("2026-06-01T00:00:00Z")]) assert.throws(() => nextPrice(rows, { ...q, at }), (err: unknown) => err instanceof PriceBookError && err.code === "PRICE_NOT_AFTER_LATEST" && err.details.newestVersion === 2 && err.details.newestEffectiveFrom === "2026-06-01T00:00:00.000Z");
+  const ok = nextPrice(rows, { ...q, at: D("2026-06-01T00:00:01Z") }); assert.ok(ok.close!.effectiveTo! > ok.close!.effectiveFrom, "closed row never ends before it starts"); assert.equal(ok.open.version, 3);
+  assert.deepEqual(nextPrice(rows, { ...q, amountMinor: 3500, at: D("2026-07-01T00:00:00Z") }, { skipUnchanged: true }), { close: null, open: null, unchanged: true });
+  assert.equal(nextPrice(rows, { ...q, amountMinor: 3500, at: D("2026-07-01T00:00:00Z") }).unchanged, false, "without the option a same-price version is still written");
+  assert.throws(() => nextPrice(rows, { ...q, currency: "USD", at: D("2026-07-01T00:00:00Z") }), (err: unknown) => err instanceof PriceBookError && err.code === "PRICE_CURRENCY_MISMATCH");
+  const pp = [{ edition: "PRO", marketCode: "EG", interval: "MONTHLY" as const, amountMinor: 99_900, currency: "EGP", validFrom: D("2026-01-01T00:00:00Z"), validTo: D("2026-09-01T00:00:00Z") }, { edition: "PRO", marketCode: "EG", interval: "MONTHLY" as const, amountMinor: 109_900, currency: "EGP", validFrom: D("2026-09-01T00:00:00Z"), validTo: null }];
+  const pq = { edition: "PRO", marketCode: "EG", interval: "MONTHLY" as const, amountMinor: 119_900, currency: "EGP" };
+  assert.throws(() => nextPlanPrice(pp, { ...pq, at: D("2026-08-01T00:00:00Z") }), (err: unknown) => err instanceof PriceBookError && err.code === "PRICE_NOT_AFTER_LATEST" && err.details.newestVersion === 2);
+  const np = nextPlanPrice(pp, { ...pq, at: D("2027-01-01T00:00:00Z") }); assert.deepEqual([np.close!.validTo, np.open!.validFrom, np.open!.validTo], [D("2027-01-01T00:00:00Z"), D("2027-01-01T00:00:00Z"), null]);
+  assert.equal(nextPlanPrice(pp, { ...pq, amountMinor: 109_900, at: D("2027-01-01T00:00:00Z") }, { skipUnchanged: true }).unchanged, true);
+  assert.equal(nextPlanPrice([], { ...pq, at: D("2027-01-01T00:00:00Z") }).open!.amountMinor, 119_900, "first plan price");
+  const after = [...pp.map((p, k) => (k === 1 ? np.close! : p)), np.open!]; assert.equal(planPriceFor(after, "PRO", "EG", "MONTHLY", D("2027-02-01T00:00:00Z"))!.amountMinor, 119_900);
 });
 
 // ───────────── policy ─────────────

@@ -15,7 +15,7 @@ It was extracted from the `local-kernel.ts`, `subscription-policy.ts`, `billing.
 |---|---|
 | `money` | `toMinor`, `toDecimal`, `applyBps` (half up), `invoiceLines` (subtotal + tax = total, always) |
 | `plans` | `PlanCatalog` (validated edition matrix, Lite lowest), `decideEntitlement` (plan, bought add-on, SUSPENDED, read-only grace after a downgrade), `checkLimit`, `KernelEntitlements` / `EntitlementsPort` |
-| `price-book` | `resolvePrice` (explicit list, then default list, newest valid version; null when none, never zero), `nextPrice` (close the open row, open version + 1), `planPriceFor` |
+| `price-book` | `resolvePrice` (explicit list, then default list, newest valid version; null when none, never zero), `nextPrice` and `nextPlanPrice` (append-only: a new version starts strictly after the newest, otherwise `PriceBookError` `PRICE_NOT_AFTER_LATEST` { newestEffectiveFrom, newestVersion }, which is HTTP 409 in the product; close the open row and open the next version; `skipUnchanged` writes nothing for the same price), `planPriceFor` |
 | `policy` | SUB-01 rules under the same names as the products: `parseSubscriptionPolicy`, `policyFromJson`, `decidePeriodEnd`, `reminderOffsetsDue`, `nextOutsideQuietHours`, `computeDowngradeImpact`, `liteGraceActive`, `effectiveAutoRenew`, `addPeriod` |
 | `billing` | `BillingChargePort`, `MockBillingCharge`, `KiorlyPayBillingCharge`, `ModeSelectedBillingCharge`, `classifyPayError`, `KIORLY_PAY_REFUSED` |
 | `store` | `SubscriptionStore` / `StoreTx` port, `MemoryStore` reference implementation |

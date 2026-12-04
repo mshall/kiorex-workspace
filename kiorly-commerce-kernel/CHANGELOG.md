@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 (4 Dec 2026)
+
+Requested by close-pharmacy for its price books.
+
+- `nextPrice` is append-only. A new version must start strictly after the newest existing version of that item, otherwise it throws `PriceBookError` `PRICE_NOT_AFTER_LATEST` with { newestEffectiveFrom, newestVersion }. Before, it could close a row at a time before that row's own start.
+- `nextPrice(..., { skipUnchanged: true })` returns { unchanged: true } when the amount and currency equal the open row, so nothing is written. Without the option, the return shape is the same as before, plus `unchanged: false`.
+- New `nextPlanPrice`, which applies the same rules to plan prices.
+- Price errors are typed (`PriceBookError`: PRICE_NOT_AFTER_LATEST, PRICE_CURRENCY_MISMATCH, PRICE_NEGATIVE) instead of `RangeError`.
+
 ## 0.1.1 (4 Dec 2026)
 
 Additive, from close-lab's adoption of 0.1.0 (kiorly-lab b13d1f6).
