@@ -22,7 +22,7 @@
       "id": "OB-01",
       "section": "14, 6",
       "capability": "Engine correctness: activation gates and lifecycle",
-      "gap": "activationGates() opens all five gates when tasks is empty (vacuous every()) and ignores status (a REJECTED application gets every gate). EXPIRED is in TERMINAL, so the defined EXPIRED→AWAITING_SUBMISSION renewal is unreachable and nothing enters EXPIRED. The SANCTIONS_HIT branch is dead code (it is pushed as HIGH_RISK).",
+      "gap": "activationGates() opens all five gates when tasks is empty (vacuous every()) and ignores status (a REJECTED application gets every gate). EXPIRED is in TERMINAL, so the defined EXPIRED\u2192AWAITING_SUBMISSION renewal is unreachable and nothing enters EXPIRED. The SANCTIONS_HIT branch is dead code (it is pushed as HIGH_RISK).",
       "priority": "MUST",
       "scope": "shared",
       "reuse": "providerOnboarding (E09)",
@@ -137,7 +137,7 @@
       "id": "OB-06",
       "section": "6 (redundant)",
       "capability": "One advice helper instead of six adapter copies",
-      "gap": "Platform (178 lines), Clinic (93), Pharmacy (53), Lab (53), Radiology and Dental each re-implement the same vertical→pack→seed→risk→gates mapping. Add providerOnboarding.adviceFor() to the engine and delete the copies.",
+      "gap": "Platform (178 lines), Clinic (93), Pharmacy (53), Lab (53), Radiology and Dental each re-implement the same vertical\u2192pack\u2192seed\u2192risk\u2192gates mapping. Add providerOnboarding.adviceFor() to the engine and delete the copies.",
       "priority": "SHOULD",
       "scope": "shared",
       "reuse": "providerOnboarding (E09)",
@@ -362,7 +362,7 @@
       "owner": "super-admin-org-onboarding",
       "wave": 2,
       "status": {
-        "close-platform": "BUILT, FIXTURE_TESTED (close-platform, kiorex-platform 38324ec7): Provider Operations Center — exception inbox, skill routing, SLA, maker-checker, MessagingHub templates; flag kiorex.provider_ops_center LAUNCH_LOCKED OFF. Additive migration with OB-21."
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform, kiorex-platform 38324ec7): Provider Operations Center \u2014 exception inbox, skill routing, SLA, maker-checker, MessagingHub templates; flag kiorex.provider_ops_center LAUNCH_LOCKED OFF. Additive migration with OB-21."
       }
     },
     {
@@ -473,7 +473,7 @@
       "owner": "close-platform",
       "wave": 2,
       "status": {
-        "close-platform": "DOCUMENTED (close-platform): kiorex-platform Docs/CI_MERGE_GATE.md (ba4cc8b2) with the seven required checks and the exact gh command; branch protection is a repository setting the founder applies (main is not protected today). CI fixes this session: 5d9c435d, 61abdd31, 70a4902f, 9e0b83e7, 498b3994, c550a6ca, 070e0a56, d23fb128, 4ecdf947."
+        "close-platform": "CLOSED 5 Dec 2026: gh branch protection applied on kiorex-platform main (7 required checks, enforce_admins). Docs PR #3 records CI_MERGE_GATE status."
       }
     },
     {
@@ -752,7 +752,7 @@
       "id": "OB-33",
       "section": "37",
       "capability": "End-to-end proof across verticals and exceptions",
-      "gap": "Existing coverage: a unit 'composition smoke', the partner-intake integration test (RADIOLOGY/DENTAL), e2e 19-org-onboarding and kx-test 10/10b/10c. No Playwright run covers Modes A–D × six verticals × org structures, and no catalogue of about 30 exception scenarios exists (blur, tamper, mismatch, duplicate, expiry mid-review, rejected and resubmitted, two-person violation, flag OFF, and so on).",
+      "gap": "Existing coverage: a unit 'composition smoke', the partner-intake integration test (RADIOLOGY/DENTAL), e2e 19-org-onboarding and kx-test 10/10b/10c. No Playwright run covers Modes A\u2013D \u00d7 six verticals \u00d7 org structures, and no catalogue of about 30 exception scenarios exists (blur, tamper, mismatch, duplicate, expiry mid-review, rejected and resubmitted, two-person violation, flag OFF, and so on).",
       "priority": "MUST",
       "scope": "shared",
       "reuse": "e2e harness (xp), kx-test suite",
@@ -853,7 +853,8 @@
         "OB-33"
       ],
       "owner": "close-platform",
-      "wave": 4
+      "wave": 4,
+      "status": "PARTIAL: COST_MODEL + FINAL_REPORT drafted; OB-33/34 open"
     },
     {
       "id": "OB-38",

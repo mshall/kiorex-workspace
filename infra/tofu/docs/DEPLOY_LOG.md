@@ -5,6 +5,20 @@ Chronological record of the kx-test deployment, hardening, MFA, sweep, closing a
 > Consolidated 1 Dec 2026 from 6 documents (see `_docs/DOC_MAP.md`). Status labels in each part are unchanged; the earlier files stay in git history.
 
 
+
+## kx-test release: radiology GCM + dental csvWriter (5 Dec 2026)
+
+| Field | Value |
+|---|---|
+| Release | `20261205T125705Z-1701231a` |
+| radiology-api/web | `539f143` (AES-GCM authTagLength 16; CI green) |
+| dental-api/web | `6cc1695` (R12 csvWriter; CI green) |
+| platform / passport / pharmacy / lab | held at live `ba4cc8b` / `680a2c90` / `707d6aa` / `c9bbc85` (platform tip `0ca27311` CI in progress; pharmacy/lab security tips blocked until a11y CI green) |
+| Smoke | `kxtest-smoke.sh` SMOKE_FAILS=0; radiology/dental `/readyz` `/app` 200 |
+| Live Clinic | not dispatched |
+| Rollback | `deploy.sh test --rollback` → previous release |
+
+
 ## 2026-12-05 — Dark theme grey (not navy) across Kiorex & Kiorly (kx-test)
 
 | What | Artefact |

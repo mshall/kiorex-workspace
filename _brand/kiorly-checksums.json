@@ -7,7 +7,7 @@
  "components/shared/wordmarks.generated.ts": "0267d7206e6388137ccdd3719ce672f82cb8e1b6afbd23c4f9b53ff5f0312371",
  "components/web/KiorexLogo.tsx": "d92aedfa404b0eaa938679630fc6ba566d5789dd263e38f827f145905468fc25",
  "components/web/KxBrandBackdrop.tsx": "e67235879f749733b7bfe5b724c1865dd076ead6ce16a61aaabe691025dd70e3",
- "components/web/KxControls.tsx": "2acfff5725d62ab5fb8710b84d9ef24adf3889e1abb4e632c135d5d71a3ec00b",
+ "components/web/KxControls.tsx": "799b6a953f73258989ece5184b2ae42ba1d9156a0e562e59da63d88fdc707484",
  "dist/products/clinic/apple-touch-icon.png": "17077e4b6b18f8b059ca4e8c6c77fab9c825394f4fa79e82d9673c0882edf634",
  "dist/products/clinic/expo/adaptive-background-color.txt": "19790de6afc274f1c2ab9180d983f23055de78526167a80eeb7ae9e097af687e",
  "dist/products/clinic/expo/adaptive-foreground.png": "7cb1e699f29103124e81b283478bd1874db94d254c8f7cdecc5a9eba52e14e88",
