@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "source": "_docs/onboarding/ONBOARDING_VERIFICATION_2026-12-04.md",
   "owners": [
     "close-platform",
@@ -247,7 +247,10 @@
         "OB-09"
       ],
       "owner": "close-platform",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform, kiorex-platform 3b865775 wave2): KYC/KYB on provider ports with mock adapters only; KYB legal form + commercial registration + tax card evidence (document only, ADR-011) and beneficial owners as person refs (25%+ need KYC); KYC behind KX_WIRE_KYC_IDENTITY (403 WIRING_OFF while off); results are recommendations that can only add a risk signal, never verify a task; names never stored; additive migration. Live registry wiring stays OB-38 (NEEDS_HUMAN)."
+      }
     },
     {
       "id": "OB-11",
@@ -269,7 +272,7 @@
       "owner": "close-platform",
       "wave": 2,
       "status": {
-        "close-platform": "BUILT, FIXTURE_TESTED (close-platform): activation gates computed server side with the engine's reason codes (GET /provider-applications/:id/activation-gates); partner go-live refused (409 ACTIVATION_GATES_CLOSED) while a linked application's MARKETPLACE_PARTICIPATION gate is closed; FIXTURE never opens a gate. DECISION TAKEN: connections without an application keep the existing two-person go-live, so kx-test partners are not blocked; enforcing gates on every legacy connection needs a founder decision."
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform): activation gates computed server side with the engine's reason codes (GET /provider-applications/:id/activation-gates); partner go-live refused (409 ACTIVATION_GATES_CLOSED) while a linked application's MARKETPLACE_PARTICIPATION gate is closed; FIXTURE never opens a gate. DECISION TAKEN: connections without an application keep the existing two-person go-live, so kx-test partners are not blocked; enforcing gates on every legacy connection needs a founder decision. PLUS (3b865775): one-way attach-connection for an existing partner connection (same org, once, never detached; go-live follows gates); DEF-OB-01..04 closed (event version length, expiry-in-past, DENTAL handshake branch, org-scoped attach)."
       }
     },
     {
@@ -334,7 +337,10 @@
         "OB-07"
       ],
       "owner": "kiorex-reviews",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform, kiorex-platform 410e1799): AR/EN applicant portal (drafts, pack-driven questions, scanned uploads, submit/correction loop, assisted onboarding, withdraw); flag kiorex.provider_applicant_portal LAUNCH_LOCKED OFF until founder review (Arabic, a11y, malware scan). Tests/e2e open only with labelled fixture gates."
+      }
     },
     {
       "id": "OB-15",
@@ -354,7 +360,10 @@
         "OB-09"
       ],
       "owner": "super-admin-org-onboarding",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform, kiorex-platform 38324ec7): Provider Operations Center — exception inbox, skill routing, SLA, maker-checker, MessagingHub templates; flag kiorex.provider_ops_center LAUNCH_LOCKED OFF. Additive migration with OB-21."
+      }
     },
     {
       "id": "OB-16",
@@ -420,7 +429,7 @@
       "owner": "close-platform",
       "wave": 2,
       "status": {
-        "close-platform": "PLATFORM PART BUILT, FIXTURE_TESTED (close-platform): kiorex-platform 9b3e9a70: an expired (hourly sweep) or revoked (ops route) credential restricts only the capabilities it backs (an expired MOH facility licence restricts marketplace.listing, not clinical services), emits ProviderCredentialStatusChanged and ProviderActivationChanged RESTRICTED per service, never re-activates by itself. OPEN: catalog visibility does not yet read restrictedCapabilities (listing hide), and product credential events are not yet consumed into applications."
+        "close-platform": "PLATFORM BUILT, FIXTURE_TESTED (close-platform): capability restriction on expire/revoke (9b3e9a70) plus OB-18 listing hide (3b865775): restricted marketplace.listing marks that org catalogue listings RESTRICTED (MarketplaceRestriction, additive); Kiorly sync keeps them RESTRICTED until a person re-verifies the credential (engine lifts; ProviderActivationChanged ACTIVE). REMAINING: products must emit ProviderCredentialStatusChanged under their credential_events flags (Clinic/Lab/Pharmacy/Rad/Dental flags still OFF) and platform consumers of inbound product credential events need a joint e2e proof (OB-33)."
       }
     },
     {
@@ -441,7 +450,10 @@
         "OB-09"
       ],
       "owner": "kiorex-reliability",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform, kiorex-platform c648405d): onboarding funnel KPIs (aggregates only) behind kiorex.onboarding_kpis; ops dashboard + CloudWatch alarm JSON. Alarms/scrape wiring in prod is ops/founder follow-up."
+      }
     },
     {
       "id": "OB-20",
@@ -483,7 +495,10 @@
         "OB-17"
       ],
       "owner": "super-admin-org-onboarding",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform, kiorex-platform 38324ec7): versioned provisioning with compensate/resume, enterprise roster (Mode D) behind kiorex.provider_provisioning + kiorex.enterprise_onboarding (LAUNCH_LOCKED OFF). Mock product ports until products expose signed endpoints; evidence reuse marked NEEDS_COUNSEL_REVIEW."
+      }
     },
     {
       "id": "OB-22",
@@ -793,7 +808,10 @@
         "OB-09"
       ],
       "owner": "kiorex-reviews (after OB-14)",
-      "wave": 4
+      "wave": 4,
+      "status": {
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform, kiorex-platform 410e1799): deterministic checklist when kiorex.onboarding_ai_consultant OFF (default); AI tool loop behind LAUNCH_LOCKED AI flag (E42 authorisation, budgets, audit, confirm-to-apply). Counsel+founder gate before ON."
+      }
     },
     {
       "id": "OB-36",
@@ -812,7 +830,10 @@
         "OB-19"
       ],
       "owner": "kiorex-reliability",
-      "wave": 4
+      "wave": 4,
+      "status": {
+        "close-platform": "BUILT, FIXTURE_TESTED (close-platform, kiorex-platform c648405d): provider success signals + ops dashboard behind kiorex.provider_success; nudges LAUNCH_LOCKED (kiorex.provider_success_nudges, GPS1). Holdout, consent, caps enforced in code; reminder wording/templates need founder+hub approval before ON."
+      }
     },
     {
       "id": "OB-37",

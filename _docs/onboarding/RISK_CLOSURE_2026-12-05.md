@@ -47,7 +47,7 @@ None of the closed items was exploitable for an auto-approval (human + two-perso
 
 - Live EMS/EDA/MOH / Commercial Registry (OB-38)
 - OCR / KYC / e-sign vendors (OB-39)
-- Catalog hide + consume product credential events (OB-18 OPEN half)
+- Catalog listing hide **BUILT** (MarketplaceRestriction, `3b865775`); still open: products emit credential events under their OFF flags + joint consume proof (OB-18 remainder / OB-33)
 - Joint Playwright Modes A–D (OB-33)
 - G-XP-01 live Radiology Passport handshake
 - Provider Passport cross-org share (counsel)

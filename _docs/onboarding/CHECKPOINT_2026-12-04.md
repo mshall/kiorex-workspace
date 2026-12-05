@@ -14,6 +14,7 @@
 | `kiorly-lab` | `main` | `c9bbc85` | OB-27/28 DONE |
 | `kiorly-radiology` | `main` | `f40c98f` | OB-29 + OB-32 DONE |
 | `kiorly-dental` | `main` | `fd91897` | OB-30 DONE |
+| `kiorex-platform` | `main` | `38324ec7` | OB-10,14,15,18-hide,19,21,35,36 + wave2 DEFs on main; flags OFF |
 | `clinics-management` | `main` + `kiorex` | main `558357ea` / kiorex `ab9df504` | OB-22–25 DONE; engines 0.14.0; contracts 1.78.0; always `[skip ci]` on Clinic `main` |
 
 ## Wave 3 product status (evidence in `COMPLETION_BACKLOG_2026-12-04.json`)
