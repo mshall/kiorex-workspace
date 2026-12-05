@@ -618,6 +618,24 @@ Specs: `07-clinic-wiring.spec.ts` "throwaway organisation" (owner login on both 
 ### Verification of A (28 Nov 2026)
 Deploy to AWS run `46037079764` (main `80af55f0`) green: CI test, deploy, seed ("existing database content detected", dev client deactivated), smoke with `SMOKE_LOGIN_*` secrets (login, assistant, 12 organisation users). Sign-in with the NEW password returns 200 and the old one 401 on `https://clinics.test.kiorly.com` and `https://d92iz83i79c05.cloudfront.net` for `admin@drahmedshall.com` and `superadmin@kiorly.com`. The organisation still lists 12 users after the run (same as before). RDS snapshots `pre-password-rotation-20261127` and `pre-clinic-access-20261127` stay until the founder says otherwise.
 
+
+## kx-test release: onboarding vertical tips (5 Dec 2026)
+
+| Field | Value |
+|---|---|
+| Release | `20261205T020103Z-4e509b60` |
+| Pre-dumps | `/srv/kx/backups/*-pre-ob-land-20261205T020041Z.dump` (platform, passport, pharmacy, lab, radiology, dental) |
+| pharmacy-api | `707d6aa` (OB-26 pack-driven steps + type import fix; CI green) |
+| lab-api | `c9bbc85` (OB-27/28 tip) |
+| radiology-api/web | `f40c98f` (OB-29/32 tip) |
+| dental-api/web | `fd91897` (OB-30 tip) |
+| platform / passport | held at live `ba4cc8b` / `f1803e08` pending tip `38324ec` GitHub `api` integration job |
+| Smoke | `platform/ops/kxtest-smoke.sh` SMOKE_FAILS=0; radiology/dental `/app` `/readyz` `/healthz` 200 |
+| Static | Pharmacy + Lab web rebuilt and synced; CF invalidations `I5WFWXWTS5IP6P4HXROJ74JZD`, `I7GKCJOCSQFAD6X4VDSQZFDZ77` |
+| Flags | unchanged (catalog defaults / OFF) |
+| Live Clinic | not dispatched (App Runner pilot still requires founder gate for credit-repair candidate) |
+| Rollback | `deploy.sh test --rollback` → previous release |
+
 ## kx-test releases 3 to 4 Dec 2026 (deploy.sh, product units as they finished)
 
 All through `infra/tofu/deploy/scripts/deploy.sh test --tag ...` from fresh clones at the stated commits; no tofu apply, no new paid resources, no secret values written, live Clinic not touched. Before every release unit all kx-test databases were dumped (platform, passport, pharmacy, lab on 3 Dec; plus radiology and dental from 3 Dec 22:40) to `/srv/kx/backups/<db>-pre-deploy<label>-<HHMM>.dump` (checked with `pg_restore -l`). Smoke = `platform/ops/kxtest-smoke.sh` (19 checks) plus product checks, run after every release unit (c1f8bb07 and 3447ff42 share one run); every run ended `SMOKE_FAILS=0` (19/19), all containers healthy, 0 restarts, 0 OOM kills in December. Rollback for any row: `deploy.sh test --rollback` returns to the row above it (migrations are additive and stay). Flags: every flag at its catalogued default (platform `FlagValue` 0 rows, Dental `flag_state` 0 enabled); payments mock; Radiology, Dental and Pharmacy secrets (vertical, check-in, Kiorex connect and webhooks, PDF fonts) unset.
