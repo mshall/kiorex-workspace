@@ -25,7 +25,7 @@ Mandate section 42, items 1 (executive assessment) and 36 (final status report),
 
 | Measure | Result |
 |---|---|
-| Architecture maturity | **85.5 / 100** (81 when first written, 83.5 after section 2.1). The target of 95 is not met. Section 2 explains each deduction; section 2.3 lists what blocks 100 |
+| Architecture maturity | **86.0 / 100** (81 when first written, 83.5 after section 2.1). The target of 95 is not met. Section 2 explains each deduction; section 2.3 lists what blocks 100 |
 | Sandbox readiness | **Ready to start, not verified.** 0 of 3 Egypt providers SANDBOX_VERIFIED. Blocked only on provider accounts |
 | Production readiness | **Not ready.** 0 of 10 activation preconditions met. Activation fails closed, as designed |
 
@@ -86,6 +86,11 @@ Agent-fixable first-run findings from the weekly security scans (WS4 triage). No
 | `sslmode=no-verify` in production-class | Platform `0ca27311` (`client-factory.ts`, `docker-entrypoint.mjs`) | Refuse `no-verify` when `SECRET_ENVIRONMENT` is `pilot`/`prod` or unset with `NODE_ENV=production`; entrypoint builds `verify-full` + CA in production-class | `client-factory.unit.spec.ts` 11/11 |
 
 Still open (not agent-closed without an explicit baseline decision): commit a reviewed gitleaks `--baseline-path` for historical fixture hits (WS4 triage already classified them as non-production). Semgrep false positives (CORS allow-lists, dummy bcrypt, tofu placeholders) unchanged.
+
+
+### 2.5 Rescore: gitleaks baseline (5 Dec evening)
+
+Reviewed baselines committed across Pay scan repos (historical fixtures only; weekly job fails on new leaks). Security and compliance **+0.5**. Architecture maturity **86.0 / 100**. Remaining to 95: still external-dominated (sandboxes, Gate D, Gulf, SAQ, alert subscribers). Engineering left that is not sandbox-blocked: none of the prior 0.5 scan item; legacy retirement + sandbox CI + kx-test load still wait on a provider sandbox / founder deferral.
 
 ### 2.3 What blocks 100
 

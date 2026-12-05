@@ -12,7 +12,7 @@ Closes the agent-fixable items called out in [`PAY_FINAL_STATUS_REPORT.md`](PAY_
 
 ## Still open
 
-- Reviewed **gitleaks baseline** (historical fixtures already triaged; needs an explicit baseline commit + workflow `--baseline-path`).
+- ~~Reviewed **gitleaks baseline**~~ **CLOSED 5 Dec evening:** baselines committed (platform PR; Pharmacy/Lab/Radiology/Clinic/workspace) + workflow `--baseline-path`. Local verify: 0 new leaks.
 - Semgrep false positives (CORS allow-lists, Clinic dummy bcrypt, tofu placeholders) — no code change.
 - Wire scans into kiorex-account, kiorly, kiorex-contracts, kiorex-erx-core (follow-up).
 - Remaining npm moderate/low (`minimatch` via `@nestjs/cli`) below the workflow `--audit-level=high` gate.

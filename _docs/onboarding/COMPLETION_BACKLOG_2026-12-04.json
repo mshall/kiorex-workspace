@@ -226,7 +226,7 @@
       "owner": "close-platform",
       "wave": 2,
       "status": {
-        "close-platform": "BUILT, FIXTURE_TESTED (close-platform): kiorex-platform 9b3e9a70 + 1361a1a3: ProviderApplication table on the engine workflow (compare-and-set store, retries), idempotent create per Idempotency-Key (replay 200, other body 409), one open application per organisation/market/vertical set (partial unique index; 8 parallel creates leave one), unknown market 422, person-only task verification, audit, lifecycle events. Routes are operator-only until the applicant portal (OB-14). Evidence: apps/api/test/provider-applications.int.spec.ts. CI: pushed, run 47390518554."
+        "close-platform": "DONE / FIXTURE_TESTED (ProviderApplication store + API; flags OFF). Status was mis-bucketed OPEN while built."
       }
     },
     {
@@ -406,7 +406,10 @@
         "OB-04"
       ],
       "owner": "close-platform",
-      "wave": 2
+      "wave": 2,
+      "status": {
+        "close-platform": "AWAITING_GATE: Passport staff invite contract + Provider Passport reuse blocked on counsel (OB-17). Not started as productisation."
+      }
     },
     {
       "id": "OB-18",
@@ -770,7 +773,10 @@
         "OB-30"
       ],
       "owner": "close-e2e",
-      "wave": 4
+      "wave": 4,
+      "status": {
+        "close-e2e": "PARTIAL 5 Dec: EXCEPTION_SCENARIOS.md catalogued (32 exceptions). Joint Playwright Modes A\u2013D \u00d7 verticals still OPEN / not started."
+      }
     },
     {
       "id": "OB-34",
@@ -789,7 +795,10 @@
         "OB-09"
       ],
       "owner": "close-e2e",
-      "wave": 4
+      "wave": 4,
+      "status": {
+        "close-platform": "OPEN: onboarding-load.k6.js not started (generic catalogue k6 only)."
+      }
     },
     {
       "id": "OB-35",
@@ -854,7 +863,7 @@
       ],
       "owner": "close-platform",
       "wave": 4,
-      "status": "PARTIAL: COST_MODEL + FINAL_REPORT drafted; OB-33/34 open"
+      "status": "PARTIAL: COST_MODEL + FINAL_REPORT + EXCEPTION catalogue; full maturity after OB-33/34; programme NOT production-complete."
     },
     {
       "id": "OB-38",
@@ -873,7 +882,10 @@
         "external: regulator access, counsel"
       ],
       "owner": "close-platform (when unblocked)",
-      "wave": 4
+      "wave": 4,
+      "status": {
+        "founder": "AWAITING_GATE: live MoHP/syndicate/EDA/Commercial Registry APIs."
+      }
     },
     {
       "id": "OB-39",
@@ -890,7 +902,10 @@
         "external: founder vendor decision, counsel"
       ],
       "owner": "founder",
-      "wave": 4
+      "wave": 4,
+      "status": {
+        "founder": "AWAITING_GATE: KYC/OCR/e-sign vendor selection."
+      }
     },
     {
       "id": "OB-40",
