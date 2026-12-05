@@ -501,7 +501,6 @@
   "C:csv-writer:apps/api/src/growth/provider-marketing/statements.logic.ts",
   "C:csv-writer:apps/api/src/kiorex/commission-collections.service.ts",
   "C:csv-writer:apps/api/src/kiorex/commission-statement.ts",
-  "D:csv-writer:apps/dental-api/src/money.ts",
   "KX:csv-writer:apps/api/scripts/loinc-import-helper.mjs",
   "KX:csv-writer:apps/api/src/commissions/commission-collect.ts",
   "KX:csv-writer:apps/api/src/control-plane/flags.service.ts",
