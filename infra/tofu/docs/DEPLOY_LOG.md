@@ -4,6 +4,32 @@ Chronological record of the kx-test deployment, hardening, MFA, sweep, closing a
 
 > Consolidated 1 Dec 2026 from 6 documents (see `_docs/DOC_MAP.md`). Status labels in each part are unchanged; the earlier files stay in git history.
 
+
+## 2026-12-05 — Kiorly Home: Radiology + Dental tiles + Passport redirects (kx-test)
+
+No tofu. No product image rebuild.
+
+| What | Artefact |
+|---|---|
+| Cause | `build-for-env.sh` / `dev-tier.ts` never passed Radiology/Dental origins, so `AVAILABLE_CARDS` hid those tiles on `app.test.kiorly.com`. Passport `/kx/test/passport` overrides also lacked `kiorly-radiology-web` / `kiorly-dental-web` test redirect URIs (D15 residual). |
+| Home | `kiorex-account` tip after this change: rebuilt with `scripts/build-for-env.sh test`, synced to `kx-test-site-kiorly-app-990597228737`, CloudFront `E1OVD4ZLIWAK4P` invalidation `IBGDF1G8HB4C566QZ9DNV60CDA`. Bundle holds `radiology.test.kiorly.com` and `dental.test.kiorly.com`; no localhost. Unit tests 33 pass. |
+| Passport | Merged registry-emitted overrides into `/kx/test/passport` `KX_CLIENT_OVERRIDES_JSON` (clinic secret preserved; public rad/dental clients added). Redeployed same Passport tag `f1803e08` so host re-rendered env. Live authorize: rad/dental redirect URIs → 303; foreign URI → 400 `invalid_redirect_uri`. |
+| Live UI | `/signin` shows six tiles (Clinic, Nurse, Pharmacy, Lab, Radiology, Dental). Radiology/Dental are Passport-only (by design); selecting Radiology → Passport phone OTP page (`Signing in to Kiorly`). |
+| Not done | Full OTP→product shell signed-in proof for a real staff-linked phone (needs a test persona with radiology/dental staff link). Password email/password remains for Clinic (and Pharmacy/Lab when `AUTH_MODE` allows); Radiology/Dental stay Passport-only. |
+
+
+## 2026-12-05 — Kiorly Home: Radiology + Dental tiles + Passport redirects (kx-test)
+
+No tofu. No product image rebuild.
+
+| What | Artefact |
+|---|---|
+| Cause | `build-for-env.sh` / `dev-tier.ts` never passed Radiology/Dental origins, so `AVAILABLE_CARDS` hid those tiles on `app.test.kiorly.com`. Passport `/kx/test/passport` overrides also lacked `kiorly-radiology-web` / `kiorly-dental-web` test redirect URIs (D15 residual). |
+| Home | `kiorex-account` tip after this change: rebuilt with `scripts/build-for-env.sh test`, synced to `kx-test-site-kiorly-app-990597228737`, CloudFront `E1OVD4ZLIWAK4P` invalidation `IBGDF1G8HB4C566QZ9DNV60CDA`. Bundle holds `radiology.test.kiorly.com` and `dental.test.kiorly.com`; no localhost. Unit tests 33 pass. |
+| Passport | Merged registry-emitted overrides into `/kx/test/passport` `KX_CLIENT_OVERRIDES_JSON` (clinic secret preserved; public rad/dental clients added). Redeployed same Passport tag `f1803e08` so host re-rendered env. Live authorize: rad/dental redirect URIs → 303; foreign URI → 400 `invalid_redirect_uri`. |
+| Live UI | `/signin` shows six tiles (Clinic, Nurse, Pharmacy, Lab, Radiology, Dental). Radiology/Dental are Passport-only (by design); selecting Radiology → Passport phone OTP page (`Signing in to Kiorly`). |
+| Not done | Full OTP→product shell signed-in proof for a real staff-linked phone (needs a test persona with radiology/dental staff link). Password email/password remains for Clinic (and Pharmacy/Lab when `AUTH_MODE` allows); Radiology/Dental stay Passport-only. |
+
 ## Contents of this document
 
 1. kx-test deploy log (27 Nov 2026)
