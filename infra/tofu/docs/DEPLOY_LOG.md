@@ -6,6 +6,22 @@ Chronological record of the kx-test deployment, hardening, MFA, sweep, closing a
 
 
 
+
+## kx-test release: pharmacy + lab security tips (5 Dec 2026)
+
+| Field | Value |
+|---|---|
+| Release | `20261205T131506Z-8ad8e07d` |
+| pharmacy-api | `c5af84b` (cross-spawn override + a11y menu focus; CI green) |
+| lab-api | `32d680d` (cross-spawn override + a11y menu focus; CI green) |
+| radiology/dental | kept `539f143` / `6cc1695` |
+| platform / passport | held `ba4cc8b` / `680a2c90` — tip `0ca27311` CI flaky (SEO hash + growth parallel reserve); rerun in progress |
+| Static | Pharmacy + Lab webs rebuilt+synced; CF `I2V5V6GWEG90VFVQODVJUN2SJD`, `I3PZOP2SMEIOU1GSVGKMBOL8WB` |
+| Smoke | `kxtest-smoke.sh` SMOKE_FAILS=0 |
+| Live Clinic | not dispatched |
+| Rollback | `deploy.sh test --rollback` |
+
+
 ## kx-test release: radiology GCM + dental csvWriter (5 Dec 2026)
 
 | Field | Value |
