@@ -503,7 +503,10 @@
       "size": "S",
       "dependsOn": [],
       "owner": "close-clinic",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "close-clinic": "DONE (close-clinic), FIXTURE_TESTED. clinics-management main 96b3b39a / kiorex ee4c2f90: clinic.onboarding_provider_policy (contracts 1.73.0, launch-locked OFF) gates the ON-04 provider-policy strip and POST /onboarding/document-intelligence (403 FEATURE_DISABLED when OFF). clinic-modifications.json row covers OB-22/OB-23. Browser smoke ob22-provider-policy-off.spec.ts. Nothing new reaches the live pilot while OFF."
+      }
     },
     {
       "id": "OB-23",
@@ -522,7 +525,10 @@
         "OB-06"
       ],
       "owner": "close-clinic",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "close-clinic": "DONE (close-clinic), FIXTURE_TESTED. clinics-management main 35eeffd9 / kiorex 84e4750e: ON-04 advice through engines 0.14.0 providerOnboarding.adviceFor; local adapter deleted. Solo doctor maps to INDEPENDENT_PROFESSIONAL; Physio pack to vertical PHYSIO; unknown market returns null (fail closed)."
+      }
     },
     {
       "id": "OB-24",
@@ -542,7 +548,10 @@
         "OB-05"
       ],
       "owner": "close-clinic",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "close-clinic": "DONE (close-clinic), FIXTURE_TESTED. clinics-management main 3c9a79bb / kiorex 2c45e27c: PRVER emits ProviderCredentialStatusChanged (contracts 1.72.0) via CredentialLifecycleService through the outbox (VERIFIED, REJECTED, EXPIRED, REVOKED; opaque ids, kind, status, validUntil, HUMAN/SYSTEM source; no name or licence number), behind clinic.credential_events (contracts 1.74.0, launch-locked OFF). Contract-validated before enqueue; SUBMITTED is not an event; OFF queues nothing. Evidence: ob24-credential-events.integration.test.ts."
+      }
     },
     {
       "id": "OB-25",
@@ -559,7 +568,10 @@
       "size": "M",
       "dependsOn": [],
       "owner": "close-clinic",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "close-clinic": "DONE (close-clinic), FIXTURE_TESTED. clinics-management main 4cc5661e / kiorex 05e893c4: Existing HMAC org-import receiver (marketplace/kiorex-import.*, ONBOARDING_IMPORT, importBatchId tags, MRN, dedupe, chunk-atomic) is behind clinic.org_import_receiver (contracts 1.74.0, launch-locked OFF): OFF answers 403 FEATURE_DISABLED for records and rollback and provisions nothing. Evidence: ob25-import-receiver-flag.integration.test.ts; receiver suites run with the flag ON."
+      }
     },
     {
       "id": "OB-26",
@@ -582,7 +594,7 @@
       "owner": "close-pharmacy",
       "wave": 3,
       "status": {
-        "close-pharmacy": "PARTLY DONE (wc-pharmacy for close-pharmacy), FIXTURE_TESTED. kiorly-pharmacy, CI green: (1) helper adoption: dbc3b20/630688d, engines 0.14.0; Connect advice from providerOnboarding.adviceFor; local adapter deleted; parity with the removed adapter over 32 combinations (differences: policyVersion names the resolved layers, document order, an unknown market gives no advice instead of Egypt's). (2) credential events: 935fccc, contracts 1.76.0; ProviderCredentialStatusChanged through the outbox (VERIFIED, REVOKED; EXPIRING/EXPIRED from the expiry scan; ids and states only, no PHI, contract-validated, same transaction as the state change) behind launch-locked pharmacy.credential_events, OFF. SUSPENDED is not sent: the contract has no such state. (3) lapsed licence scope: c2e9f76; only that pharmacist's own clinical acts are refused under ENFORCE (sign-off, safety override, substitution, counselling). Evidence: ob26-credential-events.e2e, ob26-licence-scope.e2e (3 of 4 red before), provider-advice*.node; full e2e 563/563. OPEN: the Connect setup plan (computePharmacySteps) is not yet driven by the policy pack."
+        "close-pharmacy": "DONE (close-pharmacy), FIXTURE_TESTED. kiorly-pharmacy: (1) helper adoption dbc3b20/630688d, engines 0.14.0 adviceFor, local adapter deleted, parity over 32 combinations. (2) credential events 935fccc, contracts 1.76.0; ProviderCredentialStatusChanged through the outbox (VERIFIED, REVOKED; EXPIRING/EXPIRED from the expiry scan) behind pharmacy.credential_events OFF. (3) lapsed licence scope c2e9f76. (4) Connect setup plan driven by the policy pack: computePharmacySteps(facts, advice) maps product-held pack keys (pharmacy_licence, facility_licence, bank_proof) onto licence/payout steps and lists Kiorex registry credentials as optional policy_* steps that never block canRequest. Evidence: kiorex-connect.node.test.ts OB-26 case, provider-advice*.node, ob26-*.e2e."
       }
     },
     {
@@ -648,7 +660,10 @@
         "OB-06"
       ],
       "owner": "close-rad-dental",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "close-rad-dental": "DONE (close-rad-dental), FIXTURE_TESTED. kiorly-radiology 1108fb4 + 156c07d + 8377d01 (CI green at f40c98f): Kiorex Connect screen (Integrations, EN/AR), live Passport handshake GET /partner/v1/handshake, adviceFor (engines 0.14.0), ProviderCredentialStatusChanged behind radiology.credential_events OFF. Live against real Passport hostnames remains UNVERIFIED (G-XP-01)."
+      }
     },
     {
       "id": "OB-30",
@@ -713,7 +728,10 @@
       "size": "M",
       "dependsOn": [],
       "owner": "close-rad-dental",
-      "wave": 3
+      "wave": 3,
+      "status": {
+        "close-rad-dental": "DONE (close-rad-dental), FIXTURE_TESTED. kiorly-radiology 1108fb4 + 156c07d: shared Kiorly guided tour and checklist in KVF 1.13.0 with Radiology role paths (AR/EN). Clinic first-run tour remains; other verticals consume the shared KVF tour."
+      }
     },
     {
       "id": "OB-33",

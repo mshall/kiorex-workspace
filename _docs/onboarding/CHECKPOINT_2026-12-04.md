@@ -1,60 +1,40 @@
-# Provider onboarding checkpoint — 4 Dec 2026 (evening sync)
+# Provider onboarding checkpoint — refreshed 5 Dec 2026
 
 **Audience:** any AI agent continuing Kiorex/Kiorly work.  
 **Canonical handoff:** `_docs/LLM_HANDOFF.md` §2 / §11–12.  
 **Rule:** one E09 composition (`@kiorex/engines` `providerOnboarding`) — do **not** invent a second credentialing engine.
 
-## GitHub tips (pushed this session)
+## GitHub tips (5 Dec)
 
 | Repo | Branch | Tip | Notes |
 |---|---|---|---|
-| `kiorex-workspace` | `main` | `d93f5ad` | engines 0.13.4 (`d58ed31`) + handoff sync |
-| `kiorex-platform` | `main` | `e99690ba` | PR [#2](https://github.com/mshall/kiorex-platform/pull/2) merged — E09 adapters |
-| `kiorly-pharmacy` | `main` | `f156812` | Connect `providerPolicy` + engines 0.13.4 |
-| `kiorly-lab` | `main` | `c565c90` | Connect `providerPolicy` + engines 0.13.4 |
-| `kiorly-radiology` | `main` | `4570fcb` | Mode B `kiorex-connect` + E09 policy + engines 0.13.4 |
-| `kiorly-dental` | `main` | `1b2a606` | Mode B `kiorex-connect` + E09 policy + engines 0.13.4 |
-| `clinics-management` | `main` + `kiorex` | main `4628c001` / kiorex `3f139d2b` | ON-04 + document-intelligence + engines 0.13.4; always `[skip ci]` on Clinic `main` |
+| `kiorex-workspace` | `main` | tip after this docs push | backlog statuses + handoff |
+| `kiorex-platform` | `main` | `1361a1a3` | provider applications / gates (fetch — locals lag) |
+| `kiorly-pharmacy` | `main` | tip after OB-26 setup-plan push | engines 0.14.0; credential events OFF; Connect steps from pack |
+| `kiorly-lab` | `main` | `c9bbc85` | OB-27/28 DONE |
+| `kiorly-radiology` | `main` | `f40c98f` | OB-29 + OB-32 DONE |
+| `kiorly-dental` | `main` | `fd91897` | OB-30 DONE |
+| `clinics-management` | `main` + `kiorex` | main `558357ea` / kiorex `ab9df504` | OB-22–25 DONE; engines 0.14.0; contracts 1.78.0; always `[skip ci]` on Clinic `main` |
 
-## Where we are (evidence labels)
+## Wave 3 product status (evidence in `COMPLETION_BACKLOG_2026-12-04.json`)
 
-| Area | Status |
-|---|---|
-| Engines **0.13.4** `provider-onboarding` | BUILT + FIXTURE_TESTED (10 unit tests in `platform/test/provider-onboarding.test.ts`) |
-| ADR-109 + gap analysis / tracker / product map | BUILT (docs under `_docs/onboarding/`) |
-| Platform partner ConnKind CLINIC…DENTAL | BUILT + FIXTURE_TESTED |
-| Platform: policy advice, doc-intel, guided MessagingHub, Mode D, gov registry gate, rad simulated handshake | BUILT + FIXTURE_TESTED (partner-onboarding units 35; partner-intake int 9) — on `main` via PR #2 |
-| Ops UI: policy panel, doc-intel, licence-advice, Mode D panel, enrolment kinds | BUILT |
-| Clinic ON-04 `providerPolicy` + `POST /onboarding/document-intelligence` | BUILT + FIXTURE_TESTED (golden e2e 3 passed / 1 skipped locally) |
-| Pharmacy / Lab Connect `providerPolicy` (+ UI strip) | BUILT + FIXTURE_TESTED; **pushed** |
-| Radiology / Dental Mode B Connect + `providerPolicy` | BUILT + FIXTURE_TESTED; **pushed** |
-| Live EMS / EDA / MOH | BLOCKED — human gate (`KX_GOV_REGISTRY_LIVE` off; `governmentRegistryStatus` / licence-advice always need human `verify_licence`) |
-| Provider Passport cross-org credential share | BLOCKED — `providerPassportShareEligibility` → `AWAITING_COUNSEL` |
-| Live Radiology Passport client-credentials (G-XP-01) | UNVERIFIED — simulated path `KX_RADIOLOGY_HANDSHAKE=simulated` only |
-| Joint Playwright Mode A/B/C full stack | UNVERIFIED |
-| Live Meta WhatsApp template approval | UNVERIFIED (hub MOCK + internal template keys) |
+| Item | Owner | Status |
+|---|---|---|
+| OB-22 flag ON-04 strip + document-intelligence | close-clinic | DONE, FIXTURE_TESTED, flag OFF |
+| OB-23 adviceFor + solo/physio mapping | close-clinic | DONE, FIXTURE_TESTED |
+| OB-24 PRVER → ProviderCredentialStatusChanged | close-clinic | DONE, FIXTURE_TESTED, flag OFF |
+| OB-25 org-import receiver flag gate | close-clinic | DONE, FIXTURE_TESTED, flag OFF |
+| OB-26 Pharmacy helper + events + pack-driven steps | close-pharmacy | DONE, FIXTURE_TESTED, flag OFF |
+| OB-27/28 Lab credentials + events | close-lab | DONE |
+| OB-29 Radiology Connect + handshake + events | close-rad-dental | DONE, FIXTURE_TESTED; live Passport UNVERIFIED |
+| OB-30 Dental Connect + events | dental-prod | DONE, FIXTURE_TESTED |
+| OB-31 staff app onboarding | mobile-sync | DONE, FIXTURE_TESTED, flag off by default |
+| OB-32 shared tour (KVF) | close-rad-dental | DONE, FIXTURE_TESTED |
 
-## Engines 0.13.4 surface (pure, no I/O)
+## Still open (not closable by product-only work)
 
-- `EGYPT_POLICY_PACK_V1`, `requirementsFor`, `assessRisk`, `activationGates`, `transition`, `straightThroughEligible`, `seedRequiredTasks`
-- `analyseDocumentFixture` (always `decisionRequired: true`)
-- `governmentRegistryStatus` / `defaultRegistriesForVertical`
-- `enterpriseApplicationDraft` (Mode D, always FIXTURE)
-- `documentNextActions`
-- `providerPassportShareEligibility` (never `allowed: true`)
+- Platform: OB-10 KYC/KYB, OB-14 portal, OB-15 exception ops, OB-17 Passport invite contract, OB-18 consume product credential events + catalog hide, OB-19 KPIs, OB-21 provisioning from approved applications
+- E2E: OB-33/34 Modes A–D × verticals + exception catalogue
+- Human gates: live EMS/EDA/MOH, Meta WhatsApp templates, G-XP-01 live Radiology Passport, counsel on Provider Passport share
 
-Vendored tarball: `kiorex-engines/kiorex-engines-0.13.4.tgz` → product `vendor/` pins.
-
-## How to continue
-
-1. Fetch all remotes; do not invent live gov APIs without founder `KX_GOV_REGISTRY_LIVE` + legal.
-2. Platform tip is `origin/main` at `e99690ba` (PR #2). Local checkouts may lag — fetch before editing.
-3. Clinic: `Work/kiorly-clinics-management` on `main` — push with `[skip ci]` unless founder asks to deploy; mirror to `kiorex`.
-4. After shipping: refresh this checkpoint + `LLM_HANDOFF.md` §2/7/11/12.
-
-## Explicit non-goals this wave
-
-- Second onboarding engine
-- Production-approving credentials from fixtures
-- Enabling Cairo / residency override without the data-residency gate
-- Touching Dr Ahmed live PHI / wiping S3 uploads
+Fixtures never production-approve credentials.
