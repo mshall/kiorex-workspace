@@ -163,7 +163,7 @@ const bridge = (th, el) => {
   const m = { background: th.bg, foreground: th.text, card: th.surface, "card-foreground": th.text, popover: th["surface-raised"], "popover-foreground": th.text,
     primary: th.primary, "primary-foreground": th["on-primary"], secondary: th.secondary, "secondary-foreground": th["on-secondary"], ocean: th.secondary,
     muted: th["bg-subtle"], "muted-foreground": th["text-muted"], accent: th["primary-soft"], "accent-foreground": el === "dark" ? th["primary-hover"] : T.themes.light["primary-hover"],
-    pulse: th.accent, "pulse-foreground": el === "dark" ? "#0F1024" : "#1E1B4B", destructive: sem("danger", "base"), "destructive-foreground": el === "dark" ? "#0F1024" : "#FFFFFF",
+    pulse: th.accent, "pulse-foreground": el === "dark" ? th["text-inverse"] : "#1E1B4B", destructive: sem("danger", "base"), "destructive-foreground": el === "dark" ? th["text-inverse"] : "#FFFFFF",
     success: sem("success", "base"), "success-soft": sem("success", "soft"), warning: sem("warning", "base"), "warning-soft": sem("warning", "soft"), info: sem("info", "base"), "info-soft": sem("info", "soft"),
     border: th.border, input: th.input, ring: th.focus };
   return Object.entries(m).map(([k, v]) => `  --${k}: ${hsl(v)};`).join("\n");
