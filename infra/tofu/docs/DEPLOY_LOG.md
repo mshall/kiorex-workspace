@@ -7,6 +7,19 @@ Chronological record of the kx-test deployment, hardening, MFA, sweep, closing a
 
 
 
+
+## kx-test release: platform security + gitleaks baseline (6 Dec 2026)
+
+| Field | Value |
+|---|---|
+| Release |  |
+| platform | `dfdd09e` (merge of PR #4: sslmode refuse + cross-spawn + gitleaks baseline + CI flake harden + D-2 docs) |
+| passport / pharmacy / lab / radiology / dental | unchanged from `20261205T131506Z-8ad8e07d` |
+| Smoke |  SMOKE_FAILS=0 |
+| Live Clinic | not dispatched |
+| Rollback | `deploy.sh test --rollback` |
+
+
 ## kx-test release: pharmacy + lab security tips (5 Dec 2026)
 
 | Field | Value |
