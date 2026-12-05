@@ -81,9 +81,9 @@ Agent-fixable first-run findings from the weekly security scans (WS4 triage). No
 
 | Finding | Repos / files | Fix | Evidence |
 |---|---|---|---|
-| `cross-spawn` 7.0.6 (GHSA-ghv9-86vm-4v8m, critical) | kiorex-platform, Clinic (`kiorly-clinics-management`), kiorly-pharmacy, kiorly-lab | Root `overrides.cross-spawn: 7.1.2` + lockfile refresh | `npm audit --audit-level=high` exit 0 in each repo (critical cleared; remaining issues are low/moderate `minimatch` via `@nestjs/cli`, below the workflow threshold) |
-| AES-GCM decrypt without `authTagLength` | kiorly-radiology `packages/adapters/src/secrets.ts`, `packages/edge-gateway/src/queue.ts`, also `apps/api/src/kiorex-connect.ts` | `{ authTagLength: 16 }` + minimum-length / truncated-tag refusal | `node --test --test-name-pattern='secret store'` 1/1; edge-gateway 7/7; truncated queue record refused |
-| `sslmode=no-verify` in production-class | kiorex-platform `apps/api/src/prisma/client-factory.ts`, `docker-entrypoint.mjs` | Refuse `no-verify` when `SECRET_ENVIRONMENT` is `pilot`/`prod` or unset with `NODE_ENV=production`; entrypoint builds `verify-full` + CA in production-class | `client-factory.unit.spec.ts` 11/11 |
+| `cross-spawn` 7.0.6 (GHSA-ghv9-86vm-4v8m, critical) | kiorex-platform `0ca27311`, Clinic `70e436b0`, Pharmacy `50122ba`, Lab `bcaad63` | Root `overrides.cross-spawn: 7.1.2` + lockfile refresh | `npm audit --audit-level=high` exit 0 in each repo (critical cleared; remaining issues are low/moderate `minimatch` via `@nestjs/cli`, below the workflow threshold) |
+| AES-GCM decrypt without `authTagLength` | Radiology `539f143` (`secrets.ts`, `queue.ts`, `kiorex-connect.ts`) | `{ authTagLength: 16 }` + minimum-length / truncated-tag refusal | `node --test --test-name-pattern='secret store'` 1/1; edge-gateway 7/7; truncated queue record refused |
+| `sslmode=no-verify` in production-class | Platform `0ca27311` (`client-factory.ts`, `docker-entrypoint.mjs`) | Refuse `no-verify` when `SECRET_ENVIRONMENT` is `pilot`/`prod` or unset with `NODE_ENV=production`; entrypoint builds `verify-full` + CA in production-class | `client-factory.unit.spec.ts` 11/11 |
 
 Still open (not agent-closed without an explicit baseline decision): commit a reviewed gitleaks `--baseline-path` for historical fixture hits (WS4 triage already classified them as non-production). Semgrep false positives (CORS allow-lists, dummy bcrypt, tofu placeholders) unchanged.
 
