@@ -5,6 +5,21 @@ Chronological record of the kx-test deployment, hardening, MFA, sweep, closing a
 > Consolidated 1 Dec 2026 from 6 documents (see `_docs/DOC_MAP.md`). Status labels in each part are unchanged; the earlier files stay in git history.
 
 
+## 2026-12-05 — Dark theme grey (not navy) across Kiorex & Kiorly (kx-test)
+
+| What | Artefact |
+|---|---|
+| Brand kit | `_brand` dark surfaces `#111113` / `#18181B` (was navy `#0C0D1F` / `#161835`); workspace `3d57b27` |
+| Passport | image `kx-test/passport:680a2c90` (account `680a2c9`), release `20261205T114749Z-ebac4552`; live `/static/brand/tokens.css` has `--kx-bg: #111113` |
+| Home | rebuilt + synced `kx-test-site-kiorly-app-…`, CF `E1OVD4ZLIWAK4P` `I1BPJVAHIDLDOXBRFSSPAL0I70` |
+| Marketing site | synced `kx-test-site-kiorly-marketing-…`, CF `E15BCBE1TTZP1L` `I9CE8WL2R1DSBOHZY3NSR485LA` |
+| Patient web | platform `1ce6184` vite build → marketplace bucket, CF `E2LL663XIANQEF` `I25DMAMOFJQ1RE5ISULAK9BJTJ` |
+| Ops (both admins) | synced; CF `E3QZ8P1W9X4CC` `I32PTX5PJBDB19RIZKDN91SG3K`, `EQGFK1VR1MHT5` `I9NX5P3HDRZZVKZHYX922Q7BDJ` |
+| Pharmacy / Lab web | `60634d8` / `62ac348` → pharmacies/labs buckets; CF `E3G9V72X5CEJC2` `I3X2Z5HS2K0VNP2QAWT84UZ8SK`, `E2L76Q76R1IOYS` `I4BZKYQZ7PGWQ8R5XEAE49WI1P` |
+| Clinic | `main` `ae83985` + `kiorex` `648f3b1` (App Runner deploy from main push); Radiology/Dental already grey via KVF |
+
+No tofu. No secret changes. No data wipe. Dr Ahmed Shall seed path untouched.
+
 ## 2026-12-05 — Kiorly Home: Radiology + Dental tiles + Passport redirects (kx-test)
 
 No tofu. No product image rebuild.
