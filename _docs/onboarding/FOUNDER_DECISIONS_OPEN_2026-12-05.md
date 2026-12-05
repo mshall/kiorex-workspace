@@ -6,7 +6,7 @@ Code for Claude’s unfinished onboarding branches is on `kiorex-platform` `main
 
 | ID | Decision | Why it matters | Suggested action |
 |---|---|---|---|
-| **D-2 / OB-20** | Require GitHub branch protection on `kiorex-platform` `main` | CI exists and is documented (`Docs/CI_MERGE_GATE.md`); `main` is still unprotected so a bad push can skip checks | Run the `gh` command in that doc (seven required checks). Same pattern for other public product repos if not already protected |
+| ~~**D-2 / OB-20**~~ | ~~Require GitHub branch protection on `kiorex-platform` `main`~~ | **CLOSED 5 Dec 2026** — `gh` protection applied (7 required checks, enforce_admins, no force-push). See `Docs/CI_MERGE_GATE.md` | Done |
 | Clinic `[skip ci]` | Keep forever vs selective CI | A push to Clinic `main` deploys the live pilot | Leave `[skip ci]` unless you explicitly want CI before pilot deploys |
 
 ## B. Feature flags — turn ON only after review
