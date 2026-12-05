@@ -8,13 +8,12 @@
 
 | Repo | Branch | Tip | Notes |
 |---|---|---|---|
-| `kiorex-workspace` | `main` | tip after this docs push | backlog statuses + handoff |
-| `kiorex-platform` | `main` | `1361a1a3` | provider applications / gates (fetch — locals lag) |
+| `kiorex-workspace` | `main` | tip after this docs push | backlog + founder decision list |
+| `kiorex-platform` | `main` | `38324ec7` | OB-10,14,15,18-hide,19,21,35,36 + wave2 DEFs; flags OFF |
 | `kiorly-pharmacy` | `main` | tip after OB-26 setup-plan push | engines 0.14.0; credential events OFF; Connect steps from pack |
 | `kiorly-lab` | `main` | `c9bbc85` | OB-27/28 DONE |
 | `kiorly-radiology` | `main` | `f40c98f` | OB-29 + OB-32 DONE |
 | `kiorly-dental` | `main` | `fd91897` | OB-30 DONE |
-| `kiorex-platform` | `main` | `38324ec7` | OB-10,14,15,18-hide,19,21,35,36 + wave2 DEFs on main; flags OFF |
 | `clinics-management` | `main` + `kiorex` | main `558357ea` / kiorex `ab9df504` | OB-22–25 DONE; engines 0.14.0; contracts 1.78.0; always `[skip ci]` on Clinic `main` |
 
 ## Wave 3 product status (evidence in `COMPLETION_BACKLOG_2026-12-04.json`)
@@ -31,6 +30,14 @@
 | OB-30 Dental Connect + events | dental-prod | DONE, FIXTURE_TESTED |
 | OB-31 staff app onboarding | mobile-sync | DONE, FIXTURE_TESTED, flag off by default |
 | OB-32 shared tour (KVF) | close-rad-dental | DONE, FIXTURE_TESTED |
+| OB-10 KYC/KYB (mocks) | close-platform | DONE, FIXTURE_TESTED; live APIs = OB-38 |
+| OB-14 applicant portal | close-platform | DONE, FIXTURE_TESTED, flag OFF |
+| OB-15 ops center | close-platform | DONE, FIXTURE_TESTED, flag OFF |
+| OB-18 listing hide | close-platform | DONE, FIXTURE_TESTED; product emit/consume still open |
+| OB-19 funnel KPIs | close-platform | DONE, FIXTURE_TESTED |
+| OB-21 provisioning + Mode D | close-platform | DONE, FIXTURE_TESTED, flags OFF; mock ports |
+| OB-35 AI consultant | close-platform | DONE, FIXTURE_TESTED, flag OFF (checklist when OFF) |
+| OB-36 provider success | close-platform | DONE, FIXTURE_TESTED; nudges locked |
 
 ## Risk assessment closure (5 Dec)
 
