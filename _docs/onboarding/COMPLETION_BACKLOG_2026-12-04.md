@@ -56,6 +56,14 @@ Counts: 40 rows; MUST 20, SHOULD 14, NICE 6.
 | OB-39 | 4 | 8, 9, 22 | Vendor selection: KYC, OCR, e-signature | BLOCKED externally: no KYC/liveness, OCR or e-signature vendor is contracted. The ports exist as MOCK or fixture only. | MUST | shared | provider-kyc, provider-esign, OB-07 OCR port | -: - | - | external: founder vendor decision, counsel | founder |
 | OB-40 | 2 | hygiene | Committed build output in kiorex-platform | apps/api/dist-w9a3 holds 1,711 committed build files (since 25 Nov, before Cursor). Scan noise; .gitignore lists dist-w8a2 but not w9a3. | NICE | product | - | kiorex-platform: `apps/api/dist-w9a3/**`, `.gitignore` | S | - | close-platform |
 
+## Risk closure (5 Dec 2026)
+
+From `ONBOARDING_VERIFICATION_2026-12-04.md` §4 — full table in [`RISK_CLOSURE_2026-12-05.md`](./RISK_CLOSURE_2026-12-05.md):
+
+- **CLOSED:** N-1, N-2, N-3 (code), N-4, N-6, N-7, N-8, N-9; D-0, D-1, D-3 already FIXED.
+- **CODE CLOSED / residual:** N-5 (counsel pack content, OB-03).
+- **OPEN (founder):** D-2 / OB-20 branch protection on `kiorex-platform` `main`.
+
 ## Status: wave 1 engines (pay-sdk, 4 Dec 2026)
 
 Details are in the JSON (`status["pay-sdk"]` on each row). Everything below is FIXTURE_TESTED; nothing is verified against a real registry, OCR, KYC or sanctions provider.

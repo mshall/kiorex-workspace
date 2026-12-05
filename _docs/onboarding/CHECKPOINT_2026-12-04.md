@@ -31,10 +31,21 @@
 | OB-31 staff app onboarding | mobile-sync | DONE, FIXTURE_TESTED, flag off by default |
 | OB-32 shared tour (KVF) | close-rad-dental | DONE, FIXTURE_TESTED |
 
+## Risk assessment closure (5 Dec)
+
+See [`RISK_CLOSURE_2026-12-05.md`](./RISK_CLOSURE_2026-12-05.md) (from `ONBOARDING_VERIFICATION_2026-12-04.md` §4).
+
+| Defects | Status |
+|---|---|
+| N-1, N-2, N-3 (code), N-4, N-6, N-7, N-8, N-9 | **CLOSED** |
+| N-5 | **CODE CLOSED** — counsel content residual (OB-03) |
+| D-0, D-1, D-3 | FIXED |
+| D-2 | **OPEN** — founder branch protection (OB-20 docs only) |
+
 ## Still open (not closable by product-only work)
 
 - Platform: OB-10 KYC/KYB, OB-14 portal, OB-15 exception ops, OB-17 Passport invite contract, OB-18 consume product credential events + catalog hide, OB-19 KPIs, OB-21 provisioning from approved applications
 - E2E: OB-33/34 Modes A–D × verticals + exception catalogue
-- Human gates: live EMS/EDA/MOH, Meta WhatsApp templates, G-XP-01 live Radiology Passport, counsel on Provider Passport share
+- Human gates: live EMS/EDA/MOH, Meta WhatsApp templates, G-XP-01 live Radiology Passport, counsel on Provider Passport share + N-5 pack content, founder CI branch protection (D-2)
 
 Fixtures never production-approve credentials.

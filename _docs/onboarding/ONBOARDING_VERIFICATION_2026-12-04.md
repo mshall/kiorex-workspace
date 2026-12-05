@@ -1,5 +1,7 @@
 # Provider onboarding: independent verification of the Cursor mandate (4 Dec 2026)
 
+**Risk closure (5 Dec 2026):** N-1…N-4 and N-6…N-9 are **CLOSED**; N-5 is **CODE CLOSED** (counsel residual); D-2 remains **OPEN** (founder branch protection). Canonical table: [`RISK_CLOSURE_2026-12-05.md`](./RISK_CLOSURE_2026-12-05.md). The narrative below is the historical assessment; prefer the closure file for current defect status.
+
 **Scope.** The founder's 44-section mandate, "Healthcare Provider Onboarding, Credentialing & Activation Engine", which went to a Cursor agent. The question: what is really done, what is left, and what is wrong.
 
 **Method.**
@@ -218,39 +220,39 @@ Nurse runs inside the Clinic (edition NURSE).
 |---|---|---|---|
 | D-0 | Dental Kiorex-Connect write deadlock | **FIXED** | `99d2bae`, then `b213556` (fails closed without `INTEGRATION_KEK`, intake key encrypted); kx-test smoke 19/19 |
 | D-1 | licence-advice answered 200 with `KX_WIRE_KYC_LICENCE` OFF | **FIXED** | `c550a6ca`; `wire-kyc-licence.int` passes here; service line 336 throws 403 `WIRING_OFF` |
-| D-2 | kiorex-platform PR #2 merged without checks; platform CI never green | **OPEN** | `gh run list`: the 5 latest `main` runs failed, tip `070e0a56` included (OB-20) |
+| D-2 | kiorex-platform PR #2 merged without checks; platform CI never green | **OPEN** (founder) | OB-20 documented (`Docs/CI_MERGE_GATE.md`); branch protection is a repository setting the founder must apply — not code-closable |
 | D-3 | Partner-supplied `verificationMode` trusted by risk advice | **FIXED** | `provider-policy-advice.ts` takes a separate Kiorex `verification` input; `provider-policy-trust.unit.spec.ts` passes |
 
 **New in this pass.**
 
-| ID | Severity | Defect | Where | Proof | Backlog |
-|---|---|---|---|---|---|
-| N-1 | MEDIUM | Fixture document intelligence runs in every environment with no flag. It never reads the document and returns `ACCEPT`, confidence 0.93 and the fabricated fields `FIXTURE NAME` / `EG-12345` for any real upload. This simulates integration success (rule 3). | engine `analyseDocumentFixture`; platform `POST …/:id/document-intelligence`; Clinic `POST /onboarding/document-intelligence` | code read; `decisionRequired: true` stops an auto-approval, but ops see a fake "accept" | OB-07, OB-22 |
-| N-2 | MEDIUM | A partner can forge document-intelligence advice. Intake keeps the whole partner `readiness` object, so `readiness.documentIntelligence` from a resubmission is shown to ops as Kiorex analysis. Same class as D-3. | `partner-onboarding.service.ts` (intake spread at line 112; `analyseDocument` writes into `readiness`) | `intake-validation.ts:38` passes `readiness` through unchanged | OB-13 |
-| N-3 | MEDIUM | Guided WhatsApp goes to any partner-supplied `readiness.whatsapp`. No opt-in, no flag, a free-text body under an unapproved template key, no 24-hour window. MOCK today; it would message unconsented numbers in real mode. | `partner-onboarding.service.ts` `notify()` | code read | OB-12 |
-| N-4 | MEDIUM | Clinic ON-04 now always shows the E09 strip (fixture risk "MEDIUM", EG document list) and a sample document-intelligence action. There is no flag and no founder-approved modification row. It is not deployed yet and rides the next Clinic deploy. | Clinic `onboarding.service.ts:152-173`, `onboarding-checklist.tsx:278`, `caed2b6e` | not an ancestor of the deployed `ad3ee064` | OB-22 |
-| N-5 | MEDIUM | The regulator mapping is unverified and partly wrong. NURSE, PHYSIO and DENTAL map to the EMS registry, although Egypt has separate syndicates. Pharmacists need a syndicate card document with no matching credential. LAB has no professional licence. An independent-professional radiologist must hold an MOH facility credential. | `EGYPT_POLICY_PACK_V1`, `defaultRegistriesForVertical` | probe P5/P6 | OB-03 |
-| N-6 | MEDIUM (latent) | `activationGates()` opens all five gates for an application with no tasks (vacuous `every`) and ignores status (REJECTED → all open). Current callers seed tasks first, so they are not affected. Any future persisted use would be. | engine | probe P1/P4 | OB-01 |
-| N-7 | LOW | `EXPIRED` is terminal, so the declared `EXPIRED → AWAITING_SUBMISSION` renewal is unreachable, and nothing enters `EXPIRED`. `SANCTIONS_HIT` tiering is dead code. | engine | probe P3 | OB-01 |
-| N-8 | LOW | Adapters ignore the market: the EG pack is applied to every market. Harmless while launch is EG-only. | platform `adviceForConnection` | code read | OB-02 |
-| N-9 | LOW | 1,711 build files committed under `apps/api/dist-w9a3` (since 25 Nov, before Cursor). Scan noise. | kiorex-platform | `git ls-tree` | OB-40 |
+| ID | Severity | Defect (as found 4 Dec) | Status 5 Dec | Closure |
+|---|---|---|---|---|
+| N-1 | MEDIUM | Fixture document intelligence runs ungated; invented ACCEPT / fields | **CLOSED** | OB-07 fixture fence + OB-22 Clinic flag OFF — see `RISK_CLOSURE_2026-12-05.md` |
+| N-2 | MEDIUM | Partner can forge document-intelligence via readiness | **CLOSED** | OB-13 Kiorex-only verification record (`a9719ccf`) |
+| N-3 | MEDIUM | Guided WhatsApp to partner-supplied number, no opt-in | **CLOSED** (code); Meta live templates residual | OB-12 `kiorex.onboarding_whatsapp` + opt-in + APPROVED template |
+| N-4 | MEDIUM | Clinic ON-04 strip + document-intelligence unflagged | **CLOSED** | OB-22 `clinic.onboarding_provider_policy` launch-locked OFF |
+| N-5 | MEDIUM | Wrong / incomplete regulator mapping | **CODE CLOSED**; counsel residual | OB-03 engines 0.14.0 layers; every row `NEEDS_COUNSEL_REVIEW` |
+| N-6 | MEDIUM (latent) | Vacuous activation gates on empty tasks / wrong status | **CLOSED** | OB-01 `activationDecision` reason codes |
+| N-7 | LOW | EXPIRED unreachable; SANCTIONS_HIT dead | **CLOSED** | OB-01 |
+| N-8 | LOW | Adapters ignore market (always EG) | **CLOSED** | OB-02 pack loader + `adviceFor` market honour |
+| N-9 | LOW | Committed `dist-w9a3` build output | **CLOSED** | OB-40 `ba4cc8b2` |
 
 ## 5. Rule contradictions
 
-1. **Clinic rule 16 and "neutral by default"** (handoff sections 7 and 9). An existing Clinic feature (ON-04) changed without a flag or founder approval (N-4).
-2. **Rule 3, "never invent integration success, interfaces or legal wording".**
-   - The document fixture returns ACCEPT with invented fields in every environment (N-1).
-   - The policy pack encodes regulator requirements with no counsel or regulatory review (N-5).
-3. **Rule 2 / ADR-101, consent-aware messaging.** Guided WhatsApp has no opt-in (N-3). Products correctly use the hub only; no provider SDK was added.
-4. **ADR-023, flag-OFF returns 403.** Breached by `55914cc8`, fixed by `c550a6ca`. The new routes (document-intelligence, enterprise-policy) have no flag at all.
-5. **Git rule 9 and "Dental pushes without [skip ci]".** PR #2 was merged with no checks. Dental `1b2a606` went out with `[skip ci]`.
-6. **Rules respected (verified):**
+Disposition as of 5 Dec 2026 (detail in `RISK_CLOSURE_2026-12-05.md`):
+
+1. **Clinic rule 16 and "neutral by default"** (N-4). **Resolved** — `clinic.onboarding_provider_policy` launch-locked OFF (OB-22).
+2. **Rule 3, "never invent integration success".** Fixture ACCEPT path **fenced** (N-1 / OB-07). Pack content still awaits counsel (N-5 residual).
+3. **Rule 2 / ADR-101, consent-aware messaging** (N-3). **Resolved in code** — opt-in + flag + APPROVED template; Meta live templates still external.
+4. **ADR-023, flag-OFF returns 403.** Earlier breach fixed (`c550a6ca`). Clinic document-intelligence now flag-gated (OB-22).
+5. **Git rule 9 / CI as merge gate** (D-2). **Still OPEN** — founder must require checks on `kiorex-platform` `main` (OB-20 docs only).
+6. **Rules respected (verified and still true):**
    - **ADR-011:** no tax-authority client; tax and commercial registration are document evidence only.
    - **ADR-029:** no licence claim in Passport tokens; the share scaffold is counsel-blocked.
    - **Clinical AI:** stays OFF.
    - **Mock verification never activates:** `transition()` refuses ACTIVATED unless the mode is PRODUCTION; `straightThroughEligible` is false on fixtures; approval is human and two-person.
    - **No second engine:** E09 composes ADR-040.
-   - **Dr Ahmed's live data:** untouched; Cursor's Clinic commit carries `[skip ci]` and is not deployed.
+   - **Dr Ahmed's live data:** untouched; Clinic onboarding flags stay OFF on the live pilot.
 
 ## 6. External blockers
 

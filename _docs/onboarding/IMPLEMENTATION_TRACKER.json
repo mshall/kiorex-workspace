@@ -1,8 +1,9 @@
 {
   "initiative": "Provider Onboarding, Credentialing & Activation Engine",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "phase": "0",
-  "enginesVersion": "0.13.4",
+  "enginesVersion": "0.14.0",
+  "riskClosure": "RISK_CLOSURE_2026-12-05.md",
   "tasks": [
     {
       "task": "Discovery + gap analysis",
@@ -13,7 +14,7 @@
       "implementationStatus": "BUILT",
       "testStatus": "NOT_APPLICABLE",
       "remainingRisks": [],
-      "evidence": "Gap matrix reuses E09; no duplicate engine",
+      "evidence": "Gap matrix reuses E09; no duplicate engine; N-/D- closure in RISK_CLOSURE_2026-12-05.md",
       "blockers": []
     },
     {
@@ -24,8 +25,8 @@
       "dependencies": [],
       "implementationStatus": "BUILT",
       "testStatus": "FIXTURE_TESTED",
-      "remainingRisks": [],
-      "evidence": "platform/test/provider-onboarding.test.ts (10); vendored 0.13.4 across Clinic/platform/Pharmacy/Lab/Rad/Dental",
+      "remainingRisks": ["Counsel sign-off on Egypt pack content (N-5 residual / OB-03)"],
+      "evidence": "0.14.0 adviceFor, providerPolicyPacks, activationDecision (N-6/N-7), fixture fence (N-1); platform/test/provider-onboarding*.ts",
       "blockers": []
     },
     {
@@ -48,8 +49,8 @@
       "dependencies": ["engines pack"],
       "implementationStatus": "BUILT",
       "testStatus": "FIXTURE_TESTED",
-      "remainingRisks": ["Joint Playwright Mode A/B/C against full private stack still UNVERIFIED"],
-      "evidence": "Connect GET providerPolicy + Clinic ON-04; platform document-intelligence + Mode D; unit suites",
+      "remainingRisks": ["Joint Playwright Mode A/B/C against full private stack still UNVERIFIED (OB-33)"],
+      "evidence": "adviceFor adopted; Clinic OB-22–25; Pharmacy OB-26; Lab OB-27/28; Rad OB-29; Dental OB-30; flags OFF",
       "blockers": []
     },
     {
@@ -73,8 +74,8 @@
       "implementationStatus": "BUILT",
       "testStatus": "FIXTURE_TESTED",
       "remainingRisks": ["Live Meta-approved templates UNVERIFIED; hub MOCK by default"],
-      "evidence": "guided-onboarding.ts + partner notify EMAIL/WHATSAPP",
-      "blockers": []
+      "evidence": "N-3 CLOSED in code: kiorex.onboarding_whatsapp launch-locked, ops opt-in, APPROVED template, never partner number (a9719ccf, onboarding-safety.int)",
+      "blockers": ["META_TEMPLATE_APPROVAL"]
     },
     {
       "task": "Mode D enterprise / multi-vertical policy advice",
@@ -84,20 +85,20 @@
       "dependencies": ["engines pack"],
       "implementationStatus": "BUILT",
       "testStatus": "FIXTURE_TESTED",
-      "remainingRisks": ["Bulk enterprise provisioning APIs still product-specific"],
+      "remainingRisks": ["Bulk enterprise provisioning APIs still product-specific (OB-21)"],
       "evidence": "POST /admin/onboarding/partners/enterprise-policy; ops ModeDEnterprisePanel",
       "blockers": []
     },
     {
       "task": "Radiology Passport handshake (simulated path)",
-      "repository": "kiorex-platform",
-      "component": "radiology-handshake.ts",
+      "repository": "kiorex-platform + kiorly-radiology",
+      "component": "radiology-handshake + GET /partner/v1/handshake",
       "priority": "P1",
       "dependencies": ["G-XP-01 for live"],
       "implementationStatus": "BUILT",
       "testStatus": "FIXTURE_TESTED",
       "remainingRisks": ["Live client-credentials ping needs G-XP-01"],
-      "evidence": "KX_RADIOLOGY_HANDSHAKE=simulated → RADIOLOGY_PASSPORT_SIMULATED",
+      "evidence": "OB-29 live handshake endpoint FIXTURE_TESTED; platform simulated path until G-XP-01",
       "blockers": ["G_XP_01_LIVE"]
     },
     {
@@ -111,6 +112,18 @@
       "remainingRisks": ["Cross-org disclosure awaits counsel — allowed always false"],
       "evidence": "engines providerPassportShareEligibility returns AWAITING_COUNSEL; surfaced on Mode D advice",
       "blockers": ["COUNSEL"]
+    },
+    {
+      "task": "Close verification defects N-1…N-9 / D-* from ONBOARDING_VERIFICATION",
+      "repository": "multi",
+      "component": "RISK_CLOSURE_2026-12-05.md",
+      "priority": "P0",
+      "dependencies": ["OB-01", "OB-02", "OB-03", "OB-07", "OB-12", "OB-13", "OB-22", "OB-40"],
+      "implementationStatus": "BUILT",
+      "testStatus": "FIXTURE_TESTED",
+      "remainingRisks": ["D-2 founder branch protection", "N-5 counsel content sign-off"],
+      "evidence": "N-1…N-4, N-6…N-9 CLOSED; N-5 CODE CLOSED; D-0/D-1/D-3 FIXED; see RISK_CLOSURE_2026-12-05.md",
+      "blockers": ["FOUNDER_BRANCH_PROTECTION", "COUNSEL"]
     }
   ]
 }
