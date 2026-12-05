@@ -12,10 +12,10 @@ Chronological record of the kx-test deployment, hardening, MFA, sweep, closing a
 
 | Field | Value |
 |---|---|
-| Release |  |
+| Release | `20261205T233806Z-ca618d5b` |
 | platform | `dfdd09e` (merge of PR #4: sslmode refuse + cross-spawn + gitleaks baseline + CI flake harden + D-2 docs) |
 | passport / pharmacy / lab / radiology / dental | unchanged from `20261205T131506Z-8ad8e07d` |
-| Smoke |  SMOKE_FAILS=0 |
+| Smoke | `kxtest-smoke.sh` SMOKE_FAILS=0 |
 | Live Clinic | not dispatched |
 | Rollback | `deploy.sh test --rollback` |
 
