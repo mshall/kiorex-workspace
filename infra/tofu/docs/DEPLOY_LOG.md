@@ -8,6 +8,16 @@ Chronological record of the kx-test deployment, hardening, MFA, sweep, closing a
 
 
 
+## kx-test release: CDO UI/UX specialty chips + icons (6 Dec 2026)
+
+| What | Artefact |
+|---|---|
+| Scope | Patient web only (no tofu, no API image, no seed, no Dr Ahmed Shall impact) |
+| Platform | PR https://github.com/mshall/kiorex-platform/pull/5 tip `a4892277` (web CI green; full suite awaiting api integration) |
+| Build | `scripts/build-frontends.sh web` with registry `web.build.env`, `VITE_BUILD_ID=a4892277`, `build-id.json` emitted |
+| Sync | `scripts/sync-static-site.sh` → `kx-test-site-kiorex-marketplace-990597228737`, CloudFront `E2LL663XIANQEF` invalidation `I8Q3JK0J4A3PVCF22LQR7QLPE0` |
+| Fixes | SpecialtyChips flex-nowrap + +N more; SpecialtyIcon catalogue marks; landing not-live badge dedupe; empty-no-market copy; design SSOT grey docs (workspace `00c3563`) |
+
 ## kx-test release: platform security + gitleaks baseline (6 Dec 2026)
 
 | Field | Value |
