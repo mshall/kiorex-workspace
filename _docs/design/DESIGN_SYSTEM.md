@@ -9,7 +9,7 @@ Owner: Chief UI/UX Design Officer role. Source of truth for values: `_brand/toke
 | Primary | Indigo `#3730A3` (dark `#6366F1`) | Indigo `#3730A3`, Periwinkle `#818CF8` second chevron |
 | Secondary | Ocean `#0369A1` (dark `#38BDF8`) | Product accent used sparingly: Clinic teal, Lab violet, Pharmacy green, Nurse rose |
 | Graphic highlight | Coral `#E8735E` (graphic only, never small text; text uses `--kx-brand-coral-text` `#8F4944`) | same |
-| Ground | `#F4F6FC`, dark surface `#18181B` / bg `#111113` (neutral grey, not navy) | same |
+| Ground | `#F4F6FC`, dark surface `#404040` / bg `#2A2A2A` (medium grey, not navy / not near-black) | same |
 | Latin type | Plus Jakarta Sans 400/500/600/700 | Jost |
 | Arabic type | IBM Plex Sans Arabic | IBM Plex Sans Arabic |
 | Digits | Western 0-9 everywhere (Arabic UI too) | same (Clinic numerals toggle is a user choice) |
@@ -104,7 +104,7 @@ Only `transform` and `opacity`; `will-change` only during an active animation; n
 ## 5. RTL, dark mode, responsive, accessibility
 
 * RTL: logical properties only (`ms-*`, `ps-*`, `inset-inline-start`), icons that imply direction (arrows, chevrons) mirror, the logo and numbers/phones/codes do not; Arabic copy is written, not machine-mirrored.
-* Dark mode: `[data-theme=dark]` / `.dark` or system; surfaces `#111113` / `#18181B` family (neutral grey SSOT — never navy `#0F172A` for surfaces; ink `#0F172A` remains print/light text), accent lifts (`#6366F1`, `#38BDF8`, coral `#F08A75`), elevation by edge light not shadow, images and mock-ups checked, no pure black.
+* Dark mode: `[data-theme=dark]` / `.dark` or system; surfaces `#2A2A2A` / `#404040` / `#525252` family (medium grey SSOT — never navy `#0F172A` or near-black `#111113` for surfaces; ink `#0F172A` remains print/light text), accent lifts (`#6366F1`, `#38BDF8`, coral `#F08A75`), elevation by edge light not shadow, images and mock-ups checked, no pure black.
 * Breakpoints: 360 (floor, no horizontal scroll), 390, 768, 1024, 1440, 1920 (content capped at 1200 container, backgrounds full-bleed).
 * Accessibility: WCAG 2.2 AA: text contrast 4.5:1 (large 3:1, UI components 3:1), focus ring always, skip link first, landmarks (`header`, `nav`, `main`, `footer`), one `h1`, heading order, label-in-name, per-screen titles, `lang`/`dir`, live regions for toasts and async results, target size 44 (24 absolute floor), no content only on hover.
 * Copy: plain, specific, no invented numbers, prices, claims or legal wording; the legal and commission text only from the approved sources (counsel gate).

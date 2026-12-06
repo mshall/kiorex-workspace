@@ -31,32 +31,32 @@
   --radius: 14px;
 }
 :root[data-theme="dark"], .dark {
-  --background: 240 6% 7%;
+  --background: 0 0% 16%;
   --foreground: 240 5% 96%;
-  --card: 240 6% 10%;
+  --card: 0 0% 25%;
   --card-foreground: 240 5% 96%;
-  --popover: 240 6% 13%;
+  --popover: 0 0% 32%;
   --popover-foreground: 240 5% 96%;
   --primary: 243 78% 73%;
-  --primary-foreground: 240 6% 7%;
+  --primary-foreground: 0 0% 16%;
   --secondary: 198 93% 60%;
-  --secondary-foreground: 240 6% 7%;
+  --secondary-foreground: 0 0% 16%;
   --ocean: 198 93% 60%;
-  --muted: 240 4% 9%;
-  --muted-foreground: 240 5% 65%;
-  --accent: 240 5% 16%;
+  --muted: 0 0% 20%;
+  --muted-foreground: 240 5% 84%;
+  --accent: 0 0% 25%;
   --accent-foreground: 243 81% 79%;
   --pulse: 10 80% 70%;
-  --pulse-foreground: 240 6% 7%;
+  --pulse-foreground: 0 0% 16%;
   --destructive: 0 91% 71%;
-  --destructive-foreground: 240 6% 7%;
+  --destructive-foreground: 0 0% 16%;
   --success: 142 69% 58%;
   --success-soft: 143 51% 12%;
   --warning: 43 96% 56%;
   --warning-soft: 38 67% 12%;
   --info: 198 93% 60%;
   --info-soft: 203 69% 14%;
-  --border: 240 5% 19%;
-  --input: 240 4% 46%;
+  --border: 0 0% 32%;
+  --input: 240 5% 65%;
   --ring: 230 94% 82%;
 }

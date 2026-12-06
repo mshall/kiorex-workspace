@@ -8,7 +8,7 @@ Geometry below is to be used **verbatim**. The founder supplied the production S
 - Secondary Ocean (Provider Network): `#0369A1` (dark mode lift: `#38BDF8`)
 - Coral Pulse (Vital Signal / Accent): `#E8735E`
 - Light Ground: `#F4F6FC`
-- Dark Surface: `#18181B` (neutral grey; never navy for UI surfaces — ink `#0F172A` is print/light text only)
+- Dark Surface: `#404040` (medium grey; never navy / near-black for UI surfaces — ink `#0F172A` is print/light text only; dark bg `#2A2A2A`)
 - Print / Monochrome Ink: `#0F172A` or `#000000`
 - WCAG rule: never use `#E8735E` for small body text or critical clinical alerts on light backgrounds. Reserve `#E8735E` strictly for the pulse SVG line, divider accent and large graphic highlights.
 
