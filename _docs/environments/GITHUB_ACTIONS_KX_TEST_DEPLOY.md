@@ -47,13 +47,29 @@ The role trust must allow both classic (`repo:mshall/<repo>:*`) and custom (`rep
 - Secret `AWS_DEPLOY_ROLE_ARN` = `arn:aws:iam::990597228737:role/GitHubAction-AssumeRole`
 - Role trust allows `repo:mshall/<product>:*` for Clinic, Platform, Account, Workspace, Pharmacy, Lab, Radiology, Dental, staff app
 
+## Verification status (7 Dec 2026)
+
+| Repo | Workflow on `main` | OIDC assume | Auto path (CI → Deploy) | Notes |
+|---|---|---|---|---|
+| `clinics-management` | **Deploy to AWS** | OK (live) | push `main` (omit `[skip ci]`) | Live App Runner path; last success run `47675487683` |
+| `kiorex-platform` | **Deploy to kx-test** via PR #7 until merge | OK after trust fix | after `ci` green on `main` | OpenTofu `deploy.yml` stays manual staging |
+| `kiorex-account` | **Deploy to kx-test** | OK (dispatch) | blocked while `ci` red (`browser` job) | Use **workflow_dispatch** until CI green |
+| `kiorly-pharmacy` | **Deploy to kx-test** | OK | after `CI` green | arm64 ECR + pharmacies CDN |
+| `kiorly-lab` | **Deploy to kx-test** | OK | after `CI` green | arm64 ECR + labs CDN |
+| `kiorly-radiology` | **Deploy to kx-test** | OK (dispatch) | blocked while `ci` red | Dispatch works; Orthanc tag rare |
+| `kiorly-dental` | **Deploy to kx-test** | OK (dispatch) | blocked while `ci` red (axe color-contrast) | Dispatch works; fix a11y for auto path |
+| `kiorex-workspace` | reusable **kx-test release** | via caller OIDC | called by products | S3 lock → `deploy.sh test` → smoke |
+| `kiorly` (staff Expo) | CI only | n/a | n/a | No AWS host image by design |
+
+IAM trust includes classic `repo:mshall/<repo>:*` **and** custom-claim `repo:mshall@*/*@*:*` (GitHub OIDC `sub` form observed 7 Dec).
+
 ## Agent rules
 
 - Prefer **push to `main`** and let Actions deploy; link the run, do not poll for tens of minutes in chat.
 - `[skip ci]` / `[ci skip]` skips CI and therefore skips auto Deploy to kx-test.
 - Live Clinic remains Clinic-only; never point kx-test workflows at Dr Ahmed Shall App Runner.
 - Seed stays incremental; releases only flip image tags / static assets.
-- If Deploy is **skipped**, product CI on `main` failed — fix CI first.
+- If Deploy is **skipped**, product CI on `main` failed — fix CI first, or use **workflow_dispatch** for an intentional release.
 - If OIDC fails, check `AWS_DEPLOY_ROLE_ARN` and the IAM trust list above.
 
 ## Rollback (kx-test host)
