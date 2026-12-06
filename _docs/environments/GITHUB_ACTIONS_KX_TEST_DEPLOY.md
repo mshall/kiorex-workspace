@@ -31,6 +31,17 @@ OpenTofu **staging** workflows (`Deploy (OpenTofu - staging)`) stay **manual** /
 4. Job builds `linux/arm64` on `ubuntu-24.04-arm`, pushes ECR, syncs that product’s static CDNs.
 5. Calls `mshall/kiorex-workspace/.github/workflows/kx-test-release.yml@main` → S3 lock → `deploy.sh test --tag …` → smoke URL.
 
+
+## OIDC trust (AWS)
+
+Role: `arn:aws:iam::990597228737:role/GitHubAction-AssumeRole`.
+
+GitHub may emit **custom claim** subjects that include numeric owner/repo ids, e.g.
+
+`repo:mshall@2468189/kiorly-pharmacy@1464207813:ref:refs/heads/main`
+
+The role trust must allow both classic (`repo:mshall/<repo>:*`) and custom (`repo:mshall@*/*@*:*`) forms. A deploy that fails with `Not authorized to perform sts:AssumeRoleWithWebIdentity` usually means the trust `sub` patterns are stale.
+
 ## One-time setup (done for current products)
 
 - Secret `AWS_DEPLOY_ROLE_ARN` = `arn:aws:iam::990597228737:role/GitHubAction-AssumeRole`
