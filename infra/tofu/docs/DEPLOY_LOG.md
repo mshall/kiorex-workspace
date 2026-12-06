@@ -8,6 +8,15 @@ Chronological record of the kx-test deployment, hardening, MFA, sweep, closing a
 
 
 
+## kx-test release: Kiorly Home sign-in UX redesign (6 Dec 2026)
+
+| Field | Value |
+|---|---|
+| Scope | Static Home only (no tofu, no API, no seed, no Dr Ahmed Shall impact) |
+| Cause | Product chooser on `app.test.kiorly.com/signin` was a cramped wrap; redesigned to workplace rows/grid with blurbs, accent rings, 2D keyboard nav, AA dark contrast |
+| Home | `kiorex-account` `a590623` (chooser redesign + brand-pane strip); `build-for-env.sh test`; synced `kx-test-site-kiorly-app-990597228737`; CloudFront `E1OVD4ZLIWAK4P` invalidations `I93OASMH2J1AA9IB0LKRIOMIBK`, `I667OMW80FGR0QGTAFWJEWIX5K` |
+| Proof | Live HTML references `index-BvL-alSY.js` / `index-ohPcVBrl.css`; Home e2e focused 15/15 + prior 64/64 LOCAL_E2E_TESTED |
+
 ## kx-test release: CDO UI/UX specialty chips + icons (6 Dec 2026)
 
 | What | Artefact |
