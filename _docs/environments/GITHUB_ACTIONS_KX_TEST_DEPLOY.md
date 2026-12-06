@@ -52,7 +52,7 @@ The role trust must allow both classic (`repo:mshall/<repo>:*`) and custom (`rep
 | Repo | Workflow on `main` | OIDC assume | Auto path (CI → Deploy) | Notes |
 |---|---|---|---|---|
 | `clinics-management` | **Deploy to AWS** | OK (live) | push `main` (omit `[skip ci]`) | Live App Runner; success `47675487683` |
-| `kiorex-platform` | **Deploy to kx-test** (PR #7 → `main`) | OK after trust fix | after `ci` green on `main` | OpenTofu `deploy.yml` stays manual staging |
+| `kiorex-platform` | **Deploy to kx-test** on `main` (`0365b42b`) | OK after trust fix | after `ci` green on `main` | OpenTofu `deploy.yml` stays manual staging |
 | `kiorex-account` | **Deploy to kx-test** | OK | blocked while `ci` red (`browser`) | Full release success `47700525766` (dispatch) |
 | `kiorly-pharmacy` | **Deploy to kx-test** | OK | after `CI` green | Full release success `47699997417` (auto) + `47699220413` |
 | `kiorly-lab` | **Deploy to kx-test** | OK | after `CI` green | Full release success `47699292196` (dispatch) |
