@@ -1,6 +1,6 @@
 # First-read prompt for any AI agent joining Kiorex and Kiorly
 
-Paste this as the first message, or attach this file. Updated 4 Dec 2026 (evening — provider onboarding synced to GitHub: engines 0.13.4, platform PR #2, all verticals Connect). Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
+Paste this as the first message, or attach this file. Updated 7 Dec 2026 (GitHub Actions owns every live AWS deploy — Clinic **Deploy to AWS**, products **Deploy to kx-test**; see `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`). Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
 
 ---
 
@@ -19,7 +19,7 @@ Products today: Kiorly Clinic (Nurse edition, Physiotherapy pack), Pharmacy, Lab
 
 ## Rules you must follow (full list in handoff section 9)
 - Evidence first: code, tests and commits beat READMEs and diagrams. Use the labels PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_E2E_TESTED, DEPLOYED, SIGNED_IN_VERIFIED, ENABLED, UNVERIFIED, BLOCKED, NOT_APPLICABLE. If you did not prove it, write UNVERIFIED. Never write "complete".
-- Do not run `tofu apply`, create paid resources, change DNS or credentials, enable flags, or move real money without the founder. Finished, green units are deployed early to kx-test (and the live Clinic with snapshot, rollback image and read-only checks) under handoff rule 8; the vertical programme has its own flag defaults (handoff section 8). Providers stay MOCK; real mode needs the founder, vendor and counsel gates.
+- Do not run `tofu apply`, create paid resources, change DNS or credentials, enable flags, or move real money without the founder. Finished, green units deploy early to kx-test **via GitHub Actions** (and the live Clinic via **Deploy to AWS**) under handoff rule 8 — prefer Actions over laptop docker/deploy polls. Providers stay MOCK; real mode needs the founder, vendor and counsel gates.
 - **Never touch Dr Ahmed's live data**; use private test databases and ports (never 3000, 5173, 5175 or the shared databases).
 - Clinic: every change goes to both `kiorex` and `main`; a push to `main` deploys unless the message has `[skip ci]`, so always add it unless the founder says deploy. Migrations are additive.
 - Build shared components first; never duplicate a capability another vertical has.

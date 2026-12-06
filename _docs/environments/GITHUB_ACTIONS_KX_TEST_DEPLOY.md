@@ -52,12 +52,12 @@ The role trust must allow both classic (`repo:mshall/<repo>:*`) and custom (`rep
 | Repo | Workflow on `main` | OIDC assume | Auto path (CI → Deploy) | Notes |
 |---|---|---|---|---|
 | `clinics-management` | **Deploy to AWS** | OK (live) | push `main` (omit `[skip ci]`) | Live App Runner; success `47675487683` |
-| `kiorex-platform` | **Deploy to kx-test** on `main` (`0365b42b`) | OK after trust fix | after `ci` green on `main` | OpenTofu `deploy.yml` stays manual staging |
-| `kiorex-account` | **Deploy to kx-test** | OK | blocked while `ci` red (`browser`) | Full release success `47700525766` (dispatch) |
+| `kiorex-platform` | **Deploy to kx-test** on `main` (`d6947d16` tip) | OK | after `ci` green on `main` | Tip Deploy run `47706548744` (OIDC OK); OpenTofu staging stays manual |
+| `kiorex-account` | **Deploy to kx-test** | OK | blocked: dark axe on IdP/register | Full release success `47700525766` (dispatch) |
 | `kiorly-pharmacy` | **Deploy to kx-test** | OK | after `CI` green | Full release success `47699997417` (auto) + `47699220413` |
 | `kiorly-lab` | **Deploy to kx-test** | OK | after `CI` green | Full release success `47699292196` (dispatch) |
-| `kiorly-radiology` | **Deploy to kx-test** | OK | blocked while `ci` red | Full release success `47699531604` (dispatch) |
-| `kiorly-dental` | **Deploy to kx-test** | OK | blocked while `ci` red (axe contrast) | Full release success `47700528849` (dispatch) |
+| `kiorly-radiology` | **Deploy to kx-test** | OK | blocked: dark axe (`#orgchip` etc.) | Full release success `47699531604` (dispatch) |
+| `kiorly-dental` | **Deploy to kx-test** | OK | blocked: dark axe (`.org-name` etc.) | Full release success `47700528849` (dispatch) |
 | `kiorex-workspace` | reusable **kx-test release** | via caller OIDC | called by products | S3 lock → `deploy.sh test` → smoke |
 | `kiorly` (staff Expo) | CI only | n/a | n/a | No AWS host image by design |
 
