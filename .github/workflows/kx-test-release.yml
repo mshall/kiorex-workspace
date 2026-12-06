@@ -1,0 +1,83 @@
+# Reusable kx-test release (shared EC2 host). Called by product "Deploy to kx-test" workflows
+# after they build/push images to ECR. Serializes via S3 lock inside gha-kx-test-release.sh.
+#
+#   jobs:
+#     release:
+#       uses: mshall/kiorex-workspace/.github/workflows/kx-test-release.yml@main
+#       with:
+#         tags: "platform=04566d9d"
+#         smoke_urls: "https://api.test.kiorex.com/api/v1/health/ready"
+#       secrets:
+#         AWS_DEPLOY_ROLE_ARN: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+
+name: kx-test release
+
+on:
+  workflow_call:
+    inputs:
+      tags:
+        description: "Space-separated deploy.sh --tag values, e.g. platform=abc1234 pharmacy-api=def5678"
+        required: true
+        type: string
+      smoke_urls:
+        description: "Newline- or space-separated health URLs that must return HTTP 200"
+        required: false
+        type: string
+        default: ""
+      workspace_ref:
+        description: "kiorex-workspace ref to run deploy scripts from"
+        required: false
+        type: string
+        default: main
+    secrets:
+      AWS_DEPLOY_ROLE_ARN:
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  # Best-effort within one caller repo; cross-repo races are blocked by the S3 lock in the script.
+  group: kx-test-release
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-central-1
+  DEPLOY_BUCKET: kx-test-deploy-990597228737
+  SSM_DOCUMENT: kx-test-deploy
+  KX_REGISTRY: 990597228737.dkr.ecr.eu-central-1.amazonaws.com/kx-test
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout workspace deploy scripts
+        uses: actions/checkout@v4
+        with:
+          repository: mshall/kiorex-workspace
+          ref: ${{ inputs.workspace_ref }}
+          path: workspace
+
+      - name: Configure AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Release to kx-test host
+        working-directory: workspace
+        run: |
+          set -euo pipefail
+          args=()
+          for t in ${{ inputs.tags }}; do
+            args+=(--tag "$t")
+          done
+          if [ -n "${{ inputs.smoke_urls }}" ]; then
+            # shellcheck disable=SC2086
+            for u in ${{ inputs.smoke_urls }}; do
+              args+=(--smoke-url "$u")
+            done
+          fi
+          bash infra/tofu/deploy/scripts/gha-kx-test-release.sh "${args[@]}"
