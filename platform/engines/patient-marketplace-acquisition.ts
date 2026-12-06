@@ -16,6 +16,8 @@
  * counsel and pilot approval. See ADR-110.
  */
 
+import { createHmac, timingSafeEqual } from "node:crypto";
+
 export type AcquisitionOperatingMode =
   | "STANDALONE"
   | "CONNECTED_NO_ACQUISITION"
@@ -323,4 +325,168 @@ export function assertInvitationPayloadSafe(payload: Record<string, unknown>): v
 
 export function mergeAcquisitionConfig(partial?: Partial<AcquisitionConfig>): AcquisitionConfig {
   return { ...DEFAULT_ACQUISITION_CONFIG, ...partial, allowedChannels: partial?.allowedChannels ?? DEFAULT_ACQUISITION_CONFIG.allowedChannels };
+}
+
+// ── Activation claim tokens (PHI-free; no patient identifiers) ──────────────
+// Format: kxpa1.<base64url(json)>.<hmac-sha256-hex>
+// Payload may carry provider display name, vertical, market, opaque jti, expiry.
+// Never embeds patientId, MRN, national ID, phone, or clinical content.
+
+export const ACTIVATION_TOKEN_PREFIX = "kxpa1";
+
+export interface ActivationClaimPayload {
+  v: 1;
+  jti: string;
+  exp: number; // unix seconds
+  providerDisplayName: string;
+  vertical: VerticalKind;
+  marketCode: string;
+  /** Opaque org reference hash (not a raw tenant UUID in logs/UI). */
+  orgRef: string;
+  locale?: "ar" | "en";
+  branchLabel?: string;
+}
+
+export type ActivationLandingStatus = "READY" | "EXPIRED" | "INVALID" | "FEATURE_DISABLED";
+
+export interface ActivationLandingView {
+  status: ActivationLandingStatus;
+  providerDisplayName?: string;
+  vertical?: VerticalKind;
+  marketCode?: string;
+  branchLabel?: string;
+  locale?: "ar" | "en";
+  jti?: string;
+}
+
+export type ActivationRedeemDecision =
+  | { ok: true; next: "CREATE_ACCOUNT" | "LINK_EXISTING"; attribution: AttributionKind; jti: string }
+  | { ok: false; code: "INVALID" | "EXPIRED" | "ALREADY_LINKED" | "FEATURE_DISABLED" | "CONSENT_REQUIRED" };
+
+function b64url(buf: Buffer | string): string {
+  const b = typeof buf === "string" ? Buffer.from(buf, "utf8") : buf;
+  return b.toString("base64url");
+}
+
+function signPayload(secret: string, body: string): string {
+  return createHmac("sha256", secret).update(body).digest("hex");
+}
+
+function safeEqualHex(a: string, b: string): boolean {
+  try {
+    const ba = Buffer.from(a, "hex");
+    const bb = Buffer.from(b, "hex");
+    if (ba.length !== bb.length || ba.length === 0) return false;
+    return timingSafeEqual(ba, bb);
+  } catch {
+    return false;
+  }
+}
+
+/** Mint a single-use-capable opaque activation claim. Caller stores jti for replay protection. */
+export function mintActivationClaim(
+  secret: string,
+  input: Omit<ActivationClaimPayload, "v"> & { v?: 1 },
+): string {
+  if (!secret || secret.length < 16) throw new Error("activation_claim_secret_too_short");
+  assertInvitationPayloadSafe({
+    providerDisplayName: input.providerDisplayName,
+    ...(input.branchLabel ? { branchLabel: input.branchLabel } : {}),
+    orgRef: input.orgRef,
+  });
+  const payload: ActivationClaimPayload = {
+    v: 1,
+    jti: input.jti,
+    exp: input.exp,
+    providerDisplayName: input.providerDisplayName.trim(),
+    vertical: input.vertical,
+    marketCode: input.marketCode.toUpperCase(),
+    orgRef: input.orgRef,
+    ...(input.locale ? { locale: input.locale } : {}),
+    ...(input.branchLabel ? { branchLabel: input.branchLabel } : {}),
+  };
+  if (!payload.providerDisplayName || !payload.jti) throw new Error("activation_claim_incomplete");
+  const body = b64url(JSON.stringify(payload));
+  return `${ACTIVATION_TOKEN_PREFIX}.${body}.${signPayload(secret, body)}`;
+}
+
+/** Verify signature + shape. Does not check replay store — callers do. */
+export function verifyActivationClaim(
+  secret: string,
+  token: string,
+  now: Date = new Date(),
+): { ok: true; payload: ActivationClaimPayload } | { ok: false; reason: "INVALID" | "EXPIRED" } {
+  if (!secret || typeof token !== "string") return { ok: false, reason: "INVALID" };
+  const parts = token.split(".");
+  if (parts.length !== 3 || parts[0] !== ACTIVATION_TOKEN_PREFIX) return { ok: false, reason: "INVALID" };
+  const [ , body, sig ] = parts;
+  if (!body || !sig || !/^[0-9a-f]+$/i.test(sig) || sig.length !== 64) return { ok: false, reason: "INVALID" };
+  if (!safeEqualHex(signPayload(secret, body), sig.toLowerCase())) return { ok: false, reason: "INVALID" };
+  let payload: ActivationClaimPayload;
+  try {
+    payload = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as ActivationClaimPayload;
+  } catch {
+    return { ok: false, reason: "INVALID" };
+  }
+  if (payload?.v !== 1 || !payload.jti || !payload.providerDisplayName || !payload.exp) {
+    return { ok: false, reason: "INVALID" };
+  }
+  if (payload.exp * 1000 <= now.getTime()) return { ok: false, reason: "EXPIRED" };
+  try {
+    assertInvitationPayloadSafe({
+      providerDisplayName: payload.providerDisplayName,
+      ...(payload.branchLabel ? { branchLabel: payload.branchLabel } : {}),
+      orgRef: payload.orgRef ?? "",
+    });
+  } catch {
+    return { ok: false, reason: "INVALID" };
+  }
+  return { ok: true, payload };
+}
+
+/** Map a verified (or failed) claim into a PHI-free landing view for the patient web. */
+export function activationLandingView(
+  result: ReturnType<typeof verifyActivationClaim>,
+  featureEnabled: boolean,
+): ActivationLandingView {
+  if (!featureEnabled) return { status: "FEATURE_DISABLED" };
+  if (!result.ok) return { status: result.reason === "EXPIRED" ? "EXPIRED" : "INVALID" };
+  const p = result.payload;
+  return {
+    status: "READY",
+    providerDisplayName: p.providerDisplayName,
+    vertical: p.vertical,
+    marketCode: p.marketCode,
+    branchLabel: p.branchLabel,
+    locale: p.locale,
+    jti: p.jti,
+  };
+}
+
+/**
+ * Decide next step after the patient opens an activation link.
+ * Never creates accounts here — only returns the UX path. Existing accounts are LINK_EXISTING.
+ */
+export function decideActivationRedeem(input: {
+  featureEnabled: boolean;
+  claim: ReturnType<typeof verifyActivationClaim>;
+  signedIn: boolean;
+  alreadyLinkedToKiorex: boolean;
+  consentGrantedForMarketplace: boolean;
+}): ActivationRedeemDecision {
+  if (!input.featureEnabled) return { ok: false, code: "FEATURE_DISABLED" };
+  if (!input.claim.ok) return { ok: false, code: input.claim.reason === "EXPIRED" ? "EXPIRED" : "INVALID" };
+  if (input.alreadyLinkedToKiorex) return { ok: false, code: "ALREADY_LINKED" };
+  if (!input.consentGrantedForMarketplace) return { ok: false, code: "CONSENT_REQUIRED" };
+  const attribution = classifyAttribution({
+    patientInitiated: false,
+    hadExistingKiorexAccount: input.signedIn,
+    inviteInvalidOrDuplicate: false,
+  });
+  return {
+    ok: true,
+    next: input.signedIn ? "LINK_EXISTING" : "CREATE_ACCOUNT",
+    attribution,
+    jti: input.claim.payload.jti,
+  };
 }

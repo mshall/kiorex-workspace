@@ -31,7 +31,7 @@ Read `_docs/LLM_HANDOFF.md` first. This page is the method one session used end 
 - Cross-product: the product owning the data enforces the rule (Kiorly checks `clinic.session_plans`); Kiorex maps the product's errors (`FEATURE_DISABLED`, `PLAN_*`) and stores only what it needs.
 
 ## 5. UI work
-- Shared staff design system for Radiology and Dental: `kiorly-ui.css` (identical in both apps, enforced by a test). **Light theme by default for the whole platform; dark only when the person chooses it** (saved, never `prefers-color-scheme`); dark is neutral grey (`#111113`, `#18181b`, `#1f1f23`, `#2b2b30`, accent `#818cf8`), never dark blue.
+- Shared staff design system for Radiology and Dental: `kiorly-ui.css` (identical in both apps, enforced by a test). **Light theme by default for the whole platform; dark only when the person chooses it** (saved, never `prefers-color-scheme`); dark is medium grey (`#2A2A2A`, `#404040`, `#525252`, `#6B6B6B`, accent `#818cf8`), never dark blue or near-black.
 - Every screen: English and Arabic (RTL, logical CSS properties, Western digits), desktop and phone (drawer navigation below 960px, 44px touch targets), keyboard reachable, axe clean (no serious or critical), a page `h1`, the side navigation as a landmark.
 - Prove it: screenshots in EN and AR, light and dark, desktop and phone (`kiorly-radiology/scripts/ui-review/capture.mjs`), and drive the real flow in a browser. For a sign-in through Passport locally, a small fake OIDC server (discovery, JWKS, `/auth` redirect, `/token` with a signed ID token) is enough. Put the times or numbers the person must pick in front of them (the visit-plan calendar shows the clinician's free times with the suggestion pre-selected).
 

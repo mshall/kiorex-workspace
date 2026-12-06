@@ -6,11 +6,11 @@ Evidence labels only. **No live invitations. Flags OFF. Counsel + 18-provider pi
 
 | Area | Status |
 |---|---|
-| Shared engine (`patientMarketplaceAcquisition`) | BUILT / FIXTURE_TESTED (engines **0.15.0**, 10/10) |
+| Shared engine (`patientMarketplaceAcquisition`) | BUILT / FIXTURE_TESTED (engines **0.16.0**, 12/12; was 0.15.0 eligibility/FSM) |
 | Contracts flags 1.79.0 | BUILT / FIXTURE_TESTED (launch-locked OFF; pack must follow `generate+build`) |
 | Clinic adapter | BUILT / LOCAL_UNIT_TESTED (evaluate-only, fail-open; `ci:test` green before push) |
 | Invitation dispatch / permission UI | MISSING |
-| Kiorex activation landing | MISSING |
+| Kiorex activation landing | BUILT / FIXTURE_TESTED (engines 0.16.0 + platform API/web; flag OFF) |
 | Other vertical adapters | MISSING (reuse engine; Clinic is the reference) |
 | Pilot / counsel | NEEDS_HUMAN |
 | Release recommendation | **Do not enable** acquisition in production. Safe to ship Clinic adapter behind `[skip ci]` / locked flag. |
@@ -24,7 +24,7 @@ Evidence labels only. **No live invitations. Flags OFF. Counsel + 18-provider pi
 | Launch-locked flags | MISSING | contracts 1.79 | COMPLETE | `patient-acquisition-1.79.test.ts` + catalogue |
 | Clinic post-register hook | MISSING | `MarketplaceAcquisitionService` | PARTIAL (eval only) | marketplace node test 4/4; `ci:test` green |
 | Invite send | MISSING | — | MISSING | — |
-| Activation landing | MISSING | — | MISSING | — |
+| Activation landing | MISSING | engines 0.16 + Kiorex API/web | COMPLETE (gated OFF) | engine 12/12; API unit 2/2 |
 | Consent evidence store (marketplace purposes) | PARTIAL (clinic consent elsewhere) | reuse later | PARTIAL | ADR-110 purposes in engine constants only |
 | Attribution classify | MISSING | engine helper | COMPLETE (pure) | engines unit |
 | Cross-vertical wiring | MISSING | — | MISSING | — |
@@ -56,7 +56,7 @@ Evidence labels only. **No live invitations. Flags OFF. Counsel + 18-provider pi
 
 | Dimension | Score | Note |
 |---|---|---|
-| Functional completeness (P0) | 35% | Engine + Clinic eval hook; no invite/activate path |
+| Functional completeness (P0) | 55% | Engine + Clinic eval + Kiorex activation landing gated OFF; invite send still MISSING |
 | Architecture quality | 80% | Reuses engines; no monolith acquisition service |
 | Security / privacy (shipped slice) | 90% | Default OFF, fail-open, no PHI in invite path yet |
 | Pilot readiness | 20% | Blocked on counsel, templates, activation UX, invite pipeline |
@@ -64,7 +64,7 @@ Evidence labels only. **No live invitations. Flags OFF. Counsel + 18-provider pi
 
 ## Next (ordered)
 
-1. Durable invitation + single-use token + MessagingHub templates (still behind flag).
-2. Kiorex activation landing gated by `kiorex.patient_acquisition_activation`.
+1. Durable invitation + single-use token + MessagingHub templates (still behind flag); Clinic mints `kxpa1` claims for Kiorex `/activate/:token`.
+2. ~~Kiorex activation landing gated by `kiorex.patient_acquisition_activation`.~~ **DONE (OFF).**
 3. Thin adapters in other verticals (same engine).
 4. Counsel + pilot approval before any flag ON or live send.

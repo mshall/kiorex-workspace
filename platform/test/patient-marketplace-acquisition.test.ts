@@ -1,12 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  activationLandingView,
   assertInvitationPayloadSafe,
   classifyAttribution,
+  decideActivationRedeem,
   DEFAULT_ACQUISITION_CONFIG,
   evaluateAcquisitionEligibility,
   mergeAcquisitionConfig,
+  mintActivationClaim,
   transitionAcquisition,
+  verifyActivationClaim,
   type EligibilityInput,
 } from "../engines/patient-marketplace-acquisition.ts";
 
@@ -104,5 +108,62 @@ describe("patient-marketplace-acquisition (ADR-110)", () => {
     assert.doesNotThrow(() => assertInvitationPayloadSafe({ providerName: "Nile Clinic", link: "https://test.kiorex.com/a/x" }));
     assert.throws(() => assertInvitationPayloadSafe({ body: "Your lab result is ready" }));
     assert.throws(() => assertInvitationPayloadSafe({ patientId: "pat_1" }));
+  });
+
+  it("mints and verifies PHI-free activation claims; landing stays gated", () => {
+    const secret = "test-activation-secret-32b!!";
+    const exp = Math.floor(Date.now() / 1000) + 3600;
+    const token = mintActivationClaim(secret, {
+      jti: "jti_demo_1",
+      exp,
+      providerDisplayName: "Nile Clinic",
+      vertical: "CLINIC",
+      marketCode: "eg",
+      orgRef: "org_hash_abc",
+      locale: "ar",
+      branchLabel: "Maadi",
+    });
+    assert.match(token, /^kxpa1\./);
+    const ok = verifyActivationClaim(secret, token);
+    assert.equal(ok.ok, true);
+    if (ok.ok) assert.equal(ok.payload.providerDisplayName, "Nile Clinic");
+    assert.equal(activationLandingView(ok, false).status, "FEATURE_DISABLED");
+    assert.equal(activationLandingView(ok, true).status, "READY");
+    assert.equal(verifyActivationClaim(secret, token.replace(/\.[^.]+$/, ".deadbeef")).ok, false);
+    const expired = mintActivationClaim(secret, {
+      jti: "jti_old",
+      exp: Math.floor(Date.now() / 1000) - 10,
+      providerDisplayName: "Nile Clinic",
+      vertical: "CLINIC",
+      marketCode: "EG",
+      orgRef: "org_hash_abc",
+    });
+    assert.equal(verifyActivationClaim(secret, expired).ok, false);
+  });
+
+  it("redeem decision never auto-creates accounts and refuses without consent", () => {
+    const secret = "test-activation-secret-32b!!";
+    const claim = verifyActivationClaim(
+      secret,
+      mintActivationClaim(secret, {
+        jti: "jti_r1",
+        exp: Math.floor(Date.now() / 1000) + 60,
+        providerDisplayName: "Nile Clinic",
+        vertical: "CLINIC",
+        marketCode: "EG",
+        orgRef: "org_hash_abc",
+      }),
+    );
+    assert.equal(decideActivationRedeem({ featureEnabled: false, claim, signedIn: false, alreadyLinkedToKiorex: false, consentGrantedForMarketplace: true }).ok, false);
+    assert.equal(decideActivationRedeem({ featureEnabled: true, claim, signedIn: false, alreadyLinkedToKiorex: false, consentGrantedForMarketplace: false }).ok, false);
+    const create = decideActivationRedeem({ featureEnabled: true, claim, signedIn: false, alreadyLinkedToKiorex: false, consentGrantedForMarketplace: true });
+    assert.equal(create.ok, true);
+    if (create.ok) {
+      assert.equal(create.next, "CREATE_ACCOUNT");
+      assert.equal(create.attribution, "NEW_KIOREX_USER");
+    }
+    const link = decideActivationRedeem({ featureEnabled: true, claim, signedIn: true, alreadyLinkedToKiorex: false, consentGrantedForMarketplace: true });
+    assert.equal(link.ok, true);
+    if (link.ok) assert.equal(link.next, "LINK_EXISTING");
   });
 });
