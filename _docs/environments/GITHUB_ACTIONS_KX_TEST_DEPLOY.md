@@ -1,54 +1,51 @@
-# GitHub Actions: Deploy to kx-test
+# GitHub Actions: CI/CD map for every live AWS surface
 
-Clinic already auto-deploys the live pilot on push to `main` (`Deploy to AWS`, App Runner). Every other product that runs on **kx-test** (shared EC2 host) now has the same shape: **CI green on `main` → build/push arm64 image(s) → host release → smoke**.
+GitHub is the deployer. Agents push to `main`; Actions build, push images, sync static, and release. Do not sit in laptop `docker build` / `deploy.sh` polls.
 
-## What this is (and is not)
+## Live surfaces → owning workflow
 
-| Path | Used for | Auto on push to `main`? |
-|---|---|---|
-| Clinic `Deploy to AWS` | Live pilot (Dr Ahmed Shall), App Runner + RDS | Yes |
-| Product `Deploy to kx-test` | Shared kx-test host (`api.test.kiorex.com`, pharmacies/labs/radiology/dental test hosts) | Yes, after CI succeeds |
-| Product `Deploy (OpenTofu - staging)` | Future per-product App Runner stacks in account `599243104052` | **No** — stacks are `enabled = false` / not wired; leave manual |
+| AWS surface (today) | Repo | Trigger | Workflow | Artefacts |
+|---|---|---|---|---|
+| **Live Clinic** App Runner + SPA (Dr Ahmed Shall) | `clinics-management` | push `main` | **Deploy to AWS** | CDK / App Runner / S3+CF (path-scoped). Dual: **Deploy to AWS (Kiorex)** on `kiorex` |
+| Platform API + jobs (`api.test.kiorex.com`) | `kiorex-platform` | CI green on `main` | **Deploy to kx-test** | ECR `kx-test/platform:<sha>` → host release |
+| Patient web (`test.kiorex.com`) | `kiorex-platform` | same | **Deploy to kx-test** | S3 `kx-test-site-kiorex-marketplace-…` + CF `E2LL663XIANQEF` |
+| Ops admin (`admin.test.kiorex.com`, `admin.test.kiorly.com`) | `kiorex-platform` | same | **Deploy to kx-test** | S3 kiorex-admin + kiorly-admin buckets |
+| Passport (`passport.test.kiorex.com`) | `kiorex-account` | CI green on `main` | **Deploy to kx-test** | ECR `kx-test/passport:<sha>` → host release |
+| Kiorly Home (`app.test.kiorly.com`) | `kiorex-account` | same | **Deploy to kx-test** | S3 `kx-test-site-kiorly-app-…` + CF `E1OVD4ZLIWAK4P` |
+| Marketing (`test.kiorly.com`) | `kiorex-account` | same | **Deploy to kx-test** | S3 `kx-test-site-kiorly-marketing-…` + CF `E15BCBE1TTZP1L` |
+| Pharmacy API + web | `kiorly-pharmacy` | CI green on `main` | **Deploy to kx-test** | ECR `pharmacy-api` + pharmacies CDN |
+| Lab API + web | `kiorly-lab` | CI green on `main` | **Deploy to kx-test** | ECR `lab-api` + labs CDN |
+| Radiology API + web | `kiorly-radiology` | CI green on `main` | **Deploy to kx-test** | ECR `radiology-api` + `radiology-web` |
+| Dental API + web | `kiorly-dental` | CI green on `main` | **Deploy to kx-test** | ECR `dental-api` + `dental-web` |
+| Orthanc (PACS fixture on host) | held with radiology releases | — | tag only when radiology deploy passes `--tag orthanc=…` (rare) | ECR `kx-test/orthanc` |
+| Staff Expo app (`kiorly`) | `kiorly` | CI only | **CI** (no AWS host image) | Store/EAS is out of band by design |
+| Workspace scripts / reusable release | `kiorex-workspace` | called by products | **kx-test release** (reusable) | `gha-kx-test-release.sh` (S3 lock → `deploy.sh` → smoke) |
 
-Do **not** enable OpenTofu staging push triggers until those stacks are intentionally brought up. kx-test is the live test environment agents and founders use today.
+OpenTofu **staging** workflows (`Deploy (OpenTofu - staging)`) stay **manual** / stacks often `enabled = false`. They are not the live test path.
 
-## Flow
+## Flow (kx-test products)
 
-1. Push (or merge) to product `main` runs the product `ci` / `CI` workflow.
-2. On CI **success**, `Deploy to kx-test` starts (`workflow_run`). Manual `workflow_dispatch` is also available.
-3. Job builds `linux/arm64` image(s) on `ubuntu-24.04-arm`, pushes to `990597228737.dkr.ecr.eu-central-1.amazonaws.com/kx-test/<image>:<shortsha>`.
-4. Calls reusable workflow `mshall/kiorex-workspace/.github/workflows/kx-test-release.yml` which runs `infra/tofu/deploy/scripts/gha-kx-test-release.sh` (S3 lock → `deploy.sh test --tag …` → smoke URL).
-5. Commit messages with `[skip ci]` / `[ci skip]` skip both CI and deploy (GitHub default).
+1. Push / merge to product `main` (omit `[skip ci]` when you want a release).
+2. Product `ci` / `CI` must finish **success** on `main`.
+3. `Deploy to kx-test` starts (`workflow_run`) or use **workflow_dispatch**.
+4. Job builds `linux/arm64` on `ubuntu-24.04-arm`, pushes ECR, syncs that product’s static CDNs.
+5. Calls `mshall/kiorex-workspace/.github/workflows/kx-test-release.yml@main` → S3 lock → `deploy.sh test --tag …` → smoke URL.
 
-## Products
+## One-time setup (done for current products)
 
-| Repo | CI workflow name | ECR image(s) | Smoke |
-|---|---|---|---|
-| `kiorex-platform` | `ci` | `platform` (+ patient-web static sync) | `https://api.test.kiorex.com/api/v1/health/ready` |
-| `kiorex-account` | `ci` | `passport` (+ Home static sync) | `https://passport.test.kiorex.com/.well-known/openid-configuration` |
-| `kiorly-pharmacy` | `CI` | `pharmacy-api` (+ pharmacies web sync) | `https://pharmacies.test.kiorly.com/api/v1/health/ready` |
-| `kiorly-lab` | `CI` | `lab-api` (+ labs web sync) | `https://labs.test.kiorly.com/api/v1/health/ready` |
-| `kiorly-radiology` | `ci` | `radiology-api`, `radiology-web` | `https://radiology.test.kiorly.com/app/` |
-| `kiorly-dental` | `ci` | `dental-api`, `dental-web` | `https://dental.test.kiorly.com/app/` |
-
-## One-time repo setup
-
-Each product repo needs the same OIDC role Clinic already uses (trust is `repo:mshall/*`):
-
-- **Secret** `AWS_DEPLOY_ROLE_ARN` = `arn:aws:iam::990597228737:role/GitHubAction-AssumeRole`
-
-Optional repository variables (defaults are hard-coded in the workflows when unset):
-
-- `KX_ECR_REGISTRY` = `990597228737.dkr.ecr.eu-central-1.amazonaws.com/kx-test`
+- Secret `AWS_DEPLOY_ROLE_ARN` = `arn:aws:iam::990597228737:role/GitHubAction-AssumeRole`
+- Role trust allows `repo:mshall/<product>:*` for Clinic, Platform, Account, Workspace, Pharmacy, Lab, Radiology, Dental, staff app
 
 ## Agent rules
 
-- Prefer **push to `main`** (CI + Deploy to kx-test) over local `docker build` + `deploy.sh` long waits.
-- Do not poll GitHub Actions for tens of minutes in chat; link the run and continue other work.
-- Live Clinic remains Clinic-only; never point these workflows at Dr Ahmed Shall / App Runner.
-- Seed stays incremental; these releases only flip image tags / static assets.
+- Prefer **push to `main`** and let Actions deploy; link the run, do not poll for tens of minutes in chat.
+- `[skip ci]` / `[ci skip]` skips CI and therefore skips auto Deploy to kx-test.
+- Live Clinic remains Clinic-only; never point kx-test workflows at Dr Ahmed Shall App Runner.
+- Seed stays incremental; releases only flip image tags / static assets.
+- If Deploy is **skipped**, product CI on `main` failed — fix CI first.
+- If OIDC fails, check `AWS_DEPLOY_ROLE_ARN` and the IAM trust list above.
 
-## Rollback
+## Rollback (kx-test host)
 
 ```bash
 DEPLOY_BUCKET=kx-test-deploy-990597228737 SSM_DOCUMENT=kx-test-deploy \
