@@ -4,7 +4,7 @@
 **Folder:** `_docs/launch-final-2026-12-06/`  
 **Started:** 2026-12-06  
 **Wave:** **A largely closed** → **D04/WS05 activation landing BUILT (flags OFF)** → continue B–F within authorized bounds  
-**Live deploy / real PHI / regulated activation:** **NONE** (standing rule + this prompt)
+**Live deploy:** Clinic AWS deploy **success** run `47675487683` (SHA `b0ba877c`, flags OFF). **No PHI mutation beyond incremental seed ensure.** Regulated activation still OFF.
 
 ## Status vocabulary
 
