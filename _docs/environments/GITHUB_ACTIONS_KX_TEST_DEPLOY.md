@@ -51,13 +51,13 @@ The role trust must allow both classic (`repo:mshall/<repo>:*`) and custom (`rep
 
 | Repo | Workflow on `main` | OIDC assume | Auto path (CI → Deploy) | Notes |
 |---|---|---|---|---|
-| `clinics-management` | **Deploy to AWS** | OK (live) | push `main` (omit `[skip ci]`) | Live App Runner path; last success run `47675487683` |
-| `kiorex-platform` | **Deploy to kx-test** via PR #7 until merge | OK after trust fix | after `ci` green on `main` | OpenTofu `deploy.yml` stays manual staging |
-| `kiorex-account` | **Deploy to kx-test** | OK (dispatch) | blocked while `ci` red (`browser` job) | Use **workflow_dispatch** until CI green |
-| `kiorly-pharmacy` | **Deploy to kx-test** | OK | after `CI` green | arm64 ECR + pharmacies CDN |
-| `kiorly-lab` | **Deploy to kx-test** | OK | after `CI` green | arm64 ECR + labs CDN |
-| `kiorly-radiology` | **Deploy to kx-test** | OK (dispatch) | blocked while `ci` red | Dispatch works; Orthanc tag rare |
-| `kiorly-dental` | **Deploy to kx-test** | OK (dispatch) | blocked while `ci` red (axe color-contrast) | Dispatch works; fix a11y for auto path |
+| `clinics-management` | **Deploy to AWS** | OK (live) | push `main` (omit `[skip ci]`) | Live App Runner; success `47675487683` |
+| `kiorex-platform` | **Deploy to kx-test** (PR #7 → `main`) | OK after trust fix | after `ci` green on `main` | OpenTofu `deploy.yml` stays manual staging |
+| `kiorex-account` | **Deploy to kx-test** | OK | blocked while `ci` red (`browser`) | Full release success `47700525766` (dispatch) |
+| `kiorly-pharmacy` | **Deploy to kx-test** | OK | after `CI` green | Full release success `47699997417` (auto) + `47699220413` |
+| `kiorly-lab` | **Deploy to kx-test** | OK | after `CI` green | Full release success `47699292196` (dispatch) |
+| `kiorly-radiology` | **Deploy to kx-test** | OK | blocked while `ci` red | Full release success `47699531604` (dispatch) |
+| `kiorly-dental` | **Deploy to kx-test** | OK | blocked while `ci` red (axe contrast) | Full release success `47700528849` (dispatch) |
 | `kiorex-workspace` | reusable **kx-test release** | via caller OIDC | called by products | S3 lock → `deploy.sh test` → smoke |
 | `kiorly` (staff Expo) | CI only | n/a | n/a | No AWS host image by design |
 
@@ -70,6 +70,7 @@ IAM trust includes classic `repo:mshall/<repo>:*` **and** custom-claim `repo:msh
 - Live Clinic remains Clinic-only; never point kx-test workflows at Dr Ahmed Shall App Runner.
 - Seed stays incremental; releases only flip image tags / static assets.
 - If Deploy is **skipped**, product CI on `main` failed — fix CI first, or use **workflow_dispatch** for an intentional release.
+- Deploy concurrency uses `cancel-in-progress: false` so a skipped `workflow_run` after red CI does not cancel an in-flight dispatch/release.
 - If OIDC fails, check `AWS_DEPLOY_ROLE_ARN` and the IAM trust list above.
 
 ## Rollback (kx-test host)
