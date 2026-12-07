@@ -98,6 +98,65 @@ acquire_lock() {
 
 acquire_lock
 
+# Preflight: free disk on the kx-test host (7 Dec 2026 disk-full during compose pull).
+# Runs the same logic as kx-test-disk-guard.sh via SSM; optional prune of unused images only.
+preflight_host_disk() {
+  local min_gib="${MIN_FREE_GIB:-8}"
+  local instance_id cid status out err
+  instance_id="$(aws ec2 describe-instances \
+    --region "$AWS_REGION" \
+    --filters "Name=tag:KxEnv,Values=test" "Name=instance-state-name,Values=running" \
+    --query 'Reservations[0].Instances[0].InstanceId' --output text 2>/dev/null || true)"
+  if [ -z "$instance_id" ] || [ "$instance_id" = "None" ]; then
+    echo "WARN: could not resolve kx-test instance for disk preflight; continuing" >&2
+    return 0
+  fi
+  echo "disk preflight on $instance_id (min ${min_gib} GiB free)"
+  # Inline host script mirrors kx-test-disk-guard.sh (check → prune unused docker → re-check).
+  local host_cmd
+  host_cmd="$(cat <<EOF
+set -euo pipefail
+MIN_FREE_GIB=${min_gib}
+free_kib=\$(df -Pk / | awk 'NR==2 {print \$4}')
+free_gib=\$(awk -v k="\$free_kib" 'BEGIN { printf "%.2f", k / 1048576 }')
+awk -v free="\$free_gib" -v need="\$MIN_FREE_GIB" 'BEGIN { exit !(free + 0 >= need + 0) }' && {
+  echo "ok disk: \${free_gib} GiB free on / (min \${MIN_FREE_GIB} GiB)"
+  exit 0
+}
+echo "LOW DISK: \${free_gib} GiB free on / (min \${MIN_FREE_GIB} GiB); pruning unused docker images/containers..."
+docker container prune -f >/dev/null 2>&1 || true
+docker image prune -af >/dev/null
+free_kib=\$(df -Pk / | awk 'NR==2 {print \$4}')
+free_gib=\$(awk -v k="\$free_kib" 'BEGIN { printf "%.2f", k / 1048576 }')
+awk -v free="\$free_gib" -v need="\$MIN_FREE_GIB" 'BEGIN { exit !(free + 0 >= need + 0) }' && {
+  echo "ok disk after prune: \${free_gib} GiB free on / (min \${MIN_FREE_GIB} GiB)"
+  exit 0
+}
+echo "LOW DISK after prune: \${free_gib} GiB free on / (min \${MIN_FREE_GIB} GiB)" >&2
+exit 1
+EOF
+)"
+  cid="$(aws ssm send-command \
+    --region "$AWS_REGION" \
+    --instance-ids "$instance_id" \
+    --document-name AWS-RunShellScript \
+    --comment "kx-test disk preflight" \
+    --parameters "$(jq -n --arg c "$host_cmd" '{commands:[$c]}')" \
+    --query Command.CommandId --output text)"
+  aws ssm wait command-executed --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" || true
+  status="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" --query Status --output text)"
+  out="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" --query StandardOutputContent --output text)"
+  err="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" --query StandardErrorContent --output text)"
+  printf '%s' "$out"
+  [ -n "$err" ] && [ "$err" != "None" ] && printf '%s' "$err" >&2
+  if [ "$status" != "Success" ]; then
+    echo "::error::kx-test disk preflight failed (status=$status). Free space on the host or run kx-test-disk-guard.sh --prune-unused via SSM." >&2
+    return 1
+  fi
+}
+
+preflight_host_disk
+
 tag_args=()
 for t in "${tags[@]}"; do
   tag_args+=(--tag "$t")

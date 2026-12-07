@@ -94,6 +94,8 @@ bash infra/tofu/deploy/scripts/kx-test-disk-guard.sh
 
 # Optional: prune unused Docker images/containers, then re-check
 bash infra/tofu/deploy/scripts/kx-test-disk-guard.sh --prune-unused
+
+**Deploy preflight (BUILT):** `gha-kx-test-release.sh` runs the same check via SSM on the kx-test host before `deploy.sh` (auto `--prune-unused` when below `MIN_FREE_GIB`, default 8). Rollback artefacts under `releases/` are never deleted.
 ```
 
 - `MIN_FREE_GIB` defaults to **8**. Exit **1** when still low.
