@@ -1,13 +1,22 @@
-# Residual risk register (seed)
+# Residual risk register — Final Closure v3.0
 
-| ID | Severity | Product | Finding | Evidence | Status | Release implication |
-|----|----------|---------|---------|----------|--------|---------------------|
-| FC-SEC-01 | P0 | Kiorex | Redeem-preview trusted client auth/consent | Confirmed on `d6947d16`; fixed on `feat/final-closure-w1-acq-security` | REMEDIATED_LOCAL | Keep flag OFF until merged + reviewed |
-| FC-SEC-02 | P0 | Kiorex | Activation HMAC fell back to `FIELD_ENCRYPTION_KEY` | `patient-acquisition.service.ts` pre-fix | REMEDIATED_LOCAL | Prod requires dedicated secret ≥32 |
-| FC-SEC-03 | P1 | Kiorex | No ActivationRedemption ledger / CAS on redeem | Code search — no model | OPEN | Blocks full C01 concurrency claims |
-| FC-SEC-04 | P0 | Clinic | Invite state transitions lacked CAS; audit swallow | `acquisition-invite.service` update without `updateMany`+state predicate; `.catch(()=>undefined)` on audit | REMEDIATED_LOCAL | Transactional CAS + durable audit; flag still OFF |
-| FC-INT-01 | P1 | Multi | Other-vertical acquisition adapters missing | Handoff + Clinic-only service | OPEN | Clinic-only pilot for acquisition |
-| FC-CI-01 | P1 | Platform | Required `api` CI job hangs | PR #10 blocked | OPEN | Blocks merges to main |
-| FC-EXT-01 | P0-ext | Pay | Gate D / PSP sandboxes | Payments docs | EXTERNAL_BLOCKED | No live Pay |
-| FC-EXT-02 | P0-ext | Comms | Meta WhatsApp / templates | Risk mitigation docs | EXTERNAL_BLOCKED | Fixture messaging only |
-| FC-EXT-03 | P0-ext | Legal | Data residency / PDPC | DATA_RESIDENCY_DECISION | EXTERNAL_BLOCKED | Egypt prod PHI gate |
+**Updated:** 2026-12-07  
+
+| ID | Sev | Area | Finding | Status | Notes |
+|----|-----|------|---------|--------|-------|
+| FC-SEC-01 | P0 | Kiorex | Redeem trusted client signedIn/consent | **CLOSED** | Tip `6fe67dfd` |
+| FC-SEC-02 | P0 | Kiorex | FIELD_ENCRYPTION_KEY claim fallback | **CLOSED** | Tip `6fe67dfd` |
+| FC-SEC-03 | P1 | Kiorex | No ActivationRedemption ledger | **REMEDIATED_BRANCH** | W2 branch; unit 8/8; awaiting authorized merge |
+| FC-SEC-04 | P0 | Clinic | Invite race / silent audit swallow | **CLOSED** | Tip `9e78f9f1` |
+| FC-SEC-05 | P1 | Clinic | requestPermission create+audit not atomic | **REMEDIATED_LOCAL** | W2 `$transaction` |
+| FC-SEC-06 | P1 | Clinic | Raw activationToken in staff mint API | **REMEDIATED_LOCAL** | Prod omits raw token |
+| FC-OPS-01 | P1 | kx-test | Host disk-full blocked deploy | **MITIGATED** | Prune proven; `kx-test-disk-guard.sh` BUILT |
+| FC-CI-01 | P1 | Platform | `api` CI fail on `6fe67dfd` telehealth hook 120s | **REMEDIATED_BRANCH** | beforeEach 180s on W2 |
+| FC-ACQ-01 | P2 | Verticals | Rad/Dental acquisition evaluate missing | **OPEN** | Pharmacy/Lab BUILT OFF |
+| FC-ACQ-02 | P2 | Messaging | Live invite templates / Meta | **EXTERNAL_BLOCKED** | Fixture-only path BUILT |
+| FC-PAY-01 | P0 | Pay | Gate D / PSP sandboxes | **EXTERNAL_BLOCKED** | Unchanged |
+| FC-REG-01 | P0 | Residency | Egypt PDPC / Path A|B | **EXTERNAL_BLOCKED** | Unchanged |
+| FC-VER-01 | P1 | QA | xp-222 not re-run on RC SHAs | **OPEN** | Wave 5 |
+| FC-FIN-01 | P2 | AI cost | Tenant/feature/agent caps | **REMEDIATED_BRANCH** | Dim table + budgets default 0 |
+
+Enablement remains **NO-GO**. Do not turn acquisition flags ON.

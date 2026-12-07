@@ -79,3 +79,23 @@ IAM trust includes classic `repo:mshall/<repo>:*` **and** custom-claim `repo:msh
 DEPLOY_BUCKET=kx-test-deploy-990597228737 SSM_DOCUMENT=kx-test-deploy \
   bash infra/tofu/deploy/scripts/deploy.sh test --rollback
 ```
+
+Rollback downloads a prior release artefact and re-applies it. **Do not delete** host `releases/` trees or S3 deploy artefacts when freeing disk — only unused Docker images/containers are safe to prune (see disk guard below).
+
+## Disk guard (kx-test host, 7 Dec 2026 incident)
+
+On **7 Dec 2026** a platform Deploy to kx-test failed mid-`docker compose pull` with `no space left on device`. The host root volume is ~29G; unused ECR-pulled tags filled it. SSM pruned ~15.6GB of unused images (root 100%→~42%), then Deploy **47742930076** succeeded.
+
+Before large multi-product pulls, run:
+
+```bash
+# Fail if free space on / is below MIN_FREE_GIB (default 8)
+bash infra/tofu/deploy/scripts/kx-test-disk-guard.sh
+
+# Optional: prune unused Docker images/containers, then re-check
+bash infra/tofu/deploy/scripts/kx-test-disk-guard.sh --prune-unused
+```
+
+- `MIN_FREE_GIB` defaults to **8**. Exit **1** when still low.
+- `--prune-unused` only runs `docker container prune` / `docker image prune -af` — **never** removes named volumes, Postgres data, or **rollback release artefacts** under `releases/`.
+- Prefer pruning unused images before another full multi-vertical pull rather than deleting prior release directories.

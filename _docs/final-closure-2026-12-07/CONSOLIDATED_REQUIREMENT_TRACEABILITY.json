@@ -1,88 +1,235 @@
 {
   "programme": "final-closure-2026-12-07",
-  "version": "0.1.0-seed",
+  "version": "0.2.0-wave2",
   "updatedAt": "2026-12-07",
   "classificationVocab": ["VERIFIED", "IMPLEMENTED_UNVERIFIED", "PARTIAL", "INTEGRATION_GAP", "SECURITY_GAP", "MISSING", "EXTERNAL_BLOCKED", "NOT_APPLICABLE", "DEFERRED_APPROVED"],
   "maturityVocab": ["L0", "L1", "L2", "L3", "L4", "L5"],
+  "tips": {
+    "kiorex-platform_origin_main": "6fe67dfd",
+    "kiorex-platform_w2_branch": "feat/final-closure-w2-redemption-ledger",
+    "clinics-management_main": "9e78f9f1",
+    "clinics-management_kiorex": "8e19cd40"
+  },
   "requirements": [
     {
       "id": "C01",
       "title": "Automated patient acquisition (ADR-110)",
-      "trace": ["launch-final:D04", "risk:R-acq", "ADR-110", "prompt-v3:§6"],
       "classification": "PARTIAL",
-      "maturity": "L2",
+      "maturity": "L3",
       "evidence": {
-        "clinicInvite": "BUILT OFF INVITE_SEND_DISABLED",
-        "kiorexLanding": "BUILT OFF d6947d16",
-        "redeemClientTrust": "SECURITY_GAP closed locally on feat/final-closure-w1-acq-security",
-        "verticalAdapters": "MISSING except Clinic evaluate",
+        "clinicInvite": "BUILT OFF; CAS + atomic create+audit (local W2); fixture-dispatch; INVITE_SEND_DISABLED",
+        "kiorexLanding": "BUILT OFF on 6fe67dfd",
+        "redeemServerTrust": "VERIFIED on tip 6fe67dfd",
+        "activationRedemptionLedger": "BUILT on W2 branch (unit 8/8)",
+        "verticalAdapters": "Pharmacy/Lab evaluate-only BUILT OFF; Rad/Dental PENDING",
         "liveSend": "EXTERNAL_BLOCKED / counsel"
       },
-      "repos": ["clinics-management", "kiorex-platform", "kiorex-engines"],
-      "next": ["ActivationRedemption ledger", "Pharmacy/Lab/Rad/Dental adapters", "MessagingHub templates fixture-only"]
+      "next": ["Merge W2 ledger PR when founder authorizes", "Rad/Dental evaluate", "xp suite on RC SHAs"]
     },
     {
       "id": "C01-P0-REDEEM-TRUST",
       "title": "Redeem must not trust client signedIn/consent/alreadyLinked",
-      "trace": ["prompt-v3:§5 Patient Acquisition", "prompt-v3:§6.3"],
       "classification": "VERIFIED",
-      "maturity": "L3",
-      "evidence": {
-        "before": "POST redeem-preview body signedIn/alreadyLinked/consentGranted",
-        "after": "Auth required; ConsentRecord.hasConsent(MARKETPLACE_PROCESSING); no FIELD_ENCRYPTION_KEY fallback",
-        "tests": "apps/api patient-acquisition unit 6/6 PASS",
-        "sha": "local branch feat/final-closure-w1-acq-security (unpushed)"
-      },
-      "limitations": ["alreadyLinked always false until redemption ledger", "no account create yet", "flag OFF"]
+      "maturity": "L4",
+      "evidence": { "sha": "6fe67dfd", "tests": "patient-acquisition unit on tip + W2 8/8" }
     },
     {
       "id": "C01-P0-INVITE-CAS",
-      "title": "Clinic invite state transitions must be concurrency-safe with durable audit",
-      "trace": ["prompt-v3:§6.4", "risk-mitigation invite scaffold"],
+      "title": "Clinic invite state transitions concurrency-safe with durable audit",
       "classification": "VERIFIED",
+      "maturity": "L4",
+      "evidence": { "sha": "9e78f9f1 / 8e19cd40", "createAtomic": "local W2 requestPermission $transaction" }
+    },
+    {
+      "id": "C01-W2-LEDGER",
+      "title": "ActivationRedemption ledger + verified redeemConfirm",
+      "classification": "IMPLEMENTED_UNVERIFIED",
       "maturity": "L3",
-      "evidence": {
-        "before": "update by id only; audit .catch swallow",
-        "after": "updateMany CAS on state + auditLog in same $transaction",
-        "tests": "acquisition-invite.node.test.ts 3/3 PASS",
-        "sha": "local Clinic main working tree (unpushed)"
-      },
-      "limitations": ["flag OFF; send still INVITE_SEND_DISABLED"]
+      "evidence": { "branch": "feat/final-closure-w2-redemption-ledger", "unit": "8/8 PASS", "ci": "pending PR" }
+    },
+    {
+      "id": "C01-W2-TOKEN-HYGIENE",
+      "title": "No raw activation token in production staff APIs",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "maturity": "L3",
+      "evidence": { "clinicLocal": "mintAndQueue omits activationToken unless ALLOW_ACTIVATION_TOKEN_RESPONSE=1 non-prod" }
+    },
+    {
+      "id": "C01-W2-MESSAGING-FIXTURE",
+      "title": "MessagingHub fixture dispatch (live send OFF)",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "maturity": "L3",
+      "evidence": { "clinicLocal": "fixture-dispatch audit; INVITE_SEND_DISABLED" }
     },
     {
       "id": "C02",
       "title": "Automated provider onboarding (ADR-109)",
-      "trace": ["ADR-109", "prompt-v3:§7", "onboarding/*"],
       "classification": "PARTIAL",
       "maturity": "L3",
       "evidence": { "waves": "OB-10..36 FIXTURE_TESTED OFF", "realKyc": "EXTERNAL_BLOCKED" }
     },
     {
-      "id": "C10",
-      "title": "Kiorly Pay engineering closure",
-      "trace": ["payments/*", "prompt-v3:§15", "Gate D"],
+      "id": "C03",
+      "title": "Revenue recovery and provider ROI",
+      "classification": "PARTIAL",
+      "maturity": "L2",
+      "evidence": { "prior": "launch-final / risk programmes; not re-closed this session" }
+    },
+    {
+      "id": "C04",
+      "title": "AI receptionist and communications",
       "classification": "PARTIAL",
       "maturity": "L3",
-      "evidence": { "archScore": "85.5/100 documented", "pspSandboxes": "0/3", "gateD": "OPEN" }
+      "evidence": { "costMarketDay": "DEPLOYED 13677ccc", "costDims": "BUILT W2 branch default 0" }
+    },
+    {
+      "id": "C05",
+      "title": "Health Passport, family care, retention",
+      "classification": "PARTIAL",
+      "maturity": "L3"
+    },
+    {
+      "id": "C06",
+      "title": "Remaining launch differentiation",
+      "classification": "PARTIAL",
+      "maturity": "L2"
+    },
+    {
+      "id": "C07",
+      "title": "Six vertical product closure",
+      "classification": "PARTIAL",
+      "maturity": "L3",
+      "evidence": { "acqAdapters": "Clinic+Pharmacy+Lab; Rad/Dental PENDING" }
+    },
+    {
+      "id": "C08",
+      "title": "Shared engines final maturity",
+      "classification": "PARTIAL",
+      "maturity": "L3",
+      "evidence": { "engines": "0.16.0 patientMarketplaceAcquisition" }
+    },
+    {
+      "id": "C09",
+      "title": "Distributed workflow integrity",
+      "classification": "PARTIAL",
+      "maturity": "L2"
+    },
+    {
+      "id": "C10",
+      "title": "Kiorly Pay engineering closure",
+      "classification": "PARTIAL",
+      "maturity": "L3",
+      "evidence": { "archScore": "85.5/100", "pspSandboxes": "0/3", "gateD": "OPEN" }
+    },
+    {
+      "id": "C11",
+      "title": "Platform security and privacy closure",
+      "classification": "PARTIAL",
+      "maturity": "L3",
+      "evidence": { "redeemTrust": "VERIFIED", "ciApiFlake": "telehealth timeout fix on W2 branch" }
+    },
+    {
+      "id": "C12",
+      "title": "Clinical safety / regulated functionality",
+      "classification": "PARTIAL",
+      "maturity": "L2",
+      "evidence": { "gates": "EXTERNAL_BLOCKED counsel/residency" }
+    },
+    {
+      "id": "C13",
+      "title": "Gate F reliability / BC",
+      "classification": "PARTIAL",
+      "maturity": "L2",
+      "evidence": { "diskGuard": "BUILT script; host prune proven 7 Dec" }
+    },
+    {
+      "id": "C14",
+      "title": "CI/CD, release governance, supply chain",
+      "classification": "PARTIAL",
+      "maturity": "L3",
+      "evidence": { "actionsMap": "DEPLOYED", "platformCiTip": "failure telehealth hook; fix on W2" }
+    },
+    {
+      "id": "C15",
+      "title": "Observability, FinOps, ops intelligence",
+      "classification": "PARTIAL",
+      "maturity": "L3",
+      "evidence": { "marketCostCap": "DEPLOYED", "dimCaps": "BUILT default 0" }
+    },
+    {
+      "id": "C16",
+      "title": "Support automation / customer success",
+      "classification": "PARTIAL",
+      "maturity": "L2"
+    },
+    {
+      "id": "C17",
+      "title": "Web, mobile, L10n, a11y",
+      "classification": "PARTIAL",
+      "maturity": "L3",
+      "evidence": { "landingOg": "DEPLOYED 9986807a" }
+    },
+    {
+      "id": "C18",
+      "title": "Market readiness / provider trust",
+      "classification": "PARTIAL",
+      "maturity": "L2"
+    },
+    {
+      "id": "C19",
+      "title": "Global architecture / country packs",
+      "classification": "PARTIAL",
+      "maturity": "L3",
+      "evidence": { "residency": "EXTERNAL_BLOCKED PDPC" }
+    },
+    {
+      "id": "C20",
+      "title": "Comprehensive regression / E2E",
+      "classification": "MISSING",
+      "maturity": "L1",
+      "evidence": { "xp222": "stale for RC; must re-run after W2 merge" }
+    },
+    {
+      "id": "C21",
+      "title": "Residual risk discovery",
+      "classification": "PARTIAL",
+      "maturity": "L3"
+    },
+    {
+      "id": "C22",
+      "title": "External dependencies / gate closure",
+      "classification": "EXTERNAL_BLOCKED",
+      "maturity": "L1"
+    },
+    {
+      "id": "C23",
+      "title": "18-provider pilot preparation",
+      "classification": "MISSING",
+      "maturity": "L0",
+      "evidence": { "enablement": "NO-GO" }
+    },
+    {
+      "id": "C24",
+      "title": "Final documentation / feature freeze",
+      "classification": "PARTIAL",
+      "maturity": "L2",
+      "evidence": { "checkpoint": "updated Wave 2; RC manifest not frozen" }
     },
     {
       "id": "GATE-D",
       "title": "Payment Gate D",
-      "trace": ["phase0", "prompt-v3:§22"],
       "classification": "EXTERNAL_BLOCKED",
       "maturity": "L1"
     },
     {
       "id": "GATE-F",
       "title": "Reliability Gate F",
-      "trace": ["phase0", "prompt-v3:§18"],
       "classification": "PARTIAL",
       "maturity": "L2"
     },
     {
       "id": "GATE-G",
       "title": "Regulatory / clinical Gate G",
-      "trace": ["phase0", "prompt-v3:§22", "data-residency"],
       "classification": "EXTERNAL_BLOCKED",
       "maturity": "L1"
     }
