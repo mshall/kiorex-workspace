@@ -20,7 +20,7 @@ All remotes are `git@github.com:mshall/<repo>.git`. Local folders are under `kio
 | Product / package | Repo and branch | Tip 5 Dec | Test command (repo root unless stated) |
 |---|---|---|---|
 | Kiorly Clinic (+ Nurse) | `clinics-management` **`main` and `kiorex`** (both, always). Local `Work/kiorly-clinics-management` is on `main` | tip main `cea0fc05` / kiorex `b0fc56fc` plus **local uncommitted** ADR-110 durable invite permission path (flag OFF, send hard-blocked); engines **0.16.0** + contracts **1.79.0**; use `[skip ci]` unless founder authorizes deploy | `npm run typecheck`, `npm run test:unit`, `npm run test:integration -w apps/api` (private DB and ports); live deploy via Deploy to AWS (no `[skip ci]` when shipping) |
-| Kiorex marketplace, Pay, growth, ops (`kiorex-platform`) | `main` | tip pending push — patient landing redesign + bilingual OG/WhatsApp share shells (`/ar` `/en`); see §12 | `npm run typecheck`, `npm test` (private DB); kx-test via Actions not laptop `deploy.sh` |
+| Kiorex marketplace, Pay, growth, ops (`kiorex-platform`) | `main` | tip `d6947d16` + **PR #10** landing/OG redesign (`feat/landing-og-bilingual`, web/deep-links green; `api` hang blocks merge); see §12 | `npm run typecheck`, `npm test` (private DB); kx-test via Actions not laptop `deploy.sh` |
 | Kiorex Passport (`kiorex-account`) | `main` | `a590623` (Home sign-in product chooser redesign; medium-grey dark AA) | `npm test` (vitest); Home e2e: `npx playwright test -c e2e/playwright.config.ts` in `apps/kiorly-home` |
 | Kiorly Pharmacy | `main` | `c5af84b` (OB-26 + cross-spawn override + a11y menu focus) | `npm test` (node:test unit, then e2e runner) |
 | Kiorly Lab | `main` | `32d680d` (OB-27/28 + cross-spawn + a11y) | `npm test` (prepares a test DB) |
