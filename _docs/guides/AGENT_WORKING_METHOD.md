@@ -37,7 +37,7 @@ Read `_docs/LLM_HANDOFF.md` first. This page is the method one session used end 
 
 ## 6. Before you push
 - Run the repo's full suites, not only your files: typecheck (`tsc -b --noEmit` for the Clinic web, stricter than `-p`), unit, integration, lint.
-- The Clinic `pre-push` hook runs the whole CI locally (`scripts/ci-test-local.sh`, 15 to 30 minutes): export `DATABASE_URL` (private) and a test `JWT_SECRET` before `git push`. Do not bypass it.
+- Clinic `pre-push` **skips** local `ci:test` by default — GitHub Actions is the gate. Push immediately. Optional laptop mirror only when debugging CI: `FORCE_LOCAL_CI_TEST=1 git push` (needs private `DATABASE_URL` + test `JWT_SECRET`).
 - Commit message: Conventional Commits, `[skip ci]` (a Clinic `main` push deploys the live pilot otherwise), the Co-Authored-By line. `git fetch` and `git rebase origin/<branch>` right before pushing; never force-push.
 - **Clinic goes to both `main` and `kiorex`**: commit on a branch from `origin/main`, push to `main`, then `git cherry-pick` the commit onto a worktree from `origin/kiorex` and push that too. Deploying the live pilot needs the founder's explicit go-ahead.
 
