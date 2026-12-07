@@ -165,10 +165,10 @@ EOF
     echo '] }' >> "$SRC/manifest.json.tmp"; mv "$SRC/manifest.json.tmp" "$SRC/manifest.json"
     # builds (inside the throw-away clones only; prisma generate only needs a syntactically valid URL)
     export DATABASE_URL="$(DB ${TAG}_kiorly)"
-    (cd "$(S clinics-management)" && npm run build -w @kiorly/field-visit && cd apps/api && npx prisma generate && npx nest build) > "$LOGS/$TAG-build-clinic.log" 2>&1 || fail "clinic build" "$LOGS/$TAG-build-clinic.log"
-    (cd "$(S kiorex-platform)/apps/api" && npx prisma generate && npm run build) > "$LOGS/$TAG-build-kiorex.log" 2>&1 || fail "kiorex build" "$LOGS/$TAG-build-kiorex.log"
-    (cd "$(S kiorly-pharmacy)/apps/api" && npx prisma generate && npm run build) > "$LOGS/$TAG-build-pharmacy.log" 2>&1 || fail "pharmacy build" "$LOGS/$TAG-build-pharmacy.log"
-    (cd "$(S kiorly-lab)/apps/api" && npx prisma generate && npm run build) > "$LOGS/$TAG-build-lab.log" 2>&1 || fail "lab build" "$LOGS/$TAG-build-lab.log"
+    (cd "$(S clinics-management)" && npm run build -w @kiorly/field-visit && cd apps/api && npm exec -- prisma generate && npx nest build) > "$LOGS/$TAG-build-clinic.log" 2>&1 || fail "clinic build" "$LOGS/$TAG-build-clinic.log"
+    (cd "$(S kiorex-platform)/apps/api" && npm exec -- prisma generate && npm run build) > "$LOGS/$TAG-build-kiorex.log" 2>&1 || fail "kiorex build" "$LOGS/$TAG-build-kiorex.log"
+    (cd "$(S kiorly-pharmacy)/apps/api" && npm exec -- prisma generate && npm run build) > "$LOGS/$TAG-build-pharmacy.log" 2>&1 || fail "pharmacy build" "$LOGS/$TAG-build-pharmacy.log"
+    (cd "$(S kiorly-lab)/apps/api" && npm exec -- prisma generate && npm run build) > "$LOGS/$TAG-build-lab.log" 2>&1 || fail "lab build" "$LOGS/$TAG-build-lab.log"
     cat "$SRC/manifest.json"; exit 0 ;;
   up) ;;
   *) echo "usage: $0 src | up | env | stop <svc> | start <svc> | down | drop"; exit 2 ;;
@@ -180,10 +180,10 @@ for p in $ALL_PORTS; do [ -n "$(port_pid $p)" ] && { echo "port $p busy - run '$
 ensure_pg
 # ---- 1. FRESH databases: empty, migrated, then the products' own synthetic seeds (idempotent; demo passwords only on this private stack)
 for d in $DBS; do $PSQL -d postgres -c "drop database if exists ${TAG}_$d" -c "create database ${TAG}_$d" >/dev/null; done
-(cd "$(S kiorex-platform)/apps/api" && set -a && . ./.env.example && set +a && DATABASE_URL="$(DB ${TAG}_kiorex_platform)" npx prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorex_platform)" npx ts-node --transpile-only prisma/seed.ts) > "$LOGS/$TAG-seed-kiorex.log" 2>&1 || fail "kiorex migrate/seed" "$LOGS/$TAG-seed-kiorex.log"
-(cd "$(S clinics-management)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly)" npx prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorly)" PRISMA_SEED_ENSURE_DEMO_PASSWORDS=true npx tsx prisma/seed.ts && DATABASE_URL="$(DB ${TAG}_kiorly)" npx tsx prisma/nurse-demo.seed.ts && DATABASE_URL="$(DB ${TAG}_kiorly)" DEMO_SEED_ALLOWED=true npx tsx prisma/demo/seed-demo.ts) > "$LOGS/$TAG-seed-clinic.log" 2>&1 || fail "clinic migrate/seed" "$LOGS/$TAG-seed-clinic.log"
-(cd "$(S kiorly-pharmacy)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" npx prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" KIOREX_BASE_URL=http://localhost:$P_KIOREX DEMO_SEED_ALLOWED=true node --require @swc-node/register prisma/seed.ts) > "$LOGS/$TAG-seed-pharmacy.log" 2>&1 || fail "pharmacy migrate/seed" "$LOGS/$TAG-seed-pharmacy.log"
-(cd "$(S kiorly-lab)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly_lab)" npx prisma migrate deploy && DEMO_SEED_ALLOWED=true KIORLY_ENV=local KIOREX_BASE_URL=http://localhost:$P_KIOREX DATABASE_URL="$(DB ${TAG}_kiorly_lab)" npx tsx src/seed/seed.ts) > "$LOGS/$TAG-seed-lab.log" 2>&1 || fail "lab migrate/seed" "$LOGS/$TAG-seed-lab.log"
+(cd "$(S kiorex-platform)/apps/api" && set -a && . ./.env.example && set +a && DATABASE_URL="$(DB ${TAG}_kiorex_platform)" npm exec -- prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorex_platform)" npx ts-node --transpile-only prisma/seed.ts) > "$LOGS/$TAG-seed-kiorex.log" 2>&1 || fail "kiorex migrate/seed" "$LOGS/$TAG-seed-kiorex.log"
+(cd "$(S clinics-management)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly)" npm exec -- prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorly)" PRISMA_SEED_ENSURE_DEMO_PASSWORDS=true npx tsx prisma/seed.ts && DATABASE_URL="$(DB ${TAG}_kiorly)" npx tsx prisma/nurse-demo.seed.ts && DATABASE_URL="$(DB ${TAG}_kiorly)" DEMO_SEED_ALLOWED=true npx tsx prisma/demo/seed-demo.ts) > "$LOGS/$TAG-seed-clinic.log" 2>&1 || fail "clinic migrate/seed" "$LOGS/$TAG-seed-clinic.log"
+(cd "$(S kiorly-pharmacy)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" npm exec -- prisma migrate deploy && DATABASE_URL="$(DB ${TAG}_kiorly_pharmacy)" KIOREX_BASE_URL=http://localhost:$P_KIOREX DEMO_SEED_ALLOWED=true node --require @swc-node/register prisma/seed.ts) > "$LOGS/$TAG-seed-pharmacy.log" 2>&1 || fail "pharmacy migrate/seed" "$LOGS/$TAG-seed-pharmacy.log"
+(cd "$(S kiorly-lab)/apps/api" && DATABASE_URL="$(DB ${TAG}_kiorly_lab)" npm exec -- prisma migrate deploy && DEMO_SEED_ALLOWED=true KIORLY_ENV=local KIOREX_BASE_URL=http://localhost:$P_KIOREX DATABASE_URL="$(DB ${TAG}_kiorly_lab)" npx tsx src/seed/seed.ts) > "$LOGS/$TAG-seed-lab.log" 2>&1 || fail "lab migrate/seed" "$LOGS/$TAG-seed-lab.log"
 # every stored URL points at the private ports (the Kiorex seed writes the shared default ports into the dev partner registrations)
 $PSQL -d ${TAG}_kiorex_platform -c "update \"PartnerRegistration\" set \"baseUrl\" = case when kind = 'PHARMACY' then 'http://localhost:$P_PHARMACY' when kind in ('LAB','LAB_NURSE') then 'http://localhost:$P_LAB' else \"baseUrl\" end" \
   -c "update \"ProductRegistration\" set \"webhookUrl\" = 'http://localhost:$P_CLINIC/api/v1/feature-flags/kiorex/changed' where product = 'kiorly-clinic'" >/dev/null 2>&1 || true
