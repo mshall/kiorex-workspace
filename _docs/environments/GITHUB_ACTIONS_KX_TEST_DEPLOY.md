@@ -51,13 +51,13 @@ The role trust must allow both classic (`repo:mshall/<repo>:*`) and custom (`rep
 
 | Repo | Workflow on `main` | OIDC assume | Auto path (CI → Deploy) | Notes |
 |---|---|---|---|---|
-| `clinics-management` | **Deploy to AWS** | OK (live) | push `main` (omit `[skip ci]`) | Live App Runner; success `47675487683` |
-| `kiorex-platform` | **Deploy to kx-test** on `main` (`d6947d16` tip) | OK | after `ci` green on `main` | Tip Deploy run `47706548744` (OIDC OK); OpenTofu staging stays manual |
+| `clinics-management` | **Deploy to AWS** | OK (live) | push `main` (omit `[skip ci]`) | Live App Runner tip `9e78f9f1` (CAS); success `47736625665`. Pre-push skips local `ci:test` |
+| `kiorex-platform` | **Deploy to kx-test** on `main` (`b613f856`) | OK | after `ci` green on `main` | Prior Deploy `47742930076` (`6fe67dfd`); W2 tip Deploy follows main ci |
 | `kiorex-account` | **Deploy to kx-test** | OK | blocked: dark axe on IdP/register | Full release success `47700525766` (dispatch) |
-| `kiorly-pharmacy` | **Deploy to kx-test** | OK | after `CI` green | Full release success `47699997417` (auto) + `47699220413` |
-| `kiorly-lab` | **Deploy to kx-test** | OK | after `CI` green | Full release success `47699292196` (dispatch) |
-| `kiorly-radiology` | **Deploy to kx-test** | OK | blocked: dark axe (`#orgchip` etc.) | Full release success `47699531604` (dispatch) |
-| `kiorly-dental` | **Deploy to kx-test** | OK | blocked: dark axe (`.org-name` etc.) | Full release success `47700528849` (dispatch) |
+| `kiorly-pharmacy` | **Deploy to kx-test** | OK | after `CI` green | Adapter tip Deploy `47836353446` success |
+| `kiorly-lab` | **Deploy to kx-test** | OK | after `CI` green | Adapter tip Deploy `47803020839` success |
+| `kiorly-radiology` | **Deploy to kx-test** | OK | blocked: dark axe (`#orgchip` etc.) | Adapter tip Deploy `47836359755` (dispatch) |
+| `kiorly-dental` | **Deploy to kx-test** | OK | blocked: dark axe (`.org-name` etc.) | Adapter tip Deploy `47836367003` (dispatch) |
 | `kiorex-workspace` | reusable **kx-test release** | via caller OIDC | called by products | S3 lock → `deploy.sh test` → smoke |
 | `kiorly` (staff Expo) | CI only | n/a | n/a | No AWS host image by design |
 

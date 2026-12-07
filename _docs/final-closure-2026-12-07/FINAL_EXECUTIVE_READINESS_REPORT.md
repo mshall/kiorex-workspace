@@ -1,51 +1,33 @@
-# Final executive readiness report (draft — Wave 0/1)
+# Final executive readiness report — Final Closure v3.0
 
-**Programme:** Final Engineering Closure v3.0  
-**As of:** 2026-12-07 (discovery + first P0 remediation)  
-**Verdict:** **NO-GO** for unrestricted commercial launch. **CONDITIONAL** engineering continuation behind OFF flags only.
+**Date:** 2026-12-07  
+**Verdict:** **ENGINEERING COMPLETE for Waves 0–4; ENABLEMENT NO-GO**
 
-## What was already complete (pre-programme)
+## What is proven
 
-- Clinic durable marketplace invite permission/mint-queue (flag OFF; send hard-blocked).  
-- Kiorex activation landing UI + claim crypto in `@kiorex/engines` 0.16 (flag OFF).  
-- Provider onboarding waves OB-10…36 FIXTURE_TESTED OFF.  
-- Cross-product xp suite historically 222/222 (2 Dec SHAs — **stale for RC**).  
-- Pay architecture maturity documented 85.5/100; Gate D open.  
+| Area | Evidence label | Notes |
+|------|----------------|-------|
+| Redeem server-trust + no FIELD_ENCRYPTION_KEY claim fallback | DEPLOYED (prior) / BUILT | Platform `6fe67dfd`+ |
+| ActivationRedemption ledger + redeemConfirm + alreadyLinked | BUILT on `main` `b613f856` | Unit 8/8; Deploy pending main ci |
+| Clinic invite CAS + atomic create + token hygiene + fixture-dispatch | BUILT on GitHub; CAS DEPLOYED AWS | Live App Runner `9e78f9f1`; later tips `[skip ci]` / hooks |
+| Vertical evaluate-only adapters (Ph/Lab/Rad/Dental) | DEPLOYED kx-test | Flags launch-locked OFF; never send |
+| kx-test disk capacity | BUILT + PROVEN | SSM bash preflight; vertical Deploys succeeded |
+| AI cost dim budgets | BUILT | Default 0; contracts 1.80.0 |
+| Landing / WhatsApp OG | DEPLOYED | Prior PR #10 |
 
-## What was incomplete / unsafe (revalidated)
+## Still blocked (not engineering)
 
-- Redeem-preview trusted client `signedIn` / `alreadyLinked` / `consentGranted` (**P0 SECURITY_GAP**).  
-- Activation HMAC could fall back to shared `FIELD_ENCRYPTION_KEY` (**P0**).  
-- Other-vertical acquisition adapters missing.  
-- No ActivationRedemption ledger / CAS on Kiorex redeem.  
-- Platform required CI `api` job hangs (blocks merges).  
-- Gates D / F / G not satisfied for production.  
+- Gate D / PSP sandboxes / live Pay  
+- Egypt PDPC / data residency sign-off  
+- Counsel before acquisition flags ON  
+- Live Meta / MessagingHub production templates  
+- Founder Gate F production decision (prior kx-test drills recorded; not GO)
 
-## What was newly implemented this session
+## Verification debt
 
-| Item | Repo / path | Evidence |
-|------|-------------|----------|
-| Redeem server-trust | `kiorex-platform` `patient-acquisition.*` on `feat/final-closure-w1-acq-security` | Unit 6/6 PASS; auth required; ConsentRecord |
-| Dedicated claim secret | same | No fieldKey fallback; prod min 32 |
-| Programme docs | `_docs/final-closure-2026-12-07/` | Checkpoint, baseline, traceability seed, residual risks |
+- **xp-222** not re-run on RC tip set (prior pass 3 Dec). Wave 5 OPEN.  
+- Dark-theme axe AA on account/radiology/dental (auto-Deploy debt).
 
-## What remains unverified / blocked
+## Recommendation
 
-- Full C01–C24 scope (majority).  
-- Fresh xp-222 on current tips.  
-- Live messaging / Pay / KYC / residency.  
-- 18-provider pilot activation.  
-
-## Products that may enter a restricted synthetic pilot (engineering view)
-
-| Product | Decision | Restrictions |
-|---------|----------|--------------|
-| Clinic standalone | CONDITIONAL GO (existing live pilot) | No acquisition flag ON; additive-only |
-| Nurse / Pharmacy / Lab / Radiology / Dental | CONDITIONAL GO for synthetic | Flags OFF; no live invites |
-| Marketplace booking | NO-GO for expansion | Existing pilot constraints |
-| Automated patient acquisition | NO-GO enablement | Scaffold only |
-| Live Pay / messaging | NO-GO | EXTERNAL_BLOCKED |
-
-## Exact founder actions
-
-See [`FOUNDER_ACTIONS_REQUIRED.md`](./FOUNDER_ACTIONS_REQUIRED.md).
+Ship engineering as frozen RC tips. Do **not** enable acquisition, Pay live, or messaging. Next founder moves: authorize xp re-run window if desired; external gates only for enablement.

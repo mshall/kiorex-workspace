@@ -12,7 +12,7 @@
 | Clinic App Runner rollback path known | PARTIAL | Deploy docs; AWS Clinic path unchanged this programme |
 | Pay load test kx-test | DEFERRED | Founder deferred until PSP sandbox |
 | Activation claim secret rotation plan | **DOCUMENTED** | See below — rotate before flag ON; no live redeem yet |
-| kx-test disk capacity preflight | **BUILT** | `kx-test-disk-guard.sh` + SSM preflight in `gha-kx-test-release.sh` (auto prune unused images only) |
+| kx-test disk capacity preflight | **BUILT + PROVEN** | `kx-test-disk-guard.sh` + SSM bash/base64 preflight in `gha-kx-test-release.sh`; pharmacy/rad/dental Deploy success 7 Dec after dash fix |
 
 ## Activation claim secret rotation (before enablement)
 

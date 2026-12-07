@@ -2,7 +2,8 @@
 
 **Date:** 2026-12-07  
 **Programme:** Final Closure  
-**Push/deploy:** not authorized by this doc alone  
+**Push/deploy:** merged + DEPLOYED kx-test 7 Dec 2026 (flags OFF)  
+
 
 Evaluate-only scaffolds for consent-based Kiorex marketplace invitation eligibility after local registration. Flags stay **launch-locked OFF**. **Never send** WhatsApp/SMS; no MessagingHub live dispatch from these adapters.
 
