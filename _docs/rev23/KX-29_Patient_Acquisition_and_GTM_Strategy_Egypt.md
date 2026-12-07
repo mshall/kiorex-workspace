@@ -12,7 +12,7 @@ Tags: Go-to-market · Egypt · 30/60/90 · 6 and 12 months · Playbooks · Geogr
 |---|---|
 | DOCUMENT | KX-29 |
 | REVISION | Rev 2.7 · Growth Edition (25 November 2026) |
-| STATUS | Proposed strategy (hypotheses); the engine deliverables of Phases 1 to 4 are built locally, not deployed; founder confirmation of the 50/25/15/10 interpretation is an Open decision |
+| STATUS | Budget ceiling and literal 50/25/15/10 split approved 7 Dec 2026 (reading B, liquidity-gate staging kept). Engine deliverables of Phases 1 to 4 are built locally, not deployed. KX-13/KX-14 reconciliation remains open. |
 | OWNER ROLE | Chief Marketing Officer, with Head of Growth |
 | AUDIENCE | Founders, marketing, field operations, finance, investors |
 | RELATED | KX-14; KX-13; KX-17; KX-27; KX-30; KX-31; KX-32; KX-33 |
@@ -74,7 +74,7 @@ The founder supplied a four-way split of patient acquisition. The interpretation
 
 <!-- kx-diagram: acquisition-ladder -->
 
-> **Open question** Is 50/25/15/10 (a) the share of attended new patients by acquisition channel group, (b) the share of the patient-marketing budget, or (c) both? Default until the founder answers: (a) for the patient mix and an independently justified budget (section 09), with (b) shown as an alternative so finance can see the literal reading.
+> **Decided 7 Dec 2026** The founder approved the marketing budget split (canvas `growth-budget`, `_docs/founder-approvals/DECISIONS.json`). EGP 150,000 per month is the planning ceiling. The money split is reading B in section 09 (literal 50/25/15/10). The table below stays the measurement hypothesis for the attended-patient mix. Staging in section 09 still applies: the full EGP 150,000 only after the liquidity gate.
 
 | Share | Channel group (interpretation, NEEDS_HUMAN confirm) | Why it should hold | How the engine measures it | Kill or pivot test |
 |---|---|---|---|---|
@@ -141,7 +141,7 @@ Month 1 is January 2027 (KX-14 section 08); today is 24 Nov 2026. The first colu
 Month 12 is the earliest point at which the marketing budget should step above its first tier (section 09).
 
 ## 09 Budget hypotheses
-> **Warning** The figures below are an illustrative budget supplied for planning (EGP 150,000 per month). They are hypotheses, not approved spend, and they have not been reconciled with KX-14 section 09 (patient acquisition 30 percent of sales and marketing) or KX-13 (sales and marketing USD 25,000 per month at the start). Reconciling them is an Open decision for the CEO and finance.
+> **Approved 7 Dec 2026** EGP 150,000 per month is the planning ceiling, and reading B (literal 50/25/15/10) is the approved budget split. The full amount applies only after the liquidity gate (staging below). Reconciliation with KX-14 section 09 (patient acquisition 30 percent of sales and marketing) and KX-13 (sales and marketing USD 25,000 per month at the start) is still open for the CEO and finance.
 
 Two readings of the founder's split applied to EGP 150,000 per month (the second is the literal application, kept for transparency):
 

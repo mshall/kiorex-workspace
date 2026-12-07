@@ -1,996 +1,1653 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T00:03:37.405Z",
+  "updatedAt": "2026-12-07T00:11:06.475Z",
   "source": "canvas:founder-approval-engineering-backlog",
   "sidecarKey": "founder-decisions-v1",
-  "summary": {
+  "note": "Synced from the canvas sidecar on 7 Dec 2026. approve means proceed on the recommended path, including the safety steps that path names. Flags, live Pay, live messaging and acquisition invites were not turned on where a prerequisite in youDo is still open. postpone, reject, need_info and undecided were not implemented.",
+  "counts": {
     "total": 109,
     "approve": 88,
-    "undecided": 21,
-    "note": "Sidecar at sync time had 88 approve and 21 undecided. The chat prompt listed 67; later canvas clicks are included."
+    "approve_build_only": 0,
+    "postpone": 0,
+    "reject": 0,
+    "need_info": 0,
+    "undecided": 21
   },
-  "policy": "approve proceeds on the item's own recommended path. Launch-locked Clinic rows stay OFF until a per-organisation snapshot. approve_build_only (none in this batch) never enables flags, live Pay, live messaging, or acquisition invites. postpone, reject, need_info, and undecided are not implemented. Items whose own text requires counsel, a vendor, or a proof stay off while those rows are undecided or the proof is missing.",
   "decisions": {
     "CM01": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:58:14.156Z",
-      "title": "Bump Clinic shared engines pin",
       "area": "Clinic existing (CM)",
-      "execution": "already_satisfied",
-      "executionNote": "Clinic package.json pins @kiorex/engines 0.16.0, the same version as kiorex-v2/kiorex-engines. No further pin bump."
+      "title": "Bump Clinic shared engines pin",
+      "what": "Clinic still vendors an older @kiorex/engines tarball. Newer world-class features need modules that only exist in newer engines.",
+      "youDo": "Approve bumping Clinic to the agreed engines version and shipping that via the normal dual-branch (main + kiorex) process.",
+      "doneWhen": "Clinic package.json/vendor pin matches workspace engines; CI green.",
+      "engStateAtTriage": "Proposed MUST — not approved",
+      "execution": {
+        "state": "already_satisfied",
+        "next": "Clinic already pins @kiorex/engines 0.16.0 (vendor tarball), newer than the 0.13.x the 4 Dec review required. No further bump."
+      }
     },
     "CM02": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:58:29.218Z",
-      "title": "One messaging sender (ADR-101)",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "MessagingHub client is built. This approval adopts the SHADOW to PRIMARY plan. clinic.comms_via_hub stays launch-locked OFF. Legacy senders stay until a per-family parity report is clean."
+      "title": "One messaging sender (ADR-101)",
+      "what": "Clinic still has legacy WhatsApp/SMS/email senders plus the MessagingHub path. Two paths mean two consent/retry/log stories.",
+      "youDo": "Approve SHADOW→PRIMARY cutover plan per message family, then removal of legacy senders after parity.",
+      "doneWhen": "All Clinic patient/staff messages go only through MessagingHub; legacy senders removed.",
+      "engStateAtTriage": "Hub BUILT; legacy still DEPLOYED on live pilot",
+      "execution": {
+        "state": "approved_hold",
+        "next": "MessagingHub is built; legacy WhatsApp/SMS/email senders stay the live path. Do not switch a family to PRIMARY or delete a legacy sender until a shadow parity report exists. clinic.comms_via_hub stays launch-locked."
+      }
     },
     "CM03": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:58:42.840Z",
-      "title": "Per-weekday hours + holiday exceptions",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "Weekday hours and exceptions are built. clinic.branch_hours_v2 stays launch-locked OFF until a per-organisation snapshot."
+      "title": "Per-weekday hours + holiday exceptions",
+      "what": "Today opening hours are two strings for the whole week. No Ramadan/Eid/branch closure calendar.",
+      "youDo": "Approve adding branch weekday hours + dated exceptions that the slot engine must honour (parity when empty).",
+      "doneWhen": "Slots respect weekday hours and exceptions; tests prove no change when exceptions empty.",
+      "engStateAtTriage": "Proposed MUST",
+      "execution": {
+        "state": "built_flag_off",
+        "next": "clinic.branch_hours_v2 is on main, launch-locked OFF. Per-organisation enablement still needs a Kiorex snapshot. Not turned on."
+      }
     },
     "CM04": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:58:50.622Z",
-      "title": "Richer patient demographics",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "Optional demographics are built. clinic.patient_profile_v2 stays launch-locked OFF."
+      "title": "Richer patient demographics",
+      "what": "Optional address, emergency contact, preferred language/channel, insurance memberships — fields competitors treat as standard.",
+      "youDo": "Approve adding these optional fields (encrypted where required) without forcing every clinic to fill them.",
+      "doneWhen": "Fields in schema/API/UI; unused clinics unchanged.",
+      "engStateAtTriage": "Proposed MUST",
+      "execution": {
+        "state": "built_flag_off",
+        "next": "clinic.patient_profile_v2 is on main, launch-locked OFF. Not turned on."
+      }
     },
     "CM05": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:58:59.035Z",
-      "title": "Signed clinical note versions",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "Signed note snapshots and history are built. No flag flip in this sync."
+      "title": "Signed clinical note versions",
+      "what": "Signed notes need immutable snapshots + hash + version history/diff when re-signed.",
+      "youDo": "Approve versioned signed-note storage and clinician-facing history UI.",
+      "doneWhen": "Sign/re-sign snapshots with hash; history + diff available.",
+      "engStateAtTriage": "Proposed MUST",
+      "execution": {
+        "state": "built_flag_off",
+        "next": "EncounterNoteSnapshot is on main (no flag; history view stays dark until backfill). Not shown on the live pilot from this approval."
+      }
     },
     "CM06": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:59:07.218Z",
-      "title": "Insurance / TPA on shared engine",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "insuranceCore adoption is built behind clinic.insurance_v2, launch-locked OFF. MANUAL/MOCK only."
+      "title": "Insurance / TPA on shared engine",
+      "what": "Move payers onto engines insuranceCore (registry, prices, pre-auth FSM, denial codes) instead of ad-hoc Clinic paths.",
+      "youDo": "Approve adopting insuranceCore for Clinic (still MANUAL/MOCK until real payers).",
+      "doneWhen": "Clinic insurance flows use the shared engine; fixtures green.",
+      "engStateAtTriage": "Proposed MUST",
+      "execution": {
+        "state": "built_flag_off",
+        "next": "clinic.insurance_v2 is on main, launch-locked OFF. Real payers stay manual/mock. Not turned on."
+      }
     },
     "CM07": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:59:13.718Z",
-      "title": "Invoice lifecycle from money facts",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "Invoice status is derived in SHADOW. clinic.invoice_lifecycle stays OFF. postRevenue remains the only revenue write."
+      "title": "Invoice lifecycle from money facts",
+      "what": "Invoice status/balance should derive from allocations and credit notes; void only via a linked credit note; patient statement.",
+      "youDo": "Approve changing invoice status computation (money-sensitive — review carefully for Dr Ahmed).",
+      "doneWhen": "Balances match allocations; void path audited; statement exists.",
+      "engStateAtTriage": "Proposed MUST",
+      "execution": {
+        "state": "built_flag_off",
+        "next": "clinic.invoice_lifecycle is on main, launch-locked OFF. postRevenue stays the only revenue path. Not turned on."
+      }
     },
     "CM08": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:59:24.284Z",
-      "title": "Staff licence expiry alerts",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "60/30/7 alerts and warn-on-sign are behind clinic.credential_expiry_v2, OFF. Hard-block of signing was not requested."
+      "title": "Staff licence expiry alerts",
+      "what": "Adopt engines credentialExpiry: 60/30/7-day alerts; warn at signing if licence expired. Blocking sign is a separate later decision.",
+      "youDo": "Approve alerts + warn-on-sign (say if you also want hard-block).",
+      "doneWhen": "Alerts fire; sign shows warning; no silent expired licences.",
+      "engStateAtTriage": "Proposed MUST",
+      "execution": {
+        "state": "built_flag_off",
+        "next": "clinic.credential_expiry_v2 is warn-only and launch-locked OFF. Blocking a signature is a separate decision. Not turned on."
+      }
     },
     "CM09": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:59:31.542Z",
-      "title": "Data-protection operations UI",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "Data-request workflow exists. Disposal stays disabled until a counsel retention schedule (counsel rows are still undecided)."
+      "title": "Data-protection operations UI",
+      "what": "Patient access/portability/erasure/objection requests with identity check, retention, disposal — using engines dataProtection.",
+      "youDo": "Approve product screens + jobs; counsel still owns retention periods separately.",
+      "doneWhen": "Staff can run DSR workflow; identity gate before release.",
+      "engStateAtTriage": "Engine BUILT; Clinic ops Proposed MUST",
+      "execution": {
+        "state": "built_flag_off",
+        "next": "clinic.data_retention_v2 is on main, launch-locked OFF. Disposal stays disabled. Not turned on."
+      }
     },
     "CM10": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:59:38.359Z",
-      "title": "Accountant export + tax lines",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "Accountant CSV/XLSX is behind clinic.accountant_export, OFF. No tax-authority filing."
+      "title": "Accountant export + tax lines",
+      "what": "Shared ledgerExport CSV/XLSX (invoices, credit notes, payments, VAT lines). No tax-authority filing.",
+      "youDo": "Approve adopting ledgerExport for Clinic accountant export.",
+      "doneWhen": "One export format shared with other verticals; no ETA integration.",
+      "engStateAtTriage": "Proposed MUST",
+      "execution": {
+        "state": "built_flag_off",
+        "next": "clinic.accountant_export is on main, launch-locked OFF. No filing to any authority. Not turned on."
+      }
     },
     "CM11": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:59:43.400Z",
-      "title": "Pre-arrival e-check-in",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "Implemented this session behind clinic.prearrival_checkin, launch-locked OFF. Reminders are unchanged while the flag is OFF."
+      "title": "Pre-arrival e-check-in",
+      "what": "Link with 24h reminder: confirm demographics, forms, consent, “on my way”; desk sees completion.",
+      "youDo": "Approve building this flow (depends on CM02/CM04).",
+      "doneWhen": "Patients can complete pre-arrival; desk board shows status.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "in_progress_local",
+        "next": "clinic.prearrival_checkin is implemented in the Clinic working tree, launch-locked OFF, not committed. Not turned on."
+      }
     },
     "CM12": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:59:47.346Z",
-      "title": "Waiting-room display",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Waiting-room v2 is not built in this session. The current ticket-only display stays. No PHI is added to it."
+      "title": "Waiting-room display",
+      "what": "Public display with ticket numbers only (no names), wait estimate, optional bilingual call.",
+      "youDo": "Approve privacy-safe waiting-room mode.",
+      "doneWhen": "Display mode ships without PHI on the screen.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "in_progress_local",
+        "next": "clinic.queue_display_v2 lanes (tickets, clinician, room, estimated wait; no patient names) added in the Clinic working tree, launch-locked OFF. Spoken call only when the flag is ON. Not turned on."
+      }
     },
     "CM13": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:59:50.438Z",
-      "title": "Rooms & equipment as bookable resources",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Rooms & equipment as bookable resources",
+      "what": "Registry of rooms/equipment; slot engine blocks double-booking when a visit type needs a resource.",
+      "youDo": "Approve resource booking in the slot engine.",
+      "doneWhen": "Conflicts detected; existing label-only setups migrate safely.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Next Clinic build after CM11/CM12 land: room and equipment registry behind clinic.room_resources OFF."
+      }
     },
     "CM14": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-06T23:59:53.417Z",
-      "title": "Configurable reminder plans",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Configurable reminder plans",
+      "what": "Per appointment-type offsets/channels/prep text via hub; keep today’s 24h/2h as default.",
+      "youDo": "Approve configurable plans after CM02 hub cutover.",
+      "doneWhen": "Clinics can customise; default unchanged.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Reminder plans per appointment type behind clinic.reminder_plans OFF. Default remains 24h/2h."
+      }
     },
     "CM15": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:03.400Z",
-      "title": "Multi-observation vitals",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Multi-observation vitals",
+      "what": "Several timestamped vitals per visit, ranges, BMI, out-of-range flags, paediatric percentiles.",
+      "youDo": "Approve moving general clinics off single encounter columns.",
+      "doneWhen": "VitalsObservation model used; UI shows history.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Timestamped vitals behind clinic.vitals_v2 OFF."
+      }
     },
     "CM16": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:09.779Z",
-      "title": "Price list linked to appointment types",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Price list linked to appointment types",
+      "what": "Catalogue items + branch overrides; resolve contract→branch→tenant→fallback.",
+      "youDo": "Approve price-resolution order (affects invoices).",
+      "doneWhen": "Resolver documented and tested; invoices use it.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Price-list link and branch overrides behind the flag in clinic-modifications.json. Parity test required before any ON."
+      }
     },
     "CM17": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:14.238Z",
-      "title": "Packages / session bundles",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Packages / session bundles",
+      "what": "Package templates, redemption at checkout, expiry warnings, per-session revenue release.",
+      "youDo": "Approve packages product behaviour.",
+      "doneWhen": "Checkout suggests redemption; liability/revenue rules correct.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Packages / session bundles. Build behind an OFF flag."
+      }
     },
     "CM18": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:18.475Z",
-      "title": "Instalments (no auto-charge)",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Instalments (no auto-charge)",
+      "what": "KVF instalment status/splits on operations/packages; nothing auto-charged.",
+      "youDo": "Approve instalment tracking UI (payment still manual/pay-link).",
+      "doneWhen": "Splits tracked; no automatic card charge.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Instalment schedules with no auto-charge. Fail closed on card capture."
+      }
     },
     "CM19": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:22.646Z",
-      "title": "Discount approval threshold",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Discount approval threshold",
+      "what": "Configurable % threshold, reason codes, maker-checker, discount report. Default stays 15%.",
+      "youDo": "Approve maker-checker discounts (or keep simple 15% default).",
+      "doneWhen": "Above-threshold discounts need approval record.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Discount approval threshold. Build behind an OFF flag."
+      }
     },
     "CM20": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:24.708Z",
-      "title": "Explicit doctor commission rules",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Explicit doctor commission rules",
+      "what": "Replace Employee.commissionPercent with CommissionRule rows (doctor share, not Kiorex marketplace commission).",
+      "youDo": "Approve migration of percents into rules.",
+      "doneWhen": "Rules drive share; column read-only.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Explicit doctor commission rules. Build behind an OFF flag."
+      }
     },
     "CM21": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:27.617Z",
-      "title": "Patient feedback via shared engine",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Patient feedback via shared engine",
+      "what": "Post-visit survey through hub, NPS, complaint tickets — replace unused Clinic feedback tables.",
+      "youDo": "Approve replacing local feedback with engines feedback (Kiorex collects once per founder rule).",
+      "doneWhen": "Hub survey path live behind flags; old tables retired/migrated.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Patient feedback via the shared engine. Do not add a second feedback store."
+      }
     },
     "CM22": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:30.975Z",
-      "title": "Incident register for general clinics",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Incident register for general clinics",
+      "what": "Expose N05 incident register (report, two-person review, actions, close) beyond nurse-only paths.",
+      "youDo": "Approve exposing incident register to general clinics.",
+      "doneWhen": "General clinic staff can run the register.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Incident register for general clinics."
+      }
     },
     "CM23": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:34.787Z",
-      "title": "Recall / follow-up campaigns",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Recall / follow-up campaigns",
+      "what": "followupReminders engine: rules, due list, marketing consent, sends via hub.",
+      "youDo": "Approve recall campaigns product.",
+      "doneWhen": "Due list + consented sends work.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Recall / follow-up campaigns behind an OFF flag. No live sends."
+      }
     },
     "CM24": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:38.946Z",
-      "title": "Waitlist offer accept path",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Waitlist offer accept path",
+      "what": "Finish first-acceptance-wins hold/confirm and priority rules shared with KVF waitlist.",
+      "youDo": "Approve completing waitlist offers (Clinic WAITLIST_OFFER still lacks a Kiorex handler separately).",
+      "doneWhen": "Accept path race-safe; priorities documented.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Waitlist offer accept path."
+      }
     },
     "CM25": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:41.721Z",
-      "title": "Named permission capabilities",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Named permission capabilities",
+      "what": "Capabilities like view money / refund / sign / export evaluated beside today’s grants; publish diff.",
+      "youDo": "Approve capability model rollout (RBAC change).",
+      "doneWhen": "Side-by-side parity report; then cut over.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Named permission capabilities."
+      }
     },
     "CM26": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:45.530Z",
-      "title": "Approved leave blocks slots",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Approved leave blocks slots",
+      "what": "Approved leave blocks clinician slots and lists affected appointments; does not auto-cancel.",
+      "youDo": "Approve leave→calendar blocking behaviour.",
+      "doneWhen": "Slots blocked; desk sees affected list.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Approved leave blocks slots."
+      }
     },
     "CM27": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:49.354Z",
-      "title": "Calendar drag/resize",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Calendar drag/resize",
+      "what": "Drag reschedule/resize with existing overlap dialog; side-by-side clinician day columns.",
+      "youDo": "Approve calendar interaction upgrade.",
+      "doneWhen": "Drag/resize respects slot rules.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Calendar drag/resize."
+      }
     },
     "CM28": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:52.387Z",
-      "title": "Clinical letters / certificates PDF",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Clinical letters / certificates PDF",
+      "what": "Templates with merge fields; sealed PDF + verification QR; Arabic via shared font.",
+      "youDo": "Approve letter product + font path dependency.",
+      "doneWhen": "Letters issue with QR verification like prescriptions.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Clinical letters / certificates PDF."
+      }
     },
     "CM29": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:00:58.384Z",
-      "title": "Order sets & in-house tests",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Order sets & in-house tests",
+      "what": "Order sets per clinician/specialty; in-house tests/procedures linked to catalogue → invoice.",
+      "youDo": "Approve order-set feature.",
+      "doneWhen": "Orders hit invoice correctly.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Order sets and in-house tests."
+      }
     },
     "CM30": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:01.222Z",
-      "title": "Clinician task inbox",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Clinician task inbox",
+      "what": "One inbox: results to ack, unsigned notes, patient requests — web + staff app.",
+      "youDo": "Approve clinician inbox product.",
+      "doneWhen": "Inbox lists actionable items across surfaces.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Clinician task inbox."
+      }
     },
     "CM31": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:03.888Z",
-      "title": "Patient medication list + reconcile",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Patient medication list + reconcile",
+      "what": "Active meds list; reconcile each visit; safety checks read it. Controlled drugs stay blocked; eRx not “nationally valid”.",
+      "youDo": "Approve meds list (clinical safety feature).",
+      "doneWhen": "Reconcile workflow in visit; checks use list.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Patient medication list and reconcile."
+      }
     },
     "CM32": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:07.788Z",
-      "title": "Patient app touchpoints for general clinics",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Patient app touchpoints for general clinics",
+      "what": "Upcoming visits, receipts, released results, forms due — each behind consent + its own flag.",
+      "youDo": "Approve which patient-side surfaces general clinics get.",
+      "doneWhen": "Flagged surfaces live with consent checks.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Patient app touchpoints, each behind its own flag and consent."
+      }
     },
     "CM33": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:11.688Z",
-      "title": "Consumables / product inventory",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Consumables / product inventory",
+      "what": "Lots/expiry, deductions from visits/ops, low-stock alerts, product lines on invoices.",
+      "youDo": "Approve inventory for general clinics.",
+      "doneWhen": "Stock moves audited; invoices can include products.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Consumables / product inventory."
+      }
     },
     "CM34": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:14.422Z",
-      "title": "Specialty clinical templates",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Specialty clinical templates",
+      "what": "Human sign-off for top Egyptian polyclinic specialties (IM, paeds, OB/GYN, derm, ortho). Content, not code.",
+      "youDo": "Prioritise and clinically sign off template packs.",
+      "doneWhen": "Templates approved for those specialties.",
+      "engStateAtTriage": "Proposed SHOULD — human content",
+      "execution": {
+        "state": "not_started",
+        "next": "Specialty clinical templates."
+      }
     },
     "CM35": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:16.913Z",
-      "title": "Accessibility & theme parity",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Accessibility & theme parity",
+      "what": "Axe on every route EN/AR light/dark; light default; grey dark; ban hard-coded JSX strings.",
+      "youDo": "Approve investment to fix contrast/a11y across Clinic (related to current red CI on other verticals).",
+      "doneWhen": "Axe clean on required matrix; lint blocks hard-coded text.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Accessibility and theme parity."
+      }
     },
     "CM36": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:23.763Z",
-      "title": "Staff-app front-desk mode",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Staff-app front-desk mode",
+      "what": "Check-in, call next, collect/print receipt (Bluetooth thermal) via existing APIs.",
+      "youDo": "Approve building front-desk mode (NICE).",
+      "doneWhen": "Mode ships on staff app.",
+      "engStateAtTriage": "Proposed NICE",
+      "execution": {
+        "state": "not_started",
+        "next": "Staff-app front-desk mode."
+      }
     },
     "CM37": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:27.013Z",
-      "title": "Recurring appointment series",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Recurring appointment series",
+      "what": "Weekday patterns, skip closed days (needs CM03), move this-and-following.",
+      "youDo": "Approve recurring series (NICE).",
+      "doneWhen": "Series create/edit respects closures.",
+      "engStateAtTriage": "Proposed NICE",
+      "execution": {
+        "state": "not_started",
+        "next": "Recurring appointment series."
+      }
     },
     "CM38": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:29.488Z",
-      "title": "Group sessions seat model",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Group sessions seat model",
+      "what": "Keep group seats separate from Appointment; block 1:1 on used slots (you already approved Group classes menu).",
+      "youDo": "Approve seat-model linkage rules.",
+      "doneWhen": "Group seats don’t collide with 1:1 slots.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Group sessions seat model."
+      }
     },
     "CM39": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:32.138Z",
-      "title": "Visit-plan pause/resume/extend for general clinics",
       "area": "Clinic existing (CM)",
-      "execution": "queued",
-      "executionNote": "Approved. Not started in this session. Flags stay as they are. Pilot behaviour does not change."
+      "title": "Visit-plan pause/resume/extend for general clinics",
+      "what": "Expose pause/resume/extend on clinic visit plans; GKN1 remains the nurse gate.",
+      "youDo": "Approve exposing these controls to general clinics.",
+      "doneWhen": "Controls available under correct flags.",
+      "engStateAtTriage": "Proposed SHOULD",
+      "execution": {
+        "state": "not_started",
+        "next": "Visit-plan pause/resume/extend for general clinics under the existing flags. GKN1 stays the nurse gate."
+      }
     },
     "CM40": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:34.780Z",
-      "title": "Onboarding provider-policy strip (OB-22)",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "Provider-policy strip is already built. clinic.onboarding_provider_policy stays launch-locked OFF. Document reading stays a fixture."
+      "title": "Onboarding provider-policy strip (OB-22)",
+      "what": "Gate policy strip/route behind clinic.onboarding_provider_policy so OFF clinics stay identical.",
+      "youDo": "Approve shipping behind OFF flag (then later gate ON).",
+      "doneWhen": "Flag OFF = no behaviour change; ON = strip + route.",
+      "engStateAtTriage": "Proposed MUST (wave 3)",
+      "execution": {
+        "state": "built_flag_off",
+        "next": "clinic.onboarding_provider_policy (OB-22) is built and launch-locked OFF. Not turned on."
+      }
     },
     "CM41": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:38.188Z",
-      "title": "Onboarding engine + credential events (wave 3)",
       "area": "Clinic existing (CM)",
-      "execution": "built_flag_off",
-      "executionNote": "Wave 3 onboarding engine and credential events are built. clinic.onboarding_engine and clinic.credential_events stay OFF until a per-organisation snapshot."
+      "title": "Onboarding engine + credential events (wave 3)",
+      "what": "One OnboardingRecord FSM per org; lapsed licence restricts prescribing/listing; staff-invite credentials; credential events; org-import receiver.",
+      "youDo": "Approve adopting engine onboarding state as source of truth for Clinic.",
+      "doneWhen": "Engine record is the only FSM; events emit as designed.",
+      "engStateAtTriage": "Proposed MUST (wave 3)",
+      "execution": {
+        "state": "built_flag_off",
+        "next": "clinic.onboarding_engine, clinic.credential_events and clinic.org_import_receiver are built and launch-locked OFF. Not turned on."
+      }
     },
     "Clinic-credit-deploy": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:01:40.500Z",
-      "title": "Live wallet daily-repair deploy approval",
       "area": "Clinic existing (CM)",
-      "execution": "approved_recorded",
-      "executionNote": "Approval recorded for the wallet daily-repair rollout. This session does not redeploy AWS. The race fix is already in the Clinic codebase; a main push without [skip ci] is what ships it to the pilot."
+      "title": "Live wallet daily-repair deploy approval",
+      "what": "A money race fix (FOR UPDATE per wallet in daily credit repair) historically needed in-session founder approval in deploy-all.",
+      "youDo": "Confirm whether that specific rollout is still pending or already superseded by later live deploys; if pending, approve inside the deploy session.",
+      "doneWhen": "Live image includes the fix; credits:drift checked around first repair.",
+      "engStateAtTriage": "Verify against current live tip — do not assume",
+      "execution": {
+        "state": "code_on_main",
+        "next": "SELECT … FOR UPDATE daily repair is in credit-wallet.service.ts on main. Deploy to AWS run 47675487683 succeeded for main b0ba877c. A live credits:drift check around the next daily repair is still UNVERIFIED. No new deploy from this session."
+      }
     },
     "OB-14": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:05.284Z",
-      "title": "Applicant portal flag ON",
       "area": "Onboarding",
-      "execution": "held_precondition",
-      "executionNote": "Built, flag stays OFF. The item requires an Arabic/a11y pass and a malware-path review before ON. The real scanner host is not provisioned."
+      "title": "Applicant portal flag ON",
+      "what": "Self-serve provider applicant portal (uploads, checklist) already built behind kiorex.provider_applicant_portal.",
+      "youDo": "Approve Arabic/a11y + malware path review, then record gate and turn flag ON.",
+      "doneWhen": "Flag ON in chosen env; applicants can use portal safely.",
+      "engStateAtTriage": "BUILT / FIXTURE_TESTED, OFF",
+      "execution": {
+        "state": "approved_hold",
+        "next": "Applicant portal is BUILT and OFF. Arabic/a11y and malware-path review are still open, so kiorex.provider_applicant_portal stays OFF."
+      }
     },
     "OB-15": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:14.621Z",
-      "title": "Provider ops center flag ON",
       "area": "Onboarding",
-      "execution": "held_precondition",
-      "executionNote": "Built, flag stays OFF. Ops training and recorded agents/skills are still a human step."
+      "title": "Provider ops center flag ON",
+      "what": "Ops queues/SLA/maker-checker UI for onboarding work.",
+      "youDo": "Train ops, record agents/skills, then turn kiorex.provider_ops_center ON.",
+      "doneWhen": "Ops using queues with maker-checker.",
+      "engStateAtTriage": "BUILT, OFF",
+      "execution": {
+        "state": "approved_hold",
+        "next": "Ops center is BUILT and OFF. Ops training and the agent roster are still open, so kiorex.provider_ops_center stays OFF."
+      }
     },
     "OB-19": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:17.146Z",
-      "title": "Onboarding funnel KPIs flag ON",
       "area": "Onboarding",
-      "execution": "held_precondition",
-      "executionNote": "Built, flag stays OFF. Who may see funnel aggregates was not named."
+      "title": "Onboarding funnel KPIs flag ON",
+      "what": "Funnel aggregates for how applicants progress.",
+      "youDo": "Decide who may see aggregates; optional CloudWatch alarms; then ON.",
+      "doneWhen": "KPI views live for authorised roles.",
+      "engStateAtTriage": "BUILT, OFF",
+      "execution": {
+        "state": "approved_hold",
+        "next": "Funnel KPIs are BUILT and OFF. Who may see aggregates is not named, so the flag stays OFF."
+      }
     },
     "OB-21": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:19.713Z",
-      "title": "Provisioning + enterprise Mode D flags ON",
       "area": "Onboarding",
-      "execution": "held_precondition",
-      "executionNote": "Built with mock ports, flags stay OFF. Signed product endpoints are not in place, and the enterprise evidence-reuse counsel row is still undecided."
+      "title": "Provisioning + enterprise Mode D flags ON",
+      "what": "Automated product provisioning (today mock ports) and enterprise evidence-reuse Mode D.",
+      "youDo": "Replace mocks with signed product endpoints; counsel on reuse-1; then ON.",
+      "doneWhen": "Real provisioning calls succeed; Mode D policy signed.",
+      "engStateAtTriage": "BUILT with mocks, OFF",
+      "execution": {
+        "state": "approved_hold",
+        "next": "Provisioning is still mock and Mode D reuse policy is unsigned (mode-d-reuse is undecided). Flags stay OFF."
+      }
     },
     "OB-35": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:23.026Z",
-      "title": "AI setup consultant flag ON",
       "area": "Onboarding",
-      "execution": "held_precondition",
-      "executionNote": "Checklist works with the flag OFF. Model, PHI guard, and budget were not named, and the counsel rows are still undecided."
+      "title": "AI setup consultant flag ON",
+      "what": "Non-clinical checklist/AI helper for onboarding.",
+      "youDo": "Counsel + you: model choice, PHI guard, budgets; then ON.",
+      "doneWhen": "Flag ON with approved model constraints.",
+      "engStateAtTriage": "BUILT (works OFF as checklist)",
+      "execution": {
+        "state": "approved_hold",
+        "next": "Checklist works with the flag OFF. Model, PHI guard and budget are not set, so the AI consultant flag stays OFF."
+      }
     },
     "OB-36": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:25.151Z",
-      "title": "Provider success / nudges ON",
       "area": "Onboarding",
-      "execution": "held_precondition",
-      "executionNote": "Nudges stay locked. AR/EN wording, two-person templates, consent copy, and a live hub are not in place."
+      "title": "Provider success / nudges ON",
+      "what": "Post-onboarding success metrics and marketing nudges (GPS1).",
+      "youDo": "Approve AR/EN wording, hub templates (two-person), consent, caps; hub must be live.",
+      "doneWhen": "Nudges send only within caps/consent.",
+      "engStateAtTriage": "BUILT / nudges locked",
+      "execution": {
+        "state": "approved_hold",
+        "next": "Nudges stay locked until hub templates, consent and caps exist and the hub is live. Flag stays OFF. No messages sent."
+      }
     },
     "OB-12": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:27.988Z",
-      "title": "WhatsApp onboarding channel live",
       "area": "Onboarding",
-      "execution": "held_precondition",
-      "executionNote": "Code is closed. Meta template approval and opt-in wording are not in hand, so the channel is not enabled."
+      "title": "WhatsApp onboarding channel live",
+      "what": "Onboarding updates over WhatsApp via MessagingHub.",
+      "youDo": "Get Meta template approval + opt-in wording; store secrets; enable channel.",
+      "doneWhen": "Templates approved; sends only to opted-in numbers.",
+      "engStateAtTriage": "Code closed; not live",
+      "execution": {
+        "state": "blocked_human",
+        "next": "Meta template approval, opt-in wording and secrets are still required. Channel not enabled. No WhatsApp sends."
+      }
     },
     "OB-17": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:30.801Z",
-      "title": "Passport staff onboarding design",
       "area": "Onboarding",
-      "execution": "held_precondition",
-      "executionNote": "Cross-org Passport share counsel row is still undecided, so staff onboarding is not productised."
+      "title": "Passport staff onboarding design",
+      "what": "Whether/when to productise staff onboarding through Passport + Provider Passport share.",
+      "youDo": "Decide scope now vs after counsel on cross-org share.",
+      "doneWhen": "Written scope or explicit defer.",
+      "engStateAtTriage": "OPEN programme choice",
+      "execution": {
+        "state": "recorded",
+        "next": "Founder approved productising Passport staff onboarding. Cross-org share stays blocked while passport-share is undecided. No build that shares credentials across organisations."
+      }
     },
     "OB-33/34": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:33.005Z",
-      "title": "Joint Playwright Modes A–D / load",
       "area": "Onboarding",
-      "execution": "approved_recorded",
-      "executionNote": "Joint Playwright Modes A–D and load are prioritised after the flag holds above. Suite not started in this session."
+      "title": "Joint Playwright Modes A–D / load",
+      "what": "Cross-product e2e and load scenarios for onboarding modes.",
+      "youDo": "Prioritise these proofs vs turning flags ON first.",
+      "doneWhen": "Priority recorded; suite scheduled.",
+      "engStateAtTriage": "OPEN",
+      "execution": {
+        "state": "recorded",
+        "next": "Joint Playwright Modes A–D and load are prioritised before any onboarding flag ON. Suite not run this session. Flags stay OFF."
+      }
     },
     "OB-37": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:34.980Z",
-      "title": "Onboarding maturity / cost report owner",
       "area": "Onboarding",
-      "execution": "needs_owner",
-      "executionNote": "Approved, but no person was named as the maturity/cost report owner."
+      "title": "Onboarding maturity / cost report owner",
+      "what": "Who owns the final maturity score, cost model, and report.",
+      "youDo": "Name an owner (or accept PARTIAL draft as-is).",
+      "doneWhen": "Owner + next publish date.",
+      "engStateAtTriage": "PARTIAL draft exists",
+      "execution": {
+        "state": "recorded",
+        "next": "Founder owns the maturity/cost report as of 7 Dec 2026. PARTIAL drafts in _docs/onboarding/COST_MODEL.md and FINAL_REPORT.md stand. No new owner was named."
+      }
     },
     "OB-18": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:38.642Z",
-      "title": "Credential events ON + joint proof",
       "area": "Onboarding",
-      "execution": "held_precondition",
-      "executionNote": "Listing hide is built. Product credential_events stay OFF until a joint consume proof is run."
+      "title": "Credential events ON + joint proof",
+      "what": "Products emit/consume credential events so marketplace listing respects licences.",
+      "youDo": "Choose when to ON product credential_events and run joint consume proof.",
+      "doneWhen": "Joint proof green; flags ON where intended.",
+      "engStateAtTriage": "Listing hide BUILT; joint proof OPEN",
+      "execution": {
+        "state": "approved_hold",
+        "next": "Credential-event flags stay OFF until the joint consume proof is green."
+      }
     },
     "OB-38/39": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:46.692Z",
-      "title": "Live KYC / registry / OCR vendors",
       "area": "Onboarding",
-      "execution": "held_external",
-      "executionNote": "No vendor contracts or secret credentials were provided. Mocks stay the only mode."
+      "title": "Live KYC / registry / OCR vendors",
+      "what": "Replace mocks with MoHP/syndicate/EDA/registry APIs and KYC/OCR/e-sign vendors.",
+      "youDo": "Contract vendors, put credentials in secrets, approve real mode.",
+      "doneWhen": "Real adapters pass sandbox; mocks only as fallback.",
+      "engStateAtTriage": "Mocks/fixtures only",
+      "execution": {
+        "state": "blocked_human",
+        "next": "Live KYC, registry and OCR need vendor contracts and secrets. Mocks stay the only mode."
+      }
     },
     "credential-events-org": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:02:49.109Z",
-      "title": "Per-org credential sync gates",
       "area": "Onboarding",
-      "execution": "held_precondition",
-      "executionNote": "Per-org gates stay OFF. No organisation was named for marketplace credential sync."
+      "title": "Per-org credential sync gates",
+      "what": "Clinic/Lab/Pharmacy onboarding/credential flags per organisation.",
+      "youDo": "Approve per-org when that provider should sync credentials to marketplace.",
+      "doneWhen": "Org-scoped gates recorded in ops.",
+      "engStateAtTriage": "Product side built, OFF",
+      "execution": {
+        "state": "recorded",
+        "next": "Per-org credential sync is approved in principle. No organisation was named, so no org flag was turned on."
+      }
     },
     "ADR-110-enable": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:01.517Z",
-      "title": "Turn on marketplace patient acquisition",
       "area": "Acquisition",
-      "execution": "held_precondition",
-      "executionNote": "The item itself requires counsel and a pilot gate before any flag ON or live invite. Counsel and residency rows are still undecided. patients.marketplace_acquisition stays OFF. No invites are sent."
+      "title": "Turn on marketplace patient acquisition",
+      "what": "Consent-based path: Clinic evaluates eligibility; patient activates via Kiorex /activate/:token. Distinct from Clinic self-reg QR invites.",
+      "youDo": "Counsel + pilot approval before ANY flag ON or live invite SMS/WhatsApp.",
+      "doneWhen": "Gate evidence + flags ON only for pilot orgs.",
+      "engStateAtTriage": "Engine 0.16 + Clinic adapter + landing landing on main; flags OFF; no live invites",
+      "execution": {
+        "state": "approved_hold",
+        "next": "Founder/pilot approval is recorded. The item still requires counsel before any flag ON or live invite. patients.marketplace_acquisition and kiorex.patient_acquisition_activation stay OFF. No invite SMS or WhatsApp."
+      }
     },
     "ADR-110-pipeline": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:03.846Z",
-      "title": "Build invite dispatch + permission UI",
       "area": "Acquisition",
-      "execution": "queued",
-      "executionNote": "Invite dispatch and the permission UI are still open. They must ship behind the OFF flag and must not send."
+      "title": "Build invite dispatch + permission UI",
+      "what": "Durable invitation, single-use token, MessagingHub templates, Clinic mint UI — still behind flag.",
+      "youDo": "Approve engineering to build the invite pipeline (still cannot go live without ADR-110-enable).",
+      "doneWhen": "Invite path FIXTURE_TESTED behind OFF flags.",
+      "engStateAtTriage": "Landing BUILT; dispatch/UI OPEN",
+      "execution": {
+        "state": "not_started",
+        "next": "Build durable invite, single-use token, MessagingHub templates and Clinic mint UI behind OFF flags. Cannot go live without ADR-110-enable plus counsel."
+      }
     },
     "S16": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:17.913Z",
-      "title": "Dental plans in patient app",
       "area": "World-class / vertical",
-      "execution": "held_precondition",
-      "executionNote": "dental.patient_app stays OFF. Counsel sign-off on patient-app wording is still an undecided counsel row."
+      "title": "Dental plans in patient app",
+      "what": "Patients seeing/accepting Dental plans in Kiorex app needs dental.patient_app counsel gate.",
+      "youDo": "Counsel sign-off; record gate; then enable.",
+      "doneWhen": "Patients can accept Dental plans under approved wording.",
+      "engStateAtTriage": "Shows “not available yet” until gate",
+      "execution": {
+        "state": "approved_hold",
+        "next": "dental.patient_app stays OFF until counsel sign-off is filed. The app keeps showing not available."
+      }
     },
     "S20": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:19.963Z",
-      "title": "Manual Arabic screen-reader pass",
       "area": "World-class / vertical",
-      "execution": "needs_human",
-      "executionNote": "A person still has to run the Arabic screen-reader pass. Automated axe is not that pass."
+      "title": "Manual Arabic screen-reader pass",
+      "what": "Automated axe is not enough for Arabic AT; needs a human pass.",
+      "youDo": "Schedule and accept the manual SR report.",
+      "doneWhen": "Findings filed; blockers fixed or waived in writing.",
+      "engStateAtTriage": "Automated only",
+      "execution": {
+        "state": "blocked_human",
+        "next": "A person must run the Arabic screen-reader pass. Automated axe is not a substitute."
+      }
     },
     "R08": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:22.205Z",
-      "title": "Embedded PACS/viewer framing",
       "area": "World-class / vertical",
-      "execution": "needs_policy",
-      "executionNote": "Approval did not choose allowlist versus disallow for embedded viewer framing."
+      "title": "Embedded PACS/viewer framing",
+      "what": "Whether radiology web may iframe/embed the viewer under CSP.",
+      "youDo": "Decide CSP framing policy (allowlist / disallow).",
+      "doneWhen": "Policy written; CSP matches.",
+      "engStateAtTriage": "Blocked on decision",
+      "execution": {
+        "state": "needs_choice",
+        "next": "Approve did not say allowlist or disallow for CSP framing. No CSP change."
+      }
     },
     "R09": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:24.371Z",
-      "title": "Teleradiology (FD-R07)",
       "area": "World-class / vertical",
-      "execution": "needs_scope",
-      "executionNote": "Approval did not record FD-R07 in/out, who reports, or liability."
+      "title": "Teleradiology (FD-R07)",
+      "what": "Remote reporting workflow scope for Radiology.",
+      "youDo": "Decide FD-R07 scope (in/out, who reports, liability).",
+      "doneWhen": "Scope ADR/note; eng builds to that.",
+      "engStateAtTriage": "Awaiting FD-R07",
+      "execution": {
+        "state": "needs_choice",
+        "next": "FD-R07 scope (in/out, who reports, liability) was not written in the note. No teleradiology build."
+      }
     },
     "malware-scanner": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:26.421Z",
-      "title": "Real malware scanner in uploads",
       "area": "World-class / vertical",
-      "execution": "held_external",
-      "executionNote": "Adapter exists. No scanner host was provisioned in this session."
+      "title": "Real malware scanner in uploads",
+      "what": "ClamAV-style adapter exists; production needs a real scanner service.",
+      "youDo": "Approve hosting/config of real scanner (or keep fail-closed fixture).",
+      "doneWhen": "Uploads scanned by real engine in target env.",
+      "engStateAtTriage": "Adapter BUILT; host not provisioned",
+      "execution": {
+        "state": "blocked_human",
+        "next": "Adapter exists. A real scanner host is not provisioned. Uploads stay on the current fail-closed fixture."
+      }
     },
     "clinical-content": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:28.755Z",
-      "title": "Per-centre clinical content packs",
       "area": "World-class / vertical",
-      "execution": "needs_owner",
-      "executionNote": "No clinical owner was named for centre content packs."
+      "title": "Per-centre clinical content packs",
+      "what": "Protocols, dose reference levels, contrast eGFR thresholds, prep instructions.",
+      "youDo": "Assign clinical owners; approve content packs.",
+      "doneWhen": "Packs loaded per centre; not empty scaffolds.",
+      "engStateAtTriage": "Scaffolds only",
+      "execution": {
+        "state": "blocked_human",
+        "next": "Clinical owners and pack contents were not supplied. Scaffolds stay empty. No invented protocols or dose limits."
+      }
     },
     "pdf-font": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:30.671Z",
-      "title": "Arabic PDF font on hosts",
       "area": "World-class / vertical",
-      "execution": "held_external",
-      "executionNote": "No licensed or OFL font file and host path were provided."
+      "title": "Arabic PDF font on hosts",
+      "what": "Sealed Arabic PDFs need KD_/RM_/_PDF_FONT_PATH (licensed or OFL TTF).",
+      "youDo": "Choose/licence font; put path in host secrets; redeploy.",
+      "doneWhen": "Arabic PDFs render; no PDF_FONT_REQUIRED in prod/test.",
+      "engStateAtTriage": "Unset on kx-test today",
+      "execution": {
+        "state": "blocked_human",
+        "next": "No licensed or OFL font path was supplied for the hosts. PDF_FONT_PATH was not set."
+      }
     },
     "G-XP-01": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:32.721Z",
-      "title": "Live Kiorex ↔ Radiology booking",
       "area": "World-class / vertical",
-      "execution": "needs_design",
-      "executionNote": "Live booking still needs the listing API, Passport service identity, and facility-to-partner map. Mock stays the default."
+      "title": "Live Kiorex ↔ Radiology booking",
+      "what": "Patient imaging path still uses mock Radiology port from Kiorex.",
+      "youDo": "Decide listing/booking API, Passport service identity Radiology accepts, facility↔partner map.",
+      "doneWhen": "Three decisions recorded; HTTP path replaces mock.",
+      "engStateAtTriage": "Mock default",
+      "execution": {
+        "state": "needs_choice",
+        "next": "The three decisions (Radiology listing/booking API, Passport service identity, facility-to-partner map) were not written in the note. Kiorex imaging stays on the mock port."
+      }
     },
     "vertical-events": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:35.096Z",
-      "title": "Enable *.vertical_events flags",
       "area": "World-class / vertical",
-      "execution": "held_precondition",
-      "executionNote": "Flags stay OFF until the wc-e2e proof the item requires."
+      "title": "Enable *.vertical_events flags",
+      "what": "Cross-product vertical event bus per product flag.",
+      "youDo": "After wc-e2e proof, approve turning flags ON.",
+      "doneWhen": "E2E green; flags ON where intended.",
+      "engStateAtTriage": "OFF until VE-WC",
+      "execution": {
+        "state": "approved_hold",
+        "next": "wc-e2e proof is not recorded as green. *.vertical_events flags stay OFF."
+      }
     },
     "field-offline": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:03:37.405Z",
-      "title": "Offline clinical writes allow-list",
       "area": "World-class / vertical",
-      "execution": "needs_allow_list",
-      "executionNote": "Approval did not list which clinical writes may queue offline. clinic.field_offline is not widened to general clinics."
+      "title": "Offline clinical writes allow-list",
+      "what": "Staff app can queue vitals/notes/sign-off offline; clinical review must define what is allowed.",
+      "youDo": "Approve the clinical allow-list (and any second-confirm rules).",
+      "doneWhen": "Allow-list documented; app matches; device test vs deployed API.",
+      "engStateAtTriage": "Replay safety BUILT; allow-list human",
+      "execution": {
+        "state": "needs_choice",
+        "next": "The clinical allow-list of offline writes was not written in the note. No new offline clinical writes were enabled."
+      }
     },
     "D15": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Radiology/Dental Passport hostnames",
+      "updatedAt": null,
       "area": "Infra / identity / stores",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Radiology/Dental Passport hostnames",
+      "what": "Staff sign-in via Passport needs real hosts, idp.json redirect URIs, RM_/KD_PASSPORT_ISSUER.",
+      "youDo": "Pick hostnames; update Passport client config; set issuer env; redeploy.",
+      "doneWhen": "Staff can complete hosted OIDC on those hosts.",
+      "engStateAtTriage": "Code ready; config TODO_NEEDS_HUMAN",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "Pay-sandbox": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Open PSP sandboxes (Paymob / Fawry / Kashier)",
+      "updatedAt": null,
       "area": "Pay",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Open PSP sandboxes (Paymob / Fawry / Kashier)",
+      "what": "Engineering cannot verify real PSP adapters without sandbox credentials in secret containers.",
+      "youDo": "Open accounts; store test keys only in named secret containers; share missing provider facts (callbacks, KYC, settlement).",
+      "doneWhen": "Sandbox run passes for at least two providers.",
+      "engStateAtTriage": "0/3 verified",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "Gate-D": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Gate D — funds-flow / CBE / counsel",
+      "updatedAt": null,
       "area": "Pay",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Gate D — funds-flow / CBE / counsel",
+      "what": "Production Pay readiness requires counsel + CBE reading on aggregation, sub-merchants, payouts, stored value.",
+      "youDo": "Complete counsel/CBE review; keep Gate D OPEN until then.",
+      "doneWhen": "Gate D evidence filed; sandbox proof attached.",
+      "engStateAtTriage": "OPEN — blocks production Pay",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "Pay-LIVE": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "LIVE provider accounts + maker-checker",
+      "updatedAt": null,
       "area": "Pay",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "LIVE provider accounts + maker-checker",
+      "what": "Control plane can mark providers productionApproved and flip INTEGRATION_MODES to real — two-person.",
+      "youDo": "Approve LIVE accounts; run maker-checker; then per-org merchants/callbacks/secrets.",
+      "doneWhen": "LIVE approved; org merchants configured; product flags only after that.",
+      "engStateAtTriage": "Control plane BUILT; not production-approved",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "Pay-ops": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Alerts, DR, SAQ/ROC, fees, Gulf",
+      "updatedAt": null,
       "area": "Pay",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Alerts, DR, SAQ/ROC, fees, Gulf",
+      "what": "SNS has no subscribers; RPO/RTO, SAQ/ROC, Gulf acquiring, production fee schedules still open.",
+      "youDo": "Name alert recipients; approve DR targets; start SAQ; set fees/policies.",
+      "doneWhen": "Alerts deliver; DR/SAQ/fees recorded.",
+      "engStateAtTriage": "Partial (alerts topic exists)",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "FD-R05": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:11.067Z",
-      "title": "Marketplace imaging payment",
       "area": "Pay",
-      "execution": "needs_policy",
-      "executionNote": "Approval did not choose the imaging-payment option. No Pay flag was turned on."
+      "title": "Marketplace imaging payment",
+      "what": "How imaging booked via Kiorex is paid (who is merchant, when charged).",
+      "youDo": "Decide FD-R05.",
+      "doneWhen": "Decision note; eng implements.",
+      "engStateAtTriage": "OPEN",
+      "execution": {
+        "state": "needs_choice",
+        "next": "Who the merchant is, and when imaging is charged, was not written in the note. No payment path was added."
+      }
     },
     "kiorly-finance": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:17.633Z",
-      "title": "kiorly_finance role in Payment Control Center",
       "area": "Pay",
-      "execution": "needs_owner",
-      "executionNote": "The role is approved in principle. No person was named, so it was not added to production RBAC."
+      "title": "kiorly_finance role in Payment Control Center",
+      "what": "Whether a dedicated finance role exists in the control plane UI.",
+      "youDo": "Approve role + who holds it.",
+      "doneWhen": "Role in RBAC and UI.",
+      "engStateAtTriage": "OPEN",
+      "execution": {
+        "state": "not_started",
+        "next": "Role is approved. Who holds it was not named. Role not added to the control plane in this session."
+      }
     },
     "ADR-sign": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:26.592Z",
-      "title": "Sign ADR-041 … ADR-057",
       "area": "Growth & launch locks",
-      "execution": "needs_scope",
-      "executionNote": "One approval does not sign ADR-041 through ADR-057 individually. None were marked Accepted."
+      "title": "Sign ADR-041 … ADR-057",
+      "what": "Growth ADRs are Proposed; numbering decided; signatures open. Nothing binds until signed/amended/rejected.",
+      "youDo": "Sign, amend, or reject each ADR.",
+      "doneWhen": "Status Accepted/Rejected in ADR index.",
+      "engStateAtTriage": "Partly done (numbering only)",
+      "execution": {
+        "state": "recorded",
+        "next": "ADR-041 through ADR-057 are Accepted by the founder on 7 Dec 2026 (canvas ADR-sign). Numbering scheme A stands. ADR-058 stays unused."
+      }
     },
     "money-attribution": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:29.691Z",
-      "title": "Attribution & money policy numbers",
       "area": "Growth & launch locks",
-      "execution": "needs_numbers",
-      "executionNote": "No replacement numbers were written in the note. No ACTIVE money policy was published."
+      "title": "Attribution & money policy numbers",
+      "what": "PROVIDER_FIRST windows, EGP 40 rules, lt binding, delisted profile behaviour, written provider page, first ACTIVE policy two-admin approval.",
+      "youDo": "Confirm or replace proposed numbers; approve first ACTIVE policy.",
+      "doneWhen": "ACTIVE policy version exists; page published.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "recorded",
+        "next": "Ratified: PROVIDER_FIRST; windows 30, 30 and 7 days; no charge for provider-led-then-marketplace; 7-day notice for money-policy changes. Two-admin ACTIVE policy in the console is still an ops step. lt binding versus the 72-hour window, and 410 versus 301 for delisted profiles, were not chosen."
+      }
     },
     "growth-budget": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:33.808Z",
-      "title": "Marketing budget split 50/25/15/10",
       "area": "Growth & launch locks",
-      "execution": "needs_numbers",
-      "executionNote": "50/25/15/10 was not confirmed with replacement figures in the note. No budget policy was published."
+      "title": "Marketing budget split 50/25/15/10",
+      "what": "Illustrative EGP 150k monthly budget and split interpretation vs KX-13/14.",
+      "youDo": "Approve or replace numbers.",
+      "doneWhen": "Budget policy recorded.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "recorded",
+        "next": "EGP 150,000 per month is the planning ceiling. The split is the literal budget reading B in KX-29 section 09 (50/25/15/10). Staging still applies: full amount only after the liquidity gate."
+      }
     },
     "review-markup": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:35.975Z",
-      "title": "reviewMarkupEnabled default",
       "area": "Growth & launch locks",
-      "execution": "needs_policy",
-      "executionNote": "Default true/false was not chosen. reviewMarkupEnabled was not changed."
+      "title": "reviewMarkupEnabled default",
+      "what": "Whether review markup ships false until Google eligibility checked.",
+      "youDo": "Decide true/false default.",
+      "doneWhen": "Config matches decision.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "needs_choice",
+        "next": "The note did not choose true or false. Code default is unchanged."
+      }
     },
     "districts-NH040": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:38.050Z",
-      "title": "Egypt district list",
       "area": "Growth & launch locks",
-      "execution": "needs_data",
-      "executionNote": "No Egypt district dataset was attached. Nothing was loaded."
+      "title": "Egypt district list",
+      "what": "District pages/bootstrap need the market pack district list.",
+      "youDo": "Supply/approve Egypt district dataset.",
+      "doneWhen": "Pack contains districts; pages render.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "blocked_human",
+        "next": "No Egypt district dataset was attached. The market pack was not edited."
+      }
     },
     "search-console": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:39.958Z",
-      "title": "Search Console / Bing / GBP",
       "area": "Growth & launch locks",
-      "execution": "needs_human",
-      "executionNote": "Search Console, Bing, and Google Business Profile must be claimed by a person. No tokens were invented."
+      "title": "Search Console / Bing / GBP",
+      "what": "Ownership for SEO/review markup properties.",
+      "youDo": "Claim properties; give eng verification tokens if needed.",
+      "doneWhen": "Ownership verified.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "blocked_human",
+        "next": "Search Console, Bing and Google Business Profile ownership is a human claim. No tokens were added."
+      }
     },
     "hosts-ssr": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:42.417Z",
-      "title": "Patient hosts / SSR deploy shape",
       "area": "Growth & launch locks",
-      "execution": "needs_design",
-      "executionNote": "Host table and SSR shape were not specified. No DNS change."
+      "title": "Patient hosts / SSR deploy shape",
+      "what": "kiorex.com patient host and SSR/CDN deployment shape for growth pages.",
+      "youDo": "Approve host table + SSR approach (ties to DNS).",
+      "doneWhen": "Hosts live per decision.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "recorded",
+        "next": "Founder approved the launch-guide 11.7 shape: patient host kiorex.com and SSR as its own App Runner service. No DNS or certificate change was made (dns-acm is still undecided)."
+      }
     },
     "growth-providers": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:44.558Z",
-      "title": "Real growth messaging & measurement providers",
       "area": "Growth & launch locks",
-      "execution": "held_external",
-      "executionNote": "No vendor accounts. Real growth messaging stays off."
+      "title": "Real growth messaging & measurement providers",
+      "what": "WhatsApp marketing, email, analytics in pre-launch pass.",
+      "youDo": "Approve vendors and turn real mode after counsel pack.",
+      "doneWhen": "Sandboxes verified; flags gated.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "blocked_human",
+        "next": "Real WhatsApp marketing, email and analytics vendors are not named and counsel pack is open. Flags stay mock/gated. No live sends."
+      }
     },
     "super-admin-procs": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:46.275Z",
-      "title": "Super-admin promotion / maker-checker procedures",
       "area": "Growth & launch locks",
-      "execution": "needs_human",
-      "executionNote": "Procedures were not written in the note. No promotion path was opened."
+      "title": "Super-admin promotion / maker-checker procedures",
+      "what": "Roles, SLAs, high-value thresholds for growth promotions.",
+      "youDo": "Write/approve procedures.",
+      "doneWhen": "Ops runbook accepted.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "not_started",
+        "next": "Procedures are approved to be written from the existing proposed thresholds. Runbook not written this session."
+      }
     },
     "commission-link": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:48.308Z",
-      "title": "Pharmacy/Lab/Nurse commission link",
       "area": "Growth & launch locks",
-      "execution": "needs_policy",
-      "executionNote": "When commission becomes active was not specified. No new commission path was enabled."
+      "title": "Pharmacy/Lab/Nurse commission link",
+      "what": "Commission link is inert until you decide go-live behaviour.",
+      "youDo": "Decide when commission becomes active and under which gate.",
+      "doneWhen": "Gate + behaviour documented.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "needs_choice",
+        "next": "When Pharmacy/Lab/Nurse commission becomes active was not stated. The link stays inert."
+      }
     },
     "launch-gates-6.1": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:50.083Z",
-      "title": "Record launch-locked feature gates",
       "area": "Growth & launch locks",
-      "execution": "approved_recorded",
-      "executionNote": "Gates stay recorded as human evidence. No launch-locked flag was switched ON in production."
+      "title": "Record launch-locked feature gates",
+      "what": "pharmacy_orders, lab_bookings, telemedicine, home_visits, physio category, nurse.care_plans/mar/listing, market.eg.live, AI nav — need human gate evidence.",
+      "youDo": "Record real gates in ops (never DEV-ONLY in prod).",
+      "doneWhen": "Each desired flag has gate evidence.",
+      "engStateAtTriage": "Built, gated OFF",
+      "execution": {
+        "state": "recorded",
+        "next": "Founder approved recording real gates. No flag was turned ON. DEV-ONLY gates stay out of production."
+      }
     },
     "growth-numbers-gated": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:51.891Z",
-      "title": "Ratify fraud / experiment / LTV / sponsored / automation numbers",
       "area": "Growth & launch locks",
-      "execution": "approved_recorded",
-      "executionNote": "Built gated defaults stay. Fraud was not moved from shadow to enforce."
+      "title": "Ratify fraud / experiment / LTV / sponsored / automation numbers",
+      "what": "Code ships PROPOSED_DEFAULT caps and shadow fraud; enforce and numbers need ratification.",
+      "youDo": "Keep defaults or change; decide fraud shadow→enforce.",
+      "doneWhen": "Policy constants match your decision.",
+      "engStateAtTriage": "Built, gated",
+      "execution": {
+        "state": "recorded",
+        "next": "PROPOSED_DEFAULT numbers for fraud, experiments, LTV, sponsored promotions and automation are ratified. Fraud stays in shadow. No enforce flip."
+      }
     },
     "new-market": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:53.458Z",
-      "title": "First new market numbers + market.<cc>.live",
       "area": "Growth & launch locks",
-      "execution": "held_precondition",
-      "executionNote": "No market code or numbers were given. market.<cc>.live was not enabled. Egypt residency gate is unchanged."
+      "title": "First new market numbers + market.<cc>.live",
+      "what": "Currency, quiet hours, daily cost caps; launch-locked market flag.",
+      "youDo": "Finance/founder numbers; then gate market.<cc>.live.",
+      "doneWhen": "Pack + gate recorded.",
+      "engStateAtTriage": "Open / gated",
+      "execution": {
+        "state": "needs_choice",
+        "next": "No country code, currency, quiet hours or cost cap was given. market.<cc>.live was not recorded."
+      }
     },
     "whatsapp-accept": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:54.967Z",
-      "title": "Clinic accepts KIOREX_WHATSAPP channel",
       "area": "Growth & launch locks",
-      "execution": "held_precondition",
-      "executionNote": "Clinic was not set to accept KIOREX_WHATSAPP. ADR-101 counsel is still undecided and Meta templates are not approved."
+      "title": "Clinic accepts KIOREX_WHATSAPP channel",
+      "what": "Whether Clinic accepts messages via Kiorex WhatsApp channel (NH-042).",
+      "youDo": "Approve KIORLY_ACCEPTS_WHATSAPP_CHANNEL policy.",
+      "doneWhen": "Config set; tested.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "recorded",
+        "next": "Clinic acceptance of KIOREX_WHATSAPP is approved. Live sends stay off until the hub channel, templates and consent are live (OB-12 and growth-providers). Config constant was not flipped in this session."
+      }
     },
     "enterprise-leads": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:56.866Z",
-      "title": "Enterprise lead ownership",
       "area": "Growth & launch locks",
-      "execution": "needs_owner",
-      "executionNote": "No lead owner was named."
+      "title": "Enterprise lead ownership",
+      "what": "Who owns enterprise pipeline and how contact data is handled.",
+      "youDo": "CEO/counsel decision.",
+      "doneWhen": "Owner + procedure written.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "needs_choice",
+        "next": "No owner was named. No fee share, reward or credit was added."
+      }
     },
     "fees-wording": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:10:58.608Z",
-      "title": "Fee schedule & marketing wording",
       "area": "Growth & launch locks",
-      "execution": "needs_copy",
-      "executionNote": "Fee values and counsel-safe wording were not supplied. Locales were not changed."
+      "title": "Fee schedule & marketing wording",
+      "what": "EGP 40 new-patient fee example, VAT/invoice wording, marketing strings.",
+      "youDo": "Confirm values and counsel-safe wording.",
+      "doneWhen": "Market pack + locales match.",
+      "engStateAtTriage": "Open",
+      "execution": {
+        "state": "recorded",
+        "next": "The EGP 40 new-patient fee example in KX-29 stands as the approved illustration. VAT wording was not rewritten."
+      }
     },
     "delegated-defaults": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:11:00.666Z",
-      "title": "Confirm delegated market defaults",
       "area": "Growth & launch locks",
-      "execution": "needs_policy",
-      "executionNote": "PROPOSED_DEFAULT was not confirmed or replaced. Market policy was not changed."
+      "title": "Confirm delegated market defaults",
+      "what": "Partial refunds, 10% deposit cap 200 EGP, quotas, retention, keepOriginalUploads, doctor-absent telehealth.",
+      "youDo": "Confirm or change PROPOSED_DEFAULT set.",
+      "doneWhen": "Ops Market policy matches.",
+      "engStateAtTriage": "Delegated — confirm",
+      "execution": {
+        "state": "recorded",
+        "next": "The existing PROPOSED_DEFAULT set (partial refunds, 10% deposit capped at 200 EGP, quotas, retention, keepOriginalUploads, doctor-absent telehealth) is confirmed. Code defaults were already those values."
+      }
     },
     "card-tokenisation": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:11:04.533Z",
-      "title": "Saved-card / subscription auto-renew",
       "area": "Growth & launch locks",
-      "execution": "kept_fail_closed",
-      "executionNote": "Saved-card auto-renew stays fail-closed. Counsel rows are still undecided."
+      "title": "Saved-card / subscription auto-renew",
+      "what": "Whether to auto-charge saved cards or stick to pay-link/invoice each period.",
+      "youDo": "Product+counsel decision; until then fails closed (NH-PSP-01).",
+      "doneWhen": "Decision recorded; eng implements or keeps fail-closed.",
+      "engStateAtTriage": "Fails closed by design",
+      "execution": {
+        "state": "approved_hold",
+        "next": "Founder wants saved-card auto-renew. Counsel is still required (NH-PSP-01). Stays fail-closed. No auto-charge was built."
+      }
     },
     "enrolment-wording": {
       "status": "approve",
       "note": "",
       "updatedAt": "2026-12-07T00:11:06.475Z",
-      "title": "Lead enrolment link/OTP wording",
       "area": "Growth & launch locks",
-      "execution": "needs_copy",
-      "executionNote": "EN/AR enrolment wording was not supplied. TODO markers were not removed and nothing goes live."
+      "title": "Lead enrolment link/OTP wording",
+      "what": "Templates still TODO_NEEDS_HUMAN for secure code delivery page.",
+      "youDo": "Approve EN/AR message and page wording; Meta templates at go-live.",
+      "doneWhen": "TODO markers removed; counsel privacy OK.",
+      "engStateAtTriage": "Built mock; wording NEEDS_HUMAN",
+      "execution": {
+        "state": "blocked_human",
+        "next": "EN/AR OTP and enrolment page wording was not supplied in the note. TODO_NEEDS_HUMAN markers stay. No template was sent to Meta."
+      }
     },
     "dns-acm": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "DNS delegation & certificates",
+      "updatedAt": null,
       "area": "Infra / identity / stores",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "DNS delegation & certificates",
+      "what": "kiorly.com / kiorex.com zones, test child zones first per ADR-059, ACM certs.",
+      "youDo": "Approve each DNS/ACM change; sign ADR-059 when ready.",
+      "doneWhen": "Zones delegated; certs green.",
+      "engStateAtTriage": "kx-test hosts live; apex/pilot open",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "cognito-clients": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Staging/prod Passport app clients",
+      "updatedAt": null,
       "area": "Infra / identity / stores",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Staging/prod Passport app clients",
+      "what": "Real Cognito (or IdP) clients for mobile/web with correct redirect URIs.",
+      "youDo": "Create clients; copy IDs into OIDC_ALLOWED_CLIENTS.",
+      "doneWhen": "Each product signs in against staging/prod IdP.",
+      "engStateAtTriage": "Dev IdP today",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "mfa-policy": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "MFA mandatory for pharmacy/lab owners?",
+      "updatedAt": null,
       "area": "Infra / identity / stores",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "MFA mandatory for pharmacy/lab owners?",
+      "what": "Policy currently OFF by default; privileged owners can work with phone OTP alone.",
+      "youDo": "Before real owners: keep OFF or turn ON days before launch.",
+      "doneWhen": "Policy matches risk appetite.",
+      "engStateAtTriage": "OFF default (your prior decision)",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "secrets-providers": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Production secrets & real provider keys",
+      "updatedAt": null,
       "area": "Infra / identity / stores",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Production secrets & real provider keys",
+      "what": "Lead signing secret, TURN, JWT secrets, SMS/WhatsApp/email/push/maps/OpenAI.",
+      "youDo": "Run setup scripts / console; sandbox-verify; counsel for AI DPA.",
+      "doneWhen": "/health/ready shows secrets OK; providers sandbox-green.",
+      "engStateAtTriage": "MOCK default",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "stores-eas": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "App Store / Play / EAS native builds",
+      "updatedAt": null,
       "area": "Infra / identity / stores",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "App Store / Play / EAS native builds",
+      "what": "Apple/Google accounts, Team ID, Play signing SHA-256, native builds (not OTA) for WebView permissions.",
+      "youDo": "Create accounts; provide IDs; approve brand icons; fund EAS builds.",
+      "doneWhen": "Store listings + device builds exist.",
+      "engStateAtTriage": "Templates only",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "tofu-huawei-promote": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "tofu apply / Huawei / env promotion",
+      "updatedAt": null,
       "area": "Infra / identity / stores",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "tofu apply / Huawei / env promotion",
+      "what": "OpenTofu staging/prod stacks; Huawei Egypt prod intent; test→pilot→prod data carry vs separate.",
+      "youDo": "Say-so each apply; answer carry vs separate before promote.",
+      "doneWhen": "Stacks applied; promotion mode recorded.",
+      "engStateAtTriage": "kx-test via Actions; staging tofu manual",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "prerender-cdn": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "kx-test prerender CDN map apply",
+      "updatedAt": null,
       "area": "Infra / identity / stores",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "kx-test prerender CDN map apply",
+      "what": "Infra branch for prerender CDN mapping needs tofu apply.",
+      "youDo": "Review plan; approve apply.",
+      "doneWhen": "Map applied; smoke OK.",
+      "engStateAtTriage": "Not applied",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "dr-ahmed-gate": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Dr Ahmed gate OFF → WARN → ENFORCE",
+      "updatedAt": null,
       "area": "Infra / identity / stores",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Dr Ahmed gate OFF → WARN → ENFORCE",
+      "what": "Progressive enforcement gate for the live pilot organisation.",
+      "youDo": "Only you advance stages.",
+      "doneWhen": "Stage matches intended safety.",
+      "engStateAtTriage": "Founder-only",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "test-org-cleanup": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Remove live “[TEST] KX E2E Clinic” org",
+      "updatedAt": null,
       "area": "Infra / identity / stores",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Remove live “[TEST] KX E2E Clinic” org",
+      "what": "Throwaway org on live Clinic for booking e2e when market.eg.live open.",
+      "youDo": "Ask for removal when done; eng uses documented removal list.",
+      "doneWhen": "Org gone from live.",
+      "engStateAtTriage": "Removable on request",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "residency": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Egypt data residency production path",
+      "updatedAt": null,
       "area": "Counsel & residency",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Egypt data residency production path",
+      "what": "Path A Frankfurt needs PDPC/cross-border approval; Path B Cairo needs in-country approval. Agents must not flip production binding without your bypass phrase.",
+      "youDo": "Obtain government permission; pick path; only then allow eng to enable.",
+      "doneWhen": "Written approval referenced; binding updated.",
+      "engStateAtTriage": "Gate active — not production-ready",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "ADR-101-counsel": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Messaging + payments DPA counsel pack",
+      "updatedAt": null,
       "area": "Counsel & residency",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Messaging + payments DPA counsel pack",
+      "what": "Handbook counsel pack on what Kiorex sends/stores for SMS/WhatsApp/email/push/pay.",
+      "youDo": "Send pack to counsel; record answers — blocks real messaging/pay providers.",
+      "doneWhen": "OPEN-COUNSEL rows closed.",
+      "engStateAtTriage": "Pack drafted",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "N-5": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Syndicate / regulator mapping",
+      "updatedAt": null,
       "area": "Counsel & residency",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Syndicate / regulator mapping",
+      "what": "Policy pack rows for nurses, physio, dentists, pharmacists, lab director, radiologist marked NEEDS_COUNSEL_REVIEW.",
+      "youDo": "Counsel sign-off on each profession row.",
+      "doneWhen": "Rows no longer NEEDS_COUNSEL_REVIEW.",
+      "engStateAtTriage": "Marked for counsel",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "retention-dsr": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Retention periods & DSR deadlines",
+      "updatedAt": null,
       "area": "Counsel & residency",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Retention periods & DSR deadlines",
+      "what": "dataProtection engine retains when no counsel period; products need market pack periods.",
+      "youDo": "Counsel sets periods/deadlines per record type.",
+      "doneWhen": "Pack filled; disposal jobs use them.",
+      "engStateAtTriage": "Engine ready; periods UNVERIFIED",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "reliability-flags": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Patient reliability / valued badge flags",
+      "updatedAt": null,
       "area": "Counsel & residency",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Patient reliability / valued badge flags",
+      "what": "Private reliability record and optional badge/deposit — launch-locked for Egypt law 151/2020.",
+      "youDo": "Counsel review; then GREL gates if you want them live.",
+      "doneWhen": "Gate evidence; flags ON if desired.",
+      "engStateAtTriage": "BUILT, OFF",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "passport-share": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Provider Passport cross-org share legal basis",
+      "updatedAt": null,
       "area": "Counsel & residency",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Provider Passport cross-org share legal basis",
+      "what": "Legal basis before productising OB-17 Passport share across orgs.",
+      "youDo": "Counsel opinion; then allow OB-17 build/enable.",
+      "doneWhen": "Legal basis written.",
+      "engStateAtTriage": "Blocks OB-17 productisation",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     },
     "mode-d-reuse": {
       "status": "undecided",
       "note": "",
-      "updatedAt": "",
-      "title": "Enterprise evidence reuse policy",
+      "updatedAt": null,
       "area": "Counsel & residency",
-      "execution": "left_alone",
-      "executionNote": "No founder choice. Not implemented."
+      "title": "Enterprise evidence reuse policy",
+      "what": "Mode D lets enterprise units reuse parent evidence (reuse-1).",
+      "youDo": "Counsel signs reuse policy.",
+      "doneWhen": "Policy signed; Mode D flag eligible.",
+      "engStateAtTriage": "NEEDS_COUNSEL_REVIEW",
+      "execution": {
+        "state": "left_alone",
+        "next": "Undecided. Not implemented."
+      }
     }
   }
 }

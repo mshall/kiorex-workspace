@@ -15,6 +15,8 @@ the agent must:
 5. Leave `postpone`, `reject`, `need_info`, and `undecided` alone unless you
    change them.
 
+Each decision in `DECISIONS.json` also has an `execution` object (`state` and `next`) written when the agent syncs the canvas. `state` is one of `already_satisfied`, `built_flag_off`, `in_progress_local`, `code_on_main`, `approved_hold`, `blocked_human`, `recorded`, `needs_choice`, `not_started`, `left_alone`. `approved_hold` means the founder approved the path and a prerequisite named in `youDo` is still open, so flags stay OFF.
+
 Status vocabulary:
 
 | Status | Meaning |

@@ -1,6 +1,13 @@
 {
  "review": "CLINIC_EXISTING_FEATURES_REVIEW_2026-12-04",
  "generated": "2026-12-04",
+ "founderApproval": {
+  "status": "approve",
+  "at": "2026-12-07",
+  "ids": "CM01-CM41",
+  "source": "_docs/founder-approvals/DECISIONS.json",
+  "rollout": "Approval authorises the modifications. Launch-locked flags stay OFF until a per-organisation Kiorex snapshot records the gate. Nothing turns on for Dr Ahmed Shall Group from this approval alone."
+ },
  "sources": {
   "clinicsManagementKiorex": "80921c77",
   "clinicsManagementMain": "cfd45788",
@@ -14,7 +21,7 @@
   "L": "3-6 agent-days",
   "XL": "more than 6 agent-days"
  },
- "rules": "Audit only. No tax-authority filing (ADR-011); clinical AI off; controlled drugs blocked; eRx never legally valid; safety controls are never flags (ADR-025); nothing on for Dr Ahmed's organisation without the founder.",
+ "rules": "Founder approved CM01-CM41 on 7 Dec 2026 (see founderApproval). No tax-authority filing (ADR-011); clinical AI off; controlled drugs blocked; eRx never legally valid; safety controls are never flags (ADR-025); nothing on for Dr Ahmed's organisation without a per-organisation gate.",
  "totals": {
   "rows": 41,
   "byPriority": {
