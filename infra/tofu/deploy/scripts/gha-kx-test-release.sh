@@ -99,10 +99,10 @@ acquire_lock() {
 acquire_lock
 
 # Preflight: free disk on the kx-test host (7 Dec 2026 disk-full during compose pull).
-# Runs the same logic as kx-test-disk-guard.sh via SSM; optional prune of unused images only.
+# SSM AWS-RunShellScript runs under /bin/sh (dash) — ship a base64 payload and exec with bash.
 preflight_host_disk() {
   local min_gib="${MIN_FREE_GIB:-8}"
-  local instance_id cid status out err
+  local instance_id cid status out err payload b64 host_cmd
   instance_id="$(aws ec2 describe-instances \
     --region "$AWS_REGION" \
     --filters "Name=tag:KxEnv,Values=test" "Name=instance-state-name,Values=running" \
@@ -112,30 +112,30 @@ preflight_host_disk() {
     return 0
   fi
   echo "disk preflight on $instance_id (min ${min_gib} GiB free)"
-  # Inline host script mirrors kx-test-disk-guard.sh (check → prune unused docker → re-check).
-  local host_cmd
-  host_cmd="$(cat <<EOF
+  payload="$(cat <<EOF
 set -euo pipefail
 MIN_FREE_GIB=${min_gib}
 free_kib=\$(df -Pk / | awk 'NR==2 {print \$4}')
 free_gib=\$(awk -v k="\$free_kib" 'BEGIN { printf "%.2f", k / 1048576 }')
-awk -v free="\$free_gib" -v need="\$MIN_FREE_GIB" 'BEGIN { exit !(free + 0 >= need + 0) }' && {
+if awk -v free="\$free_gib" -v need="\$MIN_FREE_GIB" 'BEGIN { exit !(free + 0 >= need + 0) }'; then
   echo "ok disk: \${free_gib} GiB free on / (min \${MIN_FREE_GIB} GiB)"
   exit 0
-}
+fi
 echo "LOW DISK: \${free_gib} GiB free on / (min \${MIN_FREE_GIB} GiB); pruning unused docker images/containers..."
 docker container prune -f >/dev/null 2>&1 || true
 docker image prune -af >/dev/null
 free_kib=\$(df -Pk / | awk 'NR==2 {print \$4}')
 free_gib=\$(awk -v k="\$free_kib" 'BEGIN { printf "%.2f", k / 1048576 }')
-awk -v free="\$free_gib" -v need="\$MIN_FREE_GIB" 'BEGIN { exit !(free + 0 >= need + 0) }' && {
+if awk -v free="\$free_gib" -v need="\$MIN_FREE_GIB" 'BEGIN { exit !(free + 0 >= need + 0) }'; then
   echo "ok disk after prune: \${free_gib} GiB free on / (min \${MIN_FREE_GIB} GiB)"
   exit 0
-}
+fi
 echo "LOW DISK after prune: \${free_gib} GiB free on / (min \${MIN_FREE_GIB} GiB)" >&2
 exit 1
 EOF
 )"
+  b64="$(printf '%s' "$payload" | base64 | tr -d '\n')"
+  host_cmd="echo ${b64} | base64 -d | bash"
   cid="$(aws ssm send-command \
     --region "$AWS_REGION" \
     --instance-ids "$instance_id" \
@@ -154,7 +154,6 @@ EOF
     return 1
   fi
 }
-
 preflight_host_disk
 
 tag_args=()
