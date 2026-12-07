@@ -165,10 +165,11 @@ EOF
     echo '] }' >> "$SRC/manifest.json.tmp"; mv "$SRC/manifest.json.tmp" "$SRC/manifest.json"
     # builds (inside the throw-away clones only; prisma generate only needs a syntactically valid URL)
     export DATABASE_URL="$(DB ${TAG}_kiorly)"
-    (cd "$(S clinics-management)" && npm run build -w @kiorly/field-visit && cd apps/api && npm exec -- prisma generate && npx nest build) > "$LOGS/$TAG-build-clinic.log" 2>&1 || fail "clinic build" "$LOGS/$TAG-build-clinic.log"
-    (cd "$(S kiorex-platform)/apps/api" && npm exec -- prisma generate && npm run build) > "$LOGS/$TAG-build-kiorex.log" 2>&1 || fail "kiorex build" "$LOGS/$TAG-build-kiorex.log"
-    (cd "$(S kiorly-pharmacy)/apps/api" && npm exec -- prisma generate && npm run build) > "$LOGS/$TAG-build-pharmacy.log" 2>&1 || fail "pharmacy build" "$LOGS/$TAG-build-pharmacy.log"
-    (cd "$(S kiorly-lab)/apps/api" && npm exec -- prisma generate && npm run build) > "$LOGS/$TAG-build-lab.log" 2>&1 || fail "lab build" "$LOGS/$TAG-build-lab.log"
+    # Prefer workspace-local CLIs via PATH so npx never fetches Prisma 8 from the registry.
+    (cd "$(S clinics-management)" && npm run build -w @kiorly/field-visit && PATH="$(S clinics-management)/node_modules/.bin:$PATH" npm exec -w api -- prisma generate && PATH="$(S clinics-management)/node_modules/.bin:$PATH" npm exec -w api -- nest build) > "$LOGS/$TAG-build-clinic.log" 2>&1 || fail "clinic build" "$LOGS/$TAG-build-clinic.log"
+    (cd "$(S kiorex-platform)/apps/api" && PATH="$(S kiorex-platform)/node_modules/.bin:$(S kiorex-platform)/apps/api/node_modules/.bin:$PATH" npm exec -- prisma generate && npm run build) > "$LOGS/$TAG-build-kiorex.log" 2>&1 || fail "kiorex build" "$LOGS/$TAG-build-kiorex.log"
+    (cd "$(S kiorly-pharmacy)/apps/api" && PATH="$(S kiorly-pharmacy)/node_modules/.bin:$(S kiorly-pharmacy)/apps/api/node_modules/.bin:$PATH" npm exec -- prisma generate && npm run build) > "$LOGS/$TAG-build-pharmacy.log" 2>&1 || fail "pharmacy build" "$LOGS/$TAG-build-pharmacy.log"
+    (cd "$(S kiorly-lab)/apps/api" && PATH="$(S kiorly-lab)/node_modules/.bin:$(S kiorly-lab)/apps/api/node_modules/.bin:$PATH" npm exec -- prisma generate && npm run build) > "$LOGS/$TAG-build-lab.log" 2>&1 || fail "lab build" "$LOGS/$TAG-build-lab.log"
     cat "$SRC/manifest.json"; exit 0 ;;
   up) ;;
   *) echo "usage: $0 src | up | env | stop <svc> | start <svc> | down | drop"; exit 2 ;;
