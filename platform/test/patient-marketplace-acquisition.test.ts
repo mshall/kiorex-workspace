@@ -139,6 +139,29 @@ describe("patient-marketplace-acquisition (ADR-110)", () => {
       orgRef: "org_hash_abc",
     });
     assert.equal(verifyActivationClaim(secret, expired).ok, false);
+    const withRef = mintActivationClaim(secret, {
+      jti: "jti_bind",
+      exp: Math.floor(Date.now() / 1000) + 3600,
+      providerDisplayName: "Nile Clinic",
+      vertical: "CLINIC",
+      marketCode: "EG",
+      orgRef: "org_hash_abc",
+      patientRef: "a".repeat(64),
+    });
+    const bound = verifyActivationClaim(secret, withRef);
+    assert.equal(bound.ok, true);
+    if (bound.ok) assert.equal(bound.payload.patientRef, "a".repeat(64));
+    assert.throws(() =>
+      mintActivationClaim(secret, {
+        jti: "jti_bad",
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        providerDisplayName: "Nile Clinic",
+        vertical: "CLINIC",
+        marketCode: "EG",
+        orgRef: "org_hash_abc",
+        patientRef: "not-opaque",
+      }),
+    );
   });
 
   it("redeem decision never auto-creates accounts and refuses without consent", () => {

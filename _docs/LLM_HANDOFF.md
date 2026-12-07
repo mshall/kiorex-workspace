@@ -115,6 +115,14 @@ P0: (1) Lab report corrections do not reach the Clinic by event (G-P0-01); (2) c
 
 **CI/CD (7 Dec):** GitHub Actions map complete. Clinic **pre-push skips local `ci:test`** (opt-in `FORCE_LOCAL_CI_TEST=1`). Remaining: dark-theme axe AA for account/rad/dental auto-Deploy; OpenTofu staging manual. **Founder approvals:** `_docs/founder-approvals/DECISIONS.json`. Do not enable launch-locked flags from that file alone.
 
+
+### 7 Dec 2026 — Final Closure v3 engineering gaps (patientRef / adapters / axe / FinOps)
+- **Clinic** tip `9b9e754e` (patientRef mint + fixture recipient revalidation + journey test); AWS image still verify vs prior `9e78f9f1` Deploy — tip ahead of deployed until Deploy to AWS completes.
+- **Platform** PR #14 `fix/closure-v3-patientref-finops` (`7ae837c9`): patientRef binding, revokeJti, PG concurrency int tests, FinOps dim pre-reserve; tip of merged main still `b613f856` until PR merges.
+- **Vertical create-path wiring** Pharmacy `4a7829a`, Lab `905a93c`, Radiology `38c1907`, Dental `7e7280d` (KVF 1.14.1 dark AA muted).
+- **Account/Passport** `a5c72c2` dark muted AA.
+- Evidence: FIXTURE_TESTED / BUILT; flags OFF; live invites/Pay/messaging DISABLED. Enablement NO-GO.
+
 ## 12. Decisions and sessions log (newest first; details in the files named)
 - 7 Dec 2026: **Final Closure Waves 2–4 closed / RC engineering freeze.** Platform PR #13 merged `b613f856` (ActivationRedemption + AI cost dims). Vertical evaluate adapters DEPLOYED kx-test (pharmacy/lab/rad/dental). Disk SSM preflight proven. Clinic pre-push no longer runs local `ci:test`. Open: xp-222 re-run; platform Deploy for `b613f856` after main ci; enablement NO-GO. Folder `_docs/final-closure-2026-12-07/`.
 - 7 Dec 2026: **ADR-110 Radiology + Dental evaluate-only adapters merged + DEPLOYED.** Tips `215e24de` / `1562615d`; flags OFF; workflow_dispatch Deploy (axe AA debt).

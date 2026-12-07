@@ -343,6 +343,12 @@ export interface ActivationClaimPayload {
   marketCode: string;
   /** Opaque org reference hash (not a raw tenant UUID in logs/UI). */
   orgRef: string;
+  /**
+   * Opaque provider-local patient binding (SHA-256 hex or similar).
+   * Never a raw patientId / MRN / phone. Redeem records this next to Passport `sub`
+   * for attribution only — it does **not** authorize clinical chart access.
+   */
+  patientRef?: string;
   locale?: "ar" | "en";
   branchLabel?: string;
 }
@@ -389,6 +395,10 @@ export function mintActivationClaim(
   input: Omit<ActivationClaimPayload, "v"> & { v?: 1 },
 ): string {
   if (!secret || secret.length < 16) throw new Error("activation_claim_secret_too_short");
+  if (input.patientRef !== undefined) {
+    const pr = String(input.patientRef).trim();
+    if (!/^[a-f0-9]{32,128}$/i.test(pr)) throw new Error("activation_claim_patient_ref_opaque");
+  }
   assertInvitationPayloadSafe({
     providerDisplayName: input.providerDisplayName,
     ...(input.branchLabel ? { branchLabel: input.branchLabel } : {}),
@@ -402,6 +412,7 @@ export function mintActivationClaim(
     vertical: input.vertical,
     marketCode: input.marketCode.toUpperCase(),
     orgRef: input.orgRef,
+    ...(input.patientRef ? { patientRef: String(input.patientRef).trim().toLowerCase() } : {}),
     ...(input.locale ? { locale: input.locale } : {}),
     ...(input.branchLabel ? { branchLabel: input.branchLabel } : {}),
   };

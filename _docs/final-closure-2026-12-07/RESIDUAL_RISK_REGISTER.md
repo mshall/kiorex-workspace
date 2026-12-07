@@ -17,7 +17,9 @@
 | FC-PAY-01 | P0 | Pay | Gate D / PSP sandboxes | **EXTERNAL_BLOCKED** | Unchanged |
 | FC-REG-01 | P0 | Residency | Egypt PDPC / Path A\|B | **EXTERNAL_BLOCKED** | Unchanged |
 | FC-VER-01 | P1 | QA | xp-222 not re-run on RC SHAs | **OPEN** | Wave 5 |
-| FC-FIN-01 | P2 | AI cost | Tenant/feature/agent caps | **CLOSED** | Dim table + budgets default 0 on `b613f856` |
-| FC-A11Y-01 | P2 | CI | Rad/Dental/Account dark axe color-contrast | **KNOWN_DEBT** | Blocks auto-Deploy; workflow_dispatch works |
+| FC-FIN-01 | P2 | AI cost | Tenant/feature/agent caps | **CLOSED** (pending PR #14 merge) | Dim table + atomic `reserveDim` pre-reserve when cap>0; market-day 10k EGP; dim defaults 0 |
+| FC-A11Y-01 | P2 | CI | Rad/Dental/Account dark axe color-contrast | **FIX_PUSHED** | Tips `38c1907` / `7e7280d` / `a5c72c2` — awaiting CI green |
+| FC-ACQ-03 | P1 | Identity | patientRef binding + revoke at redeem | **FIX_PUSHED** | Platform PR #14; Clinic mint embeds opaque patientRef |
+| FC-ACQ-04 | P1 | Verticals | Evaluate helpers not on create paths | **CLOSED** | Ph/Lab/Rad/Dental create-path hooks pushed |
 
 Enablement remains **NO-GO**. Do not turn acquisition flags ON.
