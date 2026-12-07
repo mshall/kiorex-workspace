@@ -1,0 +1,22 @@
+{
+  "programme": "final-closure-2026-12-07",
+  "capturedAt": "2026-12-07T02:30:00Z",
+  "note": "Local discovery snapshot. Remote tips not force-synced over dirty trees. No release candidate yet.",
+  "repos": [
+    { "id": "kiorex-workspace", "path": "kiorex-v2", "branch": "main", "localHead": "bcc8766", "upstream": "origin/main", "ahead": 0, "behind": 0, "dirty": "untracked pdfs only" },
+    { "id": "kiorex-platform", "path": "kiorex-v2/kiorex-platform", "branch": "feat/final-closure-w1-acq-security", "localHead": "d6947d16", "upstream": "origin/main", "ahead": 0, "behind": 0, "dirty": "acquisition P0 WIP; stash cost-cap; PR #10 open for landing", "openPr": "https://github.com/mshall/kiorex-platform/pull/10" },
+    { "id": "kiorex-account", "path": "kiorex-v2/kiorex-account", "branch": "main", "localHead": "a27fdda", "ahead": 0, "behind": 0 },
+    { "id": "kiorex-contracts", "path": "kiorex-v2/kiorex-contracts", "branch": "main", "localHead": "125d5d5", "ahead": 0, "behind": 0 },
+    { "id": "kiorex-patient-identity", "path": "kiorex-v2/kiorex-patient-identity", "branch": "main", "localHead": "957a246", "ahead": 0, "behind": 3 },
+    { "id": "kiorex-pay-contract", "path": "kiorex-v2/kiorex-pay-contract", "branch": "main", "localHead": "578d8fb", "ahead": 0, "behind": 9 },
+    { "id": "kiorex-erx-core", "path": "kiorex-v2/kiorex-erx-core", "branch": "main", "localHead": "5a36f7d", "ahead": 0, "behind": 0 },
+    { "id": "clinics-management", "path": "kiorly-clinics-management", "branch": "main", "localHead": "30a1f02f", "ahead": 0, "behind": 0, "dirty": "untracked .agents reports", "deployNote": "push to main deploys unless [skip ci]" },
+    { "id": "kiorly-pharmacy", "path": "kiorex-v2/kiorly-pharmacy", "branch": "main", "localHead": "1c13f1e", "ahead": 0, "behind": 0 },
+    { "id": "kiorly-lab", "path": "kiorex-v2/kiorly-lab", "branch": "main", "localHead": "2df6a75", "ahead": 0, "behind": 0 },
+    { "id": "kiorly-radiology", "path": "kiorex-v2/kiorly-radiology", "branch": "main", "localHead": "3c7ec37", "ahead": 0, "behind": 0 },
+    { "id": "kiorly-dental", "path": "kiorex-v2/kiorly-dental", "branch": "main", "localHead": "796bf75", "ahead": 0, "behind": 0 },
+    { "id": "kiorly", "path": "kiorex-v2/kiorly", "branch": "main", "localHead": "a8b1bff", "ahead": 0, "behind": 0 }
+  ],
+  "releaseCandidate": null,
+  "featureFlagsDefault": "OFF for acquisition, Pay live, messaging real, clinical AI"
+}

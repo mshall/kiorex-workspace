@@ -1,0 +1,90 @@
+{
+  "programme": "final-closure-2026-12-07",
+  "version": "0.1.0-seed",
+  "updatedAt": "2026-12-07",
+  "classificationVocab": ["VERIFIED", "IMPLEMENTED_UNVERIFIED", "PARTIAL", "INTEGRATION_GAP", "SECURITY_GAP", "MISSING", "EXTERNAL_BLOCKED", "NOT_APPLICABLE", "DEFERRED_APPROVED"],
+  "maturityVocab": ["L0", "L1", "L2", "L3", "L4", "L5"],
+  "requirements": [
+    {
+      "id": "C01",
+      "title": "Automated patient acquisition (ADR-110)",
+      "trace": ["launch-final:D04", "risk:R-acq", "ADR-110", "prompt-v3:§6"],
+      "classification": "PARTIAL",
+      "maturity": "L2",
+      "evidence": {
+        "clinicInvite": "BUILT OFF INVITE_SEND_DISABLED",
+        "kiorexLanding": "BUILT OFF d6947d16",
+        "redeemClientTrust": "SECURITY_GAP closed locally on feat/final-closure-w1-acq-security",
+        "verticalAdapters": "MISSING except Clinic evaluate",
+        "liveSend": "EXTERNAL_BLOCKED / counsel"
+      },
+      "repos": ["clinics-management", "kiorex-platform", "kiorex-engines"],
+      "next": ["ActivationRedemption ledger", "Pharmacy/Lab/Rad/Dental adapters", "MessagingHub templates fixture-only"]
+    },
+    {
+      "id": "C01-P0-REDEEM-TRUST",
+      "title": "Redeem must not trust client signedIn/consent/alreadyLinked",
+      "trace": ["prompt-v3:§5 Patient Acquisition", "prompt-v3:§6.3"],
+      "classification": "VERIFIED",
+      "maturity": "L3",
+      "evidence": {
+        "before": "POST redeem-preview body signedIn/alreadyLinked/consentGranted",
+        "after": "Auth required; ConsentRecord.hasConsent(MARKETPLACE_PROCESSING); no FIELD_ENCRYPTION_KEY fallback",
+        "tests": "apps/api patient-acquisition unit 6/6 PASS",
+        "sha": "local branch feat/final-closure-w1-acq-security (unpushed)"
+      },
+      "limitations": ["alreadyLinked always false until redemption ledger", "no account create yet", "flag OFF"]
+    },
+    {
+      "id": "C01-P0-INVITE-CAS",
+      "title": "Clinic invite state transitions must be concurrency-safe with durable audit",
+      "trace": ["prompt-v3:§6.4", "risk-mitigation invite scaffold"],
+      "classification": "VERIFIED",
+      "maturity": "L3",
+      "evidence": {
+        "before": "update by id only; audit .catch swallow",
+        "after": "updateMany CAS on state + auditLog in same $transaction",
+        "tests": "acquisition-invite.node.test.ts 3/3 PASS",
+        "sha": "local Clinic main working tree (unpushed)"
+      },
+      "limitations": ["flag OFF; send still INVITE_SEND_DISABLED"]
+    },
+    {
+      "id": "C02",
+      "title": "Automated provider onboarding (ADR-109)",
+      "trace": ["ADR-109", "prompt-v3:§7", "onboarding/*"],
+      "classification": "PARTIAL",
+      "maturity": "L3",
+      "evidence": { "waves": "OB-10..36 FIXTURE_TESTED OFF", "realKyc": "EXTERNAL_BLOCKED" }
+    },
+    {
+      "id": "C10",
+      "title": "Kiorly Pay engineering closure",
+      "trace": ["payments/*", "prompt-v3:§15", "Gate D"],
+      "classification": "PARTIAL",
+      "maturity": "L3",
+      "evidence": { "archScore": "85.5/100 documented", "pspSandboxes": "0/3", "gateD": "OPEN" }
+    },
+    {
+      "id": "GATE-D",
+      "title": "Payment Gate D",
+      "trace": ["phase0", "prompt-v3:§22"],
+      "classification": "EXTERNAL_BLOCKED",
+      "maturity": "L1"
+    },
+    {
+      "id": "GATE-F",
+      "title": "Reliability Gate F",
+      "trace": ["phase0", "prompt-v3:§18"],
+      "classification": "PARTIAL",
+      "maturity": "L2"
+    },
+    {
+      "id": "GATE-G",
+      "title": "Regulatory / clinical Gate G",
+      "trace": ["phase0", "prompt-v3:§22", "data-residency"],
+      "classification": "EXTERNAL_BLOCKED",
+      "maturity": "L1"
+    }
+  ]
+}
