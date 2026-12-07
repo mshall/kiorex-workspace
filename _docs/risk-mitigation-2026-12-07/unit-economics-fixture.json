@@ -1,0 +1,29 @@
+{
+  "currency": "EGP",
+  "month": "2026-11",
+  "assumptionsVersion": "risk-mitigation-2026-12-07",
+  "inputs": {
+    "paidOrgs": 12,
+    "mrrPerOrg": 2500,
+    "marketplaceNetFees": 4200,
+    "refunds": 200,
+    "pspFees": 600,
+    "variableHosting": 1800,
+    "variableAi": 900,
+    "variableComms": 700,
+    "variableSupportFullyLoaded": 3500,
+    "salesAndOnboardingCost": 8000,
+    "completedCoreWorkflows": 480,
+    "supportMinutes": 960
+  },
+  "expected": {
+    "saasMrr": 30000,
+    "marketplaceNet": 3400,
+    "realizedRevenue": 33400,
+    "variableCost": 6900,
+    "contribution": 26500,
+    "cacSample": 8000,
+    "paybackMonthsApprox": 0.3,
+    "supportMinutesPerWorkflow": 2
+  }
+}

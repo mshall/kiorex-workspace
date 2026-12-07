@@ -1303,9 +1303,9 @@
       "clinicAffecting": false,
       "dependencies": "CSP decision for embedding (frame-ancestors)",
       "size": "M",
-      "todayEvidence": "Viewer opens in a new tab; no embedding (deliberate).",
+      "todayEvidence": "Founder 7 Dec 2026: embed allowed under CSP allowlist. Embed button + pane BUILT in RIS report editor; host CSP frame-src/frame-ancestors still ops-configured.",
       "status": {
-        "wc-radiology": "FIXTURE_TESTED (wc-radiology da5fcdd): key images with labels and annotations sealed with the report and listed in the released document; embedded viewer pane BLOCKED on the CSP framing decision (human). Evidence: kiorly-radiology main (contracts 1.63.0, engines 0.13.1, KVF 1.7.0 vendored); private PostgreSQL with KX_REQUIRE_BROWSER=1 and KX_REQUIRE_ORTHANC=1; GitHub CI green from 71e585d; nothing deployed"
+        "wc-radiology": "PARTIAL (7 Dec 2026): founder allowed embed; RIS Embed viewer pane BUILT; Docs/CSP_EMBEDDED_VIEWER.md. Production CSP allowlists remain ops/env. Key images still FIXTURE_TESTED."
       }
     },
     {
@@ -1326,9 +1326,9 @@
       "clinicAffecting": false,
       "dependencies": "FD-R07 licensing and liability",
       "size": "L",
-      "todayEvidence": "Flag only; not built.",
+      "todayEvidence": "FD-R07 scope recorded 7 Dec 2026 (EG licensed final sign-off; shared liability; no foreign final; no staffing replacement; EG residency). Flag still OFF; workflow not built.",
       "status": {
-        "wc-radiology": "BLOCKED (wc-radiology): not built; radiology.teleradiology stays OFF (launch-locked) until FD-R07 licensing and liability is decided (human gate)."
+        "wc-radiology": "SCOPE_RECORDED (7 Dec 2026): FD-R07 in `_docs/radiology/FD-R07_TELERADIOLOGY_SCOPE.md`. radiology.teleradiology stays launch-locked OFF until counsel + centre licence evidence. Build not started."
       }
     },
     {

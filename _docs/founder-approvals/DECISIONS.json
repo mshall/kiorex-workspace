@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T00:54:08.579Z",
+  "updatedAt": "2026-12-07T01:09:56.936Z",
   "source": "canvas:founder-approval-engineering-backlog",
   "sidecarKey": "founder-decisions-v1",
-  "note": "Synced from the canvas sidecar on 7 Dec 2026. approve means proceed on the recommended path, including the safety steps that path names. Flags, live Pay, live messaging and acquisition invites were not turned on where a prerequisite in youDo is still open. postpone, reject, need_info and undecided were not implemented.",
+  "note": "Synced from canvas 7 Dec 2026; nine needs_choice items answered by founder same day (R08,R09,G-XP-01,field-offline,FD-R05,review-markup,commission-link,new-market partial,enterprise-leads). Flags/live Pay/messaging not turned on where prerequisites remain.",
   "counts": {
     "total": 109,
     "approve": 88,
@@ -865,8 +865,8 @@
       "doneWhen": "Invite path FIXTURE_TESTED behind OFF flags.",
       "engStateAtTriage": "Landing BUILT; dispatch/UI OPEN",
       "execution": {
-        "state": "not_started",
-        "next": "Build durable invite, single-use token, MessagingHub templates and Clinic mint UI behind OFF flags. Cannot go live without ADR-110-enable plus counsel."
+        "state": "in_progress",
+        "next": "Durable invite + permission/mint-queue UI BUILT behind patients.marketplace_acquisition OFF; send hard-blocked. MessagingHub templates + live dispatch still blocked on ADR-110-enable + counsel. Other-vertical evaluate adapters still open."
       }
     },
     "S16": {
@@ -901,8 +901,8 @@
     },
     "R08": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:03:22.205Z",
+      "note": "Allow embedded radiology viewer (iframe) under CSP allowlist of configured viewer origins; sealed-doc CSP stays frame-ancestors none.",
+      "updatedAt": "2026-12-07T01:09:56.936Z",
       "area": "World-class / vertical",
       "title": "Embedded PACS/viewer framing",
       "what": "Whether radiology web may iframe/embed the viewer under CSP.",
@@ -910,14 +910,14 @@
       "doneWhen": "Policy written; CSP matches.",
       "engStateAtTriage": "Blocked on decision",
       "execution": {
-        "state": "needs_choice",
-        "next": "Approve did not say allowlist or disallow for CSP framing. No CSP change."
+        "state": "recorded",
+        "next": "CSP allowlist policy recorded. Implement frame-src / embed pane in Radiology report editor; keep diagnostic disclaimer. Sealed documents remain non-embeddable."
       }
     },
     "R09": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:03:24.371Z",
+      "note": "IN for permitted teleradiology (primary night-hawk / second opinion) with Egypt rules: final binding report only by Egypt-licensed radiologist; liability shared by signing radiologist + acquiring facility; cannot replace mandatory on-site radiologist/radiographer; imaging PHI residency in Egypt unless regulatory exemption. Foreign radiologist may not issue final Egypt patient report.",
+      "updatedAt": "2026-12-07T01:09:56.936Z",
       "area": "World-class / vertical",
       "title": "Teleradiology (FD-R07)",
       "what": "Remote reporting workflow scope for Radiology.",
@@ -925,8 +925,8 @@
       "doneWhen": "Scope ADR/note; eng builds to that.",
       "engStateAtTriage": "Awaiting FD-R07",
       "execution": {
-        "state": "needs_choice",
-        "next": "FD-R07 scope (in/out, who reports, liability) was not written in the note. No teleradiology build."
+        "state": "recorded",
+        "next": "Scope recorded as FD-R07. Build radiology.teleradiology behind launch-locked OFF: worklist share + credential checks + EG residency. No foreign final sign-off path. Flag stays OFF until counsel packet + centre licensing evidence."
       }
     },
     "malware-scanner": {
@@ -976,8 +976,8 @@
     },
     "G-XP-01": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:03:32.721Z",
+      "note": "Reuse existing Radiology signed booking API if present else create; Passport: Kiorex service client via client-credentials (2b-A world-class); facility→partner map in ops console (2c-A). Confirms prior 2a-A/2b-A/2c-A.",
+      "updatedAt": "2026-12-07T01:09:56.936Z",
       "area": "World-class / vertical",
       "title": "Live Kiorex ↔ Radiology booking",
       "what": "Patient imaging path still uses mock Radiology port from Kiorex.",
@@ -985,8 +985,8 @@
       "doneWhen": "Three decisions recorded; HTTP path replaces mock.",
       "engStateAtTriage": "Mock default",
       "execution": {
-        "state": "needs_choice",
-        "next": "The three decisions (Radiology listing/booking API, Passport service identity, facility-to-partner map) were not written in the note. Kiorex imaging stays on the mock port."
+        "state": "recorded",
+        "next": "Decisions locked: 2a-A signed Radiology booking API (reuse then extend); 2b-A Passport client-credentials service identity for Kiorex→Radiology; 2c-A FacilityPartnerMap in ops (facilityId↔partnerOrgId, modality coverage, SLA). Live HTTP cutover still needs D15 hostnames + per-env client registration; mock remains default until that."
       }
     },
     "vertical-events": {
@@ -1006,8 +1006,8 @@
     },
     "field-offline": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:03:37.405Z",
+      "note": "Allow offline queue for clinical notes, vitals, and clinical sign-off; sync when connectivity returns. Safety exclusions remain: money/dispensing, live arrival geolocation, SOS, photos, MAR/sample acts stay online-only.",
+      "updatedAt": "2026-12-07T01:09:56.936Z",
       "area": "World-class / vertical",
       "title": "Offline clinical writes allow-list",
       "what": "Staff app can queue vitals/notes/sign-off offline; clinical review must define what is allowed.",
@@ -1015,8 +1015,8 @@
       "doneWhen": "Allow-list documented; app matches; device test vs deployed API.",
       "engStateAtTriage": "Replay safety BUILT; allow-list human",
       "execution": {
-        "state": "needs_choice",
-        "next": "The clinical allow-list of offline writes was not written in the note. No new offline clinical writes were enabled."
+        "state": "recorded",
+        "next": "Allow-list matches staff-app QUEUEABLE clinical set (vitals, note, sign) plus depart/finish. clinic.field_offline stays flag-gated; replay with Idempotency-Key; server wins conflicts. No expansion to money offline."
       }
     },
     "D15": {
@@ -1096,8 +1096,8 @@
     },
     "FD-R05": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:10:11.067Z",
+      "note": "Merchant of record = radiology facility (Kiorly Pay orchestrates; PSP/channels are rails: cards, Fawry, InstaPay, Vodafone Cash, we Cash, etc.). Patient charged 10% radiology fee on booking confirm; remainder at facility before session starts.",
+      "updatedAt": "2026-12-07T01:09:56.936Z",
       "area": "Pay",
       "title": "Marketplace imaging payment",
       "what": "How imaging booked via Kiorex is paid (who is merchant, when charged).",
@@ -1105,8 +1105,8 @@
       "doneWhen": "Decision note; eng implements.",
       "engStateAtTriage": "OPEN",
       "execution": {
-        "state": "needs_choice",
-        "next": "Who the merchant is, and when imaging is charged, was not written in the note. No payment path was added."
+        "state": "recorded",
+        "next": "Policy recorded. Implement deposit+balance intents behind Pay flags OFF / sandbox only. Live charge blocked on Pay-sandbox + Gate-D. No invented channel fees."
       }
     },
     "kiorly-finance": {
@@ -1171,8 +1171,8 @@
     },
     "review-markup": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:10:35.975Z",
+      "note": "Ship reviewMarkupEnabled=false until Google review-snippet eligibility is verified (safer path).",
+      "updatedAt": "2026-12-07T01:09:56.936Z",
       "area": "Growth & launch locks",
       "title": "reviewMarkupEnabled default",
       "what": "Whether review markup ships false until Google eligibility checked.",
@@ -1180,8 +1180,8 @@
       "doneWhen": "Config matches decision.",
       "engStateAtTriage": "Open",
       "execution": {
-        "state": "needs_choice",
-        "next": "The note did not choose true or false. Code default is unchanged."
+        "state": "recorded",
+        "next": "Default flipped to false in kiorex-platform growth-defaults. Re-enable only after Search Console / eligibility evidence."
       }
     },
     "districts-NH040": {
@@ -1261,8 +1261,8 @@
     },
     "commission-link": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:10:48.308Z",
+      "note": "Activate partner-visible commission/attribution reporting immediately for provider testing. Settlement/payment of commission remains gated (world-class: no auto-charge until ACTIVE rate policy + provider terms + Gate D/finance).",
+      "updatedAt": "2026-12-07T01:09:56.936Z",
       "area": "Growth & launch locks",
       "title": "Pharmacy/Lab/Nurse commission link",
       "what": "Commission link is inert until you decide go-live behaviour.",
@@ -1270,8 +1270,8 @@
       "doneWhen": "Gate + behaviour documented.",
       "engStateAtTriage": "Open",
       "execution": {
-        "state": "needs_choice",
-        "next": "When Pharmacy/Lab/Nurse commission becomes active was not stated. The link stays inert."
+        "state": "recorded",
+        "next": "Mode REPORTING_ACTIVE for Pharmacy/Lab/Nurse GrowthProductDecision visibility to partners for testing. commissionLink settlement stays INERT/OFF until rate+basis+start + finance/counsel gate. Do not invent rates."
       }
     },
     "launch-gates-6.1": {
@@ -1306,8 +1306,8 @@
     },
     "new-market": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:10:53.458Z",
+      "note": "Egypt remains the only live market; currency EGP. Provider availability schedules own weekends (Sat/Sun are calendar weekends but clinics may work). First expansion market (SA/UAE/EU) NOT chosen — still needs_choice for country code.",
+      "updatedAt": "2026-12-07T01:09:56.936Z",
       "area": "Growth & launch locks",
       "title": "First new market numbers + market.<cc>.live",
       "what": "Currency, quiet hours, daily cost caps; launch-locked market flag.",
@@ -1316,7 +1316,7 @@
       "engStateAtTriage": "Open / gated",
       "execution": {
         "state": "needs_choice",
-        "next": "No country code, currency, quiet hours or cost cap was given. market.<cc>.live was not recorded."
+        "next": "Egypt/EGP confirmed as current market only. Expansion market.<cc>.live still needs an explicit country. Daily cost cap explained to founder (comms/AI/campaign spend ceiling per market/day); waiting for a number if/when expansion is chosen."
       }
     },
     "whatsapp-accept": {
@@ -1336,8 +1336,8 @@
     },
     "enterprise-leads": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:10:56.866Z",
+      "note": "Pipeline owned by founder (CEO) with pre-sales engineers and ops as responsible executors. No fee share/reward/credit for referring providers unless separately decided.",
+      "updatedAt": "2026-12-07T01:09:56.936Z",
       "area": "Growth & launch locks",
       "title": "Enterprise lead ownership",
       "what": "Who owns enterprise pipeline and how contact data is handled.",
@@ -1345,8 +1345,8 @@
       "doneWhen": "Owner + procedure written.",
       "engStateAtTriage": "Open",
       "execution": {
-        "state": "needs_choice",
-        "next": "No owner was named. No fee share, reward or credit was added."
+        "state": "recorded",
+        "next": "Owner = Founder + pre-sales + ops. Write ops procedure for contact request from referring provider (opaque reference only). No referral fee share added."
       }
     },
     "fees-wording": {

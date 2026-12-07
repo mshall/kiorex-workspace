@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07",
+  "note": "Release independence: a gated feature in one vertical must not block unrelated safe releases. Kiorex participation is optional.",
+  "products": [
+    {
+      "id": "clinic",
+      "repo": "clinics-management",
+      "modes": ["STANDALONE", "CONNECTED", "MARKETPLACE_OPTIONAL"],
+      "edition": ["GENERAL", "NURSE"],
+      "packs": ["pack_physio"],
+      "requiredEngines": ["slot", "commsClient", "consent", "patientMarketplaceAcquisition"],
+      "coreFlow": "register→book→check-in→encounter→Rx→pay→close",
+      "launchLockedExamples": ["patients.marketplace_acquisition", "clinic.prearrival_checkin", "clinic.queue_display_v2", "clinic.comms_via_hub"],
+      "testSuites": ["npm run test:unit", "npm run test:integration -w apps/api", "web e2e golden"],
+      "opsOwner": "Clinic eng + founder pilot",
+      "kiorexRequired": false,
+      "readiness": "CONDITIONAL_GO_LOCAL"
+    },
+    {
+      "id": "pharmacy",
+      "repo": "kiorly-pharmacy",
+      "modes": ["STANDALONE", "MARKETPLACE_OPTIONAL"],
+      "requiredEngines": ["inventoryCore", "erx-core"],
+      "coreFlow": "receive→verify→dispense→pay",
+      "launchLockedExamples": ["pharmacy marketplace orders via Kiorex"],
+      "testSuites": ["npm test"],
+      "opsOwner": "Pharmacy eng",
+      "kiorexRequired": false,
+      "readiness": "CONDITIONAL_GO_LOCAL"
+    },
+    {
+      "id": "lab",
+      "repo": "kiorly-lab",
+      "modes": ["STANDALONE", "MARKETPLACE_OPTIONAL"],
+      "requiredEngines": ["results", "pdf"],
+      "coreFlow": "order→collect→result→release",
+      "testSuites": ["npm test"],
+      "opsOwner": "Lab eng",
+      "kiorexRequired": false,
+      "readiness": "CONDITIONAL_GO_LOCAL"
+    },
+    {
+      "id": "radiology",
+      "repo": "kiorly-radiology",
+      "modes": ["STANDALONE", "INTERNAL_DEPARTMENT"],
+      "requiredEngines": ["KVF", "DICOM adapters"],
+      "coreFlow": "schedule→acquire→report→release",
+      "launchLockedExamples": ["*.vertical_events", "embedded viewer CSP"],
+      "testSuites": ["npm test with browser/Orthanc"],
+      "opsOwner": "Radiology eng",
+      "kiorexRequired": false,
+      "readiness": "CONDITIONAL_GO_LOCAL"
+    },
+    {
+      "id": "dental",
+      "repo": "kiorly-dental",
+      "modes": ["STANDALONE"],
+      "requiredEngines": ["KVF", "dental domain"],
+      "coreFlow": "chart→plan→visit→invoice",
+      "launchLockedExamples": ["dental.patient_app", "dental.*"],
+      "testSuites": ["npm test"],
+      "opsOwner": "Dental eng",
+      "kiorexRequired": false,
+      "readiness": "CONDITIONAL_GO_LOCAL"
+    },
+    {
+      "id": "kiorex",
+      "repo": "kiorex-platform",
+      "modes": ["MARKETPLACE", "PAY_ORCHESTRATION", "COMMS_HUB", "GROWTH"],
+      "requiredEngines": ["attribution", "pay", "comms", "onboarding"],
+      "coreFlow": "search→hold→confirm→deposit→visit attribution",
+      "launchLockedExamples": ["kiorex.patient_acquisition_activation", "growth.*", "market.eg.live"],
+      "testSuites": ["npm test", "xp harness"],
+      "opsOwner": "Platform eng",
+      "kiorexRequired": true,
+      "readiness": "NO_GO_ENABLEMENT"
+    }
+  ]
+}

@@ -46,7 +46,7 @@ All of these are **LAUNCH_LOCKED** or gated. Recording a gate is an explicit pro
 | **OB-38** | Live MoHP / syndicates / EDA / Commercial Registry APIs (credentials, contracts) | Real KYC/KYB instead of mocks |
 | **OB-39** | KYC identity, OCR/document-intel, e-signature vendors | Leaving fixture/mock forever |
 | Meta WhatsApp | Business templates for onboarding updates | OB-12 live channel |
-| **G-XP-01** | Radiology signed booking for Kiorex + Passport service identity + facility↔partner map | Live imaging path (mock remains default) |
+| **G-XP-01** | **Recorded 7 Dec:** 2a-A reuse Radiology signed booking API; 2b-A Passport client-credentials; 2c-A facility↔partner ops map | Live HTTP still needs D15 + client registration; mock default until then |
 | Pay sandboxes | Paymob / Fawry / Kashier (and Gulf later) | Pay production readiness (separate checklist in `_docs/payments/FOUNDER_CHECKLIST.md`) |
 
 ## E. Product / programme choices (not urgent for ON flags)
