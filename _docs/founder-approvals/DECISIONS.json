@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T00:11:06.475Z",
+  "updatedAt": "2026-12-07T00:54:08.579Z",
   "source": "canvas:founder-approval-engineering-backlog",
   "sidecarKey": "founder-decisions-v1",
   "note": "Synced from the canvas sidecar on 7 Dec 2026. approve means proceed on the recommended path, including the safety steps that path names. Flags, live Pay, live messaging and acquisition invites were not turned on where a prerequisite in youDo is still open. postpone, reject, need_info and undecided were not implemented.",
@@ -175,8 +175,8 @@
       "doneWhen": "Patients can complete pre-arrival; desk board shows status.",
       "engStateAtTriage": "Proposed SHOULD",
       "execution": {
-        "state": "in_progress_local",
-        "next": "clinic.prearrival_checkin is implemented in the Clinic working tree, launch-locked OFF, not committed. Not turned on."
+        "state": "built_flag_off",
+        "next": "clinic.prearrival_checkin BUILT FIXTURE_TESTED on Clinic main 029e9f53 / kiorex 6705dc54, launch-locked OFF. Docs/CM11_PREARRIVAL.md. Not turned on; [skip ci] so live pilot unchanged."
       }
     },
     "CM12": {
@@ -190,8 +190,8 @@
       "doneWhen": "Display mode ships without PHI on the screen.",
       "engStateAtTriage": "Proposed SHOULD",
       "execution": {
-        "state": "in_progress_local",
-        "next": "clinic.queue_display_v2 lanes (tickets, clinician, room, estimated wait; no patient names) added in the Clinic working tree, launch-locked OFF. Spoken call only when the flag is ON. Not turned on."
+        "state": "built_flag_off",
+        "next": "clinic.queue_display_v2 BUILT FIXTURE_TESTED on Clinic main 029e9f53 / kiorex 6705dc54, launch-locked OFF. Docs/CM12_QUEUE_DISPLAY.md. Not turned on; [skip ci] so live pilot unchanged."
       }
     },
     "CM13": {
