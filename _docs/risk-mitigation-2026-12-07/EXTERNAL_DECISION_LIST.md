@@ -18,7 +18,7 @@ Deadlines are **proposed**, not fabricated approvals. Status from canvas/`DECISI
 | E12 | SA/UAE/EU country selection | Founder | Counsel briefs | After EG retained payers | **Still open** (Egypt confirmed current only; 7 Dec) |
 | E15 | Commission settlement rates (Pharmacy/Lab/Nurse) | Finance + counsel | REPORTING_ACTIVE approved | Before any commission charge | Open |
 | E16 | Imaging deposit live (FD-R05 10%) | Founder + Pay sandbox | Gate D | After PSP sandbox | Policy recorded; live blocked |
-| E17 | Expansion daily cost cap number | Founder | When new market chosen | With market.<cc>.live | Ask pending |
+| E17 | Daily cost cap | Founder | — | EG default **10k EGP/day** recorded; set `COST_CAP_ALERT_*` on hosts | **Recorded** |
 | E13 | Clinical AI intended purpose review | Clinical safety | Inventory | Before any clinical AI ON | Open |
 | E14 | Trust Charter legal sign-off | Counsel | TRUST_CHARTER_DRAFT | Before marketplace marketing | Draft |
 

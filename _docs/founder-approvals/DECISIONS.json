@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T01:17:14.259Z",
+  "updatedAt": "2026-12-07T01:20:47.781Z",
   "source": "canvas:founder-approval-engineering-backlog",
   "sidecarKey": "founder-decisions-v1",
   "note": "Synced from canvas 7 Dec 2026; nine needs_choice items answered by founder same day (R08,R09,G-XP-01,field-offline,FD-R05,review-markup,commission-link,new-market partial,enterprise-leads). Flags/live Pay/messaging not turned on where prerequisites remain.",
   "counts": {
-    "total": 109,
-    "approve": 88,
+    "total": 110,
+    "approve": 89,
     "approve_build_only": 0,
     "postpone": 0,
     "reject": 0,
@@ -1306,8 +1306,8 @@
     },
     "new-market": {
       "status": "approve",
-      "note": "Launch sequence: (1) Egypt / EGP first and current; (2) next expansion UAE + Saudi Arabia together; (3) rest of GCC & Middle East; (4) Europe. Provider schedules own availability (incl. weekends). Daily cost cap still a separate number when each market goes live.",
-      "updatedAt": "2026-12-07T01:17:14.259Z",
+      "note": "Launch sequence: (1) Egypt / EGP first and current; (2) next expansion UAE + Saudi Arabia together; (3) rest of GCC & Middle East; (4) Europe. Provider schedules own availability (incl. weekends). Daily cost cap still a separate number when each market goes live. Daily cost cap: configurable ASSISTANT_POLICY costPerMarketDayMinor; initial EG default 10_000 EGP/day; warn 80%; Email+SMS+WhatsApp via COST_CAP_ALERT_*.",
+      "updatedAt": "2026-12-07T01:20:47.781Z",
       "area": "Growth & launch locks",
       "title": "First new market numbers + market.<cc>.live",
       "what": "Currency, quiet hours, daily cost caps; launch-locked market flag.",
@@ -1316,7 +1316,7 @@
       "engStateAtTriage": "Open / gated",
       "execution": {
         "state": "recorded",
-        "next": "Egypt remains sole live market. SA+AE next together (country packs + residency/counsel before market.sa.live / market.ae.live). Then GCC/MENA, then Europe. No market.<cc>.live flipped. Daily cost-cap numbers still needed per market at go-live."
+        "next": "Egypt live market only. Cap default 10k EGP/day BUILT (configurable). SA+AE next together when packs/counsel ready. Set COST_CAP_ALERT_EMAILS/PHONES on hosts."
       }
     },
     "whatsapp-accept": {
@@ -1647,6 +1647,21 @@
       "execution": {
         "state": "left_alone",
         "next": "Undecided. Not implemented."
+      }
+    },
+    "daily-cost-cap": {
+      "status": "approve",
+      "note": "Configurable per-market daily cost cap; initial 10_000 EGP/day; clear Email+SMS+WhatsApp alerts at warn (80%) and trip (100%).",
+      "updatedAt": "2026-12-07T01:20:47.781Z",
+      "area": "Growth & launch locks",
+      "title": "Daily cost cap 10k EGP",
+      "what": "Platform-borne assistant/AI spend ceiling per market per day.",
+      "youDo": "Confirm amount and alert recipients.",
+      "doneWhen": "Default 10k EGP; alerts wired; configurable via ASSISTANT_POLICY.",
+      "engStateAtTriage": "Was 2k EGP PROPOSED_DEFAULT",
+      "execution": {
+        "state": "recorded",
+        "next": "Default costPerMarketDayMinor=1_000_000. Configure COST_CAP_ALERT_EMAILS and COST_CAP_ALERT_PHONES on each environment. Live messaging still needs hub REAL mode."
       }
     }
   }
