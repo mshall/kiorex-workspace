@@ -1,5 +1,7 @@
 # Founder decisions still open (5 Dec 2026)
 
+**7 Dec 2026 update.** The canvas sidecar was synced into [`../founder-approvals/DECISIONS.json`](../founder-approvals/DECISIONS.json) (88 approve, 21 still undecided). Launch-locked flags, live Pay, live WhatsApp, marketplace invites, and acquisition were **not** turned on. CM11 pre-arrival check-in was built in Clinic behind `clinic.prearrival_checkin` (OFF). Counsel, residency, Pay Gate D, and the infra rows below are still undecided and were left alone.
+
 Code for Claude’s unfinished onboarding branches is on `kiorex-platform` `main` through `38324ec7`, **flags OFF**. This list is only what **you** must decide, approve, buy, or configure. Agents must not turn these on without an explicit gate record.
 
 ## A. Repository / CI (blocks “merge is safe”)
