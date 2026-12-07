@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T01:09:56.936Z",
+  "updatedAt": "2026-12-07T01:17:14.259Z",
   "source": "canvas:founder-approval-engineering-backlog",
   "sidecarKey": "founder-decisions-v1",
   "note": "Synced from canvas 7 Dec 2026; nine needs_choice items answered by founder same day (R08,R09,G-XP-01,field-offline,FD-R05,review-markup,commission-link,new-market partial,enterprise-leads). Flags/live Pay/messaging not turned on where prerequisites remain.",
@@ -1306,8 +1306,8 @@
     },
     "new-market": {
       "status": "approve",
-      "note": "Egypt remains the only live market; currency EGP. Provider availability schedules own weekends (Sat/Sun are calendar weekends but clinics may work). First expansion market (SA/UAE/EU) NOT chosen — still needs_choice for country code.",
-      "updatedAt": "2026-12-07T01:09:56.936Z",
+      "note": "Launch sequence: (1) Egypt / EGP first and current; (2) next expansion UAE + Saudi Arabia together; (3) rest of GCC & Middle East; (4) Europe. Provider schedules own availability (incl. weekends). Daily cost cap still a separate number when each market goes live.",
+      "updatedAt": "2026-12-07T01:17:14.259Z",
       "area": "Growth & launch locks",
       "title": "First new market numbers + market.<cc>.live",
       "what": "Currency, quiet hours, daily cost caps; launch-locked market flag.",
@@ -1315,8 +1315,8 @@
       "doneWhen": "Pack + gate recorded.",
       "engStateAtTriage": "Open / gated",
       "execution": {
-        "state": "needs_choice",
-        "next": "Egypt/EGP confirmed as current market only. Expansion market.<cc>.live still needs an explicit country. Daily cost cap explained to founder (comms/AI/campaign spend ceiling per market/day); waiting for a number if/when expansion is chosen."
+        "state": "recorded",
+        "next": "Egypt remains sole live market. SA+AE next together (country packs + residency/counsel before market.sa.live / market.ae.live). Then GCC/MENA, then Europe. No market.<cc>.live flipped. Daily cost-cap numbers still needed per market at go-live."
       }
     },
     "whatsapp-accept": {

@@ -52,13 +52,16 @@ Default updated in `kiorex-platform` `growth-defaults.ts`.
 
 Do **not** invent rates. Founder’s “active immediately for testing” = reporting/visibility, not live settlement.
 
-## 8. First new market
+## 8. Market launch sequence (updated 7 Dec 2026)
 
-**Clarification:** Egypt (**EGP**) is the **current** market, not a “new” expansion market.  
+1. **Egypt** first and current (**EGP**).  
+2. **Next expansion: UAE and Saudi Arabia together.**  
+3. Then **rest of GCC & Middle East.**  
+4. Then **Europe.**
+
 Weekends Sat–Sun are calendar defaults; **provider schedules** decide working days.  
-**Expansion country** (SA / UAE / EU member) still **needs_choice**.  
-**Daily cost cap (explained):** a hard ceiling on **platform-borne variable spend per market per day** (MessagingHub marketing sends, AI tokens, paid ads recorded in campaign engine, optional SMS). It stops runaway spend if a loop or campaign misfires. It is **not** a clinic’s patient revenue cap and **not** quiet hours. Quiet hours already default ~21:00–09:00 Africa/Cairo for marketing; transactional care messages follow consent rules separately.  
-**Ask when ready:** pick expansion `cc` + optional daily cap number (EGP or foreign currency).
+No `market.<cc>.live` flipped from this decision. Country packs + residency/counsel required before SA/AE live.  
+**Daily cost cap:** hard ceiling on **platform-borne variable spend per market per day** (comms, AI, recorded ads). Not clinic revenue; not quiet hours. Numbers still set per market at go-live.
 
 ## 9. Enterprise leads
 
