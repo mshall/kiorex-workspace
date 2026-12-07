@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { q, waitFor } from '../../src/clients.js';
-import { XP, rad, radToken, count, type RadPrincipal } from '../../src/xp.js';
+import { XP, rad, radToken, count, radKiorlyAdmin, ensureVerifiedRadCredentials, type RadPrincipal } from '../../src/xp.js';
 
 /**
  * Radiology real image storage (Radiology a9944b2, ADR-105) on the xp stack against a LOCAL Orthanc the harness hosts (xp-stack.sh: containers xp-orthanc-archive with
@@ -29,12 +29,14 @@ describe.skipIf(!XP)('xp-11 Radiology PACS: modality C-STORE -> local Orthanc ar
   beforeAll(async () => {
     if (!PACS) return;
     dicom = await import(join(SRC, 'kiorly-radiology/packages/adapters/src/dicom.ts'));
-    const ob = await rad(T({ userId: 'kiorly-admin', orgId, role: 'KIORLY_ADMIN', permissions: [], departmentIds: '*' }), 'POST', '/v1/admin/onboard', { id: orgId, name: `XP PACS ${tag}`, orgCode: `P${tag.slice(0, 5).toUpperCase()}`, structure: 'INDEPENDENT_ORGANIZATION', kiorex: 'DISCONNECTED', modalities: ['CT'], equipmentAe: { CT: 'XP_CT' }, releasePolicy: { releaseRequiresPayment: false, peerReviewRequired: false, notifyPatient: false, patientImages: false } });
+    const ob = await rad(T(radKiorlyAdmin(orgId)), 'POST', '/v1/admin/onboard', { id: orgId, name: `XP PACS ${tag}`, orgCode: `P${tag.slice(0, 5).toUpperCase()}`, structure: 'INDEPENDENT_ORGANIZATION', kiorex: 'DISCONNECTED', modalities: ['CT'], equipmentAe: { CT: 'XP_CT' }, releasePolicy: { releaseRequiresPayment: false, peerReviewRequired: false, notifyPatient: false, patientImages: false } });
     expect([200, 201], JSON.stringify(ob.body)).toContain(ob.status);
     ctSvc = ob.body.services.find((s: string) => s.endsWith('_ct')); ctEq = ob.body.equipment.find((s: string) => s.endsWith('_ct'));
     const ev = 'DEV-ONLY-NOT-A-REAL-GATE';
-    const f = await rad(T(admin), 'PUT', '/v1/config/flags', { value: { enabled: ['radiology.enabled', 'radiology.pacs.dicomweb'], gateEvidence: { 'radiology.enabled': ev, 'radiology.pacs.dicomweb': ev } }, reason: 'xp private stack' });
+    // Launch-locked flags need KIORLY_ADMIN; S12 credentials required for sign (JWT claim alone is not enough).
+    const f = await rad(T(radKiorlyAdmin(orgId)), 'PUT', '/v1/config/flags', { value: { enabled: ['radiology.enabled', 'radiology.pacs.dicomweb'], gateEvidence: { 'radiology.enabled': ev, 'radiology.pacs.dicomweb': ev } }, reason: 'xp private stack' });
     expect([200, 201], JSON.stringify(f.body)).toContain(f.status);
+    await ensureVerifiedRadCredentials(orgId, radiologist.userId);
     for (const [n, v] of [['archive-user', 'kx'], ['archive-pass', 'kx-test-pass']]) { const r = await rad(T(admin), 'PUT', `/v1/integrations/secrets/${n}`, { value: v }); expect([200, 201, 204], JSON.stringify(r.body)).toContain(r.status); }
     const c = await rad(T(admin), 'PUT', '/v1/integrations/pacs', { config: { baseUrl: `${ARCHIVE}/dicom-web`, auth: { type: 'basic', usernameRef: 'secret://archive-user', passwordRef: 'secret://archive-pass' }, viewer: { urlTemplate: 'https://viewer.example/viewer?StudyInstanceUIDs={studyUid}#token={token}' } }, enabled: true });
     expect([200, 201], JSON.stringify(c.body)).toContain(c.status);

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { createHmac, randomUUID } from 'node:crypto';
 import { q, waitFor } from '../../src/clients.js';
-import { XP, rad, radToken, type RadPrincipal } from '../../src/xp.js';
+import { XP, rad, radToken, radKiorlyAdmin, type RadPrincipal } from '../../src/xp.js';
 import { DENTAL, delivered, ensureMerchants, intent, payerOpensLink, payerPays, productEvents, refundsOf } from '../../src/xp-pay.js';
 
 /**
@@ -38,14 +38,15 @@ describe.skipIf(!XP)('xp-24 Kiorly Pay Radiology and Dental: deposit and refund;
   beforeAll(async () => {
     await ensureMerchants([{ id: 'm_xp_rad', tenantRef: rOrg, product: 'kiorly-radiology', operatingModel: 'STANDALONE' }, { id: 'm_xp_dental', tenantRef: dOrg, product: 'kiorly-dental', operatingModel: 'STANDALONE' }]);
     // Radiology: a synthetic centre onboarded through the product API; flags with DEV-ONLY gate evidence; the merchant set by a Kiorly administrator
-    const ob = await rad(T({ userId: 'kiorly-admin', orgId: rOrg, role: 'KIORLY_ADMIN', permissions: [], departmentIds: '*' }), 'POST', '/v1/admin/onboard', { id: rOrg, name: `XP Pay Imaging ${tag}`, orgCode: `Y${tag.slice(0, 5).toUpperCase()}`, structure: 'INDEPENDENT_ORGANIZATION', kiorex: 'DISCONNECTED', modalities: ['CT'], equipmentAe: { CT: 'XP_PAY_CT' }, releasePolicy: { releaseRequiresPayment: false, peerReviewRequired: false, notifyPatient: false, patientImages: false } });
+    const ob = await rad(T(radKiorlyAdmin(rOrg)), 'POST', '/v1/admin/onboard', { id: rOrg, name: `XP Pay Imaging ${tag}`, orgCode: `Y${tag.slice(0, 5).toUpperCase()}`, structure: 'INDEPENDENT_ORGANIZATION', kiorex: 'DISCONNECTED', modalities: ['CT'], equipmentAe: { CT: 'XP_PAY_CT' }, releasePolicy: { releaseRequiresPayment: false, peerReviewRequired: false, notifyPatient: false, patientImages: false } });
     expect([200, 201], JSON.stringify(ob.body)).toContain(ob.status);
     const svc = ob.body.services.find((s: string) => s.endsWith('_ct')), eq = ob.body.equipment.find((s: string) => s.endsWith('_ct'));
     const ev = 'DEV-ONLY-NOT-A-REAL-GATE';
-    const f = await rad(T(rAdmin), 'PUT', '/v1/config/flags', { value: { enabled: ['radiology.enabled', 'radiology.kiorly_pay'], gateEvidence: { 'radiology.enabled': ev, 'radiology.kiorly_pay': ev } }, reason: 'xp private stack: Kiorly Pay' });
+    // radiology.kiorly_pay is launch-locked — only KIORLY_ADMIN may switch it ON (with gate evidence).
+    const f = await rad(T(radKiorlyAdmin(rOrg)), 'PUT', '/v1/config/flags', { value: { enabled: ['radiology.enabled', 'radiology.kiorly_pay'], gateEvidence: { 'radiology.enabled': ev, 'radiology.kiorly_pay': ev } }, reason: 'xp private stack: Kiorly Pay' });
     expect([200, 201], JSON.stringify(f.body)).toContain(f.status);
     expect((await rad(T(rAdmin), 'PUT', '/v1/config/kiorly_pay', { value: { standaloneMerchantId: 'm_self' }, reason: 'the centre cannot set its own merchant' })).status).toBeGreaterThanOrEqual(400);
-    const m = await rad(T({ userId: 'kiorly-admin', orgId: rOrg, role: 'KIORLY_ADMIN', permissions: [], departmentIds: '*' }), 'PUT', '/v1/config/kiorly_pay', { value: { standaloneMerchantId: 'm_xp_rad', marketplaceMerchantId: 'm_xp_rad_b', currency: 'EGP', country: 'EG' }, reason: 'xp private stack: onboarded with Kiorly Pay' });
+    const m = await rad(T(radKiorlyAdmin(rOrg)), 'PUT', '/v1/config/kiorly_pay', { value: { standaloneMerchantId: 'm_xp_rad', marketplaceMerchantId: 'm_xp_rad_b', currency: 'EGP', country: 'EG' }, reason: 'xp private stack: onboarded with Kiorly Pay' });
     expect([200, 201], JSON.stringify(m.body)).toContain(m.status);
     const reg = await rad(T(recep), 'POST', '/v1/patients', { fullName: `Xp Paypatient ${tag}`, dob: '1984-04-04', phone: `0100${String(Math.floor(Math.random() * 1e7)).padStart(7, '0')}` });
     expect([200, 201], JSON.stringify(reg.body)).toContain(reg.status);

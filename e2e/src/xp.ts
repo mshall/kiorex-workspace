@@ -30,6 +30,25 @@ export async function rad(token: string | undefined, method: string, path: strin
   return { status: res.status, body: json };
 }
 
+/** Kiorly administrator principal for this org (launch-locked flags / merchants). */
+export const radKiorlyAdmin = (orgId: string): RadPrincipal => ({ userId: 'kiorly-admin', orgId, role: 'KIORLY_ADMIN', permissions: [], departmentIds: '*' });
+
+/**
+ * S12 register: signing reads staff_credentials, not the JWT claim. Enter as one admin, verify as another
+ * (four-eyes). Synthetic issuer/numbers only — private xp stack.
+ */
+export async function ensureVerifiedRadCredentials(orgId: string, staffRef: string, kinds: readonly string[] = ['PROFESSIONAL_LICENCE', 'SYNDICATE_REGISTRATION']) {
+  const enter = radToken({ userId: 'xp-admin', orgId, role: 'STAFF', permissions: ['radiology.view', 'radiology.admin', 'radiology.register'], departmentIds: '*' });
+  const verify = radToken({ userId: 'xp-admin-2', orgId, role: 'STAFF', permissions: ['radiology.view', 'radiology.admin', 'radiology.register'], departmentIds: '*' });
+  for (const kind of kinds) {
+    const cr = await rad(enter, 'POST', '/v1/credentials', { staffRef, kind, issuer: 'Synthetic issuer (xp private stack)', number: `XP-${kind}-${staffRef}`.slice(0, 64), issuedOn: '2024-01-01', expiresOn: '2030-12-31' });
+    if (![200, 201].includes(cr.status)) throw new Error(`credential enter ${kind}: ${JSON.stringify(cr.body)}`);
+    const id = cr.body.credentialId ?? cr.body.id;
+    const v = await rad(verify, 'POST', `/v1/credentials/${id}/verify`, {});
+    if (![200, 201].includes(v.status)) throw new Error(`credential verify ${kind}: ${JSON.stringify(v.body)}`);
+  }
+}
+
 // ───────────── signed webhooks (the partner-webhook scheme of kiorex-contracts: sha256=hex(HMAC(secret, `${ts}.${raw}`)), unix seconds)
 export function signed(secret: string, raw: string, type: string, eventId: string, extra: Record<string, string> = {}, tsOverride?: number) {
   const ts = String(tsOverride ?? Math.floor(Date.now() / 1000));

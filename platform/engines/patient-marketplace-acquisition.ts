@@ -349,6 +349,12 @@ export interface ActivationClaimPayload {
    * for attribution only — it does **not** authorize clinical chart access.
    */
   patientRef?: string;
+  /**
+   * Opaque intended-recipient phone binding (SHA-256 hex of a salted E.164).
+   * Redeem must match the signed-in Passport verified phone to this bind.
+   * Never embeds raw phone digits. Stolen/forwarded invites fail closed.
+   */
+  recipientBind?: string;
   locale?: "ar" | "en";
   branchLabel?: string;
 }
@@ -399,6 +405,10 @@ export function mintActivationClaim(
     const pr = String(input.patientRef).trim();
     if (!/^[a-f0-9]{32,128}$/i.test(pr)) throw new Error("activation_claim_patient_ref_opaque");
   }
+  if (input.recipientBind !== undefined) {
+    const rb = String(input.recipientBind).trim();
+    if (!/^[a-f0-9]{32,128}$/i.test(rb)) throw new Error("activation_claim_recipient_bind_opaque");
+  }
   assertInvitationPayloadSafe({
     providerDisplayName: input.providerDisplayName,
     ...(input.branchLabel ? { branchLabel: input.branchLabel } : {}),
@@ -413,6 +423,7 @@ export function mintActivationClaim(
     marketCode: input.marketCode.toUpperCase(),
     orgRef: input.orgRef,
     ...(input.patientRef ? { patientRef: String(input.patientRef).trim().toLowerCase() } : {}),
+    ...(input.recipientBind ? { recipientBind: String(input.recipientBind).trim().toLowerCase() } : {}),
     ...(input.locale ? { locale: input.locale } : {}),
     ...(input.branchLabel ? { branchLabel: input.branchLabel } : {}),
   };

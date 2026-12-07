@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { randomUUID, createHash } from 'node:crypto';
 import { kiorly, kiorex, staffLogin, patientLogin, opsLogin, q, waitFor } from '../../src/clients.js';
 import { KIOREX_API, PATIENT_1 } from '../../src/env.js';
-import { XP, rad, radToken, signed, count, type RadPrincipal } from '../../src/xp.js';
+import { XP, rad, radToken, signed, count, radKiorlyAdmin, ensureVerifiedRadCredentials, type RadPrincipal } from '../../src/xp.js';
 import { recordDevGate, releaseDevGate, setFlag } from '../../src/verticals.js';
 import { secondSuperAdmin } from '../../src/growth.js';
 
@@ -50,12 +50,15 @@ describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner 
     ops = (await opsLogin()).accessToken;
     await recordDevGate(ops, FLAG); await setFlag(ops, FLAG, 'ON'); // launch-locked; DEV-ONLY gate evidence on this private database
     // Radiology side: a synthetic imaging centre onboarded through the product API, connected to Kiorex; radiology, inbound inbox and the partner API on with DEV-ONLY gate evidence
-    const ob = await rad(T({ userId: 'kiorly-admin', orgId, role: 'KIORLY_ADMIN', permissions: [], departmentIds: '*' }), 'POST', '/v1/admin/onboard', { id: orgId, name: `XP Imaging ${tag}`, orgCode: `X${tag.slice(0, 5).toUpperCase()}`, structure: 'INDEPENDENT_ORGANIZATION', kiorex: 'CONNECTED', modalities: ['XRAY', 'US', 'CT'], equipmentAe: { CT: 'XP_CT', XRAY: 'XP_DX', US: 'XP_US' }, releasePolicy: { releaseRequiresPayment: false, peerReviewRequired: false, notifyPatient: true, patientImages: false } });
+    const ob = await rad(T(radKiorlyAdmin(orgId)), 'POST', '/v1/admin/onboard', { id: orgId, name: `XP Imaging ${tag}`, orgCode: `X${tag.slice(0, 5).toUpperCase()}`, structure: 'INDEPENDENT_ORGANIZATION', kiorex: 'CONNECTED', modalities: ['XRAY', 'US', 'CT'], equipmentAe: { CT: 'XP_CT', XRAY: 'XP_DX', US: 'XP_US' }, releasePolicy: { releaseRequiresPayment: false, peerReviewRequired: false, notifyPatient: true, patientImages: false } });
     expect([200, 201], JSON.stringify(ob.body)).toContain(ob.status);
     usSvc = ob.body.services.find((s: string) => s.endsWith('_us')); usEq = ob.body.equipment.find((s: string) => s.endsWith('_us'));
     const ev = 'DEV-ONLY-NOT-A-REAL-GATE';
-    const f = await rad(T(admin), 'PUT', '/v1/config/flags', { value: { enabled: ['radiology.enabled', 'radiology.inbound_inbox', 'radiology.partner_api', 'radiology.marketplace'], gateEvidence: { 'radiology.enabled': ev, 'radiology.inbound_inbox': ev, 'radiology.partner_api': ev, 'radiology.marketplace': ev } }, reason: 'xp private stack' });
+    // Launch-locked flags (partner_api, marketplace, …) require KIORLY_ADMIN — centre STAFF cannot switch them ON.
+    const f = await rad(T(radKiorlyAdmin(orgId)), 'PUT', '/v1/config/flags', { value: { enabled: ['radiology.enabled', 'radiology.inbound_inbox', 'radiology.partner_api', 'radiology.marketplace'], gateEvidence: { 'radiology.enabled': ev, 'radiology.inbound_inbox': ev, 'radiology.partner_api': ev, 'radiology.marketplace': ev } }, reason: 'xp private stack' });
     expect([200, 201], JSON.stringify(f.body)).toContain(f.status);
+    // S12: signing reads the credential register, not the JWT claim.
+    await ensureVerifiedRadCredentials(orgId, radiologist.userId);
     // the centre opens itself to the marketplace with its own four switches (all off after onboarding), through its admin API
     const usDept = (await q('kiorly_radiology', `select s.department_id d, dp.branch_id b from services s join departments dp on dp.id = s.department_id where s.id = $1`, [usSvc]))[0];
     for (const [level, id] of [['organization', orgId], ['branch', usDept.b], ['department', usDept.d], ['service', usSvc]] as const) {
