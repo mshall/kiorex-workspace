@@ -14,7 +14,7 @@
 | kiorly-radiology | `main` | `0203ee9` | phoneVerified strict |
 | kiorly-pharmacy | `main` | `0471d64` | phoneVerified strict + REJECTION_CODE_REQUIRED order |
 | kiorly-lab | `main` | `c37db2d` | Orders←Registry DI, phoneVerified strict, OpenAPI drift |
-| kiorex-workspace | `main` | `b7a3008`+ | Round 4 readiness + xp 222/222 matrices |
+| kiorex-workspace | `main` | `b41c7db` | Round 4 close-out; xp 222/222; PR #14 merge recorded |
 
 **Distinction:** source commit ≠ CI-tested commit until required checks complete; deployed artifact ≠ enabled functionality. Acquisition, live messaging, real payments, regulated clinical flags remain **OFF**.
 
