@@ -1,0 +1,84 @@
+{
+  "programme": "Final Product Maturity Master Programme v4.0",
+  "schemaVersion": 1,
+  "statusTaxonomy": ["VERIFIED_COMPLETE", "IMPLEMENTED_UNVERIFIED", "PARTIAL", "SHALLOW_IMPLEMENTATION", "DISCONNECTED", "UNSAFE", "MISSING", "EXTERNALLY_BLOCKED", "NOT_APPLICABLE", "DEFERRED_WITH_APPROVAL", "IN_REMEDIATION", "OPEN"],
+  "sourcesReconciled": [
+    "Final Product Launch Master Prompt / launch-final-2026-12-06",
+    "Strategic Risk Mitigation / risk-mitigation-2026-12-07",
+    "Final Engineering Closure v3.0 / final-closure-2026-12-07",
+    "World-Class Vertical Excellence v2.0 / world-class-2026-12-08",
+    "Enterprise Insurance and RCM / insurance-2026-12-08",
+    "Surgical Care & Medical Travel / surgical-care-2026-12-08",
+    "Final Product Depth / final-product-depth-2026-12-08",
+    "EMPI and Universal Health ID / empi-2026-12-08",
+    "Independent audit 2026-12-08",
+    "LLM_HANDOFF.md"
+  ],
+  "note": "Seed registry for Wave 0. Expand with full E/C/D/R/FD identifiers as each workstream executes. Prefer VERIFIED_COMPLETE only with source+test+CI evidence.",
+  "requirements": [
+    {
+      "id": "WS01-CI-PLAT",
+      "sourceProgramme": "v4.0 §7",
+      "product": "platform",
+      "workstream": "WS01",
+      "priority": "P0",
+      "acceptanceCriteria": ["Named CI run green or successor green on same tip family", "No weakened assertions", "No disabled security audits"],
+      "baselineStatus": "UNSAFE",
+      "currentStatus": "IN_REMEDIATION",
+      "repository": "kiorex-platform",
+      "exactShaOrDiff": "local WIP on top of 91dcac97"
+    },
+    {
+      "id": "WS01-CI-STAFF",
+      "sourceProgramme": "v4.0 §7",
+      "product": "staff-app",
+      "workstream": "WS01",
+      "priority": "P0",
+      "acceptanceCriteria": ["npm audit --omit=dev clean without suppressing advisories"],
+      "baselineStatus": "UNSAFE",
+      "currentStatus": "IN_REMEDIATION",
+      "repository": "kiorly",
+      "exactShaOrDiff": "local WIP on top of a034bfdb"
+    },
+    {
+      "id": "WS02-E10-LINK",
+      "sourceProgramme": "v4.0 §10",
+      "product": "empi",
+      "workstream": "WS02",
+      "priority": "P0",
+      "acceptanceCriteria": ["Conflict always blocks link", "Caller LINK_AUTHORIZED cannot bypass assurance", "State transitions evidence-derived"],
+      "baselineStatus": "OPEN",
+      "currentStatus": "OPEN",
+      "repository": "kiorex-patient-identity",
+      "sourcePath": "src/resolution.ts"
+    },
+    {
+      "id": "WS02-E10-ASSURE",
+      "sourceProgramme": "v4.0 §11",
+      "product": "empi",
+      "workstream": "WS02",
+      "priority": "P0",
+      "currentStatus": "OPEN",
+      "repository": "kiorex-patient-identity",
+      "sourcePath": "src/assurance.ts"
+    },
+    {
+      "id": "WS10-SURG-AUTH",
+      "sourceProgramme": "v4.0 §65",
+      "product": "surgical-care",
+      "workstream": "WS10",
+      "priority": "P0",
+      "currentStatus": "OPEN",
+      "repository": "kiorex-platform"
+    },
+    {
+      "id": "WS11-INS-AGE",
+      "sourceProgramme": "v4.0 §75",
+      "product": "insurance-rcm",
+      "workstream": "WS11",
+      "priority": "P0",
+      "currentStatus": "OPEN",
+      "sourcePath": "platform/engines/insurance-rcm.ts"
+    }
+  ]
+}

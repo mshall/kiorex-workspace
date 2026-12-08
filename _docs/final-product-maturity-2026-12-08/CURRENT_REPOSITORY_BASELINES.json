@@ -1,0 +1,43 @@
+{
+  "programme": "Final Product Maturity, Engineering Remediation, World-Class Excellence & Launch Qualification Master Programme v4.0",
+  "capturedAt": "2026-12-08T14:35:00Z",
+  "note": "Baselines are tip of origin/main at Wave 0 start. Historical audit SHAs from the 8 Dec independent review are listed for revalidation; they match tip for all listed repos at capture time.",
+  "repositories": {
+    "kiorex-workspace": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2", "remote": "mshall/kiorex-workspace", "branch": "main", "sha8": "15a2cb22", "auditSha8": "15a2cb22", "dirty": false },
+    "kiorex-platform": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-platform", "remote": "mshall/kiorex-platform", "branch": "main", "sha8": "91dcac97", "auditSha8": "91dcac97", "dirty": false },
+    "clinics-management": { "path": "/Users/shall/Documents/Peraonal/Work/kiorly-clinics-management", "remote": "mshall/clinics-management", "branch": "main", "sha8": "12945784", "auditSha8": "12945784", "dirty": false },
+    "kiorly-pharmacy": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-pharmacy", "remote": "mshall/kiorly-pharmacy", "branch": "main", "sha8": "a532d269", "auditSha8": "a532d269", "dirty": false },
+    "kiorly-lab": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-lab", "remote": "mshall/kiorly-lab", "branch": "main", "sha8": "fe4e7026", "auditSha8": "fe4e7026", "dirty": false },
+    "kiorly-dental": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-dental", "remote": "mshall/kiorly-dental", "branch": "main", "sha8": "2137cd22", "auditSha8": "2137cd22", "dirty": false },
+    "kiorly-radiology": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-radiology", "remote": "mshall/kiorly-radiology", "branch": "main", "sha8": "c7f3b287", "auditSha8": "c7f3b287", "dirty": false },
+    "kiorly": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly", "remote": "mshall/kiorly", "branch": "main", "sha8": "a034bfdb", "auditSha8": "a034bfdb", "dirty": false },
+    "kiorex-account": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-account", "remote": "mshall/kiorex-account", "branch": "main", "sha8": "2ef46717", "auditSha8": "2ef46717", "dirty": false },
+    "kiorex-contracts": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-contracts", "remote": "mshall/kiorex-contracts", "branch": "main", "sha8": "529682b3", "auditSha8": "529682b3", "dirty": false },
+    "kiorex-patient-identity": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-patient-identity", "remote": "mshall/kiorex-patient-identity", "branch": "main", "sha8": "38ee0c20", "auditSha8": "38ee0c20", "dirty": false },
+    "kiorex-pay-contract": { "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-pay-contract", "remote": "mshall/kiorex-pay-contract", "branch": "main", "sha8": "2fe92444", "auditSha8": "2fe92444", "dirty": false }
+  },
+  "missingLocal": ["kiorly-account (expected as kiorex-account)", "kiorex-erx-core (sanitized evidence pack required; no direct access this session)"],
+  "ciFailuresAtBaseline": {
+    "platform": {
+      "runId": 48060416066,
+      "url": "https://github.com/mshall/kiorex-platform/actions/runs/48060416066",
+      "headSha": "91dcac97997a8d37511165d85ddb67dab85ce566",
+      "conclusion": "failure",
+      "summary": "6 suites / 7 tests failed in API integration: plan-price-proposals, commissions dunning, openapi DTO dupes, internal-roles pricing_publisher drift, site-plans canChange+lab ids, ops-role-matrix"
+    },
+    "staffApp": {
+      "runId": 48051293317,
+      "url": "https://github.com/mshall/kiorly/actions/runs/48051293317",
+      "headSha": "a034bfdba89584a0312a2b48b322d090e798cbdb",
+      "conclusion": "failure",
+      "summary": "npm audit --omit=dev: minimatch 11.0.6-11.0.9 (GHSA-3924-r96c-gp9w) via @expo/fingerprint / test-exclude"
+    }
+  },
+  "historicalXp": {
+    "id": "xp-2026-12-08T08-13-30-488Z",
+    "files": 31,
+    "tests": 222,
+    "passed": 222,
+    "note": "Positive historical evidence only; does not qualify subsequent commits or new programmes."
+  }
+}

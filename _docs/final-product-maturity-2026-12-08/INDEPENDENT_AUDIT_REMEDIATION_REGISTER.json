@@ -1,0 +1,94 @@
+{
+  "programme": "v4.0",
+  "auditDate": "2026-12-08",
+  "revalidatedAt": "2026-12-08T14:40:00Z",
+  "findings": [
+    {
+      "id": "AUD-CI-PLAT-001",
+      "priority": "P0",
+      "title": "Platform API integration CI failure on tip 91dcac97",
+      "evidence": "https://github.com/mshall/kiorex-platform/actions/runs/48060416066",
+      "status": "IN_REMEDIATION",
+      "tests": 7,
+      "suites": ["plan-price-proposals.int.spec.ts", "commissions.int.spec.ts", "openapi-contract.int.spec.ts", "internal-roles.int.spec.ts", "site-plans.int.spec.ts", "ops-role-matrix.int.spec.ts"]
+    },
+    {
+      "id": "AUD-CI-STAFF-001",
+      "priority": "P0",
+      "title": "Staff App production npm audit fails on minimatch GHSA-3924-r96c-gp9w",
+      "evidence": "https://github.com/mshall/kiorly/actions/runs/48051293317",
+      "status": "IN_REMEDIATION",
+      "localEvidence": "npm audit --omit=dev → 0 vulnerabilities after override ^11.0.11"
+    },
+    {
+      "id": "AUD-E10-LINK-001",
+      "priority": "P0",
+      "title": "E10 linking authorization inconsistency (matchOutcome vs LINK_AUTHORIZED)",
+      "repo": "kiorex-patient-identity",
+      "path": "src/resolution.ts",
+      "status": "OPEN",
+      "baselineSha8": "38ee0c20"
+    },
+    {
+      "id": "AUD-E10-ASSURE-001",
+      "priority": "P0",
+      "title": "Identity assurance lifecycle incomplete (expiry/revocation/downgrade)",
+      "repo": "kiorex-patient-identity",
+      "path": "src/assurance.ts",
+      "status": "OPEN",
+      "baselineSha8": "38ee0c20"
+    },
+    {
+      "id": "AUD-REG-MODE-G-001",
+      "priority": "P0",
+      "title": "Anonymous retail mode G applied too broadly",
+      "repo": "kiorex-patient-identity",
+      "path": "src/completeness.ts",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-RAD-MATCH-001",
+      "priority": "P0",
+      "title": "Radiology automatic local patient reuse ambiguity",
+      "repo": "kiorly-radiology",
+      "path": "apps/api/src/patient-identity.ts",
+      "status": "OPEN",
+      "baselineSha8": "c7f3b287"
+    },
+    {
+      "id": "AUD-SURG-AUTH-001",
+      "priority": "P0",
+      "title": "Surgical Care client-supplied clinical roles / readiness",
+      "repo": "kiorex-platform",
+      "paths": ["apps/api/src/surgical-care/surgical-care.controller.ts", "apps/api/src/surgical-care/surgical-care.service.ts"],
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-SURG-HOLD-001",
+      "priority": "P0",
+      "title": "placeFacilityHold read-then-write concurrency",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-SURG-FIN-001",
+      "priority": "P0",
+      "title": "Surgical finance GMV/revenue inference from deposits",
+      "path": "platform/engines/surgical-finance.ts",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-INS-AGE-001",
+      "priority": "P0",
+      "title": "Receivable ageing derived from claim updatedAt",
+      "path": "platform/engines/insurance-rcm.ts",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-XP-222",
+      "priority": "P1",
+      "title": "Historical cross-product 222/222 does not qualify later programmes",
+      "status": "DISPOSITIONED",
+      "note": "Recorded; expanded regression required against RC"
+    }
+  ]
+}
