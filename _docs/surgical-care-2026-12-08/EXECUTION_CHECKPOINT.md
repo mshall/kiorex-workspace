@@ -23,11 +23,11 @@
 
 | Repo | Branch / tip | Notes |
 |------|--------------|-------|
-| Workspace `kiorex-v2` | `main` ~`ce1afb5` | Docs + engines source |
-| `kiorex-platform` | worktree from `origin/main` `1131c0d4` | Branch `surgical-care-w1` |
-| `clinics-management` | `main` `2676eea3` (local) | Clinic `Operation` = local surgical SoR; reuse, do not replace |
+| Workspace `kiorex-v2` | `main` `d9cb212` | Docs + engines source (pushed) |
+| `kiorex-platform` | `main` `e04aac56` | Surgical Care API scaffold + engines 0.19.0 (pushed) |
+| `clinics-management` | unchanged this wave | Clinic `Operation` = local surgical SoR; reuse, do not replace |
 | `@kiorex/engines` | **0.19.0** | New surgical-* modules |
-| `@kiorex/contracts` | **1.82.0** | Flags `kiorex.surgical_care`, `kiorex.surgical_travel` Launch-locked OFF |
+| `@kiorex/contracts` | **1.82.0** `529682b` | Flags `kiorex.surgical_care`, `kiorex.surgical_travel` Launch-locked OFF |
 
 ## Non-negotiables (this programme)
 
