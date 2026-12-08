@@ -1,22 +1,87 @@
 {
   "programme": "surgical-care-2026-12-08",
   "updatedAt": "2026-12-08",
-  "scale": "L0 missing … L5 authorized real-world",
+  "scale": "L0 missing \u2026 L5 authorized real-world",
   "capabilities": [
-    { "id": "CATALOGUE", "name": "Procedure catalogue", "level": "L2", "notes": "Pure rules + Prisma model; few seeded procedures" },
-    { "id": "SEARCH", "name": "Marketplace search/compare", "level": "L1", "notes": "Filter helper in engines; UI OPEN" },
-    { "id": "CASE", "name": "Case intake/orchestration", "level": "L2", "notes": "API scaffold flag OFF" },
-    { "id": "QUOTE", "name": "Packages/quotations", "level": "L3", "notes": "Pure domain FIXTURE_TESTED; persistence model ready" },
-    { "id": "READINESS", "name": "Clinical readiness gates", "level": "L3", "notes": "FIXTURE_TESTED" },
-    { "id": "TRAVEL_MANUAL", "name": "Manual travel gateway", "level": "L2", "notes": "Rules + API scaffold; ops UI OPEN" },
-    { "id": "TRAVEL_LIVE", "name": "Live travel integrations", "level": "L0", "notes": "EXTERNALLY_BLOCKED" },
-    { "id": "PAY", "name": "Kiorly Pay deposits for cases", "level": "L1", "notes": "Reuse planned; not wired" },
-    { "id": "INSURANCE", "name": "Insurance for procedures", "level": "L1", "notes": "E34 reuse; UNKNOWN default" },
-    { "id": "PATIENT_UX", "name": "Patient surgical workspace", "level": "L0", "notes": "OPEN" },
-    { "id": "HOSPITAL_PORTAL", "name": "Hospital partner portal", "level": "L0", "notes": "OPEN" },
-    { "id": "TRAVEL_PORTAL", "name": "Travel partner portal", "level": "L0", "notes": "OPEN" },
-    { "id": "AI_ADMIN", "name": "AI admin assistant", "level": "L3", "notes": "Guard FIXTURE_TESTED; product wiring thin" },
-    { "id": "E2E", "name": "§75 synthetic journeys", "level": "L1", "notes": "Domain subset only" },
-    { "id": "PILOT", "name": "Authorized domestic pilot", "level": "L0", "notes": "NO-GO" }
+    {
+      "id": "CATALOGUE",
+      "level": "L3",
+      "notes": "publish/search rules + API + UI list"
+    },
+    {
+      "id": "SEARCH",
+      "level": "L2",
+      "notes": "specialty filter + UI; comparison API"
+    },
+    {
+      "id": "CASE",
+      "level": "L3",
+      "notes": "intake, workspace, assessment, consent, escalation"
+    },
+    {
+      "id": "QUOTE",
+      "level": "L3",
+      "notes": "persist issue/accept; immutability FIXTURE_TESTED"
+    },
+    {
+      "id": "READINESS",
+      "level": "L3",
+      "notes": "FIXTURE_TESTED + API"
+    },
+    {
+      "id": "TRAVEL_MANUAL",
+      "level": "L3",
+      "notes": "MANUAL reservations + disruption"
+    },
+    {
+      "id": "TRAVEL_LIVE",
+      "level": "L0",
+      "notes": "EXTERNALLY_BLOCKED"
+    },
+    {
+      "id": "PAY",
+      "level": "L2",
+      "notes": "fixture idempotent callback; Gate D OPEN"
+    },
+    {
+      "id": "INSURANCE",
+      "level": "L2",
+      "notes": "domain state + honesty rules"
+    },
+    {
+      "id": "PATIENT_UX",
+      "level": "L2",
+      "notes": "marketplace + case workspace FeatureGate"
+    },
+    {
+      "id": "HOSPITAL_PORTAL",
+      "level": "L1",
+      "notes": "API surfaces; dedicated UI deferred"
+    },
+    {
+      "id": "TRAVEL_PORTAL",
+      "level": "L1",
+      "notes": "MANUAL API; dedicated UI deferred"
+    },
+    {
+      "id": "OPS",
+      "level": "L2",
+      "notes": "control center page + API"
+    },
+    {
+      "id": "AI_ADMIN",
+      "level": "L3",
+      "notes": "guard FIXTURE_TESTED + API"
+    },
+    {
+      "id": "E2E",
+      "level": "L2",
+      "notes": "11/11 domain; \u00a775 mapped JSON; full DB e2e OPEN"
+    },
+    {
+      "id": "PILOT",
+      "level": "L0",
+      "notes": "NO-GO pending SF gates"
+    }
   ]
 }

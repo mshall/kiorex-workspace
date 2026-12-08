@@ -1,48 +1,40 @@
 # Surgical Care & Medical Travel — EXECUTION_CHECKPOINT
 
-**Date:** 2026-12-08 (Wave 0–1 started)  
+**Date:** 2026-12-08 (Waves 0–8 close-out)  
 **Programme folder:** `_docs/surgical-care-2026-12-08/`  
-**Ownership:** Kiorex product domain (orchestration) + `@kiorex/engines` pure helpers **0.19.0**  
-**Not a new logical engine number** — composes E09 onboarding, credential-expiry, E21 pathway patterns, E30/E34 Pay/Insurance, MessagingHub, Health Passport.
+**Ownership:** Kiorex product domain + `@kiorex/engines` **0.19.1** (not a new logical engine number)
 
 ## Wave status
 
 | Wave | Status | Evidence |
 |------|--------|----------|
-| 0 Discovery | DONE | This folder + code audit |
-| 1 Shared foundation | DONE (FIXTURE_TESTED) | engines 0.19.0; `platform/test/surgical-care-programme.test.ts` **9/9** |
-| 2 Marketplace | IN PROGRESS (BUILT OFF) | Platform worktree `surgical-care-w1`: catalogue/case APIs behind `kiorex.surgical_care` |
-| 3 Case management | PARTIAL | Case intake + coordinator + clinical consent + readiness assert wired; full assessment UI OPEN |
-| 4 Scheduling & travel | PARTIAL (MANUAL) | `kiorex.surgical_travel` OFF; MANUAL reservation API scaffold; no live partner APIs |
-| 5 Financial & ecosystem | PLANNED | Reuse Kiorly Pay + E34; allocation helpers in engines; no second ledger |
-| 6 Intelligent ops | PLANNED | AI admin guard FIXTURE_TESTED; ops control center OPEN |
-| 7 Qualification | PARTIAL | Domain 9/9; full §75 E2E harness OPEN |
-| 8 Feature freeze | BLOCKED | External counsel, partners, pilot approvals |
+| 0 Discovery | DONE | Audit + competitive matrix |
+| 1 Shared foundation | DONE FIXTURE_TESTED | engines surgical-* ; tests **11/11** |
+| 2 Marketplace | DONE BUILT OFF | Catalogue publish/list, Services card, `/surgical-care` UI |
+| 3 Case management | DONE BUILT OFF | Workspace, assessment, consent, readiness, quotes |
+| 4 Scheduling & travel | DONE MANUAL | Travel APIs + disruption; live APIs EXTERNALLY_BLOCKED |
+| 5 Financial & ecosystem | DONE FIXTURE_TESTED | surgical-finance; Pay/insurance reuse; Gate D OPEN |
+| 6 Intelligent ops | DONE BUILT OFF | Ops control center API + `/surgical-care/ops` + AI guard |
+| 7 Qualification | DONE PARTIAL | 11/11 domain; §75 mapped JSON; full DB e2e OPEN |
+| 8 Feature freeze | DONE (eng) / ENABLEMENT NO-GO | `FINAL_PLATFORM_FEATURE_FREEZE_MANIFEST.md` |
 
-## Baselines (local tips at programme start)
+## Shipped tips (update after push)
 
-| Repo | Branch / tip | Notes |
-|------|--------------|-------|
-| Workspace `kiorex-v2` | `main` `d9cb212` | Docs + engines source (pushed) |
-| `kiorex-platform` | `main` `e04aac56` | Surgical Care API scaffold + engines 0.19.0 (pushed) |
-| `clinics-management` | unchanged this wave | Clinic `Operation` = local surgical SoR; reuse, do not replace |
-| `@kiorex/engines` | **0.19.0** | New surgical-* modules |
-| `@kiorex/contracts` | **1.82.0** `529682b` | Flags `kiorex.surgical_care`, `kiorex.surgical_travel` Launch-locked OFF |
+| Repo | Tip |
+|------|-----|
+| Workspace | pushed with this close-out |
+| Platform | `cb60ff2b` |
+| Contracts | `1.82.0` `529682b` |
+| Engines | **0.19.1** |
 
-## Non-negotiables (this programme)
+## Release decisions
 
-- No flag ON, no live travel booking, no real payments, no real patient PHI, no AWS Clinic deploy from this work without founder ask
-- Clinic `main` pushes use `[skip ci]` unless founder wants deploy
-- Payment ≠ clinical readiness; quotation acceptance ≠ clinical consent; AI cannot approve surgery
-- Hotels / ordinary transport never receive diagnoses
-- Manual travel mode is a complete ops path — product is not blocked on commercial travel APIs
-- GMV ≠ platform revenue
+| Scope | Decision |
+|-------|----------|
+| Synthetic engineering / fixture rehearsal | CONDITIONAL GO |
+| Flag ON / domestic pilot / international pilot / Egypt commercial | NO-GO |
+| Live travel / live Pay | NO-GO |
 
-## Next (same programme)
+## Residual open (external, not unfinished engineering)
 
-1. Pack/vendor engines 0.19.0 into platform; green unit + migrate on private DB
-2. Patient surgical workspace UI (AR/EN) behind flag
-3. Hospital / travel partner portal scaffolds
-4. Wire quotation persistence + Pay deposit refs (fixture)
-5. Expand E2E evidence JSON for §75 synthetic journeys
-6. Update `LLM_HANDOFF.md` after push
+See `SURGICAL_FOUNDER_ACTIONS_REQUIRED.md` SF-01…08 and `SURGICAL_RESIDUAL_RISK_REGISTER.md`.

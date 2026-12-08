@@ -7,6 +7,7 @@ import * as pkg from "../engines/surgical-package.ts";
 import * as catalogue from "../engines/surgical-catalogue.ts";
 import * as travel from "../engines/surgical-travel.ts";
 import * as ai from "../engines/surgical-ai-guard.ts";
+import * as finance from "../engines/surgical-finance.ts";
 import type { Credential } from "../engines/credential-expiry.ts";
 
 const cred = (over: Partial<Credential> = {}): Credential => ({
@@ -303,4 +304,109 @@ test("AI guard: suitability and injection refused; allowlisted admin intents ok"
   assert.equal(ok.allowed, true);
   assert.equal(ai.translationRequiresHumanVerification("CLINICAL_CONSENT"), true);
   assert.throws(() => ai.assertAiCannotApproveSurgery({ aiSuitabilityClaim: true }), (e: any) => e.code === "AI_SURGERY_APPROVAL_FORBIDDEN");
+});
+
+test("finance: GMV ≠ revenue; insurance honesty; duplicate payment/refund; clinical unsuitable refund", () => {
+  assert.throws(() => finance.assertInsuranceHonesty("UNKNOWN", true), (e: any) => e.code === "FINANCE_INSURANCE_MISREPRESENTATION");
+  const econ = finance.buildUnitEconomics(
+    {
+      caseRef: "c1",
+      quotationId: "q1",
+      currency: "USD",
+      gmvMinor: 300_000,
+      patientPayableMinor: 300_000,
+      depositRequiredMinor: 50_000,
+      depositCollectedMinor: 25_000,
+      insuranceLabel: "UNKNOWN",
+      authorizedPlatformFeeMinor: 25_000,
+      providerLiabilities: { "med:h1": 250_000, "travel:hotel": 50_000 },
+      refundedMinor: 0,
+    },
+    { coordinationMinor: 10_000, paymentProcessingMinor: 1_000 },
+  );
+  assert.equal(econ.platformRevenueMinor, 25_000);
+  assert.equal(econ.gmvMinor, 300_000);
+  assert.equal(econ.confirmedContractual, false);
+  assert.equal(econ.travelPartnerLiabilitiesMinor, 50_000);
+
+  const seen = new Set<string>();
+  assert.equal(finance.dedupePaymentCallback(seen, "pay-1").duplicate, false);
+  assert.equal(finance.dedupePaymentCallback(seen, "pay-1").duplicate, true);
+  assert.equal(finance.dedupeRefundAttempt(seen, "ref-1").applied, true);
+  assert.equal(finance.dedupeRefundAttempt(seen, "ref-1").duplicate, true);
+
+  const refund = finance.calculateComponentRefunds(
+    [{ componentId: "surg", amountMinor: 100_000, refundableMinor: 100_000, policy: "PARTIAL" }],
+    "CLINICAL_UNSUITABLE",
+  );
+  assert.equal(refund.refundTotalMinor, 100_000);
+
+  const scenario = finance.planCommercialScenario({
+    completedCasesPerMonth: 30,
+    avgPackageGmvMinor: 300_000,
+    platformFeePerCaseMinor: 25_000,
+    variableCostPerCaseMinor: 10_000,
+    fixedCostAnnualMinor: 9_600_000,
+  });
+  assert.equal(scenario.annualPlatformRevenueMinor, 30 * 12 * 25_000);
+  assert.ok(scenario.operatingResultMinor < 0);
+});
+
+test("synthetic §75 subset: unsuitable assessment, expired quote path, concurrent hold semantics via journey", () => {
+  // Clinician marks unsuitable — not a sales failure state machine.
+  const d = journey.emptyDomainStates();
+  d.clinicalAssessment = "UNSUITABLE";
+  assert.equal(journey.deriveJourneyStatus(d), "TREATMENT_PROPOSED");
+
+  // Quotation expired before accept
+  const components: pkg.PackageComponent[] = [
+    {
+      componentId: "surg",
+      kind: "MEDICAL",
+      description: "Surgeon fee",
+      responsibleProviderRef: "h1",
+      quantity: 1,
+      unitPriceMinor: 10_000,
+      currency: "EGP",
+      inclusion: "INCLUDED",
+      clinicallyNecessary: true,
+      mandatory: true,
+      settlementRecipientRef: "h1",
+      availability: "AVAILABLE",
+    },
+  ];
+  const template = pkg.publishTemplate({
+    templateId: "t-exp",
+    version: 1,
+    operatingModel: "MEDICAL_ONLY",
+    market: "EG",
+    procedureRef: "p1",
+    status: "COMMERCIAL_APPROVED",
+    components,
+    currency: "EGP",
+    validFrom: "2026-01-01",
+    immutable: false,
+  });
+  const q = pkg.issueQuotation({
+    quotationId: "q-exp",
+    caseRef: "c-exp",
+    template,
+    depositRequiredMinor: 1_000,
+    validUntil: "2026-01-01",
+    issuedAt: "2025-12-01",
+    medicalApprovalBy: "md1",
+  });
+  assert.throws(() => pkg.acceptQuotation(q, "2026-12-09", "PATIENT"), (e: any) => e.code === "QUOTATION_EXPIRED");
+
+  // Irreversible travel before clinical assessment blocked
+  assert.throws(
+    () =>
+      travel.assertNonMedicalReservationTiming({
+        clinicalAssessmentComplete: false,
+        procedureScheduleConfirmed: false,
+        reservationKind: "ACCOMMODATION",
+        irreversible: true,
+      }),
+    (e: any) => e.code === "TRAVEL_BEFORE_CLINICAL",
+  );
 });

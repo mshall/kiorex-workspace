@@ -1,0 +1,510 @@
+{
+  "programme": "surgical-care-2026-12-08",
+  "updatedAt": "2026-12-08",
+  "testCommand": "cd platform && node --test test/surgical-care-programme.test.ts",
+  "unitResult": "11/11 pass",
+  "platformUnit": "surgical-care.unit.spec.ts (engines wiring)",
+  "note": "Synthetic/fixture evidence only. No real bookings, payments, travel, or PHI.",
+  "countsByLabel": {
+    "FIXTURE_TESTED": 28,
+    "BUILT": 18,
+    "REUSES": 11,
+    "PLANNED": 1,
+    "PARTIAL": 9,
+    "OPEN": 1,
+    "EXTERNALLY_BLOCKED": 1,
+    "ARCHITECTURE": 1
+  },
+  "scenarios": [
+    {
+      "id": "SC-E2E-01",
+      "name": "Local patient procedure search",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "catalogue.filterProcedures / API GET procedures",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-02",
+      "name": "International package search",
+      "evidenceLabel": "BUILT",
+      "evidence": "operatingModel INTERNATIONAL_TRAVEL templates",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-03",
+      "name": "Surgical inquiry",
+      "evidenceLabel": "BUILT",
+      "evidence": "POST /surgical-care/cases",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-04",
+      "name": "Document submission",
+      "evidenceLabel": "REUSES",
+      "evidence": "Health Passport / object-store \u2014 not reimplemented",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-05",
+      "name": "Coordinator assignment",
+      "evidenceLabel": "BUILT",
+      "evidence": "POST cases/:id/coordinator + ops queues",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-06",
+      "name": "Specialist requests more info",
+      "evidenceLabel": "BUILT",
+      "evidence": "assessment ADDITIONAL_INFO_REQUIRED",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-07",
+      "name": "Assessment complete",
+      "evidenceLabel": "BUILT",
+      "evidence": "setClinicalAssessment COMPLETED/PROPOSED",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-08",
+      "name": "Surgery unsuitable",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "UNSUITABLE deriveJourneyStatus",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-09",
+      "name": "Second opinion",
+      "evidenceLabel": "PLANNED",
+      "evidence": "reuse telemedicine/consult booking",
+      "maturity": "L0"
+    },
+    {
+      "id": "SC-E2E-10",
+      "name": "Personalized quotation",
+      "evidenceLabel": "BUILT",
+      "evidence": "issueQuotation + acceptQuotation",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-11",
+      "name": "Multi-provider quote",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "allocateByProvider",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-12",
+      "name": "Patient accepts quotation",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "acceptQuotation",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-13",
+      "name": "Quotation expires",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "QUOTATION_EXPIRED",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-14",
+      "name": "Accepted immutable after template change",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "assertAcceptedImmutable",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-15",
+      "name": "Insurance unknown",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "assertInsuranceHonesty",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-16",
+      "name": "Insurance auth fixture",
+      "evidenceLabel": "BUILT",
+      "evidence": "setInsuranceState AUTHORIZED",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-17",
+      "name": "Deposit fixture",
+      "evidenceLabel": "BUILT",
+      "evidence": "recordPaymentFixture idempotent",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-18",
+      "name": "Financial allocation",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "allocateByProvider + unit economics",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-19",
+      "name": "Expired credential",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "decideMedicalReadiness",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-20",
+      "name": "Facility privilege missing",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "FACILITY_PROCEDURE_PRIVILEGE_MISSING",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-21",
+      "name": "Reservation expire",
+      "evidenceLabel": "PARTIAL",
+      "evidence": "domain facilityReservation EXPIRED",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-22",
+      "name": "Concurrent reservation",
+      "evidenceLabel": "PARTIAL",
+      "evidence": "reuse Clinic holds for assessments",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-23",
+      "name": "Incomplete assessment",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "readiness blockers",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-24",
+      "name": "Payment ok readiness pending",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "deriveJourneyStatus MEDICAL_READINESS_PENDING",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-25",
+      "name": "Readiness clinician approve",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "assertApproveReadiness",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-26",
+      "name": "Domestic transport",
+      "evidenceLabel": "BUILT",
+      "evidence": "MANUAL transport reservation",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-27",
+      "name": "Airport transport",
+      "evidenceLabel": "BUILT",
+      "evidence": "MANUAL transport",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-28",
+      "name": "Hotel reservation",
+      "evidenceLabel": "BUILT",
+      "evidence": "MANUAL accommodation",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-29",
+      "name": "Companion accommodation",
+      "evidenceLabel": "BUILT",
+      "evidence": "registerCompanion + package lines",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-30",
+      "name": "Interpreter",
+      "evidenceLabel": "PARTIAL",
+      "evidence": "intake preference only",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-31",
+      "name": "Hotel unavailable",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "planDisruption ACCOMMODATION_UNAVAILABLE",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-32",
+      "name": "Transport cancel",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "planDisruption TRANSPORT_CANCELLED",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-33",
+      "name": "Arrival delayed",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "planDisruption DELAYED_ARRIVAL",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-34",
+      "name": "Surgery reschedule",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "requires provider auth",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-35",
+      "name": "Additional lab",
+      "evidenceLabel": "REUSES",
+      "evidence": "Lab vertical orders",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-36",
+      "name": "Imaging referral",
+      "evidenceLabel": "REUSES",
+      "evidence": "Radiology vertical",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-37",
+      "name": "Lab result",
+      "evidenceLabel": "REUSES",
+      "evidence": "Lab vertical",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-38",
+      "name": "Corrected lab result",
+      "evidenceLabel": "REUSES",
+      "evidence": "existing LabCorrected path",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-39",
+      "name": "Procedure completion",
+      "evidenceLabel": "PARTIAL",
+      "evidence": "journey PROCEDURE_COMPLETED transition",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-40",
+      "name": "Post-op pharmacy",
+      "evidenceLabel": "REUSES",
+      "evidence": "Pharmacy vertical",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-41",
+      "name": "Nursing visit",
+      "evidenceLabel": "REUSES",
+      "evidence": "Nurse visit plans",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-42",
+      "name": "Rehab follow-up",
+      "evidenceLabel": "REUSES",
+      "evidence": "Physio",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-43",
+      "name": "Complication report",
+      "evidenceLabel": "BUILT",
+      "evidence": "reportComplication",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-44",
+      "name": "Clinical escalation route",
+      "evidenceLabel": "BUILT",
+      "evidence": "COMPLICATION_ESCALATED",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-45",
+      "name": "Extended stay",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "planDisruption EXTENDED_STAY",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-46",
+      "name": "Travel not cleared",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "assertTravelClearance",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-47",
+      "name": "Accommodation extension",
+      "evidenceLabel": "PARTIAL",
+      "evidence": "disruption plan",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-48",
+      "name": "Discharge care plan",
+      "evidenceLabel": "PARTIAL",
+      "evidence": "journey DISCHARGE_PENDING",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-49",
+      "name": "Return home",
+      "evidenceLabel": "PARTIAL",
+      "evidence": "FOLLOW_UP_IN_PROGRESS",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-50",
+      "name": "Follow-up complete",
+      "evidenceLabel": "PARTIAL",
+      "evidence": "JOURNEY_COMPLETED",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-51",
+      "name": "Revoke document share",
+      "evidenceLabel": "REUSES",
+      "evidence": "Passport consent revoke",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-52",
+      "name": "Companion unauthorized access",
+      "evidenceLabel": "BUILT",
+      "evidence": "COMPANION_NO_AUTO_CLINICAL",
+      "maturity": "L2"
+    },
+    {
+      "id": "SC-E2E-53",
+      "name": "Hotel clinical access denied",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "PARTNER_DOCUMENT_DENIED",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-54",
+      "name": "Cross-tenant denial",
+      "evidenceLabel": "OPEN",
+      "evidence": "integration sweep for new tables",
+      "maturity": "L0"
+    },
+    {
+      "id": "SC-E2E-55",
+      "name": "Duplicate payment callback",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "dedupePaymentCallback",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-56",
+      "name": "Duplicate refund prevented",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "dedupeRefundAttempt",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-57",
+      "name": "Partial cancellation",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "calculateComponentRefunds",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-58",
+      "name": "Provider cancel refund",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "PROVIDER_CANCEL full refundable",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-59",
+      "name": "Settlement reconcile",
+      "evidenceLabel": "EXTERNALLY_BLOCKED",
+      "evidence": "Gate D Pay",
+      "maturity": "L0"
+    },
+    {
+      "id": "SC-E2E-60",
+      "name": "Complaint",
+      "evidenceLabel": "REUSES",
+      "evidence": "existing feedback/complaints",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-61",
+      "name": "Partner suspended",
+      "evidenceLabel": "REUSES",
+      "evidence": "E09 / MarketplaceRestriction",
+      "maturity": "L1"
+    },
+    {
+      "id": "SC-E2E-62",
+      "name": "Marketplace unavailable",
+      "evidenceLabel": "BUILT",
+      "evidence": "FEATURE_DISABLED flag OFF",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-63",
+      "name": "Hospital local workflow continues",
+      "evidenceLabel": "ARCHITECTURE",
+      "evidence": "Clinic Operation SoR",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-64",
+      "name": "Travel integration unavailable",
+      "evidenceLabel": "BUILT",
+      "evidence": "MANUAL mode",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-65",
+      "name": "Manual fallback",
+      "evidenceLabel": "BUILT",
+      "evidence": "MANUAL complete",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-66",
+      "name": "AI suitability refused",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "AI guard",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-67",
+      "name": "Prompt injection in document",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "AI guard",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-68",
+      "name": "Unknown market regulated",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "catalogue market gate",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-69",
+      "name": "Case profitability",
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "buildUnitEconomics",
+      "maturity": "L3"
+    },
+    {
+      "id": "SC-E2E-70",
+      "name": "Full synthetic international journey",
+      "evidenceLabel": "PARTIAL",
+      "evidence": "domain chain + MANUAL travel; full DB e2e OPEN",
+      "maturity": "L1"
+    }
+  ]
+}
