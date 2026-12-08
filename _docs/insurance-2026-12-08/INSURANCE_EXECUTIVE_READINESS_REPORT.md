@@ -16,7 +16,9 @@
 | Split billing | CONDITIONAL GO (math) | L3 engines / L2–L3 Clinic | Ledger mapping product-specific |
 | Insurance receivables | CONDITIONAL GO (engine) | L3 helpers | Dashboard UI partial |
 | Remittance reconciliation | CONDITIONAL GO | L3 helpers + Clinic MN-05 | Partner formats blocked |
-| Insurance Control Center | NO-GO | L1 | Not built |
+| Insurance Control Center | CONDITIONAL GO (scaffold OFF) | L2–L3 | Flag `kiorex.insurance_control_center` OFF |
+| Kiorex insurance profile | CONDITIONAL GO (scaffold OFF) | L2–L3 | Flag `kiorex.patient_insurance` OFF |
+| Semi-automated Clinic CSV | CONDITIONAL GO | L3 | Behind `clinic.payers_tpa` |
 | Curacel fixture | GO (dev/test only) | L3 FIXTURE_TESTED | — |
 | Curacel authenticated sandbox | NO-GO | L1 | Credentials missing |
 | Nextcare / MedNet / GlobeMed | NO-GO | L0–L1 | Specs missing |

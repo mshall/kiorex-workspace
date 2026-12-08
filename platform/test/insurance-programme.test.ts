@@ -147,3 +147,34 @@ test("Egypt discovery adapters: Curacel not LIVE; manual is production-capable m
   assert.equal(m.lifecycle, "LIVE");
   assert.equal(m.operatingMode, "MANUAL");
 });
+
+test("mandate scenarios (shared): self-pay split, expired eligibility, short settlement not auto patient, unknown tx state", () => {
+  // Self-pay: 0 coverage → patient pays all
+  assert.deepEqual(ins.splitShare({ amountMinor: 50_000, coverageBps: 0 }), { payerMinor: 0, patientMinor: 50_000 });
+  // Expired eligibility
+  const expired = ins.recordEligibility({
+    checkId: "e-exp", product: "CLINIC", orgRef: "o1", patientRef: "p1", checkedAt: "2026-01-01T00:00:00Z",
+    validUntil: "2026-01-31", payer: { payerRef: "py", mode: "MANUAL" }, manual: { status: "ELIGIBLE", coveragePercent: 80 },
+  });
+  assert.equal(ins.eligibilityUsable(expired, "2026-02-01"), false);
+  // Short settlement: remittance below approved stays short — patient liability not auto-increased
+  const book = new ins.ClaimBook();
+  book.create({
+    claimId: "c-short", idempotencyKey: "k-short", product: "CLINIC", orgRef: "o1", patientRef: "p1",
+    payer: { payerRef: "py", mode: "MANUAL" }, items: [{ serviceRef: "cx", quantity: 1, amountMinor: 100_000 }],
+    currency: "EGP", updatedAt: "2026-12-01T10:00:00Z",
+  });
+  book.submit("o1", "c-short", "t");
+  book.adjudicate("o1", "c-short", { approvedMinor: [80_000], at: "t" });
+  book.remit("o1", "c-short", { paidMinor: 75_000, remittanceRef: "R-short", at: "t2" });
+  const split = rcm.buildFundingSplit({
+    grossMinor: 100_000, contractedMinor: 100_000, patientLiabilityMinor: 20_000, insuranceLiabilityMinor: 80_000,
+    approvedMinor: 80_000, collectedPatientMinor: 20_000, settledMinor: 75_000, currency: "EGP",
+  });
+  assert.equal(split.patientLiabilityMinor, 20_000);
+  assert.equal(split.insuranceReceivableMinor, 5_000);
+  // Unknown HTTP → UNKNOWN_TRANSACTION_STATE (retryable, not silent approve)
+  const err = sdk.normalizePartnerHttpError(418, { message: "teapot" });
+  assert.equal(err.code, "UNKNOWN_TRANSACTION_STATE");
+  assert.equal(err.retryable, true);
+});

@@ -1,40 +1,43 @@
 # Insurance programme — EXECUTION_CHECKPOINT
 
-**Date:** 2026-12-08  
+**Date:** 2026-12-08 (wave 2 continuation)  
 **Programme folder:** `_docs/insurance-2026-12-08/`  
-**Canonical engine:** E34 Insurance & Claims (`platform/engines/insurance-core.ts`, `claims.ts`, `provider-insurance.ts`)
+**Canonical engine:** E34 Insurance & Claims
 
 ## Wave status
 
 | Wave | Status | Evidence |
 |------|--------|----------|
-| 0 Discovery | DONE | This folder + code inventory below |
-| 1 Shared foundation | DONE (FIXTURE_TESTED) | `insurance-adapter-sdk.ts`, `insurance-curacel.ts`, `insurance-rcm.ts`, `platform/test/insurance-programme.test.ts` |
-| 2 Provider ops | PARTIAL | Clinic MN-05 claims + CM04/CM06 already BUILT OFF; RCM helpers added shared |
-| 3 Six-vertical | PARTIAL / IMPORT_PROVEN | Existing insurance-core adoption; no new product rewrites this wave |
-| 4 Kiorex patient | OPEN | Profile/search journeys documented; not newly enabled |
-| 5 Partner readiness | PARTIAL | Curacel fixture adapter + partner registry; Nextcare/MedNet/GlobeMed onboarding docs |
-| 6 Financial/ops harden | PARTIAL | Funding split + remittance match + ageing in engines; Control Center UI not built |
-| 7 Qualification | OPEN | Unit FIXTURE_TESTED for new modules; full 70 E2E scenarios not all executed |
+| 0 Discovery | DONE | This folder |
+| 1 Shared foundation | DONE (FIXTURE_TESTED) | engines 0.17.0 adapter SDK / Curacel / RCM; `insurance-programme.test.ts` 7/7 |
+| 2 Provider ops | DONE (PARTIAL product UI) | Clinic CSV export + remittance CSV dry-run behind `clinic.payers_tpa`; engines vendored 0.17.0 |
+| 3 Six-vertical | PARTIAL / IMPORT_PROVEN | Readiness docs; no vertical rewrites this wave |
+| 4 Kiorex patient | BUILT OFF | `kiorex.patient_insurance` LAUNCH_LOCKED; `/me/insurance/*` + `/account/insurance` page |
+| 5 Partner readiness | PARTIAL | Curacel fixture + onboarding packs (unchanged external blockers) |
+| 6 Financial/ops harden | BUILT OFF | Ops Insurance Control Center `/insurance-control` + `/admin/insurance-control/*` behind `kiorex.insurance_control_center` |
+| 7 Qualification | PARTIAL | Unit FIXTURE_TESTED; full §60 E2E harness still OPEN |
 | 8 External enablement | BLOCKED | Credentials, contracts, certification, counsel |
 
-## Code baseline (discovered)
+## Shipped this continuation
 
-- Shared: `@kiorex/engines` `insurance-core` (S06), `provider-insurance` (fixture + FHIR R4 scaffold), legacy `claims.ts`
-- Clinic: `billing/claims.service.ts`, `provider-host/insurance-provider.*`, CM04 memberships, CM06 insurance_v2 (flag OFF), Nurse WC insurance
-- Pharmacy/Lab/Radiology/Dental: insurance modules importing insurance-core (IMPORT_PROVEN per registry)
-- Contracts 1.56.0 insurance types + `InsuranceClaimStateChanged` — enums pinned; not broken this wave
+### Clinic (`clinics-management`)
+- Vendor `@kiorex/engines` **0.17.0**
+- `claims-file-exchange.ts` + API: `GET claims/batches/:id/export.csv`, `POST claims/remittances/preview-csv`
+- Unit tests green (api unit suite)
 
-## Non-negotiables observed
+### Platform (`kiorex-platform` branch `feat/insurance-programme-wave2`)
+- Vendor engines **0.17.0**
+- Additive migration `PatientInsuranceMembership` (last4 + hash only)
+- Patient API + web page (flag OFF)
+- Insurance Control Center API + ops page (flag OFF)
+- Flags in platform catalogue (TODO contracts bump)
 
-- No live claims, no invented partner APIs, no Clinic `main` deploy from this programme
-- REAL payers still refused by insurance-core
-- Simulated never displayAsApproved
+## Still EXTERNALLY_BLOCKED / OPEN
+- Authenticated Curacel / Nextcare / MedNet / GlobeMed / UHIA
+- Contracts catalogue bump for new flags
+- Full 70-scenario cross-product E2E
+- Vendor 0.17.0 into Pharmacy/Lab/Radiology/Dental (optional; IMPORT_PROVEN already)
+
+## Non-negotiables
+- No live claims; simulated ≠ approved; Clinic pushes use `[skip ci]` unless founder asks deploy
 - Dr Ahmed / AWS data untouched
-
-## Next engineering (safely executable)
-
-1. Vendor engines bump into products after pack (optional, flags OFF)
-2. Semi-automated CSV claim export templates in Clinic behind OFF flag
-3. Kiorex patient insurance profile wiring behind OFF flag
-4. Control Center insurance section scaffold on platform
