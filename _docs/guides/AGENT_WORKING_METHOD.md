@@ -36,8 +36,8 @@ Read `_docs/LLM_HANDOFF.md` first. This page is the method one session used end 
 - Prove it: screenshots in EN and AR, light and dark, desktop and phone (`kiorly-radiology/scripts/ui-review/capture.mjs`), and drive the real flow in a browser. For a sign-in through Passport locally, a small fake OIDC server (discovery, JWKS, `/auth` redirect, `/token` with a signed ID token) is enough. Put the times or numbers the person must pick in front of them (the visit-plan calendar shows the clinician's free times with the suggestion pre-selected).
 
 ## 6. Before you push
-- **CI runs on GitHub Actions, not on this laptop.** Do not run full-repo `npm test` / `ci:test` / Orthanc / Playwright / `deploy.sh` before push. Push immediately; open or link the Actions run (`gh run list`). Targeted single-file tests only while debugging an edit in hand.
-- Clinic `pre-push` **skips** local `ci:test` by default. Optional laptop mirror only when debugging a **red Actions** job: `FORCE_LOCAL_CI_TEST=1 git push`.
+- **CI runs ONLY on GitHub Actions.** Never run full-repo `npm test` / `ci:test` / Orthanc / Playwright / `deploy.sh` on the laptop unless the founder’s **same message** explicitly asks for a **one-time** local run. Default: push and use `gh run list` / Actions.
+- Clinic `pre-push` skips local `ci:test`; set `FORCE_LOCAL_CI_TEST=1` only under that same-message one-time ask.
 - Commit message: Conventional Commits; for Clinic `main` use `[skip ci]` unless the founder wants a live Deploy; for other products omit `[skip ci]` when you want CI → Deploy to kx-test. Co-Authored-By line. `git fetch` and `git rebase origin/<branch>` right before pushing; never force-push.
 - **Clinic goes to both `main` and `kiorex`**: commit on a branch from `origin/main`, push to `main`, then `git cherry-pick` the commit onto a worktree from `origin/kiorex` and push that too. Deploying the live pilot needs the founder's explicit go-ahead.
 - Map: `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`. Global rule: `~/.cursor/rules/github-actions-owns-ci.mdc`.

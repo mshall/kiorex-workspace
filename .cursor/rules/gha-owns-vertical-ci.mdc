@@ -1,28 +1,16 @@
 ---
-description: CI and kx-test deploy run on GitHub Actions only — never full local suites before push.
+description: CI/CD ONLY on GitHub Actions. Local full CI forbidden unless founder explicitly asks one-time in the same message.
 alwaysApply: true
 ---
 
-# GitHub Actions owns CI/CD (not this laptop)
+# CI runs ONLY on GitHub Actions
 
-**Founder standing order (8 Dec 2026, reinforced):** CI for every Kiorly / Kiorex product runs on **GitHub Actions**. Do **not** run full local CI here.
+**Founder standing order (8 Dec 2026):** Product CI and kx-test deploy run **only** on GitHub Actions.
 
-## Forbidden as a push tax
+## Hard rule
 
-- Full-repo `npm test` / `npm run ci:test` / Orthanc + Playwright + private-stack e2e before `git push`
-- Laptop `docker build` / `deploy.sh` / waiting tens of minutes in chat for deploy
-- “I’ll just run the suite locally to be sure” — **no**; push and read Actions
+Do **not** run local full suites (`npm test` full repo, `ci:test`, Orthanc/Playwright/e2e stacks, `deploy.sh`) unless the founder’s **same message** explicitly requests a **one-time** laptop run.
 
-## Required behavior
+Default: **push** → Actions CI → Deploy to kx-test (or Clinic Deploy to AWS). Link/`gh run` the result. Never invent a local CI wait.
 
-1. Write the change + targeted check only if needed for the edit in hand.
-2. **`git push`** (omit `[skip ci]` when you want CI → Deploy to kx-test / Clinic Deploy to AWS).
-3. Point at the Actions run (`gh run list -R mshall/<repo>`). Fix from Actions logs if red.
-
-| Repo | CI on Actions | Deploy |
-|---|---|---|
-| Pharmacy / Lab / Radiology / Dental / Platform / Account | yes | **Deploy to kx-test** after green `main` |
-| Staff app (`kiorly`) | yes | CI only |
-| Clinic | yes | **Deploy to AWS** (own rule; pre-push skips local `ci:test`) |
-
-Map: `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`. Global twin: `~/.cursor/rules/github-actions-owns-ci.mdc`.
+Map: `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`. Global: `~/.cursor/rules/github-actions-owns-ci.mdc`.
