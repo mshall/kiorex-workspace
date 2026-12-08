@@ -28,7 +28,7 @@
 |------|--------|-------|
 | 0 Independent discovery | **CLOSED (session cut)** | Baselines + Rad/Lab audits + scorecards + residual risks; full Part XVII artefact set still growing |
 | 1 Shared product excellence | OPEN | UX / migration depth deferred |
-| 2 Financial + BI | **FOUNDATION SHIPPED** | engines **0.18.0** vendored to Clinic/Pharmacy/Lab/Rad/Dental/Platform; UI Control Centers still OPEN; FI product NO-GO |
+| 2 Financial + BI | **FOUNDATION SHIPPED** | engines **0.18.0** vendored to Clinic/Pharmacy/Lab/Rad/Dental/Platform; UI Control Centers still OPEN; FI product NO-GO. Platform insurance PR **#16** + LH **#17** merged 8 Dec tip `546e4e71` (unrelated to FI UI) |
 | 3 Clinic + Pharmacy | PLANNED | After Wave 0 scorecards |
 | 4 Laboratory + Dental | PLANNED | Lab dedicated matrix is a Wave 0 hard requirement |
 | 5 Radiology + Nurse | PLANNED | Radiology local source now accessible |
