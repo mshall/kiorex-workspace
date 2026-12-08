@@ -23,7 +23,7 @@
 | Repo | Tip |
 |------|-----|
 | Workspace | this close-out commit |
-| Platform | `170f28e7` |
+| Platform | `fa37f193` |
 | Contracts | `1.82.0` |
 | Engines | **0.19.2** |
 
