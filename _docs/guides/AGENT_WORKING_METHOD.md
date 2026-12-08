@@ -36,10 +36,11 @@ Read `_docs/LLM_HANDOFF.md` first. This page is the method one session used end 
 - Prove it: screenshots in EN and AR, light and dark, desktop and phone (`kiorly-radiology/scripts/ui-review/capture.mjs`), and drive the real flow in a browser. For a sign-in through Passport locally, a small fake OIDC server (discovery, JWKS, `/auth` redirect, `/token` with a signed ID token) is enough. Put the times or numbers the person must pick in front of them (the visit-plan calendar shows the clinician's free times with the suggestion pre-selected).
 
 ## 6. Before you push
-- Run the repo's full suites, not only your files: typecheck (`tsc -b --noEmit` for the Clinic web, stricter than `-p`), unit, integration, lint.
+- **GitHub Actions is the CI/CD gate for every vertical** (Pharmacy, Lab, Radiology, Dental, Platform, Passport/account, staff app CI). Push immediately; do **not** sit on a laptop full Orthanc/browser/e2e/`deploy.sh` poll. Fix known-red tests for files you touched; optional laptop mirror only when debugging a red Actions run (`npm test` / Dental `npm run ci:test`).
 - Clinic `pre-push` **skips** local `ci:test` by default — GitHub Actions is the gate. Push immediately. Optional laptop mirror only when debugging CI: `FORCE_LOCAL_CI_TEST=1 git push` (needs private `DATABASE_URL` + test `JWT_SECRET`).
-- Commit message: Conventional Commits, `[skip ci]` (a Clinic `main` push deploys the live pilot otherwise), the Co-Authored-By line. `git fetch` and `git rebase origin/<branch>` right before pushing; never force-push.
+- Commit message: Conventional Commits; for Clinic `main` use `[skip ci]` unless the founder wants a live Deploy; for other products omit `[skip ci]` when you want CI → Deploy to kx-test. Co-Authored-By line. `git fetch` and `git rebase origin/<branch>` right before pushing; never force-push.
 - **Clinic goes to both `main` and `kiorex`**: commit on a branch from `origin/main`, push to `main`, then `git cherry-pick` the commit onto a worktree from `origin/kiorex` and push that too. Deploying the live pilot needs the founder's explicit go-ahead.
+- Map: `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`.
 
 ## 7. Reporting
 - Status words only from the vocabulary (BUILT, FIXTURE_TESTED, LOCAL_E2E_TESTED, DEPLOYED, ...). Give commit SHAs and test counts; say what was not verified (for example: not deployed, not checked on a device, hosted URLs not decided).

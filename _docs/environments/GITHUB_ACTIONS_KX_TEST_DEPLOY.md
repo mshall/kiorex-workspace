@@ -65,9 +65,10 @@ IAM trust includes classic `repo:mshall/<repo>:*` **and** custom-claim `repo:msh
 
 ## Agent rules
 
-- Prefer **push to `main`** and let Actions deploy; link the run, do not poll for tens of minutes in chat.
+- Prefer **push to `main`** and let Actions CI + deploy; link the run, do not poll for tens of minutes in chat.
+- Do **not** run a full local Orthanc / Playwright / private-stack e2e / `deploy.sh` as a default push tax on Pharmacy, Lab, Radiology, Dental, Platform, or Account — GitHub already runs those suites. Optional laptop mirror only when debugging a red Actions job (Dental: `npm run ci:test`).
 - `[skip ci]` / `[ci skip]` skips CI and therefore skips auto Deploy to kx-test.
-- Live Clinic remains Clinic-only; never point kx-test workflows at Dr Ahmed Shall App Runner.
+- Live Clinic remains Clinic-only (**Deploy to AWS**); never point kx-test workflows at Dr Ahmed Shall App Runner.
 - Seed stays incremental; releases only flip image tags / static assets.
 - If Deploy is **skipped**, product CI on `main` failed — fix CI first, or use **workflow_dispatch** for an intentional release.
 - Deploy concurrency uses `cancel-in-progress: false` so a skipped `workflow_run` after red CI does not cancel an in-flight dispatch/release.
