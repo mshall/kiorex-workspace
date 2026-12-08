@@ -1,0 +1,99 @@
+{
+  "programme": "Final Product Depth v1.0",
+  "artifact": "INTEGRATION_QUALIFICATION_REGISTRY",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-08T09:51:35.389247+00:00",
+  "integrations": [
+    {
+      "id": "INT.PAY.PAYMOB",
+      "partner": "Paymob",
+      "market": "EG",
+      "type": "payment",
+      "level": "DOCUMENTED",
+      "environment": "none",
+      "simulatedVsReal": "SIMULATED_ONLY",
+      "certificationStatus": "EXTERNALLY_BLOCKED",
+      "owner": "Kiorly Pay"
+    },
+    {
+      "id": "INT.PAY.FAWRY",
+      "partner": "Fawry",
+      "market": "EG",
+      "type": "payment",
+      "level": "DOCUMENTED",
+      "simulatedVsReal": "SIMULATED_ONLY",
+      "certificationStatus": "EXTERNALLY_BLOCKED",
+      "owner": "Kiorly Pay"
+    },
+    {
+      "id": "INT.PAY.KASHIER",
+      "partner": "Kashier",
+      "market": "EG",
+      "type": "payment",
+      "level": "DOCUMENTED",
+      "simulatedVsReal": "SIMULATED_ONLY",
+      "certificationStatus": "EXTERNALLY_BLOCKED",
+      "owner": "Kiorly Pay"
+    },
+    {
+      "id": "INT.INS.CURACEL",
+      "partner": "Curacel",
+      "market": "EG",
+      "type": "insurance",
+      "level": "FIXTURE_VERIFIED",
+      "simulatedVsReal": "FIXTURE_OPENAPI_ONLY",
+      "certificationStatus": "COMMERCIALLY_UNVERIFIED",
+      "owner": "E34"
+    },
+    {
+      "id": "INT.INS.NEXTCARE",
+      "partner": "Nextcare",
+      "market": "GCC",
+      "type": "insurance",
+      "level": "DISCOVERY",
+      "simulatedVsReal": "NONE",
+      "certificationStatus": "EXTERNALLY_BLOCKED",
+      "owner": "E34"
+    },
+    {
+      "id": "INT.MSG.META_WA",
+      "partner": "Meta WhatsApp",
+      "market": "EG",
+      "type": "messaging",
+      "level": "DOCUMENTED",
+      "simulatedVsReal": "MOCK_DEFAULT",
+      "certificationStatus": "EXTERNALLY_BLOCKED",
+      "owner": "MessagingHub"
+    },
+    {
+      "id": "INT.LAB.ANALYZER_GW",
+      "partner": "Lab device gateway",
+      "market": "EG",
+      "type": "device",
+      "level": "FIXTURE_VERIFIED",
+      "simulatedVsReal": "SIMULATED",
+      "certificationStatus": "NOT_CERTIFIED",
+      "owner": "kiorly-lab"
+    },
+    {
+      "id": "INT.RAD.ORTHANC",
+      "partner": "Orthanc",
+      "market": "local",
+      "type": "dicom",
+      "level": "FIXTURE_VERIFIED",
+      "simulatedVsReal": "LOCAL_HARNESS",
+      "certificationStatus": "NOT_PRODUCTION",
+      "owner": "kiorly-radiology"
+    },
+    {
+      "id": "INT.TRAVEL.MANUAL",
+      "partner": "manual travel gateway",
+      "market": "multi",
+      "type": "travel",
+      "level": "ADAPTER_IMPLEMENTED",
+      "simulatedVsReal": "MANUAL",
+      "certificationStatus": "ENABLEMENT_NO_GO",
+      "owner": "surgical-care"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "programme": "Final Product Depth v1.0",
+  "artifact": "DEVICE_COMPATIBILITY_REGISTRY",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-08T09:51:35.389247+00:00",
+  "qualificationLevels": [
+    "DISCOVERY",
+    "DOCUMENTED",
+    "ADAPTER_IMPLEMENTED",
+    "FIXTURE_VERIFIED",
+    "SANDBOX_CONFIGURED",
+    "SANDBOX_VERIFIED",
+    "REAL_DEVICE_VERIFIED",
+    "UAT_APPROVED",
+    "CERTIFIED",
+    "PRODUCTION_APPROVED",
+    "LIVE_VERIFIED"
+  ],
+  "note": "Do not claim REAL_DEVICE_VERIFIED without device evidence. Generic protocol support != model compatibility.",
+  "devices": [
+    {
+      "id": "DEV.LAB.HL7V2.GENERIC",
+      "category": "laboratory",
+      "manufacturer": "generic",
+      "model": "HL7v2 analyzer interface",
+      "interface": "HL7 v2",
+      "protocol": "MLLP/HL7v2",
+      "capabilities": [
+        "ORM",
+        "ORU"
+      ],
+      "qualificationLevel": "FIXTURE_VERIFIED",
+      "knownLimitations": [
+        "Per-analyzer mapping required"
+      ],
+      "evidence": "kiorly-lab device gateway fixtures",
+      "realDeviceEvidence": null
+    },
+    {
+      "id": "DEV.LAB.ASTM.GENERIC",
+      "category": "laboratory",
+      "manufacturer": "generic",
+      "model": "ASTM interface",
+      "interface": "ASTM",
+      "protocol": "ASTM E1381/E1394",
+      "capabilities": [
+        "bidirectional"
+      ],
+      "qualificationLevel": "ADAPTER_IMPLEMENTED",
+      "knownLimitations": [
+        "Model-specific framing"
+      ],
+      "realDeviceEvidence": null
+    },
+    {
+      "id": "DEV.RAD.ORTHANC.LOCAL",
+      "category": "radiology",
+      "manufacturer": "Orthanc",
+      "model": "local harness",
+      "interface": "DICOM/DICOMweb",
+      "protocol": "DICOM",
+      "capabilities": [
+        "C-STORE",
+        "WADO",
+        "MWL"
+      ],
+      "qualificationLevel": "FIXTURE_VERIFIED",
+      "testEnvironment": "local Orthanc via xp/e2e",
+      "realDeviceEvidence": null
+    },
+    {
+      "id": "DEV.RAD.PACS.GENERIC",
+      "category": "radiology",
+      "manufacturer": "generic",
+      "model": "PACS/DICOM peer",
+      "interface": "DICOM",
+      "protocol": "DICOM",
+      "capabilities": [
+        "storage",
+        "query"
+      ],
+      "qualificationLevel": "DOCUMENTED",
+      "knownLimitations": [
+        "No vendor certification claimed"
+      ],
+      "realDeviceEvidence": null
+    },
+    {
+      "id": "DEV.PHARM.BARCODE.GENERIC",
+      "category": "pharmacy",
+      "manufacturer": "generic",
+      "model": "USB HID barcode scanner",
+      "interface": "HID keyboard",
+      "protocol": "keyboard wedge",
+      "capabilities": [
+        "GTIN/GS1 scan"
+      ],
+      "qualificationLevel": "DISCOVERY",
+      "realDeviceEvidence": null
+    },
+    {
+      "id": "DEV.PHARM.POS_PRINTER.GENERIC",
+      "category": "pharmacy",
+      "manufacturer": "generic",
+      "model": "ESC/POS receipt printer",
+      "interface": "USB/network",
+      "protocol": "ESC/POS",
+      "capabilities": [
+        "receipt"
+      ],
+      "qualificationLevel": "DISCOVERY",
+      "realDeviceEvidence": null
+    },
+    {
+      "id": "DEV.DENT.IO_CAMERA.GENERIC",
+      "category": "dental",
+      "manufacturer": "generic",
+      "model": "intraoral camera",
+      "interface": "USB/TWAIN",
+      "protocol": "vendor",
+      "capabilities": [
+        "image capture"
+      ],
+      "qualificationLevel": "DISCOVERY",
+      "realDeviceEvidence": null
+    },
+    {
+      "id": "DEV.DENT.XRAY.DICOM",
+      "category": "dental",
+      "manufacturer": "generic",
+      "model": "dental X-ray DICOM",
+      "interface": "DICOM",
+      "protocol": "DICOM",
+      "capabilities": [
+        "image import"
+      ],
+      "qualificationLevel": "DOCUMENTED",
+      "knownLimitations": [
+        "Imaging adapter PARTIAL"
+      ],
+      "realDeviceEvidence": null
+    },
+    {
+      "id": "DEV.NURSE.MOBILE.IOS_ANDROID",
+      "category": "nurse",
+      "manufacturer": "Apple/Google",
+      "model": "staff app devices",
+      "interface": "Expo app",
+      "protocol": "HTTPS + offline sync",
+      "capabilities": [
+        "visit docs",
+        "offline queue"
+      ],
+      "qualificationLevel": "FIXTURE_VERIFIED",
+      "knownLimitations": [
+        "Real device / store UNVERIFIED"
+      ],
+      "realDeviceEvidence": null
+    },
+    {
+      "id": "DEV.CLINIC.PRINTER.GENERIC",
+      "category": "clinic",
+      "manufacturer": "generic",
+      "model": "document printer",
+      "interface": "OS print",
+      "protocol": "PDF print",
+      "capabilities": [
+        "A5 seal PDF"
+      ],
+      "qualificationLevel": "FIXTURE_VERIFIED",
+      "evidence": "Arabic PDF engine fixtures",
+      "realDeviceEvidence": null
+    }
+  ]
+}

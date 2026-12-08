@@ -8,6 +8,7 @@ import * as catalogue from "../engines/surgical-catalogue.ts";
 import * as travel from "../engines/surgical-travel.ts";
 import * as ai from "../engines/surgical-ai-guard.ts";
 import * as finance from "../engines/surgical-finance.ts";
+import * as hold from "../engines/surgical-hold.ts";
 import type { Credential } from "../engines/credential-expiry.ts";
 
 const cred = (over: Partial<Credential> = {}): Credential => ({
@@ -409,4 +410,53 @@ test("synthetic §75 subset: unsuitable assessment, expired quote path, concurre
       }),
     (e: any) => e.code === "TRAVEL_BEFORE_CLINICAL",
   );
+});
+
+test("hold: expire and concurrent resolution", () => {
+  const now = "2026-12-08T12:00:00.000Z";
+  const active = hold.expireHoldIfDue(
+    { holdId: "h1", status: "HOLD", expiresAt: "2026-12-09T00:00:00.000Z", resourceKey: "fac:1" },
+    now,
+  );
+  assert.equal(active.status, "HOLD");
+  const expired = hold.expireHoldIfDue(
+    { holdId: "h1", status: "HOLD", expiresAt: "2026-12-01T00:00:00.000Z", resourceKey: "fac:1" },
+    now,
+  );
+  assert.equal(expired.status, "EXPIRED");
+  assert.throws(
+    () =>
+      hold.assertConfirmHold(
+        { holdId: "h1", status: "HOLD", expiresAt: "2026-12-01T00:00:00.000Z", resourceKey: "fac:1" },
+        now,
+      ),
+    (e: any) => e.code === "HOLD_EXPIRED",
+  );
+  const { winner, losers } = hold.resolveConcurrentHolds(
+    [
+      { holdId: "a", status: "HOLD", expiresAt: "2026-12-10T00:00:00.000Z", resourceKey: "fac:1" },
+      { holdId: "b", status: "HOLD", expiresAt: "2026-12-11T00:00:00.000Z", resourceKey: "fac:1" },
+    ],
+    "fac:1",
+    now,
+  );
+  assert.equal(winner?.holdId, "a");
+  assert.equal(losers.length, 1);
+  assert.equal(losers[0]!.holdId, "b");
+});
+
+test("journey: second opinion and procedure phase derive correctly", () => {
+  const d = journey.emptyDomainStates();
+  d.clinicalAssessment = "SECOND_OPINION_PENDING";
+  assert.equal(journey.deriveJourneyStatus(d), "ADDITIONAL_ASSESSMENT_REQUIRED");
+  d.clinicalAssessment = "PROPOSED";
+  d.medicalReadiness = "APPROVED";
+  d.facilityReservation = "CONFIRMED";
+  d.procedurePhase = "IN_PROGRESS";
+  assert.equal(journey.deriveJourneyStatus(d), "PROCEDURE_IN_PROGRESS");
+  d.procedurePhase = "COMPLETED";
+  d.recovery = "IN_PROGRESS";
+  assert.equal(journey.deriveJourneyStatus(d), "RECOVERY_IN_PROGRESS");
+  d.recovery = "FOLLOW_UP_COMPLETE";
+  assert.equal(journey.deriveJourneyStatus(d), "JOURNEY_COMPLETED");
 });

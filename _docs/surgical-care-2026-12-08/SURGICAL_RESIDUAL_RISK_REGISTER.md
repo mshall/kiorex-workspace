@@ -9,6 +9,6 @@
 | SR-05 | Payment bypasses clinical gate | Critical | readiness + journey asserts | FIXTURE_TESTED |
 | SR-06 | International PHI / residency | High | Existing residency gate | OPEN |
 | SR-07 | Incomplete E2E of 70 journeys | High | Expand harness Wave 7 | OPEN |
-| SR-08 | Partner portals shallow | Medium | Wave 4–6 | OPEN |
+| SR-08 | Partner portals shallow | Medium | Wave 4–6 + portal scaffolds | MITIGATED (BUILT OFF; enablement still NO-GO) |
 | SR-09 | Clinic Operation dual-write confusion | Medium | Explicit SoR docs; link via externalRef later | WATCH |
 | SR-10 | Feature freeze prematurely claimed | Medium | Checkpoint honesty | WATCH |

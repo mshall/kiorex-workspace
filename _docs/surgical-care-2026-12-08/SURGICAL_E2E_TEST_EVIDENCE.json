@@ -2,15 +2,13 @@
   "programme": "surgical-care-2026-12-08",
   "updatedAt": "2026-12-08",
   "testCommand": "cd platform && node --test test/surgical-care-programme.test.ts",
-  "unitResult": "11/11 pass",
-  "platformUnit": "surgical-care.unit.spec.ts (engines wiring)",
+  "unitResult": "13/13 pass",
+  "platformUnit": "surgical-care.unit.spec.ts + surgical-care.int.spec.ts (DB isolation)",
   "note": "Synthetic/fixture evidence only. No real bookings, payments, travel, or PHI.",
   "countsByLabel": {
-    "FIXTURE_TESTED": 28,
-    "BUILT": 18,
+    "FIXTURE_TESTED": 30,
+    "BUILT": 26,
     "REUSES": 11,
-    "PLANNED": 1,
-    "PARTIAL": 9,
     "OPEN": 1,
     "EXTERNALLY_BLOCKED": 1,
     "ARCHITECTURE": 1
@@ -41,7 +39,7 @@
       "id": "SC-E2E-04",
       "name": "Document submission",
       "evidenceLabel": "REUSES",
-      "evidence": "Health Passport / object-store \u2014 not reimplemented",
+      "evidence": "Health Passport / object-store — not reimplemented",
       "maturity": "L1"
     },
     {
@@ -75,9 +73,9 @@
     {
       "id": "SC-E2E-09",
       "name": "Second opinion",
-      "evidenceLabel": "PLANNED",
-      "evidence": "reuse telemedicine/consult booking",
-      "maturity": "L0"
+      "evidenceLabel": "BUILT",
+      "evidence": "requestSecondOpinion linked case + SECOND_OPINION_PENDING",
+      "maturity": "L2"
     },
     {
       "id": "SC-E2E-10",
@@ -159,16 +157,16 @@
     {
       "id": "SC-E2E-21",
       "name": "Reservation expire",
-      "evidenceLabel": "PARTIAL",
-      "evidence": "domain facilityReservation EXPIRED",
-      "maturity": "L1"
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "surgicalHold.expireHoldIfDue + travel expire API + int test",
+      "maturity": "L3"
     },
     {
       "id": "SC-E2E-22",
       "name": "Concurrent reservation",
-      "evidenceLabel": "PARTIAL",
-      "evidence": "reuse Clinic holds for assessments",
-      "maturity": "L1"
+      "evidenceLabel": "FIXTURE_TESTED",
+      "evidence": "resolveConcurrentHolds + placeFacilityHold conflict",
+      "maturity": "L3"
     },
     {
       "id": "SC-E2E-23",
@@ -222,9 +220,9 @@
     {
       "id": "SC-E2E-30",
       "name": "Interpreter",
-      "evidenceLabel": "PARTIAL",
-      "evidence": "intake preference only",
-      "maturity": "L1"
+      "evidenceLabel": "BUILT",
+      "evidence": "interpreterLanguage/Status columns + setInterpreter API",
+      "maturity": "L2"
     },
     {
       "id": "SC-E2E-31",
@@ -285,9 +283,9 @@
     {
       "id": "SC-E2E-39",
       "name": "Procedure completion",
-      "evidenceLabel": "PARTIAL",
-      "evidence": "journey PROCEDURE_COMPLETED transition",
-      "maturity": "L1"
+      "evidenceLabel": "BUILT",
+      "evidence": "advanceProcedurePhase + procedurePhase domain overlay",
+      "maturity": "L2"
     },
     {
       "id": "SC-E2E-40",
@@ -341,30 +339,30 @@
     {
       "id": "SC-E2E-47",
       "name": "Accommodation extension",
-      "evidenceLabel": "PARTIAL",
-      "evidence": "disruption plan",
-      "maturity": "L1"
+      "evidenceLabel": "BUILT",
+      "evidence": "extendAccommodation + accommodation EXTENDED",
+      "maturity": "L2"
     },
     {
       "id": "SC-E2E-48",
       "name": "Discharge care plan",
-      "evidenceLabel": "PARTIAL",
-      "evidence": "journey DISCHARGE_PENDING",
-      "maturity": "L1"
+      "evidenceLabel": "BUILT",
+      "evidence": "setDischargeCarePlan API",
+      "maturity": "L2"
     },
     {
       "id": "SC-E2E-49",
       "name": "Return home",
-      "evidenceLabel": "PARTIAL",
-      "evidence": "FOLLOW_UP_IN_PROGRESS",
-      "maturity": "L1"
+      "evidenceLabel": "BUILT",
+      "evidence": "markReturnHomeClearance + travel clearance",
+      "maturity": "L2"
     },
     {
       "id": "SC-E2E-50",
       "name": "Follow-up complete",
-      "evidenceLabel": "PARTIAL",
-      "evidence": "JOURNEY_COMPLETED",
-      "maturity": "L1"
+      "evidenceLabel": "BUILT",
+      "evidence": "startFollowUp / markFollowUpComplete → JOURNEY_COMPLETED",
+      "maturity": "L2"
     },
     {
       "id": "SC-E2E-51",
@@ -502,9 +500,10 @@
     {
       "id": "SC-E2E-70",
       "name": "Full synthetic international journey",
-      "evidenceLabel": "PARTIAL",
-      "evidence": "domain chain + MANUAL travel; full DB e2e OPEN",
-      "maturity": "L1"
+      "evidenceLabel": "BUILT",
+      "evidence": "surgical-care.int.spec.ts synthetic case/quote/travel/partner isolation",
+      "maturity": "L2"
     }
-  ]
+  ],
+  "enginesVersion": "0.19.2"
 }

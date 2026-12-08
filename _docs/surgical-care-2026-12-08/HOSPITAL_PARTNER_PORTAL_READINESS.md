@@ -1,7 +1,17 @@
 # Hospital partner portal readiness
 
-**Maturity:** L1 scaffold intent · Enablement NO-GO
+**Status:** BUILT (scaffold) — flag `kiorex.surgical_care` Launch-locked OFF  
+**Updated:** 2026-12-08
 
-Hospitals keep their HIS/EMR. Kiorex provides case requests, quotation creation, schedule confirmations, financial statements via APIs behind flags — not a replacement HIS.
+## Surfaces
 
-Wave close-out delivers API surfaces for cases/quotations/readiness; dedicated branded hospital portal UI remains post-freeze roadmap unless founder prioritizes. White-label inquiry links reuse existing KX-09 patterns.
+| Surface | Evidence |
+|---------|----------|
+| `GET /api/v1/surgical-care/partners/hospital/:facilityRef/cases` | Facility-scoped case queue (no cross-facility leak) — LOCAL_E2E_TESTED via `surgical-care.int.spec.ts` |
+| Facility hold / expire | `POST .../facility-hold`, `.../facility-hold/expire` + `surgicalHold` |
+| Second opinion / interpreter / Clinic Operation link | Case APIs under same flag |
+| SPA `/surgical-care/partners/hospital` | FeatureGate OFF; PRIVATE_SPA + url-policy noindex |
+
+## Not claimed
+
+White-label branded hospital product, live EHR write-back, or production enablement. Clinic Operation remains clinical SoR (`clinicOperationExternalRef` link only).

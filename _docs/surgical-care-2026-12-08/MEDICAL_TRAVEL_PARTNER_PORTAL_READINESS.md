@@ -1,5 +1,16 @@
 # Medical travel partner portal readiness
 
-**Maturity:** L2 MANUAL API · UI L1 · Enablement NO-GO
+**Status:** BUILT (scaffold) — flag `kiorex.surgical_travel` Launch-locked OFF  
+**Updated:** 2026-12-08
 
-Partners use MANUAL reservation + disruption planning APIs (`kiorex.surgical_travel` OFF). Clinical data restricted. Dedicated travel-company portal UI deferred as residual (ops can use control center + APIs).
+## Surfaces
+
+| Surface | Evidence |
+|---------|----------|
+| `GET /api/v1/surgical-care/travel/partners/:partnerId/reservations` | Partner-scoped logistics queue; clinical keys stripped |
+| Hold expire / confirm / extend | MANUAL mode only; expired holds refuse confirm — FIXTURE_TESTED + int |
+| SPA `/surgical-care/partners/travel` | FeatureGate OFF; PRIVATE_SPA + url-policy noindex |
+
+## Not claimed
+
+Live hotel/transport partner APIs, scraping, or automatic medical reschedule. Disruption planning remains advisory (`planDisruption`).

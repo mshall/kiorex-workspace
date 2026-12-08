@@ -1,7 +1,7 @@
 {
   "programme": "surgical-care-2026-12-08",
   "updatedAt": "2026-12-08",
-  "scale": "L0 missing \u2026 L5 authorized real-world",
+  "scale": "L0 missing … L5 authorized real-world",
   "capabilities": [
     {
       "id": "CATALOGUE",
@@ -16,7 +16,7 @@
     {
       "id": "CASE",
       "level": "L3",
-      "notes": "intake, workspace, assessment, consent, escalation"
+      "notes": "+ second opinion, interpreter, procedure phase, discharge/follow-up"
     },
     {
       "id": "QUOTE",
@@ -31,7 +31,7 @@
     {
       "id": "TRAVEL_MANUAL",
       "level": "L3",
-      "notes": "MANUAL reservations + disruption"
+      "notes": "MANUAL + hold expire/confirm/extend FIXTURE_TESTED"
     },
     {
       "id": "TRAVEL_LIVE",
@@ -55,13 +55,13 @@
     },
     {
       "id": "HOSPITAL_PORTAL",
-      "level": "L1",
-      "notes": "API surfaces; dedicated UI deferred"
+      "level": "L2",
+      "notes": "API + /surgical-care/partners/hospital FeatureGate OFF"
     },
     {
       "id": "TRAVEL_PORTAL",
-      "level": "L1",
-      "notes": "MANUAL API; dedicated UI deferred"
+      "level": "L2",
+      "notes": "API + /surgical-care/partners/travel FeatureGate OFF; no clinical PHI"
     },
     {
       "id": "OPS",
@@ -75,13 +75,14 @@
     },
     {
       "id": "E2E",
-      "level": "L2",
-      "notes": "11/11 domain; \u00a775 mapped JSON; full DB e2e OPEN"
+      "level": "L3",
+      "notes": "13/13 domain; DB int case/quote/travel/tenant isolation"
     },
     {
       "id": "PILOT",
       "level": "L0",
       "notes": "NO-GO pending SF gates"
     }
-  ]
+  ],
+  "enginesVersion": "0.19.2"
 }

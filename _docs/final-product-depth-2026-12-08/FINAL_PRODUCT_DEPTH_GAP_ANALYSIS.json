@@ -1,0 +1,107 @@
+{
+  "programme": "Final Product Depth v1.0",
+  "generatedAt": "2026-12-08T09:49:03.938604+00:00",
+  "method": "Reconcile handoff P0s + WC v2 scorecards + FPD FD01-FD10 against code baselines; no fabricated completion",
+  "summary": {
+    "p0Open": [
+      "FD01-HOME-01",
+      "FD01-TL-01",
+      "FD01-FAM-01",
+      "FD01-MED-01",
+      "FD01-INS-01",
+      "FD02-JRN-01",
+      "FD02-CL-LAB",
+      "G-P0-01",
+      "G-P0-02",
+      "G-P0-03",
+      "FD03-ID-01",
+      "FD04-AUTO-01",
+      "FD04-BAC-01",
+      "FD04-AI-FINOPS",
+      "FD05-FI-01",
+      "FD06-OB-01",
+      "FD10-MAT-01",
+      "GATE-D",
+      "GATE-F",
+      "GATE-G",
+      "XP-222"
+    ],
+    "externallyBlocked": [
+      "GATE-D",
+      "GATE-G"
+    ],
+    "disconnected": [
+      "G-P0-01",
+      "G-P0-03"
+    ],
+    "missing": [
+      "G-P0-02",
+      "FD08-DEV-01"
+    ]
+  },
+  "productMaturitySeedFromWCv2": {
+    "clinic": {
+      "verifiedWeighted": 74,
+      "decision": "CONDITIONAL_GO"
+    },
+    "pharmacy": {
+      "verifiedWeighted": 76,
+      "decision": "CONDITIONAL_GO"
+    },
+    "laboratory": {
+      "verifiedWeighted": 70,
+      "decision": "CONDITIONAL_GO"
+    },
+    "dental": {
+      "verifiedWeighted": 75,
+      "decision": "CONDITIONAL_GO"
+    },
+    "radiology": {
+      "verifiedWeighted": 72,
+      "decision": "CONDITIONAL_GO"
+    },
+    "nurse": {
+      "verifiedWeighted": 71,
+      "decision": "CONDITIONAL_GO"
+    },
+    "financial_intelligence": {
+      "verifiedWeighted": 40,
+      "decision": "NO_GO"
+    },
+    "globalEnablement": "NO_GO",
+    "caveat": "Seeds only \u2014 Wave 3 independent reassessment required; FIXTURE_TESTED \u2260 L4"
+  },
+  "wave1ExecutableEngineering": [
+    {
+      "id": "G-P0-03",
+      "action": "Implement WAITLIST_OFFER handler in kiorex-platform webhooks with tests"
+    },
+    {
+      "id": "G-P0-02",
+      "action": "Emit PatientConsentRevoked from consent revocation path; add consumer acknowledgment tests"
+    },
+    {
+      "id": "G-P0-01",
+      "action": "Wire LabReportCorrected producer\u2192Clinic consumer; fixture e2e"
+    },
+    {
+      "id": "FD04-AUTO-01",
+      "action": "Publish AUTOMATION_CATALOGUE.json covering Clinic/Pharmacy/Lab/Rad/Dental/Nurse/Surgical/Shared"
+    },
+    {
+      "id": "FD05-FI-01",
+      "action": "Wire FI Control Center read models behind OFF flags using engines 0.18.0 metrics"
+    },
+    {
+      "id": "FD08-DEV-01",
+      "action": "Create DEVICE_COMPATIBILITY_REGISTRY.json from Lab/Rad adapter inventories"
+    }
+  ],
+  "doNotTouchWithoutCoordination": [
+    "platform/engines/insurance-*",
+    "surgical-care product reopen",
+    "Clinic main deploy without [skip ci] / founder auth",
+    "Dr Ahmed Shall live data",
+    "dirty AGENTS.md / closure / xp-run-results concurrent edits"
+  ]
+}

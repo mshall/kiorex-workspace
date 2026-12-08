@@ -1,0 +1,276 @@
+{
+  "programme": "Final Product Depth, Customer Experience, Intelligent Operations & Commercial Qualification",
+  "programmeVersion": "1.0",
+  "generatedAt": "2026-12-08T09:46:13.841099+00:00",
+  "note": "Remote tips via git fetch; working trees NOT mutated (no pull/checkout). Dirty trees protected. Concurrent surgical residual raised engines to 0.19.2 after Wave 0 capture; baselines SHAs unchanged.",
+  "packages": {
+    "kiorex-engines": "0.19.2",
+    "kiorex-contracts": "1.82.0",
+    "kiorex-erx-core": "0.4.0",
+    "kiorly-vertical-framework": "1.14.2"
+  },
+  "concurrentProgrammes": [
+    {
+      "id": "world-class-2026-12-08",
+      "status": "absorbed as depth input; FI foundation shipped",
+      "rule": "Reuse scorecards; do not fork maturity reports"
+    },
+    {
+      "id": "insurance-2026-12-08",
+      "status": "Wave 2 close-out; electronic NO-GO",
+      "rule": "Owns E34; integrate only"
+    },
+    {
+      "id": "surgical-care-2026-12-08",
+      "status": "Waves 0-8 eng closed; enablement NO-GO",
+      "rule": "Do not reopen surgical scope without founder"
+    },
+    {
+      "id": "final-closure-2026-12-07",
+      "status": "RC freeze Round 4",
+      "rule": "Flags OFF; no live enablement"
+    },
+    {
+      "id": "risk-mitigation-2026-12-07",
+      "status": "docs + OFF scaffolds",
+      "rule": "R01-R12 remain binding"
+    },
+    {
+      "id": "launch-final-2026-12-06",
+      "status": "Wave A partial",
+      "rule": "Use GO/NO-GO framework"
+    },
+    {
+      "id": "onboarding",
+      "status": "wave 3 DONE FIXTURE OFF",
+      "rule": "Owns OB; TT FV hooks only"
+    },
+    {
+      "id": "patient-acquisition",
+      "status": "ADR-110 OFF",
+      "rule": "Integrate only; counsel before ON"
+    },
+    {
+      "id": "payments",
+      "status": "Gate D OPEN",
+      "rule": "No second ledger"
+    }
+  ],
+  "repositories": [
+    {
+      "repo": "kiorex-workspace",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2",
+      "present": true,
+      "branch": "main",
+      "headSha": "29c006f8ff23fa7d4e9020f33d1dfd2fccb67431",
+      "shortSha": "29c006f8ff23",
+      "subject": "docs(surgical-care): pin workspace SHA in release manifest",
+      "originMainSha": "29c006f8ff23fa7d4e9020f33d1dfd2fccb67431",
+      "originMainShort": "29c006f8ff23",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 22,
+      "dirtySample": [
+        "M _docs/final-closure-2026-12-07/EXECUTION_CHECKPOINT.md",
+        " M _docs/surgical-care-2026-12-08/SURGICAL_RELEASE_MANIFEST.json",
+        " M platform/traceability/e2e-coverage-matrix.json",
+        " M platform/traceability/engine-readiness-matrix.json",
+        " M platform/traceability/xp-run-results.json",
+        "?? _docs/pdf/published/KX-35_Laboratory_Engine.pdf",
+        "?? _docs/pdf/published/KX-36_Radiology_Engine.pdf",
+        "?? _docs/pdf/published/KX-37_Dental_Engine.pdf",
+        "?? _docs/pdf/published/KX-38_eRx_and_Patient_Identity.pdf",
+        "?? _docs/pdf/published/KX-39_Environments_Domains_and_Cost.pdf",
+        "?? _docs/pdf/published/KX-40_Mobile_Apps_Status.pdf",
+        "?? _docs/pdf/published/KX-41_SEO_Playbook.pdf"
+      ]
+    },
+    {
+      "repo": "clinics-management",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorly-clinics-management",
+      "present": true,
+      "branch": "main",
+      "headSha": "dec11e990b7267d5094a281a0f74c265b328e4ed",
+      "shortSha": "dec11e990b72",
+      "subject": "docs(agents): local CI only on explicit one-time ask [skip ci]",
+      "originMainSha": "dec11e990b7267d5094a281a0f74c265b328e4ed",
+      "originMainShort": "dec11e990b72",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 4,
+      "dirtySample": [
+        "?? .agents/",
+        "?? .tmp-wt/",
+        "?? reports/",
+        "?? skills-lock.json"
+      ],
+      "originKiorexSha": "287fa478cc2ecadf14c6c45dd86731a753dd8d18",
+      "originKiorexShort": "287fa478cc2e"
+    },
+    {
+      "repo": "kiorex-platform",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-platform",
+      "present": true,
+      "branch": "main",
+      "headSha": "5fa27453cc04ea04d151b6b1c1f391b68cff8abb",
+      "shortSha": "5fa27453cc04",
+      "subject": "fix(closure): patientRef binding, revoke, PG races, FinOps reserve (#14)",
+      "originMainSha": "cb60ff2b860f7b2ebb24439c66a1324b6425b7af",
+      "originMainShort": "cb60ff2b860f",
+      "aheadBehindVsOriginMain": "0\t4",
+      "dirtyCount": 4,
+      "dirtySample": [
+        "M AGENTS.md",
+        "?? _wt/",
+        "?? dist-release-cdo/",
+        "?? reports/"
+      ]
+    },
+    {
+      "repo": "kiorex-account",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-account",
+      "present": true,
+      "branch": "main",
+      "headSha": "2ef467175a470c84c03c2aff8ab9b6f6d36f0538",
+      "shortSha": "2ef467175a47",
+      "subject": "docs(agents): push fast; GitHub Actions owns CI/CD [skip ci]",
+      "originMainSha": "2ef467175a470c84c03c2aff8ab9b6f6d36f0538",
+      "originMainShort": "2ef467175a47",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorly-pharmacy",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-pharmacy",
+      "present": true,
+      "branch": "main",
+      "headSha": "9b2d446f91c01ce0c68e12a57a94713fb4cfb558",
+      "shortSha": "9b2d446f91c0",
+      "subject": "docs(agents): push fast; GitHub Actions owns CI/CD [skip ci]",
+      "originMainSha": "9b2d446f91c01ce0c68e12a57a94713fb4cfb558",
+      "originMainShort": "9b2d446f91c0",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 1,
+      "dirtySample": [
+        "?? reports/"
+      ]
+    },
+    {
+      "repo": "kiorly-lab",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-lab",
+      "present": true,
+      "branch": "main",
+      "headSha": "e0820cd5a2ed34a17968bf831a48dc8647906760",
+      "shortSha": "e0820cd5a2ed",
+      "subject": "docs(agents): push fast; GitHub Actions owns CI/CD [skip ci]",
+      "originMainSha": "e0820cd5a2ed34a17968bf831a48dc8647906760",
+      "originMainShort": "e0820cd5a2ed",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 2,
+      "dirtySample": [
+        "?? reports/",
+        "?? vendor/kiorex-engines-0.13.3.tgz"
+      ]
+    },
+    {
+      "repo": "kiorly-radiology",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-radiology",
+      "present": true,
+      "branch": "main",
+      "headSha": "7c26e0ff1e688b23c62c1c12f5e621df84d857e8",
+      "shortSha": "7c26e0ff1e68",
+      "subject": "docs(agents): push fast; GitHub Actions ci is the gate [skip ci]",
+      "originMainSha": "7c26e0ff1e688b23c62c1c12f5e621df84d857e8",
+      "originMainShort": "7c26e0ff1e68",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 2,
+      "dirtySample": [
+        "?? dist-kvf/",
+        "?? reports/"
+      ]
+    },
+    {
+      "repo": "kiorly-dental",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-dental",
+      "present": true,
+      "branch": "main",
+      "headSha": "e522bdd0f8aed713978d6955a22eca20ee62eec6",
+      "shortSha": "e522bdd0f8ae",
+      "subject": "chore(ci): rename prepush to opt-in ci:test [skip ci]",
+      "originMainSha": "e522bdd0f8aed713978d6955a22eca20ee62eec6",
+      "originMainShort": "e522bdd0f8ae",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorly",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly",
+      "present": true,
+      "branch": "main",
+      "headSha": "a8b1bff2ef5c0f5df7233c434e5e55b759e88276",
+      "shortSha": "a8b1bff2ef5c",
+      "subject": "fix(brand): lift dark theme surfaces to medium grey",
+      "originMainSha": "a8b1bff2ef5c0f5df7233c434e5e55b759e88276",
+      "originMainShort": "a8b1bff2ef5c",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorex-contracts",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-contracts",
+      "present": true,
+      "branch": "main",
+      "headSha": "529682b3f4ca6734f171a16fc454d300b3f53cb6",
+      "shortSha": "529682b3f4ca",
+      "subject": "feat(flags): 1.82.0 surgical care launch-locked OFF",
+      "originMainSha": "529682b3f4ca6734f171a16fc454d300b3f53cb6",
+      "originMainShort": "529682b3f4ca",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorex-erx-core",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-erx-core",
+      "present": true,
+      "branch": "main",
+      "headSha": "5a36f7dbe3cab06d690c14fabd8c777e287620b9",
+      "shortSha": "5a36f7dbe3ca",
+      "subject": "test(e16,safety-p0): lock the controlled-medicine rules: flag or schedule text blocks, unknown never overrides, no trust level or policy lifts CONTROLLED, parser refuses to configure it [skip ci]",
+      "originMainSha": "5a36f7dbe3cab06d690c14fabd8c777e287620b9",
+      "originMainShort": "5a36f7dbe3ca",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorex-patient-identity",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-patient-identity",
+      "present": true,
+      "branch": "main",
+      "headSha": "957a246ab458f6d1c21c2dcda68bc0fbaf93496c",
+      "shortSha": "957a246ab458",
+      "subject": "docs(readme): status and documentation block (BUILT / FIXTURE_TESTED / SIMULATED / OFF / UNVERIFIED), links to the diagram atlas and handoff [skip ci]",
+      "originMainSha": "104865c8055248336a53bc89e14d9b54cbd795f8",
+      "originMainShort": "104865c80552",
+      "aheadBehindVsOriginMain": "0\t3",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorex-pay-contract",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-pay-contract",
+      "present": true,
+      "branch": "main",
+      "headSha": "578d8fba60f2c05841d3e7099e582dfea506637d",
+      "shortSha": "578d8fba60f2",
+      "subject": "docs(readme): status and documentation block (BUILT / FIXTURE_TESTED / SIMULATED / OFF / UNVERIFIED), links to the diagram atlas and handoff [skip ci]",
+      "originMainSha": "2fe9244405e04d2e1be04e2793a50e975c9cac6c",
+      "originMainShort": "2fe9244405e0",
+      "aheadBehindVsOriginMain": "0\t9",
+      "dirtyCount": 0,
+      "dirtySample": []
+    }
+  ]
+}

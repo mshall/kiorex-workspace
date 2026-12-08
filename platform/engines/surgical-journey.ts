@@ -79,6 +79,7 @@ export type ClinicalAssessmentState =
   | "NOT_STARTED"
   | "PENDING"
   | "ADDITIONAL_INFO_REQUIRED"
+  | "SECOND_OPINION_PENDING"
   | "PROPOSED"
   | "UNSUITABLE"
   | "REFERRED"
@@ -87,8 +88,18 @@ export type MedicalReadinessState = "NOT_STARTED" | "PENDING" | "APPROVED" | "BL
 export type FacilityReservationState = "NONE" | "HOLD" | "CONFIRMED" | "EXPIRED" | "CANCELLED";
 export type AccommodationState = "NONE" | "REQUESTED" | "HOLD" | "CONFIRMED" | "CANCELLED" | "EXTENDED";
 export type TransportState = "NONE" | "REQUESTED" | "SCHEDULED" | "COMPLETED" | "CANCELLED";
-export type RecoveryState = "NOT_STARTED" | "IN_PROGRESS" | "TRAVEL_CLEARANCE_PENDING" | "CLEARED" | "ESCALATED";
+export type RecoveryState =
+  | "NOT_STARTED"
+  | "IN_PROGRESS"
+  | "TRAVEL_CLEARANCE_PENDING"
+  | "CLEARED"
+  | "FOLLOW_UP_IN_PROGRESS"
+  | "FOLLOW_UP_COMPLETE"
+  | "ESCALATED";
 export type TravelClearanceState = "NOT_REQUIRED" | "PENDING" | "APPROVED" | "DENIED";
+/** Product-persisted procedure phase overlay (Clinic Operation remains SoR). */
+export type ProcedurePhase = "NONE" | "PRE_OPERATIVE" | "IN_PROGRESS" | "COMPLETED";
+export type InterpreterStatus = "NONE" | "REQUESTED" | "ASSIGNED" | "COMPLETED" | "CANCELLED";
 
 export type ActorRole =
   | "PATIENT"
@@ -113,6 +124,7 @@ export interface DomainStates {
   transport: TransportState;
   recovery: RecoveryState;
   travelClearance: TravelClearanceState;
+  procedurePhase: ProcedurePhase;
   onHold: boolean;
   cancelled: boolean;
   complicationEscalated: boolean;
@@ -129,6 +141,7 @@ export const emptyDomainStates = (): DomainStates => ({
   transport: "NONE",
   recovery: "NOT_STARTED",
   travelClearance: "NOT_REQUIRED",
+  procedurePhase: "NONE",
   onHold: false,
   cancelled: false,
   complicationEscalated: false,
@@ -141,10 +154,16 @@ export function deriveJourneyStatus(d: DomainStates): JourneyStatus {
   if (d.onHold) return "ON_HOLD";
 
   if (d.recovery === "ESCALATED") return "COMPLICATION_ESCALATED";
+  if (d.recovery === "FOLLOW_UP_COMPLETE") return "JOURNEY_COMPLETED";
+  if (d.recovery === "FOLLOW_UP_IN_PROGRESS") return "FOLLOW_UP_IN_PROGRESS";
   if (d.travelClearance === "DENIED") return "DISCHARGE_PENDING";
   if (d.recovery === "CLEARED" && d.travelClearance !== "PENDING") return "JOURNEY_COMPLETED";
   if (d.recovery === "TRAVEL_CLEARANCE_PENDING" || d.travelClearance === "PENDING") return "DISCHARGE_PENDING";
   if (d.recovery === "IN_PROGRESS") return "RECOVERY_IN_PROGRESS";
+
+  if (d.procedurePhase === "COMPLETED") return "PROCEDURE_COMPLETED";
+  if (d.procedurePhase === "IN_PROGRESS") return "PROCEDURE_IN_PROGRESS";
+  if (d.procedurePhase === "PRE_OPERATIVE") return "PRE_OPERATIVE_PHASE";
 
   if (d.facilityReservation === "CONFIRMED" && d.medicalReadiness === "APPROVED") {
     if (d.clinicalAssessment === "COMPLETED" || d.clinicalAssessment === "PROPOSED") {
@@ -165,6 +184,7 @@ export function deriveJourneyStatus(d: DomainStates): JourneyStatus {
 
   if (d.clinicalAssessment === "UNSUITABLE" || d.clinicalAssessment === "REFERRED") return "TREATMENT_PROPOSED";
   if (d.clinicalAssessment === "PROPOSED") return "TREATMENT_PROPOSED";
+  if (d.clinicalAssessment === "SECOND_OPINION_PENDING") return "ADDITIONAL_ASSESSMENT_REQUIRED";
   if (d.clinicalAssessment === "ADDITIONAL_INFO_REQUIRED") return "ADDITIONAL_ASSESSMENT_REQUIRED";
   if (d.clinicalAssessment === "PENDING") return "UNDER_MEDICAL_REVIEW";
   if (d.clinicalAssessment === "NOT_STARTED") return "MEDICAL_ASSESSMENT_PENDING";

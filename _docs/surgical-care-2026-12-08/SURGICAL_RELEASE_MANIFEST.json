@@ -3,7 +3,7 @@
   "updatedAt": "2026-12-08",
   "engines": "0.19.1",
   "contracts": "1.82.0",
-  "workspaceCommit": "727989a",
+  "workspaceCommit": "PENDING_THIS_COMMIT",
   "platformCommit": "cb60ff2b",
   "flags": {
     "kiorex.surgical_care": "OFF_LAUNCH_LOCKED",

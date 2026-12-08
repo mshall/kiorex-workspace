@@ -1,0 +1,98 @@
+{
+  "programme": "Final Product Depth v1.0",
+  "generatedAt": "2026-12-08",
+  "method": "Seeded from World-Class v2 scorecards; NOT independently re-scored yet. Wave 3 replaces seeds with evidence-backed FD10 reassessment. verifiedWeighted and evidenceCoveragePct reported separately.",
+  "target": {
+    "verifiedWeighted": 90,
+    "releaseCriticalMinLevel": "L4",
+    "criticalDefectsInEnabledScope": 0
+  },
+  "globalEnablement": "NO_GO",
+  "scorecards": [
+    {
+      "product": "kiorly_clinic_standalone",
+      "verifiedWeighted": 74,
+      "evidenceCoveragePct": 65,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "Live pilot DEPLOYED; many CM/Nurse flags OFF; Gate D open"
+    },
+    {
+      "product": "kiorly_clinic_connected",
+      "verifiedWeighted": 68,
+      "evidenceCoveragePct": 55,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "xp flows LOCAL_E2E_TESTED; G-P0-01/03 open"
+    },
+    {
+      "product": "kiorly_pharmacy_standalone",
+      "verifiedWeighted": 76,
+      "evidenceCoveragePct": 70,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "kx-test DEPLOYED; Pay OFF"
+    },
+    {
+      "product": "kiorly_laboratory_standalone",
+      "verifiedWeighted": 70,
+      "evidenceCoveragePct": 60,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "Hardware UNVERIFIED; was omitted from 4 Dec WC matrix"
+    },
+    {
+      "product": "kiorly_radiology_standalone",
+      "verifiedWeighted": 72,
+      "evidenceCoveragePct": 70,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "See RADIOLOGY_INDEPENDENT_REVIEW_EVIDENCE.md; Orthanc PROTOCOL_TESTED"
+    },
+    {
+      "product": "kiorly_dental_standalone",
+      "verifiedWeighted": 75,
+      "evidenceCoveragePct": 72,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "Imaging adapter PARTIAL; counsel gates"
+    },
+    {
+      "product": "kiorly_nurse_standalone",
+      "verifiedWeighted": 71,
+      "evidenceCoveragePct": 55,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "Clinic edition; device UNVERIFIED"
+    },
+    {
+      "product": "kiorex_marketplace",
+      "verifiedWeighted": 65,
+      "evidenceCoveragePct": 50,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "Patient UX PARTIAL; acquisition OFF; Pay OFF"
+    },
+    {
+      "product": "surgical_care",
+      "verifiedWeighted": 55,
+      "evidenceCoveragePct": 70,
+      "releaseDecision": "NO_GO",
+      "notes": "Eng FIXTURE_TESTED 0.19.1; enablement NO-GO"
+    },
+    {
+      "product": "kiorly_pay",
+      "verifiedWeighted": 40,
+      "evidenceCoveragePct": 85,
+      "releaseDecision": "NO_GO",
+      "notes": "Architecture high; Gate D / sandboxes external"
+    },
+    {
+      "product": "financial_intelligence",
+      "verifiedWeighted": 40,
+      "evidenceCoveragePct": 25,
+      "releaseDecision": "NO_GO",
+      "notes": "engines 0.18.0 FIXTURE_TESTED; Control Centers unwired"
+    },
+    {
+      "product": "live_insurance_integrations",
+      "verifiedWeighted": 15,
+      "evidenceCoveragePct": 40,
+      "releaseDecision": "NO_GO",
+      "notes": "Manual CONDITIONAL GO separately; electronic EXTERNALLY_BLOCKED"
+    }
+  ],
+  "caveat": "Do not treat these seeds as Wave 3 independent qualification."
+}
