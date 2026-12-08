@@ -123,6 +123,16 @@ test("RCM: ageing buckets, remittance match, funding split invariant, metrics de
   assert.equal(matches[1]!.status, "DUPLICATE");
   assert.equal(matches[2]!.status, "UNMATCHED");
 
+  // Amount-only never auto-settles (SUGGESTED only).
+  const amountOnly = rcm.matchRemittances(
+    [
+      { claimId: "cA", externalClaimRef: "A", expectedMinor: 50_000, currency: "EGP" },
+      { claimId: "cB", externalClaimRef: "B", expectedMinor: 50_000, currency: "EGP" },
+    ],
+    [{ remittanceRef: "RX", externalClaimRef: "NOPE", amountMinor: 50_000, currency: "EGP" }],
+  );
+  assert.equal(amountOnly.matches[0]!.status, "UNMATCHED");
+
   const split = rcm.buildFundingSplit({
     grossMinor: 100_000, contractedMinor: 100_000, patientLiabilityMinor: 20_000, insuranceLiabilityMinor: 80_000,
     approvedMinor: 80_000, collectedPatientMinor: 20_000, settledMinor: 75_000, currency: "EGP",
@@ -191,4 +201,20 @@ test("mandate scenarios (shared): self-pay split, expired eligibility, short set
   const err = sdk.normalizePartnerHttpError(418, { message: "teapot" });
   assert.equal(err.code, "UNKNOWN_TRANSACTION_STATE");
   assert.equal(err.retryable, true);
+});
+
+test("RCM: durable remittance idempotency store — duplicate batch is DUPLICATE", async () => {
+  const keys = new Set<string>();
+  const store: rcm.RemittanceIdempotencyStore = {
+    has: (k) => keys.has(k),
+    mark: (k) => { keys.add(k); },
+  };
+  const open = [{ claimId: "c1", externalClaimRef: "EXT-9", expectedMinor: 10_000, currency: "EGP" }];
+  const rows = [{ remittanceRef: "R9", externalClaimRef: "EXT-9", amountMinor: 10_000, currency: "EGP" }];
+  const first = await rcm.applyRemittanceBatch({ open, rows, store, at: "2026-12-08T12:00:00Z" });
+  assert.equal(first.matches[0]!.status, "MATCHED");
+  assert.deepEqual(first.newlyMatchedClaimIds, ["c1"]);
+  const second = await rcm.applyRemittanceBatch({ open, rows, store, at: "2026-12-08T12:01:00Z" });
+  assert.equal(second.matches[0]!.status, "DUPLICATE");
+  assert.deepEqual(second.newlyMatchedClaimIds, []);
 });

@@ -32,8 +32,20 @@ export interface CaseFinancialSnapshot {
   insuranceLabel: InsuranceCoverageLabel;
   insuranceEstimateMinor?: number;
   authorizedPlatformFeeMinor: number;
+  /**
+   * Partner liabilities keyed by explicit namespace:
+   * `med:…` medical partners, `travel:…` travel partners.
+   * Unprefixed keys are classified as unrecognized (never assumed medical).
+   */
   providerLiabilities: Record<string, number>;
   refundedMinor: number;
+  /**
+   * Settled platform fee from the authoritative Pay/ledger allocation — never inferred from deposits.
+   * Omit or 0 when settlement has not posted.
+   */
+  settledPlatformFeeMinor?: number;
+  /** Explicit contractual basis for economics — insurance label alone is insufficient. */
+  contractualBasisConfirmed?: boolean;
 }
 
 export interface UnitEconomics {
@@ -43,8 +55,9 @@ export interface UnitEconomics {
   collectedPlatformRevenueMinor: number;
   medicalPartnerLiabilitiesMinor: number;
   travelPartnerLiabilitiesMinor: number;
+  unrecognizedPartnerLiabilitiesMinor: number;
   estimatedContributionMarginMinor: number | null;
-  /** True only when all inputs are contractual, not estimates. */
+  /** True only when contractualBasisConfirmed is set — never inferred from insurance alone. */
   confirmedContractual: boolean;
 }
 
@@ -65,11 +78,14 @@ export function buildUnitEconomics(s: CaseFinancialSnapshot, costs: {
   minor(s.authorizedPlatformFeeMinor, "authorizedPlatformFeeMinor");
   if (s.authorizedPlatformFeeMinor > s.gmvMinor) fail("FINANCE_FEE_GT_GMV", "platform fee cannot exceed GMV");
   const medical = Object.entries(s.providerLiabilities)
-    .filter(([k]) => k.startsWith("med:") || !k.startsWith("travel:"))
-    .reduce((a, [, v]) => a + v, 0);
+    .filter(([k]) => k.startsWith("med:"))
+    .reduce((a, [, v]) => a + minor(v, "providerLiabilities.med"), 0);
   const travel = Object.entries(s.providerLiabilities)
     .filter(([k]) => k.startsWith("travel:"))
-    .reduce((a, [, v]) => a + v, 0);
+    .reduce((a, [, v]) => a + minor(v, "providerLiabilities.travel"), 0);
+  const unrecognized = Object.entries(s.providerLiabilities)
+    .filter(([k]) => !k.startsWith("med:") && !k.startsWith("travel:"))
+    .reduce((a, [, v]) => a + minor(v, "providerLiabilities.unrecognized"), 0);
   const varCosts =
     (costs.coordinationMinor ?? 0) +
     (costs.messagingMinor ?? 0) +
@@ -79,7 +95,13 @@ export function buildUnitEconomics(s: CaseFinancialSnapshot, costs: {
   for (const [k, v] of Object.entries(costs)) {
     if (v !== undefined) minor(v, k);
   }
-  const collected = Math.min(s.authorizedPlatformFeeMinor, Math.max(0, s.depositCollectedMinor));
+  // Collected platform revenue comes only from settled ledger allocations — never from gross deposits.
+  const settled = s.settledPlatformFeeMinor ?? 0;
+  minor(settled, "settledPlatformFeeMinor");
+  if (settled > s.authorizedPlatformFeeMinor) {
+    fail("FINANCE_SETTLED_GT_AUTHORIZED", "settled platform fee cannot exceed authorized platform fee");
+  }
+  const collected = settled;
   const margin = s.authorizedPlatformFeeMinor - varCosts;
   return {
     caseRef: s.caseRef,
@@ -88,8 +110,9 @@ export function buildUnitEconomics(s: CaseFinancialSnapshot, costs: {
     collectedPlatformRevenueMinor: collected,
     medicalPartnerLiabilitiesMinor: medical,
     travelPartnerLiabilitiesMinor: travel,
+    unrecognizedPartnerLiabilitiesMinor: unrecognized,
     estimatedContributionMarginMinor: margin,
-    confirmedContractual: s.insuranceLabel !== "UNKNOWN" && s.insuranceLabel !== "PENDING_VERIFICATION",
+    confirmedContractual: s.contractualBasisConfirmed === true,
   };
 }
 

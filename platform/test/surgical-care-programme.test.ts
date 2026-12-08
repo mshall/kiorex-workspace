@@ -320,15 +320,55 @@ test("finance: GMV ≠ revenue; insurance honesty; duplicate payment/refund; cli
       depositCollectedMinor: 25_000,
       insuranceLabel: "UNKNOWN",
       authorizedPlatformFeeMinor: 25_000,
-      providerLiabilities: { "med:h1": 250_000, "travel:hotel": 50_000 },
+      providerLiabilities: { "med:h1": 250_000, "travel:hotel": 50_000, legacyPartner: 5_000 },
       refundedMinor: 0,
     },
     { coordinationMinor: 10_000, paymentProcessingMinor: 1_000 },
   );
   assert.equal(econ.platformRevenueMinor, 25_000);
   assert.equal(econ.gmvMinor, 300_000);
+  assert.equal(econ.collectedPlatformRevenueMinor, 0, "deposits must not count as collected platform revenue");
   assert.equal(econ.confirmedContractual, false);
   assert.equal(econ.travelPartnerLiabilitiesMinor, 50_000);
+  assert.equal(econ.medicalPartnerLiabilitiesMinor, 250_000);
+  assert.equal(econ.unrecognizedPartnerLiabilitiesMinor, 5_000, "unprefixed liabilities are not assumed medical");
+  const settled = finance.buildUnitEconomics(
+    {
+      caseRef: "c1",
+      quotationId: "q1",
+      currency: "USD",
+      gmvMinor: 300_000,
+      patientPayableMinor: 300_000,
+      depositRequiredMinor: 50_000,
+      depositCollectedMinor: 25_000,
+      insuranceLabel: "AUTHORIZED",
+      authorizedPlatformFeeMinor: 25_000,
+      providerLiabilities: { "med:h1": 250_000 },
+      refundedMinor: 0,
+      settledPlatformFeeMinor: 20_000,
+      contractualBasisConfirmed: true,
+    },
+    {},
+  );
+  assert.equal(settled.collectedPlatformRevenueMinor, 20_000);
+  assert.equal(settled.confirmedContractual, true);
+  const insuranceOnly = finance.buildUnitEconomics(
+    {
+      caseRef: "c2",
+      quotationId: "q2",
+      currency: "USD",
+      gmvMinor: 100_000,
+      patientPayableMinor: 100_000,
+      depositRequiredMinor: 0,
+      depositCollectedMinor: 0,
+      insuranceLabel: "AUTHORIZED",
+      authorizedPlatformFeeMinor: 10_000,
+      providerLiabilities: {},
+      refundedMinor: 0,
+    },
+    {},
+  );
+  assert.equal(insuranceOnly.confirmedContractual, false, "insurance status alone is not contractual confirmation");
 
   const seen = new Set<string>();
   assert.equal(finance.dedupePaymentCallback(seen, "pay-1").duplicate, false);

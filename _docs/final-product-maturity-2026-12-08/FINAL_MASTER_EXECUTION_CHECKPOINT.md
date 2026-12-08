@@ -1,61 +1,43 @@
-# Final Product Maturity Programme v4.0 — Execution Checkpoint
+# Final Product Maturity v4.0 — Execution Checkpoint
 
-**Updated:** 2026-12-08 (Wave 0 → Wave 1 in progress)  
-**Authority:** Master Programme v4.0  
-**Do not reset.** Resume from this file.
+**Updated:** 8 Dec 2026 (Wave 1→2 transition)
+**Wave:** 2 (shared foundations) — Wave 1 P0 largely shipped
+**Enablement:** NO-GO (flags OFF; Gates D/F/G external)
 
-## Current position
+## Wave 0 (complete)
+- Programme folder, baselines, requirement registry, audit remediation register.
 
-| Field | Value |
+## Wave 1 P0 (shipped / CI)
+| Item | Evidence |
 |---|---|
-| Wave | **1** (Critical integrity remediation) — Wave 0 artefacts captured |
-| Workstream | WS01 CI remediation + WS02 EMPI next |
-| Current requirement | Platform CI 48060416066 + Staff App audit 48051293317 |
-| Deploy authorization | **No** — programme forbids unauthorized deploy / production flag flips |
+| Staff App npm audit | `b51a621` — Actions **success** run `48084516942` |
+| Platform CI ops | `f01575fc` — Actions in flight / prior tip |
+| Surgical auth/holds | `5953f463` failed typecheck on assessment ActorRole → **fixed locally** (principal-derived); engines honesty + assessment push pending |
+| patient-identity | **0.2.1** `b80b4a8` link/assurance/Mode G; **0.2.2** EmpiRegistry (pending push) |
+| Insurance ageing | workspace `8b21533` openedOn from first SUBMITTED |
 
-## Wave 0 complete (this session)
+## Wave 2 in progress
+| Item | Status |
+|---|---|
+| Radiology PHONE_NAME_DOB confirmPatientKey | IMPLEMENTED + 4/4 focused e2e (pending push) |
+| Surgical finance honesty | engines **0.19.3** settled fee / med: travel: / contractualBasisConfirmed |
+| Remittance durable apply | `applyRemittanceBatch` + store; FIXTURE_TESTED |
+| EmpiRegistry | patient-identity **0.2.2** InMemory + invariants; product DB host TBD |
+| Shared registration UX | PENDING |
+| Financial read models in product UIs | PENDING |
 
-- Repository baselines: `CURRENT_REPOSITORY_BASELINES.json` (all audit SHAs match tip).
-- Prior programmes located under `_docs/` (`final-product-depth-2026-12-08`, `empi-2026-12-08`, `insurance-2026-12-08`, `surgical-care-2026-12-08`, `world-class-2026-12-08`, `final-closure-2026-12-07`, `risk-mitigation-2026-12-07`, `launch-final-2026-12-06`).
-- CI failures revalidated against latest tip (not reset).
-- Historical xp `222/222` recorded as non-qualifying for later commits.
-
-## Wave 1 in progress — CI root causes (disposition)
-
-### Platform `mshall/kiorex-platform` run 48060416066 (tip `91dcac97`)
-
-| Failure | Root cause | Disposition |
-|---|---|---|
-| OpenAPI duplicate `DecideBody` / `PreviewBody` | Marketplace commission controller reused generic DTO class names | **FIXING** — rename to unique classes |
-| `ops-role-matrix` | UI `/commissions` offered to ops/marketing while probe hit money `summary` (FORBIDDEN_ROLE) | **FIXING** — probe marketplace list; money stays finance |
-| `internal-roles` drift | `pricing_publisher` in console table, missing from API `INTERNAL_ROLES` | **FIXING** — add role + allow lists; regenerate Docs |
-| `site-plans` canChange ops=true | Service broadened canChange beyond SuperAdminOnly content routes | **FIXING** — canChange = super_admin only |
-| `site-plans` lab ids `lite` | Catalog display ids are `basic`/`advanced` (alias to LITE/PRO prices) | **FIXING** — update int expectations |
-| `plan-price-proposals` public `pro`/`lite` | Same catalog alias | **FIXING** — assert `advanced`/`basic` |
-| commissions dunning `retried: 0` | `afterFailure` used attempt `createdAt` (wall clock) vs injected logical `now` | **FIXING** — use `scheduledFor` |
-
-### Staff App `mshall/kiorly` run 48051293317 (tip `a034bfdb`)
-
-| Failure | Root cause | Disposition |
-|---|---|---|
-| `npm audit --omit=dev` | `minimatch` 11.0.6–11.0.9 (GHSA-3924-r96c-gp9w) via Expo fingerprint / test-exclude; overrides pinned `^11.0.9` | **FIXING** — override to `^11.0.11`; local `npm audit --omit=dev` → 0 vulns |
+## CI watch
+- Staff: GREEN `48084516942`
+- Platform surgical tip `5953f463` RED (TS ActorRole) — remediation in working tree
+- Platform ops tip `f01575fc` — poll
 
 ## Next executable actions
+1. Push Platform surgical TS fix + engines 0.19.3 vendor
+2. Push Radiology confirm gate
+3. Push patient-identity 0.2.2 + workspace engines/docs
+4. Shared registration framework adoption across verticals
+5. Exact-SHA expanded xp against RC (not historical 222 alone)
 
-1. Finish Platform CI fixes; run focused integration suites; push Platform `[skip ci]` only if founder later asks deploy — default push to green CI (no skip for this fix).
-2. Push Staff App minimatch override.
-3. E10 linking authorization + assurance lifecycle (`kiorex-patient-identity`).
-4. Surgical authorization / reservation / finance.
-5. Insurance ageing + remittance.
-
-## Changed repositories this session (pending commit)
-
-- `kiorex-platform` — CI remediation (local WIP)
-- `kiorly` — minimatch override (local WIP)
-- `kiorex-workspace` — programme folder docs (local WIP)
-
-## External blockers (unchanged)
-
-Gate D (live Pay), Gate F measured DR, Gate G legal/residency, insurance partner contracts, eKYC, real device certs — track only; do not invent approvals.
-
-
+## Non-goals this session
+- No Clinic AWS deploy authorization assumed
+- No live Pay / insurance / eKYC / flag ON

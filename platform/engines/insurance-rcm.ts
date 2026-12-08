@@ -127,7 +127,8 @@ export interface RemittanceMatch {
 
 /**
  * Idempotent remittance matching: exact external ref + amount = MATCHED;
- * unique amount only = SUGGESTED; repeats of the same remittanceRef = DUPLICATE after first.
+ * amount-only hits are SUGGESTED only (never auto-settled);
+ * repeats of the same remittance key = DUPLICATE after first.
  * Unmatched amounts are never discarded.
  */
 export function matchRemittances(open: MatchableReceivable[], rows: RemittanceLine[]): { matches: RemittanceMatch[]; matchedRatio: number } {
@@ -178,6 +179,64 @@ export function matchRemittances(open: MatchableReceivable[], rows: RemittanceLi
   }
   const matched = matches.filter((m) => m.status === "MATCHED").length;
   return { matches, matchedRatio: rows.length === 0 ? 1 : matched / rows.length };
+}
+
+/** Product-owned durable remittance key store — never a caller-supplied ephemeral Set alone. */
+export interface RemittanceIdempotencyStore {
+  has(key: string): boolean | Promise<boolean>;
+  mark(key: string, meta: { remittanceRef: string; externalClaimRef: string; amountMinor: number; at: string }): void | Promise<void>;
+}
+
+export function remittanceIdempotencyKey(row: RemittanceLine): string {
+  return `${row.remittanceRef}\u0000${row.externalClaimRef}\u0000${row.amountMinor}\u0000${row.currency}`;
+}
+
+/**
+ * Apply remittance matching against open receivables with durable idempotency.
+ * MATCHED lines may settle; SUGGESTED/UNMATCHED never auto-settle; prior keys are DUPLICATE.
+ */
+export async function applyRemittanceBatch(input: {
+  open: MatchableReceivable[];
+  rows: RemittanceLine[];
+  store: RemittanceIdempotencyStore;
+  at: string;
+}): Promise<{ matches: RemittanceMatch[]; newlyMatchedClaimIds: string[] }> {
+  const fresh: RemittanceLine[] = [];
+  const priorDupes: RemittanceMatch[] = [];
+  for (const row of input.rows) {
+    const key = remittanceIdempotencyKey(row);
+    if (await input.store.has(key)) {
+      priorDupes.push({
+        remittanceRef: row.remittanceRef,
+        externalClaimRef: row.externalClaimRef,
+        amountMinor: row.amountMinor,
+        claimId: null,
+        status: "DUPLICATE",
+        confidence: 100,
+      });
+      continue;
+    }
+    fresh.push(row);
+  }
+  const { matches } = matchRemittances(input.open, fresh);
+  const newlyMatchedClaimIds: string[] = [];
+  for (const m of matches) {
+    const row = fresh.find(
+      (r) =>
+        r.remittanceRef === m.remittanceRef &&
+        r.externalClaimRef === m.externalClaimRef &&
+        r.amountMinor === m.amountMinor,
+    );
+    if (!row) continue;
+    await input.store.mark(remittanceIdempotencyKey(row), {
+      remittanceRef: row.remittanceRef,
+      externalClaimRef: row.externalClaimRef,
+      amountMinor: row.amountMinor,
+      at: input.at,
+    });
+    if (m.status === "MATCHED" && m.claimId) newlyMatchedClaimIds.push(m.claimId);
+  }
+  return { matches: [...priorDupes, ...matches], newlyMatchedClaimIds };
 }
 
 export type DenialCategory =
