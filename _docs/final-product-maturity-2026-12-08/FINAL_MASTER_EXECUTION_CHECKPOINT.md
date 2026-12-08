@@ -57,3 +57,5 @@
 ## External blockers (unchanged)
 
 Gate D (live Pay), Gate F measured DR, Gate G legal/residency, insurance partner contracts, eKYC, real device certs — track only; do not invent approvals.
+
+
