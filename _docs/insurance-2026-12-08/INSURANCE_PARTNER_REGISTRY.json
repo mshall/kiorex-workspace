@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-08",
+  "marketPriority": ["EG", "SA", "AE", "GCC", "MENA", "EU"],
+  "disclaimer": "Registry entries do NOT imply a commercial relationship, sandbox access, certification, or live connectivity. Statuses reflect public documentation evidence only unless otherwise labelled.",
+  "statusVocabulary": [
+    "DISCOVERY",
+    "PUBLIC_DOCUMENTATION_AVAILABLE",
+    "PARTNER_DOCUMENTATION_REQUIRED",
+    "SANDBOX_REQUESTED",
+    "SANDBOX_CONFIGURED",
+    "SANDBOX_VERIFIED",
+    "UAT_PENDING",
+    "CERTIFICATION_PENDING",
+    "PRODUCTION_APPROVED",
+    "LIVE",
+    "SUSPENDED",
+    "DISABLED"
+  ],
+  "partners": [
+    {
+      "partnerRef": "nextcare",
+      "legalName": "Nextcare",
+      "country": "EG",
+      "roles": ["TPA"],
+      "priorityGroup": "A",
+      "lifecycle": "DISCOVERY",
+      "publicUrls": [
+        "https://www.nextcarehealth.com/",
+        "https://www.nextcarehealth.com/healthcare-providers/",
+        "https://pulse-egp.nextcarehealth.com/ContactUs2.aspx"
+      ],
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED",
+      "integrationChannel": "UNKNOWN_PULSE",
+      "notes": "PULSE platform referenced publicly. No public OpenAPI. Do not invent endpoints or scrape portals."
+    },
+    {
+      "partnerRef": "mednet",
+      "legalName": "MedNet",
+      "country": "EG",
+      "roles": ["TPA"],
+      "priorityGroup": "A",
+      "lifecycle": "DISCOVERY",
+      "publicUrls": ["https://mednet.com/"],
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED",
+      "integrationChannel": "HIS_PROGRAMME_UNKNOWN",
+      "notes": "Regional TPA. Egypt interface not assumed identical to other markets."
+    },
+    {
+      "partnerRef": "globemed_egypt",
+      "legalName": "GlobeMed Egypt",
+      "country": "EG",
+      "roles": ["TPA", "PBM"],
+      "priorityGroup": "A",
+      "lifecycle": "DISCOVERY",
+      "publicUrls": ["https://www.globemedegypt.com/"],
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED",
+      "integrationChannel": "UNKNOWN_ICARE",
+      "notes": "i*Care / pharmacy benefits mentioned in public materials. Specs required before connectivity."
+    },
+    {
+      "partnerRef": "medright",
+      "legalName": "MedRight",
+      "country": "EG",
+      "roles": ["ADMINISTRATOR"],
+      "priorityGroup": "B",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "medsure",
+      "legalName": "MedSure",
+      "country": "EG",
+      "roles": ["ADMINISTRATOR"],
+      "priorityGroup": "B",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "medmark_tpa",
+      "legalName": "Medmark TPA",
+      "country": "EG",
+      "roles": ["TPA"],
+      "priorityGroup": "B",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "smart_medical_services",
+      "legalName": "Smart Medical Services",
+      "country": "EG",
+      "roles": ["ADMINISTRATOR"],
+      "priorityGroup": "B",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "careplus",
+      "legalName": "CarePlus",
+      "country": "EG",
+      "roles": ["ADMINISTRATOR"],
+      "priorityGroup": "B",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "egymed",
+      "legalName": "EgyMed",
+      "country": "EG",
+      "roles": ["ADMINISTRATOR"],
+      "priorityGroup": "B",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "egycare",
+      "legalName": "EgyCare",
+      "country": "EG",
+      "roles": ["ADMINISTRATOR"],
+      "priorityGroup": "B",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "amis_healthcare",
+      "legalName": "AMIS Healthcare",
+      "country": "EG",
+      "roles": ["ADMINISTRATOR"],
+      "priorityGroup": "B",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "prime_health",
+      "legalName": "Prime Health",
+      "country": "EG",
+      "roles": ["ADMINISTRATOR"],
+      "priorityGroup": "B",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED",
+      "notes": "Product-type applicability subject to verification."
+    },
+    {
+      "partnerRef": "allianz_egypt",
+      "legalName": "Allianz Egypt",
+      "country": "EG",
+      "roles": ["INSURER"],
+      "priorityGroup": "C",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "axa_egypt",
+      "legalName": "AXA Egypt",
+      "country": "EG",
+      "roles": ["INSURER"],
+      "priorityGroup": "C",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "metlife_egypt",
+      "legalName": "MetLife Egypt",
+      "country": "EG",
+      "roles": ["INSURER"],
+      "priorityGroup": "C",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "gig_egypt",
+      "legalName": "GIG Egypt",
+      "country": "EG",
+      "roles": ["INSURER"],
+      "priorityGroup": "C",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "misr_insurance",
+      "legalName": "Misr Insurance",
+      "country": "EG",
+      "roles": ["INSURER"],
+      "priorityGroup": "C",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "orient",
+      "legalName": "Orient",
+      "country": "EG",
+      "roles": ["INSURER"],
+      "priorityGroup": "C",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "curacel",
+      "legalName": "Curacel Health",
+      "country": "MULTI",
+      "roles": ["AGGREGATOR", "CLAIMS_TECH"],
+      "priorityGroup": "D",
+      "lifecycle": "PUBLIC_DOCUMENTATION_AVAILABLE",
+      "publicUrls": [
+        "https://docs.curacel.co/developers/",
+        "https://docs.curacel.co/docs/reference/health-api/",
+        "https://docs.curacel.co/openapi.json"
+      ],
+      "apiDocumentation": "PUBLIC_OPENAPI",
+      "openapiVersionObserved": "1.0.0",
+      "environments": {
+        "production": "https://api.health.curacel.co/api",
+        "sandbox": "https://api.sandbox.claims.curacel.co/api",
+        "staging": "https://api.avengers.claims.curacel.co/api"
+      },
+      "auth": "bearer API key / login token (docs)",
+      "adapterId": "insurance.curacel_health",
+      "sandboxCredentials": "NOT_PROVIDED",
+      "egyptPayerCoverage": "COMMERCIALLY_UNVERIFIED",
+      "notes": "Fixture adapter BUILT. Authenticated sandbox EXTERNALLY_BLOCKED until credentials + founder approval. Do not claim Curacel covers Egypt insurers."
+    },
+    {
+      "partnerRef": "dime_connect",
+      "legalName": "DIME Connect",
+      "country": "EG",
+      "roles": ["AGGREGATOR"],
+      "priorityGroup": "D",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "egypt_healthbook",
+      "legalName": "Egypt HealthBook",
+      "country": "EG",
+      "roles": ["AGGREGATOR"],
+      "priorityGroup": "D",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "yodawy",
+      "legalName": "Yodawy",
+      "country": "EG",
+      "roles": ["PBM"],
+      "priorityGroup": "E",
+      "lifecycle": "DISCOVERY",
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED",
+      "notes": "Subject to commercial and strategic approval."
+    },
+    {
+      "partnerRef": "uhia",
+      "legalName": "Universal Health Insurance Authority",
+      "country": "EG",
+      "roles": ["GOVERNMENT_PAYER"],
+      "priorityGroup": "F",
+      "lifecycle": "DISCOVERY",
+      "publicUrls": ["https://uhia.gov.eg/"],
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED",
+      "notes": "No unauthorized access. Extension points only."
+    },
+    {
+      "partnerRef": "ehealth_egypt",
+      "legalName": "eHealth",
+      "country": "EG",
+      "roles": ["GOVERNMENT_INTERFACE"],
+      "priorityGroup": "F",
+      "lifecycle": "DISCOVERY",
+      "publicUrls": ["https://www.ehealth.com.eg/"],
+      "apiDocumentation": "PARTNER_DOCUMENTATION_REQUIRED"
+    },
+    {
+      "partnerRef": "gahar",
+      "legalName": "GAHAR",
+      "country": "EG",
+      "roles": ["REGULATOR_ACCREDITOR"],
+      "priorityGroup": "F",
+      "lifecycle": "DISCOVERY",
+      "publicUrls": ["https://www.gahar.gov.eg/"],
+      "apiDocumentation": "NOT_APPLICABLE",
+      "notes": "Accreditation context; not a claims API."
+    }
+  ]
+}

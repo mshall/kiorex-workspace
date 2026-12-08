@@ -1,0 +1,127 @@
+{
+  "source": "https://docs.curacel.co/openapi.json",
+  "fetchedAt": "2026-12-08",
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Curacel Health Developer API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.health.curacel.co/api",
+      "description": "Production"
+    },
+    {
+      "url": "https://api.sandbox.claims.curacel.co/api",
+      "description": "Sandbox"
+    }
+  ],
+  "securitySchemes": [
+    "bearerAuth"
+  ],
+  "paths": {
+    "/v1/auth/login": [
+      "post"
+    ],
+    "/v1/claims": [
+      "get",
+      "post"
+    ],
+    "/v1/claims/recommendation-feedback": [
+      "post"
+    ],
+    "/v1/claims/{id}": [
+      "get"
+    ],
+    "/v1/claims/{claim_id}/attachments": [
+      "put"
+    ],
+    "/v1/piles/{pileId}/mark-as-paid": [
+      "post"
+    ],
+    "/v1/pa-requests": [
+      "get",
+      "post"
+    ],
+    "/v1/pa-requests/{id}": [
+      "get"
+    ],
+    "/v1/enrollees": [
+      "post"
+    ],
+    "/v1/enrollees/{enrollee_id}/facial-verification-url": [
+      "post"
+    ],
+    "/v1/enrollees/{enrollee_id}/override-check-ins": [
+      "post"
+    ],
+    "/v1/enrollees/single-enrollee": [
+      "get"
+    ],
+    "/v1/enrollees/single-enrollee/benefits": [
+      "get"
+    ],
+    "/v1/enrollees/single-enrollee/utilization": [
+      "get"
+    ],
+    "/v1/enrollees/{id}/change-status": [
+      "put"
+    ],
+    "/v1/attachments": [
+      "post"
+    ],
+    "/v1/attachments/{id}": [
+      "delete"
+    ],
+    "/v1/clients": [
+      "get",
+      "post"
+    ],
+    "/v1/clients/enrollees/attach": [
+      "post"
+    ],
+    "/v1/hmos": [
+      "get"
+    ],
+    "/v1/encounters": [
+      "get"
+    ],
+    "/v1/encounters/{id}": [
+      "get"
+    ],
+    "/v1/providers": [
+      "get"
+    ],
+    "/v1/providers/{id}": [
+      "get"
+    ],
+    "/v1/plans": [
+      "post"
+    ],
+    "/v1/plans/{planId}/benefits": [
+      "get"
+    ],
+    "/v1/plans/{planId}/benefits/diagnoses": [
+      "post"
+    ],
+    "/v1/plans/{planId}/benefits/care-group": [
+      "post"
+    ],
+    "/v1/plans/{planId}/benefits/care-type": [
+      "post"
+    ],
+    "/v1/plans/{planId}/benefits/claim-category": [
+      "post"
+    ],
+    "/v1/plans/{planId}/benefits/{benefitId}": [
+      "delete",
+      "put"
+    ],
+    "/v1/plans/{planId}/benefits/import": [
+      "post"
+    ],
+    "/v1/cares/care-types/{careTypeId}/items": [
+      "get"
+    ]
+  }
+}

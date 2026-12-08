@@ -1,0 +1,26 @@
+{
+  "programme": "insurance-2026-12-08",
+  "updatedAt": "2026-12-08",
+  "requirements": [
+    {"id": "IR-ARCH-CORE", "text": "Insurance domain core in E34", "status": "BUILT", "evidence": "platform/engines/insurance-core.ts"},
+    {"id": "IR-ARCH-ORCH", "text": "Provider orchestrator / routing", "status": "BUILT", "evidence": "platform/engines/insurance-adapter-sdk.ts#routeInsurance"},
+    {"id": "IR-ARCH-SDK", "text": "Adapter SDK capabilities", "status": "BUILT", "evidence": "platform/engines/insurance-adapter-sdk.ts"},
+    {"id": "IR-ARCH-ADAPTERS", "text": "Product thin adapters", "status": "PARTIAL", "evidence": "Clinic provider-host; Pharmacy/Lab modules"},
+    {"id": "IR-OPS-MANUAL", "text": "Manual operating mode P0", "status": "BUILT", "evidence": "builtInManualAdapter + Clinic claims"},
+    {"id": "IR-OPS-SEMI", "text": "Semi-automated import/export", "status": "PARTIAL", "evidence": "insurance-rcm matchRemittances; Clinic MN-05"},
+    {"id": "IR-OPS-FULL", "text": "Fully integrated electronic", "status": "EXTERNALLY_BLOCKED", "evidence": "credentials/contracts"},
+    {"id": "IR-CURACEL", "text": "Curacel adapter from public docs", "status": "FIXTURE_TESTED", "evidence": "insurance-curacel.ts + insurance-programme.test.ts"},
+    {"id": "IR-NEXTCARE", "text": "Nextcare preparation", "status": "DOCUMENTED", "evidence": "NEXTCARE_INTEGRATION_ONBOARDING.md"},
+    {"id": "IR-MEDNET", "text": "MedNet preparation", "status": "DOCUMENTED", "evidence": "MEDNET_INTEGRATION_ONBOARDING.md"},
+    {"id": "IR-GLOBEMED", "text": "GlobeMed preparation", "status": "DOCUMENTED", "evidence": "GLOBEMED_INTEGRATION_ONBOARDING.md"},
+    {"id": "IR-UHIA", "text": "Government extension points", "status": "DOCUMENTED", "evidence": "UHIA_EHEALTH_INTEGRATION_READINESS.md"},
+    {"id": "IR-FIN-SPLIT", "text": "Split billing invariants", "status": "BUILT", "evidence": "insurance-rcm.buildFundingSplit + insurance-core.splitShare"},
+    {"id": "IR-FIN-AR", "text": "Insurance receivables ageing", "status": "BUILT", "evidence": "insurance-rcm.receivablesAgeing"},
+    {"id": "IR-FIN-RCM", "text": "RCM metrics definitions", "status": "BUILT", "evidence": "insurance-rcm.computeRcmMetrics"},
+    {"id": "IR-SEC-SIM", "text": "Simulated not live", "status": "BUILT", "evidence": "coverageLabel + Curacel provenance"},
+    {"id": "IR-CM04", "text": "Patient insurance memberships", "status": "BUILT_OFF", "evidence": "Clinic CM04"},
+    {"id": "IR-CM06", "text": "Insurance v2 plans/denials", "status": "BUILT_OFF", "evidence": "Docs/CM06_INSURANCE_V2.md"},
+    {"id": "IR-CM07", "text": "Invoice lifecycle", "status": "EXISTING", "evidence": "Clinic billing"},
+    {"id": "IR-CM16", "text": "Contracted/branch pricing", "status": "PARTIAL", "evidence": "PayerRegistry + Clinic prices; branch contracts incomplete"}
+  ]
+}

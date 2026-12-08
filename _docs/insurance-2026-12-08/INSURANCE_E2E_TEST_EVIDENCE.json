@@ -1,0 +1,28 @@
+{
+  "updatedAt": "2026-12-08",
+  "note": "Full mandate §60 (70 scenarios) not all executed this session. Evidence below is real.",
+  "engineUnit": {
+    "file": "platform/test/insurance-programme.test.ts",
+    "status": "FIXTURE_TESTED",
+    "result": "6/6 pass (2026-12-08)",
+    "covers": [
+      "routing no cross-payer",
+      "simulated not approved",
+      "Curacel fixture membership/claim/preauth",
+      "credentials missing",
+      "production lifecycle gate",
+      "remittance duplicate/unmatched",
+      "funding split invariant",
+      "RCM metrics definitions",
+      "write-off approval"
+    ]
+  },
+  "existingEvidence": [
+    {"id": "S06", "file": "platform/test/vertical-engines.test.ts", "status": "FIXTURE_TESTED"},
+    {"id": "MN-05", "repo": "clinics-management", "status": "INTEGRATION_TESTED"},
+    {"id": "CM06", "repo": "clinics-management", "file": "wc-insurance-v2.integration.test.ts", "status": "FIXTURE_TESTED"},
+    {"id": "E34-port", "file": "e34-insurance-port.integration.test.ts", "status": "INTEGRATION_TESTED"},
+    {"id": "provider-insurance", "file": "platform/test/providers/insurance-insurance.test.ts", "status": "FIXTURE_TESTED"}
+  ],
+  "mandateScenariosRemaining": "Majority of §60 scenarios still OPEN for dedicated harness"
+}

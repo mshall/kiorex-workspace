@@ -1,0 +1,19 @@
+{
+  "programme": "insurance-2026-12-08",
+  "enginesTargetVersion": "0.17.0",
+  "artifacts": [
+    "platform/engines/insurance-adapter-sdk.ts",
+    "platform/engines/insurance-curacel.ts",
+    "platform/engines/insurance-rcm.ts",
+    "platform/engines/fixtures/curacel-health-openapi-summary.json",
+    "platform/test/insurance-programme.test.ts",
+    "_docs/insurance-2026-12-08/*"
+  ],
+  "deploy": "NONE — no product flag ON, no AWS deploy, Clinic changes if any use [skip ci]",
+  "limitations": [
+    "No authenticated partner calls",
+    "Contract enums unchanged (1.56 pin)",
+    "Control Center UI not built",
+    "70 E2E scenarios not fully executed"
+  ]
+}
