@@ -35,7 +35,7 @@ Matches staff-app `QUEUEABLE` clinical set; `clinic.field_offline` flag-gated; I
 
 **Merchant of record:** the **radiology facility** (facility-level PSP onboarding/settlement).  
 **Kiorly Pay** orchestrates; **channels** = Egypt rails via licensed PSPs when sandboxes exist.  
-**When charged (8 Dec):** charge model **reopened** — pick **F1** (pay-at-facility 0%), **F2** (10% deposit pilot for eligible scans), or **F3** free-text. See `ANSWERS_2026-12-08.md` and `FD-R05_IMAGING_PAYMENT.md`.  
+**When charged (closed 8 Dec as F2):** for eligible scans, **10%** deposit at booking (pilot), remainder at facility; other scans pay-at-facility. See `FD-R05_IMAGING_PAYMENT.md`.  
 Live charge blocked until Pay-sandbox + Gate D.
 
 ## 6. review-markup

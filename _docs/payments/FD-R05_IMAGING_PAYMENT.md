@@ -7,18 +7,15 @@
 - **Kiorly Pay:** orchestration only (intents, ledger, callbacks) — not a stored-value wallet.
 - **Payment channels (rails):** common Egypt methods via licensed PSPs when sandboxes/LIVE exist.
 
-## When the patient is charged — **fork still open**
+## When the patient is charged (F2 — closed 8 Dec 2026)
 
-Founder’s 8 Dec paste listed both columns. Until one of F1 / F2 / F3 is chosen, eng must **not** invent a deposit rate in product code beyond sandboxed prototypes:
+1. For **eligible scans**: collect a **10%** deposit of the confirmed patient price at booking (pilot rate — measure conversion, no-shows, and refunds before changing it).
+2. Collect the **balance at the facility**.
+3. Keep **pay-at-facility** for scans that are not on the eligible-deposit list.
+4. Checkout copy for non-deposit / remainder: **Pay at facility**.
 
-| Option | Rule |
-|---|---|
-| **F1** | Full amount at the facility. Checkout displays **Pay at facility**. Deposit **0%**. |
-| **F2** | For eligible scans: **10%** of confirmed patient price at booking (pilot), balance at facility; other scans stay pay-at-facility. Measure conversion / no-shows / refunds before changing the rate. |
-| **F3** | Hybrid described in free text by the founder. |
-
-Live charge remains blocked until `Pay-sandbox` + `Gate-D` are closed. See `_docs/founder-approvals/ANSWERS_2026-12-08.md`.
+Live charge remains blocked until `Pay-sandbox` + `Gate-D` are closed.
 
 ## Eng next
 
-Keep model B behind Pay flags OFF / simulator. Do not enable live marketplace imaging charge until F1|F2|F3 is recorded in `DECISIONS.json` and Gate D closes.
+Deposit + balance payment intents behind product Pay flags OFF; simulator first. Do not enable live marketplace imaging charge until Gate D closes.

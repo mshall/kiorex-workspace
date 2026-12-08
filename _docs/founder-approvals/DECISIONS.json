@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T10:54:00.000Z",
+  "updatedAt": "2026-12-08T11:34:13.000Z",
   "source": "canvas:founder-approval-engineering-backlog",
   "sidecarKey": "founder-decisions-v1",
-  "note": "Synced from canvas 7 Dec 2026; nine needs_choice items answered by founder same day (R08,R09,G-XP-01,field-offline,FD-R05,review-markup,commission-link,new-market partial,enterprise-leads). Flags/live Pay/messaging not turned on where prerequisites remain. Founder answers 8 Dec 2026 in ANSWERS_2026-12-08.md (R08 flipped to disallow; enrolment draft approved; OB-19 audience; OB-37 founder+ops; pdf-font Noto; kiorly-finance holders).",
+  "note": "Synced from canvas 7 Dec 2026; nine needs_choice items answered by founder same day (R08,R09,G-XP-01,field-offline,FD-R05,review-markup,commission-link,new-market partial,enterprise-leads). Flags/live Pay/messaging not turned on where prerequisites remain. Founder answers 8 Dec 2026 in ANSWERS_2026-12-08.md (R08 flipped to disallow; enrolment draft approved; OB-19 audience; OB-37 founder+ops; pdf-font Noto; kiorly-finance holders). Open forks closed 8 Dec 2026 by founder “close any remaining open item”: FD-R05=F2; field-offline=O1; money-attribution binding=72h delisted=410; OB-19 alarms=no.",
   "counts": {
     "total": 110,
     "approve": 89,
@@ -676,8 +676,8 @@
     },
     "OB-19": {
       "status": "approve",
-      "note": "Audience: Ops + founder + product (8 Dec 2026). CloudWatch alarms not chosen — default views only.",
-      "updatedAt": "2026-12-08T10:54:00.000Z",
+      "note": "Audience: Ops + founder + product (8 Dec). CloudWatch alarms = no (closed).",
+      "updatedAt": "2026-12-08T11:34:13.000Z",
       "area": "Onboarding",
       "title": "Onboarding funnel KPIs flag ON",
       "what": "Funnel aggregates for how applicants progress.",
@@ -686,7 +686,7 @@
       "engStateAtTriage": "BUILT, OFF",
       "execution": {
         "state": "approved_hold",
-        "next": "Audience recorded. kiorex.onboarding_kpis stays OFF until an env gate is applied for that audience. Alarms default off until founder says yes."
+        "next": "Audience recorded. kiorex.onboarding_kpis stays OFF until an env gate is applied. Alarms stay off."
       }
     },
     "OB-21": {
@@ -1006,8 +1006,8 @@
     },
     "field-offline": {
       "status": "approve",
-      "note": "Base allow-list confirmed; photos/MAR/sample pending O1–O5 pick (8 Dec 2026).",
-      "updatedAt": "2026-12-08T10:54:00.000Z",
+      "note": "Allow-list locked O1 (8 Dec close): notes + vitals + clinical sign-off (+ depart/finish). Photos, MAR, sample stay online-only (PHI must not sit on the phone). Money/dispensing/SOS/arrival stay online.",
+      "updatedAt": "2026-12-08T11:34:13.000Z",
       "area": "World-class / vertical",
       "title": "Offline clinical writes allow-list",
       "what": "Staff app can queue vitals/notes/sign-off offline; clinical review must define what is allowed.",
@@ -1015,8 +1015,8 @@
       "doneWhen": "Allow-list documented; app matches; device test vs deployed API.",
       "engStateAtTriage": "Replay safety BUILT; allow-list human",
       "execution": {
-        "state": "needs_choice",
-        "next": "Notes+vitals+sign stay queueable. Founder must pick O1–O5 for photos/MAR/sample. Money/dispensing/SOS/arrival stay online."
+        "state": "recorded",
+        "next": "QUEUEABLE matches staff-app clinical set (vitals, note, sign) plus depart/finish. clinic.field_offline stays flag-gated; Idempotency-Key; server wins conflicts. No expansion to photos/MAR/sample/money offline."
       }
     },
     "D15": {
@@ -1096,8 +1096,8 @@
     },
     "FD-R05": {
       "status": "approve",
-      "note": "Merchant=facility confirmed 8 Dec. Charge model fork open (F1/F2/F3).",
-      "updatedAt": "2026-12-08T10:54:00.000Z",
+      "note": "Merchant=facility. Charge model F2 (8 Dec close): 10% deposit pilot for eligible scans at booking; remainder at facility; other scans pay-at-facility. Live charge blocked until Pay-sandbox + Gate D.",
+      "updatedAt": "2026-12-08T11:34:13.000Z",
       "area": "Pay",
       "title": "Marketplace imaging payment",
       "what": "How imaging booked via Kiorex is paid (who is merchant, when charged).",
@@ -1105,8 +1105,8 @@
       "doneWhen": "Decision note; eng implements.",
       "engStateAtTriage": "OPEN",
       "execution": {
-        "state": "needs_choice",
-        "next": "Pick F1 pay-at-facility 0%, F2 10% deposit pilot for eligible scans, or F3 free-text. Live charge blocked until Pay-sandbox + Gate D."
+        "state": "recorded",
+        "next": "Implement deposit+balance intents behind Pay flags OFF / sandbox only. Measure conversion/no-shows/refunds before changing the 10% pilot rate. Live charge blocked on Pay-sandbox + Gate-D."
       }
     },
     "kiorly-finance": {
@@ -1141,8 +1141,8 @@
     },
     "money-attribution": {
       "status": "approve",
-      "note": "Option C selected 8 Dec; lt vs 72h and 410 vs 301 still open.",
-      "updatedAt": "2026-12-08T10:54:00.000Z",
+      "note": "Option C closed 8 Dec: PROVIDER_FIRST; windows 30/30/7; no charge for provider-led-then-marketplace; 7-day notice; binding=72h; delisted profiles=HTTP 410 tombstone.",
+      "updatedAt": "2026-12-08T11:34:13.000Z",
       "area": "Growth & launch locks",
       "title": "Attribution & money policy numbers",
       "what": "PROVIDER_FIRST windows, EGP 40 rules, lt binding, delisted profile behaviour, written provider page, first ACTIVE policy two-admin approval.",
@@ -1150,8 +1150,8 @@
       "doneWhen": "ACTIVE policy version exists; page published.",
       "engStateAtTriage": "Open",
       "execution": {
-        "state": "needs_choice",
-        "next": "PROVIDER_FIRST package stays. Founder must pick binding=lt|72h and delisted=410|301."
+        "state": "recorded",
+        "next": "Encode binding=72h and delisted=410 in ATTRIBUTION_POLICY / public-site lifecycle. First ACTIVE money policy still needs two-admin approval in Ops; nothing ENABLED from this close."
       }
     },
     "growth-budget": {
