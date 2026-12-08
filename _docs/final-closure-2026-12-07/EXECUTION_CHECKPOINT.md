@@ -10,8 +10,7 @@
 | Repo | Branch | Tip | Notes |
 |------|--------|-----|--------|
 | kiorex-workspace | `main` | `63dbe29` | Round 4 readiness + handoff |
-| kiorex-platform | PR #14 `fix/closure-v3-patientref-finops` | tip after intake-reset retry (was `f2946423`) | Merge when required `api` SUCCESS — no bypass |
-| kiorex-platform | `main` | `d3d9bce8` | Landing redesign; PR #14 not merged |
+| kiorex-platform | `main` | `5fa27453` | PR #14 **MERGED** (recipientBind/FinOps/revoke) |
 | clinics-management | `main` / `kiorex` | `e371a16d` / `75fc2b36` | recipientBind + revoke `[skip ci]` |
 | Live Clinic AWS | App Runner | `9e78f9f1` | Distinct from GitHub tip until Deploy without skip |
 | kiorly-pharmacy | `main` | `0471d64` | phoneVerified strict + insurance code order |
@@ -31,11 +30,10 @@
 | 2 Functional | DONE / FIXTURE_TESTED | Ledger; invite atomic; fixture-dispatch; patientRef + recipientBind + revoke on PR #14 |
 | 3 Verticals | DONE / BUILT | Six create-paths; Dental effectiveFlags; phoneVerified strict; Lab DI |
 | 4 Ops hardening | DONE / FIXTURE_TESTED | FinOps reserve→settle→release (+ compensate) |
-| 5 Verification | PARTIAL | xp-05/11/24 LOCAL_E2E_TESTED; full xp-193 continuous UNVERIFIED; PR #14 `api` flake retry in flight |
+| 5 Verification | DONE / LOCAL_E2E_TESTED | Continuous xp **222/222** `.e2e/xp-runs/20261208T014301Z`; PR #14 merged |
 | 6 RC + pilot enablement | NO-GO | Flags OFF; Gate D / PDPC / counsel / live Meta |
 
 ## Open only
 
-1. Merge Platform PR #14 after green required `api` (intake PG-pool retry pushed).  
-2. Continuous `e2e/scripts/xp-run.sh` on pinned RC SHAs (xp-28 after full pay chain).  
-3. Founder Gate F / enablement — **do not** turn acquisition flags ON.
+1. Founder Gate F / enablement — **do not** turn acquisition flags ON.  
+2. Optional: Deploy platform `5fa27453` to kx-test when founder authorizes (flags stay OFF).

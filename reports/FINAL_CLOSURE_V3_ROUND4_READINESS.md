@@ -8,13 +8,13 @@
 
 | Product / repo | Branch | SHA | Notes |
 |---|---|---|---|
-| kiorex-platform (PR #14 head) | `fix/closure-v3-patientref-finops` | `005cd628` | patientRef, recipientBind, revoke-jti, FinOps settle/release, engines 0.16.2, intake PG-pool retry |
+| kiorex-platform | `main` (merged PR #14) | `5fa27453` | patientRef, recipientBind, revoke-jti, FinOps settle/release, OpenAPI, intake PG retry, CI hang bounds — **MERGED** |
 | clinics-management | `main` (+ `kiorex` cherry-pick `75fc2b36`) | `e371a16d` | recipientBind mint, revoke propagate, phoneVerified:false, engines 0.16.2 — `[skip ci]` (no AWS deploy) |
 | kiorly-dental | `main` | `3676f70` | DomainError duck-type (CI INTERNAL fix), effectiveFlags, phoneVerified strict |
 | kiorly-radiology | `main` | `0203ee9` | phoneVerified strict |
 | kiorly-pharmacy | `main` | `0471d64` | phoneVerified strict + REJECTION_CODE_REQUIRED order |
 | kiorly-lab | `main` | `c37db2d` | Orders←Registry DI, phoneVerified strict, OpenAPI drift |
-| kiorex-workspace | `main` | `275051f` | Round 4 readiness + checkpoint; xp helpers |
+| kiorex-workspace | `main` | `b7a3008`+ | Round 4 readiness + xp 222/222 matrices |
 
 **Distinction:** source commit ≠ CI-tested commit until required checks complete; deployed artifact ≠ enabled functionality. Acquisition, live messaging, real payments, regulated clinical flags remain **OFF**.
 
@@ -22,7 +22,7 @@
 
 | Product | Result | Evidence |
 |---|---|---|
-| Platform PR #14 | Required checks: all green except `api` integration in progress on `005cd628` (`47961926109`) after intake PG-pool retry | Do **not** merge until `api` SUCCESS — no bypass |
+| Platform PR #14 | **MERGED** `5fa27453` — required checks SUCCESS on tip `e4ac15a2` (run `48000084240`, api 42m27s) | No bypass; OpenAPI + Health Passport assertion + hang bounds included |
 | Clinic | Pushed `[skip ci]` — intentionally no AWS deploy | Founder gate for live deploy |
 | Dental | **SUCCESS** (`47944528134`) + Deploy kx-test | DomainError mapping fixed |
 | Radiology | **SUCCESS** + Deploy kx-test | |
@@ -75,7 +75,7 @@
 
 | Item | Status |
 |---|---|
-| Platform PR #14 merge | Blocked only on green `api` for `005cd628` (no bypass) |
+| Platform PR #14 merge | **DONE** — merged `5fa27453` |
 | Full continuous xp | **LOCAL_E2E_TESTED** — `20261208T014301Z` 222/222 |
 | Enablement of acquisition / messaging / real Pay | **NO-GO** until explicit founder authorization |
 | Egypt data residency PDPC | External legal gate unchanged |
@@ -85,7 +85,7 @@
 
 | Product | Decision | Rationale |
 |---|---|---|
-| Platform | **CONDITIONAL GO** → **GO** once PR #14 `api` SUCCESS + merge | FinOps+binding BUILT; CI pending merge only |
+| Platform | **GO** (engineering) | PR #14 merged `5fa27453`; FinOps+binding on main |
 | Clinic | **CONDITIONAL GO** | Binding/revoke on main+kiorex; no live deploy this round (`[skip ci]`) |
 | Dental | **GO** (kx-test CI) | CI green; DomainError fix; in xp pin |
 | Radiology | **GO** (kx-test CI) | CI green; xp-05/11 pass |

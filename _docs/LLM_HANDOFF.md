@@ -20,7 +20,7 @@ All remotes are `git@github.com:mshall/<repo>.git`. Local folders are under `kio
 | Product / package | Repo and branch | Tip 5 Dec | Test command (repo root unless stated) |
 |---|---|---|---|
 | Kiorly Clinic (+ Nurse) | `clinics-management` **`main` and `kiorex`** (both, always). Local `Work/kiorly-clinics-management` is on `main` | tip main `e371a16d` / kiorex `75fc2b36` (recipientBind + revoke propagate, engines **0.16.2**, `[skip ci]`); **live AWS** still `9e78f9f1` (CAS; Deploy **47736625665**) until next Deploy without skip; flags OFF | `npm run typecheck`, `npm run test:unit`, `npm run test:integration -w apps/api` (private DB and ports); live deploy via Deploy to AWS (no `[skip ci]` when shipping); pre-push skips local `ci:test` |
-| Kiorex marketplace, Pay, growth, ops (`kiorex-platform`) | `main` | tip `d3d9bce8` (PR #15 landing **DEPLOYED**); PR **#14** head `005cd628` (recipientBind + FinOps settle + intake PG retry — merge when `api` green); prior #13 `b613f856` | `npm run typecheck`, `npm test` (private DB); kx-test via Actions not laptop `deploy.sh` |
+| Kiorex marketplace, Pay, growth, ops (`kiorex-platform`) | `main` | tip `5fa27453` (PR **#14** merged: recipientBind + FinOps settle/release + revoke-jti); prior landing `d3d9bce8` / #13 `b613f856` | `npm run typecheck`, `npm test` (private DB); kx-test via Actions not laptop `deploy.sh` |
 | Kiorex Passport (`kiorex-account`) | `main` | `a27fdda7` (Home sign-in product chooser redesign; medium-grey dark AA) | `npm test` (vitest); Home e2e: `npx playwright test -c e2e/playwright.config.ts` in `apps/kiorly-home` |
 | Kiorly Pharmacy | `main` | `676bb974` (ADR-110 evaluate-only OFF); DEPLOYED kx-test **47836353446** | `npm test` (node:test unit, then e2e runner) |
 | Kiorly Lab | `main` | `48164d62` (ADR-110 evaluate-only OFF); DEPLOYED kx-test **47803020839** | `npm test` (prepares a test DB) |
@@ -131,7 +131,7 @@ P0: (1) Lab report corrections do not reach the Clinic by event (G-P0-01); (2) c
 
 ### 8 Dec 2026 — Final Closure Round 4 (identity / FinOps / xp / Dental CI)
 - **Readiness:** `reports/FINAL_CLOSURE_V3_ROUND4_READINESS.md`. Enablement **NO-GO**. Flags OFF.
-- **Platform** PR #14 head `f3980ca0` (recipientBind + FinOps settle/release + revoke-jti + OpenAPI + intake PG retry; tip also vendors engines 0.18.0 from WC-v2): merge when required `api` is green (do not bypass).
+- **Platform** PR #14 **MERGED** `5fa27453` (recipientBind + FinOps settle/release + revoke-jti + OpenAPI + intake PG retry).
 - **Clinic** `e371a16d` / kiorex `75fc2b36` `[skip ci]`: recipientBind mint, cancel→revoke, desk `phoneVerified:false`.
 - **Dental** `3676f70` CI SUCCESS (DomainError duck-type). Radiology `0203ee9`, Pharmacy `0471d64`, Lab `c37db2d` CI SUCCESS.
 - **xp continuous** `.e2e/xp-runs/20261208T014301Z`: **222/222** (0 skip) LOCAL_E2E_TESTED — xp-05/11/24/28 green; F1–F6 all green.
@@ -142,6 +142,7 @@ P0: (1) Lab report corrections do not reach the Clinic by event (G-P0-01); (2) c
 - Evidence: FIXTURE_TESTED / BUILT / LOCAL_E2E_TESTED (full continuous xp); flags OFF; enablement NO-GO.
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
+- 8 Dec 2026: **Platform PR #14 MERGED** `5fa27453` (recipientBind / FinOps / revoke / OpenAPI). Required `api` green on `e4ac15a2` (run 48000084240). Continuous xp **222/222**. Enablement **NO-GO**.
 - 8 Dec 2026: **World-Class v2 session cut + founder-authorized AWS sync (BUILT / FIXTURE_TESTED / DEPLOYING).** Folder `_docs/world-class-2026-12-08/`. Engines **0.18.0** `business-metrics` vendored Clinic `2676eea3`/`kiorex` `cd85fa13`, Pharmacy `9e637f1`, Lab `09c3a15`, Radiology `bac30e8`, Dental `d71c4c3` (KVF lock fix), Platform PR branch `c07e38f3`. Workspace `093b2b0`. Live Clinic **Deploy to AWS** triggered (no `[skip ci]`); kx-test Deploy dispatched for Pharmacy/Lab/Rad/Dental/Account/Platform. Flags OFF; FI UI NO-GO; Waves 1–8 incomplete. Prior xp **222/222** not re-run this hour.
 - 8 Dec 2026: **World-Class Vertical Excellence v2.0 Wave 0 started + FI foundation (BUILT / FIXTURE_TESTED).** Folder `_docs/world-class-2026-12-08/`. Repo baselines captured. Prior WC claims reassessed (Lab omitted from 74-row matrix; FIXTURE_TESTED ≠ L4/L5). Engines **0.18.0** `business-metrics` foundation. Checkpoint `_docs/world-class-2026-12-08/EXECUTION_CHECKPOINT.md`.
 - 8 Dec 2026: **Enterprise Insurance Wave 2 close-out (BUILT / FIXTURE_TESTED, flags OFF).** Clinic `4091382e`/`kiorex` `e52e24ec` CSV + engines 0.17.0 `[skip ci]`. Platform PR **#16** (`c6e80bb2`): patient insurance + Control Center OFF. Contracts **1.81.0** `591c1bb`. Vertical engines pins Pharmacy/Lab/Radiology/Dental. Programme tests **8/8**; Clinic CSV **3/3**. External partners **NO-GO**. Checkpoint `_docs/insurance-2026-12-08/EXECUTION_CHECKPOINT.md`.
