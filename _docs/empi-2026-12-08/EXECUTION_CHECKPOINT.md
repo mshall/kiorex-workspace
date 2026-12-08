@@ -36,7 +36,9 @@
 |------|----------------|
 | `kiorex-patient-identity` | **0.2.0** `38ee0c2` |
 | Workspace docs | `_docs/empi-2026-12-08/` |
-| Clinic | main `b353d7e4` / kiorex `07401e5f` `[skip ci]` |
+| Clinic | main `6486d0db` / kiorex `09921959` `[skip ci]` |
+| Platform | `7acac10b` (patient-identity 0.2.0) |
+| Dental / Pharmacy / Lab / Radiology | `f41fcc9` / `a532d26` / `fe4e702` / `c7f3b28` |
 
 ## Non-negotiables (enforced in code where possible)
 

@@ -20,7 +20,7 @@ All remotes are `git@github.com:mshall/<repo>.git`. Local folders are under `kio
 | Product / package | Repo and branch | Tip 5 Dec | Test command (repo root unless stated) |
 |---|---|---|---|
 | Kiorly Clinic (+ Nurse) | `clinics-management` **`main` and `kiorex`** (both, always). Local `Work/kiorly-clinics-management` is on `main` | tip main `b353d7e4` / kiorex `07401e5f` (patient-identity **0.2.0** EMPI gates on match `[skip ci]`); **live AWS** still prior Deploy until next without skip; flags OFF | `npm run typecheck`, `npm run test:unit`, `npm run test:integration -w apps/api` (private DB and ports); live deploy via Deploy to AWS (no `[skip ci]` when shipping); pre-push skips local `ci:test` |
-| Kiorex marketplace, Pay, growth, ops (`kiorex-platform`) | `main` | tip `761279cf` (growth defaults comment: 72h bind / delisted 410); prior pricing_publisher `22c32e31` / marketplace drafts `e0c479a0` | `npm run typecheck`, `npm test` (private DB); kx-test via Actions not laptop `deploy.sh` |
+| Kiorex marketplace, Pay, growth, ops (`kiorex-platform`) | `main` | tip `7acac10b` (patient-identity **0.2.0**); prior growth defaults `761279cf` | `npm run typecheck`, `npm test` (private DB); kx-test via Actions not laptop `deploy.sh` |
 | Kiorex Passport (`kiorex-account`) | `main` | `a27fdda7` (Home sign-in product chooser redesign; medium-grey dark AA) | `npm test` (vitest); Home e2e: `npx playwright test -c e2e/playwright.config.ts` in `apps/kiorly-home` |
 | Kiorly Pharmacy | `main` | tip `a532d26` (patient-identity **0.2.0**); prior ADR-110 evaluate-only OFF | `npm test` (node:test unit, then e2e runner) |
 | Kiorly Lab | `main` | tip `fe4e702` (patient-identity **0.2.0**); prior ADR-110 evaluate-only OFF | `npm test` (prepares a test DB) |
