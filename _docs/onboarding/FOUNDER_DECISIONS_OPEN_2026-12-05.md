@@ -22,7 +22,7 @@ All of these are **LAUNCH_LOCKED** or gated. Recording a gate is an explicit pro
 | `kiorex.provider_ops_center` (OB-15) | Yes | Ops trained on queues/SLA/maker-checker; agents/skills recorded |
 | `kiorex.provider_provisioning` (OB-21) | Yes (mock ports) | Each product exposes a **signed** provisioning endpoint (replace mock); compensation tested |
 | `kiorex.enterprise_onboarding` (OB-21 Mode D) | Yes | Counsel on evidence-reuse policy (`reuse-1`, marked NEEDS_COUNSEL_REVIEW) |
-| `kiorex.onboarding_kpis` (OB-19) | Yes | Who may see funnel aggregates; optional CloudWatch alarm wiring in the live account |
+| `kiorex.onboarding_kpis` (OB-19) | Yes | **Audience decided 8 Dec:** ops + founder + product. Flag stays OFF until env gate. Alarms default off until explicit yes |
 | `kiorex.provider_success` / `_nudges` (OB-36) | Yes / nudges locked | **GPS1:** AR/EN reminder wording, hub templates (MARKETING, two-person), consent copy, caps (1/7d signal, 3/30d org, 10% holdout); hub live |
 | `kiorex.onboarding_whatsapp` (OB-12) | Code closed | Meta-approved templates + opt-in wording; sends only to Kiorex-recorded opt-in |
 | `kiorex.onboarding_document_intelligence` | Fixture only | Real OCR vendor (OB-39) **or** explicit “show FIXTURE in test env only” |
@@ -55,7 +55,7 @@ All of these are **LAUNCH_LOCKED** or gated. Recording a gate is an explicit pro
 |---|---|
 | **OB-17** | Scope of staff onboarding via Passport + Provider Passport design — build now or after counsel? |
 | **OB-33 / OB-34** | Prioritise joint Playwright Modes A–D and load scenarios next, or flag turn-ons first? |
-| **OB-37** | Who owns the maturity score / cost model / final onboarding report? |
+| ~~**OB-37**~~ | ~~Who owns the maturity / cost report?~~ **Decided 8 Dec:** Founder + ops jointly |
 | **OB-18 remainder** | When to turn product `credential_events` ON and run joint consume proof |
 | Stashed WIP | Local `kiorex-platform` stash `wip(2026-12-05): partner-onboarding + diagnostics/wallet` — keep, revive on a branch, or drop? |
 | Deploy credits / import-undo | Any AWS/pilot “deploy credits” or org-import undo behaviour you still want as a standing policy |

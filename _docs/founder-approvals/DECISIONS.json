@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T01:20:47.781Z",
+  "updatedAt": "2026-12-08T10:54:00.000Z",
   "source": "canvas:founder-approval-engineering-backlog",
   "sidecarKey": "founder-decisions-v1",
-  "note": "Synced from canvas 7 Dec 2026; nine needs_choice items answered by founder same day (R08,R09,G-XP-01,field-offline,FD-R05,review-markup,commission-link,new-market partial,enterprise-leads). Flags/live Pay/messaging not turned on where prerequisites remain.",
+  "note": "Synced from canvas 7 Dec 2026; nine needs_choice items answered by founder same day (R08,R09,G-XP-01,field-offline,FD-R05,review-markup,commission-link,new-market partial,enterprise-leads). Flags/live Pay/messaging not turned on where prerequisites remain. Founder answers 8 Dec 2026 in ANSWERS_2026-12-08.md (R08 flipped to disallow; enrolment draft approved; OB-19 audience; OB-37 founder+ops; pdf-font Noto; kiorly-finance holders).",
   "counts": {
     "total": 110,
     "approve": 89,
@@ -676,8 +676,8 @@
     },
     "OB-19": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:02:17.146Z",
+      "note": "Audience: Ops + founder + product (8 Dec 2026). CloudWatch alarms not chosen — default views only.",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "Onboarding",
       "title": "Onboarding funnel KPIs flag ON",
       "what": "Funnel aggregates for how applicants progress.",
@@ -686,7 +686,7 @@
       "engStateAtTriage": "BUILT, OFF",
       "execution": {
         "state": "approved_hold",
-        "next": "Funnel KPIs are BUILT and OFF. Who may see aggregates is not named, so the flag stays OFF."
+        "next": "Audience recorded. kiorex.onboarding_kpis stays OFF until an env gate is applied for that audience. Alarms default off until founder says yes."
       }
     },
     "OB-21": {
@@ -781,8 +781,8 @@
     },
     "OB-37": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:02:34.980Z",
+      "note": "Owner: Founder + ops team (8 Dec 2026).",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "Onboarding",
       "title": "Onboarding maturity / cost report owner",
       "what": "Who owns the final maturity score, cost model, and report.",
@@ -791,7 +791,7 @@
       "engStateAtTriage": "PARTIAL draft exists",
       "execution": {
         "state": "recorded",
-        "next": "Founder owns the maturity/cost report as of 7 Dec 2026. PARTIAL drafts in _docs/onboarding/COST_MODEL.md and FINAL_REPORT.md stand. No new owner was named."
+        "next": "Founder and ops jointly own the maturity/cost report. PARTIAL drafts in _docs/onboarding stand until the next publish date they set."
       }
     },
     "OB-18": {
@@ -901,8 +901,8 @@
     },
     "R08": {
       "status": "approve",
-      "note": "Allow embedded radiology viewer (iframe) under CSP allowlist of configured viewer origins; sealed-doc CSP stays frame-ancestors none.",
-      "updatedAt": "2026-12-07T01:09:56.936Z",
+      "note": "DISALLOW iframe (8 Dec 2026). Open viewer in new tab / external app only. Supersedes 7 Dec allowlist.",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "World-class / vertical",
       "title": "Embedded PACS/viewer framing",
       "what": "Whether radiology web may iframe/embed the viewer under CSP.",
@@ -911,13 +911,13 @@
       "engStateAtTriage": "Blocked on decision",
       "execution": {
         "state": "recorded",
-        "next": "CSP allowlist policy recorded. Implement frame-src / embed pane in Radiology report editor; keep diagnostic disclaimer. Sealed documents remain non-embeddable."
+        "next": "CSP policy updated to disallow embed. RIS Open viewer = new tab only. No viewer origins in frame-src."
       }
     },
     "R09": {
       "status": "approve",
-      "note": "IN for permitted teleradiology (primary night-hawk / second opinion) with Egypt rules: final binding report only by Egypt-licensed radiologist; liability shared by signing radiologist + acquiring facility; cannot replace mandatory on-site radiologist/radiographer; imaging PHI residency in Egypt unless regulatory exemption. Foreign radiologist may not issue final Egypt patient report.",
-      "updatedAt": "2026-12-07T01:09:56.936Z",
+      "note": "Reconfirmed 8 Dec 2026: IN; EG-licensed final only; liability both; must keep on-site radiologist/radiographer.",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "World-class / vertical",
       "title": "Teleradiology (FD-R07)",
       "what": "Remote reporting workflow scope for Radiology.",
@@ -926,7 +926,7 @@
       "engStateAtTriage": "Awaiting FD-R07",
       "execution": {
         "state": "recorded",
-        "next": "Scope recorded as FD-R07. Build radiology.teleradiology behind launch-locked OFF: worklist share + credential checks + EG residency. No foreign final sign-off path. Flag stays OFF until counsel packet + centre licensing evidence."
+        "next": "FD-R07 scope unchanged. radiology.teleradiology stays launch-locked OFF until counsel + centre licence evidence."
       }
     },
     "malware-scanner": {
@@ -961,8 +961,8 @@
     },
     "pdf-font": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:03:30.671Z",
+      "note": "Noto Naskh Arabic (OFL). Host via RM_/KD_/_PDF_FONT_PATH (8 Dec 2026).",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "World-class / vertical",
       "title": "Arabic PDF font on hosts",
       "what": "Sealed Arabic PDFs need KD_/RM_/_PDF_FONT_PATH (licensed or OFL TTF).",
@@ -970,8 +970,8 @@
       "doneWhen": "Arabic PDFs render; no PDF_FONT_REQUIRED in prod/test.",
       "engStateAtTriage": "Unset on kx-test today",
       "execution": {
-        "state": "blocked_human",
-        "next": "No licensed or OFL font path was supplied for the hosts. PDF_FONT_PATH was not set."
+        "state": "recorded",
+        "next": "Font choice recorded in _docs/infra/ARABIC_PDF_FONT.md. Ops still sets the path on kx-test/live hosts and redeploys."
       }
     },
     "G-XP-01": {
@@ -1006,8 +1006,8 @@
     },
     "field-offline": {
       "status": "approve",
-      "note": "Allow offline queue for clinical notes, vitals, and clinical sign-off; sync when connectivity returns. Safety exclusions remain: money/dispensing, live arrival geolocation, SOS, photos, MAR/sample acts stay online-only.",
-      "updatedAt": "2026-12-07T01:09:56.936Z",
+      "note": "Base allow-list confirmed; photos/MAR/sample pending O1–O5 pick (8 Dec 2026).",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "World-class / vertical",
       "title": "Offline clinical writes allow-list",
       "what": "Staff app can queue vitals/notes/sign-off offline; clinical review must define what is allowed.",
@@ -1015,8 +1015,8 @@
       "doneWhen": "Allow-list documented; app matches; device test vs deployed API.",
       "engStateAtTriage": "Replay safety BUILT; allow-list human",
       "execution": {
-        "state": "recorded",
-        "next": "Allow-list matches staff-app QUEUEABLE clinical set (vitals, note, sign) plus depart/finish. clinic.field_offline stays flag-gated; replay with Idempotency-Key; server wins conflicts. No expansion to money offline."
+        "state": "needs_choice",
+        "next": "Notes+vitals+sign stay queueable. Founder must pick O1–O5 for photos/MAR/sample. Money/dispensing/SOS/arrival stay online."
       }
     },
     "D15": {
@@ -1096,8 +1096,8 @@
     },
     "FD-R05": {
       "status": "approve",
-      "note": "Merchant of record = radiology facility (Kiorly Pay orchestrates; PSP/channels are rails: cards, Fawry, InstaPay, Vodafone Cash, we Cash, etc.). Patient charged 10% radiology fee on booking confirm; remainder at facility before session starts.",
-      "updatedAt": "2026-12-07T01:09:56.936Z",
+      "note": "Merchant=facility confirmed 8 Dec. Charge model fork open (F1/F2/F3).",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "Pay",
       "title": "Marketplace imaging payment",
       "what": "How imaging booked via Kiorex is paid (who is merchant, when charged).",
@@ -1105,14 +1105,14 @@
       "doneWhen": "Decision note; eng implements.",
       "engStateAtTriage": "OPEN",
       "execution": {
-        "state": "recorded",
-        "next": "Policy recorded. Implement deposit+balance intents behind Pay flags OFF / sandbox only. Live charge blocked on Pay-sandbox + Gate-D. No invented channel fees."
+        "state": "needs_choice",
+        "next": "Pick F1 pay-at-facility 0%, F2 10% deposit pilot for eligible scans, or F3 free-text. Live charge blocked until Pay-sandbox + Gate D."
       }
     },
     "kiorly-finance": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:10:17.633Z",
+      "note": "Holders: platform Super admin, Founder, Co-Founders (8 Dec 2026).",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "Pay",
       "title": "kiorly_finance role in Payment Control Center",
       "what": "Whether a dedicated finance role exists in the control plane UI.",
@@ -1120,14 +1120,14 @@
       "doneWhen": "Role in RBAC and UI.",
       "engStateAtTriage": "OPEN",
       "execution": {
-        "state": "not_started",
-        "next": "Role is approved. Who holds it was not named. Role not added to the control plane in this session."
+        "state": "recorded",
+        "next": "Role holders named. Eng may add kiorly_finance to the Payment Control Center RBAC for those principals; no live Pay enabled."
       }
     },
     "ADR-sign": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:10:26.592Z",
+      "note": "Accept ADR-041…ADR-057 as written (reconfirmed 8 Dec 2026).",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "Growth & launch locks",
       "title": "Sign ADR-041 … ADR-057",
       "what": "Growth ADRs are Proposed; numbering decided; signatures open. Nothing binds until signed/amended/rejected.",
@@ -1136,13 +1136,13 @@
       "engStateAtTriage": "Partly done (numbering only)",
       "execution": {
         "state": "recorded",
-        "next": "ADR-041 through ADR-057 are Accepted by the founder on 7 Dec 2026 (canvas ADR-sign). Numbering scheme A stands. ADR-058 stays unused."
+        "next": "All Accepted in the ADR index sense; counsel gates named inside an ADR remain open until counsel files them."
       }
     },
     "money-attribution": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:10:29.691Z",
+      "note": "Option C selected 8 Dec; lt vs 72h and 410 vs 301 still open.",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "Growth & launch locks",
       "title": "Attribution & money policy numbers",
       "what": "PROVIDER_FIRST windows, EGP 40 rules, lt binding, delisted profile behaviour, written provider page, first ACTIVE policy two-admin approval.",
@@ -1150,8 +1150,8 @@
       "doneWhen": "ACTIVE policy version exists; page published.",
       "engStateAtTriage": "Open",
       "execution": {
-        "state": "recorded",
-        "next": "Ratified: PROVIDER_FIRST; windows 30, 30 and 7 days; no charge for provider-led-then-marketplace; 7-day notice for money-policy changes. Two-admin ACTIVE policy in the console is still an ops step. lt binding versus the 72-hour window, and 410 versus 301 for delisted profiles, were not chosen."
+        "state": "needs_choice",
+        "next": "PROVIDER_FIRST package stays. Founder must pick binding=lt|72h and delisted=410|301."
       }
     },
     "growth-budget": {
@@ -1396,8 +1396,8 @@
     },
     "enrolment-wording": {
       "status": "approve",
-      "note": "",
-      "updatedAt": "2026-12-07T00:11:06.475Z",
+      "note": "Approved proposed EN/AR draft in lead-reveal.ts (8 Dec 2026).",
+      "updatedAt": "2026-12-08T10:54:00.000Z",
       "area": "Growth & launch locks",
       "title": "Lead enrolment link/OTP wording",
       "what": "Templates still TODO_NEEDS_HUMAN for secure code delivery page.",
@@ -1405,8 +1405,8 @@
       "doneWhen": "TODO markers removed; counsel privacy OK.",
       "engStateAtTriage": "Built mock; wording NEEDS_HUMAN",
       "execution": {
-        "state": "blocked_human",
-        "next": "EN/AR OTP and enrolment page wording was not supplied in the note. TODO_NEEDS_HUMAN markers stay. No template was sent to Meta."
+        "state": "recorded",
+        "next": "Draft markers and TODO template ids removed in platform lead-reveal. Meta WhatsApp template registration still at go-live. Counsel privacy review of the page still welcome."
       }
     },
     "dns-acm": {

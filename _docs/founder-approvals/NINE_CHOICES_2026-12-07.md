@@ -2,11 +2,11 @@
 
 Source: founder chat answers. Canonical status: `_docs/founder-approvals/DECISIONS.json`.
 
-## 1. R08 — Embedded radiology viewer framing
+## 1. R08 — Radiology viewer framing
 
-**Decision:** **Allow** embedded viewer (iframe) under a **CSP allowlist** of configured viewer origins.  
-Sealed documents stay `frame-ancestors 'none'`. Diagnostic disclaimer remains.  
-**Eng next:** report-editor embed pane + `frame-src` allowlist; OHIF/viewer host must allow Radiology staff origins only.
+**Decision (updated 8 Dec 2026):** **Disallow** iframe embed. Open the configured OHIF/PACS viewer in a **new tab / external app only**.  
+Sealed documents stay `frame-ancestors 'none'`.  
+**Eng next:** RIS “Open viewer” = `window.open` / external URL only; do not add viewer origins to `frame-src`. (Supersedes the 7 Dec allowlist decision.)
 
 ## 2. R09 — Teleradiology (FD-R07)
 
@@ -33,9 +33,9 @@ Matches staff-app `QUEUEABLE` clinical set; `clinic.field_offline` flag-gated; I
 
 ## 5. FD-R05 — Imaging payment
 
-**Merchant of record:** the **radiology facility** (not the PSP).  
-**Kiorly Pay** orchestrates; **channels** = Egypt rails (cards, Fawry, InstaPay, Vodafone Cash, we Cash, …) via licensed PSPs when sandboxes exist.  
-**When charged:** **10%** of radiology fee on **booking confirm**; **remainder at facility before the session starts**.  
+**Merchant of record:** the **radiology facility** (facility-level PSP onboarding/settlement).  
+**Kiorly Pay** orchestrates; **channels** = Egypt rails via licensed PSPs when sandboxes exist.  
+**When charged (8 Dec):** charge model **reopened** — pick **F1** (pay-at-facility 0%), **F2** (10% deposit pilot for eligible scans), or **F3** free-text. See `ANSWERS_2026-12-08.md` and `FD-R05_IMAGING_PAYMENT.md`.  
 Live charge blocked until Pay-sandbox + Gate D.
 
 ## 6. review-markup

@@ -120,7 +120,7 @@ Relevance: any model where Kiorex collects for providers or splits payments may 
 5. Approve RPO 15 minutes and RTO 4 hours, and name the alert owners (D26).
 6. Verify the Huawei Cloud Egypt region, the DEW/CSMS/KMS availability, the CSMS endpoint host, and the IAM action and event names (D24).
 7. Decide FD-R05: whether imaging is paid through the Kiorex marketplace (Radiology model B). Until then only the radiology centre's own payments (model A) exist (D31).
-8. Decide whether Kiorly finance staff (`kiorly_finance`) get read access to the Payment Control Center in the Kiorly edition (D32).
+8. ~~Decide whether Kiorly finance staff (`kiorly_finance`) get Control Center access (D32).~~ **Decided 8 Dec 2026:** holders = platform Super admin, Founder, Co-Founders. Eng may wire RBAC; no live Pay.
 
 ### B. Needs provider support
 1. Paymob and FawryPay: dispute notice formats and chargeback liability (D10); settlement file layouts (D11).

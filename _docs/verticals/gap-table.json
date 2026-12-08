@@ -1290,7 +1290,7 @@
       "verticals": [
         "Radiology"
       ],
-      "feature": "Report editor with embedded viewer pane, key images and annotations in the report",
+      "feature": "Report editor opens OHIF/PACS viewer in a new tab; key images and annotations in the report",
       "scenario": "Radiologist marks a nodule and the key image appears in the released report",
       "priority": "SHOULD",
       "scope": "VERTICAL-ONLY",
@@ -1301,11 +1301,11 @@
         "radiology": "ON"
       },
       "clinicAffecting": false,
-      "dependencies": "CSP decision for embedding (frame-ancestors)",
+      "dependencies": "R08: no iframe / no frame-src for viewer",
       "size": "M",
-      "todayEvidence": "Founder 7 Dec 2026: embed allowed under CSP allowlist. Embed button + pane BUILT in RIS report editor; host CSP frame-src/frame-ancestors still ops-configured.",
+      "todayEvidence": "Founder 8 Dec 2026: iframe DISALLOWED. Open viewer in new tab only. RIS embed pane removed; Docs/CSP_EMBEDDED_VIEWER.md updated.",
       "status": {
-        "wc-radiology": "PARTIAL (7 Dec 2026): founder allowed embed; RIS Embed viewer pane BUILT; Docs/CSP_EMBEDDED_VIEWER.md. Production CSP allowlists remain ops/env. Key images still FIXTURE_TESTED."
+        "wc-radiology": "BUILT (8 Dec 2026): founder DISALLOWED iframe; embed UI removed; Open images = window.open; Docs/CSP_EMBEDDED_VIEWER.md. Key images still FIXTURE_TESTED."
       }
     },
     {

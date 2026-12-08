@@ -46,8 +46,8 @@ Who acts on each row (Holder column):
 | D28 | Commission defaults, modes, dunning, VAT on commission invoices (LG-COM-1 to -14) | Founder, Finance | Live commission collection; VAT line on invoices | editable seeds; VAT from the control plane (WS3) | NEEDS_HUMAN |
 | D29 | Kiorex legal names (EN, AR) and tax registration | Founder | Issuer on commission invoices | control-plane `legalEntities` | NEEDS_HUMAN |
 | D30 | Optional adviser question on Kiorex's own B2B invoices (`EGYPT_TAX_DOCUMENT_SCOPE.md` question 8) | Adviser | none in engineering (ADR-011: no tax-authority integration) | n/a | OPTIONAL |
-| D31 | FD-R05: Kiorex marketplace imaging payment (Radiology model B) | Founder | Imaging paid through the Kiorex marketplace | Radiology model A built and SIMULATED; model B refused locally | NEEDS_HUMAN |
-| D32 | Kiorly-edition Control Center access for `kiorly_finance` | Founder | Kiorly finance staff reading the Control Center | role matrix (`PAY_CONTROL_ROLES`), WS6 panels | NEEDS_HUMAN |
+| D31 | FD-R05: Kiorex marketplace imaging payment (Radiology model B) | Founder | Imaging paid through the Kiorex marketplace | Merchant=facility confirmed 8 Dec; charge model F1/F2/F3 still open (`FD-R05_IMAGING_PAYMENT.md`) | NEEDS_HUMAN (charge model) |
+| D32 | Kiorly-edition Control Center access for `kiorly_finance` | Founder | Holders: platform **Super admin, Founder, Co-Founders** (8 Dec 2026) | role matrix (`PAY_CONTROL_ROLES`), WS6 panels | DECIDED — eng may wire RBAC; no live Pay |
 | D33 | Per-organisation Pay setup: STANDALONE merchant per organisation, the Kiorly SaaS merchant, product keys (`kiorly-clinic`, `kiorly-pharmacy`, `kiorly-lab`, Radiology, Dental), product callback URLs and secret references | Ops (maker-checker), Founder approval | Turning any product flag on for a real organisation | control plane, product API, signed callbacks (SIMULATED) | NEEDS_HUMAN |
 | D34 | Paymob native mobile SDK documentation (`mobile_sdk_init` action) | Provider | In-app native card entry | app falls back to another method safely | BLOCKED_EXTERNAL |
 
