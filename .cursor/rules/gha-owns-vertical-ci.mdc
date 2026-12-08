@@ -1,31 +1,28 @@
 ---
-description: Push Kiorly/Kiorex verticals immediately; GitHub Actions owns CI and kx-test deploy. Do not run full local suites or laptop deploy.sh as a push tax.
+description: CI and kx-test deploy run on GitHub Actions only — never full local suites before push.
 alwaysApply: true
 ---
 
-# GitHub Actions owns vertical CI/CD (not the laptop)
+# GitHub Actions owns CI/CD (not this laptop)
 
-**Founder standing order (8 Dec 2026):** for every Kiorly / Kiorex product **except** Clinic live pilot paths that already have their own rule, pushes must be **fast**. Do **not** burn the laptop on full Orthanc/browser/e2e stacks or `deploy.sh` polls before `git push`.
+**Founder standing order (8 Dec 2026, reinforced):** CI for every Kiorly / Kiorex product runs on **GitHub Actions**. Do **not** run full local CI here.
 
-## Already on GitHub (do not recreate)
+## Forbidden as a push tax
 
-| Repo | CI workflow | Deploy |
+- Full-repo `npm test` / `npm run ci:test` / Orthanc + Playwright + private-stack e2e before `git push`
+- Laptop `docker build` / `deploy.sh` / waiting tens of minutes in chat for deploy
+- “I’ll just run the suite locally to be sure” — **no**; push and read Actions
+
+## Required behavior
+
+1. Write the change + targeted check only if needed for the edit in hand.
+2. **`git push`** (omit `[skip ci]` when you want CI → Deploy to kx-test / Clinic Deploy to AWS).
+3. Point at the Actions run (`gh run list -R mshall/<repo>`). Fix from Actions logs if red.
+
+| Repo | CI on Actions | Deploy |
 |---|---|---|
-| `kiorly-pharmacy` | **CI** | **Deploy to kx-test** after green `main` |
-| `kiorly-lab` | **CI** | **Deploy to kx-test** |
-| `kiorly-radiology` | **ci** | **Deploy to kx-test** (dispatch if dark-axe blocks auto) |
-| `kiorly-dental` | **ci** | **Deploy to kx-test** (dispatch if dark-axe blocks auto) |
-| `kiorex-platform` | **ci** | **Deploy to kx-test** |
-| `kiorex-account` | **ci** | **Deploy to kx-test** (dispatch if dark-axe blocks auto) |
-| `kiorly` (staff Expo) | **CI** only | no AWS host image |
-| Clinic (`clinics-management`) | own **Deploy to AWS** | leave alone — see Clinic `ci-before-push` rule |
+| Pharmacy / Lab / Radiology / Dental / Platform / Account | yes | **Deploy to kx-test** after green `main` |
+| Staff app (`kiorly`) | yes | CI only |
+| Clinic | yes | **Deploy to AWS** (own rule; pre-push skips local `ci:test`) |
 
-Map: `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`.
-
-## Agent rules
-
-1. **Push** the change to `main` (omit `[skip ci]` when you want CI → Deploy). Link the Actions run; do not sit in chat waiting on laptop `npm test` / Orthanc / Playwright / `deploy.sh`.
-2. Still fix **known** red unit tests for files you touched. Do not invent a 20–50 minute local full-suite wait as a default push blocker.
-3. Optional laptop mirror only when debugging a red GitHub CI job or when the founder asks: run that repo’s `npm test` / `npm run ci:test` (Dental) with private DB/ports.
-4. Never point kx-test workflows or laptop deploys at Dr Ahmed Shall live App Runner / RDS / S3 uploads.
-5. Clinic stays on its own rule (pre-push skips local `ci:test`; live deploy only without `[skip ci]` when authorized).
+Map: `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`. Global twin: `~/.cursor/rules/github-actions-owns-ci.mdc`.
