@@ -47,15 +47,14 @@
 
 ## Current workstream
 
-- **Workstream:** Wave 1 — Final product depth (starting)  
-- **Current requirement:** After Wave 0 push — regenerate event emission/consumer evidence for consent; plan FI Control Center OFF-flag wiring; FD01 patient home gap deep-dive  
-- **Completed this session (Wave 0):** Live baselines (13 repos); FPD folder artefacts; G-P0-01/02/03 reclassified IMPLEMENTED_UNVERIFIED; automation catalogue (26); device registry (10); integration registry (9); handoff §11/§12 updated  
-- **Remaining:** Expand registry to full FD acceptance criteria; Wave 1 product code behind OFF flags; Waves 2–9  
-- **Changed repositories:** `kiorex-workspace` — `_docs/final-product-depth-2026-12-08/**` + `_docs/LLM_HANDOFF.md`  
-- **Test evidence:** `@kiorex/erx-core` vitest **54/54** at `5a36f7dbe3ca`  
-- **Dependencies:** Dirty trees protected; platform local may lag `origin/main` `cb60ff2b` — sync only after protecting dirty AGENTS.md  
-- **Blockers:** Gate D/F/G; counsel; residency; PSP/insurance sandboxes; human UX participants  
-- **Next executable action:** Push Wave 0 workspace docs → Wave 1 FI/patient-home depth (OFF flags) + traceability regen
+- **Workstream:** Wave 1 — FD05 Clinic FI read-model (in progress)  
+- **Current requirement:** Clinic `buildClinicFiSnapshot` FIXTURE_TESTED; add contracts Launch-locked flag + HTTP/UI next  
+- **Completed:** Wave 0 package pushed (`kiorex-workspace` `6cafb3d`); Clinic FI pure mapper **3/3**; FD05 note written  
+- **Remaining Wave 1:** contracts flag + controller/UI; FD01 patient home; event scan regen; other vertical FI adapters  
+- **Changed repositories:** workspace FPD docs; `clinics-management` `apps/api/src/financial-intelligence/*`  
+- **Test evidence:** eRx **54/54**; Clinic FI **3/3**; surgical residual swept in Wave 0 commit also **13/13**  
+- **Blockers:** Gate D/F/G; counsel; residency; PSP/insurance sandboxes; human UX  
+- **Next executable action:** Add `clinic.financial_intelligence` to contracts catalogue (OFF) → Clinic `@RequiresFeature` controller → web Control Center stub
 
 ## Baseline package pins (this session)
 
