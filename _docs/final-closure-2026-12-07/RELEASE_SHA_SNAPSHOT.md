@@ -4,10 +4,10 @@
 
 | Product | Branch tip | Evidence | Deployed? | Enabled? |
 |---|---|---|---|---|
-| Clinic (GitHub) | `e371a16d` | recipientBind mint + revoke propagate + engines 0.16.2 | No (`[skip ci]`) | OFF |
+| Clinic (GitHub) | `2676eea3` | engines 0.18.0 + Round 4 binding ancestry | **DEPLOYED** AWS | OFF |
 | Clinic kiorex | `75fc2b36` | cherry-pick of Round 4 | N/A | OFF |
-| Clinic (AWS) | `9e78f9f1` | prior Deploy | Distinct from tip | OFF |
-| Platform (main) | `5fa27453` | PR #14 merged (recipientBind/FinOps/revoke) | Deploy pending | OFF |
+| Clinic (AWS) | `2676eea3` | Deploy `47971325631`; ready ok | Yes | OFF |
+| Platform (main) | `5fa27453` | PR #14 merged | **DEPLOYED** kx-test `48016761234` | OFF |
 | Pharmacy | `0471d64` | phoneVerified + REJECTION_CODE order | kx-test after CI | OFF |
 | Lab | `c37db2d` | Registry DI + phoneVerified | CI green | OFF |
 | Radiology | `0203ee9` | phoneVerified strict | kx-test after CI | OFF |

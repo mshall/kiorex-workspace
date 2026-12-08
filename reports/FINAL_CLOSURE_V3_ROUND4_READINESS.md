@@ -79,14 +79,14 @@
 | Full continuous xp | **LOCAL_E2E_TESTED** — `20261208T014301Z` 222/222 |
 | Enablement of acquisition / messaging / real Pay | **NO-GO** until explicit founder authorization |
 | Egypt data residency PDPC | External legal gate unchanged |
-| Dr Ahmed Shall AWS data | Clinic push used `[skip ci]` — no seed/deploy mutation |
+| Dr Ahmed Shall AWS data | Clinic tip Deployed without wipe; seed remains incremental; uploads RETAIN |
 
 ## 8. Per-product decisions
 
 | Product | Decision | Rationale |
 |---|---|---|
-| Platform | **GO** (engineering) | PR #14 merged `5fa27453`; FinOps+binding on main |
-| Clinic | **CONDITIONAL GO** | Binding/revoke on main+kiorex; no live deploy this round (`[skip ci]`) |
+| Platform | **GO** (kx-test DEPLOYED) | PR #14 `5fa27453` Deploy run `48016761234`; api.test.kiorex.com ready; flags OFF |
+| Clinic | **GO** (AWS DEPLOYED) | Tip `2676eea3` Deploy `47971325631`; ready `{database:ok}` on CloudFront; flags OFF |
 | Dental | **GO** (kx-test CI) | CI green; DomainError fix; in xp pin |
 | Radiology | **GO** (kx-test CI) | CI green; xp-05/11 pass |
 | Pharmacy | **GO** (kx-test CI) | CI green after insurance fix |
