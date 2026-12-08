@@ -148,6 +148,14 @@ test("Egypt discovery adapters: Curacel not LIVE; manual is production-capable m
   assert.equal(m.operatingMode, "MANUAL");
 });
 
+test("adapter SDK: SEMI_AUTOMATED cannot jump to PRODUCTION_INTEGRATED; coverage SIMULATED never approved", () => {
+  assert.equal(sdk.transitionOperatingMode("SEMI_AUTOMATED", "SANDBOX_INTEGRATED"), "SANDBOX_INTEGRATED");
+  assert.throws(() => sdk.transitionOperatingMode("SEMI_AUTOMATED", "PRODUCTION_INTEGRATED"), /illegal/);
+  assert.equal(sdk.coverageLabel("SIMULATED", false).displayAsApproved, false);
+  assert.equal(sdk.coverageLabel("PATIENT_DECLARED", true).displayAsApproved, false);
+  assert.equal(sdk.coverageLabel("PATIENT_DECLARED", true).label, "UNVERIFIED");
+});
+
 test("mandate scenarios (shared): self-pay split, expired eligibility, short settlement not auto patient, unknown tx state", () => {
   // Self-pay: 0 coverage → patient pays all
   assert.deepEqual(ins.splitShare({ amountMinor: 50_000, coverageBps: 0 }), { payerMinor: 0, patientMinor: 50_000 });

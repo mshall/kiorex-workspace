@@ -4,7 +4,7 @@
   "engineUnit": {
     "file": "platform/test/insurance-programme.test.ts",
     "status": "FIXTURE_TESTED",
-    "result": "7/7 pass (2026-12-08 wave2)",
+    "result": "8/8 pass (2026-12-08 wave2 close-out)",
     "covers": [
       "routing no cross-payer",
       "simulated not approved",
@@ -14,8 +14,31 @@
       "remittance duplicate/unmatched",
       "funding split invariant",
       "RCM metrics definitions",
-      "write-off approval"
+      "write-off approval",
+      "SEMI_AUTOMATED cannot jump to PRODUCTION_INTEGRATED",
+      "PATIENT_DECLARED coverage never displayAsApproved"
     ]
+  },
+  "clinicCsv": {
+    "file": "apps/api/src/billing/claims-file-exchange.node.test.ts",
+    "status": "FIXTURE_TESTED",
+    "result": "3/3 pass",
+    "repo": "clinics-management",
+    "sha": "4091382e"
+  },
+  "contractsFlags": {
+    "file": "test/insurance-flags-1.81.test.ts",
+    "status": "FIXTURE_TESTED",
+    "result": "2/2 pass",
+    "version": "1.81.0",
+    "sha": "591c1bb"
+  },
+  "platformMemberNumber": {
+    "file": "apps/api/src/insurance/member-number.unit.spec.ts",
+    "status": "FIXTURE_TESTED",
+    "result": "2/2 pass",
+    "branch": "feat/insurance-programme-wave2",
+    "pr": 16
   },
   "existingEvidence": [
     {"id": "S06", "file": "platform/test/vertical-engines.test.ts", "status": "FIXTURE_TESTED"},
