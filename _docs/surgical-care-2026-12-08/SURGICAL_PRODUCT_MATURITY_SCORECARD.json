@@ -1,0 +1,22 @@
+{
+  "programme": "surgical-care-2026-12-08",
+  "updatedAt": "2026-12-08",
+  "scale": "L0 missing … L5 authorized real-world",
+  "capabilities": [
+    { "id": "CATALOGUE", "name": "Procedure catalogue", "level": "L2", "notes": "Pure rules + Prisma model; few seeded procedures" },
+    { "id": "SEARCH", "name": "Marketplace search/compare", "level": "L1", "notes": "Filter helper in engines; UI OPEN" },
+    { "id": "CASE", "name": "Case intake/orchestration", "level": "L2", "notes": "API scaffold flag OFF" },
+    { "id": "QUOTE", "name": "Packages/quotations", "level": "L3", "notes": "Pure domain FIXTURE_TESTED; persistence model ready" },
+    { "id": "READINESS", "name": "Clinical readiness gates", "level": "L3", "notes": "FIXTURE_TESTED" },
+    { "id": "TRAVEL_MANUAL", "name": "Manual travel gateway", "level": "L2", "notes": "Rules + API scaffold; ops UI OPEN" },
+    { "id": "TRAVEL_LIVE", "name": "Live travel integrations", "level": "L0", "notes": "EXTERNALLY_BLOCKED" },
+    { "id": "PAY", "name": "Kiorly Pay deposits for cases", "level": "L1", "notes": "Reuse planned; not wired" },
+    { "id": "INSURANCE", "name": "Insurance for procedures", "level": "L1", "notes": "E34 reuse; UNKNOWN default" },
+    { "id": "PATIENT_UX", "name": "Patient surgical workspace", "level": "L0", "notes": "OPEN" },
+    { "id": "HOSPITAL_PORTAL", "name": "Hospital partner portal", "level": "L0", "notes": "OPEN" },
+    { "id": "TRAVEL_PORTAL", "name": "Travel partner portal", "level": "L0", "notes": "OPEN" },
+    { "id": "AI_ADMIN", "name": "AI admin assistant", "level": "L3", "notes": "Guard FIXTURE_TESTED; product wiring thin" },
+    { "id": "E2E", "name": "§75 synthetic journeys", "level": "L1", "notes": "Domain subset only" },
+    { "id": "PILOT", "name": "Authorized domestic pilot", "level": "L0", "notes": "NO-GO" }
+  ]
+}

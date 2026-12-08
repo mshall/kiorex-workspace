@@ -1,0 +1,46 @@
+{
+  "programme": "surgical-care-2026-12-08",
+  "updatedAt": "2026-12-08",
+  "policy": "Do not invent API endpoints. MANUAL mode is supported without commercial APIs. PRODUCTION_INTEGRATED is externally blocked until contract + sandbox evidence + founder approval.",
+  "candidates": [
+    {
+      "partnerId": "manual-ops",
+      "kind": "FACILITATOR",
+      "mode": "MANUAL",
+      "markets": ["EG"],
+      "contractApproved": false,
+      "documentedApiBaseUrl": null,
+      "notes": "Default operational path for Wave 4"
+    },
+    {
+      "partnerId": "candidate-hotel-generic",
+      "kind": "HOTEL",
+      "mode": "MANUAL",
+      "markets": ["EG"],
+      "contractApproved": false,
+      "documentedApiBaseUrl": null,
+      "notes": "Placeholder category only — not a real hotel partnership"
+    },
+    {
+      "partnerId": "candidate-transport-generic",
+      "kind": "TRANSPORT",
+      "mode": "MANUAL",
+      "markets": ["EG"],
+      "contractApproved": false,
+      "documentedApiBaseUrl": null,
+      "notes": "Ordinary vs licensed medical transport must be distinguished at booking time"
+    }
+  ],
+  "competitorsObservedPublicly": [
+    { "name": "Tour4Cure", "region": "EG/MENA", "source": "egyptinnovate.com", "status": "PUBLIC_CLAIM" },
+    { "name": "Doctoorum", "region": "EG", "source": "startuplist.africa", "status": "PUBLIC_CLAIM" },
+    { "name": "CuroTrip", "region": "EG", "source": "startuplist.africa", "status": "DORMANT_LISTING" },
+    { "name": "MedPharo", "region": "EG", "source": "linkedin.com/company/medpharo", "status": "PUBLIC_CLAIM" },
+    { "name": "Macrocare", "region": "EG/MENA", "source": "macro.care / liners.com", "status": "PUBLIC_CLAIM" },
+    { "name": "Bookimed", "region": "Global", "source": "public brand", "status": "PUBLIC_CLAIM" },
+    { "name": "FlyMedi", "region": "Global", "source": "public brand", "status": "PUBLIC_CLAIM" },
+    { "name": "WhatClinic", "region": "Global", "source": "public brand", "status": "PUBLIC_CLAIM" },
+    { "name": "Medical Departures", "region": "Global", "source": "public brand", "status": "PUBLIC_CLAIM" },
+    { "name": "PlacidWay", "region": "Global", "source": "public brand", "status": "PUBLIC_CLAIM" }
+  ]
+}

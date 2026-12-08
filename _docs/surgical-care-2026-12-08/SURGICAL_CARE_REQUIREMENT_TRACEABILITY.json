@@ -1,0 +1,71 @@
+{
+  "programme": "surgical-care-2026-12-08",
+  "updatedAt": "2026-12-08",
+  "note": "Partial Wave 0–1 map. Expand as Waves 2–7 land. Evidence labels only.",
+  "requirements": [
+    {
+      "id": "SC-P0-JOURNEY",
+      "priority": "P0",
+      "capability": "Coordinated journey state machines",
+      "repo": "kiorex-workspace",
+      "sourcePath": "platform/engines/surgical-journey.ts",
+      "testPath": "platform/test/surgical-care-programme.test.ts",
+      "testCommand": "node --test test/surgical-care-programme.test.ts",
+      "testResult": "9/9 pass (suite)",
+      "maturity": "L3",
+      "flags": ["kiorex.surgical_care"],
+      "releaseDecision": "NO-GO enablement"
+    },
+    {
+      "id": "SC-P0-READINESS",
+      "priority": "P0",
+      "capability": "Clinical readiness gates",
+      "repo": "kiorex-workspace",
+      "sourcePath": "platform/engines/surgical-readiness.ts",
+      "testPath": "platform/test/surgical-care-programme.test.ts",
+      "maturity": "L3",
+      "releaseDecision": "NO-GO enablement"
+    },
+    {
+      "id": "SC-P0-PACKAGE",
+      "priority": "P0",
+      "capability": "Package/quotation immutability",
+      "repo": "kiorex-workspace",
+      "sourcePath": "platform/engines/surgical-package.ts",
+      "maturity": "L3",
+      "releaseDecision": "NO-GO enablement"
+    },
+    {
+      "id": "SC-P0-TRAVEL-MANUAL",
+      "priority": "P0",
+      "capability": "Manual travel gateway",
+      "repo": "kiorex-workspace / kiorex-platform",
+      "sourcePath": "platform/engines/surgical-travel.ts; apps/api/src/surgical-care/",
+      "maturity": "L2",
+      "flags": ["kiorex.surgical_travel"],
+      "releaseDecision": "NO-GO enablement"
+    },
+    {
+      "id": "SC-P0-AI-GUARD",
+      "priority": "P0",
+      "capability": "AI cannot approve surgery",
+      "sourcePath": "platform/engines/surgical-ai-guard.ts",
+      "maturity": "L3",
+      "releaseDecision": "NO-GO enablement"
+    },
+    {
+      "id": "SC-P1-PATIENT-UX",
+      "priority": "P1",
+      "capability": "Patient surgical workspace",
+      "maturity": "L0",
+      "releaseDecision": "NO-GO"
+    },
+    {
+      "id": "SC-P1-PORTALS",
+      "priority": "P1",
+      "capability": "Hospital and travel partner portals",
+      "maturity": "L0",
+      "releaseDecision": "NO-GO"
+    }
+  ]
+}
