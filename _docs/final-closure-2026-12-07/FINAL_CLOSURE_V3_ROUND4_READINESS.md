@@ -86,7 +86,7 @@
 | Product | Decision | Rationale |
 |---|---|---|
 | Platform | **GO** (kx-test DEPLOYED) | Tip `91dcac97` (ops TS + i18n); prior `24dfcda8` Deploy `48060206934`; api.test.kiorex.com ready; flags OFF |
-| Clinic | **GO** (AWS DEPLOYING) | Tip `960a7937` Deploy `48065139080`; Solo matrix + int-test align; live ready still prior image until Deploy succeeds; flags OFF |
+| Clinic | **GO** (AWS DEPLOYED) | Tip `12945784` Deploy `48067808824`; Solo matrix + int-test align; ready `{database:ok}`; flags OFF |
 | Dental | **GO** (kx-test DEPLOYED) | Tip `2137cd2` KVF lock restore; smoke `/app/` 200 |
 | Radiology | **GO** (kx-test CI) | CI green; xp-05/11 pass |
 | Pharmacy | **GO** (kx-test CI) | CI green after insurance fix |
