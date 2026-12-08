@@ -1,24 +1,25 @@
 {
   "programme": "v4.0",
   "auditDate": "2026-12-08",
-  "revalidatedAt": "2026-12-08T14:40:00Z",
+  "revalidatedAt": "2026-12-08T14:50:00Z",
   "findings": [
     {
       "id": "AUD-CI-PLAT-001",
       "priority": "P0",
       "title": "Platform API integration CI failure on tip 91dcac97",
       "evidence": "https://github.com/mshall/kiorex-platform/actions/runs/48060416066",
-      "status": "IN_REMEDIATION",
-      "tests": 7,
-      "suites": ["plan-price-proposals.int.spec.ts", "commissions.int.spec.ts", "openapi-contract.int.spec.ts", "internal-roles.int.spec.ts", "site-plans.int.spec.ts", "ops-role-matrix.int.spec.ts"]
+      "status": "REMEDIATED_AWAITING_CI",
+      "remediationShas": ["f01575fc", "84ad1ef3"],
+      "notes": "Ops alignment f01575fc; surgical ActorRole typecheck fixed 84ad1ef3. Actions runs 48083892240 / 48085883175 in flight."
     },
     {
       "id": "AUD-CI-STAFF-001",
       "priority": "P0",
       "title": "Staff App production npm audit fails on minimatch GHSA-3924-r96c-gp9w",
-      "evidence": "https://github.com/mshall/kiorly/actions/runs/48051293317",
-      "status": "IN_REMEDIATION",
-      "localEvidence": "npm audit --omit=dev → 0 vulnerabilities after override ^11.0.11"
+      "evidence": "https://github.com/mshall/kiorly/actions/runs/48084516942",
+      "status": "VERIFIED_COMPLETE",
+      "remediationShas": ["8e1e8c5", "b51a621"],
+      "ci": "success"
     },
     {
       "id": "AUD-E10-LINK-001",
@@ -26,8 +27,9 @@
       "title": "E10 linking authorization inconsistency (matchOutcome vs LINK_AUTHORIZED)",
       "repo": "kiorex-patient-identity",
       "path": "src/resolution.ts",
-      "status": "OPEN",
-      "baselineSha8": "38ee0c20"
+      "status": "VERIFIED_COMPLETE",
+      "remediationShas": ["b80b4a8"],
+      "tests": "vitest linking gates; EmpiRegistry refuses unauthorized link"
     },
     {
       "id": "AUD-E10-ASSURE-001",
@@ -35,8 +37,9 @@
       "title": "Identity assurance lifecycle incomplete (expiry/revocation/downgrade)",
       "repo": "kiorex-patient-identity",
       "path": "src/assurance.ts",
-      "status": "OPEN",
-      "baselineSha8": "38ee0c20"
+      "status": "VERIFIED_COMPLETE",
+      "remediationShas": ["b80b4a8"],
+      "notes": "activeEvidenceKinds + assessAssurance ignore expired/revoked"
     },
     {
       "id": "AUD-REG-MODE-G-001",
@@ -44,16 +47,20 @@
       "title": "Anonymous retail mode G applied too broadly",
       "repo": "kiorex-patient-identity",
       "path": "src/completeness.ts",
-      "status": "OPEN"
+      "status": "VERIFIED_COMPLETE",
+      "remediationShas": ["b80b4a8", "92d3e38"],
+      "notes": "assessRegistrationMode + resolveRegistrationPolicy strip Mode G non-pharmacy"
     },
     {
       "id": "AUD-RAD-MATCH-001",
       "priority": "P0",
       "title": "Radiology automatic local patient reuse ambiguity",
       "repo": "kiorly-radiology",
-      "path": "apps/api/src/patient-identity.ts",
-      "status": "OPEN",
-      "baselineSha8": "c7f3b287"
+      "path": "apps/api/src/setup.ts",
+      "status": "VERIFIED_COMPLETE",
+      "remediationShas": ["9c1dc71"],
+      "tests": "patient-identity.e2e PATIENT_MATCH_CONFIRMATION_REQUIRED for PHONE_NAME_DOB",
+      "notes": "EXTERNAL_ID / NATIONAL_ID still auto-reuse; PHONE_NAME_DOB requires confirmPatientKey"
     },
     {
       "id": "AUD-SURG-AUTH-001",
@@ -61,34 +68,45 @@
       "title": "Surgical Care client-supplied clinical roles / readiness",
       "repo": "kiorex-platform",
       "paths": ["apps/api/src/surgical-care/surgical-care.controller.ts", "apps/api/src/surgical-care/surgical-care.service.ts"],
-      "status": "OPEN"
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "remediationShas": ["5953f463", "84ad1ef3"],
+      "notes": "Principal-derived readiness/assessment; awaiting green Actions on 84ad1ef3"
     },
     {
       "id": "AUD-SURG-HOLD-001",
       "priority": "P0",
       "title": "placeFacilityHold read-then-write concurrency",
-      "status": "OPEN"
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "remediationShas": ["5953f463"],
+      "notes": "Serializable holds in surgical service; concurrency tests in engines hold module"
     },
     {
       "id": "AUD-SURG-FIN-001",
       "priority": "P0",
       "title": "Surgical finance GMV/revenue inference from deposits",
       "path": "platform/engines/surgical-finance.ts",
-      "status": "OPEN"
+      "status": "VERIFIED_COMPLETE",
+      "remediationShas": ["5f03832", "84ad1ef3"],
+      "package": "@kiorex/engines@0.19.3",
+      "tests": "platform/test/surgical-care-programme.test.ts"
     },
     {
       "id": "AUD-INS-AGE-001",
       "priority": "P0",
-      "title": "Receivable ageing derived from claim updatedAt",
+      "title": "Insurance receivable ageing from updatedAt",
       "path": "platform/engines/insurance-rcm.ts",
-      "status": "OPEN"
+      "status": "VERIFIED_COMPLETE",
+      "remediationShas": ["8b21533"],
+      "tests": "insurance-programme.test.ts openedOn from first SUBMITTED"
     },
     {
-      "id": "AUD-XP-222",
+      "id": "AUD-INS-REMIT-001",
       "priority": "P1",
-      "title": "Historical cross-product 222/222 does not qualify later programmes",
-      "status": "DISPOSITIONED",
-      "note": "Recorded; expanded regression required against RC"
+      "title": "Remittance durable idempotency / amount-only auto-settle",
+      "path": "platform/engines/insurance-rcm.ts",
+      "status": "VERIFIED_COMPLETE",
+      "remediationShas": ["5f03832"],
+      "notes": "applyRemittanceBatch + amount-only never MATCHED without external ref"
     }
   ]
 }
