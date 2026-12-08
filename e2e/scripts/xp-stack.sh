@@ -34,7 +34,7 @@ IDP_CFG="$ROOT/.e2e/$TAG-idp.json"
 port_pid() { lsof -nP -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1 || true; }
 fail() { echo "!! $1 FAILED, last lines of $2:" >&2; tail -40 "$2" >&2; exit 1; }
 # repo dir under kiorex-v2 | branch on origin | clone name
-REPOS="clinics-management:kiorex kiorex-platform:main kiorly-pharmacy:main kiorly-lab:main kiorly-radiology:main kiorex-account:main"
+REPOS="clinics-management:kiorex kiorex-platform:main kiorly-pharmacy:main kiorly-lab:main kiorly-radiology:main kiorly-dental:main kiorex-account:main"
 S() { echo "$SRC/$1"; }
 
 # synthetic secrets of this private stack only (no real credential exists anywhere in it)

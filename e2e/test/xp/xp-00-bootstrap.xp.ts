@@ -13,7 +13,15 @@ describe.skipIf(!XP)('xp-00 bootstrap: private stack, sources, sign-in, provider
       expect((await fetch(u)).status, u).toBe(200);
     }
     const m = manifest();
-    expect(m?.repos.map((r) => r.repo).sort()).toEqual(['clinics-management', 'kiorex-account', 'kiorex-platform', 'kiorly-lab', 'kiorly-pharmacy', 'kiorly-radiology']);
+    expect(m?.repos.map((r) => r.repo).sort()).toEqual([
+      'clinics-management',
+      'kiorex-account',
+      'kiorex-platform',
+      'kiorly-dental',
+      'kiorly-lab',
+      'kiorly-pharmacy',
+      'kiorly-radiology',
+    ]);
     for (const r of m!.repos) expect(r.sha).toMatch(/^[0-9a-f]{40}$/);
   });
 
