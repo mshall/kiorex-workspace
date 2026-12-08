@@ -8,21 +8,21 @@
 
 | Product / repo | Branch | SHA | Notes |
 |---|---|---|---|
-| kiorex-platform (PR #14 head) | `fix/closure-v3-patientref-finops` | `f2946423` | patientRef, recipientBind, revoke-jti, FinOps settle/release, engines 0.16.2 |
+| kiorex-platform (PR #14 head) | `fix/closure-v3-patientref-finops` | `005cd628` | patientRef, recipientBind, revoke-jti, FinOps settle/release, engines 0.16.2, intake PG-pool retry |
 | clinics-management | `main` (+ `kiorex` cherry-pick `75fc2b36`) | `e371a16d` | recipientBind mint, revoke propagate, phoneVerified:false, engines 0.16.2 — `[skip ci]` (no AWS deploy) |
 | kiorly-dental | `main` | `3676f70` | DomainError duck-type (CI INTERNAL fix), effectiveFlags, phoneVerified strict |
 | kiorly-radiology | `main` | `0203ee9` | phoneVerified strict |
 | kiorly-pharmacy | `main` | `0471d64` | phoneVerified strict + REJECTION_CODE_REQUIRED order |
 | kiorly-lab | `main` | `c37db2d` | Orders←Registry DI, phoneVerified strict, OpenAPI drift |
-| kiorex-workspace | `main` | `742a2aa` | xp helpers (S12 credentials, KIORLY_ADMIN), recipientBind engines, dental in xp REPOS |
+| kiorex-workspace | `main` | `275051f` | Round 4 readiness + checkpoint; xp helpers |
 
 **Distinction:** source commit ≠ CI-tested commit until required checks complete; deployed artifact ≠ enabled functionality. Acquisition, live messaging, real payments, regulated clinical flags remain **OFF**.
 
-## 2. CI results (as of report draft)
+## 2. CI results (as of report update)
 
 | Product | Result | Evidence |
 |---|---|---|
-| Platform PR #14 | Required checks in progress / prior green except hung integration; empty-commit retrigger `47949821939` | Do **not** merge until `api` SUCCESS |
+| Platform PR #14 | Required checks: all green except `api` integration in progress on `005cd628` (`47961926109`) after intake PG-pool retry | Do **not** merge until `api` SUCCESS — no bypass |
 | Clinic | Pushed `[skip ci]` — intentionally no AWS deploy | Founder gate for live deploy |
 | Dental | **SUCCESS** (`47944528134`) + Deploy kx-test | DomainError mapping fixed |
 | Radiology | **SUCCESS** + Deploy kx-test | |
@@ -35,19 +35,23 @@
 ### Prior failing run (`xp-2026-12-07T15-28-00-796Z`)
 193 recorded / 171 passed / **5 failed** / 17 skipped — failures included xp-05, xp-11, xp-24, xp-28.
 
-### Round 4 critical re-run (LOCAL_E2E_TESTED)
-**Artefact:** `.e2e/xp-runs/critical-20261208T000104Z/`
+### Round 4 continuous re-run (LOCAL_E2E_TESTED) — **complete original scope**
+**Artefact:** `.e2e/xp-runs/20261208T014301Z/` (`runId` `xp-2026-12-08T01-46-49-463Z`)  
+**Pins:** Clinic `75fc2b36`, Platform PR tip `005cd628`, Pharmacy `0471d64`, Lab `c37db2d`, Radiology `0203ee9`, Dental `3676f70`, Account `a5c72c2`.  
+**Result:** **222 passed / 0 failed / 0 skipped** (exit 0). Flows F1–F6 all LOCAL_E2E_TESTED.
 
 | Suite | Result | Notes |
 |---|---|---|
-| xp-05 radiology | **13/13 passed** | KIORLY_ADMIN flags + `ensureVerifiedRadCredentials` (S12 four-eyes) — no weakening of credential verify |
-| xp-11 radiology-pacs | **4/4 passed** | Same credential + admin flag path |
-| xp-24 pay rad/dental | **4/4 passed** | Callbacks posted; deposits/refunds once |
-| xp-28 pay-ledger (isolated after xp-24 only) | 2 fail / 2 pass | Failures are **volume thresholds** (≥15 payments / event counts) when pay suite not fully preceding; Gate D balance + product mirror checks that ran against xp-24 data: ledger balanced; no double-capture evidence in that subset |
+| xp-05 radiology | **13/13** | S12 four-eyes credentials + KIORLY_ADMIN — no verify weaken |
+| xp-11 radiology-pacs | **4/4** | Same |
+| xp-24 pay rad/dental | **4/4** | Deposits/refunds once via signed callbacks |
+| xp-28 pay-ledger | **4/4** | Passed in continuous pay chain (volume + Gate D) |
+| Phase-1 vitest | **191/191** | Full xp suite on private stack |
+| Phase-2 security | included in **222** total | XP_PROD stack |
 
-**Payment integrity conclusion:** xp-24 alone shows no double charge / incorrect refund path. xp-28 “product PSP 0 ≠ Pay” in the long pay-chain run (`pay-20261208T000149Z`) tracked **signed callback timeouts** (payfwd delivery), not duplicate captures. Treat full xp-28 as **CONDITIONAL** until a continuous xp-20→28 run drains the product-event outbox.
+**Payment integrity conclusion:** Continuous pay flow (xp-20→28) green; no double-charge / incorrect refund evidence. Ledger suite passes with preceding pay volume.
 
-**Test count difference:** critical run = 25 tests (4 files) vs original 193 — intentional subset for Round 4 failure triage. Full original scope still required for release evidence; long `xp-run` was interrupted by Passport/process drops mid-suite — bootstrap+registration/eRx/lab subsets passed when Passport stayed up (`20261208T000004Z`).
+**Test count difference vs 193:** continuous report totals **222** = phase-1 **191** xp tests + phase-2 security suite (~31) under the same `xp-run.sh`. Prior 193-count run used a slightly different file set / skip profile; this run has **zero skips** and is the release evidence baseline.
 
 ## 4. Identity binding + revocation (BUILT + FIXTURE_TESTED)
 
@@ -71,9 +75,8 @@
 
 | Item | Status |
 |---|---|
-| Platform PR #14 merge | Blocked on green `api` check (no bypass) |
-| Full xp-run (193-scope) continuous | UNVERIFIED this session — Passport drops + agent process kills interrupted long runs |
-| xp-28 after full pay chain | CONDITIONAL — callback drain flake in long run |
+| Platform PR #14 merge | Blocked only on green `api` for `005cd628` (no bypass) |
+| Full continuous xp | **LOCAL_E2E_TESTED** — `20261208T014301Z` 222/222 |
 | Enablement of acquisition / messaging / real Pay | **NO-GO** until explicit founder authorization |
 | Egypt data residency PDPC | External legal gate unchanged |
 | Dr Ahmed Shall AWS data | Clinic push used `[skip ci]` — no seed/deploy mutation |
@@ -82,13 +85,13 @@
 
 | Product | Decision | Rationale |
 |---|---|---|
-| Platform | **CONDITIONAL GO** | PR #14 ready pending green `api`; FinOps+binding BUILT |
-| Clinic | **CONDITIONAL GO** | Binding/revoke on main+kiorex; no live deploy this round |
-| Dental | **GO** (kx-test CI) | CI green; DomainError fix |
+| Platform | **CONDITIONAL GO** → **GO** once PR #14 `api` SUCCESS + merge | FinOps+binding BUILT; CI pending merge only |
+| Clinic | **CONDITIONAL GO** | Binding/revoke on main+kiorex; no live deploy this round (`[skip ci]`) |
+| Dental | **GO** (kx-test CI) | CI green; DomainError fix; in xp pin |
 | Radiology | **GO** (kx-test CI) | CI green; xp-05/11 pass |
 | Pharmacy | **GO** (kx-test CI) | CI green after insurance fix |
 | Lab | **GO** (kx-test CI) | CI green |
-| Cross-product release | **CONDITIONAL GO** | Critical regressions fixed; full continuous xp + xp-28 drain still required |
+| Cross-product release | **GO** (engineering) | Continuous xp 222/222 on pinned Round 4 SHAs |
 | Production enablement | **NO-GO** | Flags/messaging/Pay/regulated OFF |
 
 ## 9. Fixed findings (Round 4)

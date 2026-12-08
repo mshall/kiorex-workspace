@@ -157,7 +157,7 @@
       "F3-erx"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -232,18 +232,17 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -317,18 +316,17 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -408,7 +406,7 @@
       "F2-appointment-booking"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -475,7 +473,7 @@
      "label": "NOT_APPLICABLE",
      "flowsPassed": [],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -548,16 +546,15 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
-      "F3-erx"
+      "F3-erx",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -631,17 +628,16 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
-      "F3-erx"
+      "F3-erx",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -719,7 +715,7 @@
       "F2-appointment-booking"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -787,15 +783,14 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F2-appointment-booking",
-      "F3-erx"
+      "F3-erx",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -865,17 +860,16 @@
     "legal": "BLOCKED",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -947,17 +941,16 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -1022,15 +1015,14 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
-      "F3-erx"
+      "F3-erx",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -1096,15 +1088,14 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F2-appointment-booking",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -1174,7 +1165,7 @@
       "F4-lab"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -1242,15 +1233,14 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -1312,7 +1302,7 @@
       "F3-erx"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -1377,14 +1367,13 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -1451,14 +1440,13 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -1531,16 +1519,15 @@
     "legal": "BLOCKED",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -1611,15 +1598,14 @@
     "legal": "BLOCKED",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -1682,7 +1668,7 @@
      "label": "NOT_APPLICABLE",
      "flowsPassed": [],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -1752,15 +1738,14 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -1835,16 +1820,15 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -1916,17 +1900,16 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -1997,16 +1980,15 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -2072,7 +2054,7 @@
       "F4-lab"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -2138,7 +2120,7 @@
       "F4-lab"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -2202,7 +2184,7 @@
       "F4-lab"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -2270,16 +2252,15 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -2347,15 +2328,14 @@
     "legal": "BLOCKED",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F2-appointment-booking",
-      "F3-erx"
+      "F3-erx",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -2427,15 +2407,14 @@
     "legal": "BLOCKED",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F2-appointment-booking",
-      "F3-erx"
+      "F3-erx",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -2505,12 +2484,12 @@
     "legal": "BLOCKED",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
-     "flowsPassed": [],
-     "flowsNotPassed": [
-      "F6-payment:UNVERIFIED"
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F6-payment"
      ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -2581,12 +2560,12 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
-     "flowsPassed": [],
-     "flowsNotPassed": [
-      "F6-payment:UNVERIFIED"
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F6-payment"
      ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -2654,12 +2633,12 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
-     "flowsPassed": [],
-     "flowsNotPassed": [
-      "F6-payment:UNVERIFIED"
+     "label": "LOCAL_E2E_TESTED",
+     "flowsPassed": [
+      "F6-payment"
      ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -2732,14 +2711,13 @@
     "legal": "BLOCKED",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
-      "F2-appointment-booking"
+      "F2-appointment-booking",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -2805,15 +2783,14 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F2-appointment-booking",
-      "F3-erx"
+      "F3-erx",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -2859,14 +2836,13 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
-      "F2-appointment-booking"
+      "F2-appointment-booking",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -2938,18 +2914,17 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -3016,7 +2991,7 @@
      "label": "NOT_APPLICABLE",
      "flowsPassed": [],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -3081,7 +3056,7 @@
       "F2-appointment-booking"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -3138,7 +3113,7 @@
       "F2-appointment-booking"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -3210,7 +3185,7 @@
       "F1-registration"
      ],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -3278,7 +3253,7 @@
      "label": "NOT_APPLICABLE",
      "flowsPassed": [],
      "flowsNotPassed": [],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -3353,18 +3328,17 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -3436,18 +3410,17 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -3522,18 +3495,17 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -3608,16 +3580,15 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
@@ -3691,18 +3662,17 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -3775,18 +3745,17 @@
     "legal": "NOT_APPLICABLE",
     "ops": "UNVERIFIED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [],
@@ -3858,18 +3827,17 @@
     "legal": "NOT_APPLICABLE",
     "ops": "BLOCKED",
     "crossProductE2E": {
-     "label": "UNVERIFIED",
+     "label": "LOCAL_E2E_TESTED",
      "flowsPassed": [
       "F1-registration",
       "F2-appointment-booking",
       "F3-erx",
-      "F4-lab"
+      "F4-lab",
+      "F5-radiology",
+      "F6-payment"
      ],
-     "flowsNotPassed": [
-      "F5-radiology:UNVERIFIED",
-      "F6-payment:UNVERIFIED"
-     ],
-     "runId": "xp-2026-12-07T15-28-00-796Z"
+     "flowsNotPassed": [],
+     "runId": "xp-2026-12-08T01-46-49-463Z"
     }
    },
    "blockers": [
