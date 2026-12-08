@@ -1,0 +1,87 @@
+{
+  "programme": "empi-2026-12-08",
+  "updatedAt": "2026-12-08",
+  "requirements": [
+    {
+      "id": "EMPI-R01",
+      "title": "Opaque master patient identifier (KUPID)",
+      "priority": "P0",
+      "baselineStatus": "MISSING",
+      "currentStatus": "FIXTURE_TESTED",
+      "repository": "kiorex-patient-identity",
+      "sourcePath": "src/kupid.ts",
+      "commitSha": "38ee0c2",
+      "testPath": "test/empi-foundation.test.ts",
+      "testCommand": "npm test",
+      "testResult": "243/243",
+      "maturity": "BUILT",
+      "releaseDecision": "CONDITIONAL_GO_LIBRARY"
+    },
+    {
+      "id": "EMPI-R02",
+      "title": "Phone not unique patient identifier / shared household support",
+      "priority": "P0",
+      "baselineStatus": "BUILT",
+      "currentStatus": "FIXTURE_TESTED",
+      "repository": "kiorex-patient-identity",
+      "sourcePath": "src/matching.ts",
+      "notes": "VERIFIED_EXISTING unreachable via phone; Clinic sharedPhoneConfirmed",
+      "releaseDecision": "CONDITIONAL_GO"
+    },
+    {
+      "id": "EMPI-R03",
+      "title": "Probabilistic match cannot authorize clinical access",
+      "priority": "P0",
+      "baselineStatus": "PARTIAL",
+      "currentStatus": "FIXTURE_TESTED",
+      "repository": "kiorex-patient-identity",
+      "sourcePath": "src/resolution.ts",
+      "commitSha": "38ee0c2",
+      "testPath": "test/empi-foundation.test.ts",
+      "releaseDecision": "CONDITIONAL_GO"
+    },
+    {
+      "id": "EMPI-R04",
+      "title": "Registration modes A–G + dental/nurse policies",
+      "priority": "P0",
+      "baselineStatus": "PARTIAL_L1_L4",
+      "currentStatus": "FIXTURE_TESTED",
+      "repository": "kiorex-patient-identity",
+      "sourcePath": "src/completeness.ts",
+      "commitSha": "38ee0c2",
+      "releaseDecision": "CONDITIONAL_GO_LIBRARY"
+    },
+    {
+      "id": "EMPI-R05",
+      "title": "Clinic match API exposes linking gates",
+      "priority": "P0",
+      "baselineStatus": "BUILT_HINTS",
+      "currentStatus": "BUILT",
+      "repository": "clinics-management",
+      "sourcePath": "apps/api/src/patient-identity/identity-match.service.ts",
+      "commitSha": "b353d7e4",
+      "featureFlags": ["patients.identity_match"],
+      "releaseDecision": "CONDITIONAL_GO_FLAG_OFF_DEFAULT"
+    },
+    {
+      "id": "EMPI-R06",
+      "title": "Government NID verification",
+      "priority": "P1",
+      "baselineStatus": "FORMAT_ONLY",
+      "currentStatus": "NO_GO",
+      "externalDependencies": ["authorized_government_api"],
+      "releaseDecision": "NO_GO"
+    },
+    {
+      "id": "EMPI-R07",
+      "title": "Digital Health ID QR",
+      "priority": "P0",
+      "baselineStatus": "BUILT",
+      "currentStatus": "BUILT_ENABLEMENT_NO_GO",
+      "repository": "kiorex-platform",
+      "sourcePath": "apps/api/src/passport/",
+      "featureFlags": ["kiorex.health_passport"],
+      "releaseDecision": "NO_GO_ENABLEMENT"
+    }
+  ]
+}

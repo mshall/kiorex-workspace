@@ -1,0 +1,242 @@
+{
+  "catalogueVersion": "1.0.0",
+  "updatedAt": "2026-12-08",
+  "ownerPackage": "@kiorex/patient-identity",
+  "notes": "Machine-readable field catalogue for shared registration. Clinical extensions stay in product domains. Labels are EN/AR; validation references engine helpers where applicable.",
+  "fieldClassifications": [
+    "ALWAYS_REQUIRED_FOR_CONTEXT",
+    "CONDITIONALLY_REQUIRED",
+    "RECOMMENDED",
+    "OPTIONAL",
+    "SYSTEM_GENERATED",
+    "NOT_APPLICABLE",
+    "PROHIBITED_FOR_CONTEXT"
+  ],
+  "fields": [
+    {
+      "id": "localPatientId",
+      "dataType": "string",
+      "labelEn": "Local patient ID",
+      "labelAr": "رقم المريض المحلي",
+      "sensitivity": "internal",
+      "classification": "SYSTEM_GENERATED",
+      "editableRoles": [],
+      "markets": ["*"],
+      "products": ["clinic", "dental", "pharmacy", "lab", "radiology", "nurse"]
+    },
+    {
+      "id": "kupid",
+      "dataType": "string",
+      "labelEn": "Master identity reference",
+      "labelAr": "مرجع الهوية الرئيسية",
+      "sensitivity": "restricted",
+      "classification": "SYSTEM_GENERATED",
+      "editableRoles": [],
+      "markets": ["*"],
+      "products": ["*"],
+      "notes": "Internal; prefer scoped refs in provider UI"
+    },
+    {
+      "id": "scopedPatientRef",
+      "dataType": "string",
+      "labelEn": "Provider-scoped identity reference",
+      "labelAr": "مرجع الهوية للمقدم",
+      "sensitivity": "internal",
+      "classification": "SYSTEM_GENERATED",
+      "editableRoles": [],
+      "markets": ["*"],
+      "products": ["*"]
+    },
+    {
+      "id": "fullName",
+      "dataType": "string",
+      "labelEn": "Full legal name",
+      "labelAr": "الاسم القانوني الكامل",
+      "sensitivity": "pii",
+      "classification": "ALWAYS_REQUIRED_FOR_CONTEXT",
+      "validation": "nonEmpty; prefer nameAr and/or nameEn; do not force Western first/last split",
+      "markets": ["*"],
+      "products": ["clinic", "dental", "pharmacy", "lab", "radiology", "nurse", "surgical"]
+    },
+    {
+      "id": "nameAr",
+      "dataType": "string",
+      "labelEn": "Name (Arabic)",
+      "labelAr": "الاسم بالعربية",
+      "sensitivity": "pii",
+      "classification": "RECOMMENDED",
+      "validation": "normalizeArabicName for matching only; preserve original",
+      "markets": ["EG", "SA", "AE"],
+      "products": ["*"]
+    },
+    {
+      "id": "nameEn",
+      "dataType": "string",
+      "labelEn": "Name (English / Latin)",
+      "labelAr": "الاسم باللاتينية",
+      "sensitivity": "pii",
+      "classification": "RECOMMENDED",
+      "markets": ["*"],
+      "products": ["*"]
+    },
+    {
+      "id": "preferredName",
+      "dataType": "string",
+      "labelEn": "Preferred name",
+      "labelAr": "الاسم المفضل",
+      "sensitivity": "pii",
+      "classification": "OPTIONAL",
+      "markets": ["*"],
+      "products": ["*"]
+    },
+    {
+      "id": "previousNames",
+      "dataType": "string[]",
+      "labelEn": "Previous legal names",
+      "labelAr": "الأسماء القانونية السابقة",
+      "sensitivity": "pii",
+      "classification": "OPTIONAL",
+      "markets": ["*"],
+      "products": ["*"]
+    },
+    {
+      "id": "dob",
+      "dataType": "partialDate",
+      "labelEn": "Date of birth",
+      "labelAr": "تاريخ الميلاد",
+      "sensitivity": "pii",
+      "classification": "CONDITIONALLY_REQUIRED",
+      "validation": "ISO YYYY-MM-DD or partial; never fabricate",
+      "markets": ["*"],
+      "products": ["*"]
+    },
+    {
+      "id": "approxAgeYears",
+      "dataType": "number",
+      "labelEn": "Approximate age (years)",
+      "labelAr": "العمر التقريبي",
+      "sensitivity": "pii",
+      "classification": "CONDITIONALLY_REQUIRED",
+      "validation": "0..120; NEVER converted to dob",
+      "markets": ["*"],
+      "products": ["*"]
+    },
+    {
+      "id": "sex",
+      "dataType": "enum",
+      "labelEn": "Administrative sex",
+      "labelAr": "النوع",
+      "sensitivity": "pii",
+      "classification": "CONDITIONALLY_REQUIRED",
+      "enumValues": ["male", "female", "other", "unknown"],
+      "markets": ["*"],
+      "products": ["lab", "radiology", "clinic", "dental", "nurse"]
+    },
+    {
+      "id": "mobileE164",
+      "dataType": "phone",
+      "labelEn": "Primary mobile",
+      "labelAr": "رقم الموبايل",
+      "sensitivity": "pii",
+      "classification": "RECOMMENDED",
+      "validation": "normalizePhone; NOT globally unique",
+      "markets": ["*"],
+      "products": ["*"],
+      "notes": "Shared family numbers are legitimate"
+    },
+    {
+      "id": "email",
+      "dataType": "email",
+      "labelEn": "Email",
+      "labelAr": "البريد الإلكتروني",
+      "sensitivity": "pii",
+      "classification": "OPTIONAL",
+      "markets": ["*"],
+      "products": ["*"]
+    },
+    {
+      "id": "nationalId",
+      "dataType": "string",
+      "labelEn": "National identity number",
+      "labelAr": "الرقم القومي",
+      "sensitivity": "highly_sensitive",
+      "classification": "CONDITIONALLY_REQUIRED",
+      "validation": "country-namespaced; format validation ≠ identity proof; mask in UI",
+      "markets": ["EG", "SA", "AE"],
+      "products": ["*"],
+      "storage": "prefer blindIndex + last4; vault for full value when authorized"
+    },
+    {
+      "id": "passportNo",
+      "dataType": "string",
+      "labelEn": "Passport number",
+      "labelAr": "رقم جواز السفر",
+      "sensitivity": "highly_sensitive",
+      "classification": "CONDITIONALLY_REQUIRED",
+      "validation": "requires passportCountry namespace",
+      "markets": ["*"],
+      "products": ["surgical", "clinic", "nurse"]
+    },
+    {
+      "id": "address",
+      "dataType": "object",
+      "labelEn": "Address",
+      "labelAr": "العنوان",
+      "sensitivity": "pii",
+      "classification": "CONDITIONALLY_REQUIRED",
+      "markets": ["*"],
+      "products": ["nurse", "pharmacy"],
+      "notes": "Collect only when service requires (home care, delivery)"
+    },
+    {
+      "id": "serviceLocation",
+      "dataType": "object",
+      "labelEn": "Service location",
+      "labelAr": "موقع الخدمة",
+      "sensitivity": "pii",
+      "classification": "ALWAYS_REQUIRED_FOR_CONTEXT",
+      "markets": ["*"],
+      "products": ["nurse"]
+    },
+    {
+      "id": "representative",
+      "dataType": "object",
+      "labelEn": "Authorized representative",
+      "labelAr": "الممثل المفوض",
+      "sensitivity": "pii",
+      "classification": "CONDITIONALLY_REQUIRED",
+      "markets": ["*"],
+      "products": ["clinic", "dental", "nurse", "surgical"]
+    },
+    {
+      "id": "insuranceMembership",
+      "dataType": "ref",
+      "labelEn": "Insurance membership",
+      "labelAr": "عضوية التأمين",
+      "sensitivity": "pii",
+      "classification": "CONDITIONALLY_REQUIRED",
+      "markets": ["*"],
+      "products": ["*"],
+      "notes": "Reuse E34 insurance domain; do not duplicate"
+    },
+    {
+      "id": "identityStatus",
+      "dataType": "enum",
+      "labelEn": "Identity status",
+      "labelAr": "حالة الهوية",
+      "sensitivity": "internal",
+      "classification": "SYSTEM_GENERATED",
+      "enumValues": [
+        "LOCAL_ONLY",
+        "PROVISIONAL",
+        "CONTACT_VERIFIED",
+        "IDENTITY_VERIFIED",
+        "HEALTH_ID_LINKED",
+        "CONFLICT",
+        "SUSPENDED"
+      ],
+      "markets": ["*"],
+      "products": ["*"]
+    }
+  ]
+}

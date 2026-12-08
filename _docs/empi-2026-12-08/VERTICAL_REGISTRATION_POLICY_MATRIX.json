@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-08",
+  "engine": "@kiorex/patient-identity@0.2.0",
+  "precedence": [
+    "mandatory_regulatory_safety",
+    "market_policy",
+    "platform_policy",
+    "vertical_policy",
+    "organization_configuration"
+  ],
+  "modes": {
+    "A_QUICK_LOCAL": { "workflow": "walk_in_quick", "description": "Minimal local registration" },
+    "B_STANDARD": { "workflow": "standard", "description": "Normal clinical registration" },
+    "C_HIGH_ASSURANCE": { "workflow": "high_assurance", "description": "L3+ document + verified contact" },
+    "D_TEMPORARY_UNKNOWN": { "workflow": "emergency", "description": "Never blocks care; provisional" },
+    "E_AUTHORIZED_REPRESENTATIVE": { "workflow": "guardian_dependent", "description": "Guardian/representative required" },
+    "F_INTERNATIONAL": { "workflow": "international", "description": "Travel document required" },
+    "G_ANONYMOUS_RETAIL": { "workflow": "retail_otc", "description": "No patient record (eligible pharmacy OTC)" }
+  },
+  "verticals": {
+    "clinic": {
+      "defaultMode": "B_STANDARD",
+      "supportedModes": ["A_QUICK_LOCAL", "B_STANDARD", "C_HIGH_ASSURANCE", "D_TEMPORARY_UNKNOWN", "E_AUTHORIZED_REPRESENTATIVE", "F_INTERNATIONAL"],
+      "enginePolicy": "DEFAULT_ONBOARDING_POLICIES.clinic",
+      "adoption": "BUILT (0.1.1 pin; upgrade to 0.2.0 pending)"
+    },
+    "dental": {
+      "defaultMode": "B_STANDARD",
+      "supportedModes": ["A_QUICK_LOCAL", "B_STANDARD", "C_HIGH_ASSURANCE", "E_AUTHORIZED_REPRESENTATIVE"],
+      "enginePolicy": "DEFAULT_ONBOARDING_POLICIES.dental",
+      "adoption": "BUILT (0.1.2 pin; upgrade to 0.2.0 pending)"
+    },
+    "pharmacy": {
+      "defaultMode": "G_ANONYMOUS_RETAIL",
+      "supportedModes": ["G_ANONYMOUS_RETAIL", "A_QUICK_LOCAL", "B_STANDARD", "C_HIGH_ASSURANCE"],
+      "enginePolicy": "DEFAULT_ONBOARDING_POLICIES.pharmacy",
+      "adoption": "BUILT (0.1.1 pin)"
+    },
+    "lab": {
+      "defaultMode": "B_STANDARD",
+      "supportedModes": ["A_QUICK_LOCAL", "B_STANDARD", "C_HIGH_ASSURANCE", "E_AUTHORIZED_REPRESENTATIVE"],
+      "enginePolicy": "DEFAULT_ONBOARDING_POLICIES.lab",
+      "notes": "L1 requires sex + dobOrApproxAge for reference ranges"
+    },
+    "radiology": {
+      "defaultMode": "B_STANDARD",
+      "supportedModes": ["B_STANDARD", "C_HIGH_ASSURANCE"],
+      "enginePolicy": "DEFAULT_ONBOARDING_POLICIES.radiology",
+      "notes": "L1 requires real DOB (not approx age) for DICOM study identity"
+    },
+    "nurse": {
+      "defaultMode": "B_STANDARD",
+      "supportedModes": ["B_STANDARD", "D_TEMPORARY_UNKNOWN", "E_AUTHORIZED_REPRESENTATIVE"],
+      "enginePolicy": "DEFAULT_ONBOARDING_POLICIES.nurse",
+      "notes": "home_visit requires serviceLocation; edition of Clinic"
+    },
+    "surgical": {
+      "defaultMode": "F_INTERNATIONAL",
+      "supportedModes": ["B_STANDARD", "C_HIGH_ASSURANCE", "F_INTERNATIONAL", "E_AUTHORIZED_REPRESENTATIVE"],
+      "enginePolicy": "DEFAULT_ONBOARDING_POLICIES.hospital",
+      "notes": "Companions are separate identities"
+    }
+  },
+  "safetyLocks": {
+    "cannotDisableViaOrgConfig": [
+      "emergency_never_blocking",
+      "no_fabricated_demographics",
+      "phone_not_unique_patient_key",
+      "probabilistic_match_no_auto_link",
+      "clinical_access_separate_from_identity_link"
+    ]
+  }
+}
