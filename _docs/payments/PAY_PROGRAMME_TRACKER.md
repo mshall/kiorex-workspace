@@ -287,7 +287,7 @@ Collected here by every workstream; WS7 turns them into the founder checklist.
 - Open for WS5 mobile:
   - Clinic and Nurse payment status in the staff app: needs the Clinic's Kiorly Pay staff routes (`clinic.pay_collections` / `clinic.kiorly_pay_deposits`), not checked yet.
   - Patient entry points from booking, dental and home-visit screens to `pay/:id`: the payment id must come back from those flows.
-  - Imaging payment through Kiorex stays OFF (FD-R05, founder decision pending).
+  - Imaging payment through Kiorex stays OFF (FD-R05 **F2** recorded 8 Dec: 10% deposit pilot; live charge still Gate D / Pay-sandbox).
   - Refund initiation from the staff app is not offered (finance role on the web).
 
 - 4 Dec, Lab, close-lab. kiorly-lab main `46e6b99`, `c40c4b2` and `7771195`; kiorex-contracts 1.49.0 `7597a87` (flag `lab.kiorly_pay`, launch-locked, OFF). All [skip ci], nothing deployed.
