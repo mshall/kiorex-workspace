@@ -1,0 +1,219 @@
+{
+  "programme": "World-Class Vertical Product Excellence v2.0",
+  "auditDate": "2026-12-08",
+  "generatedAt": "2026-12-08T02:25:25.488778+00:00",
+  "note": "Local working-tree baselines at programme start. Do not treat as deployed or L5. Protect dirty trees.",
+  "activeConcurrentProgrammes": [
+    {
+      "id": "insurance-2026-12-08",
+      "status": "wave2 close-out / wave7 partial",
+      "rule": "Do not interrupt E34 insurance paths"
+    },
+    {
+      "id": "final-closure-2026-12-07",
+      "status": "RC engineering freeze",
+      "rule": "Flags stay OFF; no live enablement"
+    }
+  ],
+  "repositories": [
+    {
+      "repo": "kiorex-workspace",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2",
+      "present": true,
+      "branch": "main",
+      "headSha": "79ed5ce941d1a586a62285d240e1bee44872ae22",
+      "shortSha": "79ed5ce941d1",
+      "subject": "docs(insurance): wave 2 close-out evidence and handoff",
+      "originMainSha": "79ed5ce941d1a586a62285d240e1bee44872ae22",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 21,
+      "dirtySample": [
+        "M _docs/final-closure-2026-12-07/FEATURE_FREEZE_MANIFEST.md",
+        " M platform/traceability/e2e-coverage-matrix.json",
+        " M platform/traceability/engine-readiness-matrix.json",
+        " M platform/traceability/xp-run-results.json",
+        " M reports/FINAL_CLOSURE_V3_ROUND4_READINESS.md",
+        "?? _docs/pdf/published/KX-35_Laboratory_Engine.pdf",
+        "?? _docs/pdf/published/KX-36_Radiology_Engine.pdf",
+        "?? _docs/pdf/published/KX-37_Dental_Engine.pdf",
+        "?? _docs/pdf/published/KX-38_eRx_and_Patient_Identity.pdf",
+        "?? _docs/pdf/published/KX-39_Environments_Domains_and_Cost.pdf",
+        "?? _docs/pdf/published/KX-40_Mobile_Apps_Status.pdf",
+        "?? _docs/pdf/published/KX-41_SEO_Playbook.pdf"
+      ]
+    },
+    {
+      "repo": "clinics-management",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorly-clinics-management",
+      "present": true,
+      "branch": "main",
+      "headSha": "4091382ecf3e70f508bb9e4424acf31450dd86b8",
+      "shortSha": "4091382ecf3e",
+      "subject": "feat(insurance): CSV claim export and remittance dry-run [skip ci]",
+      "originMainSha": "4091382ecf3e70f508bb9e4424acf31450dd86b8",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 4,
+      "dirtySample": [
+        "?? .agents/",
+        "?? .tmp-wt/",
+        "?? reports/",
+        "?? skills-lock.json"
+      ]
+    },
+    {
+      "repo": "kiorly-pharmacy",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-pharmacy",
+      "present": true,
+      "branch": "main",
+      "headSha": "4f9d4f0831843f03b3de081141f5c1ab60f55143",
+      "shortSha": "4f9d4f083184",
+      "subject": "chore(engines): vendor @kiorex/engines 0.17.0 (E34 insurance)",
+      "originMainSha": "4f9d4f0831843f03b3de081141f5c1ab60f55143",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 1,
+      "dirtySample": [
+        "?? reports/"
+      ]
+    },
+    {
+      "repo": "kiorly-lab",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-lab",
+      "present": true,
+      "branch": "main",
+      "headSha": "91900f5da4cc9eaec1fe5ba785f449530ff20038",
+      "shortSha": "91900f5da4cc",
+      "subject": "chore(engines): vendor @kiorex/engines 0.17.0 (E34 insurance)",
+      "originMainSha": "91900f5da4cc9eaec1fe5ba785f449530ff20038",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 2,
+      "dirtySample": [
+        "?? reports/",
+        "?? vendor/kiorex-engines-0.13.3.tgz"
+      ]
+    },
+    {
+      "repo": "kiorly-radiology",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-radiology",
+      "present": true,
+      "branch": "main",
+      "headSha": "2fdca8fad8cd7ea12b3f105dccef48cbf4887a4d",
+      "shortSha": "2fdca8fad8cd",
+      "subject": "chore(engines): vendor @kiorex/engines 0.17.0 (E34 insurance)",
+      "originMainSha": "2fdca8fad8cd7ea12b3f105dccef48cbf4887a4d",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 2,
+      "dirtySample": [
+        "?? dist-kvf/",
+        "?? reports/"
+      ]
+    },
+    {
+      "repo": "kiorly-dental",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly-dental",
+      "present": true,
+      "branch": "main",
+      "headSha": "fa7244069c9e443b71e9556f6a8572438dab9026",
+      "shortSha": "fa7244069c9e",
+      "subject": "chore(engines): vendor @kiorex/engines 0.17.0 (E34 insurance)",
+      "originMainSha": "fa7244069c9e443b71e9556f6a8572438dab9026",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorly",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorly",
+      "present": true,
+      "branch": "main",
+      "headSha": "a8b1bff2ef5c0f5df7233c434e5e55b759e88276",
+      "shortSha": "a8b1bff2ef5c",
+      "subject": "fix(brand): lift dark theme surfaces to medium grey",
+      "originMainSha": "a8b1bff2ef5c0f5df7233c434e5e55b759e88276",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorex-platform",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-platform",
+      "present": true,
+      "branch": "fix/closure-v3-patientref-finops",
+      "headSha": "005cd628263391dc0bfce68da0811d314fb1d939",
+      "shortSha": "005cd6282633",
+      "subject": "fix(ci): retry intake rate-limit reset on PG pool timeouts",
+      "originMainSha": "d3d9bce83fca3bb18dd091f09c6c26a6e8f3669e",
+      "aheadBehindVsOriginMain": "4\t0",
+      "dirtyCount": 3,
+      "dirtySample": [
+        "?? _wt/",
+        "?? dist-release-cdo/",
+        "?? reports/"
+      ]
+    },
+    {
+      "repo": "kiorex-contracts",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-contracts",
+      "present": true,
+      "branch": "main",
+      "headSha": "591c1bb04499ffb3c352ff8e089dd4cf3caaed47",
+      "shortSha": "591c1bb04499",
+      "subject": "feat(flags): 1.81.0 E34 insurance programme scaffolds",
+      "originMainSha": "591c1bb04499ffb3c352ff8e089dd4cf3caaed47",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorex-account",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-account",
+      "present": true,
+      "branch": "main",
+      "headSha": "a5c72c2542afcadda35702cbb39b16ab8fd6ba95",
+      "shortSha": "a5c72c2542af",
+      "subject": "fix(a11y): dark-theme muted text meets WCAG AA on medium grey",
+      "originMainSha": "a5c72c2542afcadda35702cbb39b16ab8fd6ba95",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorex-patient-identity",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-patient-identity",
+      "present": true,
+      "branch": "main",
+      "headSha": "957a246ab458f6d1c21c2dcda68bc0fbaf93496c",
+      "shortSha": "957a246ab458",
+      "subject": "docs(readme): status and documentation block (BUILT / FIXTURE_TESTED / SIMULATED / OFF / UNVERIFIED), links to the diagram atlas and handoff [skip ci]",
+      "originMainSha": "104865c8055248336a53bc89e14d9b54cbd795f8",
+      "aheadBehindVsOriginMain": "0\t3",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorex-erx-core",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-erx-core",
+      "present": true,
+      "branch": "main",
+      "headSha": "5a36f7dbe3cab06d690c14fabd8c777e287620b9",
+      "shortSha": "5a36f7dbe3ca",
+      "subject": "test(e16,safety-p0): lock the controlled-medicine rules: flag or schedule text blocks, unknown never overrides, no trust level or policy lifts CONTROLLED, parser refuses to configure it [skip ci]",
+      "originMainSha": "5a36f7dbe3cab06d690c14fabd8c777e287620b9",
+      "aheadBehindVsOriginMain": "0\t0",
+      "dirtyCount": 0,
+      "dirtySample": []
+    },
+    {
+      "repo": "kiorex-pay-contract",
+      "path": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/kiorex-pay-contract",
+      "present": true,
+      "branch": "main",
+      "headSha": "578d8fba60f2c05841d3e7099e582dfea506637d",
+      "shortSha": "578d8fba60f2",
+      "subject": "docs(readme): status and documentation block (BUILT / FIXTURE_TESTED / SIMULATED / OFF / UNVERIFIED), links to the diagram atlas and handoff [skip ci]",
+      "originMainSha": "2fe9244405e04d2e1be04e2793a50e975c9cac6c",
+      "aheadBehindVsOriginMain": "0\t9",
+      "dirtyCount": 0,
+      "dirtySample": []
+    }
+  ]
+}

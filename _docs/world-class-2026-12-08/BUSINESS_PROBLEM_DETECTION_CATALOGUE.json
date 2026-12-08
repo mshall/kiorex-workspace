@@ -1,0 +1,117 @@
+{
+  "programme": "World-Class Vertical Product Excellence v2.0",
+  "artifact": "BUSINESS_PROBLEM_DETECTION_CATALOGUE",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-08",
+  "status": "BUILT_DRAFT",
+  "evidenceConfidence": "UNVERIFIED",
+  "actionLifecycle": [
+    "DETECTED",
+    "UNDER_REVIEW",
+    "ASSIGNED",
+    "APPROVAL_REQUIRED",
+    "APPROVED",
+    "IN_PROGRESS",
+    "COMPLETED",
+    "VERIFIED",
+    "DISMISSED",
+    "REOPENED"
+  ],
+  "rules": [
+    {
+      "id": "BP.FIN.REV_DECLINE",
+      "category": "financial",
+      "severity": "P0",
+      "detection": "FI.REV.BOOKED current period < prior comparable period by thresholdPct (default 10)",
+      "evidence": ["period_totals", "volume_by_service", "price_changes", "discount_totals", "refund_totals"],
+      "causalPolicy": "hypothesis_only_until_confirmed",
+      "recommendedActions": ["review_volume", "review_mix", "review_discounts", "review_staffing"],
+      "autoExecute": false
+    },
+    {
+      "id": "BP.FIN.AR_GROWTH",
+      "category": "financial",
+      "severity": "P0",
+      "detection": "FI.AR.OUTSTANDING 90+ bucket growth vs prior month above threshold",
+      "recommendedActions": ["payment_reminders_consented", "review_insurance_settlements", "writeoff_approval_queue"],
+      "autoExecute": false
+    },
+    {
+      "id": "BP.FIN.UNRECONCILED_CASH",
+      "category": "financial",
+      "severity": "P0",
+      "detection": "cashier_shift variance absolute > org threshold or unreconciled card settlements > N",
+      "recommendedActions": ["reconcile_shift", "review_duplicate_refunds"],
+      "autoExecute": false
+    },
+    {
+      "id": "BP.OPS.NO_SHOW_SPIKE",
+      "category": "operational",
+      "severity": "P1",
+      "detection": "no_show_rate > baseline + delta",
+      "recommendedActions": ["waitlist_fill", "reminder_audit", "deposit_policy_review"],
+      "autoExecute": false
+    },
+    {
+      "id": "BP.INV.NEAR_EXPIRY",
+      "category": "inventory",
+      "severity": "P0",
+      "detection": "sellable lots within expiryWindowDays with on_hand > 0",
+      "verticals": ["pharmacy", "laboratory", "dental", "radiology", "clinic_nurse"],
+      "recommendedActions": ["inter_branch_transfer", "supplier_return_if_eligible", "promotion_within_policy"],
+      "autoExecute": false
+    },
+    {
+      "id": "BP.INV.STOCKOUT_HIGH_DEMAND",
+      "category": "inventory",
+      "severity": "P0",
+      "detection": "stockout on SKU with positive demand estimate while another branch has surplus",
+      "verticals": ["pharmacy"],
+      "recommendedActions": ["transfer_before_purchase"],
+      "autoExecute": false
+    },
+    {
+      "id": "BP.LAB.TAT_BREACH",
+      "category": "operational",
+      "severity": "P0",
+      "detection": "open specimens exceeding configured TAT target by test/department",
+      "verticals": ["laboratory"],
+      "recommendedActions": ["worklist_rebalance", "instrument_health_check", "staffing_review"],
+      "autoExecute": false
+    },
+    {
+      "id": "BP.LAB.QC_FAILURE",
+      "category": "quality_safety",
+      "severity": "P0",
+      "detection": "Westgard rule failure or QC block active",
+      "verticals": ["laboratory"],
+      "recommendedActions": ["hold_autoverification", "rerun_qc", "ncr_capa"],
+      "clinicalGovernance": "deterministic_lab_rules_only",
+      "autoExecute": false
+    },
+    {
+      "id": "BP.RAD.REPORT_TAT",
+      "category": "operational",
+      "severity": "P1",
+      "detection": "unsigned reports past priority TAT",
+      "verticals": ["radiology"],
+      "recommendedActions": ["workload_rebalance", "credential_check"],
+      "autoExecute": false
+    },
+    {
+      "id": "BP.NURSE.UNFILLED_VISITS",
+      "category": "operational",
+      "severity": "P0",
+      "detection": "visits without eligible assignment within SLA",
+      "verticals": ["nurse"],
+      "recommendedActions": ["emergency_replacement", "shift_offer"],
+      "hardConstraints": ["credentials", "skills", "scope", "hours"],
+      "autoExecute": false
+    }
+  ],
+  "recommendationPolicy": {
+    "aiMay": ["summarize_evidence", "rank_actions", "explain_uncertainty"],
+    "aiMustNot": ["fabricate_metrics", "approve_refunds", "move_money", "alter_clinical_orders"],
+    "authorizationRequiredFor": ["refunds", "writeoffs", "external_purchase_orders", "transfers_above_threshold"]
+  }
+}

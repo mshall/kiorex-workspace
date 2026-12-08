@@ -1,0 +1,115 @@
+{
+  "programme": "World-Class Vertical Product Excellence v2.0",
+  "artifact": "FINANCIAL_METRIC_DEFINITIONS",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-08",
+  "status": "BUILT_DRAFT",
+  "evidenceConfidence": "UNVERIFIED",
+  "architectureRules": [
+    "No second financial ledger",
+    "Never present booked revenue as collected cash",
+    "Never present gross profit as net profit",
+    "Never mix Kiorly platform SaaS revenue with provider healthcare revenue",
+    "Deterministic calculations are authoritative; AI may explain only",
+    "Insurance RCM metrics owned by E34 where claim-specific"
+  ],
+  "metricOwners": {
+    "sharedEngines": "@kiorex/engines (planned business-metrics + existing ledger-export)",
+    "kvfReporting": "@kiorly/vertical-framework reporting KPI defs",
+    "productRevenue": "per-product Invoice/Payment/RevenueEntry tables",
+    "kiorlyPay": "platform pay ledger (provider settlement only)",
+    "insuranceE34": "insurance-core / insurance-rcm"
+  },
+  "metrics": [
+    {
+      "id": "FI.REV.BOOKED",
+      "name": "Booked revenue",
+      "definition": "Sum of issued invoice totals (or postRevenue entries) in period, before refunds/write-offs, in market currency minor units.",
+      "basis": "accrual_or_invoice",
+      "notEqualTo": ["FI.CASH.COLLECTED"],
+      "dimensions": ["org", "branch", "service", "provider", "channel", "payerType"],
+      "refresh": "on_read_or_materialized_hourly",
+      "completenessNote": "Requires product invoice completeness; missing cost data does not affect this metric."
+    },
+    {
+      "id": "FI.CASH.COLLECTED",
+      "name": "Cash collections",
+      "definition": "Sum of settled patient/provider payments received in period (cashier + card + bank), excluding unsettled intents.",
+      "basis": "cash",
+      "notEqualTo": ["FI.REV.BOOKED"],
+      "dimensions": ["org", "branch", "tender", "cashierShift"],
+      "refresh": "on_read"
+    },
+    {
+      "id": "FI.AR.OUTSTANDING",
+      "name": "Accounts receivable outstanding",
+      "definition": "Issued invoice balances unpaid as of asOfDate, aged by due date buckets 0-30/31-60/61-90/90+.",
+      "basis": "open_items",
+      "dimensions": ["org", "branch", "payerClass", "patientOrPayer"],
+      "refresh": "on_read"
+    },
+    {
+      "id": "FI.AP.SUPPLIER",
+      "name": "Supplier payables outstanding",
+      "definition": "Approved supplier invoice balances unpaid (Pharmacy/Lab procurement).",
+      "basis": "open_items",
+      "dimensions": ["org", "branch", "supplier"],
+      "refresh": "on_read",
+      "verticals": ["pharmacy", "laboratory", "dental", "radiology"]
+    },
+    {
+      "id": "FI.MARGIN.GROSS",
+      "name": "Gross margin",
+      "definition": "Booked revenue minus direct cost of goods/services where cost data exists; exclude overhead.",
+      "basis": "estimated_when_costs_incomplete",
+      "requires": ["direct_cost_inputs"],
+      "confidenceField": "costDataCompletenessPct",
+      "dimensions": ["org", "branch", "skuOrService"],
+      "refresh": "on_read"
+    },
+    {
+      "id": "FI.MARGIN.CONTRIBUTION",
+      "name": "Contribution margin",
+      "definition": "Gross margin minus configurable allocated variable costs (staff share, delivery, payment fees) when configured.",
+      "basis": "estimated",
+      "notEqualTo": ["statutory_operating_profit"],
+      "dimensions": ["org", "branch", "service"],
+      "refresh": "on_read"
+    },
+    {
+      "id": "FI.CF.FORECAST_30D",
+      "name": "30-day cash flow estimate",
+      "definition": "Projected net cash from historical collection rates, open AR expected receipts, scheduled AP, recurring expenses; clearly labelled ESTIMATE.",
+      "basis": "estimate",
+      "scenarios": ["expected", "conservative", "delayed_insurer", "reduced_demand"],
+      "refresh": "daily"
+    },
+    {
+      "id": "FI.LEAK.DISCOUNT_RATE",
+      "name": "Discount intensity",
+      "definition": "Discount amount / gross before discount in period; flag when above org threshold.",
+      "basis": "invoice_lines",
+      "dimensions": ["org", "branch", "cashier", "provider"]
+    },
+    {
+      "id": "FI.PLATFORM.EXCLUDE",
+      "name": "Platform SaaS revenue (excluded from provider FI)",
+      "definition": "Kiorly subscription/invoice amounts. Must never appear in provider Financial Control Center totals.",
+      "basis": "kiorly_invoice",
+      "visibility": "platform_ops_only"
+    }
+  ],
+  "verticalProfitabilityHooks": {
+    "clinic": ["per_consultation", "per_procedure", "doctor_contribution", "room_utilization"],
+    "dental": ["per_procedure", "per_treatment_plan", "lab_outsource_cost", "chair_contribution"],
+    "pharmacy": ["sku_gross_margin", "basket_margin", "expiry_loss", "inventory_capital"],
+    "laboratory": ["cost_per_test", "reagent_cost", "analyzer_utilization", "referral_lab_fee"],
+    "radiology": ["cost_per_modality_exam", "contrast_cost", "radiologist_cost", "modality_utilization"],
+    "nurse": ["cost_per_visit", "travel_cost", "overtime", "shift_profitability"]
+  },
+  "nextImplementation": [
+    "Add @kiorex/engines business-metrics.ts with pure functions + fixtures (0.18.0 bump)",
+    "Wire KVF reporting KPI defs to these IDs",
+    "Product adapters expose authorized read models only (no ad-hoc SQL)"
+  ]
+}

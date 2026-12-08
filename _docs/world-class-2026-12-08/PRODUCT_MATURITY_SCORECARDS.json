@@ -1,0 +1,59 @@
+{
+  "programme": "World-Class Vertical Product Excellence v2.0",
+  "generatedAt": "2026-12-08",
+  "method": "Weighted dimensions per §79; verified score only counts evidence-backed credit; no inherited 4 Dec scores",
+  "target": { "verifiedWeighted": 90, "releaseCriticalMinLevel": "L4", "criticalDefects": 0 },
+  "scorecards": [
+    {
+      "product": "clinic",
+      "verifiedWeighted": 74,
+      "evidenceCoveragePct": 65,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "Live pilot DEPLOYED; CM/Nurse flags OFF; FI UI not wired; Gate D open"
+    },
+    {
+      "product": "pharmacy",
+      "verifiedWeighted": 76,
+      "evidenceCoveragePct": 70,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "kx-test DEPLOYED; forecasting depth shallow; Pay OFF; catalogue source human"
+    },
+    {
+      "product": "laboratory",
+      "verifiedWeighted": 70,
+      "evidenceCoveragePct": 60,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "Excluded from prior 74-row matrix; hardware UNVERIFIED; message dedupe P0 open"
+    },
+    {
+      "product": "dental",
+      "verifiedWeighted": 75,
+      "evidenceCoveragePct": 72,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "FIXTURE_TESTED; imaging adapter PARTIAL; counsel gates; axe auto-deploy debt"
+    },
+    {
+      "product": "radiology",
+      "verifiedWeighted": 72,
+      "evidenceCoveragePct": 70,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "Orthanc PROTOCOL_TESTED; edge OFF; teleradiology SCOPE_RECORDED; embed CSP ops"
+    },
+    {
+      "product": "nurse",
+      "verifiedWeighted": 71,
+      "evidenceCoveragePct": 55,
+      "releaseDecision": "CONDITIONAL_GO",
+      "notes": "Clinic edition; field/offline FIXTURE; device UNVERIFIED; dispatch soft-opt only"
+    },
+    {
+      "product": "financial_intelligence",
+      "verifiedWeighted": 40,
+      "evidenceCoveragePct": 25,
+      "releaseDecision": "NO_GO",
+      "notes": "engines 0.18.0 business-metrics FIXTURE_TESTED; product Control Centers not wired"
+    }
+  ],
+  "globalEnablement": "NO_GO",
+  "flags": "unchanged OFF for launch-locked capabilities"
+}
