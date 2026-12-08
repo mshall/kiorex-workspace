@@ -64,6 +64,20 @@ export function receivablesAgeing(rows: ReceivableRow[], currency: string, asOfD
   return { currency, asOfDay, buckets, byPayer, totalOutstandingMinor: total };
 }
 
+/**
+ * Original receivable open date: first SUBMITTED (or first APPROVED if never submitted in history).
+ * Never use latest `updatedAt` — amendments must not reset ageing.
+ */
+export function claimReceivableOpenedOn(c: InsuranceClaim, openedOnFallback: string): string {
+  const hist = Array.isArray(c.history) ? c.history : [];
+  const submitted = hist.find((h) => h.status === "SUBMITTED");
+  const approved = hist.find((h) => h.status === "APPROVED" || h.status === "PARTIALLY_APPROVED" || h.status === "IN_REVIEW");
+  const draft = hist[0];
+  const at = submitted?.at ?? approved?.at ?? draft?.at ?? c.updatedAt;
+  const day = typeof at === "string" && at.length >= 10 ? at.slice(0, 10) : openedOnFallback;
+  return day || openedOnFallback;
+}
+
 /** Build receivable rows from insurance-core claims (approved / in-flight). */
 export function receivablesFromClaims(claims: InsuranceClaim[], asOfDay: string, openedOnFallback: string): ReceivableRow[] {
   const out: ReceivableRow[] = [];
@@ -79,7 +93,7 @@ export function receivablesFromClaims(claims: InsuranceClaim[], asOfDay: string,
       currency: c.currency,
       outstandingMinor: outstanding,
       asOfDay,
-      openedOn: (c.updatedAt.slice(0, 10) || openedOnFallback),
+      openedOn: claimReceivableOpenedOn(c, openedOnFallback),
       deniedMinor: c.status === "PARTIALLY_APPROVED" ? c.totalMinor - (c.approvedMinor ?? 0) : undefined,
     });
   }

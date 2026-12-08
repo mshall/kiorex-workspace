@@ -101,9 +101,15 @@ test("RCM: ageing buckets, remittance match, funding split invariant, metrics de
   book.submit("o1", "c1", "2026-10-01T11:00:00Z");
   book.adjudicate("o1", "c1", { approvedMinor: [80_000], at: "2026-10-05T10:00:00Z" });
   const rows = rcm.receivablesFromClaims(book.list("o1"), "2026-12-08", "2026-10-01");
+  assert.equal(rows[0]!.openedOn, "2026-10-01"); // first SUBMITTED, not post-adjudication updatedAt
   const age = rcm.receivablesAgeing(rows, "EGP", "2026-12-08");
   assert.equal(age.totalOutstandingMinor, 80_000);
   assert.ok(age.buckets.OVER_90.amountMinor === 80_000 || age.buckets["61_90"].amountMinor === 80_000);
+
+  // Amendment (updatedAt moves) must not rejuvenate the receivable.
+  book.list("o1")[0]!.updatedAt = "2026-12-07T23:00:00Z";
+  const rows2 = rcm.receivablesFromClaims(book.list("o1"), "2026-12-08", "2026-10-01");
+  assert.equal(rows2[0]!.openedOn, "2026-10-01");
 
   const { matches } = rcm.matchRemittances(
     [{ claimId: "c1", externalClaimRef: "EXT-1", expectedMinor: 80_000, currency: "EGP" }],
