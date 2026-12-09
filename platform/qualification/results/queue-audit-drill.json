@@ -1,0 +1,59 @@
+{
+ "queue": {
+  "events": 3000,
+  "committed": 2684,
+  "abortedTransactions": 316,
+  "outboxRows": 2684,
+  "orphanOutboxRowsFromAbortedTx": 0,
+  "committedWithoutOutboxRow": 0,
+  "appliedEffects": 2684,
+  "duplicatedEffects": 0,
+  "crossOrgEffects": 0,
+  "sentWithoutEffect": 0,
+  "deadOutbound": 0,
+  "deadInbound": 0,
+  "deliveries": 3266,
+  "duplicateDeliveriesAbsorbed": 300,
+  "enqueueMs": 3018,
+  "drainMs": 10727,
+  "eventsPerSecond": 250,
+  "crossOrgReplayReset": 0,
+  "ownOrgReplayReset": 5
+ },
+ "audit": {
+  "untouched": {
+   "detected": false,
+   "reasons": []
+  },
+  "editRow": {
+   "detected": true,
+   "reasons": [
+    "HASH_MISMATCH"
+   ]
+  },
+  "deleteRow": {
+   "detected": true,
+   "reasons": [
+    "ROW_COUNT_MISMATCH"
+   ]
+  },
+  "insertBackdatedRow": {
+   "detected": true,
+   "reasons": [
+    "ROW_COUNT_MISMATCH"
+   ]
+  },
+  "deleteSealedCheckpointMiddle": {
+   "detected": true,
+   "reasons": [
+    "SEQ_GAP",
+    "CHECKPOINT_CHAIN_BROKEN",
+    "ROW_COUNT_MISMATCH"
+   ]
+  },
+  "truncateNewestCheckpointAndRows": {
+   "detected": false,
+   "reasons": []
+  }
+ }
+}

@@ -1,0 +1,2 @@
+{"archiveTimeoutS":10,"writeSeconds":47,"lastCommittedRow":195,"lastRecoveredRow":164,"lostRows":31,"rpoSeconds":7.5,"rtoMs":5491,"recovered":true}
+{"archiveTimeoutS":60,"writeSeconds":100,"lastCommittedRow":417,"lastRecoveredRow":244,"lostRows":173,"rpoSeconds":41.8,"rtoMs":5292,"recovered":true}
