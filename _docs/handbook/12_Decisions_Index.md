@@ -69,5 +69,6 @@
 | ADR-108 | Patient feedback engine (one review, asked once, by Kiorex) | Accepted | [file](../adr/ADR-108-patient-feedback-engine.md) |
 | ADR-109 | Shared Provider Onboarding & Credentialing Engine (E09 composition) | Accepted | [file](../adr/ADR-109-provider-onboarding-credentialing-engine.md) |
 | ADR-110 | Consent-based patient marketplace acquisition (Kiorly → Kiorex) | Accepted | [file](../adr/ADR-110-consent-based-patient-marketplace-acquisition.md) |
-| ADR-111 | Paper tokens, primary colour and one dashboard engine in the brand kit | Proposed | [file](../adr/ADR-111-paper-tokens-and-dashboard-engine.md) |
+| ADR-111 | Health Twin 3D is a shared engine (E51) | Accepted | [file](../adr/ADR-111-health-twin-shared-engine.md) |
+| ADR-112 | Paper tokens, primary colour and one dashboard engine in the brand kit | Proposed | [file](../adr/ADR-112-paper-tokens-and-dashboard-engine.md) |
 <!-- ADR-TABLE:END -->

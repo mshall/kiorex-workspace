@@ -1,6 +1,6 @@
 # Twinlit Paper modernisation: Phase A audit (10 Dec 2026)
 
-Brief: `Kiorex_Kiorly_Twinlit_Paper_UI_UX_Unified_Master_Prompt.md` (founder). It supersedes `_docs/design/PAPER_CARD_SPEC.md` where they differ. Decisions: `_docs/adr/ADR-111-paper-tokens-and-dashboard-engine.md`. Pages: `PAGE_INVENTORY.md`.
+Brief: `Kiorex_Kiorly_Twinlit_Paper_UI_UX_Unified_Master_Prompt.md` (founder). It supersedes `_docs/design/PAPER_CARD_SPEC.md` where they differ. Decisions: `_docs/adr/ADR-112-paper-tokens-and-dashboard-engine.md`. Pages: `PAGE_INVENTORY.md`.
 
 ## Primary colour: what the code says
 

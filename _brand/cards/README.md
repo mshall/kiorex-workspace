@@ -32,4 +32,4 @@ Board (`.kc-board`, `.kc-paper`, `.kc-span2`), Card (`--hero`, default, `--dense
 3. Render `<Dashboard registry template who store storeKey labels title category renderWidget />`. `renderWidget` returns a `Card` that loads its own data and shows its own states.
 4. Implement `LayoutStore` on the product's authenticated API (additive table: person, tenant, product, dashboard, context, layout JSON, revision). The server takes person and tenant from the session and re-checks ids. `createMemoryStore` is for tests and previews only: do not offer saving without a real store.
 
-A new product registers its own widgets and template; the engine does not change (`dashboard.node.test.mjs` does exactly that with a fixture). Rationale: ADR-111.
+A new product registers its own widgets and template; the engine does not change (`dashboard.node.test.mjs` does exactly that with a fixture). Rationale: ADR-112.
