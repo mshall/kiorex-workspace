@@ -1,0 +1,787 @@
+{
+ "repos": {
+  "workspace": {
+   "sha": "f71b8ff",
+   "gitleaks": {
+    "exit": 1,
+    "findings": 30,
+    "inCurrentTree": 30,
+    "byRule": [
+     [
+      "generic-api-key",
+      24
+     ],
+     [
+      "curl-auth-user",
+      2
+     ],
+     [
+      "jwt",
+      2
+     ],
+     [
+      "stripe-access-token",
+      1
+     ],
+     [
+      "curl-auth-header",
+      1
+     ]
+    ],
+    "currentTreeFiles": [
+     "_docs/final-closure-2026-12-09/D_SURGICAL_CLOSURE_REGISTER.md [generic-api-key]",
+     "platform/traceability/e2e-coverage-matrix.json [generic-api-key]",
+     "platform/traceability/xp-run-results.json [generic-api-key]",
+     "e2e/scripts/xp-stack.sh [generic-api-key]",
+     "e2e/src/xp-pay.ts [generic-api-key]",
+     "_docs/payments/evidence/ws5-rad-dental-joint-platform-side.int.spec.ts.txt [generic-api-key]",
+     "_docs/payments/evidence/ws5-lab-joint-platform-side.int.spec.ts.txt [generic-api-key]",
+     "platform/test/secret-store.test.ts [generic-api-key]",
+     "e2e/scripts/xp-stack.sh [curl-auth-user]",
+     "platform/ops/results/api-load-100.json [jwt]",
+     "platform/ops/results/api-load-1000.json [jwt]",
+     "e2e/scripts/sec-stack.sh [generic-api-key]",
+     "e2e/kx-test-mobile/tests/10-patient-app.spec.ts [generic-api-key]",
+     "e2e/test/28-growth-platform-journeys.e2e.ts [stripe-access-token]",
+     "TEST_DATA.md [curl-auth-header]"
+    ]
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "___docs_decks.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 2,
+     "critical": 0,
+     "total": 2,
+     "packages": [
+      "image-size",
+      "pptxgenjs"
+     ]
+    },
+    "___docs_decks.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 2,
+     "critical": 0,
+     "total": 2,
+     "packages": [
+      "image-size",
+      "pptxgenjs"
+     ]
+    },
+    "___docs_pdf.audit": {
+     "info": 0,
+     "low": 2,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 2,
+     "packages": []
+    },
+    "___docs_pdf.auditprod": {
+     "info": 0,
+     "low": 2,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 2,
+     "packages": []
+    },
+    "__e2e.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "__e2e.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 15,
+    "actionsNotPinnedToSha": 15
+   }
+  },
+  "clinics-management": {
+   "sha": "ad3fa4a7",
+   "gitleaks": {
+    "exit": 1,
+    "findings": 16,
+    "inCurrentTree": 16,
+    "byRule": [
+     [
+      "generic-api-key",
+      13
+     ],
+     [
+      "stripe-access-token",
+      2
+     ],
+     [
+      "curl-auth-header",
+      1
+     ]
+    ],
+    "currentTreeFiles": [
+     "apps/api/src/onboarding/workflow/provider-application-contract.node.test.ts [generic-api-key]",
+     "apps/api/src/messaging/appointment-reminder.scheduler.ts [generic-api-key]",
+     "apps/api/src/kiorex/commission-statement-signing.node.test.ts [generic-api-key]",
+     "apps/api/src/messaging/msg-real-clinic.node.test.ts [generic-api-key]",
+     "apps/api/src/promotions/promotion-reserve-busy.node.test.ts [generic-api-key]",
+     "apps/api/src/marketplace/fixtures/intake-signing-vectors.json [generic-api-key]",
+     "apps/api/src/billing-platform/payment-gateways/vendor-psp.gateways.node.test.ts [generic-api-key]",
+     "apps/api/src/billing-platform/payment-gateways/vendor-psp.gateways.node.test.ts [stripe-access-token]",
+     "apps/api/src/messaging/providers/providers-real-mode.node.test.ts [generic-api-key]",
+     "apps/api/src/signup/signup-provision.service.ts [generic-api-key]",
+     "apps/api/src/messaging/messaging.service.ts [generic-api-key]",
+     "Docs/README.md [curl-auth-header]"
+    ]
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 2,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 2,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 1,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 1,
+     "packages": []
+    },
+    "__infra.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 2,
+     "high": 0,
+     "critical": 0,
+     "total": 2,
+     "packages": []
+    },
+    "__infra.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 47,
+    "actionsNotPinnedToSha": 47
+   }
+  },
+  "kiorex-platform": {
+   "sha": "39c03be5",
+   "gitleaks": {
+    "exit": 1,
+    "findings": 90,
+    "inCurrentTree": 84,
+    "byRule": [
+     [
+      "generic-api-key",
+      78
+     ],
+     [
+      "stripe-access-token",
+      8
+     ],
+     [
+      "aws-access-token",
+      4
+     ]
+    ],
+    "currentTreeFiles": [
+     "apps/api/test/reference-catalogue.int.spec.ts [generic-api-key]",
+     "apps/api/test/feedback.int.spec.ts [generic-api-key]",
+     "apps/api/test/survey.int.spec.ts [generic-api-key]",
+     "apps/api/src/pay/provider-bound.unit.spec.ts [generic-api-key]",
+     "apps/api/test/dental-care-pay.int.spec.ts [generic-api-key]",
+     "apps/api/test/pay-product-callbacks.int.spec.ts [generic-api-key]",
+     "apps/api/src/ops/internal-dashboards.service.ts [generic-api-key]",
+     "apps/api/src/comms/web-push.unit.spec.ts [generic-api-key]",
+     "apps/api/test/comms-admin.int.spec.ts [generic-api-key]",
+     "apps/api/test/imaging-marketplace.int.spec.ts [generic-api-key]",
+     "apps/api/src/channel-config/channel-config.unit.spec.ts [stripe-access-token]",
+     "apps/api/src/channel-config/channel-config.unit.spec.ts [aws-access-token]",
+     "apps/api/src/channel-config/provider-contract.messaging.unit.spec.ts [generic-api-key]",
+     "apps/api/src/channel-config/provider-contract.messaging.unit.spec.ts [aws-access-token]",
+     "apps/api/test/pay-stripe.int.spec.ts [generic-api-key]",
+     "apps/api/test/channel-config.int.spec.ts [generic-api-key]",
+     "apps/api/src/passport/passport-core.unit.spec.ts [generic-api-key]",
+     "apps/api/test/health-passport.int.spec.ts [generic-api-key]",
+     "apps/mobile/src/__tests__/passport.test.tsx [generic-api-key]",
+     "apps/web/src/__tests__/passport.test.tsx [generic-api-key]",
+     "apps/api/test/diagnostics-orders.int.spec.ts [generic-api-key]",
+     "apps/api/test/rx-security.int.spec.ts [generic-api-key]",
+     "apps/api/test/leads.int.spec.ts [generic-api-key]",
+     "apps/api/src/growth/config/growth-defaults.ts [generic-api-key]",
+     "apps/api/src/pay/pay-unified.unit.spec.ts [generic-api-key]",
+     "apps/api/src/messaging/real-mode-gate.unit.spec.ts [generic-api-key]",
+     "apps/api/src/common/providers/vendors/email-sms-vendors.unit.spec.ts [generic-api-key]",
+     "apps/api/src/messaging/messaging-config.unit.spec.ts [generic-api-key]",
+     "apps/api/src/messaging/messaging-config.unit.spec.ts [aws-access-token]",
+     "apps/api/test/messaging-real.int.spec.ts [generic-api-key]",
+     "apps/api/test/pay-fixtures.ts [generic-api-key]",
+     "apps/api/test/integrations-center.int.spec.ts [generic-api-key]",
+     "apps/api/test/growth-loyalty.int.spec.ts [generic-api-key]",
+     "apps/api/src/growth/recommendations/assert-aggregate-only.unit.spec.ts [generic-api-key]",
+     "apps/api/test/growth-referral.int.spec.ts [generic-api-key]",
+     "apps/api/src/growth/admin/growth-admin.unit.spec.ts [stripe-access-token]",
+     "apps/api/src/common/security.ts [generic-api-key]",
+     "apps/api/test/growth-admin.int.spec.ts [stripe-access-token]",
+     "apps/api/src/public-site/search-engines.unit.spec.ts [generic-api-key]",
+     "apps/api/test/public-site-seo.int.spec.ts [generic-api-key]",
+     "apps/mobile/src/lib/growthConsent.ts [generic-api-key]",
+     "apps/api/test/partner-routing.int.spec.ts [generic-api-key]",
+     "apps/api/src/common/providers/vendors/vendors.unit.spec.ts [stripe-access-token]",
+     "apps/api/src/common/providers/vendors/vendors.unit.spec.ts [generic-api-key]",
+     "apps/mobile/src/__tests__/visitStatus.test.tsx [generic-api-key]",
+     "apps/api/src/common/providers/providers.unit.spec.ts [generic-api-key]",
+     "apps/api/test/providers.int.spec.ts [generic-api-key]",
+     "apps/api/test/nurse-lab.int.spec.ts [generic-api-key]",
+     "apps/api/.env.example [generic-api-key]",
+     "apps/api/src/common/config.ts [generic-api-key]"
+    ]
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 1,
+     "moderate": 18,
+     "high": 0,
+     "critical": 0,
+     "total": 19,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "__apps_mobile.audit": {
+     "info": 0,
+     "low": 2,
+     "moderate": 1,
+     "high": 0,
+     "critical": 1,
+     "total": 4,
+     "packages": [
+      "cross-spawn"
+     ]
+    },
+    "__apps_mobile.auditprod": {
+     "info": 0,
+     "low": 2,
+     "moderate": 1,
+     "high": 0,
+     "critical": 1,
+     "total": 4,
+     "packages": [
+      "cross-spawn"
+     ]
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 47,
+    "actionsNotPinnedToSha": 14
+   }
+  },
+  "kiorex-account": {
+   "sha": "2ef4671",
+   "gitleaks": {
+    "exit": 1,
+    "findings": 5,
+    "inCurrentTree": 5,
+    "byRule": [
+     [
+      "generic-api-key",
+      5
+     ]
+    ],
+    "currentTreeFiles": [
+     "test/client-overrides.test.ts [generic-api-key]",
+     "apps/dev-idp/test/client-overrides.test.ts [generic-api-key]",
+     "packages/otp-sender/test/providers.test.ts [generic-api-key]",
+     "README.md [generic-api-key]"
+    ]
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 36,
+    "actionsNotPinnedToSha": 36
+   }
+  },
+  "kiorex-contracts": {
+   "sha": "ca33cfb",
+   "gitleaks": {
+    "exit": 1,
+    "findings": 11,
+    "inCurrentTree": 11,
+    "byRule": [
+     [
+      "generic-api-key",
+      11
+     ]
+    ],
+    "currentTreeFiles": [
+     "test/survey-token-1.68.test.ts [generic-api-key]",
+     "test/survey-token-1.63.test.ts [generic-api-key]",
+     "test/growth-1.12.test.ts-E [generic-api-key]",
+     "flags/catalogue.json [generic-api-key]",
+     "src/generated/flags.ts [generic-api-key]",
+     "test/growth-1.12.test.ts [generic-api-key]",
+     "fixtures/nurse-lab-handoff-v1.6.json [generic-api-key]",
+     "events/examples/LabOrderPlaced.example.json [generic-api-key]",
+     "scripts/event-defs.mjs [generic-api-key]",
+     "src/generated/events.ts [generic-api-key]"
+    ]
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 4,
+    "actionsNotPinnedToSha": 4
+   }
+  },
+  "kiorex-patient-identity": {
+   "sha": "d30fcc4",
+   "gitleaks": {
+    "exit": 1,
+    "findings": 2,
+    "inCurrentTree": 2,
+    "byRule": [
+     [
+      "generic-api-key",
+      2
+     ]
+    ],
+    "currentTreeFiles": [
+     "src/tokens.ts [generic-api-key]",
+     "test/blind-completeness-relationships.test.ts [generic-api-key]"
+    ]
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 3,
+    "actionsNotPinnedToSha": 0
+   }
+  },
+  "kiorex-pay-contract": {
+   "sha": "2fe9244",
+   "gitleaks": {
+    "exit": 0,
+    "findings": 0,
+    "inCurrentTree": 0,
+    "byRule": [],
+    "currentTreeFiles": []
+   },
+   "audit": {},
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 9,
+    "actionsNotPinnedToSha": 9
+   }
+  },
+  "kiorex-erx-core": {
+   "sha": "5a36f7d",
+   "gitleaks": {
+    "exit": 0,
+    "findings": 0,
+    "inCurrentTree": 0,
+    "byRule": [],
+    "currentTreeFiles": []
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 0,
+    "actionsNotPinnedToSha": 0
+   }
+  },
+  "kiorly-pharmacy": {
+   "sha": "a21472e",
+   "gitleaks": {
+    "exit": 1,
+    "findings": 14,
+    "inCurrentTree": 14,
+    "byRule": [
+     [
+      "generic-api-key",
+      14
+     ]
+    ],
+    "currentTreeFiles": [
+     "apps/api/test/comms-hub.e2e.test.ts [generic-api-key]",
+     "apps/api/test/ledger-invariants.e2e.test.ts [generic-api-key]",
+     "apps/api/test/fake-reference-feed.ts [generic-api-key]",
+     "apps/web/e2e/fake-reference-feed.ts [generic-api-key]",
+     "apps/web/playwright.reference.config.ts [generic-api-key]",
+     "apps/api/src/modules/growth/commission-statement-signing.node.test.ts [generic-api-key]",
+     "apps/api/src/providers/vendor-kit.node.test.ts [generic-api-key]",
+     "apps/api/test/tenancy.e2e.test.ts [generic-api-key]",
+     "apps/api/test/rx-dispense.e2e.test.ts [generic-api-key]"
+    ]
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 2,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 2,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 38,
+    "actionsNotPinnedToSha": 38
+   }
+  },
+  "kiorly-lab": {
+   "sha": "dca9505",
+   "gitleaks": {
+    "exit": 1,
+    "findings": 16,
+    "inCurrentTree": 16,
+    "byRule": [
+     [
+      "generic-api-key",
+      16
+     ]
+    ],
+    "currentTreeFiles": [
+     "apps/api/test/kiorly-pay-joint.e2e.test.ts [generic-api-key]",
+     "apps/api/test/device-gateway-flow.e2e.test.ts [generic-api-key]",
+     "apps/api/test/integration-contract-1180.e2e.test.ts [generic-api-key]",
+     "apps/api/test/report-revocation.e2e.test.ts [generic-api-key]",
+     "apps/api/test/report-verification.e2e.test.ts [generic-api-key]",
+     "apps/api/test/fake-reference-feed.ts [generic-api-key]",
+     "apps/web/e2e/fake-reference-feed.ts [generic-api-key]",
+     "apps/web/playwright.reference.config.ts [generic-api-key]",
+     "apps/api/src/modules/growth/commission-statement-signing.node.test.ts [generic-api-key]",
+     "apps/api/src/providers/vendor-kit.node.test.ts [generic-api-key]"
+    ]
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 2,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 2,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 38,
+    "actionsNotPinnedToSha": 38
+   }
+  },
+  "kiorly-radiology": {
+   "sha": "85ce3b5",
+   "gitleaks": {
+    "exit": 1,
+    "findings": 16,
+    "inCurrentTree": 16,
+    "byRule": [
+     [
+      "generic-api-key",
+      8
+     ],
+     [
+      "curl-auth-user",
+      8
+     ]
+    ],
+    "currentTreeFiles": [
+     "apps/api/test/kiorex-connect.logic.test.ts [generic-api-key]",
+     "apps/api/src/kiorex-connect.ts [generic-api-key]",
+     "packages/vertical-framework/test/pay-intent.test.ts [generic-api-key]",
+     "apps/api/test/vertical-api.e2e.test.ts [generic-api-key]",
+     "packages/vertical-framework/test/vertical-api.test.ts [generic-api-key]",
+     "scripts/orthanc-test-env.sh [curl-auth-user]"
+    ]
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 20,
+    "actionsNotPinnedToSha": 20
+   }
+  },
+  "kiorly-dental": {
+   "sha": "8920767",
+   "gitleaks": {
+    "exit": 1,
+    "findings": 2,
+    "inCurrentTree": 2,
+    "byRule": [
+     [
+      "generic-api-key",
+      2
+     ]
+    ],
+    "currentTreeFiles": [
+     "apps/dental-api/test/kiorex-dispatch.e2e.test.ts [generic-api-key]",
+     "apps/dental-api/src/kiorex-connect.ts [generic-api-key]"
+    ]
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 20,
+    "actionsNotPinnedToSha": 20
+   }
+  },
+  "kiorly": {
+   "sha": "b51a621",
+   "gitleaks": {
+    "exit": 0,
+    "findings": 0,
+    "inCurrentTree": 0,
+    "byRule": [],
+    "currentTreeFiles": []
+   },
+   "audit": {
+    "_.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "_.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "__e2e-web.audit": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    },
+    "__e2e-web.auditprod": {
+     "info": 0,
+     "low": 0,
+     "moderate": 0,
+     "high": 0,
+     "critical": 0,
+     "total": 0,
+     "packages": []
+    }
+   },
+   "supplyChain": {
+    "lockEntriesWithoutIntegrity": 0,
+    "nonRegistrySources": [],
+    "actionUses": 6,
+    "actionsNotPinnedToSha": 6
+   }
+  }
+ }
+}
