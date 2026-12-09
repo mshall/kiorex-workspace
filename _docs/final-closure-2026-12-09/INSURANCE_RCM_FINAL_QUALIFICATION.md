@@ -7,12 +7,12 @@ Evidence labels only. Nothing here is LOCAL_E2E_TESTED in a browser, and no live
 | Repo | Ref | SHA | State |
 |---|---|---|---|
 | clinics-management | `kiorex` | `d533c852` | pushed, FIXTURE_TESTED |
-| clinics-management | `e-clinic-remit` (local) | `cf056d70` | **not on `main`, not deployed**; needs founder approval |
+| clinics-management | `main` | `cf056d70` | DEPLOYED to AWS with founder approval, run 48380489228 success, post-deploy smoke (health, login) OK; the new money paths were not exercised on live |
 | kiorex-workspace (engines 0.21.0) | `main` | `3df0e9a` | pushed, architecture run 48367388592 success |
 | kiorly-lab | `main` | `d87b0bb` | pushed; CI superseded by a newer push, run 48373185767 (`5a7b0e6`) pending at write time |
 | kiorly-radiology | `main` | `d87bf23` | pushed; `ci` run 48372196784 and checkout-integrity 48372197167 success |
 
-## What was wrong (re-verified at `ad3fa4a7`, the SHA live today)
+## What was wrong (re-verified at `ad3fa4a7`, live until this deploy)
 
 1. Approval did not check payer, currency, batch, outstanding balance or claim changes.
 2. Approval marked the line PAID with the receipt amount, so a partial or an overpayment was wrong.
@@ -50,7 +50,7 @@ On the live pilot, propose, approve and review are behind `clinic.payers_tpa`. `
 
 | Item | Status |
 |---|---|
-| Clinic settlement invariants | IMPLEMENTED_UNVERIFIED (not deployed, no browser E2E) |
+| Clinic settlement invariants | IMPLEMENTED_UNVERIFIED (deployed; no browser E2E, no runtime exercise of the money paths) |
 | Claim-to-ledger reconciliation | PARTIAL: claim settlement subledger only. No `RevenueEntry` is posted on settlement, because claim batches are built from invoice amounts already recorded as paid; posting again could double count. **Needs a founder or accountant decision.** |
 | Insurance Control Center | PARTIAL: queues and four actions. Reversal has an API but no screen; CSV import has no screen |
 | Lab, Radiology partial remittance | FIXTURE_TESTED. No maker-checker, no reversal, no durable receipts on these per-claim paths |
