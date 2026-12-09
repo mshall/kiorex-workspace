@@ -344,6 +344,14 @@
         "status": "BASELINE_2026_12_09",
         "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
       }
+    },
+    "radiology.financial_intelligence": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "added OFF and launch-locked by kiorly-radiology Financial Intelligence (engines 0.22.0); recording an OFF gate activates nothing"
+      }
     }
   }
 }
