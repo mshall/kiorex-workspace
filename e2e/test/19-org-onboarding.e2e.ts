@@ -5,7 +5,8 @@ import { kiorex, opsLogin, patientLogin, q } from '../src/clients.js';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loginWithPhone } from '../src/passport.js';
-import { recordDevGate, releaseDevGate, setFlag, waitPartnerFlags } from '../src/verticals.js';
+import { recordDevGate, releaseDevGate, setFlag } from '../src/verticals.js';
+import { waitFor } from '../src/clients.js';
 import { buildSample } from '../../kiorex-platform/apps/api/src/onboarding-import/sample/sample-data';
 
 /**
@@ -18,6 +19,11 @@ const B = '/admin/onboarding/imports';
 const MODE = process.env.E2E_IMPORT_TARGET_MODE ?? 'kiorly';
 const ORG = `e2e_org_${Date.now()}`;
 const RECEIVER_FLAG = 'clinic.org_import_receiver';
+/** The receiver is in the Clinic, which takes flags from its own poller: wait until it holds the version that switched the flag on. */
+const waitClinicFlags = async () => {
+  const cur = Number((await q('kiorex_platform', 'select version from "ControlState" where id = 1'))[0].version);
+  await waitFor('Clinic holds the current flag snapshot', async () => ((await q('kiorly', `select 1 from "KiorexFlagSnapshot" where version >= $1`, [cur])).length ? true : undefined), 60_000, 500);
+};
 const OPS_ADMIN_TOTP = localTotpSecret('+201000009001'); // local-only, generated per machine
 describe('r. Organization onboarding: scan, resolve, two-person approval, commit, rollback', () => {
   let prep: string; let sup: string; let patient: string; let id: string;
@@ -48,7 +54,7 @@ describe('r. Organization onboarding: scan, resolve, two-person approval, commit
     sup = (await opsLogin()).accessToken; patient = (await patientLogin(PATIENT_1)).accessToken;
     prep = (await loginWithPhone('+201000009001', { clientId: 'kiorex-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken;
     // OB-25: the Clinic receiver is launch-locked (403 FEATURE_DISABLED) until its gate is recorded and it is switched on. Dev-only gate, off again afterwards.
-    if (MODE === 'kiorly') { await recordDevGate(sup, RECEIVER_FLAG); await setFlag(sup, RECEIVER_FLAG, 'ON'); await waitPartnerFlags(); }
+    if (MODE === 'kiorly') { await recordDevGate(sup, RECEIVER_FLAG); await setFlag(sup, RECEIVER_FLAG, 'ON'); await waitClinicFlags(); }
   });
   afterAll(async () => {
     if (MODE === 'kiorly') { await setFlag(sup, RECEIVER_FLAG, 'OFF'); await releaseDevGate(sup, RECEIVER_FLAG); }

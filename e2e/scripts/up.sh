@@ -53,7 +53,7 @@ start() { local name=$1 cwd=$2; shift 2; (cd "$cwd" && nohup "$@" > "$LOGS/$name
 # CI has no apps/api/.env (a laptop does): fall back to .env.example so JWT_SECRET and the other required keys exist; the explicit values below still win.
 want kiorly && start kiorly "$ROOT/clinics-management/apps/api" bash -c 'if [ ! -f .env ] && [ -f .env.example ]; then set -a; . ./.env.example; set +a; fi; exec "$@"' _ env NODE_ENV=development SIGNIN_DEFAULT_METHOD=PASSPORT PORT=$KIORLY_PORT APP_WEB_URL=http://localhost:5174 DATABASE_URL="$(DBURL kiorly)" \
   KIOREX_OUTBOX_WEBHOOK_URL="http://localhost:$KIOREX_PORT/api/v1/webhooks/kiorly" KIOREX_OUTBOX_WEBHOOK_SECRET=kx_dev_webhook_secret \
-  KIOREX_CONTROL_PLANE_URL="http://localhost:$KIOREX_PORT" KIOREX_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIOREX_FLAGS_SECRET=ff_dev_secret_change_me \
+  KIOREX_FLAGS_POLL_MS=1500 KIOREX_CONTROL_PLANE_URL="http://localhost:$KIOREX_PORT" KIOREX_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIOREX_FLAGS_SECRET=ff_dev_secret_change_me \
   KIOREX_OIDC_ISSUER="http://localhost:$PASSPORT_PORT" node --enable-source-maps dist/src/main.js
 
 # Kiorex API: env from .env.example (INTEGRATION.md values)

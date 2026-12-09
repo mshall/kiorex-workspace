@@ -23,7 +23,7 @@ case $act in
     [ -n "$(port_pid)" ] && { echo "kiorly already running"; exit 0; }
     (cd "$ROOT/clinics-management/apps/api" && { [ -f .env ] || [ ! -f .env.example ] || { set -a; . ./.env.example; set +a; }; } && nohup env NODE_ENV=development SIGNIN_DEFAULT_METHOD=PASSPORT PORT=3010 APP_WEB_URL=http://localhost:5174 DATABASE_URL="$(DBURL kiorly)" \
       KIOREX_OUTBOX_WEBHOOK_URL="http://localhost:4000/api/v1/webhooks/kiorly" KIOREX_OUTBOX_WEBHOOK_SECRET=kx_dev_webhook_secret \
-      KIOREX_CONTROL_PLANE_URL="http://localhost:4000" KIOREX_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIOREX_FLAGS_SECRET=ff_dev_secret_change_me \
+      KIOREX_FLAGS_POLL_MS=1500 KIOREX_CONTROL_PLANE_URL="http://localhost:4000" KIOREX_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIOREX_FLAGS_SECRET=ff_dev_secret_change_me \
       KIOREX_OIDC_ISSUER="http://localhost:4400" node --enable-source-maps dist/src/main.js < /dev/null >> "$LOGS/kiorly.log" 2>&1 &)
     for i in $(seq 1 90); do curl -fs -m3 http://localhost:3010/api/v1/health/ready >/dev/null 2>&1 && { port_pid > "$PIDS/kiorly.pid"; echo "kiorly ready"; exit 0; }; sleep 1; done
     echo "kiorly NOT ready"; exit 1;;
