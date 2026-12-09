@@ -23,3 +23,6 @@ Package `@kiorex/patient-identity` **0.3.0**, tgz sha256 `531b537032255e22e8dd0c
 - Platform `KiorlyPatientLink` backfill into `EmpiMaster/EmpiMapping` (needs an approved migration), account claim, guardian delegation tables.
 - Offline or central-unavailable reconciliation queue.
 - CI runs (9 Dec): identity `48310435663` success; lab CI `48314202660` success, kx-test deploy `48315862266` success; radiology ci `48314212802` success, kx-test deploy `48315273583` success; dental ci `48314192388` success, kx-test deploy `48314967192` success; platform ci `48311534091` and clinic `Deploy to AWS` `48313778549` in progress at writing; pharmacy `a21472e` CI `48316093173` in progress; clinic `kiorex` `de9546ce` has no run (branch not CI-triggered).
+
+## Financial Intelligence (V4.2, 9 Dec 2026)
+`@kiorex/engines` 0.22.0 shared layer: BUILT and FIXTURE_TESTED. Adopted by no product yet (each vertical session owns its adapter). See `FINANCIAL_INTELLIGENCE_INTEGRATION_CONTRACT.md`.

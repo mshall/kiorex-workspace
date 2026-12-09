@@ -73,3 +73,7 @@ Adopting `adviceFor` removes the product copies that the duplicate check (D1) no
 - `routePolicy` (E02): `auditRoutePolicies(routes, reviewedSignedInOnly)`; `collectNestRoutes(nestSymbols, app, {IS_PUBLIC, REQUIRES_PERM})` for Nest products.
 - `ledger` (E31): exact decimal-string `sum/eq/cmp`, `assertBalanceMatchesEntries`, `assertWithin`, `assertReplayPostsNothing`, `expectedCash`, `assertPaymentsCover`.
 - `archFitness`: `productFitness({root, moduleRoots, baseline})` returns `{engineImports, modules, duplicates}` each with `found`, `fresh`, `fixed`. Copy `kiorly-pharmacy/apps/api/src/arch-fitness.node.test.ts` and `arch-baseline.json` as the starting point; `UPDATE_BASELINE=1` regenerates the baseline once, after that it may only shrink.
+
+## Financial Intelligence and Business Action Center (0.22.0)
+
+`fiMetrics` (definitions and computation), `fiDetectors` (leakage rules), `fiActionCenter` + `fiActionStore` (lifecycle, Postgres DDL with RLS), `fiTwin` (what-if estimates), `fiBriefing` (AR/EN, MessagingHub template + variables), `fiCommandCenter` (`FiAdapter` and the view model). How a product adopts them: `_docs/final-closure-2026-12-09/FINANCIAL_INTELLIGENCE_INTEGRATION_CONTRACT.md`. `businessMetrics` (0.18.0) stays for existing callers; its `ActionStatus` lifecycle is superseded by `fiActionCenter`.
