@@ -37,6 +37,7 @@ platform/ops/results/trivy-fs*.json
 /_wt/
 /reports/
 /test-results/
+/kiorex-health-twin/
 /kiorex-platform-wire/
 /kiorex-v2-ext-pharmacy/
 /kiorex-v2-ext-platform/

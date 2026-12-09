@@ -20,6 +20,8 @@ Everything else is derived from source by the scanners below and cross-checked b
 Evidence labels: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_E2E_TESTED, DEPLOYED, SIGNED_IN_VERIFIED, ENABLED, UNVERIFIED, BLOCKED, NOT_APPLICABLE.
 This audit is **static**: it read source at remote tips and ran only the workspace governance suite. No product suite, deployment, flag or live data was touched.
 
+E51 (Health Twin 3D, ADR `health-twin-shared-engine`) is a shared engine **outside** this 50-engine audit and is listed in handbook 03. Including it means changing the engine count in `check.mjs` and regenerating every registry.
+
 ## Regenerate
 
 ```bash
