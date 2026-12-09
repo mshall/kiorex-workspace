@@ -25,7 +25,7 @@ const T = {
     prep: "تجهيز الملفات", ready: "ملف جاهز", up: "التالي", p1: "مريض تجريبي أ", p2: "مريض تجريبي ب", p3: "مريض تجريبي ج", s1: "09:30 · متابعة", s2: "10:00 · زيارة جديدة", s3: "10:30 · مراجعة", next: "التالي", dial: "المواعيد المشغولة", rem: "التذكيرات", remSub: "ترسل قبل الموعد بيوم", alert: "تنبيه حساسية", alertText: "بنسلين (تجريبي). يظهر فورًا بلا حركة.", load: "جارٍ التحميل", empty: "لا توجد نتائج في الانتظار", err: "تعذر التحميل. أعد المحاولة.", stale: "آخر تحديث قبل 14 دقيقة", unknown: "غير معروف بعد", states: "حالات صادقة", cost: "في انتظار التأكيد", money: "1,250.00 ج.م", live: "جارٍ الآن", queue: "غرفة الانتظار" },
 };
 const ticks = (on) => Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * 2 * Math.PI - Math.PI / 2, p = (r) => [(50 + r * Math.cos(a)).toFixed(2), (50 + r * Math.sin(a)).toFixed(2)]; const [x1, y1] = p(41), [x2, y2] = p(48); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${i < on ? ' class="kc-on"' : ""}/>`; }).join("");
-const num = (n) => `<span aria-hidden="true" data-kc-count="${n}">${n.toLocaleString("en-US")}</span><span class="kc-sr">${n.toLocaleString("en-US")}</span>`;
+const num = (n) => `<span data-kc-count="${n}">${n.toLocaleString("en-US")}</span>`;
 const card = (cls, body) => `<section class="kc-card ${cls}">${body}</section>`;
 const board = (t, brand) => `
 <div class="kc-board" data-kc-brand="${brand}">
