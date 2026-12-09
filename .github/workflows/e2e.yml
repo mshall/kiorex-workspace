@@ -81,3 +81,4 @@ jobs:
             kiorex-v2/*.log
             kiorex-v2/kiorex-platform/apps/widget/test-results
           retention-days: 7
+          include-hidden-files: true
