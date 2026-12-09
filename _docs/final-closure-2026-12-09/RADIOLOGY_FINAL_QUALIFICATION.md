@@ -27,9 +27,21 @@ Present with their own tests; not rebuilt: referrals and intake; patient registr
 - One local-only failure: `contracts-pin.test.ts` (vendored contracts 1.74.0 lags the local index 1.82.0). It exists without these changes; CI has no contracts checkout and skips it.
 - CI and deploy: green on `f7bf859` (a later card-style commit that contains these three): https://github.com/mshall/kiorly-radiology/actions/runs/48376788548 ; deploy to kx-test https://github.com/mshall/kiorly-radiology/actions/runs/48377955454 (success). The runs for `02a1dd5`, `81476fa` and `5b843e6` themselves were cancelled by later pushes; `02a1dd5` was covered by the green run on `d87bf23`.
 
+## Shared Financial Intelligence adoption (added 9 Dec 2026)
+
+`@kiorex/engines` 0.22.0 vendored (tarball sha256 matched the handover) and adopted: Radiology adapter over the ledger and operational tables, the shared Action Center store (additive migration `041_fi_action_center.sql`, row-level security), routes `/v1/fi/command-center`, `/v1/fi/refresh`, `/v1/fi/actions`, events and commands, a daily detector run, and the shared view in the Billing tab in AR and EN. New flag `radiology.financial_intelligence` is launch-locked **OFF**; while OFF the routes answer 409 `FEATURE_DISABLED`. Commit `5f52ed6`. Level: **FIXTURE_TESTED**; the new view has no browser test with the flag on.
+
+Roles come from existing permissions: `radiology.finance.view` views, investigates, executes and verifies; `radiology.admin` approves and assigns. Only people not limited to departments.
+
+Tests added: flag OFF; permission and department refusals; unknown branch; net revenue and patient receivables equal Radiology's own figures; another organisation sees nothing, also through row-level security; one action per finding under 3 parallel runs; stale version, four eyes, bad assignee, append-only events. Full local run: 396 API tests, 0 failed; 25/25 end-to-end; the contracts-pin test fails locally only, as before.
+
+Not done: briefing message (platform templates missing); simulation (`/fi/twin`); buttons for action commands (API only); claim and supplier-price detectors (shown as "not checked"); operating expenses, payables, cash balance and inventory value are not held. Insurance claims carry no branch, so a branch view holds patients' receivables only and says partial.
+
+CI passed on the adoption commit: https://github.com/mshall/kiorly-radiology/actions/runs/48386824196. The automatic kx-test deploy passed: https://github.com/mshall/kiorly-radiology/actions/runs/48388333700 (flag OFF there).
+
 ## Gaps left
 
-1. The read model is local to Radiology. The shared Financial Intelligence and Action Center (`@kiorex/engines` 0.22.0) is **not adopted**.
+1. The earlier Radiology-only read model (`/v1/finance/intelligence`) still exists beside the shared engine; revenue and patient receivables are reconciled by test, the rest can drift. Retire it once the shared view covers its drill-downs.
 2. Profitability stops at consumables: staff, equipment, reading fees and overhead are not recorded. Utilisation ignores downtime and needs configured opening minutes. Money is EGP only.
 3. "Studies without an order" is not available on a shared or default archive, and one archive reached through two different addresses cannot be detected as shared. Attaching an unmatched study to an examination is done at the source, not in Radiology.
 4. Policy L1 identity completeness needs `sex`; the API still treats it as optional. Not started; the identity session confirmed on 9 Dec that it is not building it, so it is unclaimed. The patient match confirmation step above was built here and should be counted once.
