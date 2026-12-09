@@ -49,11 +49,26 @@ Odontogram, periodontal charting, phased treatment plans with dependencies, sess
 | Quotations | No events emitted, no quotation PDF (the presentation page prints), no patient e-signature |
 | Material use | Not linked to the general inventory stock count |
 | Registration floor | Platform and vertical policy only; no organisation or branch override |
-| Shared packages | `@kiorex/contracts` pinned 1.73.0 (sibling 1.82.0); `@kiorex/engines` 0.18.0 (0.20.0 exists). Not bumped in this pass |
+| Shared packages | `@kiorex/contracts` pinned 1.73.0 (sibling 1.82.0). `@kiorex/engines` moved to 0.22.0 (see below) |
 | Patient CSV import | Dental has no bulk patient import path, so the shared CSV import policy has nothing to apply to here |
 | Arabic header | Shows two logos side by side in the app shell (seen on screens that existed before this pass too). Cosmetic, not fixed |
 | Deployment (L4) | Signed-in verification on kx-test, recovery measurement and monitoring not done |
 | Clinical review (L5) | No dentist has reviewed workflows or wording; no real-operation evidence |
+
+## Addendum: shared Financial Intelligence (`@kiorex/engines` 0.22.0)
+
+Build SHA `062173e` (tarball sha256 `43c68440831dcacc56e2dbd9afd4e86b5a254bb2a13b962f3b89843c731e96f6`, matched before vendoring). [CI](https://github.com/mshall/kiorly-dental/actions/runs/48376310882) success. The [kx-test deploy](https://github.com/mshall/kiorly-dental/actions/runs/48377333513) that followed carried this commit and one later card-style commit (`9e56529`, another session). Unauthenticated: the new static files return 200, `/v1/fi/actions` returns 401. Local: typecheck clean, integration 257 pass / 1 skipped / 0 fail, e2e:stack 5/5, compat:pay OK; the contracts-pin unit test still fails locally only.
+
+Flag `dental.financial_intelligence`: launch-locked, **OFF** for every practice, 404 when off. L3 claimed (authorised API and AR/EN UI, real-database negatives, local browser run).
+
+| Item | State |
+|---|---|
+| Adapter | Booked revenue, discounts, collections, refunds, receivables complete; direct cost partial (recorded materials and lab only). Operating expense, payables, cash, inventory value not supplied: shown as not available |
+| Detectors | Unbilled work, price mismatch, late claims, supplier price rise, expired stock, unprofitable procedure, idle chair. Discount limit, unallocated payments and duplicate refunds are shown as not checked |
+| Action center | Engine store and state machine (migration 016); maker is not checker; assignee executes; executor does not verify |
+| Tests | `fi.e2e.test.ts` (flag off, reconciliation, tenant RLS, permissions per command, append-only history), browser journey and axe |
+
+Limits: unbilled work is detected only for items completed from this release (older ones have no completion date); the price check judges only invoices issued after the current price list; no branch dimension; no daily scheduler (detection is run from the screen) and no briefings (MessagingHub templates not provided); the flag key is not yet in the contracts catalogue; the Command Center now shows the product's own money cards and the shared ones (they reconcile on revenue and cash), and operational actions stay in Dental's own action center while financial findings use the shared one: both are candidates to merge.
 
 ## Verdict
 
