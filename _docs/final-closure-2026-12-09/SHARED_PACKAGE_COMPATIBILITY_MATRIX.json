@@ -1,0 +1,649 @@
+{
+  "evidence": "BUILT: static read of git-tracked files. Consumer integration tests and runtime adoption are not covered by this file.",
+  "consumers": {
+    "kiorex-platform": {
+      "state": "READ",
+      "sha": "897477e6050db825cbfbc1f3d76f68ae37c67e2e"
+    },
+    "clinics-management": {
+      "state": "READ",
+      "sha": "7cfd6cee9b2e52f364fdb05ee533c15320f10db8"
+    },
+    "kiorly-pharmacy": {
+      "state": "READ",
+      "sha": "a21472ed860a091cb28ea771f98a3a0fd4fa17e9"
+    },
+    "kiorly-lab": {
+      "state": "READ",
+      "sha": "dca9505f6a8ce9c88ec4bf3ae7707726ac907103"
+    },
+    "kiorly-radiology": {
+      "state": "READ",
+      "sha": "02a1dd5aa5cc29781249944f6daaa3c18748833b"
+    },
+    "kiorly-dental": {
+      "state": "READ",
+      "sha": "89207678bb362eb007a3eb8830a55a21aa40d920"
+    },
+    "kiorly": {
+      "state": "READ",
+      "sha": "b51a621dedac54052b4aba5e68297d71e1d7f6ae"
+    },
+    "kiorex-account": {
+      "state": "READ",
+      "sha": "2ef467175a470c84c03c2aff8ab9b6f6d36f0538"
+    }
+  },
+  "summary": {
+    "behindSource": [
+      "kiorex-platform:apps/api/package.json @kiorex/contracts@1.80.0 (source 1.82.0)",
+      "clinics-management:apps/api/package.json @kiorex/contracts@1.79.0 (source 1.82.0)",
+      "kiorly-pharmacy:apps/api/package.json @kiorex/contracts@1.76.0 (source 1.82.0)",
+      "kiorly-lab:apps/api/package.json @kiorex/contracts@1.75.0 (source 1.82.0)",
+      "kiorly-radiology:apps/api/package.json @kiorex/contracts@1.74.0 (source 1.82.0)",
+      "kiorly-dental:apps/dental-api/package.json @kiorex/contracts@1.73.0 (source 1.82.0)",
+      "kiorex-platform:apps/api/package.json @kiorex/engines@0.20.0 (source 0.22.0)",
+      "clinics-management:apps/api/package.json @kiorex/engines@0.20.0 (source 0.22.0)",
+      "kiorly-pharmacy:apps/api/package.json @kiorex/engines@0.18.0 (source 0.22.0)",
+      "kiorly-lab:apps/api/package.json @kiorex/engines@0.18.0 (source 0.22.0)",
+      "kiorly-radiology:apps/api/package.json @kiorex/engines@0.18.0 (source 0.22.0)",
+      "kiorly-radiology:package.json @kiorex/engines@0.18.0 (source 0.22.0)",
+      "kiorly-dental:apps/dental-api/package.json @kiorex/engines@0.18.0 (source 0.22.0)",
+      "kiorly-dental:package.json @kiorex/engines@0.18.0 (source 0.22.0)",
+      "kiorex-account:apps/dev-idp/package.json @kiorex/engines@0.10.1 (source 0.22.0)",
+      "kiorex-platform:apps/api/package.json @kiorex/pay-contract@1.2.0 (source 1.3.0)",
+      "kiorly-pharmacy:apps/api/package.json @kiorex/pay-contract@1.2.0 (source 1.3.0)",
+      "clinics-management:apps/api/package.json @kiorly/vertical-framework@1.10.0 (source 1.14.2)",
+      "kiorly-pharmacy:apps/api/package.json @kiorly/vertical-framework@1.4.0 (source 1.14.2)",
+      "kiorly-pharmacy:apps/api/package.json @kiorly/commerce-kernel@0.1.2 (source 0.1.3)",
+      "kiorly-lab:apps/api/package.json @kiorly/commerce-kernel@0.1.0 (source 0.1.3)",
+      "kiorly-radiology:apps/api/package.json @kiorly/commerce-kernel@0.1.1 (source 0.1.3)"
+    ],
+    "noRuntimeImport": [],
+    "lockfileProblems": [],
+    "sourceVersionUnknown": [
+      "@kiorly/field-visit"
+    ],
+    "sameVersionDifferentBytes": [
+      "@kiorex/pay-contract@1.3.0"
+    ]
+  },
+  "packages": {
+    "@kiorex/contracts": {
+      "sourceRepo": "kiorex-contracts",
+      "sourceVersion": "1.82.0",
+      "sourceSha": "ca33cfb4f40a2927ae8ea9a5271d754471815925",
+      "consumers": [
+        {
+          "repo": "kiorex-platform",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-contracts-1.80.0.tgz",
+          "pinned": "1.80.0",
+          "current": false,
+          "tarball": "vendor/kiorex-contracts-1.80.0.tgz",
+          "sha256": "4f6cb2ff85655de34a708dc4447db1c2b04c9bb6d283bfca389a62e0465623da",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 78,
+          "example": "apps/api/prisma/demo/seed-demo.ts"
+        },
+        {
+          "repo": "clinics-management",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-contracts-1.79.0.tgz",
+          "pinned": "1.79.0",
+          "current": false,
+          "tarball": "vendor/kiorex-contracts-1.79.0.tgz",
+          "sha256": "8065884fe54e276afc4e4273fd8dfae1f1deb92123160e59ed1444ce240bffff",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 7,
+          "example": "apps/api/src/billing-platform/payment-gateways/kiorly-pay.gateway.ts"
+        },
+        {
+          "repo": "kiorly-pharmacy",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-contracts-1.76.0.tgz",
+          "pinned": "1.76.0",
+          "current": false,
+          "tarball": "vendor/kiorex-contracts-1.76.0.tgz",
+          "sha256": "20fa5797a0c10d6cf824915962f9c1e35fe0c20d069d1f267c3b9fb7540b3ec4",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 26,
+          "example": "apps/api/prisma/seed.ts"
+        },
+        {
+          "repo": "kiorly-lab",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-contracts-1.75.0.tgz",
+          "pinned": "1.75.0",
+          "current": false,
+          "tarball": "vendor/kiorex-contracts-1.75.0.tgz",
+          "sha256": "80cb788dc0953a6bb99309091ad5150c9868a40f7a9cda0ebb7eea67e353f436",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 24,
+          "example": "apps/api/src/comms-hub/comms-hub.service.ts"
+        },
+        {
+          "repo": "kiorly-radiology",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-contracts-1.74.0.tgz",
+          "pinned": "1.74.0",
+          "current": false,
+          "tarball": "vendor/kiorex-contracts-1.74.0.tgz",
+          "sha256": "8b6cf6c866f412c151c7307438889201902c0cb9f97211b73ef6ebd72f98fbdd",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 9,
+          "example": "apps/api/src/comms.ts"
+        },
+        {
+          "repo": "kiorly-dental",
+          "manifest": "apps/dental-api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-contracts-1.73.0.tgz",
+          "pinned": "1.73.0",
+          "current": false,
+          "tarball": "vendor/kiorex-contracts-1.73.0.tgz",
+          "sha256": "0f654399482acd9bc7f50059df3ec12d53fa2ada0bdb43be71b6e1200cb6a2e2",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 8,
+          "example": "apps/dental-api/src/comms.ts"
+        }
+      ]
+    },
+    "@kiorex/engines": {
+      "sourceRepo": "kiorex-workspace",
+      "sourceVersion": "0.22.0",
+      "sourceSha": "d4bb7e1983dc6e49ac659cd0eebadfff816f06bb",
+      "consumers": [
+        {
+          "repo": "kiorex-platform",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-engines-0.20.0.tgz",
+          "pinned": "0.20.0",
+          "current": false,
+          "tarball": "vendor/kiorex-engines-0.20.0.tgz",
+          "sha256": "e3588b51a76fbafcb77a85b4d94f14dfb6f81fd596c781434c7713da436cba96",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 38,
+          "example": "apps/api/src/applicant-portal/applicant-questions.ts"
+        },
+        {
+          "repo": "clinics-management",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-engines-0.20.0.tgz",
+          "pinned": "0.20.0",
+          "current": false,
+          "tarball": "vendor/kiorex-engines-0.20.0.tgz",
+          "sha256": "e3588b51a76fbafcb77a85b4d94f14dfb6f81fd596c781434c7713da436cba96",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 38,
+          "example": "apps/api/src/billing/claims.service.ts"
+        },
+        {
+          "repo": "kiorly-pharmacy",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-engines-0.18.0.tgz",
+          "pinned": "0.18.0",
+          "current": false,
+          "tarball": "vendor/kiorex-engines-0.18.0.tgz",
+          "sha256": "b3ab4e4c6fadd54729d8add7c888dc8ce920a3732a577f65e979a62a1f2591ee",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 44,
+          "example": "apps/api/src/audit/audit-verify.service.ts"
+        },
+        {
+          "repo": "kiorly-lab",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-engines-0.18.0.tgz",
+          "pinned": "0.18.0",
+          "current": false,
+          "tarball": "vendor/kiorex-engines-0.18.0.tgz",
+          "sha256": "b3ab4e4c6fadd54729d8add7c888dc8ce920a3732a577f65e979a62a1f2591ee",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 31,
+          "example": "apps/api/src/adapters/mobile-push.adapter.ts"
+        },
+        {
+          "repo": "kiorly-radiology",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-engines-0.18.0.tgz",
+          "pinned": "0.18.0",
+          "current": false,
+          "tarball": "vendor/kiorex-engines-0.18.0.tgz",
+          "sha256": "b3ab4e4c6fadd54729d8add7c888dc8ce920a3732a577f65e979a62a1f2591ee",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 21,
+          "example": "apps/api/src/accountant-export.ts"
+        },
+        {
+          "repo": "kiorly-radiology",
+          "manifest": "package.json",
+          "kind": "devDependency",
+          "spec": "file:vendor/kiorex-engines-0.18.0.tgz",
+          "pinned": "0.18.0",
+          "current": false,
+          "tarball": "vendor/kiorex-engines-0.18.0.tgz",
+          "sha256": "b3ab4e4c6fadd54729d8add7c888dc8ce920a3732a577f65e979a62a1f2591ee",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 21,
+          "example": "apps/api/src/accountant-export.ts"
+        },
+        {
+          "repo": "kiorly-dental",
+          "manifest": "apps/dental-api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-engines-0.18.0.tgz",
+          "pinned": "0.18.0",
+          "current": false,
+          "tarball": "vendor/kiorex-engines-0.18.0.tgz",
+          "sha256": "b3ab4e4c6fadd54729d8add7c888dc8ce920a3732a577f65e979a62a1f2591ee",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 20,
+          "example": "apps/dental-api/src/audit-chain.ts"
+        },
+        {
+          "repo": "kiorly-dental",
+          "manifest": "package.json",
+          "kind": "devDependency",
+          "spec": "file:vendor/kiorex-engines-0.18.0.tgz",
+          "pinned": "0.18.0",
+          "current": false,
+          "tarball": "vendor/kiorex-engines-0.18.0.tgz",
+          "sha256": "b3ab4e4c6fadd54729d8add7c888dc8ce920a3732a577f65e979a62a1f2591ee",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 20,
+          "example": "apps/dental-api/src/audit-chain.ts"
+        },
+        {
+          "repo": "kiorex-account",
+          "manifest": "apps/dev-idp/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-engines-0.10.1.tgz",
+          "pinned": "0.10.1",
+          "current": false,
+          "tarball": "vendor/kiorex-engines-0.10.1.tgz",
+          "sha256": "644b9532a77a1bd34fb25bb574db79c651e305e1923e0f59a56012dd57da4c2d",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 6,
+          "example": "apps/dev-idp/src/api.ts"
+        }
+      ]
+    },
+    "@kiorex/patient-identity": {
+      "sourceRepo": "kiorex-patient-identity",
+      "sourceVersion": "0.3.0",
+      "sourceSha": "d30fcc4fcce4429eee556efe4d02a17e290e4d59",
+      "consumers": [
+        {
+          "repo": "kiorex-platform",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-patient-identity-0.3.0.tgz",
+          "pinned": "0.3.0",
+          "current": true,
+          "tarball": "vendor/kiorex-patient-identity-0.3.0.tgz",
+          "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 5,
+          "example": "apps/api/src/empi/prisma-empi-persistence.ts"
+        },
+        {
+          "repo": "clinics-management",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-patient-identity-0.3.0.tgz",
+          "pinned": "0.3.0",
+          "current": true,
+          "tarball": "vendor/kiorex-patient-identity-0.3.0.tgz",
+          "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 21,
+          "example": "apps/api/src/compliance/consent-events.service.ts"
+        },
+        {
+          "repo": "kiorly-pharmacy",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-patient-identity-0.3.0.tgz",
+          "pinned": "0.3.0",
+          "current": true,
+          "tarball": "vendor/kiorex-patient-identity-0.3.0.tgz",
+          "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 1,
+          "example": "apps/api/src/modules/customers/patient-identity.ts"
+        },
+        {
+          "repo": "kiorly-lab",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-patient-identity-0.3.0.tgz",
+          "pinned": "0.3.0",
+          "current": true,
+          "tarball": "vendor/kiorex-patient-identity-0.3.0.tgz",
+          "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 2,
+          "example": "apps/api/src/modules/orders/patient-identity.ts"
+        },
+        {
+          "repo": "kiorly-radiology",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-patient-identity-0.3.0.tgz",
+          "pinned": "0.3.0",
+          "current": true,
+          "tarball": "vendor/kiorex-patient-identity-0.3.0.tgz",
+          "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 1,
+          "example": "apps/api/src/patient-identity.ts"
+        },
+        {
+          "repo": "kiorly-dental",
+          "manifest": "apps/dental-api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-patient-identity-0.3.0.tgz",
+          "pinned": "0.3.0",
+          "current": true,
+          "tarball": "vendor/kiorex-patient-identity-0.3.0.tgz",
+          "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 1,
+          "example": "apps/dental-api/src/identity.ts"
+        }
+      ]
+    },
+    "@kiorex/erx-core": {
+      "sourceRepo": "kiorex-erx-core",
+      "sourceVersion": "0.4.0",
+      "sourceSha": "5a36f7dbe3cab06d690c14fabd8c777e287620b9",
+      "consumers": [
+        {
+          "repo": "kiorex-platform",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
+          "pinned": "0.4.0",
+          "current": true,
+          "tarball": "vendor/kiorex-erx-core-0.4.0.tgz",
+          "sha256": "1a2ac100ab43909a3c736d368670b3dc8b62397533699094202c6dd97b67a61a",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 3,
+          "example": "apps/api/src/pharmacy/pharmacy.service.ts"
+        },
+        {
+          "repo": "clinics-management",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
+          "pinned": "0.4.0",
+          "current": true,
+          "tarball": "vendor/kiorex-erx-core-0.4.0.tgz",
+          "sha256": "1a2ac100ab43909a3c736d368670b3dc8b62397533699094202c6dd97b67a61a",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 5,
+          "example": "apps/api/src/clinical/erx-policy.ts"
+        },
+        {
+          "repo": "kiorly-pharmacy",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
+          "pinned": "0.4.0",
+          "current": true,
+          "tarball": "vendor/kiorex-erx-core-0.4.0.tgz",
+          "sha256": "1a2ac100ab43909a3c736d368670b3dc8b62397533699094202c6dd97b67a61a",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 5,
+          "example": "apps/api/src/modules/dispensing/kiorex-rx-recheck.core.ts"
+        },
+        {
+          "repo": "kiorly-dental",
+          "manifest": "apps/dental-api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-erx-core-0.4.0.tgz",
+          "pinned": "0.4.0",
+          "current": true,
+          "tarball": "vendor/kiorex-erx-core-0.4.0.tgz",
+          "sha256": "1a2ac100ab43909a3c736d368670b3dc8b62397533699094202c6dd97b67a61a",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 1,
+          "example": "apps/dental-api/src/records.ts"
+        }
+      ]
+    },
+    "@kiorex/pay-contract": {
+      "sourceRepo": "kiorex-pay-contract",
+      "sourceVersion": "1.3.0",
+      "sourceSha": "2fe9244405e04d2e1be04e2793a50e975c9cac6c",
+      "consumers": [
+        {
+          "repo": "kiorex-platform",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-pay-contract-1.2.0.tgz",
+          "pinned": "1.2.0",
+          "current": false,
+          "tarball": "vendor/kiorex-pay-contract-1.2.0.tgz",
+          "sha256": "0f46f5fb418a369b38df988280e19efdb80f8f1da12b931751840434be4ce685",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 12,
+          "example": "apps/api/src/common/providers/vendors/card-fingerprint.ts"
+        },
+        {
+          "repo": "clinics-management",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-pay-contract-1.3.0.tgz",
+          "pinned": "1.3.0",
+          "current": true,
+          "tarball": "vendor/kiorex-pay-contract-1.3.0.tgz",
+          "sha256": "b037f4b6ca6b91acf6d2fc3f5a8766ee880d2ed118a0c5dc74bc05cfd8aff24c",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 7,
+          "example": "apps/api/src/appointments/deposit-routing.ts"
+        },
+        {
+          "repo": "kiorly-pharmacy",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-pay-contract-1.2.0.tgz",
+          "pinned": "1.2.0",
+          "current": false,
+          "tarball": "vendor/kiorex-pay-contract-1.2.0.tgz",
+          "sha256": "0f46f5fb418a369b38df988280e19efdb80f8f1da12b931751840434be4ce685",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 4,
+          "example": "apps/api/src/platform/adapters/psp.adapter.ts"
+        },
+        {
+          "repo": "kiorly-lab",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-pay-contract-1.3.0.tgz",
+          "pinned": "1.3.0",
+          "current": true,
+          "tarball": "vendor/kiorex-pay-contract-1.3.0.tgz",
+          "sha256": "b037f4b6ca6b91acf6d2fc3f5a8766ee880d2ed118a0c5dc74bc05cfd8aff24c",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 4,
+          "example": "apps/api/src/adapters/psp.adapter.ts"
+        },
+        {
+          "repo": "kiorly-radiology",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-pay-contract-1.3.0.tgz",
+          "pinned": "1.3.0",
+          "current": true,
+          "tarball": "vendor/kiorex-pay-contract-1.3.0.tgz",
+          "sha256": "23900d28e2671ee6400e1acf06ac9e003e35d1fd1c202b5ecee3d536596f58d7",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 1,
+          "example": "apps/api/src/main.ts"
+        },
+        {
+          "repo": "kiorly-dental",
+          "manifest": "apps/dental-api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorex-pay-contract-1.3.0.tgz",
+          "pinned": "1.3.0",
+          "current": true,
+          "tarball": "vendor/kiorex-pay-contract-1.3.0.tgz",
+          "sha256": "23900d28e2671ee6400e1acf06ac9e003e35d1fd1c202b5ecee3d536596f58d7",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 2,
+          "example": "apps/dental-api/src/main.ts"
+        }
+      ]
+    },
+    "@kiorly/vertical-framework": {
+      "sourceRepo": "kiorly-radiology",
+      "sourceVersion": "1.14.2",
+      "sourceSha": "02a1dd5aa5cc29781249944f6daaa3c18748833b",
+      "consumers": [
+        {
+          "repo": "clinics-management",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorly-vertical-framework-1.10.0.tgz",
+          "pinned": "1.10.0",
+          "current": false,
+          "tarball": "vendor/kiorly-vertical-framework-1.10.0.tgz",
+          "sha256": "05b159318a9de07624b84c058af35618dfe1de6c560b2555bde5d87d0d82bd97",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 1,
+          "example": "apps/api/src/nurse/wc-forms.service.ts"
+        },
+        {
+          "repo": "kiorly-pharmacy",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorly-vertical-framework-1.4.0.tgz",
+          "pinned": "1.4.0",
+          "current": false,
+          "tarball": "vendor/kiorly-vertical-framework-1.4.0.tgz",
+          "sha256": "ca901e61e77766df7de58db8bbbd34408b651fd89a0146d10883b0dfd218842f",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 3,
+          "example": "apps/api/src/modules/analytics/analytics.core.ts"
+        },
+        {
+          "repo": "kiorly-dental",
+          "manifest": "apps/dental-api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorly-vertical-framework-1.14.2.tgz",
+          "pinned": "1.14.2",
+          "current": true,
+          "tarball": "vendor/kiorly-vertical-framework-1.14.2.tgz",
+          "sha256": "15bd088f9bf2c12533171bf290e5833d6ab641c5a6208357dd99ebf24856f0ed",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 39,
+          "example": "apps/dental-api/src/admin.ts"
+        },
+        {
+          "repo": "kiorly-dental",
+          "manifest": "packages/dental-domain/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorly-vertical-framework-1.14.2.tgz",
+          "pinned": "1.14.2",
+          "current": true,
+          "tarball": "vendor/kiorly-vertical-framework-1.14.2.tgz",
+          "sha256": "15bd088f9bf2c12533171bf290e5833d6ab641c5a6208357dd99ebf24856f0ed",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 17,
+          "example": "packages/dental-domain/src/appointments.ts"
+        }
+      ]
+    },
+    "@kiorly/commerce-kernel": {
+      "sourceRepo": "kiorex-workspace",
+      "sourceVersion": "0.1.3",
+      "sourceSha": "d4bb7e1983dc6e49ac659cd0eebadfff816f06bb",
+      "consumers": [
+        {
+          "repo": "kiorly-pharmacy",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorly-commerce-kernel-0.1.2.tgz",
+          "pinned": "0.1.2",
+          "current": false,
+          "tarball": "vendor/kiorly-commerce-kernel-0.1.2.tgz",
+          "sha256": "deb826c29091d72d4e9bd304410bd95c2f73da6b269ec1b6446a8e72a6d7d38f",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 9,
+          "example": "apps/api/src/kernel-adapter/kernel/pharmacy-kernel.ts"
+        },
+        {
+          "repo": "kiorly-lab",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorly-commerce-kernel-0.1.0.tgz",
+          "pinned": "0.1.0",
+          "current": false,
+          "tarball": "vendor/kiorly-commerce-kernel-0.1.0.tgz",
+          "sha256": "3cecaf92c69c42fc61cb872deec731d259c5ea0bcbcd46f2e6111ac15af22889",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 5,
+          "example": "apps/api/src/kernel-adapter/local-kernel.ts"
+        },
+        {
+          "repo": "kiorly-radiology",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorly-commerce-kernel-0.1.1.tgz",
+          "pinned": "0.1.1",
+          "current": false,
+          "tarball": "vendor/kiorly-commerce-kernel-0.1.1.tgz",
+          "sha256": "e48be1bf0e74ba70c8d1df97c612f175ea2794e2a820ef4ae95bafc8b681f654",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 2,
+          "example": "apps/api/src/deps.ts"
+        }
+      ]
+    },
+    "@kiorly/field-visit": {
+      "sourceRepo": "kiorex-workspace",
+      "sourceVersion": null,
+      "sourceSha": null,
+      "consumers": [
+        {
+          "repo": "kiorly-lab",
+          "manifest": "apps/api/package.json",
+          "kind": "dependency",
+          "spec": "file:../../vendor/kiorly-field-visit-0.1.0.tgz",
+          "pinned": "0.1.0",
+          "current": false,
+          "tarball": "vendor/kiorly-field-visit-0.1.0.tgz",
+          "sha256": "192dcec476093cb9a1b6b430000689a3d591a08a9e87161372fd46477d8e1457",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 7,
+          "example": "apps/api/src/modules/admin/admin.service.ts"
+        },
+        {
+          "repo": "kiorly",
+          "manifest": "package.json",
+          "kind": "dependency",
+          "spec": "file:vendor/kiorly-field-visit-0.1.0.tgz",
+          "pinned": "0.1.0",
+          "current": false,
+          "tarball": "vendor/kiorly-field-visit-0.1.0.tgz",
+          "sha256": "192dcec476093cb9a1b6b430000689a3d591a08a9e87161372fd46477d8e1457",
+          "lockfile": "INTEGRITY_MATCH",
+          "runtimeImportFiles": 1,
+          "example": "src/modules/clinic/helpers.ts"
+        }
+      ]
+    }
+  }
+}
