@@ -1,0 +1,2054 @@
+{
+ "version": "1.0.0",
+ "rubric": "1.0.0",
+ "verticals": {
+  "clinic": [
+   {
+    "id": "clinic.safetyFinancial.01",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "tenant and branch isolation"
+   },
+   {
+    "id": "clinic.safetyFinancial.02",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "function and object authorisation"
+   },
+   {
+    "id": "clinic.safetyFinancial.03",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "audit trail integrity"
+   },
+   {
+    "id": "clinic.safetyFinancial.04",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "exact minor-unit money and idempotent payment records"
+   },
+   {
+    "id": "clinic.ux.01",
+    "dimension": "ux",
+    "safety": false,
+    "item": "AR and EN with RTL/LTR"
+   },
+   {
+    "id": "clinic.ux.02",
+    "dimension": "ux",
+    "safety": false,
+    "item": "role-based home and navigation"
+   },
+   {
+    "id": "clinic.ux.03",
+    "dimension": "ux",
+    "safety": false,
+    "item": "keyboard and accessibility checks"
+   },
+   {
+    "id": "clinic.ux.04",
+    "dimension": "ux",
+    "safety": false,
+    "item": "empty, error and denied states"
+   },
+   {
+    "id": "clinic.integration.01",
+    "dimension": "integration",
+    "safety": false,
+    "item": "standalone operation"
+   },
+   {
+    "id": "clinic.integration.02",
+    "dimension": "integration",
+    "safety": false,
+    "item": "connected operation with Kiorex"
+   },
+   {
+    "id": "clinic.integration.03",
+    "dimension": "integration",
+    "safety": false,
+    "item": "events with outbox/inbox dedupe"
+   },
+   {
+    "id": "clinic.integration.04",
+    "dimension": "integration",
+    "safety": false,
+    "item": "shared engine adoption"
+   },
+   {
+    "id": "clinic.reliability.01",
+    "dimension": "reliability",
+    "safety": true,
+    "item": "no lost or duplicated write under concurrency"
+   },
+   {
+    "id": "clinic.reliability.02",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "backup and restore drill"
+   },
+   {
+    "id": "clinic.reliability.03",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "rollback of release"
+   },
+   {
+    "id": "clinic.reliability.04",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "degraded mode when platform or adapters are down"
+   },
+   {
+    "id": "clinic.automation.01",
+    "dimension": "automation",
+    "safety": false,
+    "item": "business action list with closed loop"
+   },
+   {
+    "id": "clinic.automation.02",
+    "dimension": "automation",
+    "safety": false,
+    "item": "reminders and follow-ups"
+   },
+   {
+    "id": "clinic.automation.03",
+    "dimension": "automation",
+    "safety": false,
+    "item": "financial intelligence with source drill-down"
+   },
+   {
+    "id": "clinic.egypt.01",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Arabic name and text search"
+   },
+   {
+    "id": "clinic.egypt.02",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Egyptian ID, phone and date handling"
+   },
+   {
+    "id": "clinic.egypt.03",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "EGP amounts"
+   },
+   {
+    "id": "clinic.egypt.04",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "data protection constraints (Law 151/2020)"
+   },
+   {
+    "id": "clinic.domain.01",
+    "dimension": "domain",
+    "safety": true,
+    "item": "registration and duplicate handling"
+   },
+   {
+    "id": "clinic.domain.02",
+    "dimension": "domain",
+    "safety": false,
+    "item": "appointments and walk-in"
+   },
+   {
+    "id": "clinic.domain.03",
+    "dimension": "domain",
+    "safety": true,
+    "item": "encounter and notes"
+   },
+   {
+    "id": "clinic.domain.04",
+    "dimension": "domain",
+    "safety": true,
+    "item": "orders and prescriptions"
+   },
+   {
+    "id": "clinic.domain.05",
+    "dimension": "domain",
+    "safety": true,
+    "item": "results and follow-up"
+   },
+   {
+    "id": "clinic.domain.06",
+    "dimension": "domain",
+    "safety": false,
+    "item": "referrals"
+   },
+   {
+    "id": "clinic.domain.07",
+    "dimension": "domain",
+    "safety": true,
+    "item": "billing and receipts"
+   },
+   {
+    "id": "clinic.domain.08",
+    "dimension": "domain",
+    "safety": true,
+    "item": "insurance claims and remittance"
+   },
+   {
+    "id": "clinic.domain.09",
+    "dimension": "domain",
+    "safety": false,
+    "item": "inventory"
+   },
+   {
+    "id": "clinic.domain.10",
+    "dimension": "domain",
+    "safety": false,
+    "item": "reporting"
+   },
+   {
+    "id": "clinic.workflow.01",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "book to follow-up journey"
+   },
+   {
+    "id": "clinic.workflow.02",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "referral closed loop"
+   },
+   {
+    "id": "clinic.workflow.03",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "claim to ledger journey"
+   },
+   {
+    "id": "clinic.workflow.04",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "cancellation and refund"
+   }
+  ],
+  "nurse": [
+   {
+    "id": "nurse.safetyFinancial.01",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "tenant and branch isolation"
+   },
+   {
+    "id": "nurse.safetyFinancial.02",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "function and object authorisation"
+   },
+   {
+    "id": "nurse.safetyFinancial.03",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "audit trail integrity"
+   },
+   {
+    "id": "nurse.safetyFinancial.04",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "exact minor-unit money and idempotent payment records"
+   },
+   {
+    "id": "nurse.ux.01",
+    "dimension": "ux",
+    "safety": false,
+    "item": "AR and EN with RTL/LTR"
+   },
+   {
+    "id": "nurse.ux.02",
+    "dimension": "ux",
+    "safety": false,
+    "item": "role-based home and navigation"
+   },
+   {
+    "id": "nurse.ux.03",
+    "dimension": "ux",
+    "safety": false,
+    "item": "keyboard and accessibility checks"
+   },
+   {
+    "id": "nurse.ux.04",
+    "dimension": "ux",
+    "safety": false,
+    "item": "empty, error and denied states"
+   },
+   {
+    "id": "nurse.integration.01",
+    "dimension": "integration",
+    "safety": false,
+    "item": "standalone operation"
+   },
+   {
+    "id": "nurse.integration.02",
+    "dimension": "integration",
+    "safety": false,
+    "item": "connected operation with Kiorex"
+   },
+   {
+    "id": "nurse.integration.03",
+    "dimension": "integration",
+    "safety": false,
+    "item": "events with outbox/inbox dedupe"
+   },
+   {
+    "id": "nurse.integration.04",
+    "dimension": "integration",
+    "safety": false,
+    "item": "shared engine adoption"
+   },
+   {
+    "id": "nurse.reliability.01",
+    "dimension": "reliability",
+    "safety": true,
+    "item": "no lost or duplicated write under concurrency"
+   },
+   {
+    "id": "nurse.reliability.02",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "backup and restore drill"
+   },
+   {
+    "id": "nurse.reliability.03",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "rollback of release"
+   },
+   {
+    "id": "nurse.reliability.04",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "degraded mode when platform or adapters are down"
+   },
+   {
+    "id": "nurse.automation.01",
+    "dimension": "automation",
+    "safety": false,
+    "item": "business action list with closed loop"
+   },
+   {
+    "id": "nurse.automation.02",
+    "dimension": "automation",
+    "safety": false,
+    "item": "reminders and follow-ups"
+   },
+   {
+    "id": "nurse.automation.03",
+    "dimension": "automation",
+    "safety": false,
+    "item": "financial intelligence with source drill-down"
+   },
+   {
+    "id": "nurse.egypt.01",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Arabic name and text search"
+   },
+   {
+    "id": "nurse.egypt.02",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Egyptian ID, phone and date handling"
+   },
+   {
+    "id": "nurse.egypt.03",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "EGP amounts"
+   },
+   {
+    "id": "nurse.egypt.04",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "data protection constraints (Law 151/2020)"
+   },
+   {
+    "id": "nurse.domain.01",
+    "dimension": "domain",
+    "safety": true,
+    "item": "credential and eligibility check"
+   },
+   {
+    "id": "nurse.domain.02",
+    "dimension": "domain",
+    "safety": false,
+    "item": "assignment and routing"
+   },
+   {
+    "id": "nurse.domain.03",
+    "dimension": "domain",
+    "safety": false,
+    "item": "visit check-in"
+   },
+   {
+    "id": "nurse.domain.04",
+    "dimension": "domain",
+    "safety": true,
+    "item": "care documentation and tasks"
+   },
+   {
+    "id": "nurse.domain.05",
+    "dimension": "domain",
+    "safety": true,
+    "item": "handoff"
+   },
+   {
+    "id": "nurse.domain.06",
+    "dimension": "domain",
+    "safety": false,
+    "item": "supplies"
+   },
+   {
+    "id": "nurse.domain.07",
+    "dimension": "domain",
+    "safety": true,
+    "item": "incident and safety"
+   },
+   {
+    "id": "nurse.domain.08",
+    "dimension": "domain",
+    "safety": false,
+    "item": "billing"
+   },
+   {
+    "id": "nurse.workflow.01",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "request to completed home visit"
+   },
+   {
+    "id": "nurse.workflow.02",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "missed or late visit escalation"
+   },
+   {
+    "id": "nurse.workflow.03",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "visit package consumption"
+   }
+  ],
+  "pharmacy": [
+   {
+    "id": "pharmacy.safetyFinancial.01",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "tenant and branch isolation"
+   },
+   {
+    "id": "pharmacy.safetyFinancial.02",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "function and object authorisation"
+   },
+   {
+    "id": "pharmacy.safetyFinancial.03",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "audit trail integrity"
+   },
+   {
+    "id": "pharmacy.safetyFinancial.04",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "exact minor-unit money and idempotent payment records"
+   },
+   {
+    "id": "pharmacy.ux.01",
+    "dimension": "ux",
+    "safety": false,
+    "item": "AR and EN with RTL/LTR"
+   },
+   {
+    "id": "pharmacy.ux.02",
+    "dimension": "ux",
+    "safety": false,
+    "item": "role-based home and navigation"
+   },
+   {
+    "id": "pharmacy.ux.03",
+    "dimension": "ux",
+    "safety": false,
+    "item": "keyboard and accessibility checks"
+   },
+   {
+    "id": "pharmacy.ux.04",
+    "dimension": "ux",
+    "safety": false,
+    "item": "empty, error and denied states"
+   },
+   {
+    "id": "pharmacy.integration.01",
+    "dimension": "integration",
+    "safety": false,
+    "item": "standalone operation"
+   },
+   {
+    "id": "pharmacy.integration.02",
+    "dimension": "integration",
+    "safety": false,
+    "item": "connected operation with Kiorex"
+   },
+   {
+    "id": "pharmacy.integration.03",
+    "dimension": "integration",
+    "safety": false,
+    "item": "events with outbox/inbox dedupe"
+   },
+   {
+    "id": "pharmacy.integration.04",
+    "dimension": "integration",
+    "safety": false,
+    "item": "shared engine adoption"
+   },
+   {
+    "id": "pharmacy.reliability.01",
+    "dimension": "reliability",
+    "safety": true,
+    "item": "no lost or duplicated write under concurrency"
+   },
+   {
+    "id": "pharmacy.reliability.02",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "backup and restore drill"
+   },
+   {
+    "id": "pharmacy.reliability.03",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "rollback of release"
+   },
+   {
+    "id": "pharmacy.reliability.04",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "degraded mode when platform or adapters are down"
+   },
+   {
+    "id": "pharmacy.automation.01",
+    "dimension": "automation",
+    "safety": false,
+    "item": "business action list with closed loop"
+   },
+   {
+    "id": "pharmacy.automation.02",
+    "dimension": "automation",
+    "safety": false,
+    "item": "reminders and follow-ups"
+   },
+   {
+    "id": "pharmacy.automation.03",
+    "dimension": "automation",
+    "safety": false,
+    "item": "financial intelligence with source drill-down"
+   },
+   {
+    "id": "pharmacy.egypt.01",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Arabic name and text search"
+   },
+   {
+    "id": "pharmacy.egypt.02",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Egyptian ID, phone and date handling"
+   },
+   {
+    "id": "pharmacy.egypt.03",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "EGP amounts"
+   },
+   {
+    "id": "pharmacy.egypt.04",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "data protection constraints (Law 151/2020)"
+   },
+   {
+    "id": "pharmacy.domain.01",
+    "dimension": "domain",
+    "safety": true,
+    "item": "anonymous OTC boundary"
+   },
+   {
+    "id": "pharmacy.domain.02",
+    "dimension": "domain",
+    "safety": true,
+    "item": "prescription verification"
+   },
+   {
+    "id": "pharmacy.domain.03",
+    "dimension": "domain",
+    "safety": true,
+    "item": "dispense integrity"
+   },
+   {
+    "id": "pharmacy.domain.04",
+    "dimension": "domain",
+    "safety": true,
+    "item": "batch and expiry"
+   },
+   {
+    "id": "pharmacy.domain.05",
+    "dimension": "domain",
+    "safety": true,
+    "item": "stock ledger and count"
+   },
+   {
+    "id": "pharmacy.domain.06",
+    "dimension": "domain",
+    "safety": true,
+    "item": "authorised substitution"
+   },
+   {
+    "id": "pharmacy.domain.07",
+    "dimension": "domain",
+    "safety": false,
+    "item": "purchasing and supplier"
+   },
+   {
+    "id": "pharmacy.domain.08",
+    "dimension": "domain",
+    "safety": true,
+    "item": "returns and refunds"
+   },
+   {
+    "id": "pharmacy.domain.09",
+    "dimension": "domain",
+    "safety": false,
+    "item": "delivery"
+   },
+   {
+    "id": "pharmacy.domain.10",
+    "dimension": "domain",
+    "safety": false,
+    "item": "insurance"
+   },
+   {
+    "id": "pharmacy.workflow.01",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "prescription to pickup"
+   },
+   {
+    "id": "pharmacy.workflow.02",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "purchase to shelf"
+   },
+   {
+    "id": "pharmacy.workflow.03",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "recall of a batch"
+   },
+   {
+    "id": "pharmacy.workflow.04",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "partial dispense and backorder"
+   }
+  ],
+  "lab": [
+   {
+    "id": "lab.safetyFinancial.01",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "tenant and branch isolation"
+   },
+   {
+    "id": "lab.safetyFinancial.02",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "function and object authorisation"
+   },
+   {
+    "id": "lab.safetyFinancial.03",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "audit trail integrity"
+   },
+   {
+    "id": "lab.safetyFinancial.04",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "exact minor-unit money and idempotent payment records"
+   },
+   {
+    "id": "lab.ux.01",
+    "dimension": "ux",
+    "safety": false,
+    "item": "AR and EN with RTL/LTR"
+   },
+   {
+    "id": "lab.ux.02",
+    "dimension": "ux",
+    "safety": false,
+    "item": "role-based home and navigation"
+   },
+   {
+    "id": "lab.ux.03",
+    "dimension": "ux",
+    "safety": false,
+    "item": "keyboard and accessibility checks"
+   },
+   {
+    "id": "lab.ux.04",
+    "dimension": "ux",
+    "safety": false,
+    "item": "empty, error and denied states"
+   },
+   {
+    "id": "lab.integration.01",
+    "dimension": "integration",
+    "safety": false,
+    "item": "standalone operation"
+   },
+   {
+    "id": "lab.integration.02",
+    "dimension": "integration",
+    "safety": false,
+    "item": "connected operation with Kiorex"
+   },
+   {
+    "id": "lab.integration.03",
+    "dimension": "integration",
+    "safety": false,
+    "item": "events with outbox/inbox dedupe"
+   },
+   {
+    "id": "lab.integration.04",
+    "dimension": "integration",
+    "safety": false,
+    "item": "shared engine adoption"
+   },
+   {
+    "id": "lab.reliability.01",
+    "dimension": "reliability",
+    "safety": true,
+    "item": "no lost or duplicated write under concurrency"
+   },
+   {
+    "id": "lab.reliability.02",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "backup and restore drill"
+   },
+   {
+    "id": "lab.reliability.03",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "rollback of release"
+   },
+   {
+    "id": "lab.reliability.04",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "degraded mode when platform or adapters are down"
+   },
+   {
+    "id": "lab.automation.01",
+    "dimension": "automation",
+    "safety": false,
+    "item": "business action list with closed loop"
+   },
+   {
+    "id": "lab.automation.02",
+    "dimension": "automation",
+    "safety": false,
+    "item": "reminders and follow-ups"
+   },
+   {
+    "id": "lab.automation.03",
+    "dimension": "automation",
+    "safety": false,
+    "item": "financial intelligence with source drill-down"
+   },
+   {
+    "id": "lab.egypt.01",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Arabic name and text search"
+   },
+   {
+    "id": "lab.egypt.02",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Egyptian ID, phone and date handling"
+   },
+   {
+    "id": "lab.egypt.03",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "EGP amounts"
+   },
+   {
+    "id": "lab.egypt.04",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "data protection constraints (Law 151/2020)"
+   },
+   {
+    "id": "lab.domain.01",
+    "dimension": "domain",
+    "safety": true,
+    "item": "order and patient match"
+   },
+   {
+    "id": "lab.domain.02",
+    "dimension": "domain",
+    "safety": true,
+    "item": "accession and specimen chain"
+   },
+   {
+    "id": "lab.domain.03",
+    "dimension": "domain",
+    "safety": true,
+    "item": "rejection and recollection"
+   },
+   {
+    "id": "lab.domain.04",
+    "dimension": "domain",
+    "safety": true,
+    "item": "QC rules"
+   },
+   {
+    "id": "lab.domain.05",
+    "dimension": "domain",
+    "safety": true,
+    "item": "reference ranges and units"
+   },
+   {
+    "id": "lab.domain.06",
+    "dimension": "domain",
+    "safety": true,
+    "item": "validation and release"
+   },
+   {
+    "id": "lab.domain.07",
+    "dimension": "domain",
+    "safety": true,
+    "item": "critical results"
+   },
+   {
+    "id": "lab.domain.08",
+    "dimension": "domain",
+    "safety": true,
+    "item": "corrected reports"
+   },
+   {
+    "id": "lab.domain.09",
+    "dimension": "domain",
+    "safety": false,
+    "item": "billing and insurance"
+   },
+   {
+    "id": "lab.workflow.01",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "order to released result"
+   },
+   {
+    "id": "lab.workflow.02",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "rejected specimen loop"
+   },
+   {
+    "id": "lab.workflow.03",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "critical result acknowledgement"
+   }
+  ],
+  "dental": [
+   {
+    "id": "dental.safetyFinancial.01",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "tenant and branch isolation"
+   },
+   {
+    "id": "dental.safetyFinancial.02",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "function and object authorisation"
+   },
+   {
+    "id": "dental.safetyFinancial.03",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "audit trail integrity"
+   },
+   {
+    "id": "dental.safetyFinancial.04",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "exact minor-unit money and idempotent payment records"
+   },
+   {
+    "id": "dental.ux.01",
+    "dimension": "ux",
+    "safety": false,
+    "item": "AR and EN with RTL/LTR"
+   },
+   {
+    "id": "dental.ux.02",
+    "dimension": "ux",
+    "safety": false,
+    "item": "role-based home and navigation"
+   },
+   {
+    "id": "dental.ux.03",
+    "dimension": "ux",
+    "safety": false,
+    "item": "keyboard and accessibility checks"
+   },
+   {
+    "id": "dental.ux.04",
+    "dimension": "ux",
+    "safety": false,
+    "item": "empty, error and denied states"
+   },
+   {
+    "id": "dental.integration.01",
+    "dimension": "integration",
+    "safety": false,
+    "item": "standalone operation"
+   },
+   {
+    "id": "dental.integration.02",
+    "dimension": "integration",
+    "safety": false,
+    "item": "connected operation with Kiorex"
+   },
+   {
+    "id": "dental.integration.03",
+    "dimension": "integration",
+    "safety": false,
+    "item": "events with outbox/inbox dedupe"
+   },
+   {
+    "id": "dental.integration.04",
+    "dimension": "integration",
+    "safety": false,
+    "item": "shared engine adoption"
+   },
+   {
+    "id": "dental.reliability.01",
+    "dimension": "reliability",
+    "safety": true,
+    "item": "no lost or duplicated write under concurrency"
+   },
+   {
+    "id": "dental.reliability.02",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "backup and restore drill"
+   },
+   {
+    "id": "dental.reliability.03",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "rollback of release"
+   },
+   {
+    "id": "dental.reliability.04",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "degraded mode when platform or adapters are down"
+   },
+   {
+    "id": "dental.automation.01",
+    "dimension": "automation",
+    "safety": false,
+    "item": "business action list with closed loop"
+   },
+   {
+    "id": "dental.automation.02",
+    "dimension": "automation",
+    "safety": false,
+    "item": "reminders and follow-ups"
+   },
+   {
+    "id": "dental.automation.03",
+    "dimension": "automation",
+    "safety": false,
+    "item": "financial intelligence with source drill-down"
+   },
+   {
+    "id": "dental.egypt.01",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Arabic name and text search"
+   },
+   {
+    "id": "dental.egypt.02",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Egyptian ID, phone and date handling"
+   },
+   {
+    "id": "dental.egypt.03",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "EGP amounts"
+   },
+   {
+    "id": "dental.egypt.04",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "data protection constraints (Law 151/2020)"
+   },
+   {
+    "id": "dental.domain.01",
+    "dimension": "domain",
+    "safety": true,
+    "item": "chart (tooth and surface)"
+   },
+   {
+    "id": "dental.domain.02",
+    "dimension": "domain",
+    "safety": false,
+    "item": "treatment plan and estimate"
+   },
+   {
+    "id": "dental.domain.03",
+    "dimension": "domain",
+    "safety": true,
+    "item": "consent"
+   },
+   {
+    "id": "dental.domain.04",
+    "dimension": "domain",
+    "safety": false,
+    "item": "chair scheduling"
+   },
+   {
+    "id": "dental.domain.05",
+    "dimension": "domain",
+    "safety": true,
+    "item": "procedure record"
+   },
+   {
+    "id": "dental.domain.06",
+    "dimension": "domain",
+    "safety": false,
+    "item": "external dental lab work"
+   },
+   {
+    "id": "dental.domain.07",
+    "dimension": "domain",
+    "safety": true,
+    "item": "billing and instalments"
+   },
+   {
+    "id": "dental.domain.08",
+    "dimension": "domain",
+    "safety": false,
+    "item": "recall"
+   },
+   {
+    "id": "dental.workflow.01",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "exam to plan to paid treatment"
+   },
+   {
+    "id": "dental.workflow.02",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "lab work order to fit"
+   },
+   {
+    "id": "dental.workflow.03",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "recall to booked visit"
+   }
+  ],
+  "radiology": [
+   {
+    "id": "radiology.safetyFinancial.01",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "tenant and branch isolation"
+   },
+   {
+    "id": "radiology.safetyFinancial.02",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "function and object authorisation"
+   },
+   {
+    "id": "radiology.safetyFinancial.03",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "audit trail integrity"
+   },
+   {
+    "id": "radiology.safetyFinancial.04",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "exact minor-unit money and idempotent payment records"
+   },
+   {
+    "id": "radiology.ux.01",
+    "dimension": "ux",
+    "safety": false,
+    "item": "AR and EN with RTL/LTR"
+   },
+   {
+    "id": "radiology.ux.02",
+    "dimension": "ux",
+    "safety": false,
+    "item": "role-based home and navigation"
+   },
+   {
+    "id": "radiology.ux.03",
+    "dimension": "ux",
+    "safety": false,
+    "item": "keyboard and accessibility checks"
+   },
+   {
+    "id": "radiology.ux.04",
+    "dimension": "ux",
+    "safety": false,
+    "item": "empty, error and denied states"
+   },
+   {
+    "id": "radiology.integration.01",
+    "dimension": "integration",
+    "safety": false,
+    "item": "standalone operation"
+   },
+   {
+    "id": "radiology.integration.02",
+    "dimension": "integration",
+    "safety": false,
+    "item": "connected operation with Kiorex"
+   },
+   {
+    "id": "radiology.integration.03",
+    "dimension": "integration",
+    "safety": false,
+    "item": "events with outbox/inbox dedupe"
+   },
+   {
+    "id": "radiology.integration.04",
+    "dimension": "integration",
+    "safety": false,
+    "item": "shared engine adoption"
+   },
+   {
+    "id": "radiology.reliability.01",
+    "dimension": "reliability",
+    "safety": true,
+    "item": "no lost or duplicated write under concurrency"
+   },
+   {
+    "id": "radiology.reliability.02",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "backup and restore drill"
+   },
+   {
+    "id": "radiology.reliability.03",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "rollback of release"
+   },
+   {
+    "id": "radiology.reliability.04",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "degraded mode when platform or adapters are down"
+   },
+   {
+    "id": "radiology.automation.01",
+    "dimension": "automation",
+    "safety": false,
+    "item": "business action list with closed loop"
+   },
+   {
+    "id": "radiology.automation.02",
+    "dimension": "automation",
+    "safety": false,
+    "item": "reminders and follow-ups"
+   },
+   {
+    "id": "radiology.automation.03",
+    "dimension": "automation",
+    "safety": false,
+    "item": "financial intelligence with source drill-down"
+   },
+   {
+    "id": "radiology.egypt.01",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Arabic name and text search"
+   },
+   {
+    "id": "radiology.egypt.02",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Egyptian ID, phone and date handling"
+   },
+   {
+    "id": "radiology.egypt.03",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "EGP amounts"
+   },
+   {
+    "id": "radiology.egypt.04",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "data protection constraints (Law 151/2020)"
+   },
+   {
+    "id": "radiology.domain.01",
+    "dimension": "domain",
+    "safety": true,
+    "item": "referral and patient verification"
+   },
+   {
+    "id": "radiology.domain.02",
+    "dimension": "domain",
+    "safety": true,
+    "item": "safety screening"
+   },
+   {
+    "id": "radiology.domain.03",
+    "dimension": "domain",
+    "safety": false,
+    "item": "scheduling and worklist"
+   },
+   {
+    "id": "radiology.domain.04",
+    "dimension": "domain",
+    "safety": true,
+    "item": "study association"
+   },
+   {
+    "id": "radiology.domain.05",
+    "dimension": "domain",
+    "safety": true,
+    "item": "report draft, finalise, amend"
+   },
+   {
+    "id": "radiology.domain.06",
+    "dimension": "domain",
+    "safety": true,
+    "item": "authorised release"
+   },
+   {
+    "id": "radiology.domain.07",
+    "dimension": "domain",
+    "safety": true,
+    "item": "critical finding"
+   },
+   {
+    "id": "radiology.domain.08",
+    "dimension": "domain",
+    "safety": false,
+    "item": "billing and insurance"
+   },
+   {
+    "id": "radiology.workflow.01",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "referral to released report"
+   },
+   {
+    "id": "radiology.workflow.02",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "wrong-study correction"
+   },
+   {
+    "id": "radiology.workflow.03",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "modality downtime"
+   }
+  ],
+  "surgical": [
+   {
+    "id": "surgical.safetyFinancial.01",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "tenant and branch isolation"
+   },
+   {
+    "id": "surgical.safetyFinancial.02",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "function and object authorisation"
+   },
+   {
+    "id": "surgical.safetyFinancial.03",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "audit trail integrity"
+   },
+   {
+    "id": "surgical.safetyFinancial.04",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "exact minor-unit money and idempotent payment records"
+   },
+   {
+    "id": "surgical.ux.01",
+    "dimension": "ux",
+    "safety": false,
+    "item": "AR and EN with RTL/LTR"
+   },
+   {
+    "id": "surgical.ux.02",
+    "dimension": "ux",
+    "safety": false,
+    "item": "role-based home and navigation"
+   },
+   {
+    "id": "surgical.ux.03",
+    "dimension": "ux",
+    "safety": false,
+    "item": "keyboard and accessibility checks"
+   },
+   {
+    "id": "surgical.ux.04",
+    "dimension": "ux",
+    "safety": false,
+    "item": "empty, error and denied states"
+   },
+   {
+    "id": "surgical.integration.01",
+    "dimension": "integration",
+    "safety": false,
+    "item": "standalone operation"
+   },
+   {
+    "id": "surgical.integration.02",
+    "dimension": "integration",
+    "safety": false,
+    "item": "connected operation with Kiorex"
+   },
+   {
+    "id": "surgical.integration.03",
+    "dimension": "integration",
+    "safety": false,
+    "item": "events with outbox/inbox dedupe"
+   },
+   {
+    "id": "surgical.integration.04",
+    "dimension": "integration",
+    "safety": false,
+    "item": "shared engine adoption"
+   },
+   {
+    "id": "surgical.reliability.01",
+    "dimension": "reliability",
+    "safety": true,
+    "item": "no lost or duplicated write under concurrency"
+   },
+   {
+    "id": "surgical.reliability.02",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "backup and restore drill"
+   },
+   {
+    "id": "surgical.reliability.03",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "rollback of release"
+   },
+   {
+    "id": "surgical.reliability.04",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "degraded mode when platform or adapters are down"
+   },
+   {
+    "id": "surgical.automation.01",
+    "dimension": "automation",
+    "safety": false,
+    "item": "business action list with closed loop"
+   },
+   {
+    "id": "surgical.automation.02",
+    "dimension": "automation",
+    "safety": false,
+    "item": "reminders and follow-ups"
+   },
+   {
+    "id": "surgical.automation.03",
+    "dimension": "automation",
+    "safety": false,
+    "item": "financial intelligence with source drill-down"
+   },
+   {
+    "id": "surgical.egypt.01",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Arabic name and text search"
+   },
+   {
+    "id": "surgical.egypt.02",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Egyptian ID, phone and date handling"
+   },
+   {
+    "id": "surgical.egypt.03",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "EGP amounts"
+   },
+   {
+    "id": "surgical.egypt.04",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "data protection constraints (Law 151/2020)"
+   },
+   {
+    "id": "surgical.domain.01",
+    "dimension": "domain",
+    "safety": true,
+    "item": "clinician and facility privilege evidence"
+   },
+   {
+    "id": "surgical.domain.02",
+    "dimension": "domain",
+    "safety": true,
+    "item": "case state machine"
+   },
+   {
+    "id": "surgical.domain.03",
+    "dimension": "domain",
+    "safety": true,
+    "item": "immutable consent and evidence versions"
+   },
+   {
+    "id": "surgical.domain.04",
+    "dimension": "domain",
+    "safety": true,
+    "item": "immutable quotation versions"
+   },
+   {
+    "id": "surgical.domain.05",
+    "dimension": "domain",
+    "safety": true,
+    "item": "resource reservation"
+   },
+   {
+    "id": "surgical.domain.06",
+    "dimension": "domain",
+    "safety": true,
+    "item": "payment lifecycle events"
+   },
+   {
+    "id": "surgical.domain.07",
+    "dimension": "domain",
+    "safety": true,
+    "item": "discharge, aftercare and complication"
+   },
+   {
+    "id": "surgical.workflow.01",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "inquiry to discharge"
+   },
+   {
+    "id": "surgical.workflow.02",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "revocation or downgrade mid-case"
+   },
+   {
+    "id": "surgical.workflow.03",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "quote change and refund"
+   }
+  ],
+  "kiorexPatient": [
+   {
+    "id": "kiorexPatient.safetyFinancial.01",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "tenant and branch isolation"
+   },
+   {
+    "id": "kiorexPatient.safetyFinancial.02",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "function and object authorisation"
+   },
+   {
+    "id": "kiorexPatient.safetyFinancial.03",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "audit trail integrity"
+   },
+   {
+    "id": "kiorexPatient.safetyFinancial.04",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "exact minor-unit money and idempotent payment records"
+   },
+   {
+    "id": "kiorexPatient.ux.01",
+    "dimension": "ux",
+    "safety": false,
+    "item": "AR and EN with RTL/LTR"
+   },
+   {
+    "id": "kiorexPatient.ux.02",
+    "dimension": "ux",
+    "safety": false,
+    "item": "role-based home and navigation"
+   },
+   {
+    "id": "kiorexPatient.ux.03",
+    "dimension": "ux",
+    "safety": false,
+    "item": "keyboard and accessibility checks"
+   },
+   {
+    "id": "kiorexPatient.ux.04",
+    "dimension": "ux",
+    "safety": false,
+    "item": "empty, error and denied states"
+   },
+   {
+    "id": "kiorexPatient.integration.01",
+    "dimension": "integration",
+    "safety": false,
+    "item": "standalone operation"
+   },
+   {
+    "id": "kiorexPatient.integration.02",
+    "dimension": "integration",
+    "safety": false,
+    "item": "connected operation with Kiorex"
+   },
+   {
+    "id": "kiorexPatient.integration.03",
+    "dimension": "integration",
+    "safety": false,
+    "item": "events with outbox/inbox dedupe"
+   },
+   {
+    "id": "kiorexPatient.integration.04",
+    "dimension": "integration",
+    "safety": false,
+    "item": "shared engine adoption"
+   },
+   {
+    "id": "kiorexPatient.reliability.01",
+    "dimension": "reliability",
+    "safety": true,
+    "item": "no lost or duplicated write under concurrency"
+   },
+   {
+    "id": "kiorexPatient.reliability.02",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "backup and restore drill"
+   },
+   {
+    "id": "kiorexPatient.reliability.03",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "rollback of release"
+   },
+   {
+    "id": "kiorexPatient.reliability.04",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "degraded mode when platform or adapters are down"
+   },
+   {
+    "id": "kiorexPatient.automation.01",
+    "dimension": "automation",
+    "safety": false,
+    "item": "business action list with closed loop"
+   },
+   {
+    "id": "kiorexPatient.automation.02",
+    "dimension": "automation",
+    "safety": false,
+    "item": "reminders and follow-ups"
+   },
+   {
+    "id": "kiorexPatient.automation.03",
+    "dimension": "automation",
+    "safety": false,
+    "item": "financial intelligence with source drill-down"
+   },
+   {
+    "id": "kiorexPatient.egypt.01",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Arabic name and text search"
+   },
+   {
+    "id": "kiorexPatient.egypt.02",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Egyptian ID, phone and date handling"
+   },
+   {
+    "id": "kiorexPatient.egypt.03",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "EGP amounts"
+   },
+   {
+    "id": "kiorexPatient.egypt.04",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "data protection constraints (Law 151/2020)"
+   },
+   {
+    "id": "kiorexPatient.domain.01",
+    "dimension": "domain",
+    "safety": true,
+    "item": "account and dependants"
+   },
+   {
+    "id": "kiorexPatient.domain.02",
+    "dimension": "domain",
+    "safety": false,
+    "item": "discovery and availability"
+   },
+   {
+    "id": "kiorexPatient.domain.03",
+    "dimension": "domain",
+    "safety": false,
+    "item": "booking and reschedule"
+   },
+   {
+    "id": "kiorexPatient.domain.04",
+    "dimension": "domain",
+    "safety": true,
+    "item": "consented record access"
+   },
+   {
+    "id": "kiorexPatient.domain.05",
+    "dimension": "domain",
+    "safety": true,
+    "item": "results and documents"
+   },
+   {
+    "id": "kiorexPatient.domain.06",
+    "dimension": "domain",
+    "safety": true,
+    "item": "payments and insurance status"
+   },
+   {
+    "id": "kiorexPatient.workflow.01",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "discover to completed visit"
+   },
+   {
+    "id": "kiorexPatient.workflow.02",
+    "dimension": "workflow",
+    "safety": true,
+    "item": "family delegation with revocation"
+   },
+   {
+    "id": "kiorexPatient.workflow.03",
+    "dimension": "workflow",
+    "safety": true,
+    "item": "Health ID share (single-use)"
+   }
+  ],
+  "identity": [
+   {
+    "id": "identity.safetyFinancial.01",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "tenant and branch isolation"
+   },
+   {
+    "id": "identity.safetyFinancial.02",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "function and object authorisation"
+   },
+   {
+    "id": "identity.safetyFinancial.03",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "audit trail integrity"
+   },
+   {
+    "id": "identity.safetyFinancial.04",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "exact minor-unit money and idempotent payment records"
+   },
+   {
+    "id": "identity.ux.01",
+    "dimension": "ux",
+    "safety": false,
+    "item": "AR and EN with RTL/LTR"
+   },
+   {
+    "id": "identity.ux.02",
+    "dimension": "ux",
+    "safety": false,
+    "item": "role-based home and navigation"
+   },
+   {
+    "id": "identity.ux.03",
+    "dimension": "ux",
+    "safety": false,
+    "item": "keyboard and accessibility checks"
+   },
+   {
+    "id": "identity.ux.04",
+    "dimension": "ux",
+    "safety": false,
+    "item": "empty, error and denied states"
+   },
+   {
+    "id": "identity.integration.01",
+    "dimension": "integration",
+    "safety": false,
+    "item": "standalone operation"
+   },
+   {
+    "id": "identity.integration.02",
+    "dimension": "integration",
+    "safety": false,
+    "item": "connected operation with Kiorex"
+   },
+   {
+    "id": "identity.integration.03",
+    "dimension": "integration",
+    "safety": false,
+    "item": "events with outbox/inbox dedupe"
+   },
+   {
+    "id": "identity.integration.04",
+    "dimension": "integration",
+    "safety": false,
+    "item": "shared engine adoption"
+   },
+   {
+    "id": "identity.reliability.01",
+    "dimension": "reliability",
+    "safety": true,
+    "item": "no lost or duplicated write under concurrency"
+   },
+   {
+    "id": "identity.reliability.02",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "backup and restore drill"
+   },
+   {
+    "id": "identity.reliability.03",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "rollback of release"
+   },
+   {
+    "id": "identity.reliability.04",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "degraded mode when platform or adapters are down"
+   },
+   {
+    "id": "identity.automation.01",
+    "dimension": "automation",
+    "safety": false,
+    "item": "business action list with closed loop"
+   },
+   {
+    "id": "identity.automation.02",
+    "dimension": "automation",
+    "safety": false,
+    "item": "reminders and follow-ups"
+   },
+   {
+    "id": "identity.automation.03",
+    "dimension": "automation",
+    "safety": false,
+    "item": "financial intelligence with source drill-down"
+   },
+   {
+    "id": "identity.egypt.01",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Arabic name and text search"
+   },
+   {
+    "id": "identity.egypt.02",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Egyptian ID, phone and date handling"
+   },
+   {
+    "id": "identity.egypt.03",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "EGP amounts"
+   },
+   {
+    "id": "identity.egypt.04",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "data protection constraints (Law 151/2020)"
+   },
+   {
+    "id": "identity.domain.01",
+    "dimension": "domain",
+    "safety": true,
+    "item": "master identity creation"
+   },
+   {
+    "id": "identity.domain.02",
+    "dimension": "domain",
+    "safety": true,
+    "item": "assurance evidence lifecycle"
+   },
+   {
+    "id": "identity.domain.03",
+    "dimension": "domain",
+    "safety": true,
+    "item": "provider-scoped mapping"
+   },
+   {
+    "id": "identity.domain.04",
+    "dimension": "domain",
+    "safety": true,
+    "item": "patient-mediated linking and revocation"
+   },
+   {
+    "id": "identity.domain.05",
+    "dimension": "domain",
+    "safety": true,
+    "item": "duplicate review, merge, unmerge"
+   },
+   {
+    "id": "identity.domain.06",
+    "dimension": "domain",
+    "safety": true,
+    "item": "registration policy on all write paths"
+   },
+   {
+    "id": "identity.workflow.01",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "register to link"
+   },
+   {
+    "id": "identity.workflow.02",
+    "dimension": "workflow",
+    "safety": true,
+    "item": "wrong-link correction"
+   },
+   {
+    "id": "identity.workflow.03",
+    "dimension": "workflow",
+    "safety": true,
+    "item": "consent withdrawal"
+   }
+  ],
+  "onboarding": [
+   {
+    "id": "onboarding.safetyFinancial.01",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "tenant and branch isolation"
+   },
+   {
+    "id": "onboarding.safetyFinancial.02",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "function and object authorisation"
+   },
+   {
+    "id": "onboarding.safetyFinancial.03",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "audit trail integrity"
+   },
+   {
+    "id": "onboarding.safetyFinancial.04",
+    "dimension": "safetyFinancial",
+    "safety": true,
+    "item": "exact minor-unit money and idempotent payment records"
+   },
+   {
+    "id": "onboarding.ux.01",
+    "dimension": "ux",
+    "safety": false,
+    "item": "AR and EN with RTL/LTR"
+   },
+   {
+    "id": "onboarding.ux.02",
+    "dimension": "ux",
+    "safety": false,
+    "item": "role-based home and navigation"
+   },
+   {
+    "id": "onboarding.ux.03",
+    "dimension": "ux",
+    "safety": false,
+    "item": "keyboard and accessibility checks"
+   },
+   {
+    "id": "onboarding.ux.04",
+    "dimension": "ux",
+    "safety": false,
+    "item": "empty, error and denied states"
+   },
+   {
+    "id": "onboarding.integration.01",
+    "dimension": "integration",
+    "safety": false,
+    "item": "standalone operation"
+   },
+   {
+    "id": "onboarding.integration.02",
+    "dimension": "integration",
+    "safety": false,
+    "item": "connected operation with Kiorex"
+   },
+   {
+    "id": "onboarding.integration.03",
+    "dimension": "integration",
+    "safety": false,
+    "item": "events with outbox/inbox dedupe"
+   },
+   {
+    "id": "onboarding.integration.04",
+    "dimension": "integration",
+    "safety": false,
+    "item": "shared engine adoption"
+   },
+   {
+    "id": "onboarding.reliability.01",
+    "dimension": "reliability",
+    "safety": true,
+    "item": "no lost or duplicated write under concurrency"
+   },
+   {
+    "id": "onboarding.reliability.02",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "backup and restore drill"
+   },
+   {
+    "id": "onboarding.reliability.03",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "rollback of release"
+   },
+   {
+    "id": "onboarding.reliability.04",
+    "dimension": "reliability",
+    "safety": false,
+    "item": "degraded mode when platform or adapters are down"
+   },
+   {
+    "id": "onboarding.automation.01",
+    "dimension": "automation",
+    "safety": false,
+    "item": "business action list with closed loop"
+   },
+   {
+    "id": "onboarding.automation.02",
+    "dimension": "automation",
+    "safety": false,
+    "item": "reminders and follow-ups"
+   },
+   {
+    "id": "onboarding.automation.03",
+    "dimension": "automation",
+    "safety": false,
+    "item": "financial intelligence with source drill-down"
+   },
+   {
+    "id": "onboarding.egypt.01",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Arabic name and text search"
+   },
+   {
+    "id": "onboarding.egypt.02",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "Egyptian ID, phone and date handling"
+   },
+   {
+    "id": "onboarding.egypt.03",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "EGP amounts"
+   },
+   {
+    "id": "onboarding.egypt.04",
+    "dimension": "egypt",
+    "safety": false,
+    "item": "data protection constraints (Law 151/2020)"
+   },
+   {
+    "id": "onboarding.domain.01",
+    "dimension": "domain",
+    "safety": false,
+    "item": "self-service organisation and branch setup"
+   },
+   {
+    "id": "onboarding.domain.02",
+    "dimension": "domain",
+    "safety": true,
+    "item": "credential evidence routing"
+   },
+   {
+    "id": "onboarding.domain.03",
+    "dimension": "domain",
+    "safety": true,
+    "item": "data import preview and rollback"
+   },
+   {
+    "id": "onboarding.domain.04",
+    "dimension": "domain",
+    "safety": true,
+    "item": "plan and entitlement"
+   },
+   {
+    "id": "onboarding.domain.05",
+    "dimension": "domain",
+    "safety": true,
+    "item": "offboarding and export"
+   },
+   {
+    "id": "onboarding.workflow.01",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "signup to first safe activity"
+   },
+   {
+    "id": "onboarding.workflow.02",
+    "dimension": "workflow",
+    "safety": false,
+    "item": "switch from another system"
+   }
+  ]
+ }
+}

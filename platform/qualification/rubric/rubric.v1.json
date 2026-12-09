@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "frozenOn": "2026-12-09",
+  "weights": { "domain": 20, "workflow": 15, "safetyFinancial": 15, "ux": 15, "integration": 10, "reliability": 10, "automation": 10, "egypt": 5 },
+  "levels": {
+    "L0": "Absent: no persisted implementation reachable through the product (types, mocks, docs or catalogue entries only).",
+    "L1": "Built: domain logic and persistence exist; unit/fixture evidence only; not reachable end to end from a product surface.",
+    "L2": "Connected: reachable through authorised API and UI on the current SHA with real-database negative tests; no end-to-end run.",
+    "L3": "Qualified locally: independent end-to-end run on the exact SHA including authorisation negatives, failure paths and AR/RTL; expected results matched.",
+    "L4": "Deployed and verified: L3 plus the same SHA deployed with post-deploy verification and measured recovery.",
+    "L5": "Proven in operation: L4 plus sustained real use with measured outcomes and no open critical defect. Not attainable from synthetic evidence."
+  },
+  "levelPoints": { "L0": 0, "L1": 0.2, "L2": 0.45, "L3": 0.7, "L4": 0.85, "L5": 1.0 },
+  "dimensionEvidence": {
+    "domain": "Capabilities the vertical needs (taken from the capability list fixed in capabilities, below), each with correct rules proven against independently computed expected results.",
+    "workflow": "Each primary journey completes end to end, including exceptions, reversal and handover.",
+    "safetyFinancial": "Hazards in the hazard register have a server-enforced control with a negative test; money is exact in minor units, idempotent, maker-checker where required.",
+    "ux": "Role-based screens in AR and EN, RTL/LTR, keyboard and automated accessibility checks, empty/error states; screenshots or runs on the SHA.",
+    "integration": "Versioned contracts, consumer tests (adoption, not version pins), outbox/inbox with replay and duplicate handling.",
+    "reliability": "Concurrency and crash tests on a real database, backup/restore and rollback drill, degraded-mode behaviour.",
+    "automation": "Work removed from a human with an audit trail, a safe failure path and a measured precision/recall where it detects anything.",
+    "egypt": "Arabic data and search, EGP, Egyptian ID/phone/date handling, Law 151/2020 constraints; no tax-authority filing (ADR-011)."
+  },
+  "scoringRules": [
+    "A dimension's level is the LOWEST level true for all of its safety-relevant items and for at least 80% of the rest.",
+    "A claim by the implementing session is not evidence; only a command, run URL or artefact this workstream re-executed or inspected counts.",
+    "No evidence means L0 for scoring and is listed as UNVERIFIED; it is never averaged out.",
+    "Mocked or fixture providers cap the integration dimension at L3.",
+    "A launch-locked or flag-OFF capability can score maturity but is reported as not available to users.",
+    "An open critical defect (cross-tenant access, patient wrong-match, money created or lost, safety control bypass) blocks the affected release regardless of score."
+  ],
+  "reportedSeparately": ["verifiedMaturity (weighted score, 0-100)", "evidenceCoverage (% of items with re-executed evidence)", "externalReadiness (counsel, regulator, vendor, device, PSP: yes/no per item, never scored)"]
+}
