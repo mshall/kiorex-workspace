@@ -32,5 +32,5 @@ Present with their own tests; not rebuilt: referrals and intake; patient registr
 1. The read model is local to Radiology. The shared Financial Intelligence and Action Center (`@kiorex/engines` 0.22.0) is **not adopted**.
 2. Profitability stops at consumables: staff, equipment, reading fees and overhead are not recorded. Utilisation ignores downtime and needs configured opening minutes. Money is EGP only.
 3. "Studies without an order" is not available on a shared or default archive, and one archive reached through two different addresses cannot be detected as shared. Attaching an unmatched study to an examination is done at the source, not in Radiology.
-4. Policy L1 identity completeness needs `sex`; the API still treats it as optional (identity session's open item).
+4. Policy L1 identity completeness needs `sex`; the API still treats it as optional. Not started; the identity session confirmed on 9 Dec that it is not building it, so it is unclaimed. The patient match confirmation step above was built here and should be counted once.
 5. Real PACS and modality interoperability, safety-rule approval by a radiologist, and diagnostic-viewer validation are **EXTERNALLY_BLOCKED**. Teleradiology and cross-border reporting stay inactive.
