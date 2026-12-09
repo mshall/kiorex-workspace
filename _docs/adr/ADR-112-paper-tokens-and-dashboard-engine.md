@@ -15,7 +15,10 @@ The brief asks for a Twinlit Paper look with the existing primary purple kept, l
 5. **A layout can only hold** instance ids, widget type ids, sizes and option values from the definition's allow-list. No free text, no record data.
 6. **Mandatory widgets** (from the definition or the template) cannot be removed, hidden by a saved layout or lost by a template change.
 7. **Persistence is a contract** (`LayoutStore` with revision check). Each product implements it on its authenticated API; the person and tenant come from the server session. Nothing is kept in local storage.
-8. **Anatomy** keeps its own renderer and colours. A dashboard widget may only show a preview and a link into the existing viewer; kit CSS is `.kc-` scoped and does not target canvases.
+8. **Anatomy** (agreed with the Health Twin session, 10 Dec 2026; ADR-111) keeps its own renderer and colours.
+   - A dashboard widget is a static card (text or our own icon) with a link. No engine screenshot, render or asset goes into a public product repository: the template is proprietary and the engine private.
+   - The link shows only where the flag (`VITE_HEALTH_TWIN=1`) and the route both exist. The routes (`/patients/:id/health-twin` in Clinic, `/records/health-twin` for patients) are on local `health-twin` branches, not on `main`, so nothing links there yet.
+   - The viewer is never rendered inside a `.kc-card`: some kit rules apply to all of a card's descendants and must not reach the `.ht` / `.ht-brain` containers.
 
 ## Alternatives
 
