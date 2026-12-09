@@ -95,3 +95,6 @@ contracts `ca33cfb` 48308808157; patient-identity `d30fcc4f` 48310435663; pharma
 | Maturity scores | NOT SCORED | |
 
 Defects reported: D-QUAL-01 (identity matcher 0.2.3: a one-letter given-name typo returns NO_MATCH, score 0.59, even with birth date, sex and mobile agreeing; repro `cd platform/qualification/sim && EXPLAIN=1 node empi.mjs 10000 5200`) and D-QUAL-02 to 05 (SECURITY_QUALIFICATION_REPORT.md).
+
+## Onboarding, acquisition, migration, pricing (9 Dec)
+Qualification: `PROVIDER_ONBOARDING_QUALIFICATION.md`, `PATIENT_ACQUISITION_QUALIFICATION.md`, `MIGRATION_QUALIFICATION.md`. All three are NO-GO / PARTIAL; flags OFF; no commercial terms changed. Open founder action: approve merging Clinic branch `v42/acquisition-binding` into `main` and `kiorex` (it deploys the live pilot and adds a PlanPrice immutability trigger).
