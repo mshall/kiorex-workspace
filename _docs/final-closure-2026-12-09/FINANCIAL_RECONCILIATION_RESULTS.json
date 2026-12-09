@@ -1,0 +1,136 @@
+{
+  "generated": "2026-12-09",
+  "evidence": "FIXTURE_TESTED (real local Postgres, synthetic data)",
+  "repo": "clinics-management",
+  "ref": "kiorex",
+  "sha": "d533c852",
+  "onMain": false,
+  "deployed": false,
+  "test": "apps/api/src/billing/e2-remittance-financial.integration.test.ts",
+  "command": "node --import tsx --test --test-concurrency=1 src/billing/e2-remittance*.integration.test.ts",
+  "cases": [
+    {
+      "id": 1,
+      "name": "wrong tenant",
+      "result": "pass"
+    },
+    {
+      "id": 2,
+      "name": "wrong payer",
+      "result": "pass"
+    },
+    {
+      "id": 3,
+      "name": "wrong currency",
+      "result": "pass"
+    },
+    {
+      "id": 4,
+      "name": "wrong claim (batch)",
+      "result": "pass"
+    },
+    {
+      "id": 5,
+      "name": "wrong claim line (reference)",
+      "result": "pass"
+    },
+    {
+      "id": 6,
+      "name": "wrong receipt",
+      "result": "pass"
+    },
+    {
+      "id": 7,
+      "name": "partial",
+      "result": "pass"
+    },
+    {
+      "id": 8,
+      "name": "multiple partials",
+      "result": "pass"
+    },
+    {
+      "id": 9,
+      "name": "overpayment",
+      "result": "pass"
+    },
+    {
+      "id": 10,
+      "name": "duplicate",
+      "result": "pass"
+    },
+    {
+      "id": 11,
+      "name": "concurrent approvals",
+      "result": "pass"
+    },
+    {
+      "id": 12,
+      "name": "conflicting replay",
+      "result": "pass"
+    },
+    {
+      "id": 13,
+      "name": "maker equals checker",
+      "result": "pass"
+    },
+    {
+      "id": 14,
+      "name": "superseded proposal",
+      "result": "pass"
+    },
+    {
+      "id": 15,
+      "name": "changed claim / revoked receipt",
+      "result": "pass"
+    },
+    {
+      "id": 16,
+      "name": "reversal",
+      "result": "pass"
+    },
+    {
+      "id": 17,
+      "name": "duplicate reversal",
+      "result": "pass"
+    },
+    {
+      "id": 18,
+      "name": "ledger failure",
+      "result": "pass"
+    },
+    {
+      "id": 19,
+      "name": "audit failure",
+      "result": "pass"
+    },
+    {
+      "id": 20,
+      "name": "outbox failure",
+      "result": "pass"
+    },
+    {
+      "id": 21,
+      "name": "recovery",
+      "result": "pass"
+    },
+    {
+      "id": 22,
+      "name": "ageing",
+      "result": "pass"
+    },
+    {
+      "id": 23,
+      "name": "cross-vertical",
+      "result": "pass"
+    }
+  ],
+  "integrationSuite": {
+    "tests": 1505,
+    "pass": 1504,
+    "fail": 0
+  },
+  "openDecisions": [
+    "Whether claim settlement posts a RevenueEntry (risk of double counting)"
+  ]
+}
