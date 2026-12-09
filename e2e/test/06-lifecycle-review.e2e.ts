@@ -22,7 +22,11 @@ describe('e. Lifecycle: check-in -> completed -> review invitation -> verified r
     const have = await q('kiorly', `select 1 from "KiorexCommissionRate" where "marketId" = $1 and "validTo" is null limit 1`, [m[0].id]);
     if (!have.length) await q('kiorly', `insert into "KiorexCommissionRate" (id, "marketId", "feeType", amount, "validFrom", "updatedAt") values ($1, $2, 'FLAT', 1, (now() at time zone 'utc') - interval '1 day', now() at time zone 'utc')`, [rateId, m[0].id]);
   });
-  afterAll(async () => { await q('kiorly', `delete from "KiorexCommissionRate" where id = $1`, [rateId]); });
+  // a commission charge written during the test keeps a reference to the rate (a financial record is never deleted): end the rate instead of removing it then
+  afterAll(async () => {
+    await q('kiorly', `update "KiorexCommissionRate" set "validTo" = now() at time zone 'utc', "updatedAt" = now() at time zone 'utc' where id = $1`, [rateId]);
+    await q('kiorly', `delete from "KiorexCommissionRate" r where r.id = $1 and not exists (select 1 from "KiorexCommissionCharge" c where c."rateId" = r.id)`, [rateId]);
+  });
 
   it('books as a brand-new patient and Kiorex shows CONFIRMED', async () => {
     const b = await book(patient, p);

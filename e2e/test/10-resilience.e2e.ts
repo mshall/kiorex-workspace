@@ -43,6 +43,8 @@ describe('i. Resilience: Kiorly Clinic API down', () => {
 
   it('after restart: reconciliation adopts a booking Kiorly created but whose reply was lost; the never-created intent expires; a new booking works once the circuit closes', async () => {
     svc('start');
+    // svc() blocks the event loop, so pooled sockets to the stopped process are not yet seen as closed: let them be dropped before calling it again
+    await new Promise((r) => setTimeout(r, 1000));
     // the lost-reply case: Kiorly did create the appointment under the booking id, Kiorex never learned of it
     const prof = (await kiorex(t.p1, 'GET', '/me/profile')).body;
     const [first, ...rest] = String(prof.nameEn ?? 'Amira Test').split(' ');

@@ -127,11 +127,13 @@ describe('32. growth lifecycle: journeys, send gate, STOP, withdrawal, caps, qui
       expect((await consentChannel(yes.token, 'PUSH')).status).toBe(200);
       expect((await kiorex(yes.token, 'PUT', '/me/notification-preferences/PUSH', win(6, 2))).status).toBe(200); // quiet 6 to 8 hours from now: now is outside it
       await dormantEnrolment(yes.sub); await dormantEnrolment(no.sub); await runTick(t.ops);
-      expect(await reasonsOf(yes.sub, 'reengagement')).toEqual(['PUSH:SEND:OK']);
-      const msg = (await q('kiorex_platform', `select params, status from "Message" where sub = $1 and params->>'kind' = 'REENGAGE_DORMANT'`, [yes.sub])); expect(msg).toHaveLength(1);
+      // the stack's own stage job may enrol the same dormant person a second time: exactly one send, and any other decision is a refusal by the cap
+      const first = await reasonsOf(yes.sub, 'reengagement'); expect(first.filter((x) => x.includes(':SEND:'))).toEqual(['PUSH:SEND:OK']);
+      expect(first.filter((x) => !x.includes(':SEND:')).every((x) => /:SKIP:(CAP_DAY|DUPLICATE|NO_CONSENT)$/.test(x)), JSON.stringify(first)).toBe(true);
+      const msg = (await q('kiorex_platform', `select params, status from "Message" where sub = $1 and params->>'kind' = 'REENGAGE_DORMANT' and status not like 'SKIPPED%'`, [yes.sub])); expect(msg).toHaveLength(1);
       expect(JSON.stringify(msg[0].params)).not.toMatch(/specialty|doctor|diagnos|provider/i);
       await runTick(t.ops); await runTick(t.ops); expect(await sentCount(yes.sub)).toBe(1);
-      expect(await reasonsOf(no.sub, 'reengagement')).toEqual(['PUSH:SKIP:STOPPED']);
+      expect([...new Set(await reasonsOf(no.sub, 'reengagement'))]).toEqual(['PUSH:SKIP:STOPPED']); // one per enrolment
       // the stack's own stage job also enrols a dormant person (a second, real enrolment with another anchor): this check reads the fixture enrolment (anchor e2e1)
       expect(await waitFor('journey ended', async () => (await q('kiorex_platform', `select "endReason" from "LifecycleEnrollment" where sub = $1 and "journeyKey" like 'reengagement#e2e1.%'`, [no.sub]))[0]?.endReason, 10_000, 250)).toBe('STOPPED:MARKETING_CONSENT_LOST');
       expect(await marketingCount(no.sub)).toBe(0);
@@ -180,7 +182,7 @@ describe('32. growth lifecycle: journeys, send gate, STOP, withdrawal, caps, qui
       const cls = (await kiorex(p.token, 'GET', '/me/preferences/classes')).body.classes[3]; expect(cls.active).toBe(false);
       await runTick(t.ops);
       expect((await q('kiorex_platform', `select state, "endReason" from "LifecycleEnrollment" where id = $1`, [id]))[0]).toMatchObject({ state: 'ENDED', endReason: 'STOPPED:MARKETING_CONSENT_LOST' });
-      expect(await reasonsOf(p.sub, 'reengagement')).toEqual(['PUSH:SKIP:STOPPED']); expect(await marketingCount(p.sub)).toBe(0);
+      expect([...new Set(await reasonsOf(p.sub, 'reengagement'))]).toEqual(['PUSH:SKIP:STOPPED']); expect(await marketingCount(p.sub)).toBe(0); // one per enrolment
       const hist = (await kiorex(p.token, 'GET', '/me/consents/history')).body as any[]; expect(Array.isArray(hist)).toBe(true);
     });
 

@@ -28,6 +28,8 @@ jobs:
     env:
       PGPASSWORD: postgres
       CI: "true"
+      # the runner and its stack belong to this job alone, so the resilience suite (10) may stop and restart the Clinic on :3010 (svc.sh refuses otherwise)
+      SVC_ALLOW_SHARED: "1"
     steps:
       # Postgres as a plain container, not a job service: service `options` go to `docker create`, where `-c` means --cpu-shares, so
       # `-c max_connections=200` there made every run fail at "Initialize containers" (runs of 1 to 4 Dec 2026). Here it reaches postgres.

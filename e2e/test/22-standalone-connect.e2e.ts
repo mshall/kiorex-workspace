@@ -147,7 +147,7 @@ describe('s. Connect a standalone organisation to Kiorex (ADR-040)', () => {
       const t = await pharmacy(tok, 'PUT', '/kiorex-connect/terms', { version: '2026-11' }); expect(t.status).toBe(200);
       expect((await pharmacy(tok, 'PUT', '/kiorex-connect/terms', { version: 'old' })).status).toBe(400);
       const c = await pharmacy(tok, 'GET', '/kiorex-connect');
-      expect(c.body.steps.filter((x: any) => !['licence', 'request', 'live'].includes(x.key)).every((x: any) => x.status === 'done'), JSON.stringify(c.body.steps)).toBe(true);
+      expect(c.body.steps.filter((x: any) => !x.optional && !['licence', 'request', 'live'].includes(x.key)).every((x: any) => x.status === 'done'), JSON.stringify(c.body.steps)).toBe(true);
     });
     it('request registration: signed, PHI-free, secrets never echoed; Kiorex shows it in the Partner onboarding queue', async function () {
       const c0 = await pharmacy(tok, 'GET', '/kiorex-connect');

@@ -5,6 +5,7 @@ import { kiorex, opsLogin, patientLogin, q } from '../src/clients.js';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loginWithPhone } from '../src/passport.js';
+import { recordDevGate, releaseDevGate, setFlag, waitPartnerFlags } from '../src/verticals.js';
 import { buildSample } from '../../kiorex-platform/apps/api/src/onboarding-import/sample/sample-data';
 
 /**
@@ -16,6 +17,7 @@ import { buildSample } from '../../kiorex-platform/apps/api/src/onboarding-impor
 const B = '/admin/onboarding/imports';
 const MODE = process.env.E2E_IMPORT_TARGET_MODE ?? 'kiorly';
 const ORG = `e2e_org_${Date.now()}`;
+const RECEIVER_FLAG = 'clinic.org_import_receiver';
 const OPS_ADMIN_TOTP = localTotpSecret('+201000009001'); // local-only, generated per machine
 describe('r. Organization onboarding: scan, resolve, two-person approval, commit, rollback', () => {
   let prep: string; let sup: string; let patient: string; let id: string;
@@ -45,8 +47,11 @@ describe('r. Organization onboarding: scan, resolve, two-person approval, commit
   beforeAll(async () => {
     sup = (await opsLogin()).accessToken; patient = (await patientLogin(PATIENT_1)).accessToken;
     prep = (await loginWithPhone('+201000009001', { clientId: 'kiorex-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken;
+    // OB-25: the Clinic receiver is launch-locked (403 FEATURE_DISABLED) until its gate is recorded and it is switched on. Dev-only gate, off again afterwards.
+    if (MODE === 'kiorly') { await recordDevGate(sup, RECEIVER_FLAG); await setFlag(sup, RECEIVER_FLAG, 'ON'); await waitPartnerFlags(); }
   });
   afterAll(async () => {
+    if (MODE === 'kiorly') { await setFlag(sup, RECEIVER_FLAG, 'OFF'); await releaseDevGate(sup, RECEIVER_FLAG); }
     await q('kiorex_platform', `delete from "ImportBatch" where "orgId" like 'e2e\\_%'`);
     await q('kiorly', `delete from "Tenant" where id in (select "tenantId" from "KiorexImportOrg" where "kiorexOrgId" like 'e2e\\_org\\_%')`);
     await q('kiorly', `delete from "KiorexImportOrg" where "kiorexOrgId" like 'e2e\\_org\\_%'`);
