@@ -61,3 +61,12 @@ Contrast is checked by `_brand/cards/cards.node.test.cjs` in both themes (button
 1. Founder: confirm the template terms.
 2. Merge pull request 19 once its checks pass, then the next consumer.
 3. Route matrix and baselines per product, then Phase D in the brief's order.
+
+## Final step of the redesign: the top bar (founder, 10 Dec 2026)
+
+Relayed by the coordinator session; the founder's words: "After the redesign session, is done, Keep in the top navigation bar: - the search text field - Organization name & Package - Theme - Language".
+
+- Applies to every product shell, as the **last** step: search field, organisation name and plan/package, theme switch, language switch, in EN and AR, light and dark, desktop and mobile.
+- Real organisation name and package from existing data; existing search behaviour. A product with no search backend is reported, not given a dead field.
+- Nothing else in the bar (notifications, account menu, sign-out, site or role switchers, urgent alerts) is deleted. First list per product what is there today and where it would go, and **ask the founder before moving or removing any of it**.
+- Status: PLANNED, not started.
