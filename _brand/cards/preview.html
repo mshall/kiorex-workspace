@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card kit preview (synthetic data)</title>
+<link rel="stylesheet" href="cards.css">
+<style>
+  @font-face { font-family: "Jost"; font-display: swap; src: url("../fonts/jost-latin.woff2") format("woff2"); unicode-range: U+0000-024F, U+2000-206F; }
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; src: url("../fonts/ibm-plex-sans-arabic-400.woff2") format("woff2"); unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+  @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 500 700; src: url("../fonts/ibm-plex-sans-arabic-500.woff2") format("woff2"); unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+  body { margin: 0; font-family: "Jost", "IBM Plex Sans Arabic", system-ui, sans-serif; line-height: 1.45; }
+  .pane { padding: 1.5rem; }
+  .pane[lang="ar"] { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; line-height: 1.7; }
+  h2 { margin: 0 0 0.25rem; font-size: 1.125rem; font-weight: 500; }
+  .note { margin: 0 0 1.25rem; font-size: 0.8125rem; color: var(--kc-muted); }
+  .brands { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .brands > .kc-card { flex: 1 1 8rem; }
+</style></head>
+<body>
+<main id="root"></main>
+<script type="module">
+import { enhanceCards } from "./cards.js";
+const T = {
+  en: { dir: "ltr", title: "Paper cards", note: "SYNTHETIC DATA. Not real patients, money or measurements.", visits: "Visits today", of: "of 24 booked", week: "This week", days: ["Sat","Sun","Mon","Tue","Wed","Thu","Fri"], visitsWord: "visits",
+    prep: "Chart preparation", ready: "charts ready", up: "Up next", p1: "Demo Patient A", p2: "Demo Patient B", p3: "Demo Patient C", s1: "09:30 · follow-up", s2: "10:00 · new visit", s3: "10:30 · review", next: "Next", dial: "Slots filled", rem: "Reminders", remSub: "Send the day before", alert: "Allergy alert", alertText: "Penicillin (synthetic). Shown at once, never animated.", load: "Loading", empty: "No results waiting", err: "Could not load. Try again.", stale: "Last updated 14 minutes ago", unknown: "Not known yet", states: "Honest states", cost: "Awaiting confirmation", money: "EGP 1,250.00", live: "In progress", queue: "Waiting room" },
+  ar: { dir: "rtl", title: "بطاقات ورقية", note: "بيانات تجريبية مُصطنعة. ليست مرضى أو أموالًا أو قياسات حقيقية.", visits: "زيارات اليوم", of: "من 24 محجوزة", week: "هذا الأسبوع", days: ["سبت","أحد","اثن","ثلا","أرب","خمي","جمع"], visitsWord: "زيارة",
+    prep: "تجهيز الملفات", ready: "ملف جاهز", up: "التالي", p1: "مريض تجريبي أ", p2: "مريض تجريبي ب", p3: "مريض تجريبي ج", s1: "09:30 · متابعة", s2: "10:00 · زيارة جديدة", s3: "10:30 · مراجعة", next: "التالي", dial: "المواعيد المشغولة", rem: "التذكيرات", remSub: "ترسل قبل الموعد بيوم", alert: "تنبيه حساسية", alertText: "بنسلين (تجريبي). يظهر فورًا بلا حركة.", load: "جارٍ التحميل", empty: "لا توجد نتائج في الانتظار", err: "تعذر التحميل. أعد المحاولة.", stale: "آخر تحديث قبل 14 دقيقة", unknown: "غير معروف بعد", states: "حالات صادقة", cost: "في انتظار التأكيد", money: "1,250.00 ج.م", live: "جارٍ الآن", queue: "غرفة الانتظار" },
+};
+const ticks = (on) => Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * 2 * Math.PI - Math.PI / 2, p = (r) => [(50 + r * Math.cos(a)).toFixed(2), (50 + r * Math.sin(a)).toFixed(2)]; const [x1, y1] = p(41), [x2, y2] = p(48); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${i < on ? ' class="kc-on"' : ""}/>`; }).join("");
+const num = (n) => `<span aria-hidden="true" data-kc-count="${n}">${n.toLocaleString("en-US")}</span><span class="kc-sr">${n.toLocaleString("en-US")}</span>`;
+const card = (cls, body) => `<section class="kc-card ${cls}">${body}</section>`;
+const board = (t, brand) => `
+<div class="kc-board" data-kc-brand="${brand}">
+ ${card("kc-card--hero kc-span2", `<h3 class="kc-label kc-live">${t.visits}<span class="kc-tag">${t.live}</span></h3><p class="kc-stat kc-stat--hero">${num(18)}<span class="kc-unit">${t.of}</span></p><div class="kc-track" role="progressbar" aria-label="${t.visits}" aria-valuenow="18" aria-valuemax="24" aria-valuemin="0"><span class="kc-fill" style="inline-size:75%"></span></div>`)}
+ ${card("", `<h3 class="kc-label">${t.week}</h3><ul class="kc-bars">${[9,14,18,11,16,12,4].map((v,i)=>`<li class="kc-bar"><i class="${i===2?"kc-now":""}" style="height:${(v/18)*72}%"></i><b>${t.days[i]}</b><span class="kc-sr">${t.days[i]}: ${v} ${t.visitsWord}</span></li>`).join("")}</ul>`)}
+ ${card("", `<h3 class="kc-label">${t.dial}</h3><div class="kc-dial" role="img" aria-label="${t.dial}: 75%"><svg viewBox="0 0 100 100" aria-hidden="true">${ticks(45)}<circle cx="50" cy="50" r="35"/></svg><div aria-hidden="true"><p class="kc-stat kc-stat--dense">75<span class="kc-unit">%</span></p></div></div>`)}
+ ${card("", `<h3 class="kc-label">${t.up}</h3><ul class="kc-list">${[[t.p1,t.s1,true],[t.p2,t.s2],[t.p3,t.s3]].map(([a,b,n])=>`<li><div class="kc-row${n?" kc-next":""}"><span class="kc-row-main"><span class="kc-row-title">${a}</span><span class="kc-row-sub">${b}</span></span>${n?`<span class="kc-chip">${t.next}</span>`:""}</div></li>`).join("")}</ul>`)}
+ ${card("", `<h3 class="kc-label">${t.prep}</h3><p class="kc-stat">${num(11)}<span class="kc-unit">${t.ready}</span></p><div class="kc-track"><span class="kc-fill" style="inline-size:61%"></span></div><div class="kc-track"><span class="kc-fill" style="inline-size:38%"></span></div><p class="kc-caption">61% · 38%</p>`)}
+ ${card("", `<h3 class="kc-label">${t.rem}</h3><div class="kc-row"><span class="kc-well" aria-hidden="true">✉</span><span class="kc-row-main"><span class="kc-row-sub">${t.remSub}</span></span><button type="button" role="switch" aria-checked="true" aria-label="${t.rem}" class="kc-switch"><span></span></button></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><span class="kc-chip">${t.next}</span><span class="kc-chip kc-chip--quiet">${t.queue}</span><span class="kc-chip kc-chip--success">✓ ${t.ready}</span><span class="kc-chip kc-chip--warning">! ${t.cost}</span></div>`)}
+ ${card("kc-static", `<h3 class="kc-label">${t.alert}</h3><p class="kc-error">⚠ ${t.alertText}</p><p class="kc-caption">${t.cost}</p><p class="kc-stat kc-stat--dense">${t.money}</p>`)}
+ ${card("", `<h3 class="kc-label">${t.states}</h3><div class="kc-skeleton" role="status" aria-label="${t.load}"></div><p class="kc-sub">${t.empty}</p><p class="kc-error">${t.err}</p><p class="kc-caption kc-stale">${t.stale}</p><p class="kc-sub">— ${t.unknown}</p>`)}
+</div>
+<div class="brands">${["kiorex","clinic","nurse","pharmacy","lab","radiology","dental","staff"].map(b=>`<section class="kc-card kc-card--dense" data-kc-brand="${b}"><h3 class="kc-label">${b}</h3><p class="kc-stat kc-stat--dense">${num(7)}</p><div class="kc-track"><span class="kc-fill" style="inline-size:70%"></span></div><span class="kc-chip">${b}</span></section>`).join("")}</div>`;
+const q = new URLSearchParams(location.search);
+const themes = q.get("theme") ? [q.get("theme")] : ["light", "dark"];
+const langs = q.get("lang") ? [q.get("lang")] : ["en", "ar"];
+const brand = q.get("brand") || "clinic";
+document.getElementById("root").innerHTML = themes.flatMap((th) => langs.map((l) => { const t = T[l]; return `<div class="pane kc-paper" data-theme="${th}" lang="${l}" dir="${t.dir}"><h2>${t.title} · ${th} · ${l}</h2><p class="note">${t.note}</p>${board(t, brand)}</div>`; })).join("");
+enhanceCards();
+</script>
+</body></html>

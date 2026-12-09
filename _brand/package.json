@@ -4,7 +4,7 @@
  "version": "1.0.0",
  "scripts": {
   "build": "node scripts/build-tokens.cjs && node scripts/gen-wordmarks.cjs && node scripts/gen-assets.cjs && node scripts/gen-kiorex-v2.cjs",
-  "test": "node --test kiorly-guard.node.test.cjs kiorex-no-legacy.node.test.cjs"
+  "test": "node --test kiorly-guard.node.test.cjs kiorex-no-legacy.node.test.cjs cards/cards.node.test.cjs"
  },
  "devDependencies": {
   "harfbuzzjs": "^1.6.4",
