@@ -49,5 +49,5 @@ const md = ["# Clinical hazard register v1 (9 Dec 2026)", "",
   "Engineering draft by the independent qualification workstream. **Not clinically signed off** (needs a named clinical safety officer). Severity and likelihood are pre-control estimates, not incident data. Every control is UNVERIFIED until this workstream re-executes its test. Source: `platform/qualification/hazards.mjs`.", "",
   "| ID | Area | Hazard | Cause | S | L | Risk | Required control | Verification test | Control status |", "|---|---|---|---|---|---|---|---|---|---|",
   ...[...rows].sort((a, b) => b.risk - a.risk || a.id.localeCompare(b.id)).map((r) => `| ${r.id} | ${r.area} | ${r.hazard} | ${r.cause} | ${r.severity} | ${r.likelihood} | ${r.risk} | ${r.requiredControl} | ${r.verificationTest} | ${r.controlStatus} |`)];
-fs.writeFileSync(here + "../../_docs/final-closure-2026-12-09/CLINICAL_HAZARD_REGISTER.md", md.join("\n") + "\n");
+fs.writeFileSync(here + "../../_docs/final-closure-2026-12-09/CLINICAL_SAFETY_HAZARD_REGISTER.md", md.join("\n") + "\n");
 console.log(rows.length, "hazards;", rows.filter((r) => r.risk >= 15).length, "with risk >= 15");

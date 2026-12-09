@@ -1,0 +1,123 @@
+{
+ "owner": "independent qualification workstream",
+ "date": "2026-12-09",
+ "environment": "Apple M5 Pro laptop (18 cores, 64 GB), shared; private throwaway containers; synthetic data only. NOT production capacity and NOT a deployed environment.",
+ "productionVerdict": "NO-GO",
+ "harness": "platform/qualification/dr/ (restore-drill.sh, pitr-drill.sh); Postgres 17 container, 4 CPU / 4 GB",
+ "restore": {
+  "method": "all origin/main migrations on an empty database + 1,000,000-row synthetic table, pg_dump, drop, pg_restore, per-table count and content hash",
+  "limitation": "product tables were empty; restore time at real data volume is not shown. kiorex-account not drilled (no SQL migration files found)",
+  "results": [
+   {
+    "repo": "clinics-management",
+    "sha": "ad3fa4a7",
+    "migrationFiles": 255,
+    "migrationError": "",
+    "tables": 317,
+    "bulkRows": 1000000,
+    "dbBytes": 147945139,
+    "dumpMs": 2921,
+    "restoreMs": 8329,
+    "restoreExit": 0,
+    "contentIdentical": true
+   },
+   {
+    "repo": "kiorex-platform",
+    "sha": "39c03be5",
+    "migrationFiles": 126,
+    "migrationError": "",
+    "tables": 305,
+    "bulkRows": 1000000,
+    "dbBytes": 145626803,
+    "dumpMs": 3104,
+    "restoreMs": 6562,
+    "restoreExit": 0,
+    "contentIdentical": true
+   },
+   {
+    "repo": "kiorly-pharmacy",
+    "sha": "a21472e",
+    "migrationFiles": 70,
+    "migrationError": "",
+    "tables": 156,
+    "bulkRows": 1000000,
+    "dbBytes": 138041011,
+    "dumpMs": 3926,
+    "restoreMs": 6747,
+    "restoreExit": 0,
+    "contentIdentical": true
+   },
+   {
+    "repo": "kiorly-lab",
+    "sha": "0489a9b",
+    "migrationFiles": 70,
+    "migrationError": "",
+    "tables": 194,
+    "bulkRows": 1000000,
+    "dbBytes": 139777715,
+    "dumpMs": 3072,
+    "restoreMs": 4228,
+    "restoreExit": 0,
+    "contentIdentical": true
+   },
+   {
+    "repo": "kiorly-radiology",
+    "sha": "02a1dd5",
+    "migrationFiles": 40,
+    "migrationError": "",
+    "tables": 102,
+    "bulkRows": 1000000,
+    "dbBytes": 135026355,
+    "dumpMs": 3490,
+    "restoreMs": 5552,
+    "restoreExit": 0,
+    "contentIdentical": true
+   },
+   {
+    "repo": "kiorly-dental",
+    "sha": "8920767",
+    "migrationFiles": 14,
+    "migrationError": "",
+    "tables": 56,
+    "bulkRows": 1000000,
+    "dbBytes": 133134003,
+    "dumpMs": 3117,
+    "restoreMs": 3829,
+    "restoreExit": 0,
+    "contentIdentical": true
+   }
+  ]
+ },
+ "pointInTime": {
+  "method": "base backup + WAL archive, about 4 writes/s, SIGKILL, recover from backup and archive only",
+  "results": [
+   {
+    "archiveTimeoutS": 10,
+    "writeSeconds": 47,
+    "lastCommittedRow": 195,
+    "lastRecoveredRow": 164,
+    "lostRows": 31,
+    "rpoSeconds": 7.5,
+    "rtoMs": 5491,
+    "recovered": true
+   },
+   {
+    "archiveTimeoutS": 60,
+    "writeSeconds": 100,
+    "lastCommittedRow": 417,
+    "lastRecoveredRow": 244,
+    "lostRows": 173,
+    "rpoSeconds": 41.8,
+    "rtoMs": 5292,
+    "recovered": true
+   }
+  ],
+  "note": "RPO is bounded by archive_timeout; RTO grows with data and WAL volume"
+ },
+ "migrationsSinceBaseline": "platform, lab, dental added one migration each; no drop, truncate, delete, type change or NOT NULL tightening in them (text scan at 9 Dec heads)",
+ "notVerified": [
+  "backup configuration and restore capability of the live Clinic and kx-test (OpenTofu declares RDS retention 35 days prod, 7 staging, but those stacks are not the live Clinic)",
+  "application rollback on a deployed environment",
+  "platform/ops/rollback-drill.sh and kxtest-restore-drill.sh were not re-run"
+ ]
+}

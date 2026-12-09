@@ -1,0 +1,76 @@
+{
+ "owner": "independent qualification workstream",
+ "date": "2026-12-09",
+ "environment": "Apple M5 Pro laptop (18 cores, 64 GB), shared; private throwaway containers; synthetic data only. NOT production capacity and NOT a deployed environment.",
+ "productionVerdict": "NO-GO",
+ "harness": "platform/qualification/dr/queue-audit-drill.mjs (platform/engines outbox-runner, inbox-runner, audit-chain on real Postgres)",
+ "limitation": "uses a harness-written Postgres adapter, not each product's own adapter",
+ "outboxInbox": {
+  "injected": "10% aborted business transactions, 10% receiver failures, 10% sender crashes after the effect, 8 parallel delivery runs",
+  "results": {
+   "events": 3000,
+   "committed": 2684,
+   "abortedTransactions": 316,
+   "outboxRows": 2684,
+   "orphanOutboxRowsFromAbortedTx": 0,
+   "committedWithoutOutboxRow": 0,
+   "appliedEffects": 2684,
+   "duplicatedEffects": 0,
+   "crossOrgEffects": 0,
+   "sentWithoutEffect": 0,
+   "deadOutbound": 0,
+   "deadInbound": 0,
+   "deliveries": 3266,
+   "duplicateDeliveriesAbsorbed": 300,
+   "enqueueMs": 3018,
+   "drainMs": 10727,
+   "eventsPerSecond": 250,
+   "crossOrgReplayReset": 0,
+   "ownOrgReplayReset": 5
+  }
+ },
+ "auditChainTamper": {
+  "untouched": {
+   "detected": false,
+   "reasons": []
+  },
+  "editRow": {
+   "detected": true,
+   "reasons": [
+    "HASH_MISMATCH"
+   ]
+  },
+  "deleteRow": {
+   "detected": true,
+   "reasons": [
+    "ROW_COUNT_MISMATCH"
+   ]
+  },
+  "insertBackdatedRow": {
+   "detected": true,
+   "reasons": [
+    "ROW_COUNT_MISMATCH"
+   ]
+  },
+  "deleteSealedCheckpointMiddle": {
+   "detected": true,
+   "reasons": [
+    "SEQ_GAP",
+    "CHECKPOINT_CHAIN_BROKEN",
+    "ROW_COUNT_MISMATCH"
+   ]
+  },
+  "truncateNewestCheckpointAndRows": {
+   "detected": false,
+   "reasons": []
+  }
+ },
+ "residualRisk": {
+  "id": "R-QUAL-01",
+  "text": "Removing the newest checkpoint together with the rows after the previous one is not detected; needs an external anchor. Whether products anchor externally is UNVERIFIED."
+ },
+ "notRun": [
+  "product-level concurrency (identity, stock, reservation, claims) pending product sessions",
+  "AI budget atomicity"
+ ]
+}

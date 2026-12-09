@@ -74,3 +74,24 @@ contracts `ca33cfb` 48308808157; patient-identity `d30fcc4f` 48310435663; pharma
 1. Watch the open runs above to a terminal state; fix any failure at its source and update this file with the final conclusions.
 2. Confirm the workspace `architecture` run on the commit that carries this file.
 3. Then Phase H registry rebuild (coordinator) and Phase I release manifest.
+
+## Independent qualification workstream (9 Dec 2026)
+
+**Production verdict from this workstream: NO-GO (unchanged).** Nothing here is deployed verification.
+
+| Area | State | Where |
+|---|---|---|
+| Maturity rubric (frozen before scoring) | Frozen | MATURITY_RUBRIC.md |
+| Clinical hazard register | Draft, 38 hazards, not clinically signed, controls unverified | CLINICAL_SAFETY_HAZARD_REGISTER.md |
+| Synthetic businesses and identities, scorer | Built, reproducible | `platform/qualification/sim/` |
+| Product detectors scored (precision/recall) | NOT RUN | waits for product sessions |
+| Secrets, dependency, supply chain | Run; test files not triaged | SECURITY_QUALIFICATION_REPORT.md |
+| Authorisation, session, MFA, files, webhooks, replay, rate limits | NOT RUN | |
+| Restore, PITR, outbox/inbox, audit tamper | Run on laptop | DISASTER_RECOVERY_RESULTS.json, CONCURRENCY_TEST_RESULTS.json |
+| Deployed rollback and RTO/RPO | NOT VERIFIED | |
+| Performance | Matcher only | PERFORMANCE_AND_CAPACITY_RESULTS.json |
+| AI budget atomicity, standalone continuity, 18-provider rehearsal | NOT RUN | |
+| Competitive matrix | Public sources, partial | COMPETITIVE_BENCHMARK_MATRIX.md |
+| Maturity scores | NOT SCORED | |
+
+Defects reported: D-QUAL-01 (identity matcher 0.2.3: a one-letter given-name typo returns NO_MATCH, score 0.59, even with birth date, sex and mobile agreeing; repro `cd platform/qualification/sim && EXPLAIN=1 node empi.mjs 10000 5200`) and D-QUAL-02 to 05 (SECURITY_QUALIFICATION_REPORT.md).
