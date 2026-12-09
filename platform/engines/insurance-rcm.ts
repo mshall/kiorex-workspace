@@ -338,7 +338,7 @@ export function remittancePayloadHash(l: RemittanceReceiptLine): string {
   return `v1:${createHash("sha256").update(canon).digest("hex")}`;
 }
 
-function validateRemittanceLine(l: RemittanceReceiptLine): string | null {
+export function validateRemittanceLine(l: RemittanceReceiptLine): string | null {
   for (const k of ["tenantRef", "payerRef", "remittanceRef", "lineRef", "externalClaimRef"] as const) {
     if (typeof l[k] !== "string" || !l[k].trim()) return `BAD_${k.toUpperCase()}`;
   }
@@ -357,7 +357,8 @@ export interface RemittanceLineResult {
   retriable?: boolean;
 }
 
-function classify(open: MatchableReceivable[], used: Set<string>, l: RemittanceReceiptLine): { state: "MATCHED" | "SUGGESTED" | "NEEDS_REVIEW"; claimId?: string; reason: string; confidence: number } {
+/** Pure classification of one validated line against open receivables (exact ref+currency+amount → MATCHED; everything else reviewable). Never amount-only MATCHED. */
+export function classifyRemittanceLine(open: MatchableReceivable[], used: Set<string>, l: RemittanceReceiptLine): { state: "MATCHED" | "SUGGESTED" | "NEEDS_REVIEW"; claimId?: string; reason: string; confidence: number } {
   const ref = l.externalClaimRef.trim().toUpperCase();
   const free = open.filter((o) => o.currency === l.currency && !used.has(o.claimId));
   const byRef = free.filter((o) => o.externalClaimRef.trim().toUpperCase() === ref);
@@ -431,7 +432,7 @@ export async function processRemittanceLines(input: { open: MatchableReceivable[
       out.push({ sourceKey, state: "DUPLICATE", ...(receipt.claimId ? { claimId: receipt.claimId } : {}) });
       continue;
     }
-    const c = classify(input.open, used, l);
+    const c = classifyRemittanceLine(input.open, used, l);
     if (c.state === "MATCHED") {
       used.add(c.claimId!);
       const moved = await input.store.transition(sourceKey, ["RECEIVED"], "MATCHED", { claimId: c.claimId!, reason: c.reason, at: input.at });
