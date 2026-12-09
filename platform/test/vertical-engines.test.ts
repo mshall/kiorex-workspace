@@ -108,7 +108,7 @@ test("S06 pre-authorisation and claim lifecycle: idempotent create, single submi
   assert.equal(adj.status, "PARTIALLY_APPROVED"); assert.equal(adj.approvedMinor, 350000);
   assert.throws(() => book.remit("o1", "c1", { paidMinor: 350001, remittanceRef: "R1", at: "x" }), /paid 350001 > approved/);
   const paid = book.remit("o1", "c1", { paidMinor: 340000, remittanceRef: "R1", at: "2026-12-20T10:00:00Z" });
-  assert.equal(paid.status, "PAID"); assert.equal(book.get("o2", "c1"), undefined);
+  assert.equal(paid.status, "PARTIALLY_APPROVED", "a short payment is never PAID"); assert.equal(book.get("o2", "c1"), undefined);
 
   const c2 = book.create({ ...draft, claimId: "c2", idempotencyKey: "inv-2" }); book.submit("o1", "c2", "t");
   assert.throws(() => book.adjudicate("o1", "c2", { approvedMinor: [0, 0], at: "t" }), /reason code/);

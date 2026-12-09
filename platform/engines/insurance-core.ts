@@ -200,6 +200,8 @@ export interface InsuranceClaim {
   history: HistoryEntry[]; updatedAt: string;
   /** Set on a corrected claim that replaces a rejected one (the original stays REJECTED, never rewritten). */
   resubmissionOf?: string; remittanceRef?: string;
+  /** Every remittance counted on this claim, one per reference (paidMinor is their sum). */
+  remittances?: Array<{ ref: string; paidMinor: number }>;
   /** Immutable instant the receivable was opened (first DRAFT→SUBMITTED). Set once by ClaimBook.submit; never rewritten by edits, resubmission, notes or payment. */
   receivableOpenedOn?: string;
 }
@@ -254,10 +256,28 @@ export class ClaimBook {
     return this.move(c, to, d.at, d.byRef, { items, approvedMinor: approved, ...(d.rejectionCode ? { rejectionCode: d.rejectionCode } : {}) });
   }
   /** Remittance: the amount the payer actually paid. Paying more than approved is refused; less is kept as a short payment for denial tracking. */
+  /**
+   * One remittance advice for one claim. Advances accumulate; the claim is PAID only when the whole approved amount has
+   * arrived, otherwise it stays (PARTIALLY_)APPROVED with paidMinor so far. A reference counts once.
+   */
   remit(orgRef: string, claimId: string, r: { paidMinor: number; remittanceRef: string; at: string; byRef?: string }): InsuranceClaim {
     const c = this.must(orgRef, claimId);
-    if (minor(r.paidMinor, "paidMinor") > (c.approvedMinor ?? 0)) fail("INSURANCE_OVERPAYMENT", `paid ${r.paidMinor} > approved ${c.approvedMinor ?? 0}`);
-    return this.move(c, "PAID", r.at, r.byRef, { paidMinor: r.paidMinor, remittanceRef: r.remittanceRef });
+    const ref = r.remittanceRef.trim();
+    if (!ref) fail("INSURANCE_BAD_REMITTANCE", "a remittance reference is required");
+    const amount = minor(r.paidMinor, "paidMinor");
+    if (amount <= 0) fail("INSURANCE_BAD_REMITTANCE", "paidMinor must be positive");
+    const seen = c.remittances ?? (c.remittanceRef && c.paidMinor !== undefined ? [{ ref: c.remittanceRef, paidMinor: c.paidMinor }] : []);
+    const prior = seen.find((x) => x.ref === ref);
+    if (prior) {
+      if (prior.paidMinor !== amount) fail("INSURANCE_REMITTANCE_CONFLICT", `reference ${ref} already recorded with another amount`);
+      return c;
+    }
+    if (!canMoveClaim(c.status, "PAID")) fail("INSURANCE_ILLEGAL_TRANSITION", `illegal claim transition ${c.status} -> PAID`);
+    const total = (c.paidMinor ?? 0) + amount;
+    if (total > (c.approvedMinor ?? 0)) fail("INSURANCE_OVERPAYMENT", `paid ${total} > approved ${c.approvedMinor ?? 0}`);
+    const patch = { paidMinor: total, remittanceRef: ref, remittances: [...seen, { ref, paidMinor: amount }] };
+    if (total === c.approvedMinor) return this.move(c, "PAID", r.at, r.byRef, patch);
+    return this.put({ ...c, ...patch, updatedAt: r.at, history: [...c.history, { status: "PART_PAID", at: r.at, ...(r.byRef ? { byRef: r.byRef } : {}) }] });
   }
   /** A corrected claim for a rejected one: new id, link to the original, which stays REJECTED. */
   resubmit(orgRef: string, claimId: string, fresh: { claimId: string; idempotencyKey: string; items: InsuranceItem[]; updatedAt: string }): InsuranceClaim {
@@ -282,8 +302,8 @@ export function denialSummary(claims: InsuranceClaim[], currency: string): Denia
     if (c.currency !== currency) continue;
     if (c.status === "REJECTED" && !replaced.has(c.claimId)) { const k = c.rejectionCode ?? "UNSPECIFIED"; s.rejected.count++; s.rejected.amountMinor += c.totalMinor; const b = (s.rejected.byCode[k] ??= { count: 0, amountMinor: 0 }); b.count++; b.amountMinor += c.totalMinor; }
     if (c.approvedMinor !== undefined && c.approvedMinor > 0 && c.approvedMinor < c.totalMinor) { s.partial.count++; s.partial.deniedMinor += c.totalMinor - c.approvedMinor; }
-    if (c.status === "PAID" && (c.paidMinor ?? 0) < (c.approvedMinor ?? 0)) { s.shortPaid.count++; s.shortPaid.shortMinor += (c.approvedMinor ?? 0) - (c.paidMinor ?? 0); }
-    if (c.status === "APPROVED" || c.status === "PARTIALLY_APPROVED") s.outstandingMinor += c.approvedMinor ?? 0;
+    if (c.paidMinor !== undefined && c.paidMinor < (c.approvedMinor ?? 0)) { s.shortPaid.count++; s.shortPaid.shortMinor += (c.approvedMinor ?? 0) - (c.paidMinor ?? 0); }
+    if (c.status === "APPROVED" || c.status === "PARTIALLY_APPROVED") s.outstandingMinor += (c.approvedMinor ?? 0) - (c.paidMinor ?? 0);
     if (c.status === "SUBMITTED" || c.status === "IN_REVIEW") s.outstandingMinor += c.totalMinor;
   }
   return s;
