@@ -1,0 +1,349 @@
+{
+  "_comment": "Approved launch-gate state per flag. Edited by hand only, with the approval evidence; never regenerated from the manifests. Catalogue defaults are not approvals. Runtime (per-organisation) values are not checked here: UNVERIFIED.",
+  "radiology": {
+    "radiology.ai": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.analytics": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.comms_via_hub": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.credential_alerts": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.credential_events": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.data_requests": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.dictation": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.digital_forms": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.dose_tracking": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.drive_sync": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.edge_gateway": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.enabled": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "FOUNDER_CONFIRMATION_PENDING",
+        "evidence": "kiorly-radiology 70744e8 (4 Dec 2026) quotes a general founder instruction to make Radiology available like the other verticals; no entry in _docs/founder-approvals/DECISIONS.json (FOUNDER_ACTIONS_REQUIRED FA-02)"
+      }
+    },
+    "radiology.enterprise_imaging": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.equipment": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.feedback": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.followup_reminders": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.inbound_inbox": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.insurance_claims": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.inventory": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.kiorly_pay": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.marketplace": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.marketplace_acquisition": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.online_booking": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.outside_import": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.pacs.dicomweb": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "FOUNDER_CONFIRMATION_PENDING",
+        "evidence": "kiorly-radiology 70744e8 (4 Dec 2026) quotes a general founder instruction to make Radiology available like the other verticals; no entry in _docs/founder-approvals/DECISIONS.json (FOUNDER_ACTIONS_REQUIRED FA-02)"
+      }
+    },
+    "radiology.pacs.managed": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.partner_api": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.portable_home": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.prep_instructions": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.protocolling": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.provider_insurance": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.provider_pacs": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.provider_push": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.queue": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "FOUNDER_CONFIRMATION_PENDING",
+        "evidence": "kiorly-radiology 70744e8 (4 Dec 2026) quotes a general founder instruction to make Radiology available like the other verticals; no entry in _docs/founder-approvals/DECISIONS.json (FOUNDER_ACTIONS_REQUIRED FA-02)"
+      }
+    },
+    "radiology.referrer_portal": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.safety.rule_approval": {
+      "defaultOn": false,
+      "launchLocked": false,
+      "approval": {
+        "status": "FOUNDER_CONFIRMATION_PENDING",
+        "evidence": "kiorly-radiology 70744e8 (4 Dec 2026) quotes a general founder instruction to make Radiology available like the other verticals; no entry in _docs/founder-approvals/DECISIONS.json (FOUNDER_ACTIONS_REQUIRED FA-02)"
+      }
+    },
+    "radiology.screening_programme": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.self_checkin": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.structured_reporting": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.teleradiology": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.upload_scan": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.vertical_events": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    },
+    "radiology.waitlist": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_09",
+        "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
+      }
+    }
+  }
+}
