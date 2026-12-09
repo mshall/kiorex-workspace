@@ -1,0 +1,67 @@
+# V4.1 Final Closure: execution checkpoint
+
+Master prompt: `Kiorex_Kiorly_V4_1_Final_Closure_Deployment_Master_Prompt.md` (8 Dec 2026 audit baseline). Resume from the exact SHAs below, not from this narrative.
+Rules in force: flags stay OFF, no live enablement, no skip token on release-affecting code, never force-push, evidence labels only.
+Last updated: 9 Dec 2026 (Phase A session).
+
+## Phase status
+
+| Phase | Status | Owner session | Notes |
+|---|---|---|---|
+| A1 Platform OpenAPI | CI in progress at update time | coordinator + Phase A | regenerate commit `4140f141`; CI run 48308402352 (api job still running). See "Open runs" |
+| A2 Contracts generated drift | DONE (green) | coordinator | `ca33cfb` CONTRACTS_VERSION 1.82.0, run 48308808157 success |
+| A3 Workspace architecture | FIXED, CI pending | Phase A | two named violations fixed at source plus four latent failures found; see below |
+| A4 Staff app CI | ALREADY GREEN | Phase A | no fix needed; see below |
+| A4 Clinic CI / Deploy to AWS | FIXED earlier, re-qualification running | Phase A | see below |
+| B identity, D surgical, E finance | other sessions | | not touched here |
+| H registry rebuild, I deploy | not started | | |
+
+## A3 Workspace architecture fitness
+
+Reproduced on fresh clones of every repo exactly as `architecture.yml` does (private erx-core included), then ran `platform/npm test`: 355 tests.
+
+Named violations (both fixed at the source, baselines NOT weakened):
+1. Clinic `appointment-reminder.scheduler.ts` imported `scheduling/prearrival` (not a public surface). Added the public facade `PrearrivalService.reminderBody(tenantId, appointmentId, body, "ar"|"en")`; scheduler uses only the service. Flag OFF leaves the text unchanged. Integration test covers OFF, ON (EN, AR) and link reuse. Clinic `main` `d3083780`, `kiorex` `b7888492`.
+2. Dental `money.ts` "local csv-writer": Dental already called the shared `csvWriter` (commit `6cc1695`); the committed `platform/traceability/engine-product-map.json` still carried the stale role-signature entry. Removed that entry (the ratchet baseline was not touched). Dental `913f3a3`: extracted `invoicesCsv()` and added `test/invoices-csv.test.ts` (UTF-8 BOM, CRLF, header, exact minor-unit money, formula neutralisation for `= + - @ TAB CR`, quote doubling, embedded comma/newline, Arabic, empty set).
+
+Latent failures that CI never showed because the read token cannot clone the private `kiorex-erx-core`, so `ci-test.sh` skipped every test file that loads the registry (the "9 skipped"). All now pass with the full set of repos:
+- flag drift: `patients.marketplace_acquisition` added to the recorded shared-capability list (engine `patient-marketplace-acquisition.ts`, ADR-110 evaluate-only, flag OFF).
+- event drift: Dental emits `VerticalBookingHeld`, `VerticalBookingHoldResolved`, `FormSubmitted`, `InsuranceClaimStateChanged` but its manifest did not declare them. Declared via `DENTAL_CROSS_PRODUCT_EVENTS` (Dental `08dd853`). `VerticalVisitOutcome` is listed by contracts for Dental but no product emits it: recorded in `KNOWN_EVENT_GAPS` (not declared, because that would claim an emission that does not exist).
+- registry snapshot regenerated after review. Review notes: new locked flags `clinic.credential_events`, `clinic.onboarding_engine`, `clinic.org_import_receiver`, `pharmacy/lab/radiology.credential_events`, `lab.credential_register`, `radiology/dental.marketplace_acquisition` (all launch-locked); Dental +4 events. **NEEDS FOUNDER/OWNER REVIEW:** the snapshot also records the Radiology manifest as `GA` with `radiology.enabled`, `.queue`, `.pacs.dicomweb` and others now default-ON and no longer launch-locked (and `radiology.safety.rule_approval` unlocked). That comes from the Radiology repo's own manifest and catalogue (the catalogue agrees), not from this session. Confirm it is intended.
+- tenancy structural test was always skipped in CI (it looked for the Clinic at `../kiorly-clinics-management`, CI clones it as `clinics-management`). Path resolution fixed; it now runs and found `ClinicalInstrumentLicence` (platform-level licence clearance per instrument code, written only by a platform super admin, no tenant or patient data) which is recorded on the reviewed GLOBAL list.
+
+Skips after the fix (2 of 355, both legitimate): `evidence file (WRITE_EVIDENCE=1)` is an opt-in writer; `real Postgres` provider-host test needs `PG_TEST_URL` and was executed separately on a private database: 8/8 pass.
+
+EXTERNAL ACTION (human): grant `WORKSPACE_READ_TOKEN` read access to `mshall/kiorex-erx-core`. Until then CI keeps skipping the registry-dependent test files, so these checks only run on a laptop with every repo.
+
+## A4 Staff app (`kiorly`)
+
+Red at `8e1e8c57` (run 48083902512, minimatch override). Fixed by `b51a621d` (glob override 14.0.6+), run 48084516942 success including production and full npm audit. No newer commit on `origin/main`. No further change.
+
+## A4 Clinic Deploy to AWS
+
+`960a7937` failed in run 48065139080, step "Integration tests (api)" (PL-01 versioning test expected the old Team list price). Fixed by `12945784`, Deploy to AWS run 48067808824 success. The later `7fc6f8f6` (patient-identity 0.2.3 vendor) was `[skip ci]`; `d3083780` (non-skip) now re-qualifies it.
+
+Local full Clinic CI list before the push (private DB on localhost:5433, database `test_closure_a`; no live data touched): typecheck pass; web unit pass; api unit 297/297 (the one failing `contracts-pin` test only runs when the contracts repo sits next to the Clinic and fails because the Clinic pins contracts 1.79.0 against 1.82.0, a local-only drift signal, not part of CI); api integration 1450 run, 1448 pass, 1 skipped (opt-in live GrowthEvidence), 1 file failed only because my first database was not named `test_*` (COM-3 guard) and passed with 15/15 together with E03 tenant isolation on a `test_*` database; money-path coverage gate pass; api and web build pass. Playwright golden/telehealth E2E not run locally (left to CI).
+
+## Open runs (fill in the final result when terminal)
+
+| Repo | SHA | Run | Status at last update |
+|---|---|---|---|
+| kiorex-platform | `4140f141` | https://github.com/mshall/kiorex-platform/actions/runs/48308402352 | in progress (api, SEO jobs) |
+| kiorly-dental | `913f3a3` | https://github.com/mshall/kiorly-dental/actions/runs/48310514973 | in progress |
+| kiorly-dental | `08dd853` | https://github.com/mshall/kiorly-dental/actions/runs/48310844175 | in progress |
+| clinics-management main | `d3083780` | https://github.com/mshall/clinics-management/actions/runs/48312777019 | Deploy to AWS queued |
+| kiorex-workspace | (this commit) | architecture workflow | pending (will still skip registry files until the token is fixed) |
+
+## Other repos CI (last seen green on their tips)
+contracts `ca33cfb` 48308808157; patient-identity `d30fcc4f` 48310435663; pharmacy `8b50987d` 48087131299 + deploy 48089229791; lab `fe4e7026` 48054041730 + deploy 48055106498; radiology `9c1dc710` deploy 48087386358; account `2ef46717` deploy 48034421927; pay-contract `2fe92444` security scan 47834802383; staff app `b51a621d` 48084516942; erx-core private, runs not visible to this token (UNVERIFIED).
+
+## Follow-ups found (not fixed here)
+- Clinic pins contracts 1.79.0 and Dental pins 1.73.0 against index 1.82.0: both repos' own pin-lag tests (local sibling only) fail; a vendor-and-sync of the contracts tarball is needed (release-affecting, separate change).
+- Dental `kiorly-dental` `test:arch` shows the same pin-lag failure locally.
+
+## Next executable step
+1. Watch the open runs above to a terminal state; fix any failure at its source and update this file with the final conclusions.
+2. Confirm the workspace `architecture` run on the commit that carries this file.
+3. Then Phase H registry rebuild (coordinator) and Phase I release manifest.

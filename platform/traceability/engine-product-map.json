@@ -353,17 +353,6 @@
      "ledger-export"
     ]
    }
-  ],
-  "D": [
-   {
-    "role": "csv-writer",
-    "file": "apps/dental-api/src/money.ts",
-    "why": "quotes CSV cells (doubled quotes) and joins them with a delimiter",
-    "modules": [
-     "csv-writer",
-     "ledger-export"
-    ]
-   }
   ]
  },
  "nameCollisions": {

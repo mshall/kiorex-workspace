@@ -19,6 +19,8 @@ const SHARED_CAPABILITY_FLAGS_FILED_UNDER_CLINIC = new Set([
   // Patient identity engine (shared package @kiorex/patient-identity, ADR-097): filed under the Clinic product, used by Lab, Pharmacy and Radiology hosts too.
   "patients.identity_match", "patients.self_registration", "patients.voice_draft", "patients.id_ocr_draft", "patients.kiosk",
   "patients.whatsapp_onboarding", "patients.offline_drafts", "patients.onboarding_analytics",
+  // Marketplace patient-acquisition engine (shared platform/engines/patient-marketplace-acquisition.ts; Clinic hosts the invite permission API, flag OFF, ADR-110 evaluate-only).
+  "patients.marketplace_acquisition",
 ]);
 
 test("every Phase 0 manifest validates and passes the four-mode conformance suite", { skip }, () => {
@@ -96,6 +98,9 @@ test("flag drift: every catalogue flag of a product is in its manifest, template
 /** Contract events whose producer does not emit them under that name yet (gap G-07, ADR-096). Fix the producer, then delete the entry. */
 const KNOWN_EVENT_GAPS: Record<string, Record<string, string>> = {
   // G-07 (Radiology critical-finding name) fixed 30 Nov 2026: the engine now emits RadiologyCriticalFindingEscalated with escalatedAt.
+  // contracts 1.56.0 lists dental (primary), radiology and clinic as producers of VerticalVisitOutcome, but no product emits it yet (only Kiorex consumes it, reliability.service.ts).
+  // Declaring it in a manifest would claim an emission that does not exist, so it is a recorded gap until a product emits it (then declare it and delete the entry).
+  dental: { VerticalVisitOutcome: "contract lists Dental as a producer; Dental does not emit it yet" },
 };
 
 test("event drift: every integration event a vertical produces in kiorex-contracts is declared in its manifest", { skip }, () => {

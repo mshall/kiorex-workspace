@@ -8,7 +8,8 @@ import { resolve } from "node:path";
 
 const W = resolve(import.meta.dirname, "..", "..");
 const SCHEMAS: Record<string, string> = {
-  clinic: resolve(W, "..", "kiorly-clinics-management/apps/api/prisma/schema.prisma"),
+  // CI checks the Clinic out as <workspace>/clinics-management (architecture.yml); a laptop has it next to the workspace as kiorly-clinics-management.
+  clinic: [resolve(W, "clinics-management/apps/api/prisma/schema.prisma"), resolve(W, "..", "kiorly-clinics-management/apps/api/prisma/schema.prisma")].find(existsSync) ?? resolve(W, "clinics-management/apps/api/prisma/schema.prisma"),
   pharmacy: resolve(W, "kiorly-pharmacy/apps/api/prisma/schema.prisma"),
   lab: resolve(W, "kiorly-lab/apps/api/prisma/schema.prisma"),
 };
@@ -22,7 +23,7 @@ const GLOBAL: Record<string, string[]> = {
     // platform-level or infrastructure tables (no tenant data). OtpChallenge is pre-authentication (keyed by contact): reviewed, kept here, see GAP_ANALYSIS.
     "Cohort", "OtpChallenge", "CreditReconcileRun", "KiorlyInvoiceNumberSequence", "KiorlyPaymentWebhookEvent", "KiorexFlagSnapshot", "KiorexFlagAuditEvent", "KiorexLogoutTokenSeen", "KiorexOidcTransaction", "HandoffCode", "RateLimitBucket", "MarketplaceNonce", "SocialContentTemplate", "SubscriptionPolicyChange",
     // market-level audit; WhatsApp account-level rows. FINDING: WhatsAppContactWindow stores a phone number with no tenant column (platform WhatsApp account level): review whether it can be linked to one tenant.
-    "ErxSigningKey" /* ADR-066: public JWKs only (no PHI, no private material), published via platform JWKS: reviewed global */, "MarketAuditEvent", "MarketChangeRequest", "WhatsAppContactWindow", "WhatsAppChannelEvent"],
+    "ClinicalInstrumentLicence" /* platform-level licence clearance per instrument code, written only by a platform super admin with an evidence ref; no tenant or patient data: reviewed global */, "ErxSigningKey" /* ADR-066: public JWKs only (no PHI, no private material), published via platform JWKS: reviewed global */, "MarketAuditEvent", "MarketChangeRequest", "WhatsAppContactWindow", "WhatsAppChannelEvent"],
   pharmacy: ["Tenant", "PassportRevocation", "LogoutTokenSeen", "SubstitutionGroup", "FlagSnapshotCache", "ProviderWebhookEvent", "HandoffCode", "RateLimitBucket", "PlanPrice", "DemoMarker", "ReferenceCatalogueState", "ReferenceDrug"],
   lab: ["Tenant", "PasswordResetToken", "PassportRevocation", "LogoutTokenSeen", "FlagSnapshotCache", "ProviderWebhookEvent", "HandoffCode", "RateLimitBucket", "PlanPrice", "DemoMarker", "ReferenceCatalogueState", "ReferenceLabTest"],
 };
