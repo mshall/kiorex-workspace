@@ -23,6 +23,8 @@ Run: `PG_TEST_URL=... node --test test/fi-*.test.ts`: 26 pass, 0 fail, 0 skipped
 
 Red then green: the first run failed because the modules did not exist (a weak red). Three later gaps were shown failing by assertion before the fix: reduction-type savings measured as negative, escalation not persisted, English-only finding text.
 
+Commit `94c2e98`. CI: its own run [48369563979](https://github.com/mshall/kiorex-workspace/actions/runs/48369563979) was cancelled by the next push; run [48369598852](https://github.com/mshall/kiorex-workspace/actions/runs/48369598852) on `3d2565d`, which contains it, succeeded (364 tests, 360 pass, 0 fail, 4 skipped; files needing `kiorex-erx-core` and the database test did not run there). Tarball `kiorex-engines-0.22.0.tgz` sha256 `43c68440831dcacc56e2dbd9afd4e86b5a254bb2a13b962f3b89843c731e96f6`.
+
 ## Gaps
 1. No adoption: no adapter, route, UI, flag or role mapping in any product.
 2. MessagingHub templates `fi.briefing.daily` / `fi.briefing.weekly` are not registered, so the hub would refuse them; no scheduler.
