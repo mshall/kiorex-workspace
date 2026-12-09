@@ -299,3 +299,11 @@ test("E3: legacy snapshot builder is labelled a client-snapshot simulation", () 
   assert.equal(s.basis, "CLIENT_SNAPSHOT_SIMULATION");
   assert.equal(s.confirmedContractual, false, "a client flag can never confirm the contractual basis");
 });
+
+test("E3: quotation without a contract/commission config → fee and margin UNKNOWN, not zero", () => {
+  const e = fin.buildAuthoritativeUnitEconomics({ ...quote, platformFeeMinor: null, contractRef: null }, [], { coordinationMinor: 1 });
+  assert.equal(e.contractedPlatformFee.valueMinor, null);
+  assert.equal(e.contractedPlatformFee.provenance, "UNKNOWN");
+  assert.equal(e.estimatedContributionMargin.valueMinor, null);
+  assert.equal(e.gmv.valueMinor, 300_000);
+});

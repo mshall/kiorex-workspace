@@ -132,8 +132,9 @@ export interface AuthorizedQuotation {
   status: "ACCEPTED";
   currency: string;
   gmvMinor: number;
-  platformFeeMinor: number;
-  contractRef: string;
+  /** null = no signed contract/commission config on record: the fee is UNKNOWN, never assumed 0. */
+  platformFeeMinor: number | null;
+  contractRef: string | null;
   /** Partner liabilities per the accepted quotation; keys `med:` / `travel:`, anything else is unrecognized. */
   providerLiabilities: Record<string, number>;
 }
@@ -180,9 +181,9 @@ export function buildAuthoritativeUnitEconomics(
 ): AuthoritativeUnitEconomics {
   if (q.status !== "ACCEPTED") fail("FINANCE_QUOTATION_NOT_ACCEPTED", "only an accepted quotation is authoritative");
   minor(q.gmvMinor, "gmvMinor");
-  minor(q.platformFeeMinor, "platformFeeMinor");
-  if (q.platformFeeMinor > q.gmvMinor) fail("FINANCE_FEE_GT_GMV", "platform fee cannot exceed GMV");
-  const qref = [`quotation:${q.quotationId}`, `contract:${q.contractRef}`];
+  if (q.platformFeeMinor !== null) minor(q.platformFeeMinor, "platformFeeMinor");
+  if (q.platformFeeMinor !== null && q.platformFeeMinor > q.gmvMinor) fail("FINANCE_FEE_GT_GMV", "platform fee cannot exceed GMV");
+  const qref = [`quotation:${q.quotationId}`, ...(q.contractRef ? [`contract:${q.contractRef}`] : [])];
   const sum = (pred: (k: string) => boolean) => Object.entries(q.providerLiabilities).filter(([k]) => pred(k)).reduce((a, [, v]) => a + minor(v, "providerLiabilities"), 0);
   const medical = sum((k) => k.startsWith("med:"));
   const travel = sum((k) => k.startsWith("travel:"));
@@ -217,20 +218,20 @@ export function buildAuthoritativeUnitEconomics(
       return { total, refs };
     };
     const d = net("DEPOSIT_COLLECTED"), f = net("PLATFORM_FEE_SETTLED"), r = net("REFUND"), pp = net("PROVIDER_PAID");
-    if (f.total > q.platformFeeMinor) fail("FINANCE_SETTLED_GT_AUTHORIZED", "settled platform fee cannot exceed the accepted quotation's fee");
+    if (q.platformFeeMinor !== null && f.total > q.platformFeeMinor) fail("FINANCE_SETTLED_GT_AUTHORIZED", "settled platform fee cannot exceed the accepted quotation's fee");
     deposits = lab(d.total, "LEDGER_POSTED", d.refs); fee = lab(f.total, "LEDGER_POSTED", f.refs);
     refunds = lab(r.total, "LEDGER_POSTED", r.refs); paid = lab(pp.total, "LEDGER_POSTED", pp.refs);
   }
   let margin: Labelled = lab(null, "UNKNOWN", [], "variable costs not supplied");
-  if (costs) {
+  if (costs && q.platformFeeMinor !== null) {
     for (const [k, v] of Object.entries(costs)) if (v !== undefined) minor(v, k);
     const varCosts = (costs.coordinationMinor ?? 0) + (costs.messagingMinor ?? 0) + (costs.aiMinor ?? 0) + (costs.paymentProcessingMinor ?? 0) + (costs.refundLossMinor ?? 0);
     margin = lab(q.platformFeeMinor - varCosts, "ESTIMATE", qref, "contracted fee minus supplied variable costs; not recognized revenue");
   }
   return {
-    caseRef: q.caseRef, quotationId: q.quotationId, contractRef: q.contractRef, currency: q.currency, basis: "AUTHORITATIVE",
+    caseRef: q.caseRef, quotationId: q.quotationId, contractRef: q.contractRef ?? "UNCONFIGURED", currency: q.currency, basis: "AUTHORITATIVE",
     gmv: lab(q.gmvMinor, "AUTHORIZED_QUOTATION", qref),
-    contractedPlatformFee: lab(q.platformFeeMinor, "AUTHORIZED_QUOTATION", qref),
+    contractedPlatformFee: q.platformFeeMinor === null ? lab(null, "UNKNOWN", [], "no contract/commission config on record for this quotation") : lab(q.platformFeeMinor, "AUTHORIZED_QUOTATION", qref),
     collectedPatientFunds: deposits,
     collectedPlatformRevenue: fee,
     recognizedRevenue: lab(null, "UNKNOWN", [], "no approved revenue-recognition policy wired"),
