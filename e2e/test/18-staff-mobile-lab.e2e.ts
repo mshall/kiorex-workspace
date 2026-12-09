@@ -38,6 +38,14 @@ function cairoMidnight(now = new Date()): Date {
 const KEYS = ['phlebotomy', 'accession', 'critical', 'validation', 'worklist', 'qc', 'tat', 'orders', 'reagents'] as const;
 const enabledModules = (b: any) => (b.modules as { key: string; enabled: boolean }[]).filter((m) => m.enabled).map((m) => m.key.replace('lab.', '')).sort();
 
+/** A patient of this run with two identifiers on file (date of birth and phone), which the Lab requires before it will take an order (KLORD03). */
+async function twoIdPatient(w: Who, code: string): Promise<any> {
+  const fullName = `E2E Two Identifiers ${code}`;
+  const r = await web(w, 'POST', '/patients', { fullName, sex: 'F', dateOfBirth: '1990-04-04', phone: `+2010${Math.floor(1e7 + Math.random() * 9e7)}` });
+  expect(r.status, JSON.stringify(r.body)).toBe(201);
+  return { ...r.body, fullName };
+}
+
 describe('r. Kiorly app LAB: role matrix and entitlement (bootstrap)', () => {
   const must = (keys: readonly string[], have: string[]) => keys.forEach((k) => expect(have, `module ${k} missing from [${have}]`).toContain(k));
   const mustNot = (keys: readonly string[], have: string[]) => keys.forEach((k) => expect(have, `module ${k} must not be present in [${have}]`).not.toContain(k));
@@ -135,9 +143,7 @@ describe('s. Kiorly app LAB: reception -> phlebotomy -> bench -> critical -> sig
     const t = await web(o, 'POST', '/catalogue/tests', { code, nameEn: `E2E Mobile test ${code}`, specimenType: 'blood', price: 50, tatMinutes: 1, analyteCodes: [code] });
     expect(t.status, JSON.stringify(t.body)).toBe(201);
     bench = (await web(who.tech, 'GET', '/instruments')).body.find((i: any) => i.kind === 'MANUAL_BENCH').id;
-    const p = await app(who.reception, 'GET', '/mobile/search?q=Hana');
-    patient = p.body.patients.find((x: any) => x.fullName === 'Hana Gamal') ?? p.body.patients[0];
-    expect(patient?.id).toBeTruthy();
+    patient = await twoIdPatient(who.reception, code);
   });
 
   const passingQc = async (w: Who) => { for (const id of matIds) { const m = (await web(w, 'GET', `/qc/materials?analyteId=${analyteId}`)).body.find((x: any) => x.id === id); const r = await app(w, 'POST', '/qc/runs', { instrumentId: bench, materialId: id, value: Number(m.targetMean) }); expect(r.status, JSON.stringify(r.body)).toBe(201); expect(r.body.run.status).toBe('PASS'); expect(r.body.blockId).toBeNull(); } };
@@ -381,9 +387,7 @@ async function fixture(org: string, roles: string[]): Promise<Fx> {
   }
   expect((await web(o, 'POST', '/catalogue/tests', { code, nameEn: `E2E Mobile test ${code}`, specimenType: 'blood', price: 50, tatMinutes: 1, analyteCodes: [code] })).status).toBe(201);
   const bench = (await web(who.tech ?? o, 'GET', '/instruments')).body.find((i: any) => i.kind === 'MANUAL_BENCH').id;
-  const pts = (await web(o, 'GET', '/patients?limit=5')).body;
-  const patient = (pts.rows ?? pts.items ?? pts)[0];
-  expect(patient?.id, JSON.stringify(pts).slice(0, 200)).toBeTruthy();
+  const patient = await twoIdPatient(who.reception ?? o, code);
   return { org, who, code, analyteId: a.body.id, bench, matIds, patient };
 }
 const qcRun = (fx: Fx, w: Who, level: 0 | 1, value: number) => web(w, 'POST', '/qc/runs', { instrumentId: fx.bench, materialId: fx.matIds[level], value });

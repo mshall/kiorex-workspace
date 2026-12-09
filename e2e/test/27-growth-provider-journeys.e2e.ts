@@ -206,8 +206,14 @@ describe('growth journeys: provider link, marketplace, returning patient, disput
       const r = await kiorly(await staffLogin(who, 'Demo@12345'), 'GET', '/mobile/growth');
       expect([r.status, r.body.code]).toEqual([403, 'MODULE_NOT_ALLOWED']);
     }
-    const basic = await kiorly(await staffLogin('owner.basic@demo.kiorex.test', 'Demo@12345'), 'GET', '/mobile/growth');
-    expect([basic.status, basic.body.code]).toEqual([403, 'FEATURE_DISABLED']);
+    // paid Solo includes the staff app (clinics-management e25d5376): the gate is proven with the app switched off for this organisation by an override
+    await q('kiorly', `insert into "TenantEntitlementOverride" (id, "tenantId", key, "valueJson", reason, "createdBy") values ('e2e27_no_staff_app', 'demo_t_bs', 'mobile_staff_app', 'false'::jsonb, 'e2e 27', 'e2e') on conflict ("tenantId", key) do update set "valueJson" = excluded."valueJson", "expiresAt" = null`);
+    try {
+      const basic = await kiorly(await staffLogin('owner.basic@demo.kiorex.test', 'Demo@12345'), 'GET', '/mobile/growth');
+      expect([basic.status, basic.body.code]).toEqual([403, 'FEATURE_DISABLED']);
+    } finally {
+      await q('kiorly', `delete from "TenantEntitlementOverride" where id = 'e2e27_no_staff_app'`);
+    }
     const doc = (await kiorly(staff, 'GET', '/mobile/growth')).body;
     expect(doc).toMatchObject({ level: 'doctor', performance: null, commission: null });
     expect(doc.links.every((l: any) => l.ownerScope === 'DOCTOR')).toBe(true);

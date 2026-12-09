@@ -53,17 +53,17 @@ describe('a. Role matrix: bootstrap modules, plan, safetyAlertsOnly and endpoint
     { who: 'manager', email: NA('manager'), role: 'BRANCH_MANAGER', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,patients,vitals,revenue,growth' },
     { who: 'front desk 1', email: NA('frontdesk1'), role: 'RECEPTIONIST', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,patients' },
     { who: 'front desk 2', email: NA('frontdesk2'), role: 'RECEPTIONIST', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,patients' },
-    { who: 'nurse', email: NA('nurse'), role: 'NURSE', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,patients,vitals,homevisits' },
-    { who: 'doctor Nadia', email: NA('nadia'), role: 'PHYSICIAN', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,patients,visits,prescriptions,labs,vitals,growth' },
-    { who: 'doctor Tamer', email: NA('tamer'), role: 'PHYSICIAN', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,patients,visits,prescriptions,labs,vitals,growth' },
+    { who: 'nurse', email: NA('nurse'), role: 'NURSE', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,patients,vitals,homevisits,field' },
+    { who: 'doctor Nadia', email: NA('nadia'), role: 'PHYSICIAN', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,patients,visits,prescriptions,labs,vitals,growth,field' },
+    { who: 'doctor Tamer', email: NA('tamer'), role: 'PHYSICIAN', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,patients,visits,prescriptions,labs,vitals,growth,field' },
     { who: 'accountant', email: NA('accountant'), role: 'FINANCE_OFFICER', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,revenue' },
     { who: 'call centre', email: NA('callcenter'), role: 'CALL_CENTER', plan: 'PRO', raw: 'PRO', edition: 'CLINIC', modules: 'schedule,patients' },
     // Nurse edition: nurses carry role PHYSICIAN + profession NURSE and never get visit notes / prescription signing (ADR-029)
-    { who: 'solo nurse Mona', email: 'mona@nurse-demo.kiorly.test', role: 'PHYSICIAN', plan: 'PRO', raw: 'NURSE_PRO', edition: 'NURSE', modules: 'schedule,patients,vitals,homevisits,revenue,growth' },
+    { who: 'solo nurse Mona', email: 'mona@nurse-demo.kiorly.test', role: 'PHYSICIAN', plan: 'PRO', raw: 'NURSE_PRO', edition: 'NURSE', modules: 'schedule,patients,vitals,homevisits,revenue,growth,field' },
     { who: 'agency owner', email: 'owner@nurse-demo.kiorly.test', role: 'CLINIC_ADMIN', plan: 'ENTERPRISE', raw: 'NURSE_AGENCY', edition: 'NURSE', modules: 'schedule,patients,visits,prescriptions,labs,vitals,homevisits,revenue,growth' },
     { who: 'agency dispatcher', email: 'dispatch@nurse-demo.kiorly.test', role: 'RECEPTIONIST', plan: 'ENTERPRISE', raw: 'NURSE_AGENCY', edition: 'NURSE', modules: 'schedule,patients,homevisits' },
-    { who: 'agency nurse 1', email: 'nurse1@nurse-demo.kiorly.test', role: 'PHYSICIAN', plan: 'ENTERPRISE', raw: 'NURSE_AGENCY', edition: 'NURSE', modules: 'schedule,patients,vitals,homevisits,growth' },
-    { who: 'agency nurse 2', email: 'nurse2@nurse-demo.kiorly.test', role: 'PHYSICIAN', plan: 'ENTERPRISE', raw: 'NURSE_AGENCY', edition: 'NURSE', modules: 'schedule,patients,vitals,homevisits,growth' },
+    { who: 'agency nurse 1', email: 'nurse1@nurse-demo.kiorly.test', role: 'PHYSICIAN', plan: 'ENTERPRISE', raw: 'NURSE_AGENCY', edition: 'NURSE', modules: 'schedule,patients,vitals,homevisits,growth,field' },
+    { who: 'agency nurse 2', email: 'nurse2@nurse-demo.kiorly.test', role: 'PHYSICIAN', plan: 'ENTERPRISE', raw: 'NURSE_AGENCY', edition: 'NURSE', modules: 'schedule,patients,vitals,homevisits,growth,field' },
   ];
   for (const r of matrix) {
     it(`${r.who} (${r.email}): ${r.role}, plan ${r.plan}, modules ${r.modules}`, async () => {
@@ -122,8 +122,19 @@ describe('b. BASIC org (Corner Family Clinic): upgrade screen, safety alerts sti
     q('kiorly', `delete from "MobileAlertAck" where "tenantId" = 'demo_t_bs'`),
     q('kiorly', `update "VitalsObservation" set "escalatedAt" = null where id = 'demo_vit_bs_crit'`),
   ]);
-  beforeAll(resetBasicAlert);
-  afterAll(resetBasicAlert); // leave the demo alert open for the app demo
+  // Paid Solo (LITE, shown as BASIC) includes the staff app since the Egypt launch matrix (clinics-management e25d5376). The gate itself is still
+  // proven here, on this organisation, with the staff app switched off by a tenant override.
+  const staffAppOff = () => q('kiorly', `insert into "TenantEntitlementOverride" (id, "tenantId", key, "valueJson", reason, "createdBy") values ('e2e16_no_staff_app', 'demo_t_bs', 'mobile_staff_app', 'false'::jsonb, 'e2e 16', 'e2e') on conflict ("tenantId", key) do update set "valueJson" = excluded."valueJson", "expiresAt" = null`);
+  const staffAppBack = () => q('kiorly', `delete from "TenantEntitlementOverride" where id = 'e2e16_no_staff_app'`);
+  beforeAll(async () => { await staffAppBack(); await resetBasicAlert(); });
+  afterAll(async () => { await staffAppBack(); await resetBasicAlert(); }); // leave the demo as seeded
+  it('paid Solo includes the staff app', async () => {
+    const b = await bootstrap(basic[0]!);
+    expect(b.org).toMatchObject({ plan: 'BASIC', rawPlan: 'LITE' });
+    expect(b.entitlement).toMatchObject({ key: 'mobile_staff_app', enabled: true, reason: null });
+    expect(b.safetyAlertsOnly).toBe(false);
+  });
+  it('switching the staff app off for the organisation takes effect', async () => { await staffAppOff(); });
 
   for (const email of basic) {
     it(`${email}: entitlement off (PLAN_BELOW_PRO), no modules, safetyAlertsOnly`, async () => {

@@ -117,6 +117,7 @@ describe('l. Kiorex lab bookings against the real Kiorly Lab', () => {
     expect(e.status, JSON.stringify(e.body)).toBe(201);
     expect((await lab(director, 'POST', `/results/${e.body.id}/second-entry`, { value: 85 })).status).toBe(201);
     expect((await lab(tech, 'POST', `/results/${e.body.id}/tech-validate`, {})).status).toBe(201);
+    const payableBefore = await balance(`PAYABLE:lab:${labId}`); // before the report is released
     const mv = await lab(signatory, 'POST', `/orders/${o.id}/medical-validate`);
     expect(mv.body.every((r: any) => r.ok), JSON.stringify(mv.body)).toBe(true);
     const rep = await lab(signatory, 'POST', `/orders/${o.id}/reports`);
@@ -139,7 +140,10 @@ describe('l. Kiorex lab bookings against the real Kiorly Lab', () => {
     await waitFor('lab outbox drained', async () => (await q('kiorly_lab', `select status from "OutboxEvent" where "orgId" = (select "orgId" from "LabOrder" where id = $1)  and status <> 'SENT' and attempts > 0`, [o.id])).length === 0, 15_000, 500);
     const r = await q('kiorex_platform', `select type from "WebhookReceipt" where source = 'lab' and payload::text like $1`, [`%${o.id}%`]);
     expect(r.map((x: any) => x.type)).toContain('LabResultReleased');
-    expect(await balance(`PAYABLE:lab:${labId}`)).toBeGreaterThanOrEqual(12000);
+    // exactly this booking's total less the stored platform fee (SEEDED_DEFAULT lab rate: 3%, minimum EGP 10) moved to the partner payable
+    const fee = Number((await q('kiorex_platform', `select "platformFeeMinor"::int f from "LabBooking" where id = $1`, [b.id]))[0].f);
+    expect(fee).toBe(1000);
+    expect((await balance(`PAYABLE:lab:${labId}`)) - payableBefore).toBe(12000 - fee);
     expect(done.payment.status).toBe('CAPTURED');
     expect((await q('kiorex_platform', `select count(*)::int c from "Refund" where "paymentId" = $1`, [b.payment.paymentId]))[0].c).toBe(0);
   });

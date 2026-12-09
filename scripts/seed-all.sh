@@ -34,6 +34,7 @@ step "3/8 Kiorly app seed, Clinic side: Basic (Lite) clinic, critical-vitals ale
 (cd "$ROOT/clinics-management" && DATABASE_URL="$(DBURL kiorly)" npm run db:seed:mobile -w api)
 step "4/8 Kiorly Pharmacy (kiorly-pharmacy) + its Kiorly app seed (Solo and Lite tenants, controlled-drug alerts)"
 (cd "$ROOT/kiorly-pharmacy" && DATABASE_URL="$(DBURL kiorly_pharmacy)" npm run seed:demo -w api -- $RESET)
+(cd "$ROOT/kiorly-pharmacy" && DATABASE_URL="$(DBURL kiorly_pharmacy)" npm run seed:suite -w api)   # assistant and manager logins the staff-app suite 17 uses
 (cd "$ROOT/kiorly-pharmacy" && DATABASE_URL="$(DBURL kiorly_pharmacy)" npm run seed:mobile -w api)
 step "5/8 Kiorly Lab (kiorly-lab)"
 (cd "$ROOT/kiorly-lab" && DATABASE_URL="$(DBURL kiorly_lab)" npm run db:seed:demo -w api -- $RESET)

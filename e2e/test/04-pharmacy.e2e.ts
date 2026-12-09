@@ -94,6 +94,7 @@ describe('p. Kiorex pharmacy orders against the real Kiorly Pharmacy', () => {
     expect(ready.readyAt).toBeTruthy();
     expect((await kiorex(p1, 'POST', `/pharmacy/orders/${o.id}/cancel`)).status).toBe(409); // too late to cancel once ready
 
+    const payableBefore = await balance(`PAYABLE:ph:${branchId}`);
     const done = await pharmacy(pharm, 'POST', `/dispensings/${acc.body.dispensing.id}/complete`, { idempotencyKey: randomUUID() });
     expect(done.status, JSON.stringify(done.body)).toBe(201);
     expect(done.body.sale.channel).toBe('KIOREX_ORDER');
@@ -105,9 +106,12 @@ describe('p. Kiorex pharmacy orders against the real Kiorly Pharmacy', () => {
     expect(types).toEqual(['OrderReady', 'DispenseCompleted']);
     const receipts = await q('kiorex_platform', `select type, status from "WebhookReceipt" where "aggregateId" = $1 and source = 'pharmacy' order by "receivedAt"`, [o.id]);
     expect(receipts.map((r: any) => r.type)).toEqual(['OrderReady', 'DispenseCompleted']);
-    // money: captured at order time, released to the partner payable on dispense (take rate NEEDS_HUMAN = 0), never refunded
+    // money: captured at order time, released to the partner payable on dispense (take rate: the seeded default), never refunded
     expect(fin.payment.status).toBe('CAPTURED');
-    expect(await balance(`PAYABLE:ph:${branchId}`)).toBeGreaterThanOrEqual(8000);
+    // exactly this order's goods less the stored platform fee (SEEDED_DEFAULT pharmacy rate: 2%, minimum EGP 5) moved to the partner payable
+    const fee = Number((await q('kiorex_platform', `select "platformFeeMinor"::int f from "PharmacyOrder" where id = $1`, [o.id]))[0].f);
+    expect(fee).toBe(500);
+    expect((await balance(`PAYABLE:ph:${branchId}`)) - payableBefore).toBe(8000 - fee);
     expect((await q('kiorex_platform', `select count(*)::int c from "Refund" where "paymentId" = $1`, [o.payment.paymentId]))[0].c).toBe(0);
     // Pharmacy settlement entry (idempotent per order) reconciles to the sale
     expect((await q('kiorly_pharmacy', `select count(*)::int c from "SettlementEntry" where "orderRef" = $1`, [o.id]))[0].c).toBe(1);
