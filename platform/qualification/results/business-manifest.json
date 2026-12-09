@@ -1,0 +1,123 @@
+{
+ "seed": 20261209,
+ "asOf": "2026-12-09",
+ "businesses": {
+  "clinic": {
+   "rows": {
+    "doctors": 10,
+    "patients": 10000,
+    "encounters": 24000,
+    "results": 6000,
+    "invoices": 23840
+   },
+   "injected": 470,
+   "normalControls": 290,
+   "oracleMatchesInjected": true,
+   "expected": {
+    "billedTotalMinor": 1099450000,
+    "collectedMinor": 1086320000,
+    "unbilledValueMinor": 5340000,
+    "outstandingMinor": 13130000
+   },
+   "sha256": "b4f77dbe905f7e3b6bb355b18fcbb82c765e72f090ec86954f37df4bbf324a1e"
+  },
+  "pharmacy": {
+   "rows": {
+    "branches": 5,
+    "skus": 30000,
+    "stock": 30000,
+    "supplierInvoices": 4000
+   },
+   "injected": 1075,
+   "normalControls": 625,
+   "oracleMatchesInjected": true,
+   "expected": {
+    "stockValueAtCostMinor": 110718113757,
+    "expiredValueAtCostMinor": 526061763
+   },
+   "sha256": "8f6ed8c32340ded70e94b19bc4673f7084be8acd6973f5e9d91fd2d98cd03668"
+  },
+  "lab": {
+   "rows": {
+    "branches": 3,
+    "orders": 7000
+   },
+   "injected": 260,
+   "normalControls": 210,
+   "oracleMatchesInjected": true,
+   "expected": {
+    "releasedRevenueMinor": 143702000,
+    "releasedCount": 6710
+   },
+   "sha256": "156ebf7ccf894f3b4279a92f45aac9deda01c14e37d0a4d9bd796327348af980"
+  },
+  "dental": {
+   "rows": {
+    "chairs": 8,
+    "patients": 5000,
+    "plans": 1500,
+    "labWorks": 600,
+    "instalments": 2500
+   },
+   "injected": 445,
+   "normalControls": 315,
+   "oracleMatchesInjected": true,
+   "expected": {
+    "acceptedPlanValueMinor": 2241670000,
+    "overdueInstalmentMinor": 25190000
+   },
+   "sha256": "74c9985f4be333abaf016f923ed1e2662b85076f768acd1a8369441ec4af497a"
+  },
+  "radiology": {
+   "rows": {
+    "centres": 3,
+    "exams": 2100
+   },
+   "injected": 95,
+   "normalControls": 95,
+   "oracleMatchesInjected": true,
+   "expected": {
+    "reportedRevenueMinor": 196600000,
+    "perCentrePerDay": 100
+   },
+   "sha256": "7172b6423306e2a267aef5e4aef350ae0a3c7f299a22335b76323326bcd93840"
+  },
+  "nurse": {
+   "rows": {
+    "staff": 100,
+    "visits": 2100
+   },
+   "injected": 145,
+   "normalControls": 145,
+   "oracleMatchesInjected": true,
+   "expected": {
+    "visitsPerDay": 300
+   },
+   "sha256": "71a90043ecb197fb5d2bb6a36c152d779dbfcfc613b3e4c2698fdbe88daf9d92"
+  },
+  "surgical": {
+   "rows": {
+    "cases": 100
+   },
+   "injected": 15,
+   "normalControls": 15,
+   "oracleMatchesInjected": true,
+   "expected": {
+    "cases": 100
+   },
+   "sha256": "44b99a3690eb9cb586da75d5b8e9bdc826e914b98e7ea2651ad82b2c14e5e41c"
+  },
+  "providers": {
+   "rows": {
+    "orgs": 18
+   },
+   "injected": 3,
+   "normalControls": 3,
+   "oracleMatchesInjected": true,
+   "expected": {
+    "organisations": 18
+   },
+   "sha256": "ce05374ac78c7f4f9656efbba13b0b1fe8f9a4c23059428c8a4dc699bf7a66b4"
+  }
+ }
+}
