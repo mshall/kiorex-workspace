@@ -29,3 +29,9 @@ State: OPEN. The code has had these since `kiorly-radiology` 70744e8 (4 Dec 2026
 
 Answer "confirm" or name the flags to lock again. The confirmation is then recorded in `platform/registry/feature-gates.json`
 (`approval.status`), which CI compares with the Radiology manifest on every run. Per-organisation runtime values were not inspected (UNVERIFIED).
+
+## FA-03: approve one small push to the Clinic `main` branch (a push there deploys the live pilot)
+
+State: OPEN, not urgent. `clinics-management` `kiorex` has `c26bfc26`: the command-center controller imports the entitlements guard and decorator
+through their public `.contract` files. It changes two import lines, no behaviour. The same two lines on `main` still use the private files. The
+workspace gate reads `kiorex`, so nothing is blocked. Say "push it to main" in the session that will push, or let it ride the next Clinic release.

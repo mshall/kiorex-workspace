@@ -70,6 +70,21 @@ contracts `ca33cfb` 48308808157; patient-identity `d30fcc4f` 48310435663; pharma
 - Staff app `kiorly`: no fix needed; the red SHAs `8e1e8c57`, `a034bfdb` are history; head `b51a621d` green (48084516942).
 - `workspace e2e` (manual and nightly, never ran on GitHub before): fixed three stack-start causes (`af12324` per-service DATABASE_URL for the builds, `e7a89b9` Clinic API falls back to `.env.example` and the hidden log folder is uploaded, `73be7db` syntax error in `scripts/ops-sync.mjs`). The stack now starts; the suite itself fails 34 of 613 tests in 15 files (run 48328858053). Classified in the shared notes folder, `phase-a-e2e-triage-2026-12-09.md`. NOT fixed yet: several need an owner decision (plan matrix for BASIC orgs, money amounts, assistant default language) and must not be weakened to go green. Status: BLOCKED_ON_DECISION for those, safe CI-environment and fixture fixes still open (SSR bundle build, Clinic kill step, lab identifiers, `field` module).
 
+## Update 3 (V4.2 Wave 1, CI / architecture stream)
+
+| Item | State | Evidence |
+|---|---|---|
+| `workspace e2e` 34 failures | fixed; each suite passed against a fresh local six-service stack (LOCAL_E2E_TESTED). Full CI run pending | workspace 391bce0, 54a3e38, 15df9a5; run 48389309960 |
+| Real product defect found by suite 32 | fixed: a send refused by the notification layer was logged SEND/OK (no duplicate was sent) | platform 141bda9f |
+| Missing mandatory repo | the governance gate FAILS (was: skip). Red until FA-01 (`kiorex-erx-core` read access) | workspace 653264c |
+| Package compatibility | `SHARED_PACKAGE_COMPATIBILITY_MATRIX.json` (static: hashes, lockfile integrity, runtime imports). Consumers lag contracts/engines; pay-contract 1.3.0 differs between repos in `.d.ts` files only | workspace f032b33 |
+| Feature-gate drift | `platform/registry/feature-gates.json` + test (Radiology). Caught the new `radiology.financial_intelligence` (OFF, locked) the same day. FA-02 open | workspace 653264c, 73883f6 |
+| Command-center import violation | fixed on Clinic `kiorex`; `main` waits for FA-03 | clinics-management c26bfc26 |
+
+Behaviour the e2e fixes now assume (founder should know): paid Solo includes the staff app; marketplace fees follow the seeded defaults
+(pharmacy 2%, min EGP 5; lab 3%, min EGP 10). Not done: runtime flag values (UNVERIFIED), consumer integration tests per package version,
+two governance tests skipped by design (evidence writer, `PG_TEST_URL` real-Postgres test).
+
 ## Next executable step
 1. Watch the open runs above to a terminal state; fix any failure at its source and update this file with the final conclusions.
 2. Confirm the workspace `architecture` run on the commit that carries this file.
