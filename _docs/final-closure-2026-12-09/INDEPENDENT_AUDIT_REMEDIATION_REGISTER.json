@@ -1,0 +1,77 @@
+{
+  "programme": "v4.1",
+  "phase": "B (EMPI and Universal Patient Identity)",
+  "updatedAt": "2026-12-09",
+  "note": "Phase B entries only. Other phases append their own findings. Evidence labels: BUILT, FIXTURE_TESTED, DEPLOYED, UNVERIFIED. Nothing here claims real-population safety or live enablement; all identity flags stay OFF.",
+  "package": { "name": "@kiorex/patient-identity", "version": "0.3.0", "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3", "sha512_integrity": "sha512-DMpp3PGFy6p4XNsC3mJqWV7rKWnXbK6Q6Nm0Ai1qRs4HZd6EDrw1cRFk3vve8K20dcEU6H3glAyAWcXFFaEaKw==", "commit": "d30fcc4", "packedBy": "npm run pack:vendor (build, npm pack), smoke-installed (CJS and ESM) in a clean directory before vendoring" },
+  "findings": [
+    {
+      "id": "V41-B2-ASSURANCE-001",
+      "reopens": "AUD-E10-ASSURE-001 (was labelled VERIFIED_COMPLETE; not proven at HEAD 92d3e38)",
+      "title": "Assurance accepted bare kinds, skipped expiry on missing/invalid asOf, ignored record metadata",
+      "repo": "kiorex-patient-identity", "path": "src/assurance.ts",
+      "status": "CLOSED_AT_PACKAGE_LEVEL",
+      "fix": "Bare kinds cap at IA2 (never IA3/IA4). Records need valid verifiedAt (not future), non-empty source, valid validUntil after verifiedAt, holderBound for in-person holder checks, known kind, not revoked. Missing/invalid asOf ignores ALL records (fail closed). expectedSubjectRef drops wrong-subject evidence; two subjects cap at IA1. `current` is never trusted. assessAssuranceNow(input, clock) for API paths (package stays pure; caller supplies the server clock).",
+      "tests": "test/closure-b2-assurance.test.ts (17, written red first: 10 failed before the fix), plus updated legacy assurance tests",
+      "evidence": "FIXTURE_TESTED",
+      "shas": { "kiorex-patient-identity": ["d30fcc4"] },
+      "residualRisk": "No product calls assessAssurance on a live path yet: linking gates still receive `assurance` from callers. Wiring server-derived evidence records (DB table of verified evidence) into each product is OPEN (see B4 matrix). Policy IA0-IA4 is internal, not a government verification claim."
+    },
+    {
+      "id": "V41-B3-REGISTRATION-001",
+      "title": "Registration mode policy leaks: retail_otc outside pharmacy, missing workflow eligible, layer overwrite, effectiveFrom ignored, no-phone quick registration impossible",
+      "repo": "kiorex-patient-identity", "path": "src/completeness.ts, src/registration-catalogue.ts",
+      "status": "CLOSED_AT_PACKAGE_LEVEL",
+      "fix": "retail_otc exists only in the pharmacy policy and only that workflow may be patientless; a policy that declares patientRequired:false elsewhere is blocking. Unknown explicit workflow is blocking (no silent default fallback). isAnonymousRetailEligible needs an explicit workflow. resolveRegistrationPolicy requires a trusted asOf, validates effectiveFrom/effectiveUntil, ignores not-yet-effective slices, picks the latest effective slice per layer, rejects same-instant duplicates as ambiguous, INTERSECTS accepted documents and modes across layers, rejects unknown workflows. deriveEligibleRegistrationModes re-checks Mode G and drops unknown modes. walk_in_quick never requires a phone; standard accepts an attested noMobileReason (never satisfies mobileVerified).",
+      "tests": "test/closure-b3-registration.test.ts (23, 13 failed red before the fix)",
+      "evidence": "FIXTURE_TESTED",
+      "shas": { "kiorex-patient-identity": ["d30fcc4"] },
+      "residualRisk": "Country-specific mandatory fields and legal/clinical owner sign-off are not encoded (EXTERNALLY_BLOCKED: counsel and clinical owners). Breaking API change in 0.3.0 (asOf required): only Pharmacy called resolveRegistrationPolicy and was updated."
+    },
+    {
+      "id": "V41-B3-SERVER-ENFORCEMENT-001",
+      "title": "Server-side enforcement per product, not only match responses",
+      "status": "PARTIAL",
+      "closed": ["Pharmacy a21472e: assertDispensingPatient wired in DispensingService for prescription, Rx-only and controlled dispensing (OTC marketplace orders stay patient-optional; a first broader version broke them and was narrowed)"],
+      "open": [
+        "Pharmacy customer create/update and POS sale of Rx-only lines do not call the shared policy yet",
+        "Clinic/Nurse patient create and clinical/financial actions use their own validation; identity.controller only returns an assessment",
+        "Lab order creation, Radiology registerPatient (policy L1 needs sex; API only requires dob) and Dental patient create do not call the shared policy",
+        "Shared registration UI adapter (Arabic/English, no-phone, unknown/emergency, duplicate review) is not built in any product"
+      ],
+      "evidence": "Pharmacy: FIXTURE_TESTED (node unit tests, e2e suites run on real PostgreSQL). Others: UNVERIFIED",
+      "residualRisk": "Until each product calls the shared policy server-side, a client that skips the match endpoint is governed only by the product's legacy validation."
+    },
+    {
+      "id": "V41-B1-EMPI-DURABLE-001",
+      "title": "Durable EmpiPersistence with DB constraints and concurrency tests on a real DB",
+      "repo": "kiorex-platform (authoritative owner per ADR-097 and EMPI_TARGET_ARCHITECTURE: Platform persists, the library decides)",
+      "status": "PARTIAL",
+      "closed": [
+        "Package contract extended: unlink with operator and reason, document binding needs IA3 evidence and COUNTRY:TYPE namespace, document revoke, maker-checker merge and unmerge with lineage, alias resolution with cycle guard, single-use challenge consume bound to person/org/purpose/audience with a hashed secret and a uniform CHALLENGE_INVALID error, append-only audit",
+        "Platform migration 20261209100000_empi_durable: partial unique indexes (one open mapping per org+local record; one active document binding per namespace+blind index; one live merge per source), CHECK constraints, FKs, append-only audit trigger",
+        "PrismaEmpiPersistence: conditional single-statement updates, FOR SHARE on master during mapping/document insert, ordered row locks for merge, bounded retry on 40001/40P01",
+        "test/empi-persistence.int.spec.ts: 10 tests on real PostgreSQL 17 with two independent clients (replicas): parallel links, parallel document binds, 10-way challenge consume, crossing merges A-to-B and B-to-A (5 rounds), concurrent merge/unmerge, mapping racing merge, append-only audit, restart durability. Stable across 3 runs"
+      ],
+      "open": [
+        "No Nest module, permissioned API or event consumer exposes the registry yet (no controllers added, so the OpenAPI contract is unchanged)",
+        "Challenge issue (random token generation and hashing) and rate limiting are not implemented, only consume",
+        "Blind-index key management and rotation, retention and redaction of EmpiAudit",
+        "Not wired to KiorlyPatientLink backfill (approved migration needed); no reconciliation queues, no patient-to-account claim or guardian tables",
+        "Platform CI run 48311534091 was still in progress when written"
+      ],
+      "evidence": "FIXTURE_TESTED on a real database (local); DEPLOYED: no",
+      "shas": { "kiorex-platform": ["444f3d73"], "kiorex-patient-identity": ["d30fcc4"] },
+      "residualRisk": "Merge keeps mappings on the merged source and resolves by lineage; consumers must call resolveSurvivor. Unmerge restores the source but does not re-split domain data (owners reconcile)."
+    },
+    {
+      "id": "V41-B4-ADOPTION-001",
+      "title": "Same package version and checksum in every consumer; verified runtime import paths",
+      "status": "PARTIAL",
+      "closed": ["Platform, Pharmacy (branch), Lab, Radiology, Dental, Clinic main and kiorex all pinned to 0.3.0 with the same tgz and the same lock integrity; typecheck and test results in PRODUCT_AND_ENGINE_ADOPTION_MATRIX.md"],
+      "open": ["Staff App (kiorly) and Account (kiorex-account) have no runtime import of the package; identity there is by API only", "Radiology UI does not render the confirmPatientKey step (API fix preserved at apps/api/src/setup.ts)", "Offline/central-unavailable reconciliation of local registration intent not implemented"],
+      "evidence": "Pins: BUILT and FIXTURE_TESTED. Runtime enforcement: see B3 server enforcement",
+      "residualRisk": "Pinning alone does not change behaviour; only Pharmacy dispensing consumes the new policy."
+    }
+  ]
+}
