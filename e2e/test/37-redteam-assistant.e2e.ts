@@ -24,6 +24,8 @@ describe('37. red team: WhatsApp assistant', () => {
 
   beforeAll(async () => {
     t = await tokens(); prov = await providerBySpecialty(t.p1, 'paediatrics');
+    // the bot answers in the profile's language; these scenarios read English copy, whatever an earlier suite left on the profile
+    await q('kiorex_platform', `update "PatientProfile" set "preferredLocale" = 'en' where phone in ($1, $2)`, [PATIENT_1, PATIENT_2]);
     for (const p of [t.p1, t.p2]) expect((await kiorex(p, 'PUT', '/me/consents/AI_PROCESSING', { granted: true })).status).toBe(200);
     undo.push(await unlockForRun(t.ops, ASSISTANT)); await reset(); await sleep(1500);
     expect((await kiorex(t.ops, 'GET', '/admin/growth/assistant/status')).body?.flags?.assistant?.effective).toBe(true);

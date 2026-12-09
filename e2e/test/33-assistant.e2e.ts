@@ -23,6 +23,8 @@ describe('WhatsApp AI assistant: search, hold, button-confirmed booking, cancel,
 
   beforeAll(async () => {
     t = await tokens(); prov = await providerBySpecialty(t.p1, 'paediatrics');
+    // the bot answers in the profile's language; these scenarios read English copy, whatever an earlier suite left on the profile
+    await q('kiorex_platform', `update "PatientProfile" set "preferredLocale" = 'en' where phone in ($1)`, [PATIENT_1]);
     expect((await kiorex(t.p1, 'PUT', '/me/consents/AI_PROCESSING', { granted: true })).status).toBe(200);
     await q('kiorex_platform', `delete from "AssistantSession"`); await q('kiorex_platform', `delete from "ChannelConversation" where phone = $1`, [PATIENT_1]);
     await q('kiorex_platform', `delete from "RateLimitBucket" where key like 'assistant:%'`).catch(() => undefined); // 30 messages an hour per number is a real limit: repeated runs of this file reset it
