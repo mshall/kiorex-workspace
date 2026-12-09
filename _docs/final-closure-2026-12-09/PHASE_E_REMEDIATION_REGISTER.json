@@ -1,0 +1,60 @@
+{
+  "programme": "v4.1",
+  "phase": "E (Insurance, RCM, financial integrity, Kiorly Pay)",
+  "updatedAt": "2026-12-09",
+  "package": {
+    "name": "@kiorex/engines",
+    "version": "0.20.0",
+    "sha256": "e3588b51a76fbafcb77a85b4d94f14dfb6f81fd596c781434c7713da436cba96",
+    "sha512_integrity": "sha512-E/VH8VlT4WfX6PLfPSWemDYaVWqoP81fyFjszbVfhc5xvfSIfv2hLyr6CzgHnGk7oajCYna1l5Wdjdfk8HHLPg=="
+  },
+  "findings": [
+    {
+      "id": "V41-E1",
+      "status": "BUILT_FIXTURE_TESTED",
+      "commits": {
+        "workspace": [
+          "2dc7d29"
+        ]
+      }
+    },
+    {
+      "id": "V41-E2",
+      "status": "CLINIC_REAL_DB_TESTED_KIOREX_PUSHED_MAIN_PENDING",
+      "commits": {
+        "workspace": [
+          "2dc7d29",
+          "05c56c5"
+        ],
+        "clinic_kiorex": "7cfd6cee",
+        "clinic_main_unpushed": "ad3fa4a7"
+      }
+    },
+    {
+      "id": "V41-E3",
+      "status": "BUILT_FIXTURE_TESTED",
+      "commits": {
+        "workspace": [
+          "0cc1e19"
+        ],
+        "platform": [
+          "0e0c2492",
+          "fba53007",
+          "d824aa5b"
+        ]
+      }
+    },
+    {
+      "id": "V41-E4",
+      "status": "VERIFIED_PLUS_HARDENING",
+      "commits": {
+        "platform": [
+          "d824aa5b"
+        ]
+      }
+    }
+  ],
+  "runs": {
+    "platform_ci": "https://github.com/mshall/kiorex-platform/actions/runs/48316952460"
+  }
+}
