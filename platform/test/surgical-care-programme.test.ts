@@ -351,7 +351,8 @@ test("finance: GMV ≠ revenue; insurance honesty; duplicate payment/refund; cli
     {},
   );
   assert.equal(settled.collectedPlatformRevenueMinor, 20_000);
-  assert.equal(settled.confirmedContractual, true);
+  assert.equal(settled.confirmedContractual, false, "client flag cannot confirm the contractual basis (E3)");
+  assert.equal(settled.basis, "CLIENT_SNAPSHOT_SIMULATION");
   const insuranceOnly = finance.buildUnitEconomics(
     {
       caseRef: "c2",

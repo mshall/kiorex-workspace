@@ -59,6 +59,8 @@ export interface UnitEconomics {
   estimatedContributionMarginMinor: number | null;
   /** True only when contractualBasisConfirmed is set — never inferred from insurance alone. */
   confirmedContractual: boolean;
+  /** This builder trusts a caller-supplied snapshot: it is a simulation, never an authoritative figure. */
+  basis: "CLIENT_SNAPSHOT_SIMULATION";
 }
 
 export function assertInsuranceHonesty(label: InsuranceCoverageLabel, displayAsApproved: boolean): void {
@@ -112,7 +114,130 @@ export function buildUnitEconomics(s: CaseFinancialSnapshot, costs: {
     travelPartnerLiabilitiesMinor: travel,
     unrecognizedPartnerLiabilitiesMinor: unrecognized,
     estimatedContributionMarginMinor: margin,
-    confirmedContractual: s.contractualBasisConfirmed === true,
+    // A client-supplied flag can never confirm the contractual basis; use buildAuthoritativeUnitEconomics.
+    confirmedContractual: false,
+    basis: "CLIENT_SNAPSHOT_SIMULATION",
+  };
+}
+
+// ───────────── E3: authoritative read model (quotation + contract + posted ledger entries) ─────────────
+export type Provenance = "LEDGER_POSTED" | "AUTHORIZED_QUOTATION" | "ESTIMATE" | "UNKNOWN";
+/** A figure with its origin. `valueMinor: null` means unknown — it must be rendered as unknown, never as 0. */
+export interface Labelled { valueMinor: number | null; provenance: Provenance; sourceRefs: string[]; note?: string }
+
+export interface AuthorizedQuotation {
+  quotationId: string;
+  caseRef: string;
+  /** Only an ACCEPTED (patient-accepted, immutable) quotation is authoritative. */
+  status: "ACCEPTED";
+  currency: string;
+  gmvMinor: number;
+  platformFeeMinor: number;
+  contractRef: string;
+  /** Partner liabilities per the accepted quotation; keys `med:` / `travel:`, anything else is unrecognized. */
+  providerLiabilities: Record<string, number>;
+}
+
+export type LedgerFactKind = "DEPOSIT_COLLECTED" | "PLATFORM_FEE_SETTLED" | "REFUND" | "PROVIDER_PAID" | "TAX" | "DEDUCTION";
+/** A posted entry read from the owning ledger (Kiorly Pay / product ledger). The engine never creates these. */
+export interface LedgerFact {
+  entryId: string;
+  caseRef: string;
+  kind: LedgerFactKind;
+  amountMinor: number;
+  currency: string;
+  posted: boolean;
+  /** Entry id this one reverses (same kind). */
+  reversalOf?: string;
+}
+
+export interface AuthoritativeUnitEconomics {
+  caseRef: string;
+  quotationId: string;
+  contractRef: string;
+  currency: string;
+  basis: "AUTHORITATIVE";
+  gmv: Labelled;
+  contractedPlatformFee: Labelled;
+  collectedPatientFunds: Labelled;
+  collectedPlatformRevenue: Labelled;
+  /** Needs an approved accounting recognition policy — unknown until one is wired. */
+  recognizedRevenue: Labelled;
+  medicalPartnerLiabilities: Labelled;
+  travelPartnerLiabilities: Labelled;
+  unrecognizedPartnerLiabilities: Labelled;
+  refunds: Labelled;
+  providerPaid: Labelled;
+  estimatedContributionMargin: Labelled;
+}
+
+const lab = (valueMinor: number | null, provenance: Provenance, sourceRefs: string[], note?: string): Labelled => ({ valueMinor, provenance, sourceRefs, ...(note ? { note } : {}) });
+
+export function buildAuthoritativeUnitEconomics(
+  q: AuthorizedQuotation,
+  ledger: LedgerFact[] | undefined,
+  costs?: { coordinationMinor?: number; messagingMinor?: number; aiMinor?: number; paymentProcessingMinor?: number; refundLossMinor?: number },
+): AuthoritativeUnitEconomics {
+  if (q.status !== "ACCEPTED") fail("FINANCE_QUOTATION_NOT_ACCEPTED", "only an accepted quotation is authoritative");
+  minor(q.gmvMinor, "gmvMinor");
+  minor(q.platformFeeMinor, "platformFeeMinor");
+  if (q.platformFeeMinor > q.gmvMinor) fail("FINANCE_FEE_GT_GMV", "platform fee cannot exceed GMV");
+  const qref = [`quotation:${q.quotationId}`, `contract:${q.contractRef}`];
+  const sum = (pred: (k: string) => boolean) => Object.entries(q.providerLiabilities).filter(([k]) => pred(k)).reduce((a, [, v]) => a + minor(v, "providerLiabilities"), 0);
+  const medical = sum((k) => k.startsWith("med:"));
+  const travel = sum((k) => k.startsWith("travel:"));
+  const unrec = sum((k) => !k.startsWith("med:") && !k.startsWith("travel:"));
+
+  const unknownLedger = (what: string) => lab(null, "UNKNOWN", [], `no posted ledger source supplied for ${what}`);
+  let deposits: Labelled, fee: Labelled, refunds: Labelled, paid: Labelled;
+  if (ledger === undefined) {
+    deposits = unknownLedger("patient funds"); fee = unknownLedger("platform revenue"); refunds = unknownLedger("refunds"); paid = unknownLedger("provider payouts");
+  } else {
+    const ids = new Set<string>();
+    const posted = ledger.filter((f) => {
+      if (ids.has(f.entryId)) fail("FINANCE_DUPLICATE_ENTRY", f.entryId);
+      ids.add(f.entryId);
+      if (f.caseRef !== q.caseRef || f.currency !== q.currency) fail("FINANCE_ENTRY_SCOPE", `${f.entryId} is outside the case/currency`);
+      minor(f.amountMinor, "ledger amountMinor");
+      return f.posted;
+    });
+    const byId = new Map(posted.map((f) => [f.entryId, f] as const));
+    const net = (kind: LedgerFactKind): { total: number; refs: string[] } => {
+      let total = 0; const refs: string[] = [];
+      for (const f of posted) {
+        if (f.kind !== kind) continue;
+        if (f.reversalOf !== undefined) {
+          const orig = byId.get(f.reversalOf);
+          if (!orig || orig.kind !== kind) fail("FINANCE_REVERSAL_ORPHAN", f.entryId);
+          total -= f.amountMinor;
+        } else total += f.amountMinor;
+        refs.push(`ledger:${f.entryId}`);
+      }
+      if (total < 0) fail("FINANCE_NEGATIVE_NET", kind);
+      return { total, refs };
+    };
+    const d = net("DEPOSIT_COLLECTED"), f = net("PLATFORM_FEE_SETTLED"), r = net("REFUND"), pp = net("PROVIDER_PAID");
+    if (f.total > q.platformFeeMinor) fail("FINANCE_SETTLED_GT_AUTHORIZED", "settled platform fee cannot exceed the accepted quotation's fee");
+    deposits = lab(d.total, "LEDGER_POSTED", d.refs); fee = lab(f.total, "LEDGER_POSTED", f.refs);
+    refunds = lab(r.total, "LEDGER_POSTED", r.refs); paid = lab(pp.total, "LEDGER_POSTED", pp.refs);
+  }
+  let margin: Labelled = lab(null, "UNKNOWN", [], "variable costs not supplied");
+  if (costs) {
+    for (const [k, v] of Object.entries(costs)) if (v !== undefined) minor(v, k);
+    const varCosts = (costs.coordinationMinor ?? 0) + (costs.messagingMinor ?? 0) + (costs.aiMinor ?? 0) + (costs.paymentProcessingMinor ?? 0) + (costs.refundLossMinor ?? 0);
+    margin = lab(q.platformFeeMinor - varCosts, "ESTIMATE", qref, "contracted fee minus supplied variable costs; not recognized revenue");
+  }
+  return {
+    caseRef: q.caseRef, quotationId: q.quotationId, contractRef: q.contractRef, currency: q.currency, basis: "AUTHORITATIVE",
+    gmv: lab(q.gmvMinor, "AUTHORIZED_QUOTATION", qref),
+    contractedPlatformFee: lab(q.platformFeeMinor, "AUTHORIZED_QUOTATION", qref),
+    collectedPatientFunds: deposits,
+    collectedPlatformRevenue: fee,
+    recognizedRevenue: lab(null, "UNKNOWN", [], "no approved revenue-recognition policy wired"),
+    medicalPartnerLiabilities: lab(medical, "AUTHORIZED_QUOTATION", qref),
+    travelPartnerLiabilities: lab(travel, "AUTHORIZED_QUOTATION", qref),
+    unrecognizedPartnerLiabilities: lab(unrec, "AUTHORIZED_QUOTATION", qref),
+    refunds, providerPaid: paid, estimatedContributionMargin: margin,
   };
 }
 

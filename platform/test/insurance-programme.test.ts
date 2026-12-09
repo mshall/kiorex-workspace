@@ -203,18 +203,15 @@ test("mandate scenarios (shared): self-pay split, expired eligibility, short set
   assert.equal(err.retryable, true);
 });
 
-test("RCM: durable remittance idempotency store — duplicate batch is DUPLICATE", async () => {
-  const keys = new Set<string>();
-  const store: rcm.RemittanceIdempotencyStore = {
-    has: (k) => keys.has(k),
-    mark: (k) => { keys.add(k); },
-  };
+test("RCM: durable receipt store — replay is DUPLICATE and settles once", async () => {
+  const store = new rcm.InMemoryRemittanceReceiptStore();
+  const settled: string[] = [];
+  const settle = async (x: { claimId: string }) => { settled.push(x.claimId); };
   const open = [{ claimId: "c1", externalClaimRef: "EXT-9", expectedMinor: 10_000, currency: "EGP" }];
-  const rows = [{ remittanceRef: "R9", externalClaimRef: "EXT-9", amountMinor: 10_000, currency: "EGP" }];
-  const first = await rcm.applyRemittanceBatch({ open, rows, store, at: "2026-12-08T12:00:00Z" });
-  assert.equal(first.matches[0]!.status, "MATCHED");
-  assert.deepEqual(first.newlyMatchedClaimIds, ["c1"]);
-  const second = await rcm.applyRemittanceBatch({ open, rows, store, at: "2026-12-08T12:01:00Z" });
-  assert.equal(second.matches[0]!.status, "DUPLICATE");
-  assert.deepEqual(second.newlyMatchedClaimIds, []);
+  const lines = [{ tenantRef: "t1", payerRef: "py", remittanceRef: "R9", lineRef: "1", externalClaimRef: "EXT-9", amountMinor: 10_000, currency: "EGP" }];
+  const first = await rcm.processRemittanceLines({ open, lines, store, settle, at: "2026-12-08T12:00:00Z" });
+  assert.equal(first[0]!.state, "APPLIED");
+  const second = await rcm.processRemittanceLines({ open, lines, store, settle, at: "2026-12-08T12:01:00Z" });
+  assert.equal(second[0]!.state, "DUPLICATE");
+  assert.deepEqual(settled, ["c1"]);
 });

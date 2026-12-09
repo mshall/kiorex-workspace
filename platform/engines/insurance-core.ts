@@ -200,6 +200,8 @@ export interface InsuranceClaim {
   history: HistoryEntry[]; updatedAt: string;
   /** Set on a corrected claim that replaces a rejected one (the original stays REJECTED, never rewritten). */
   resubmissionOf?: string; remittanceRef?: string;
+  /** Immutable instant the receivable was opened (first DRAFT→SUBMITTED). Set once by ClaimBook.submit; never rewritten by edits, resubmission, notes or payment. */
+  receivableOpenedOn?: string;
 }
 export interface ClaimCheck { ok: boolean; problems: Array<{ kind: "PREAUTH_MISSING" | "SERVICE_EXCLUDED" | "ABOVE_CONTRACTED_PRICE" | "NO_CONTRACTED_PRICE" | "ELIGIBILITY_NOT_USABLE"; serviceRef?: string; detail: string }> }
 /** Pre-submission check (advisory; the product decides whether to block): pre-authorisation, exclusions, contracted prices, eligibility. */
@@ -238,7 +240,7 @@ export class ClaimBook {
   }
   private must(orgRef: string, claimId: string) { return this.get(orgRef, claimId) ?? fail("INSURANCE_UNKNOWN_CLAIM", `claim ${claimId}`); }
   /** A second submit of a submitted claim is a no-op (never sent twice). */
-  submit(orgRef: string, claimId: string, at: string, byRef?: string): InsuranceClaim { const c = this.must(orgRef, claimId); return c.status === "DRAFT" ? this.move(c, "SUBMITTED", at, byRef) : c; }
+  submit(orgRef: string, claimId: string, at: string, byRef?: string): InsuranceClaim { const c = this.must(orgRef, claimId); return c.status === "DRAFT" ? this.move(c, "SUBMITTED", at, byRef, { receivableOpenedOn: c.receivableOpenedOn ?? at }) : c; }
   inReview(orgRef: string, claimId: string, at: string): InsuranceClaim { return this.move(this.must(orgRef, claimId), "IN_REVIEW", at); }
   cancel(orgRef: string, claimId: string, at: string, byRef: string): InsuranceClaim { return this.move(this.must(orgRef, claimId), "CANCELLED", at, byRef); }
   /** The payer's decision per item (approved amount, capped at the claimed amount). All approved = APPROVED, some = PARTIALLY_APPROVED, none = REJECTED (needs a rejection code). */
