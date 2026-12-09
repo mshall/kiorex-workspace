@@ -1,6 +1,6 @@
 import { createHash, createHmac, randomBytes, randomInt } from 'node:crypto';
 import { WEBHOOK_SECRET, KIOREX, KIOREX_API } from './env.js';
-import { kiorex, q, staffLogin, kiorly, waitFor } from './clients.js';
+import { kiorex, q, staffLogin, kiorly, opsLogin, waitFor } from './clients.js';
 import { loginWithPhone } from './passport.js';
 import { resetOtpLimits } from './db.js';
 import { partnerCall } from './hmac.js';
@@ -78,6 +78,13 @@ export const KXDEV_ADMIN = { id: 'e2e_growth_admin', email: 'e2e.growth.admin@ki
  * This adds a CLINIC_ADMIN (a copy of Dr Mona's row, other id and e-mail) and a booking slug, and returns the restore function. Dev databases only.
  */
 export async function kxdevGrowthTenant(providerId: string) {
+  // Public pages need a GrowthSlug. Kiorex creates them at start-up and then every 15 minutes, so a freshly seeded stack has none for the seeded providers yet:
+  // run the backfill the way an operator would (idempotent) and drop the page caches.
+  const ops = (await opsLogin()).accessToken;
+  for (const path of ['/ops/growth/seo/slugs/bootstrap', '/ops/growth/seo/rebuild']) {
+    const r = await kiorex(ops, 'POST', path, {});
+    if (r.status !== 200) throw new Error(`${path} answered ${r.status}: ${JSON.stringify(r.body)}`);
+  }
   const row = (await q('kiorex_platform', `select "tenantId", "clinicId" from "Provider" where id = $1`, [providerId]))[0];
   const clinicId = row.clinicId as string;
   const found = (await q('kiorly', `select "bookingSlug" from "Clinic" where id = $1`, [clinicId]))[0]?.bookingSlug ?? null;
