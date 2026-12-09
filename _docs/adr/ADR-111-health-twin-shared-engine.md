@@ -28,3 +28,10 @@ redistributing the source, in a workspace whose product repositories are public.
   audit's engine count changed and the registries regenerated.
 - Open: licence confirmations, anatomy assets, clinical review, named owner. Details: `docs/READINESS.md` in the
   engine repository.
+
+## Addendum, 10 December 2026 (0.2.0)
+Specialties are modules of this one engine, registered by the host and loaded lazily: no new business vertical,
+service or per-specialty package. A module opens only with its flag, permissions, a compatible core range and real
+anatomy; anatomy a licensed source lacks stays unavailable. Specialty and full-body models are linked by structure
+names, never by overlaying coordinates. Client flags are display switches; patient data needs server-side
+authorization before it is wired.
