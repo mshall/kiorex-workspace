@@ -28,6 +28,8 @@ for (const theme of ["light", "dark"]) {
         assert.ok(ratio(a.accent, bg) >= 3, `accent graphic ${ratio(a.accent, bg).toFixed(2)}`);
       }
       for (const fg of ["ink", "danger", "warning", "success"]) assert.ok(ratio(t[fg], wash) >= 4.5, `${fg} on wash ${ratio(t[fg], wash).toFixed(2)}`);
+      assert.ok(ratio(t["on-primary"], t.primary) >= 4.5, "primary button label");
+      for (const bg of [t.tile, t.page]) assert.ok(ratio(t.primary, bg) >= 3, "primary control and focus ring");
       assert.ok(ratio(a["on-chip"], a.chip) >= 4.5, "chip label");
       assert.ok(ratio(t.muted, t.page) >= 4.5, "muted on page");
       assert.ok(ratio(hex(over(t.edge, tile)), tile) >= 3, "control edge");
@@ -72,4 +74,10 @@ test("count-up: final value at once under reduced motion; animates to the exact 
   frames.shift()(100);
   assert.equal(el.textContent, "12.5");
   delete globalThis.matchMedia; delete globalThis.requestAnimationFrame;
+});
+
+test("the light primary is the existing brand primary, unchanged", () => {
+  const brandTokens = require("../tokens.json");
+  assert.equal(themes.light.primary.toUpperCase(), "#3730A3");
+  assert.match(JSON.stringify(brandTokens), /"primary":"#3730A3"/);
 });

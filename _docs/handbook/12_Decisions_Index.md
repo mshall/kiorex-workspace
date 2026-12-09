@@ -66,4 +66,8 @@
 | ADR-105 | Radiology real image storage (managed DICOMweb archive) | Accepted | [file](../adr/ADR-105-radiology-real-image-storage.md) |
 | ADR-106 | Lab Device Gateway for real analyzers (outbound-only, preliminary results, per-device mapping) | Accepted | [file](../adr/ADR-106-lab-device-gateway-real-analyzers.md) |
 | ADR-107 | Kiorly Dental moves to its own repository, kiorly-dental | Accepted | [file](../adr/ADR-107-kiorly-dental-own-repository.md) |
+| ADR-108 | Patient feedback engine (one review, asked once, by Kiorex) | Accepted | [file](../adr/ADR-108-patient-feedback-engine.md) |
+| ADR-109 | Shared Provider Onboarding & Credentialing Engine (E09 composition) | Accepted | [file](../adr/ADR-109-provider-onboarding-credentialing-engine.md) |
+| ADR-110 | Consent-based patient marketplace acquisition (Kiorly → Kiorex) | Accepted | [file](../adr/ADR-110-consent-based-patient-marketplace-acquisition.md) |
+| ADR-111 | Paper tokens, primary colour and one dashboard engine in the brand kit | Proposed | [file](../adr/ADR-111-paper-tokens-and-dashboard-engine.md) |
 <!-- ADR-TABLE:END -->

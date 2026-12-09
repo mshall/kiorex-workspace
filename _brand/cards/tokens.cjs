@@ -6,6 +6,7 @@ const themes = {
     wash: "rgba(20,20,22,0.05)", track: "rgba(20,20,22,0.07)", hairline: "rgba(20,20,22,0.12)", dotted: "rgba(20,20,22,0.16)",
     edge: "rgba(20,20,22,0.56)", glow: "0%",
     shadow: "0 0 0 1px rgba(20,20,22,.05), inset 0 1px 0 #fff, 0 28px 46px -30px rgba(40,34,20,.35), 0 2px 4px rgba(40,34,20,.04)",
+    primary: "#3730a3", "on-primary": "#ffffff",
     danger: "#b91c1c", warning: "#92400e", success: "#166534",
   },
   dark: {
@@ -13,6 +14,7 @@ const themes = {
     wash: "rgba(255,255,255,0.10)", track: "rgba(255,255,255,0.13)", hairline: "rgba(255,255,255,0.14)", dotted: "rgba(255,255,255,0.28)",
     edge: "rgba(244,243,240,0.62)", glow: "10%",
     shadow: "0 0 0 1px rgba(255,255,255,.07), inset 0 1px 0 rgba(255,255,255,.07), 0 28px 46px -30px rgba(0,0,0,.8), 0 2px 4px rgba(0,0,0,.25)",
+    primary: "#a5a0f5", "on-primary": "#141416",
     danger: "#ffd9d9", warning: "#fde68a", success: "#bbf7d0",
   },
 };

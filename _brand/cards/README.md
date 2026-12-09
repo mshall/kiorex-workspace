@@ -22,3 +22,14 @@ Board (`.kc-board`, `.kc-paper`, `.kc-span2`), Card (`--hero`, default, `--dense
 - `critical` / `.kc-static` for clinical alerts, allergies, critical results, medication and money awaiting confirmation: no motion, no delay.
 - Every word comes from the caller (EN and AR in the product's locale files). Western digits by default (pass `format` where a product offers a numerals choice).
 - Colours live in `tokens.cjs`; layout and motion in `base.css`. After a change: `node cards/build.cjs && node --test cards/cards.node.test.cjs`, then re-vendor.
+
+## Dashboard engine
+
+`node _brand/scripts/vendor-cards.cjs dashboard <dir>` adds `dashboard-engine.ts`, `Dashboard.tsx` and the Tajawal files (import `cards.css` and `tajawal.css` once).
+
+1. `createRegistry([...])`: one definition per widget (id, version, sizes, contexts, capabilities, `mandatory`, allow-listed `options`).
+2. A template per product, role or page lists the default widgets in order. Bump `version` when you add one.
+3. Render `<Dashboard registry template who store storeKey labels title category renderWidget />`. `renderWidget` returns a `Card` that loads its own data and shows its own states.
+4. Implement `LayoutStore` on the product's authenticated API (additive table: person, tenant, product, dashboard, context, layout JSON, revision). The server takes person and tenant from the session and re-checks ids. `createMemoryStore` is for tests and previews only: do not offer saving without a real store.
+
+A new product registers its own widgets and template; the engine does not change (`dashboard.node.test.mjs` does exactly that with a fixture). Rationale: ADR-111.
