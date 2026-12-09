@@ -1,0 +1,954 @@
+{
+ "generatedFrom": "apps/api/src/surgical-care/surgical-care.{policy,controller}.ts",
+ "rules": {
+  "default": "deny (SURGICAL_OPERATION_UNDECLARED)",
+  "objectAuthorization": "caseFor/authorize; writes re-checked on the row-locked case",
+  "stepUp": "signed token acr=urn:kiorex:acr:mfa and auth_time within 300 s; no request field is read",
+  "flags": [
+   "kiorex.surgical_care",
+   "kiorex.surgical_travel"
+  ],
+  "launch": "LOCKED OFF"
+ },
+ "operations": [
+  {
+   "op": "ai.assist",
+   "roles": [
+    "clinician",
+    "coordinator",
+    "doctor",
+    "finance",
+    "hospital_partner",
+    "ops_admin",
+    "patient",
+    "super_admin",
+    "surgeon",
+    "travel_partner"
+   ],
+   "scope": "NONE",
+   "purpose": "AI admin-assist intent check (role derived from principal)",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/ai/assist"
+   ]
+  },
+  {
+   "op": "case.assignClinician",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "explicit clinician (re)assignment with reason; resets consent + readiness for re-review",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": true,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/clinician"
+   ]
+  },
+  {
+   "op": "case.assignCoordinator",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "assign coordinator",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/coordinator"
+   ]
+  },
+  {
+   "op": "case.assignFacility",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "bind facility / organisation to the case",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/facility"
+   ]
+  },
+  {
+   "op": "case.companion",
+   "roles": [
+    "patient"
+   ],
+   "scope": "OWN_CASE",
+   "purpose": "register companion without clinical access",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/companions"
+   ]
+  },
+  {
+   "op": "case.complication",
+   "roles": [
+    "clinician",
+    "coordinator",
+    "doctor",
+    "ops_admin",
+    "patient",
+    "super_admin",
+    "surgeon"
+   ],
+   "scope": "CASE_PARTICIPANT",
+   "purpose": "escalate complication (never blocked by money)",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/complication"
+   ]
+  },
+  {
+   "op": "case.create",
+   "roles": [
+    "patient"
+   ],
+   "scope": "NONE",
+   "purpose": "patient creates own inquiry (subject bound to principal)",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases"
+   ]
+  },
+  {
+   "op": "case.interpreter",
+   "roles": [
+    "clinician",
+    "coordinator",
+    "doctor",
+    "ops_admin",
+    "patient",
+    "super_admin",
+    "surgeon"
+   ],
+   "scope": "CASE_PARTICIPANT",
+   "purpose": "interpreter request / assignment",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/interpreter"
+   ]
+  },
+  {
+   "op": "case.linkOperation",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "link Clinic Operation external ref",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/link-operation"
+   ]
+  },
+  {
+   "op": "case.list",
+   "roles": [
+    "clinician",
+    "coordinator",
+    "doctor",
+    "ops_admin",
+    "patient",
+    "super_admin",
+    "surgeon"
+   ],
+   "scope": "CASE_PARTICIPANT",
+   "purpose": "list cases the principal participates in",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "GET /api/v1/surgical-care/cases"
+   ]
+  },
+  {
+   "op": "case.read",
+   "roles": [
+    "clinician",
+    "coordinator",
+    "doctor",
+    "ops_admin",
+    "patient",
+    "super_admin",
+    "surgeon"
+   ],
+   "scope": "CASE_PARTICIPANT",
+   "purpose": "read a case (role-specific projection)",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "GET /api/v1/surgical-care/cases/:id"
+   ]
+  },
+  {
+   "op": "case.workspace",
+   "roles": [
+    "clinician",
+    "coordinator",
+    "doctor",
+    "finance",
+    "ops_admin",
+    "patient",
+    "super_admin",
+    "surgeon"
+   ],
+   "scope": "CASE_PARTICIPANT",
+   "purpose": "case workspace (role-specific projection)",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "GET /api/v1/surgical-care/cases/:id/workspace"
+   ]
+  },
+  {
+   "op": "catalogue.draft",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "maker: draft procedure",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/procedures/draft"
+   ]
+  },
+  {
+   "op": "catalogue.publish",
+   "roles": [
+    "clinician",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "NONE",
+   "purpose": "checker: clinical review + publish (reviewer = principal, not the drafter)",
+   "audit": true,
+   "makerChecker": true,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/procedures/:procedureId/publish"
+   ]
+  },
+  {
+   "op": "catalogue.read",
+   "roles": [
+    "clinician",
+    "coordinator",
+    "doctor",
+    "finance",
+    "hospital_partner",
+    "ops_admin",
+    "patient",
+    "super_admin",
+    "surgeon",
+    "travel_partner"
+   ],
+   "scope": "NONE",
+   "purpose": "discover published procedures",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "GET /api/v1/surgical-care/procedures"
+   ]
+  },
+  {
+   "op": "clinical.assessment",
+   "roles": [
+    "clinician",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "ASSIGNED_CLINICIAN",
+   "purpose": "record assessment outcome",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/assessment"
+   ]
+  },
+  {
+   "op": "clinical.consent",
+   "roles": [
+    "clinician",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "ASSIGNED_CLINICIAN",
+   "purpose": "attest clinical consent (version specific)",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/clinical-consent"
+   ]
+  },
+  {
+   "op": "clinical.consentRevoke",
+   "roles": [
+    "clinician",
+    "doctor",
+    "patient",
+    "surgeon"
+   ],
+   "scope": "CASE_PARTICIPANT",
+   "purpose": "revoke clinical consent",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/clinical-consent/revoke"
+   ]
+  },
+  {
+   "op": "clinical.discharge",
+   "roles": [
+    "clinician",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "ASSIGNED_CLINICIAN",
+   "purpose": "set discharge care plan",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/discharge-plan"
+   ]
+  },
+  {
+   "op": "clinical.evidence",
+   "roles": [
+    "clinician",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "ASSIGNED_CLINICIAN",
+   "purpose": "record authoritative clinical evidence",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/clinical-evidence"
+   ]
+  },
+  {
+   "op": "clinical.evidenceInvalidate",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "revoke / downgrade a clinician\u2019s evidence and re-evaluate every affected case",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": true,
+   "routes": [
+    "POST /api/v1/surgical-care/clinical-evidence/invalidate"
+   ]
+  },
+  {
+   "op": "clinical.evidenceVerify",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "checker: verify identity + credentials/privileges of the recorded evidence (not the recording clinician)",
+   "audit": true,
+   "makerChecker": true,
+   "stepUp": true,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/clinical-evidence/verify"
+   ]
+  },
+  {
+   "op": "clinical.followUp",
+   "roles": [
+    "clinician",
+    "coordinator",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "CASE_PARTICIPANT",
+   "purpose": "start / complete follow-up",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/follow-up/start",
+    "POST /api/v1/surgical-care/cases/:id/follow-up/complete"
+   ]
+  },
+  {
+   "op": "clinical.procedurePhase",
+   "roles": [
+    "clinician",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "ASSIGNED_CLINICIAN",
+   "purpose": "advance procedure phase",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/procedure-phase"
+   ]
+  },
+  {
+   "op": "clinical.readiness",
+   "roles": [
+    "clinician",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "ASSIGNED_CLINICIAN",
+   "purpose": "approve medical readiness",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/readiness/approve"
+   ]
+  },
+  {
+   "op": "clinical.returnHome",
+   "roles": [
+    "clinician",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "ASSIGNED_CLINICIAN",
+   "purpose": "return-home clearance",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/return-home"
+   ]
+  },
+  {
+   "op": "clinical.secondOpinion",
+   "roles": [
+    "clinician",
+    "coordinator",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "CASE_PARTICIPANT",
+   "purpose": "request linked second-opinion case",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/second-opinion"
+   ]
+  },
+  {
+   "op": "clinical.travelClearance",
+   "roles": [
+    "clinician",
+    "doctor",
+    "surgeon"
+   ],
+   "scope": "ASSIGNED_CLINICIAN",
+   "purpose": "clinician travel clearance decision",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/travel-clearance"
+   ]
+  },
+  {
+   "op": "facility.hold",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "facility hold on a real interval",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/facility-hold"
+   ]
+  },
+  {
+   "op": "facility.holdCancel",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "cancel facility hold",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/facility-hold/cancel"
+   ]
+  },
+  {
+   "op": "facility.holdConfirm",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "confirm facility hold",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/facility-hold/confirm"
+   ]
+  },
+  {
+   "op": "facility.holdExpire",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "expire facility hold (server clock)",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/facility-hold/expire"
+   ]
+  },
+  {
+   "op": "facility.holdExtend",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "extend facility hold within bounds",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/facility-hold/extend"
+   ]
+  },
+  {
+   "op": "facility.resource",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "register / deactivate a bookable facility resource",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": true,
+   "routes": [
+    "POST /api/v1/surgical-care/ops/facility-resources"
+   ]
+  },
+  {
+   "op": "finance.caseEconomics",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "authoritative case economics read model (E3)",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "GET /api/v1/surgical-care/cases/:id/finance/economics"
+   ]
+  },
+  {
+   "op": "finance.caseLedger",
+   "roles": [
+    "finance",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "case payment ledger and provider allocation (no clinical data)",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "GET /api/v1/surgical-care/cases/:id/finance/ledger"
+   ]
+  },
+  {
+   "op": "finance.economics",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "NONE",
+   "purpose": "SIMULATION from a caller snapshot (never authoritative)",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/finance/economics"
+   ]
+  },
+  {
+   "op": "finance.refundPreview",
+   "roles": [
+    "finance",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "NONE",
+   "purpose": "component refund preview",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/finance/refund-preview"
+   ]
+  },
+  {
+   "op": "finance.scenario",
+   "roles": [
+    "finance",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "NONE",
+   "purpose": "illustrative commercial scenario",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/finance/scenario"
+   ]
+  },
+  {
+   "op": "insurance.set",
+   "roles": [
+    "finance",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "insurance domain state; AUTHORIZED needs an evidence reference",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/insurance"
+   ]
+  },
+  {
+   "op": "ops.controlCenter",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "operations control centre",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "GET /api/v1/surgical-care/ops/control-center"
+   ]
+  },
+  {
+   "op": "package.compare",
+   "roles": [
+    "clinician",
+    "coordinator",
+    "doctor",
+    "finance",
+    "hospital_partner",
+    "ops_admin",
+    "patient",
+    "super_admin",
+    "surgeon",
+    "travel_partner"
+   ],
+   "scope": "NONE",
+   "purpose": "compare published package templates",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "GET /api/v1/surgical-care/packages/compare"
+   ]
+  },
+  {
+   "op": "package.create",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "maker: draft package",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/packages"
+   ]
+  },
+  {
+   "op": "package.publish",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "checker: publish immutable package version",
+   "audit": true,
+   "makerChecker": true,
+   "stepUp": true,
+   "routes": [
+    "POST /api/v1/surgical-care/packages/:id/publish"
+   ]
+  },
+  {
+   "op": "partner.hospitalCases",
+   "roles": [
+    "hospital_partner",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "FACILITY_PARTNER",
+   "purpose": "facility-scoped queue (no intake, no evidence)",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "GET /api/v1/surgical-care/partners/hospital/:facilityRef/cases"
+   ]
+  },
+  {
+   "op": "payment.fixture",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "SYNTHETIC-ONLY deposit fixture (fails closed outside an explicit synthetic environment)",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": true,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/payment-fixture"
+   ]
+  },
+  {
+   "op": "quote.accept",
+   "roles": [
+    "patient"
+   ],
+   "scope": "OWN_CASE",
+   "purpose": "accept quotation (role derived from ownership / representative grant)",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/quotations/:quotationId/accept"
+   ]
+  },
+  {
+   "op": "quote.expire",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "expire a quotation past validUntil (server clock)",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/quotations/:quotationId/expire"
+   ]
+  },
+  {
+   "op": "quote.issue",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "issue quotation from a published template",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/quotations"
+   ]
+  },
+  {
+   "op": "representative.grant",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "record a verified guardian/representative grant",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": true,
+   "routes": [
+    "POST /api/v1/surgical-care/cases/:id/representatives"
+   ]
+  },
+  {
+   "op": "scope.grant",
+   "roles": [
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "OPS_ONLY",
+   "purpose": "grant or revoke a facility / travel-partner scope",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": true,
+   "routes": [
+    "POST /api/v1/surgical-care/ops/scopes"
+   ]
+  },
+  {
+   "op": "travel.confirm",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin",
+    "travel_partner"
+   ],
+   "scope": "TRAVEL_PARTNER",
+   "purpose": "confirm MANUAL reservation (server clock)",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/travel/reservations/:id/confirm"
+   ]
+  },
+  {
+   "op": "travel.create",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "MANUAL-mode reservation",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/travel/reservations"
+   ]
+  },
+  {
+   "op": "travel.disruption",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "plan disruption (no automatic medical reschedule)",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/travel/disruptions"
+   ]
+  },
+  {
+   "op": "travel.expire",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin",
+    "travel_partner"
+   ],
+   "scope": "TRAVEL_PARTNER",
+   "purpose": "expire travel hold (server clock)",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/travel/reservations/:id/expire"
+   ]
+  },
+  {
+   "op": "travel.extend",
+   "roles": [
+    "coordinator",
+    "ops_admin",
+    "super_admin"
+   ],
+   "scope": "ASSIGNED_COORDINATOR",
+   "purpose": "extend accommodation",
+   "audit": true,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "POST /api/v1/surgical-care/travel/reservations/:id/extend"
+   ]
+  },
+  {
+   "op": "travel.partnerQueue",
+   "roles": [
+    "ops_admin",
+    "super_admin",
+    "travel_partner"
+   ],
+   "scope": "TRAVEL_PARTNER",
+   "purpose": "logistics-only partner queue",
+   "audit": false,
+   "makerChecker": false,
+   "stepUp": false,
+   "routes": [
+    "GET /api/v1/surgical-care/travel/partners/:partnerId/reservations"
+   ]
+  }
+ ]
+}
