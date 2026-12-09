@@ -14,7 +14,7 @@ Brief: `Kiorex_Kiorly_Twinlit_Paper_UI_UX_Unified_Master_Prompt.md` (founder). I
 | Staff app | `#3730A3` | lift `#6366F1` |
 | Card kit, new `--kc-primary` | `#3730A3` | `#A5A0F5` |
 
-The light value is the same everywhere. Brand files call it **Indigo**, not Purple. Nurse screens use a rose primary (`347 77% 50%`) and Lab has a violet **product accent** (`#7C3AED`, graphics only). Recommendation: `#3730A3` is "the primary purple"; nothing is recoloured. **Founder to confirm.**
+The light value is the same everywhere. Brand files call it **Indigo**, not Purple. Nurse screens use a rose primary (`347 77% 50%`) and Lab has a violet **product accent** (`#7C3AED`, graphics only). Recommendation: `#3730A3` is "the primary purple"; nothing is recoloured. **Confirmed by the founder on 10 Dec 2026: keep `#3730A3`** (relayed by the coordinator session).
 
 Contrast is checked by `_brand/cards/cards.node.test.cjs` in both themes (button label 4.5:1, control and focus ring 3:1).
 
@@ -44,8 +44,8 @@ Contrast is checked by `_brand/cards/cards.node.test.cjs` in both themes (button
 |---|---|
 | Paper cards in platform web and Ops, Lab, Pharmacy, Radiology, Dental, Passport, staff app | on `main` (earlier card work) |
 | Clinic web cards | branch `cards/adopt` / `cards/adopt-kiorex`, **not merged** |
-| Dashboard engine and editor | BUILT, FIXTURE_TESTED; **no product uses it** |
-| Layout preference storage | **missing in every product** (only notification, digest and provider-success preferences exist) |
+| Dashboard engine and editor | BUILT, FIXTURE_TESTED; first use: Ops admin overview, kiorex-platform pull request 19 (**not merged** at 10 Dec) |
+| Layout preference storage | platform pull request 19 adds `DashboardLayout` for the Ops console; missing in every other product |
 | Tables, forms, dialogs, navigation, marketing pages in Paper | not started |
 | Route-level coverage matrix, roles, data adapters, performance and accessibility baselines, before screenshots, reference run | **not done** |
 | Patient mobile app, Kiorly Home, Kiorly site, booking widget | not adopted |
@@ -58,6 +58,6 @@ Contrast is checked by `_brand/cards/cards.node.test.cjs` in both themes (button
 
 ## Next
 
-1. Founder: confirm the colour and the template terms.
-2. First real consumer of the engine (proposed: Ops dashboard) with an additive layout-preference table and endpoint.
+1. Founder: confirm the template terms.
+2. Merge pull request 19 once its checks pass, then the next consumer.
 3. Route matrix and baselines per product, then Phase D in the brief's order.

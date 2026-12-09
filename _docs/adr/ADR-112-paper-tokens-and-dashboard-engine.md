@@ -1,6 +1,6 @@
 # ADR-112: Paper tokens, primary colour and one dashboard engine in the brand kit
 
-**Status: Proposed (10 Dec 2026).** The founder's Twinlit Paper brief is the input; the colour naming in decision 1 awaits the founder's confirmation.
+**Status: Proposed (10 Dec 2026).** The founder's Twinlit Paper brief is the input. The founder confirmed on 10 Dec 2026 that `#3730A3` is the primary "Purple" to keep (answer relayed by the coordinator session).
 
 ## Context
 
