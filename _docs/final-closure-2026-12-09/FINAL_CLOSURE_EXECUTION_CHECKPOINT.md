@@ -2,7 +2,7 @@
 
 Master prompt: `Kiorex_Kiorly_V4_1_Final_Closure_Deployment_Master_Prompt.md` (8 Dec 2026 audit baseline). Resume from the exact SHAs below, not from this narrative.
 Rules in force: flags stay OFF, no live enablement, no skip token on release-affecting code, never force-push, evidence labels only.
-Last updated: 9 Dec 2026 (Phase A session).
+Last updated: 9 Dec 2026 (Phase A session, second pass).
 
 ## Phase status
 
@@ -60,6 +60,15 @@ contracts `ca33cfb` 48308808157; patient-identity `d30fcc4f` 48310435663; pharma
 ## Follow-ups found (not fixed here)
 - Clinic pins contracts 1.79.0 and Dental pins 1.73.0 against index 1.82.0: both repos' own pin-lag tests (local sibling only) fail; a vendor-and-sync of the contracts tarball is needed (release-affecting, separate change).
 - Dental `kiorly-dental` `test:arch` shows the same pin-lag failure locally.
+
+
+## Update 2 (9 Dec, later)
+
+- Platform `ci`: the 4140f141 failure was NOT the OpenAPI step. Integration failed first, so "OpenAPI is current" never ran. Cause: `growth-campaigns` ceiling test depended on the run date (default 30-day window splits the budget across two calendar months; from the 9th neither month reaches the 1.5M ceiling). Fixed in the test (platform `b4511720`: both campaigns run on days 2 to 22 of next month). `trust.int` hook timeout was a one-off runner stall (passes in 8 s locally, passed on the next run). Platform `ci` on `b4511720`: run 48320937563 SUCCESS, all 7 jobs, including OpenAPI current and Redocly lint (A1 confirmed on that SHA). `897477e6` run 48324511875: see final table.
+- Clinic: the Deploy to AWS run for `d3083780` was cancelled by the newer push `5e465a9f` (patient-identity 0.3.0), which contains the facade commit: run 48313778549 SUCCESS. Coordinator reports the Clinic now deployed at `ad3fa4a7`.
+- Workspace `architecture`: green on `b067be6c` (48313065163), `cc7aa30a` (48317105494) and `46d7147b` (48324642774).
+- Staff app `kiorly`: no fix needed; the red SHAs `8e1e8c57`, `a034bfdb` are history; head `b51a621d` green (48084516942).
+- `workspace e2e` (manual and nightly, never ran on GitHub before): fixed three stack-start causes (`af12324` per-service DATABASE_URL for the builds, `e7a89b9` Clinic API falls back to `.env.example` and the hidden log folder is uploaded, `73be7db` syntax error in `scripts/ops-sync.mjs`). The stack now starts; the suite itself fails 34 of 613 tests in 15 files (run 48328858053). Classified in the shared notes folder, `phase-a-e2e-triage-2026-12-09.md`. NOT fixed yet: several need an owner decision (plan matrix for BASIC orgs, money amounts, assistant default language) and must not be weakened to go green. Status: BLOCKED_ON_DECISION for those, safe CI-environment and fixture fixes still open (SSR bundle build, Clinic kill step, lab identifiers, `field` module).
 
 ## Next executable step
 1. Watch the open runs above to a terminal state; fix any failure at its source and update this file with the final conclusions.
