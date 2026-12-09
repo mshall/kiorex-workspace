@@ -1,6 +1,6 @@
 # Kiorly Clinic: final qualification (V4.2 FINAL)
 
-Date: 9 Dec 2026. Repo `mshall/clinics-management`, base `main` `ad3fa4a7` (deployed to AWS). Branch `v42-clinic-nurse`, commits `1b4667ae`, `756ad742` (on `kiorex`: `d6c62542`, `a9e04722`, pushed) (not pushed to `main`, **not deployed**).
+Date: 9 Dec 2026. Repo `mshall/clinics-management`, base `main` `ad3fa4a7` (deployed to AWS). Branch `v42-clinic-nurse`, commits `1b4667ae`, `756ad742` (on `kiorex`: `d6c62542`, `a9e04722`, pushed) (deployed to `main` 10 Dec 2026, see Deployment).
 
 ## Levels used
 Rubric v1.0.0 (`MATURITY_RUBRIC.md`). These are the implementer's evidence notes, **not scores**; the independent qualification workstream scores. Nothing is claimed above L2, because L3 needs an independent end-to-end run on the exact SHA. "Existing" rows come from a code and test inventory; their browser specs were not all re-run here, and the live pilot was not signed into.
@@ -48,7 +48,7 @@ No daily scheduler (findings are recorded by a button). No digital-twin route. N
 - No production or signed-in verification of anything above.
 
 ## Test results
-Local runs on 9 Dec 2026, fresh private databases, GitHub Actions not run for these commits.
+Local runs on 9 Dec 2026, fresh private databases, before the deploy.
 
 | | `main`-based (`756ad742`) | `kiorex` (`a9e04722`) |
 |---|---|---|
@@ -61,3 +61,5 @@ Local runs on 9 Dec 2026, fresh private databases, GitHub Actions not run for th
 
 `e2e/v42-command-center.spec.ts` passed 2 of 2 on the `main`-based tree just before the commit.
 
+## Deployment (added 10 Dec 2026)
+Founder approved the push. `main` `6596b8b2` (the two commits above, rebased onto `cf056d70`) was deployed to AWS: [run 48386678650](https://github.com/mshall/clinics-management/actions/runs/48386678650), CI test and deploy succeeded, post-deploy smoke passed (health, database, login). The full local CI list and golden and telehealth flows also passed on the rebased tree (integration 1512 pass, 1 skipped). Unauthenticated check: `/api/v1/fi/command-center` returns 401, so the route is live. The Command Center stays OFF (`CLINIC_COMMAND_CENTER_ENABLED` unset). **Not verified signed-in:** the nurse booking rules and the Command Center were not exercised on the live pilot, so nothing is claimed at L4.
