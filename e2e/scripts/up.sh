@@ -31,10 +31,11 @@ for pair in kiorly:$KIORLY_PORT kiorex:$KIOREX_PORT pharmacy:$PHARMACY_PORT lab:
 START_PASSPORT=1; want passport || START_PASSPORT=0; [ "$START_PASSPORT" = 1 ] && [ -n "$(port_pid $PASSPORT_PORT)" ] && { START_PASSPORT=0; echo "passport already running - reusing"; }
 
 if [ "$BUILD" = 1 ]; then
-  want kiorly && (cd "$ROOT/clinics-management" && npm run build -w api) > "$LOGS/build-kiorly.log" 2>&1
-  want kiorex && (cd "$ROOT/kiorex-platform" && npm run build -w apps/api) > "$LOGS/build-kiorex.log" 2>&1
-  want pharmacy && (cd "$ROOT/kiorly-pharmacy" && npm run build -w api) > "$LOGS/build-pharmacy.log" 2>&1
-  want lab && (cd "$ROOT/kiorly-lab" && npm run build -w api) > "$LOGS/build-lab.log" 2>&1
+  # prisma.config.ts reads DATABASE_URL while `prisma generate` runs inside the build; CI has no .env, so give each build its own database URL
+  want kiorly && (cd "$ROOT/clinics-management" && DATABASE_URL="$(DBURL kiorly)" npm run build -w api) > "$LOGS/build-kiorly.log" 2>&1
+  want kiorex && (cd "$ROOT/kiorex-platform" && DATABASE_URL="$(DBURL kiorex_platform)" npm run build -w apps/api) > "$LOGS/build-kiorex.log" 2>&1
+  want pharmacy && (cd "$ROOT/kiorly-pharmacy" && DATABASE_URL="$(DBURL kiorly_pharmacy)" npm run build -w api) > "$LOGS/build-pharmacy.log" 2>&1
+  want lab && (cd "$ROOT/kiorly-lab" && DATABASE_URL="$(DBURL kiorly_lab)" npm run build -w api) > "$LOGS/build-lab.log" 2>&1
 fi
 if [ "$SEED" = 1 ]; then
   want kiorly && (cd "$ROOT/clinics-management" && DATABASE_URL="$(DBURL kiorly)" npm run db:deploy -w api && DATABASE_URL="$(DBURL kiorly)" PRISMA_SEED_ENSURE_DEMO_PASSWORDS=true npm run db:seed -w api) > "$LOGS/seed-kiorly.log" 2>&1
