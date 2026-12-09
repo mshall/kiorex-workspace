@@ -28,6 +28,7 @@ a.kc-card, button.kc-card { cursor: pointer; font: inherit; transition: translat
 [dir="rtl"] .kc-stat { letter-spacing: 0; line-height: 1.15; }
 .kc-stat--hero { font-size: clamp(3.5rem, 12vw, 5.75rem); }
 .kc-stat--dense { font-size: 2.25rem; }
+.kc-count::before { content: attr(data-v); }
 .kc-unit { font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: var(--kc-muted); }
 .kc-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -85,6 +86,8 @@ a.kc-card, button.kc-card { cursor: pointer; font: inherit; transition: translat
   .kc-enter .kc-chip { animation: kc-fade 300ms ease both 300ms; }
   .kc-live::before { animation: kc-pulse 1600ms ease-in-out infinite; }
 }
+/* a card holding an alert or static content never makes an entrance */
+.kc-card:has(.kc-static), .kc-card:has([role="alert"]) { animation: none !important; }
 .kc-static, .kc-static *, .kc-enter .kc-static, .kc-enter .kc-static * { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .kc-card, .kc-card * , .kc-card::before { animation: none !important; transition: none !important; } }
 @media print { .kc-card { box-shadow: none; border: 1px solid #999; } .kc-card, .kc-card * { animation: none !important; } }

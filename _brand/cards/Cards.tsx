@@ -8,7 +8,8 @@ const QUERY = "(prefers-reduced-motion: reduce)";
 const media = () => (typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia(QUERY) : null);
 
 export function useReducedMotion(): boolean {
-  const [reduced, set] = useState(() => media()?.matches ?? false);
+  // no matchMedia (old webview, test DOM) means no motion
+  const [reduced, set] = useState(() => media()?.matches ?? true);
   useEffect(() => {
     const m = media();
     if (!m) return;
@@ -27,7 +28,7 @@ export function useCountUp(value: number, still = false, duration = 1300): numbe
   const [shown, set] = useState(off ? value : 0);
   const last = useRef(off ? value : 0);
   useEffect(() => {
-    if (off || (typeof document !== "undefined" && document.hidden)) { last.current = value; set(value); return; }
+    if (off) { last.current = value; return; }
     const from = last.current, decimals = (String(value).split(".")[1] ?? "").length;
     let id = 0, start: number | undefined;
     const step = (now: number) => {
@@ -71,14 +72,21 @@ export function CardLabel({ children, tag, live, as: As = "h3", id }: { children
   return <As id={id} className={cx("kc-label", live && "kc-live")}>{children}{tag != null && <span className="kc-tag">{tag}</span>}</As>;
 }
 
-export type StatProps = { value: number | null; unknownLabel: string; unit?: ReactNode; size?: "hero" | "dense"; format?: (n: number) => string; critical?: boolean };
 const defaultFormat = (n: number) => new Intl.NumberFormat("en-US").format(n);
 
-export function Stat({ value, unknownLabel, unit, size, format = defaultFormat, critical }: StatProps) {
-  const shown = useCountUp(value ?? 0, critical || value === null);
+/** A number that counts up to `value`. The DOM text is always the final value (screen readers, tests, copy): the moving digits are CSS generated content. */
+export function CountUp({ value, format = defaultFormat, critical }: { value: number; format?: (n: number) => string; critical?: boolean }) {
+  const shown = useCountUp(value, critical);
+  if (shown === value) return <>{format(value)}</>;
+  return <><span className="kc-sr">{format(value)}</span><span className="kc-count" aria-hidden="true" data-v={format(shown)} /></>;
+}
+
+export type StatProps = { value: number | null; unknownLabel: string; unit?: ReactNode; size?: "hero" | "dense"; format?: (n: number) => string; critical?: boolean };
+
+export function Stat({ value, unknownLabel, unit, size, format, critical }: StatProps) {
   return (
     <p className={cx("kc-stat", size && `kc-stat--${size}`, critical && "kc-static")}>
-      {value === null ? <><span aria-hidden="true">—</span><span className="kc-sr">{unknownLabel}</span></> : <><span aria-hidden="true">{format(shown)}</span><span className="kc-sr">{format(value)}</span></>}
+      {value === null ? <><span aria-hidden="true">—</span><span className="kc-sr">{unknownLabel}</span></> : <span><CountUp value={value} format={format} critical={critical} /></span>}
       {unit != null && value !== null && <span className="kc-unit">{unit}</span>}
     </p>
   );
