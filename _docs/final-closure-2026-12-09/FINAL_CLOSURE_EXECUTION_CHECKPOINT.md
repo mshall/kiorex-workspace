@@ -32,7 +32,7 @@ Latent failures that CI never showed because the read token cannot clone the pri
 
 Skips after the fix (2 of 355, both legitimate): `evidence file (WRITE_EVIDENCE=1)` is an opt-in writer; `real Postgres` provider-host test needs `PG_TEST_URL` and was executed separately on a private database: 8/8 pass.
 
-EXTERNAL ACTION (human): create a read token for `mshall/kiorex-erx-core` and the secret `WORKSPACE_READ_TOKEN` (FA-01; corrected 10 Dec: no such secret exists yet). Until then CI keeps skipping the registry-dependent test files, so these checks only run on a laptop with every repo.
+External action FA-01: **done 10 Dec** (the secret `WORKSPACE_READ_TOKEN` was created; `architecture` run 48571420659 on `104ff5c`: 412 pass, 0 fail, 4 skipped, every repository cloned). The notes above about the gate being red describe the time before that.
 
 ## A4 Staff app (`kiorly`)
 
@@ -80,7 +80,7 @@ contracts `ca33cfb` 48308808157; patient-identity `d30fcc4f` 48310435663; pharma
 | New listings get a public page only at the next slug backfill (start-up, then every 15 min) | by design today; a provider's share link can 404 for up to 15 min | `growth/seo/slug-bootstrap.service.ts` |
 | Platform `ci` | GREEN. Integration split into 4 shards (about 19 min; the single job was cancelled at 90). Two one-off 500s in earlier runs (patient dependants, dental unlink) are NOT root-caused; CI now logs 500 stacks | run 48454926448 (3cbc7fb7) |
 | Real product defect found by suite 32 | fixed: a send refused by the notification layer was logged SEND/OK (no duplicate was sent) | platform 141bda9f |
-| Missing mandatory repo | the governance gate FAILS (was: skip). Red until FA-01 (`kiorex-erx-core` read access) | workspace 653264c |
+| Missing mandatory repo | the governance gate FAILS (was: skip). Was red until FA-01, done 10 Dec | workspace 653264c |
 | Package compatibility | `SHARED_PACKAGE_COMPATIBILITY_MATRIX.json` (static: hashes, lockfile integrity, runtime imports). Consumers lag contracts/engines; pay-contract 1.3.0 differs between repos in `.d.ts` files only | workspace f032b33 |
 | Feature-gate drift | `platform/registry/feature-gates.json` + test (Radiology). Caught the new `radiology.financial_intelligence` (OFF, locked) the same day. FA-02 open | workspace 653264c, 73883f6 |
 | Command-center import violation | fixed on Clinic `kiorex`; `main` waits for FA-03 | clinics-management c26bfc26 |
@@ -131,8 +131,8 @@ Master prompt V4.3 (founder copy, not committed: this repo is public). Other Wav
 
 | Requirement | State | Evidence |
 |---|---|---|
-| §6 CI | latest completed runs green on Platform 83ebf62f, Clinic f9d61ddb, Dental 33db2134, Radiology 4a103d46, Lab d4d678bb, Pharmacy abe0df06, contracts ca33cfb, identity d30fcc4; workspace `architecture` red (FA-01 only) | runs 48533384231, 48533762259, 48533998376, 48535334766 |
-| §7 architecture gate | EXTERNALLY_BLOCKED (FA-01) | local with all repos: 407 pass, 0 fail, 3 skipped |
+| §6 CI | latest completed runs green on Platform 83ebf62f, Clinic f9d61ddb, Dental 33db2134, Radiology 4a103d46, Lab d4d678bb, Pharmacy abe0df06, contracts ca33cfb, identity d30fcc4; workspace `architecture` red then (FA-01 only), green since run 48571420659 | runs 48533384231, 48533762259, 48533998376, 48535334766 |
+| §7 architecture gate | passes in CI since FA-01 (10 Dec) | run 48571420659: 412 pass, 0 fail, 4 skipped |
 | §8 E2E skips | classified; the five suites that had no CI step now have one (run 48554939785, all five passed) | E2E_SKIP_CLASSIFICATION.md |
 | §9 packages | matrix regenerated; no pin changed | SHARED_PACKAGE_COMPATIBILITY_MATRIX.json |
 | §10 flags | drift reported; no flag changed (FA-02 open) | FEATURE_GATE_GOVERNANCE_REPORT.md |

@@ -5,7 +5,7 @@ Prepared 10 Dec 2026. **Not started.** It starts when the product sessions repor
 ## Entry criteria
 
 1. Platform, finance, clinic, dental and client sessions have reported done and their work is merged. The Clinic's `main` / `kiorex` difference is decided (FA-03).
-2. `ci` is green on each repository head. `architecture` is green, which needs FA-01 (create the CI read token and secret for the private `kiorex-erx-core`).
+2. `ci` is green on each repository head. `architecture` is green (it is since FA-01 was done on 10 Dec; repeat on the frozen commits).
 3. A push freeze on every repository for the length of the run. The workspace E2E jobs clone default branches, not pinned commits.
 
 ## Steps, in order

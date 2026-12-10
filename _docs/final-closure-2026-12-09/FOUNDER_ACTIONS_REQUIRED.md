@@ -2,27 +2,12 @@
 
 One file for the closure programme. Add a section per action; mark it DONE with the evidence.
 
-## FA-01: let CI read `mshall/kiorex-erx-core` (blocks the workspace `architecture` gate)
+## FA-01: let CI read `mshall/kiorex-erx-core` (blocked the workspace `architecture` gate)
 
-State: OPEN. Until it is done, `architecture` is **red on purpose**: a mandatory repository that cannot be cloned now fails the gate instead of
-being skipped (`platform/ci-test.sh`).
+State: **DONE**, 10 Dec 2026. The founder created the secret `WORKSPACE_READ_TOKEN` on `mshall/kiorex-workspace` (14:43 UTC); `architecture` run 48571420659 on `104ff5c`: 412 pass, 0 fail, 4 skipped, every repository cloned.
 
-Corrected 10 Dec 2026: the secret does not exist yet. `gh secret list -R mshall/kiorex-workspace` returns nothing, and there is no environment secret.
-CI clones the other repositories because they are public; `kiorex-erx-core` is the only private one. So a token and a secret have to be created.
-
-Exact steps (read-only access to one private repository):
-
-1. GitHub, as `mshall`: Settings, Developer settings, Personal access tokens, Fine-grained tokens, **Generate new token**.
-2. Name it, for example `kiorex-workspace-ci-read`; set an expiry and note the date. Resource owner `mshall`.
-3. Repository access, "Only select repositories": `mshall/kiorex-erx-core`. (A fine-grained token can always read public repositories.)
-4. Permissions, Repository: **Contents: Read-only** (Metadata: read-only is added automatically). Nothing else. Generate and copy the token.
-5. In `mshall/kiorex-workspace`: Settings, Secrets and variables, Actions, **New repository secret**. Name `WORKSPACE_READ_TOKEN`, value the token.
-6. Re-run the `architecture` workflow on `main` (Actions, architecture, Run workflow). Expected: no "could not be cloned" error and a green run.
-
-Workflows on a public repository do not receive secrets in runs from forked pull requests, so those runs keep failing this gate; that is expected.
-
-Checked 10 Dec 2026: runs 48534037700 and 48535334766 fail only on this clone (386 pass, 0 fail in the partial run). With every repository cloned,
-the same suite passes locally (407 pass, 0 fail, 3 skipped by design), so no other fix is expected. Do not paste the token into any chat or file.
+The repository had no such secret before, so the earlier "edit the existing token" steps were wrong. The token is fine-grained and will expire:
+renew it before the date chosen when it was created, or the gate turns red again.
 
 ## FA-02: confirm the Radiology gates that are ON or unlocked
 
