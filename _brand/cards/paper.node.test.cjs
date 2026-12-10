@@ -27,3 +27,20 @@ for (const [name, sel] of [["light", ':root, :root[data-theme="light"]'], ["dark
     for (const fg of ["text", "muted", "subtle"]) for (const bg of ["bg", "surface", "surface-2", "surface-3"]) assert.ok(hex(t[fg], t[bg]) >= 4.5, `${fg} on ${bg}: ${hex(t[fg], t[bg]).toFixed(2)}`);
   });
 }
+
+test("the follow-the-system block matches the dark block", () => {
+  const css = fs.readFileSync(path.join(__dirname, "paper.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const body = (sel) => css.slice(css.indexOf("{", css.indexOf(sel)) + 1, css.indexOf("}", css.indexOf(sel))).replace(/\s+/g, "");
+  assert.equal(body(':root[data-theme="auto"]'), body(':root[data-theme="dark"], html.dark, .dark'));
+});
+
+for (const scheme of ["light", "dark"]) {
+  test(`native ${scheme}: text and status colours are readable on every surface`, () => {
+    const src = fs.readFileSync(path.join(__dirname, "paper-native.ts"), "utf8");
+    const block = src.slice(src.indexOf(`  ${scheme}: {`)).split("}")[0];
+    const t = Object.fromEntries([...block.matchAll(/(\w+): "(#[0-9a-f]{6})"/g)].map((m) => [m[1], m[2]]));
+    const fgs = ["text", "muted", "subtleText", "danger", "success", "warning", "info", ...(t.ink ? ["ink"] : [])];
+    for (const fg of fgs) for (const bg of ["ground", "surface", "raised", "subtle"]) assert.ok(hex(t[fg], t[bg]) >= 4.5, `${fg} on ${bg}: ${hex(t[fg], t[bg]).toFixed(2)}`);
+    assert.ok(hex(t.borderStrong, t.surface) >= 3, `borderStrong ${hex(t.borderStrong, t.surface).toFixed(2)}`);
+  });
+}
