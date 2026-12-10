@@ -37,3 +37,15 @@ A new product registers its own widgets and template; the engine does not change
 ## Paper surfaces (paper.css)
 
 Import after `tokens.css` and `shadcn-bridge.css` in the same layer: `@import "../brand/cards/paper.css" layer(base);`. It overrides surface, text, border and shadow variables only, so every screen built on the shared primitives takes the paper look in light and dark. Vendored with the `react` and `dashboard` sets.
+
+## Shell pieces (ShellKit.tsx, shell.css)
+
+`node _brand/scripts/vendor-cards.cjs shell <dir>` copies the collapsible rail (`useRail`, `RailToggle`), `CommandPalette` and `useDensity`.
+
+- Rail: collapsed by default from 1024px, explicit choice remembered. Put `data-kx-rail={rail.state}` on the sidebar, `data-kx-hide` on labels (they stay readable to screen readers), `data-kx-count` on badges, and a `title` on each link when collapsed.
+- Palette: feed it the sidebar's already permission-filtered items. Ctrl/Cmd+K, or `shift` for Ctrl/Cmd+Shift+K where K already opens domain search (that handler must ignore Shift).
+- Density: compact tightens table rows and cards only.
+
+## Drift check
+
+Every non-static vendor run writes `kit.<kind>.lock.json` and `verify-kit.cjs` beside the copies. Add `node <dir>/verify-kit.cjs` to the consumer's CI; it fails on hand edits.
