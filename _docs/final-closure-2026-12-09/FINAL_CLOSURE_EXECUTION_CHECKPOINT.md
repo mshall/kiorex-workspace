@@ -74,11 +74,11 @@ contracts `ca33cfb` 48308808157; patient-identity `d30fcc4f` 48310435663; pharma
 
 | Item | State | Evidence |
 |---|---|---|
-| `workspace e2e` 34 failures | fixed (LOCAL_E2E_TESTED: suites 01-28 together 268 passed, 5 skipped). Full CI run pending, dispatched after 00:00 UTC | workspace 391bce0, 54a3e38, 15df9a5, 252c25d, 8038aba |
+| `workspace e2e` | GREEN on GitHub: all four steps (main suites, nurse+lab, security, real-Passport widget). 547 passed / 68 skipped, 5/5, 31/31 on the last run that reported them | run 48454925771 (56a94a1f) |
 | Product defect: flag-paused listings stayed paused after a restart | fixed on Clinic `kiorex`; `main` not pushed | clinics-management 50699ba3 |
 | Product defect, OPEN: Clinic "today" follows the server calendar, not `Clinic.timezone` | NOT fixed. In Cairo, appointments 00:00-02:00 fall on the previous day; suite 16 fails in that window and between 22:00 and 24:00 UTC. Test left unchanged | `mobile.service.ts`, `common/reporting-range.ts`, `appointments.service.ts` |
 | New listings get a public page only at the next slug backfill (start-up, then every 15 min) | by design today; a provider's share link can 404 for up to 15 min | `growth/seo/slug-bootstrap.service.ts` |
-| Platform `ci` | green on 3b910a73 (includes 141bda9f) | run 48403789365 |
+| Platform `ci` | GREEN. Integration split into 4 shards (about 19 min; the single job was cancelled at 90). Two one-off 500s in earlier runs (patient dependants, dental unlink) are NOT root-caused; CI now logs 500 stacks | run 48454926448 (3cbc7fb7) |
 | Real product defect found by suite 32 | fixed: a send refused by the notification layer was logged SEND/OK (no duplicate was sent) | platform 141bda9f |
 | Missing mandatory repo | the governance gate FAILS (was: skip). Red until FA-01 (`kiorex-erx-core` read access) | workspace 653264c |
 | Package compatibility | `SHARED_PACKAGE_COMPATIBILITY_MATRIX.json` (static: hashes, lockfile integrity, runtime imports). Consumers lag contracts/engines; pay-contract 1.3.0 differs between repos in `.d.ts` files only | workspace f032b33 |
