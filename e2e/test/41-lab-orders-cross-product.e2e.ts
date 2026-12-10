@@ -127,7 +127,7 @@ describe.skipIf(!ON)('o. Clinic doctor orders -> Kiorex -> Lab verifies -> resul
     const done = await waitBooking(bookingId, 'RESULT_RELEASED');
     const vault = (await kiorex(p1, 'GET', `/me/vault/${done.resultRecordId}`)).body;
     expect(JSON.stringify(vault)).not.toMatch(/"valueNumeric"|\b85\b/);
-    const wallet = await waitFor('wallet report', async () => { const w = (await kiorex(p1, 'GET', '/me/wallet/reports')).body; return Array.isArray(w) && w.length ? w : (w?.items?.length ? w.items : false); }, 30_000, 500) as any[];
+    const wallet = await waitFor('wallet report', async () => { const w = (await kiorex(p1, 'GET', '/me/wallet/reports')).body; const s = (Array.isArray(w) ? w : w?.items ?? []).filter((x: any) => x.kind === 'LAB_STRUCTURED'); return s.length ? s : false; /* the list also holds the value-free lab link, which can arrive first */ }, 30_000, 500) as any[];
     const detail = (await kiorex(p1, 'GET', `/me/wallet/reports/${wallet[0].id}`)).body;
     expect(JSON.stringify(detail)).toMatch(/\b85\b/); // the original value, kept verbatim, with the lab's unit
     expect(detail.verifyStatus ?? wallet[0].verifyStatus ?? 'VERIFIED').not.toBe('WITHDRAWN');
