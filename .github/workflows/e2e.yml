@@ -148,11 +148,11 @@ jobs:
             41-lab-orders)
               npm run test:lab-orders ;;
             58-erx-relay)
-              scripts/rx-relay-stack.sh up
+              JWT_SECRET="$(openssl rand -hex 32)" scripts/rx-relay-stack.sh up
               E2E_RX_RELAY_STACK=1 E2E_KIORLY_URL=http://localhost:3141 E2E_KIOREX_URL=http://localhost:4141 E2E_PHARMACY_URL=http://localhost:3191 \
               E2E_DB_MAP="kiorly=kiorly_e2e_rxr,kiorex_platform=kiorex_e2e_rxr,kiorly_pharmacy=kiorly_pharmacy_e2e_rxr" npx vitest run test/58-erx-relay.e2e.ts ;;
             40-real-clinic)
-              scripts/gap-stack.sh up
+              JWT_SECRET="$(openssl rand -hex 32)" scripts/gap-stack.sh up
               E2E_KIORLY_URL=http://localhost:3139 E2E_KIOREX_URL=http://localhost:4139 E2E_DB_MAP="kiorly=kiorly_e2e40,kiorex_platform=kiorex_e2e40" \
               npx vitest run test/40-cross-product-real-clinic.e2e.ts ;;
             39-growth)
