@@ -5,7 +5,7 @@ Continues [D_SURGICAL_CLOSURE_REGISTER.md](D_SURGICAL_CLOSURE_REGISTER.md). Auth
 
 ## Source and runs
 - Repo `mshall/kiorex-platform`, SHA: `40b34f2d5e1e92c12a3159e52874a9656c55016e`
-- CI run: [48423378382](https://github.com/mshall/kiorex-platform/actions/runs/48423378382) (queued when this was written)
+- CI run: [48423378382](https://github.com/mshall/kiorex-platform/actions/runs/48423378382) **failed**: 2115 tests passed, 5 failed in `patient.int` and `imaging-results.int` (no surgical code); both files pass locally 15/15 on `f82a6107`, cause not confirmed (looks intermittent). Every other job passed. Newer run [48424916661](https://github.com/mshall/kiorex-platform/actions/runs/48424916661) at `f82a6107` (includes this work) also failed: gitleaks flagged `apps/api/test/care-hub.int.spec.ts` (commit `b1a8ba2c`, other work) and the `api` job was cancelled at the 90-minute limit. **No green CI run exists yet for a commit that contains this work**
 - Local: integration in three shards 2113 passed, 1 failed (an EMPI API-description test, since fixed on `main`), 2 skipped; unit 2571 passed, 3 skipped; web 13; flag-off 88; lint, typecheck, OpenAPI export and Redocly pass. After the final rebase: OpenAPI contract and surgical suites 46/46, typecheck and OpenAPI current. Lab and pharmacy partner URLs were pointed away from dev servers running on this machine
 - Migration `20270522100000_surgical_closure_v42` (additive; needs the `btree_gist` extension).
 
@@ -21,7 +21,7 @@ Continues [D_SURGICAL_CLOSURE_REGISTER.md](D_SURGICAL_CLOSURE_REGISTER.md). Auth
 | S7-7 | Case workspaces, Arabic and English | PARTIAL | role-specific server payload; case page shows payments, facility and evidence with bilingual headings and state names | role workspaces |
 | S7-8 | Unknown costs stay unknown | IMPLEMENTED_UNVERIFIED | ledger returns null payable / currency without an accepted quote; economics labels unknowns | authoritative-economics unit spec |
 
-IMPLEMENTED_UNVERIFIED means tested locally and in CI, not verified at runtime in any environment (flags OFF). Evidence label: FIXTURE_TESTED.
+IMPLEMENTED_UNVERIFIED means tested locally and in CI (the surgical suites did not fail in CI run 48423378382), not verified at runtime in any environment (flags OFF). Evidence label: FIXTURE_TESTED.
 
 ## Residual risk and external dependencies
 - EXTERNALLY_BLOCKED: no issuer-verified credential / privilege source. Evidence is clinician-recorded and ops-verified.
