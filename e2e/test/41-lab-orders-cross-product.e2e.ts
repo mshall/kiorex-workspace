@@ -31,6 +31,12 @@ describe.skipIf(!ON)('o. Clinic doctor orders -> Kiorex -> Lab verifies -> resul
   const waitBooking = (id: string, want: string | string[]) => waitFor(`booking ${id} -> ${want}`, async () => { const b = (await kiorex(p1, 'GET', `/lab/bookings/${id}`)).body; return (Array.isArray(want) ? want : [want]).includes(b.status) ? b : false; }, 40_000, 500);
   const walkInSlot = async () => { const from = new Date(Date.now() + 86400_000), to = new Date(Date.now() + 3 * 86400_000); const s = await kiorex(p1, 'GET', `/lab/slots?labId=${labId}&collectionType=WALK_IN&from=${from.toISOString()}&to=${to.toISOString()}`); expect(s.status, JSON.stringify(s.body)).toBe(200); expect(s.body.slots.length).toBeGreaterThan(0); return s.body.slots[0] as { startsAt: string; endsAt: string }; };
   const sql = (db: string, text: string, params: unknown[] = []) => q(db, text, params);
+  /** The lab takes no specimen until the patient record has sex and age: the desk completes it, as in daily use. */
+  const completeRecord = async (orderId: string) => {
+    const pid = (await sql('kiorly_lab', `select "patientId" from "LabOrder" where id = $1`, [orderId]))[0].patientId;
+    const r = await lab(reception, 'PUT', `/patients/${pid}`, { sex: 'F', dateOfBirth: '1990-05-01' });
+    expect(r.status, JSON.stringify(r.body)).toBe(200);
+  };
 
   beforeAll(async () => {
     ops = (await opsLogin()).accessToken; p1 = await patientToken();
@@ -98,6 +104,7 @@ describe.skipIf(!ON)('o. Clinic doctor orders -> Kiorex -> Lab verifies -> resul
   it('B3. collection, result, validation and release at the lab (KIOREX_VAULT); structured values reach the wallet and the Clinic; the PHI-free link reaches the vault', async () => {
     const eo = (await sql('kiorly_lab', `select "linkedLabOrderId" id from "ElectronicLabOrder" where "labOrderId" = $1`, [orderId]))[0];
     const order = (await lab(reception, 'GET', `/orders/${eo.id}`)).body;
+    await completeRecord(eo.id);
     expect((await lab(reception, 'POST', `/orders/${eo.id}/verify-identity`, { identifiersChecked: ['phone', 'externalId'] })).status).toBeLessThan(300); // two identifiers at the desk (KLORD03)
     for (const s of order.specimens as { id: string; barcode: string }[]) for (const [act, tok] of [['collect', reception], ['receive', tech], ['process', tech]] as const) { const r = await lab(tok, 'POST', `/specimens/${s.id}/${act}`, { scannedBarcode: s.barcode }); expect(r.status, `${act}: ${JSON.stringify(r.body)}`).toBe(201); }
     const gluId = (await sql('kiorly_lab', `select id from "Analyte" where code = 'GLU' and "orgId" = (select "orgId" from "LabOrder" where id = $1)`, [eo.id]))[0].id;
@@ -144,6 +151,7 @@ describe.skipIf(!ON)('o. Clinic doctor orders -> Kiorex -> Lab verifies -> resul
     await payFake(b.body.payment.paymentId); await waitBooking(b.body.id, 'SUBMITTED');
     const eo = (await sql('kiorly_lab', `select "linkedLabOrderId" id from "ElectronicLabOrder" where "labOrderId" = $1`, [o.id]))[0];
     const order = (await lab(reception, 'GET', `/orders/${eo.id}`)).body;
+    await completeRecord(eo.id);
     expect((await lab(reception, 'POST', `/orders/${eo.id}/verify-identity`, { identifiersChecked: ['phone', 'externalId'] })).status).toBeLessThan(300);
     for (const s of order.specimens as { id: string; barcode: string }[]) for (const [act, tok] of [['collect', reception], ['receive', tech], ['process', tech]] as const) { const r = await lab(tok, 'POST', `/specimens/${s.id}/${act}`, { scannedBarcode: s.barcode }); expect(r.status, `${act}: ${JSON.stringify(r.body)}`).toBe(201); }
     const gluId = (await sql('kiorly_lab', `select id from "Analyte" where code = 'GLU' and "orgId" = (select "orgId" from "LabOrder" where id = $1)`, [eo.id]))[0].id;
