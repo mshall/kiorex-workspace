@@ -62,8 +62,9 @@ test("R2: no product imports another product's source (relative path escaping it
   assert.deepEqual(bad, []);
 });
 
-/** Products that may name another product's npm package: only published contract/kernel packages, never internals. */
-const ALLOWED_CROSS_PACKAGES = [/^@kiorex\/contracts(\/|$)/, /^@kiorex\/pay-contract(\/|$)/, /^@kiorly\/commerce-kernel(\/|$)/, /^@kiorly\/field-visit(\/|$)/, /^@kiorex\/patient-identity(\/|$)/, /^@kiorex\/erx-core(\/|$)/, /^@kiorex\/engines$/, /^@kiorly\/vertical-framework$/];
+/** Products that may name another product's npm package: only published contract/kernel packages, never internals.
+ *  @kiorex/health-twin is a shared engine (E51, ADR-111), reached through its package exports only. */
+const ALLOWED_CROSS_PACKAGES = [/^@kiorex\/contracts(\/|$)/, /^@kiorex\/pay-contract(\/|$)/, /^@kiorly\/commerce-kernel(\/|$)/, /^@kiorly\/field-visit(\/|$)/, /^@kiorex\/patient-identity(\/|$)/, /^@kiorex\/erx-core(\/|$)/, /^@kiorex\/engines$/, /^@kiorly\/vertical-framework$/, /^@kiorex\/health-twin(\/|$)/];
 test("R2: cross-product package imports are limited to published contract and kernel packages", { skip }, () => {
   const own: Record<string, RegExp> = { "kiorly-radiology": /^@kiorly\/(radiology|vertical-framework|edge-gateway|interop-fhir)/, "kiorly-dental": /^@kiorly\/(dental|vertical-framework)/ };
   const bad: string[] = [];

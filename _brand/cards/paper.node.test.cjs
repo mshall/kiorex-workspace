@@ -18,6 +18,18 @@ for (const [name, t] of [["light", light], ["dark", dark]]) {
   test(`${name}: control borders are visible`, () => { for (const bg of ["background", "card", "popover"]) assert.ok(ratio(t.input, t[bg]) >= 3, `input on ${bg}: ${ratio(t.input, t[bg]).toFixed(2)}`); });
 }
 
+// Links and counts in the primary colour also sit on tints (a critical table row, a count pill).
+const lumRatio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const mix = (over, under, a) => over.map((c, i) => c * a + under[i] * (1 - a));
+for (const [name, t] of [["light", light], ["dark", dark]]) {
+  test(`${name}: primary text is readable on tinted rows and pills`, () => {
+    for (const bg of ["card", "popover", "background"]) for (const [fg, tint, a] of [["primary", "danger-text", 0.14], ["primary", "primary", 0.1], ["danger-text", "danger-text", 0.14]]) {
+      const r = lumRatio(hsl(t[fg]), mix(hsl(t[tint]), hsl(t[bg]), a));
+      assert.ok(r >= 4.5, `${fg} on ${tint}/${a} over ${bg}: ${r.toFixed(2)}`);
+    }
+  });
+}
+
 const vanilla = fs.readFileSync(path.join(__dirname, "paper-vanilla.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const vars = (sel) => Object.fromEntries([...vanilla.slice(vanilla.indexOf(sel)).split("}")[0].matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/g)].map((m) => [m[1], m[2]]));
 const hex = (a, b) => { const l = (h) => lum([1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)); const [x, y] = [l(a), l(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };

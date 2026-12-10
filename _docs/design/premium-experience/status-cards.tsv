@@ -1,1 +1,7 @@
 id	status	evidence (PR, commit, test, path)	note
+PX-020	FIXTURE_TESTED	kiorex-workspace d0b21fe, 083e115, af19607; kiorly-lab PR 5; kiorly-pharmacy PR 8; kiorly-radiology PR 5; kiorex-platform PR 26; _brand/scripts/verify-kit.cjs	Partial: hand-edit check in Lab, Pharmacy and Ops CI (Clinic in PR 112); not in Radiology (static copy); staleness against canonical not checked in CI
+PX-045	FIXTURE_TESTED	_brand/cards/paper.node.test.cjs	#3730A3 unchanged in light; dark primary lightened for contrast on tints
+PX-049	FIXTURE_TESTED	kiorex-workspace 54a189c, 81954dc; kiorly-lab PR 5 (ee96abf); kiorly-pharmacy PR 8 (2129d15); _brand/cards/ShellKit.tsx	Partial: comfortable and compact only, per browser; no expressive preset, no role scoping
+PX-090	FIXTURE_TESTED	kiorex-workspace d0b21fe, 083e115, af19607; kiorly-lab PR 5; kiorly-pharmacy PR 8; kiorly-radiology PR 5; kiorex-platform PR 26	Partial: Lab, Pharmacy, Radiology, Ops merged; Clinic clinics-management PR 112 awaits the coordinator; Dental open
+PX-092	FIXTURE_TESTED	kiorex-workspace d0b21fe, 083e115, af19607; kiorly-lab PR 5; kiorly-pharmacy PR 8; kiorly-radiology PR 5; kiorex-platform PR 26; _brand/cards/command-filter.node.test.mjs, shell-vanilla.node.test.cjs	Partial: screens only, not records; Cmd/Ctrl+K in Radiology and Ops, +Shift where Cmd/Ctrl+K is domain search; Clinic PR 112 pending; Dental open
+PX-047	FIXTURE_TESTED	_brand/cards/paper.css, paper-vanilla.css, paper-native.ts	Partial: surfaces, text, borders, status colours; chart and interaction roles not mapped

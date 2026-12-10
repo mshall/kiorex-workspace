@@ -49,3 +49,7 @@ Import after `tokens.css` and `shadcn-bridge.css` in the same layer: `@import ".
 ## Drift check
 
 Every non-static vendor run writes `kit.<kind>.lock.json` and `verify-kit.cjs` beside the copies. Add `node <dir>/verify-kit.cjs` to the consumer's CI; it fails on hand edits.
+
+## Shell for plain-HTML apps
+
+`node _brand/scripts/vendor-cards.cjs static-shell <public dir>` copies `kiorly-shell.js` and `kiorly-shell.css`. Link the CSS after `kiorly-paper.css` and the script with `defer`. It wires itself to `.shell > nav.side`: collapsible sidebar (961px and up), screen search on Ctrl/Cmd+K over the navigation the app is showing, and compact rows.
