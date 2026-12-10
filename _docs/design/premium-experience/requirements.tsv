@@ -1,0 +1,152 @@
+id	spec_lines	gate	priority	owner	requirement
+PX-001	8-10	ALL	P0	ops	Implement the audit gaps on the existing platform from verified current state; no strategy-only, showcase-only or rewrite work
+PX-002	10	G2	P0	landing	Two distinct light-first purple public sites: Kiorex patient marketplace, Kiorly provider platform; product is the visual hero; understood on first screen without waiting for animation
+PX-003	10	G4	P0	cards	Authenticated apps stay task-oriented, calm and fast; cinematic treatment only on public pages
+PX-004	12	ALL	P0	ops	Keep existing workflows; no production data changes, production deploy, live flag change, real case, message or payment; synthetic fixtures and test tenants only
+PX-005	12	ALL	P0	ops	Preserve unrelated local work; no force push, history rewrite, notice removal, repo visibility change or unauthorised private-code access
+PX-006	16-19	ALL	P0	ops	Precedence: safety, privacy, security, licences and founder decisions first; vendor prompts are visual reference only; claims follow running code and flags
+PX-007	19	G1	P1	cards	One foundation: no second design system, dashboard engine or identity/AI gateway; no framework upgrade to match a vendor demo
+PX-008	19	G3	P1	landing	No second animation framework, anatomy engine, booking or surgery engine on public pages
+PX-009	20	ALL	P1	ops	Aesthetic choices are resolved and documented with before/after evidence; founder approval before moving or removing top-bar capabilities; blocked items recorded
+PX-010	24	G0	P0	ops	Re-measure the audit baseline in the test environment, pinned to commit and capture time; old ratings are not current results
+PX-011	28	G0	P0	ops	Inventory every consumer repo and canonical ownership; read rules, ADRs, CI and deploy config; resolve vendored artifacts and the dependency graph
+PX-012	32-46	G0	P0	ops	Verify each referenced baseline source against current code before classifying it
+PX-013	50-52	G0	P0	ops	Review current baseline screenshots; keep vendor reference captures only in a licence-permitted private location
+PX-014	54	G2	P0	landing	Finding: Kiorex hero (generic infinity spheres, repeated logo, competing CTAs, search is only a link, excess space, consent covers actions, theme control missing on narrow signed-out header): confirm or disprove, then fix
+PX-015	55	G2	P0	landing	Finding: Kiorly hero (too small a demo, dot grid and horizon, long headline, blocking language chooser, text-heavy Arabic mobile, test markers in public copy): confirm or disprove, then fix
+PX-016	56	G3	P1	landing	Finding: repeated Kiorly grids, tabs, modes, audiences and diagrams read like documentation: consolidate
+PX-017	57	G3	P0	landing	Finding: 3D effects are substitutes, Health Twin marketing is generic imagery, AI demos scripted, surgery is preview: present each honestly and upgrade
+PX-018	58	G4	P1	cards	Finding: equal-weight cards, repeated dot labels, blank areas, inconsistent density and dark tokens, counter-only visuals, wide sidebar; zero never looks like missing and vice versa
+PX-019	59	G5	P1	ops	Finding: Dental sticky-header overlap, clipped alerts, tiny odontogram, uneven cards, toasts over actions, long medium-screen scroll: reproduce before fixing, keep the clinical workflow
+PX-020	60	G1	P1	cards	Finding: vendored copies may drift; verify and enforce drift check in CI
+PX-021	60	G0	P0	ops	Private anatomy restrictions and third-party asset terms are not bypassed
+PX-022	64	G0	P0	ops	Per app record repo, branch, SHA, build, deployed SHA, role, route, language, theme, viewport, flag and tenant; map test hosts to the real pipeline and record mismatches
+PX-023	64	G0	P0	ops	Capture first screen and full page, keyboard path, interaction video, console/network failures, names/contrast, overflow, bundle sizes, baseline task success; synthetic roles only; name untestable roles
+PX-024	66	G0	P0	ops	Machine-readable route inventory and issue ledger with all listed columns and statuses; includes signed-out, signed-in, mobile, permission, error/empty, flagged and unreachable routes; defined denominator; 100% review coverage of applicable routes
+PX-025	70-74	G0	P0	ops	Find purchase terms per template and record the clause evidence list (scope, seats, modification, SaaS, source and compiled distribution, assets, fonts, contractors/agents, public/private, multi-product use)
+PX-026	74	G0	P0	ops	Where unclear, request exact clauses from founder/vendor and continue with independent unrestricted work; never strip notices; browser-delivered code and assets count as distribution
+PX-027	76	G0	P0	ops	Licence and asset provenance manifest (status, SHA-256, source and derivative path, version, scope, consumers, attribution) without public purchase data
+PX-028	76	G6	P1	ops	SBOM, third-party notices, distribution allowlist; CI check that private files, archives, source maps and credentials are not in public history, artifacts or logs; report prior exposure
+PX-029	80	G3	P1	ops	If terms permit: private component repo/package (reuse existing private repos first), verified private before upload, least privilege, protection, CI, secret scanning, pinned versions, no embedded credentials, no public mirror
+PX-030	80	G3	P1	ops	Test unauthorised access fails, missing package fails clearly or falls back, and previous version rollback works
+PX-031	82	G3	P1	landing	Thin contract: public core owns layout and scene lifecycle, private package plugs in scenes by versioned registration; tree-shaken; no runtime GitHub assets or browser secrets; independent fallback; two consumers and a future one by config
+PX-032	86	G0	P0	ops	Extract archives safely in restricted staging (no traversal, symlinks, unexpected executables); read lockfiles and scripts before running; no live secrets; re-inventory changed files
+PX-033	90	G3	P1	landing	Cell.core family: GPU instanced shaded spheres with original-quality formation as a purposeful human/connected-care transition, adaptive count
+PX-034	91	G3	P1	landing	Nacre family: iridescent orb with listen/process/respond transitions and shell reveal; no fictional chat or microphone
+PX-035	92	G3	P1	landing	Tallyn family: WebGL light, shared tile glow, restrained 3D tilt, layered product surfaces with real Kiorly components and fixtures
+PX-036	93	G3	P1	landing	Haelith family: product crop, beam, premium CTA, staged sections and chart transitions; no invented metrics, testimonials, prices or virtual clocks
+PX-037	94	G3	P1	landing	Your Sphere family: true-3D ecosystem with physics, selectable nodes; hand only where it adds value
+PX-038	95	G3	P1	landing	Iris family: procedural eye/point cloud with camera transition and quality tiers; never implies diagnosis or a patient scan
+PX-039	96	G3	P1	landing	KnowSugar family: reversible particle morph to silhouette handing off to real generic anatomy
+PX-040	97	G4	P1	cards	Twinlit Paper family: matte surface, editorial hierarchy, varied bento widgets and chart polish; no fake feeds, patched timers or health metrics
+PX-041	98	G5	P1	ops	Ivory Dental family: styling and microinteractions on real dental workflows; no fake telemetry, avatars, fixed-canvas shrink or no-op actions
+PX-042	99	G3	P1	ops	Sagitta/Sulcara: keep the actual private renderer, generic vs patient boundaries, specialty registry; no invented anatomy
+PX-043	100	G3	P2	landing	Hand Atlas family: layer wipe/reveal/callouts on validated generic models; 2D images are not clinical anatomy
+PX-044	102	G3	P0	landing	Per reference: vendor and adapted captures, component -> destination -> licence -> fidelity -> test map, grade each effect (integrated/adapted/fallback/blocked/n.a.); no row done by name alone; all-in-one-viewport not required
+PX-045	106	G1	P0	cards	Primary light #3730A3 preserved; reconcile dark derivatives from tokens and contrast; logos, wordmarks, Arabic lockups and semantic states unchanged
+PX-046	106	G1	P0	cards	Light default on first visit with explicit dark retained; both themes fully designed, not inverted
+PX-047	110	G1	P0	cards	Semantic token mapping for all surface, text, state, chart and interaction roles across static, React and native consumers with aliases and migration map
+PX-048	110	G1	P1	cards	Spacing, type, radius and elevation scales; restrained shadows and effects; warm paper surfaces; no global resets that reach clinical or anatomy renderers
+PX-049	112-116	G1	P1	cards	Three density presets (Expressive, Comfortable, Clinical Compact) persisted by role/product where settings allow; mandatory clinical information never hidden
+PX-050	118	G1	P1	cards	Approved fonts, Tajawal Arabic, tabular numbers, locale formats, bidi isolation, 200% zoom and long text, one H1 and real type hierarchy
+PX-051	122	G1	P1	cards	Audit and standardise the full canonical component list (including empty/error/stale/no-permission/offline states, data grid, filter bar, stepper, timeline) with ARIA, focus, disabled reasons; static and native variants kept
+PX-052	122	G1	P1	cards	One icon registry and stroke system; tooth and surgical icons improved once in source; RTL rules; 16/20/24/32 px verified light and dark
+PX-053	126	G1	P1	cards	Component gallery with states and locale/theme/density/viewport variants (dev-only), snapshots, vendoring from canonical source, drift check in CI, deprecation map, two consumers plus a fixture consumer, native equivalents
+PX-054	132	G2	P0	landing	Kiorex IA: search and access first, concise nav (Find care, Services, Health, Surgical care, For providers, sign-in, market, language, theme), real APIs and gates, no PHI in public demo, no second sticky TOC, deep links kept
+PX-055	134	G2	P0	landing	Kiorex hero: single logo, headline and subheading EN/native AR, one primary and at most one secondary action, accessible search with area on real route contracts, eligible-category fallback, verified emergency guidance, no sensitive search analytics
+PX-056	138	G2	P0	landing	Signature visual: credible human-centred anatomy or Health Twin representation, poster/SSR first paint, progressive upgrade, readable columns, mobile search above fold, no toy controls, RTL focal point with correct laterality
+PX-057	142	G2	P0	landing	Landing sequence 1: hero with search, region availability, factual trust rail only
+PX-058	143	G2	P0	landing	Landing sequence 2: full service directory with honest per-region availability; Health Passport in health area; capability matrix, no silent omissions
+PX-059	144	G3	P1	landing	Landing sequence 3: find-and-book product journey with real components and safe data; no simulated confirmation as real
+PX-060	145-146	G3	P1	landing	Landing sequences 4-5: Health Twin preview and AI assistant with labelled scripted demo (2-3 approved examples)
+PX-061	147-148	G3	P0	landing	Landing sequences 6-7: surgical marketplace section and patient-centred 3D network with one illustrative journey
+PX-062	149-150	G3	P1	landing	Landing sequences 8-9: passport/privacy in plain language with real policy links; FAQ and one clear final CTA; no repetition
+PX-063	154	G2	P1	landing	Distinct service card families per care type, only real data, no fake ratings or availability, shared filters, skeleton/empty/recovery, mobile bottom sheet, booking and quote semantics kept, find-care task measured
+PX-064	158	G2	P0	landing	Mobile-first at 320-768+ with safe area, landscape, keyboard, 200% text, Arabic; theme and language visible in top bar; existing controls kept
+PX-065	158	G2	P0	landing	Consent banner concise, equal Accept/Reject, settings, no cover over CTA/nav/keyboard, no pre-consent trackers, state survives language switch
+PX-066	164	G2	P0	landing	Kiorly hero: interactive multi-product showcase from real shared components, labelled synthetic data, per-vertical content, readable, accessible tabs, poster/HTML fallback without private bundle
+PX-067	166	G2	P0	landing	Kiorly headline and CTAs (Request a demo / Explore products), pricing reachable, product and mode passed to existing form, no fake leads, visual in first mobile screen
+PX-068	170-180	G2	P0	landing	Kiorly narrative of nine blocks with about 30-40% less visible copy, content inventory first, anchors kept, SEO and legal terms retained
+PX-069	182	G2	P0	landing	Static generation, CSP, SEO, pricing and lead behaviour preserved; no TODO or internal text in public builds; non-blocking locale negotiation with canonical /ar /en and visible switcher
+PX-070	186-197	G3	P1	landing	Six indexable product pages from one config-driven renderer with the per-vertical signature visual and workflow proof (clinic, dental, pharmacy, lab, radiology, nursing)
+PX-071	197	G3	P2	landing	Future-vertical template shown with a test-only configuration
+PX-072	201	G3	P1	landing	One data-driven ecosystem component with keyboard-selectable nodes, HTML list, honest status; patient story on Kiorex, provider story on Kiorly
+PX-073	203	G3	P1	landing	Standalone vs Connected selector with consent and flag labels, reused on product pages; no invented price, commission, ROI or dark patterns
+PX-074	205	G3	P1	landing	Consent-based conversion event taxonomy with no health, identity or free-text values; funnels validated with synthetic events
+PX-075	205	G6	P1	ops	Verify event payloads and consent behaviour against the privacy rules; no conversion uplift claims
+PX-076	209	G3	P0	landing	Surgical: audit current contracts, flags and availability; keep preview where not launched; no flag enable, intake system or direct "book surgery"
+PX-077	211	G3	P0	landing	Kiorex surgical page: lifecycle timeline with ownership and status; no promised outcome or price; comparisons only if permitted
+PX-078	213	G3	P0	landing	Kiorly surgical case-coordination board on actual contracts; nothing advertised that is not built
+PX-079	213	G5	P0	ops	Surgical in authenticated experiences: status matches public claims; tests for gating, markets, permissions, quote vs booking, consent, EN/AR, light/dark, mobile
+PX-080	217	G3	P0	ops	Keep the single Health Twin engine and specialty registry; no copy into public repos, no CSP relaxation, consume the health-twin sessions' work
+PX-081	221	G3	P0	landing	Public-safe generic anatomy preview: poster of the actual engine, optional viewer with layers and keyboard/text alternative only where licence allows delivery; honest coverage and fallback; no patient data
+PX-082	225	G5	P1	ops	Patient health cockpit and clinician embedding: provenance, reference vs overlay vs patient-specific, context switch clears data, no scores or diagnosis (with health-twin sessions)
+PX-083	229	G5	P1	ops	Dental 2D/3D linkage by FDI with shared IDs, laterality never mirrored, chart authoritative, current viewer kept until replacement passes
+PX-084	233	G3	P1	landing	One scene runtime and scheduler: private plugin interface, tiers, fallbacks; mount/dispose cleanly; native scroll; no global patching
+PX-085	237	G3	P1	landing	GPU rendering upgrades with capability tiers, DPR and particle caps, one heavy scene, RAF stop and disposal, context-loss and reduced-motion handling, WebGL-blocked tests
+PX-086	241	G1	P1	cards	Shared motion tokens and micro-interaction rules; no animation on clinical values or alerts; hover also keyboard/touch
+PX-087	245	G3	P1	landing	Shot list per page, source-vs-target comparison, independent review or marked pending; no 9.9 fidelity from tests alone
+PX-088	249	G4	P0	cards	Route-by-route modernisation of all authenticated pages in context on the existing foundation; no new backend only to fill charts
+PX-089	249	G4	P1	ops	Route ledger covers every listed area and records per-route result and exceptions
+PX-090	253	G4	P1	cards	Collapsed-by-default accessible sidebar with grouped role navigation and saved preference; patient bottom tabs; no unauthorised menu exposure; RTL
+PX-091	255	G4	P0	cards	Top bar: real search, organisation/branch/package, theme and language on every size, notifications, switchers, alerts; founder approval before moving capabilities
+PX-092	255	G4	P1	cards	Command palette over authorised routes and search; focus restore; z-index and scroll containers; no overlap of toasts/drawers/headers
+PX-093	259	G4	P1	cards	Extend the one dashboard engine: widget registry with schema, roles, prerequisites, sizes, mandatory flags; role templates; edit with keyboard/touch; save/cancel/reset/undo, conflicts
+PX-094	259	G4	P0	cards	Layout persistence scoped by user/tenant/role/product, no PHI, migration of old layouts, never "saved" without backend; at least clinic, dental, ops and patient consumers
+PX-095	261	G4	P1	cards	Bento hierarchy replacing counter walls; empty/stale/error/restricted/partial states; every widget has source, window, unit and drill-down
+PX-096	263-274	G4	P1	cards	Widget families with their contracts: trend, radial, distribution, heatmap, queue, resource timeline, financial, clinical alert, AI insight, anatomy entry
+PX-097	276	G4	P1	cards	Common chart primitives with keyboard/reader equivalents and exact values; no second chart library without reason; no smoothing of clinical spikes; no production fixture fallback
+PX-098	280	G4	P1	cards	Shared data grid: sticky headers, alignment, density, server filters/sort, saved columns, details pane, mobile list form, no clinical truncation, no new PHI export
+PX-099	282	G4	P1	cards	Shared forms, multi-step flows, dialogs, drawers, toasts, skeletons and page headers with honest save states
+PX-100	286	G5	P1	ops	Per-product workspaces improved from actual routes and state machines; unsupported items recorded with owner, never faked
+PX-101	290	G5	P1	ops	Kiorex patient web and mobile: Personal Health Cockpit, dependants, booking to checkout, tracking, visits, messaging, readable results, helpful empty state
+PX-102	294	G5	P1	ops	Clinic: role-specific workspace, real statuses, patient header with alerts, split pane, role dashboards, connected appointments without marketplace dependence
+PX-103	298	G5	P1	ops	Dental: chair timeline, legible chart, 3D reference, plan analytics, recall, sterilisation without simulated success, fix verified screenshot defects
+PX-104	302	G5	P1	ops	Pharmacy: state-machine queue, eRx verification, inventory/expiry, pickup vs delivery, no shortcut past dispensing controls
+PX-105	306	G5	P1	ops	Lab: specimen pipeline, TAT definition, aging queues, critical results, unit-aware trends, release permissions
+PX-106	310	G5	P1	ops	Radiology: worklist first, equipment timeline, viewer accuracy untouched, context switch clears data, sign-off kept
+PX-107	314	G5	P1	ops	Nursing and staff mobile: visit workflow, authorised location only, offline/sync feedback, one-handed use
+PX-108	318	G5	P1	ops	Super Admin, ops, growth, finance, partner views: own role dashboards, real definitions, audit and existing controls kept
+PX-109	322	G5	P1	ops	Cross-product journeys consistent end to end with aligned statuses, errors, retries, deep links, synthetic cases
+PX-110	326	G3	P1	landing	Common AI presentation contract on the existing gateway (entry, orb, conversation, sources, draft, approval, stop/retry, unavailable) with accessibility
+PX-111	326	G5	P1	landing	AI layer proven in two eligible product consumers, gated if not launched; no PHI in telemetry or storage; patient switch resets
+PX-112	332	G6	P0	ops	Performance baseline and before/after under equal conditions, lab vs field; budgets; 3D lifecycle, memory after 20 mounts, frame distribution; no authenticated latency regression; exceptions approved
+PX-113	332	G3	P1	landing	Public pages meet budgets: poster first paint, correct dimensions, lazy 3D, no blocking spinner on CTA
+PX-114	336	G3	P1	landing	SEO: static Kiorly, Kiorex public prerender where possible, one H1, hreflang, sitemap/robots, structured data, test noindex, truthful claims, native Arabic, no TODO markers
+PX-115	340	G6	P0	ops	WCAG 2.2 AA verification on public and authenticated: keyboard, zoom, contrast, targets, reduced motion, RTL, screen reader manual pass, coverage stated; no compliance claim from axe alone
+PX-116	340	G1	P0	cards	Accessibility built into components and shell
+PX-117	340	G2	P0	landing	Accessibility built into public pages and scenes
+PX-118	344	G6	P0	ops	Security: CSP/RBAC/tenant/consent preserved, no vendor runtime requests, no private paths or PHI in public output, negative tests, dependency and licence review, clinical claims reviewed or marked pending
+PX-119	348	ALL	P0	ops	Small reviewed PRs, pinned baselines, all P0-P2 implemented or blocked with evidence; no production deploy
+PX-120	352	G0	P0	ops	Gate G0 evidence: deployment map, ledger, before captures, source/licence map, delta plan; no unauthorised source ingestion
+PX-121	353	G1	P0	cards	Gate G1 evidence: consumers build, EN/AR light/dark snapshots, keyboard/focus, no regressions, theme strategy documented
+PX-122	354	G2	P0	landing	Gate G2 evidence: first screen and full page per locale/theme, CTA and route tests, gating, no draft markers or obstructed actions
+PX-123	355	G3	P1	landing	Gate G3 evidence: scene source-vs-target clips, accessible alternatives, SEO routes, synthetic demos, mobile lifecycle
+PX-124	356	G4	P0	cards	Gate G4 evidence: ledger coverage, gallery, adapter tests, mandatory widget protection, isolation, layout migration, real workflows, before/after
+PX-125	357	G5	P1	ops	Gate G5 evidence: role E2E for six products, surgery and health routes, review status, no leakage, core contracts unchanged
+PX-126	358	G6	P0	ops	Gate G6 evidence: reproducible measurements, logs, visual comparisons, retests, blockers, scored rubric
+PX-127	359	G7	P0	ops	Gate G7: PRs reviewed, test deployment verified by commit and URL, rollback of artifact/version and layouts; no production or flag change without approval
+PX-128	363	ALL	P0	ops	P0 register tracked to closure: rights, fidelity, both heroes, mobile/consent, tokens, Twin preview, honest surgery/AI, content cleanup, CTAs, no leaks or alert loss, critical blockers first
+PX-129	365	ALL	P1	ops	P1 register tracked to closure with prerequisites shown as blockers, not faked
+PX-130	367	ALL	P2	landing	P2 polish only after core is stable and within budgets and reduced motion
+PX-131	371	G6	P0	ops	Test matrix: locales, themes, densities, widths, input types, browsers, flags, consent, roles, tenant switch, network, WebGL off, package absent; pairwise plus exhaustive for critical; coverage and gaps documented with exact commands and counts
+PX-132	373	G6	P0	landing	Public acceptance scenarios (routes, search, CTAs, six pages, mode, surgery, AI/Twin labels, plans, lead, markers, H1, hreflang, noindex, overflow, consent, fallback, no external requests)
+PX-133	374	G6	P1	landing	3D acceptance scenarios; a poster never counts as 3D success
+PX-134	375	G6	P0	cards	Design-state acceptance scenarios (states, no fake values, zoom, long Arabic, contrast, renderer isolation, shell, overlap, density) with honest snapshots
+PX-135	376	G6	P0	cards	Dashboard acceptance scenarios including revision conflict, scoped persistence, invalid layout, two consumers plus fixture
+PX-136	377	G6	P0	ops	Clinical and specialty acceptance scenarios with synthetic cases; sign-off unchanged
+PX-137	378	G6	P0	ops	Full regression of existing flows and contracts, no drift, no unsafe dependencies, package CI and rollback
+PX-138	382-396	G6	P0	ops	Weighted rubric scored separately for Kiorex public, Kiorly public, authenticated and per product; no inflation, blocked stays unscored; hard blockers mark NOT_READY; independent review status explicit
+PX-139	400	G6	P0	ops	One consolidated report with linked evidence; no template assets or PHI in public repos
+PX-140	402	G6	P0	ops	Deliverable 1: baseline inventory and route/role/feature ledger with final status per finding
+PX-141	403	G6	P0	ops	Deliverable 2: rights manifest, private package design or blocker, 11 template families mapped
+PX-142	404	G1	P0	cards	Deliverable 3: tokens, components, icons, density, shell, gallery, drift checks, widget registry and persistence proof
+PX-143	405	G3	P0	landing	Deliverable 4: both public sites and six vertical pages with test URLs only if verified
+PX-144	406	G4	P0	ops	Deliverable 5: route-by-route and specialist screens with before/after, roles, fixtures and boundaries
+PX-145	407	G6	P0	ops	Deliverable 6: visual evidence pack (each owner supplies its captures; sensitive ones private)
+PX-146	408	G6	P0	ops	Deliverable 7: test report with performance, accessibility, coverage, security and remaining risks
+PX-147	409	G6	P0	ops	Deliverable 8: scorecard with evidence, P0-P2 statuses, blockers, rollback, release eligibility
+PX-148	410	G7	P0	ops	Deliverable 9: PR/commit map, files, migrations, pins, CI, test deploy mapping, tested rollback
+PX-149	411	G7	P0	ops	Deliverable 10: founder executive summary and next decision
+PX-150	415-423	ALL	P0	ops	Final checklist of nine items answered with evidence before closing
+PX-151	425	ALL	P0	ops	Deliver code and demonstrable quality, not a mandate to replace the foundation or buy templates
