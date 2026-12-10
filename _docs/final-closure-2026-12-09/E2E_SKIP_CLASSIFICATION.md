@@ -15,3 +15,9 @@
 
 **Result: 31 tests in five suites have no CI step, and 23 of them (lab orders, eRx relay, real Clinic) are release-critical.** The cross-product `test/xp`
 suite is not part of `e2e.yml` either (run with `scripts/xp-run.sh`). Not done here: adding these stacks to CI, or running them against current heads.
+
+## Follow-up, 10 Dec 2026: own-stack jobs added
+
+`e2e.yml` now has a `stacks` job with one matrix entry for each of the five suites above (`41`, `58`, `40`, `39`, `39b`). Run 48554939785 (branch commit
+`8ccb99d`, dispatched with `only=stacks`): all five jobs passed. The main step was skipped in that run, and the product repositories were at their heads of
+that hour, so this is **not** release-candidate evidence. The table and counts above describe the earlier run 48454925771. `test/xp` is still not in CI.

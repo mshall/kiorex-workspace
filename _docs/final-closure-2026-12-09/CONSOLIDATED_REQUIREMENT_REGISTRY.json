@@ -127,11 +127,11 @@
    "testPath": null,
    "testCommand": null,
    "actualResult": null,
-   "ciEvidence": "run 48454925771 (56a94a1f): 547 passed, 68 skipped",
+   "ciEvidence": "run 48454925771 (56a94a1f): 547 passed, 68 skipped; run 48554939785 (8ccb99d): five own-stack jobs passed",
    "runtimeEvidence": null,
    "featureFlag": null,
    "externalDependency": null,
-   "residualRisk": "Five suites (31 tests) have no CI step",
+   "residualRisk": "No full run (main step and own stacks together) on a release candidate; test/xp has no CI step",
    "releaseDecision": null
   },
   {

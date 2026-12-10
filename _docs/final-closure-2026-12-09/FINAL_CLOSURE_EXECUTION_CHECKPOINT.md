@@ -133,7 +133,7 @@ Master prompt V4.3 (founder copy, not committed: this repo is public). Other Wav
 |---|---|---|
 | §6 CI | latest completed runs green on Platform 83ebf62f, Clinic f9d61ddb, Dental 33db2134, Radiology 4a103d46, Lab d4d678bb, Pharmacy abe0df06, contracts ca33cfb, identity d30fcc4; workspace `architecture` red (FA-01 only) | runs 48533384231, 48533762259, 48533998376, 48535334766 |
 | §7 architecture gate | EXTERNALLY_BLOCKED (FA-01) | local with all repos: 407 pass, 0 fail, 3 skipped |
-| §8 E2E skips | classified; five suites (31 tests) have no CI step | E2E_SKIP_CLASSIFICATION.md |
+| §8 E2E skips | classified; the five suites that had no CI step now have one (run 48554939785, all five passed) | E2E_SKIP_CLASSIFICATION.md |
 | §9 packages | matrix regenerated; no pin changed | SHARED_PACKAGE_COMPATIBILITY_MATRIX.json |
 | §10 flags | drift reported; no flag changed (FA-02 open) | FEATURE_GATE_GOVERNANCE_REPORT.md |
 | §11 branches | reported; nothing pushed to Clinic (FA-03 open) | FOUNDER_ACTIONS_REQUIRED.md |
@@ -141,7 +141,7 @@ Master prompt V4.3 (founder copy, not committed: this repo is public). Other Wav
 | §120 registry | one registry, 214 rows, 110 not yet assessed | CONSOLIDATED_REQUIREMENT_REGISTRY.json (`node platform/registry/requirements-build.mjs`) |
 
 Next executable step: owning sessions classify their NOT_ASSESSED rows in `requirements-build.mjs`; contracts adds the flags missing from its catalogue;
-add the five unrun E2E stacks to `e2e.yml` and run the full regression on the release candidate. No deployment was made by this stream.
+run the full regression (five own-stack jobs are now in `e2e.yml`) on the release candidate. No deployment was made by this stream.
 
 ## V4.3 Waves 6 and 7: independent parts (10 Dec 2026, gates stream)
 
@@ -152,4 +152,4 @@ add the five unrun E2E stacks to `e2e.yml` and run the full regression on the re
 | §103, §104 maturity | rubric v1 already frozen; scorecards blank (NOT SCORED) | PRODUCT_MATURITY_SCORECARDS.json |
 | §107 release candidate | skeleton; no candidate chosen | IMMUTABLE_RELEASE_CANDIDATE_MANIFEST.json |
 | §130 go / no-go | skeleton; no row decided | FINAL_GO_NO_GO_MATRIX.md |
-| §8, §105 own-stack E2E suites | CI job per suite added on branch `ci/e2e-own-stacks`; see run results before merging | `.github/workflows/e2e.yml` |
+| §8, §105 own-stack E2E suites | CI job per suite, merged to `main`; run 48554939785: all five passed (not release-candidate evidence) | `.github/workflows/e2e.yml` |
