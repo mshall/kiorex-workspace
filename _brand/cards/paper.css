@@ -9,10 +9,11 @@
   --popover: 45 33% 98%;
   --popover-foreground: 240 5% 8%;
   --muted: 43 17% 93%;
-  --muted-foreground: 44 7% 32%;
+  --muted-foreground: 44 8% 27%;
   --accent: 43 18% 91%;
   --accent-foreground: 244 55% 34%;
   --destructive: 0 74% 40%;
+  --danger-text: 0 74% 40%;
   --success: 143 64% 23%;
   --success-soft: 141 50% 89%;
   --warning: 23 83% 29%;
@@ -34,7 +35,7 @@
   --kx-shadow-1: 0 0 0 1px rgba(20,20,22,.05), inset 0 1px 0 #fff, 0 10px 24px -18px rgba(40,34,20,.35);
   --kx-shadow-2: 0 0 0 1px rgba(20,20,22,.06), inset 0 1px 0 #fff, 0 18px 34px -24px rgba(40,34,20,.38);
 }
-:root[data-theme="dark"], .dark {
+:root[data-theme="dark"], html.dark, .dark {
   --background: 0 0% 16%;
   --foreground: 45 15% 95%;
   --card: 0 0% 21%;
@@ -48,6 +49,7 @@
   --accent: 0 0% 28%;
   --accent-foreground: 243 81% 86%;
   --destructive: 0 91% 77%;
+  --danger-text: 0 93% 80%;
   --success: 142 69% 66%;
   --success-soft: 143 35% 18%;
   --warning: 45 96% 64%;
