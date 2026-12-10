@@ -26,3 +26,9 @@
 :root[data-density="compact"] :is(td, th) { padding-block: .35rem !important; }
 :root[data-density="compact"] .kx-card { padding: 1rem !important; }
 :root[data-density="compact"] main { padding-block: .75rem; }
+/* Expandable sidebar sections (a header button over a nested list). */
+@media (min-width: 1024px) {
+  [data-kx-rail="collapsed"] nav [aria-expanded] { justify-content: center; gap: 0; padding-inline: 0; }
+  [data-kx-rail="collapsed"] ul { padding-inline-start: 0; }
+}
+.kx-rail-toggle { margin-block-end: .5rem; }
