@@ -38,6 +38,7 @@ export const PURPOSE_RUNTIME: Readonly<Record<string, { ttlSeconds: number; loca
   RECALL_REMINDER: { ttlSeconds: 604800, localFallbackRequired: false }, FAMILY_UPDATE: { ttlSeconds: 86400, localFallbackRequired: false },
   CONVERSATIONAL_REPLY: { ttlSeconds: 600, localFallbackRequired: false }, REVIEW_INVITATION: { ttlSeconds: 604800, localFallbackRequired: false },
   SUPPLIER_ORDER: { ttlSeconds: 604800, localFallbackRequired: false }, MARKETING: { ttlSeconds: 604800, localFallbackRequired: false },
+  FI_BRIEFING_DAILY: { ttlSeconds: 86400, localFallbackRequired: false }, FI_BRIEFING_WEEKLY: { ttlSeconds: 259200, localFallbackRequired: false },
 };
 
 /** The request body (CommunicationRequest in the contract). Kept structural so products pass what the contract allows; the hub validates fully. */
