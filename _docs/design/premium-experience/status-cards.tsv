@@ -1,1 +1,7 @@
 id	status	evidence (PR, commit, test, path)	note
+PX-020	FIXTURE_TESTED	kiorex-workspace 54a189c, 81954dc; kiorly-lab PR 5 (ee96abf); kiorly-pharmacy PR 8 (2129d15); _brand/scripts/verify-kit.cjs	Partial: hand-edit check in Lab and Pharmacy CI only; staleness against canonical not yet checked in CI
+PX-045	FIXTURE_TESTED	_brand/cards/paper.node.test.cjs	#3730A3 unchanged in light; dark primary lightened for contrast on tints
+PX-049	FIXTURE_TESTED	kiorex-workspace 54a189c, 81954dc; kiorly-lab PR 5 (ee96abf); kiorly-pharmacy PR 8 (2129d15); _brand/cards/ShellKit.tsx	Partial: comfortable and compact only, per browser; no expressive preset, no role scoping
+PX-090	FIXTURE_TESTED	kiorex-workspace 54a189c, 81954dc; kiorly-lab PR 5 (ee96abf); kiorly-pharmacy PR 8 (2129d15)	Partial: Lab and Pharmacy; Ops, Clinic, Radiology, Dental open
+PX-092	FIXTURE_TESTED	kiorex-workspace 54a189c, 81954dc; kiorly-lab PR 5 (ee96abf); kiorly-pharmacy PR 8 (2129d15); _brand/cards/command-filter.node.test.mjs	Partial: Lab and Pharmacy, screens only (Cmd/Ctrl+Shift+K); domain search stays on Cmd/Ctrl+K
+PX-047	FIXTURE_TESTED	_brand/cards/paper.css, paper-vanilla.css, paper-native.ts	Partial: surfaces, text, borders, status colours; chart and interaction roles not mapped
