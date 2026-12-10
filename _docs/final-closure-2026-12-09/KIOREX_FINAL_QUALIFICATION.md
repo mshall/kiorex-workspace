@@ -4,8 +4,9 @@ Decision: **NO-GO for launch**. The new work is behind `kiorex.resolution_center
 
 ## Source and runs
 - Repo `mshall/kiorex-platform`, SHA: `f82a6107e64a535d4f4f07f852f983997417e2c4` (commits `b1a8ba2c`..`f82a6107`)
-- CI run: https://github.com/mshall/kiorex-platform/actions/runs/48424916661 (in progress when this was written; not a pass)
-- Local: on the pushed head: API lint, typecheck and unit (2597 passed, 3 skipped), workspace lint and typecheck, web build, budgets and tests (525), ops (504), widget (13), Redocly, and the care-hub, flag-off, contract and surgical integration suites (152). The OpenAPI export and the full integration suite were last run on earlier bases: the full run had 3 failures out of 2120. Two (growth config propagation, marketplace transaction timeout) passed on rerun. `ws5-late-success` (lab booking still awaiting payment ends up refunded) also fails on untouched `main` at `3b910a73`, passed on some earlier runs, and is **unexplained**; it needs the payments owner. Playwright care-hub (2/2) ran before the final rebases
+- CI: green on `3e7ba359`, which includes the follow-up `b11b8ed0`: https://github.com/mshall/kiorex-platform/actions/runs/48443000127 (the first run on `f82a6107` failed on the secret scan, below).
+- Local, before pushing `b11b8ed0`: full CI list green (API unit 2597 passed, 3 skipped; integration 2138 passed, 2 skipped; web 525, ops 504, widget 13). The care-hub suite was rerun (14/14) after its fixture changed. Playwright care-hub (2/2) ran before the final rebases.
+- Fixed in `b11b8ed0`: (1) `ws5-late-success` was not hermetic: it never started a fake lab, so a `kiorly-lab` dev server on `localhost:3200` refused the booking and it was correctly refunded. The product was right; the suite now uses its own fake lab and the harness no longer reaches the dev defaults. (2) The secret scan matched a made-up request key in a care-hub test (not a credential): value changed, and that one historical fingerprint is listed in `.gitleaksignore`.
 - Migration `20270523090000_care_hub` (additive).
 
 ## Levels
