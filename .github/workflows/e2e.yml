@@ -10,6 +10,12 @@ name: workspace e2e
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "main = shared-stack suites; stacks = the own-stack suites; all = both"
+        type: choice
+        options: [all, main, stacks]
+        default: all
   schedule:
     - cron: "37 1 * * *"
 
@@ -23,6 +29,7 @@ concurrency:
 jobs:
   e2e:
     name: e2e 01..49, nurse, security, real-Passport widget
+    if: github.event_name != 'workflow_dispatch' || inputs.only != 'stacks'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -83,5 +90,84 @@ jobs:
             kiorex-v2/.e2e/logs
             kiorex-v2/*.log
             kiorex-v2/kiorex-platform/apps/widget/test-results
+          retention-days: 7
+          include-hidden-files: true
+
+  # Suites that need a private stack (their own ports and databases). The shared-stack run above skips them, so without this job they never run.
+  stacks:
+    name: own stack ${{ matrix.suite }}
+    if: github.event_name != 'workflow_dispatch' || inputs.only != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [41-lab-orders, 58-erx-relay, 40-real-clinic, 39-growth, 39b-corporate-pay]
+    env:
+      CONFIGSTORE_DIR: /tmp
+    steps:
+      # Postgres as a plain container, not a job service: service `options` go to `docker create`, where `-c` means --cpu-shares, so
+      # `-c max_connections=200` there made every run fail at "Initialize containers" (runs of 1 to 4 Dec 2026). Here it reaches postgres.
+      - name: postgres 16 on :5433 (max_connections 200)
+        run: |
+          docker run -d --name kx-e2e-pg -e POSTGRES_PASSWORD=postgres -p 5433:5432 postgres:16 -c max_connections=200
+          for i in $(seq 1 60); do docker exec kx-e2e-pg pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done
+          docker exec kx-e2e-pg pg_isready -U postgres
+          psql -h 127.0.0.1 -p 5433 -U postgres -tAc "SHOW max_connections"
+      - uses: actions/checkout@v7
+        with: { path: kiorex-v2 }
+      - name: check out the product repositories next to the workspace
+        run: |
+          set -euo pipefail
+          cd kiorex-v2
+          for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab; do
+            git clone --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r"
+          done
+          git clone --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/clinics-management.git" clinics-management
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - name: databases
+        run: |
+          for d in kiorly kiorly_test kiorex_platform kiorex_platform_test kiorex_account kiorly_pharmacy kiorly_lab; do psql -h 127.0.0.1 -p 5433 -U postgres -c "CREATE DATABASE $d"; done
+      - name: install
+        run: |
+          set -euo pipefail
+          cd kiorex-v2
+          for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab clinics-management e2e; do (cd $r && npm ci); done
+      - name: build, migrate, seed and start the five services
+        run: |
+          cd kiorex-v2
+          e2e/scripts/up.sh --build --seed > up.log 2>&1 || { tail -n 80 up.log; exit 1; }
+          scripts/seed-all.sh > seed.log 2>&1 || { tail -n 80 seed.log; exit 1; }
+      - name: suite ${{ matrix.suite }}
+        run: |
+          set -euo pipefail
+          cd kiorex-v2/e2e
+          case "${{ matrix.suite }}" in
+            41-lab-orders)
+              npm run test:lab-orders ;;
+            58-erx-relay)
+              scripts/rx-relay-stack.sh up
+              E2E_RX_RELAY_STACK=1 E2E_KIORLY_URL=http://localhost:3141 E2E_KIOREX_URL=http://localhost:4141 E2E_PHARMACY_URL=http://localhost:3191 \
+              E2E_DB_MAP="kiorly=kiorly_e2e_rxr,kiorex_platform=kiorex_e2e_rxr,kiorly_pharmacy=kiorly_pharmacy_e2e_rxr" npx vitest run test/58-erx-relay.e2e.ts ;;
+            40-real-clinic)
+              scripts/gap-stack.sh up
+              E2E_KIORLY_URL=http://localhost:3139 E2E_KIOREX_URL=http://localhost:4139 E2E_DB_MAP="kiorly=kiorly_e2e40,kiorex_platform=kiorex_e2e40" \
+              npx vitest run test/40-cross-product-real-clinic.e2e.ts ;;
+            39-growth)
+              KX_WT="$(cd ../kiorex-platform && pwd)" scripts/cross-product-stack.sh up
+              E2E_KIOREX_URL=http://localhost:4103 E2E_PHARMACY_URL=http://localhost:3103 E2E_LAB_URL=http://localhost:3203 \
+              E2E_DB_MAP="kiorex_platform=kiorex_e2e_a3,kiorly_pharmacy=kiorly_pharmacy_e2e_a3,kiorly_lab=kiorly_lab_e2e_a3" npx vitest run test/39-growth-cross-product.e2e.ts ;;
+            39b-corporate-pay)
+              WT="$(cd ../kiorex-platform && pwd)" scripts/pay-stack.sh up
+              E2E_KIOREX_URL=http://localhost:4398 E2E_DB_MAP="kiorex_platform=pay_kiorex_platform" npx vitest run test/39b-corporate-pay.e2e.ts ;;
+          esac
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: e2e-logs-${{ matrix.suite }}
+          path: |
+            kiorex-v2/.e2e/logs
+            kiorex-v2/*.log
           retention-days: 7
           include-hidden-files: true
