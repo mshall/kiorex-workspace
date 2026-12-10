@@ -117,3 +117,10 @@ Defects reported: D-QUAL-01 (identity matcher 0.2.3: a one-letter given-name typ
 
 ## Onboarding, acquisition, migration, pricing (9 Dec)
 Qualification: `PROVIDER_ONBOARDING_QUALIFICATION.md`, `PATIENT_ACQUISITION_QUALIFICATION.md`, `MIGRATION_QUALIFICATION.md`. All three are NO-GO / PARTIAL; flags OFF; no commercial terms changed. Open founder action: approve merging Clinic branch `v42/acquisition-binding` into `main` and `kiorex` (it deploys the live pilot and adds a PlanPrice immutability trigger).
+
+### Onboarding / acquisition / migration: platform push and CI (10 Dec 2026)
+- kiorex-platform `main`: f274cde5, 8f6eae88, 07e33d42, d5a71fec (claim journey, import error and assurance reports, OpenAPI, tests).
+- Local on the rebased tree: typecheck and lint clean; unit 2576 passed; web 517, ops 504; targeted integration 41/41. Full integration before the rebase: 2103 passed, 1 failed (EMPI response schemas, since fixed upstream by 3b910a73).
+- CI run 48418519102 (d5a71fec): all jobs green except `api`: one failure, `dental-care.int.spec.ts` unlink returned 500 instead of 404; 10/10 passed in three local runs; cause UNVERIFIED (treat as intermittent until reproduced).
+- Later commits by other sessions are red for other reasons: run 48423378382 (40b34f2d) `api` fails KXM-AC-03 dependants and five imaging results proxy results; run 48424916661 (f82a6107) `secrets` fails.
+- Clinic fixes remain on branch `v42/acquisition-binding` (9e93678a, 868439f2), not merged: a merge to `main` deploys the live pilot and needs founder approval.
