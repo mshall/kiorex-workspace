@@ -3,6 +3,20 @@
 Evidence labels: BUILT, FIXTURE_TESTED (automated tests on synthetic data), DEPLOYED, UNVERIFIED. Nothing here is a clinical, regulatory or device certification.
 Product notes (parts, rules, rollback): `kiorly-dental/docs/clinical-command-center.md`.
 
+## 0. Gates (master prompt section 15)
+
+Delivered as `kiorly-dental` commit `33db213`: CI passed and Deploy to kx-test succeeded (DEPLOYED to the test site; not opened by hand there, so behaviour on the test site is UNVERIFIED).
+
+| Gate | Result | Evidence | Open |
+|---|---|---|---|
+| 0 Baseline and fidelity | partial | audit below, reference build screenshot, licence check | reference interaction and film frames not captured; no baseline load time of the old screen |
+| 1 Shared UI and dashboard | passed with limits | browser test, screenshots | no saved layouts; no real devices; reduced motion only in CSS |
+| 2 Resource scheduling | partial | downtime, time zone, day and week, existing concurrency tests | month view, more than 4 chairs, several branches, drag on the timeline (moving a visit stays on the calendar page) |
+| 3 Chart and workspace | partial | selection test, existing chart tests | 3D view blocked; clinical review |
+| 4 Sterilization | partial | existing release and recall tests, record-only card | unload and device steps need SOP and device approval |
+| 5 Plans, recall, messaging | partial | `dashboard.e2e.test.ts` | no approved follow-up template; quiet hours UNVERIFIED; no recall reuse fixture |
+| 6 Integration and release | partial | CI, stack test, tenant and route sweeps | screen reader, Safari, Firefox, load, 2560 wide |
+
 ## 1. Capability and gap matrix
 
 Status: **present** (existed, checked), **improved**, **new**, **partial**, **blocked**, **out of scope**. All new and improved rows are FIXTURE_TESTED unless noted.
@@ -73,7 +87,7 @@ Metrics: 9 API requests and about 0.4 s to the first timeline on the local test 
 Not covered: real devices, screen readers, Safari and Firefox, 2560 wide, live messaging or payments (none was sent), load testing, more than 4 chairs, month view.
 
 ## 6. Release and rollback
-Push to `kiorly-dental` main: GitHub Actions `ci`, then Deploy to kx-test. No production deploy. Rollback: revert the commit (no migration). Smoke test on the test site: open Today in both languages, select a visit, try to book a chair under maintenance (refused), open the recall preview and cancel.
+Push to `kiorly-dental` main: GitHub Actions `ci`, then Deploy to kx-test (both succeeded for `33db213`). No production deploy. Rollback: revert the commit (no migration). Smoke test on the test site: open Today in both languages, select a visit, try to book a chair under maintenance (refused), open the recall preview and cancel.
 
 ## 7. Needs a person
 1. Dental lead: review chart wording and the sterilization card against the practice SOP.
