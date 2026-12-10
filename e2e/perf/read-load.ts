@@ -37,6 +37,7 @@ const levels = [];
 for (const concurrency of LEVELS) {
   const seen: Record<string, { ms: number[]; errors: number; codes: Record<string, number> }> = {};
   const peak = { dbConnections: 0, waitingOnLock: 0, serviceRssMb: 0, serviceCpuPct: 0 };
+  const routes: Record<string, number[]> = {};
   const before = await deadlocks();
   const sample = setInterval(async () => {
     const c = (await db.query("select count(*) n, count(*) filter (where wait_event_type='Lock') l from pg_stat_activity where datname is not null")).rows[0];
@@ -51,12 +52,15 @@ for (const concurrency of LEVELS) {
       const t = targets[i % targets.length]!, s = (seen[t.product] ??= { ms: [], errors: 0, codes: {} });
       const at = performance.now(); let code = 0;
       try { const r = await fetch(t.url, { headers: { authorization: `Bearer ${t.token}` }, signal: AbortSignal.timeout(20_000) }); await r.arrayBuffer(); code = r.status; } catch { /* 0 */ }
-      s.ms.push(performance.now() - at); s.codes[code] = (s.codes[code] ?? 0) + 1; if (code !== 200) s.errors++;
+      const took = performance.now() - at;
+      (routes[`${t.product} ${new URL(t.url).pathname.replace('/api/v1', '')}${new URL(t.url).search}`] ??= []).push(took);
+      s.ms.push(took); s.codes[code] = (s.codes[code] ?? 0) + 1; if (code !== 200) s.errors++;
     }
   }));
   clearInterval(sample);
   const seconds = (Date.now() - t0) / 1000;
-  levels.push({ concurrency, seconds, deadlocks: (await deadlocks()) - before, peak, products: Object.fromEntries(Object.entries(seen).map(([k, s]) => {
+  levels.push({ concurrency, seconds, deadlocks: (await deadlocks()) - before, peak,
+    slowestRoutes: Object.entries(routes).map(([route, a]) => { a.sort((x, y) => x - y); return { route, requests: a.length, p50ms: quant(a, 50), p95ms: quant(a, 95) }; }).sort((x, y) => y.p95ms - x.p95ms).slice(0, 5), products: Object.fromEntries(Object.entries(seen).map(([k, s]) => {
     const ms = s.ms.sort((a, b) => a - b);
     return [k, { requests: ms.length, perSecond: Math.round(ms.length / seconds), p50ms: quant(ms, 50), p95ms: quant(ms, 95), p99ms: quant(ms, 99), errors: s.errors, statusCodes: s.codes }];
   })) });
