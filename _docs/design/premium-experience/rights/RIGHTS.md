@@ -5,7 +5,7 @@ Sources: https://uberdesigner.ai/license (updated 24 Oct 2026) and https://uberd
 
 | Question | Published term | Our reading |
 | --- | --- | --- |
-| Commercial use | Needs a monthly or yearly plan at the time a template is taken | Depends on evidence F1 |
+| Commercial use | Needs a monthly or yearly plan at the time a template is taken | Founder attested (below); not vendor-verified |
 | Number of products and projects | Unlimited personal, commercial and client projects with a plan | Kiorex, Kiorly and future verticals are covered |
 | Modification | Text, images, colours, layout and code may be changed | Adaptation allowed |
 | SaaS and compiled browser delivery | Publish and sell the websites and products built from them | Compiled, adapted output in our own product is allowed |
@@ -15,21 +15,24 @@ Sources: https://uberdesigner.ai/license (updated 24 Oct 2026) and https://uberd
 | Fonts and images | Fonts free to redistribute under their own licences; images made by the vendor, AI-generated with commercial rights, or free-licensed | Keep font notices |
 | Private repository shared with collaborators; one internal engine used by several products; AI coding agents | **Not stated** (the vendor offers an MCP route, so agent use appears contemplated) | Ask in writing (F2) |
 
-## Founder evidence still needed
-- **F1.** The plan (monthly or yearly) that was active on the download date of each archive, with the receipt kept privately. The master prompt says the templates were purchased; no receipt has been seen.
-- **F2.** Written answer from support@uberdesigner.ai on: a private repository or package that collaborators can read; one shared internal engine used by several of our products; AI coding agents working on the files.
-- **F3.** Which BodyParts3D release produced `anatomy.glb` (CC BY 4.0 as the README says, or CC BY-SA 2.1 JP as the file says).
+## Founder attestation (10 Dec 2026): FOUNDER_ATTESTED
+Relayed in writing by the coordinating session: the founder states that he bought these templates, holds full permission to use, modify and upload them, takes full responsibility for the rights, and requires all of them to be used. **No purchase terms or receipt are on file** (he can add them later), so this is an owner attestation, not vendor verification. It replaces the earlier hold on using template source. Third-party fonts, photos and models inside the templates keep their own licences.
 
-Until F1 is recorded, template source is not integrated into any further product build; the independent implementations stay.
+## Still worth getting (not blocking)
+- **F1.** The receipt showing the plan that was active when each archive was downloaded, kept privately.
+- **F2.** Written answer from support@uberdesigner.ai on collaborator access, one shared engine used by several of our products, and AI coding agents. The published terms do not cover these.
+- **F3.** Which BodyParts3D release produced the anatomy model (the README says CC BY 4.0, the file says CC BY-SA 2.1 JP). The attestation does not change a third party's licence; this stays open.
 
-## Permitted route once F1 is recorded (design, not yet built)
-Public repositories hold only an interface and a stub. Adapted scene code lives in one private package, built and uploaded to private object storage, pinned by version and SHA-256, fetched only by authorised builds: the pattern already running for `@kiorex/health-twin` (`scripts/build-web.sh` in the consumers). A missing package builds the product with the independent fallback; rollback is changing the pin back. Untouched vendor project files are not committed anywhere new. Creating a private repository (for example `kiorex-premium-components`) needs the founder's approval.
+## The private route (built 10 Dec 2026)
+`mshall/kiorex-premium-components` (private) holds the untouched archives, the extracted source, the adapted modules and the per-file usage ledger. Its compiled build is uploaded to private object storage as an immutable version, pinned by version and SHA-256, and fetched only by authorised deploys; public repositories hold only a loader, a fetch script and the pin. Without access, or with a wrong checksum, a build keeps the existing independent visuals. Rollback is restoring the previous pin. No new token is needed: product deploys already assume a role that reads the bucket. Verified so far: authorised fetch, refusal without credentials, refusal on a wrong checksum, no anonymous access. **Not yet verified:** a fetch inside a CI deploy.
+
+Usage per template: [USAGE.md](USAGE.md).
 
 ## Exposure check (10 Dec 2026)
 `check-vendor-source.sh` compares every blob in a repository's full history with 436 files from the purchased archives: **no exact copy** in kiorex-workspace, clinics-management, kiorex-account, kiorex-platform, kiorly, kiorly-dental, kiorly-pharmacy, kiorly-lab or kiorly-radiology. It does not detect adapted or minified code. `kiorex-health-twin` (private) holds the untouched Sagitta and Sulcara projects as comparison baselines; anyone added to that repository receives them, so keep it founder-only until F2.
 
 ## Open items
-- Health Twin compiled bundles already reach signed-in browsers (test and the live pilot). Allowed for a built product if F1 holds; the F3 conflict affects it too.
+- Health Twin compiled bundles already reach signed-in browsers (test and the live pilot). Covered for the template by the attestation; the F3 conflict affects the anatomy model.
 - Attribution: BodyParts3D credit must appear in each product that shows the model, including any public preview.
 - Dependency licences (production, from lockfiles): kiorex-platform, kiorex-account, kiorly-lab and kiorly-pharmacy list only permissive licences (MIT, ISC, BSD, Apache-2.0, 0BSD, PSF, OFL); entries without a declared licence are our own packages. The clinics-management lockfile could not produce an SBOM (`npm sbom`: invalid minimatch peer range).
 - Continuous integration does not yet run the vendor-file check in the product repositories.

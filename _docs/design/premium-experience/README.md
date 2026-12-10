@@ -28,3 +28,5 @@ Incremental visual/UX assignment over the existing platform. Status words are th
 7. **Branches** `px/<area>` in own worktrees; fetch and rebase; no force push. Platform and account `main` merge only when CI is green (that deploys the test environment). Clinic changes are PRs against `main` and `kiorex`; the coordinator merges.
 8. **Heavy runs** (full test suites, Playwright matrices, Lighthouse) one at a time on the shared machine: `mkdir <notes>/heavy.lock` before, `rmdir` after; wait if it exists.
 9. **Ledger.** Findings go to `ledger.tsv` (ops). Owners add rows for their own areas through their status note or a PR; routes are never removed to raise coverage.
+
+Template usage per session: `rights/USAGE.md`. Rights: `rights/RIGHTS.md` (FOUNDER_ATTESTED).

@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | Brand and art direction (12) | unscored | unscored | unscored |
 | Hero and comprehension (12) | open: L001, L004 | open: L007, L009 | n/a |
-| Source-derived motion (12) | blocked: licence evidence F1 | blocked: F1 | Health Twin: licence and anatomy questions open |
+| Source-derived motion (12) | originals not yet integrated | originals not yet integrated | Health Twin: licence and anatomy questions open |
 | Information architecture and conversion (12) | open: L006 | open: L012; no task observation | unscored |
 | Product UX and dashboards (14) | n/a | n/a | Dental partly fixed; others unreviewed |
 | Responsive, EN/AR, accessibility (12) | axe clean, no sideways scroll 320-2560; open: L003, L005 | axe clean, no overflow; open: L009, L011 | O001 fixed in a pull request; no screen-reader pass |
