@@ -1,0 +1,57 @@
+{
+ "status": "NOT SCORED. verifiedMaturity stays null until evidence is re-executed on a release candidate (rubric v1 scoring rules 1 to 3).",
+ "rubric": "platform/qualification/rubric/rubric.v1.json (frozen)",
+ "howToScore": "fill an evidence file keyed by capability id with {level, evidence}, then: node platform/qualification/rubric/score.mjs <evidence.json>",
+ "verticals": {
+  "clinic": {
+   "verifiedMaturity": null,
+   "evidenceCoveragePct": null,
+   "capabilities": 37
+  },
+  "nurse": {
+   "verifiedMaturity": null,
+   "evidenceCoveragePct": null,
+   "capabilities": 34
+  },
+  "pharmacy": {
+   "verifiedMaturity": null,
+   "evidenceCoveragePct": null,
+   "capabilities": 37
+  },
+  "lab": {
+   "verifiedMaturity": null,
+   "evidenceCoveragePct": null,
+   "capabilities": 35
+  },
+  "dental": {
+   "verifiedMaturity": null,
+   "evidenceCoveragePct": null,
+   "capabilities": 34
+  },
+  "radiology": {
+   "verifiedMaturity": null,
+   "evidenceCoveragePct": null,
+   "capabilities": 34
+  },
+  "surgical": {
+   "verifiedMaturity": null,
+   "evidenceCoveragePct": null,
+   "capabilities": 33
+  },
+  "kiorexPatient": {
+   "verifiedMaturity": null,
+   "evidenceCoveragePct": null,
+   "capabilities": 32
+  },
+  "identity": {
+   "verifiedMaturity": null,
+   "evidenceCoveragePct": null,
+   "capabilities": 32
+  },
+  "onboarding": {
+   "verifiedMaturity": null,
+   "evidenceCoveragePct": null,
+   "capabilities": 30
+  }
+ }
+}

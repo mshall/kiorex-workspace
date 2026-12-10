@@ -142,3 +142,14 @@ Master prompt V4.3 (founder copy, not committed: this repo is public). Other Wav
 
 Next executable step: owning sessions classify their NOT_ASSESSED rows in `requirements-build.mjs`; contracts adds the flags missing from its catalogue;
 add the five unrun E2E stacks to `e2e.yml` and run the full regression on the release candidate. No deployment was made by this stream.
+
+## V4.3 Waves 6 and 7: independent parts (10 Dec 2026, gates stream)
+
+| Requirement | State | Evidence |
+|---|---|---|
+| §120 registry | all 214 rows have a status (static review; none VERIFIED_COMPLETE) | CONSOLIDATED_REQUIREMENT_REGISTRY.json, `platform/registry/assessments.mjs` |
+| §98 to §100 simulation | twelve-month injected-problem run on the shared detector engine: every injected case found once with the expected amount, no finding on normal or boundary rows. Conformance of the shared engine only; product adapters and screens are not scored | `node platform/qualification/sim/longitudinal.mjs`, `platform/test/qualification-sim.test.ts` |
+| §103, §104 maturity | rubric v1 already frozen; scorecards blank (NOT SCORED) | PRODUCT_MATURITY_SCORECARDS.json |
+| §107 release candidate | skeleton; no candidate chosen | IMMUTABLE_RELEASE_CANDIDATE_MANIFEST.json |
+| §130 go / no-go | skeleton; no row decided | FINAL_GO_NO_GO_MATRIX.md |
+| §8, §105 own-stack E2E suites | CI job per suite added on branch `ci/e2e-own-stacks`; see run results before merging | `.github/workflows/e2e.yml` |

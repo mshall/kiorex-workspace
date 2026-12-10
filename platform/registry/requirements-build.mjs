@@ -3,6 +3,7 @@
 // IMPLEMENTED_UNVERIFIED because its evidence predates the current product heads. Run: node platform/registry/requirements-build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { A, CODES, HEADS, IMPORTED } from "./assessments.mjs";
 
 const docs = join(import.meta.dirname, "..", "..", "_docs");
 const read = (p) => JSON.parse(readFileSync(join(docs, p), "utf8"));
@@ -145,10 +146,18 @@ const KNOWN = {
   120: { currentStatus: "IMPLEMENTED_UNVERIFIED", sourcePath: dir + "CONSOLIDATED_REQUIREMENT_REGISTRY.json", testPath: "platform/test/requirement-registry.test.ts" },
 };
 
+const staticRow = (n) => {
+  const a = A[n];
+  if (!a) return null;
+  const [code, repos, sourcePath, testPath, residualRisk] = a;
+  const keys = [...repos].filter((c) => HEADS[c]);
+  return { currentStatus: CODES[code], repository: keys.map((c) => HEADS[c].split("@")[0]).join(", "), exactSha: keys.map((c) => HEADS[c]).join(", "),
+    sourcePath, testPath, residualRisk, actualResult: testPath ? "tests located, not run individually" : null, statusBasis: "STATIC_REVIEW_2026_12_10" };
+};
 const rows = V43.map(([n, title, product, priority]) => {
-  const k = KNOWN[n];
+  const k = KNOWN[n] ?? staticRow(n);
   return row({ id: `V43-S${String(n).padStart(3, "0")}`, sourceProgramme: `V4.3 §${n}`, title, product, priority,
-    acceptanceCriteria: `As V4.3 §${n} (founder copy); evidence recorded in these fields`, statusBasis: k ? "ASSESSED_2026_12_10" : "NOT_ASSESSED", ...k });
+    acceptanceCriteria: `As V4.3 §${n} (founder copy); evidence recorded in these fields`, statusBasis: KNOWN[n] ? "ASSESSED_2026_12_10" : "NOT_ASSESSED", ...k });
 });
 
 const MAP = { VERIFIED: "IMPLEMENTED_UNVERIFIED", VERIFIED_COMPLETE: "IMPLEMENTED_UNVERIFIED", IMPLEMENTED_UNVERIFIED: "IMPLEMENTED_UNVERIFIED",
@@ -169,8 +178,8 @@ for (const [prefix, file] of IMPORTS) {
     const was = r.currentStatus ?? r.classification ?? r.status ?? null;
     if (was && !MAP[was]) throw new Error(`${file} ${r.id}: unmapped status ${was}`);
     rows.push(row({ id: `${prefix}:${r.id}`, sourceProgramme: file, title: r.title ?? r.capability ?? r.text ?? r.workstream ?? r.id, product: r.product, priority: r.priority,
-      acceptanceCriteria: r.acceptanceCriteria, baselineStatus: r.baselineStatus, currentStatus: was ? MAP[was] : null,
-      statusBasis: was ? `CARRIED_FROM_SOURCE (${was})` : "NOT_ASSESSED", repository: r.repository ?? r.repo, sourcePath: r.sourcePath,
+      acceptanceCriteria: r.acceptanceCriteria, baselineStatus: r.baselineStatus, currentStatus: was ? MAP[was] : CODES[IMPORTED[`${prefix}:${r.id}`]] ?? null,
+      statusBasis: was ? `CARRIED_FROM_SOURCE (${was})` : IMPORTED[`${prefix}:${r.id}`] ? "STATIC_REVIEW_2026_12_10" : "NOT_ASSESSED", repository: r.repository ?? r.repo, sourcePath: r.sourcePath,
       exactSha: r.commitSha ?? r.exactShaOrDiff, testPath: r.testPath, testCommand: r.testCommand, actualResult: r.testResult,
       ciEvidence: r.ciEvidence, runtimeEvidence: r.runtimeEvidence, featureFlag: r.featureFlags ?? r.flags, externalDependency: r.externalDependency,
       residualRisk: r.residualRisk, releaseDecision: r.releaseDecision }));
