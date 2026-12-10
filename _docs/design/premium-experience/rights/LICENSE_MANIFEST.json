@@ -12,9 +12,10 @@
    ],
    "integration": "independent fallback shipped (_marketing/src/scenes/orb.ts)",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "Cell.core",
@@ -25,9 +26,10 @@
    ],
    "integration": "independent fallback shipped (scenes/molecule.ts)",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "Tallyn CRM",
@@ -39,9 +41,10 @@
    ],
    "integration": "independent fallback shipped (scenes/light.ts)",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "Haelith",
@@ -54,9 +57,10 @@
    ],
    "integration": "independent fallback shipped (scenes/beam.ts)",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "Your Sphere",
@@ -68,9 +72,10 @@
    ],
    "integration": "independent fallback shipped (scenes/orbit.ts)",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "Iris Vision",
@@ -82,9 +87,10 @@
    ],
    "integration": "independent fallback shipped (scenes/iris.ts)",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "KnowSugar",
@@ -97,9 +103,10 @@
    ],
    "integration": "independent fallback shipped (scenes/grain.ts)",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "Twinlit Paper",
@@ -111,9 +118,10 @@
    ],
    "integration": "independent kit shipped (_brand/cards)",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "Ivory Dental",
@@ -126,9 +134,10 @@
    ],
    "integration": "independent dental command center shipped",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "Sagitta",
@@ -139,9 +148,10 @@
    ],
    "integration": "derived engine in private repo kiorex-health-twin; compiled bundle served to signed-in users on test and the live pilot",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "Sulcara",
@@ -154,9 +164,10 @@
    ],
    "integration": "derived module in private repo kiorex-health-twin",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   },
   {
    "family": "Hand Atlas",
@@ -169,9 +180,22 @@
    ],
    "integration": "wipe shader adapted in private engine; renders not shipped",
    "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
-   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
-   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
-   "public_repo_status": "BLOCKED"
+   "source_status": "PRIVATE_ONLY",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (owner attestation)",
+   "public_repo_status": "BLOCKED",
+   "rights": "FOUNDER_ATTESTED"
   }
- ]
+ ],
+ "attestation": {
+  "status": "FOUNDER_ATTESTED",
+  "date": "2026-12-10",
+  "statement": "Founder bought the templates, holds permission to use, modify and upload them and takes responsibility for the rights. Relayed by the coordinating session.",
+  "purchase_terms_on_file": false,
+  "vendor_verified": false
+ },
+ "private_package": {
+  "repository": "mshall/kiorex-premium-components",
+  "visibility": "private",
+  "first_version": "0.1.0"
+ }
 }
