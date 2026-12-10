@@ -20,3 +20,7 @@ D002	kiorly-dental	command center	dentist	same	Odontogram too small on wide layo
 D003	kiorly-dental	command center	dentist	same	Toasts stack over actions; uneven card heights; long scroll at medium widths	P1	No obstruction	NOT_REVIEWED	ops			
 D004	ops, product dashboards	role homes	staff	_docs/design/screens (earlier builds)	Equal-weight cards, blank areas, inconsistent density and dark tokens, counters only, wide sidebar	P1	Hierarchy and density per master prompt section 10	NOT_REVIEWED	cards			
 X001	marketing kit	vendored copies	n/a	workspace _marketing/scripts/vendor.cjs, _brand/scripts/vendor-cards.cjs	Drift check exists but is not run in any CI	P1	Drift check in CI	NOT_REVIEWED	cards			
+L014	kiorex-web	/	anonymous	baseline/acceptance-before.json	Throttled mobile (4x CPU, slow 4G) LCP 3.9 s, three-run median	P1	LCP at or under 2.5 s lab proxy	CONFIRMED			
+landing											
+L015	kiorex-web	/	anonymous	baseline/acceptance-before.json	No content and no links without JavaScript (client-rendered)	P1	Meaningful prerendered HTML on public routes where deployment permits	CONFIRMED			
+landing											
