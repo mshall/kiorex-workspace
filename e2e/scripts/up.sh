@@ -36,6 +36,8 @@ if [ "$BUILD" = 1 ]; then
   want kiorex && (cd "$ROOT/kiorex-platform" && DATABASE_URL="$(DBURL kiorex_platform)" npm run build -w apps/api) > "$LOGS/build-kiorex.log" 2>&1
   # the public provider pages and sitemap are server-rendered from the web app's public bundle; without it the API answers 503 SSR_BUNDLE_MISSING
   want kiorex && (cd "$ROOT/kiorex-platform" && npm run build:public -w apps/web) > "$LOGS/build-kiorex-web.log" 2>&1
+  # the booking widget the API serves at /v1/embed/:slug (503 WIDGET_NOT_BUILT without it; the real-Passport widget run needs it)
+  want kiorex && (cd "$ROOT/kiorex-platform" && npm run build -w apps/widget) > "$LOGS/build-kiorex-widget.log" 2>&1
   want pharmacy && (cd "$ROOT/kiorly-pharmacy" && DATABASE_URL="$(DBURL kiorly_pharmacy)" npm run build -w api) > "$LOGS/build-pharmacy.log" 2>&1
   want lab && (cd "$ROOT/kiorly-lab" && DATABASE_URL="$(DBURL kiorly_lab)" npm run build -w api) > "$LOGS/build-lab.log" 2>&1
 fi

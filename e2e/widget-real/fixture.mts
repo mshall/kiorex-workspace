@@ -6,13 +6,14 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tokens, providerBySpecialty } from '../src/fixtures.js';
 import { kxdevGrowthTenant } from '../src/growth.js';
 import { kiorly, q, staffLogin, waitFor } from '../src/clients.js';
-import { closeAll } from '../src/db.js';
+import { closeAll, resetOtpLimits } from '../src/db.js';
 
 const HOST_ORIGIN = 'https://widget-host.example.test';
 const FILE = new URL('../.cache/widget-real.json', import.meta.url);
 const mode = process.argv[2];
 
 if (mode === 'up') {
+  await resetOtpLimits(); // the earlier suites (and each of the four sign-ins here) request codes for the same seeded numbers
   const t = await tokens();
   const p = await providerBySpecialty(t.p1, 'paediatrics');
   const fx = await kxdevGrowthTenant(p.id);
