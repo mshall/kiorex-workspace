@@ -7,7 +7,7 @@ Decision: **NO-GO for launch**. The new work is behind `kiorex.resolution_center
 - CI: green on `3e7ba359`, which includes the follow-up `b11b8ed0`: https://github.com/mshall/kiorex-platform/actions/runs/48443000127 (the first run on `f82a6107` failed on the secret scan, below).
 - Local, before pushing `b11b8ed0`: full CI list green (API unit 2597 passed, 3 skipped; integration 2138 passed, 2 skipped; web 525, ops 504, widget 13). The care-hub suite was rerun (14/14) after its fixture changed. Playwright care-hub (2/2) ran before the final rebases.
 - Fixed in `b11b8ed0`: (1) `ws5-late-success` was not hermetic: it never started a fake lab, so a `kiorly-lab` dev server on `localhost:3200` refused the booking and it was correctly refunded. The product was right; the suite now uses its own fake lab and the harness no longer reaches the dev defaults. (2) The secret scan matched a made-up request key in a care-hub test (not a credential): value changed, and that one historical fingerprint is listed in `.gitleaksignore`.
-- Migration `20270523090000_care_hub` (additive).
+- Migration `20270523100000_care_hub` (additive).
 
 ## Levels
 Levels follow `MATURITY_RUBRIC.md` v1.0.0. These are the implementing session's claims, **not evidence and not a score**: the rubric gives scoring to the independent qualification workstream, and L3 needs an independent end-to-end run, so nothing here is claimed above L2.
