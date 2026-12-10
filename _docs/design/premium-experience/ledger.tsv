@@ -1,0 +1,22 @@
+id	app	route	role	evidence	observed	severity	expected	status	owner	changed_files	test_ids	after_screenshot
+L001	kiorex-web	/ (landing hero)	anonymous	baseline/kiorex-home.ar-light-mobile.first.jpg	Brand logo shown twice (header and hero)	P0	Single header lockup	CONFIRMED	landing			
+L002	kiorex-web	/ (landing hero)	anonymous	same	Consent sheet covers the third action and part of the second on 390x844	P0	No overlap with actions	CONFIRMED	landing			
+L003	kiorex-web	/ (landing hero)	anonymous	same; metrics themeControlInFirstScreen=false on mobile	No theme control in the narrow signed-out header	P0	Theme and language visible at every width	CONFIRMED	landing			
+L004	kiorex-web	/ (landing hero)	anonymous	same	Hero search is a link button; three stacked actions; no visual in first mobile screen	P0	Direct search field, one primary action, visual	CONFIRMED	landing			
+L005	kiorex-web	/	anonymous	metrics finalUrl=/ar for en-US browser	First visit with an English browser lands on Arabic	P1	Locale negotiated from saved choice and browser, or founder confirms Arabic-first for the market	CONFIRMED	landing			
+L006	kiorex-web	/	anonymous	metrics screensTall 10.9 desktop, 17.7 mobile	Long page	P1	Concise narrative with disclosure	CONFIRMED	landing			
+L007	kiorly-site	/ar/ (hero)	anonymous	baseline/kiorly-site.ar-light-desktop.first.jpg	Demo is two counters and three rows; does not show six products	P0	Multi-product interactive showcase	CONFIRMED	landing			
+L008	kiorly-site	/ar/ (hero)	anonymous	same	Dot grid, glowing horizon and particles compete with content	P1	Quieter editorial composition	CONFIRMED	landing			
+L009	kiorly-site	/ar/ (hero)	anonymous	baseline/kiorly-site.ar-light-mobile.first.jpg	First mobile screen is text, facts and header; product below the fold; theme and language only inside the menu	P0	Product visual in first screen, theme and language visible	CONFIRMED	landing			
+L010	kiorly-site	/ar/ and /en/	anonymous	page source and metrics draftMarkers	TODO_NEEDS_HUMAN shown in FAQ, commission, security and form text on the test (preview) build	P0	No internal marker in any public copy; neutral approved wording	CONFIRMED	landing			
+L011	kiorly-site	/	anonymous	metrics finalUrl=/ar/ for en-US browser	Root sends an English browser to Arabic	P1	Non-blocking negotiation from saved choice and browser	CONFIRMED	landing			
+L012	kiorly-site	/ar/	anonymous	metrics screensTall 20.8 desktop, 36.3 mobile, about 2100 words	Documentation-like length and repetition	P1	30-40% less visible copy	CONFIRMED	landing			
+L013	kiorly-site	/	anonymous	metrics axe none; root not a chooser page on capture	Blocking language chooser	P0	No interstitial	ALREADY_FIXED	landing			
+O001	kiorly-home-app	/ (signed out, Arabic, desktop)	anonymous	metrics cls=0.916 on ar-light-desktop, 0.001 in English	Very large layout shift on Arabic first paint	P1	CLS <= 0.1	CONFIRMED	ops			
+O002	kiorly-clinic	/login	anonymous	metrics lang=en dir=ltr with ar-EG browser	Sign-in ignores an Arabic browser; radiology sign-in the same; pharmacy, lab, dental honour it	P2	Consistent locale negotiation across products	CONFIRMED	cards			
+O003	kiorly-clinic	/login	anonymous	metrics 503 on two public config calls at 21:28 local	Config endpoints returned 503 during a deploy; both return 200 afterwards	P2	No failed calls	NOT_APPLICABLE	ops			
+D001	kiorly-dental	command center	dentist	_docs/dental/command-center-2026-12-10/screenshots (older)	Sticky header overlap and alert clipping	P0	No overlap or clipping	NOT_REVIEWED	ops			
+D002	kiorly-dental	command center	dentist	same	Odontogram too small on wide layouts	P1	Legible chart at every width	NOT_REVIEWED	ops			
+D003	kiorly-dental	command center	dentist	same	Toasts stack over actions; uneven card heights; long scroll at medium widths	P1	No obstruction	NOT_REVIEWED	ops			
+D004	ops, product dashboards	role homes	staff	_docs/design/screens (earlier builds)	Equal-weight cards, blank areas, inconsistent density and dark tokens, counters only, wide sidebar	P1	Hierarchy and density per master prompt section 10	NOT_REVIEWED	cards			
+X001	marketing kit	vendored copies	n/a	workspace _marketing/scripts/vendor.cjs, _brand/scripts/vendor-cards.cjs	Drift check exists but is not run in any CI	P1	Drift check in CI	NOT_REVIEWED	cards			
