@@ -167,6 +167,7 @@ Re-run on the heads of the day (synthetic data, local containers, a heavily load
 | Outbox, inbox, audit chain | no lost or duplicated effect; R-QUAL-01 unchanged | `CONCURRENCY_TEST_RESULTS.json` |
 | Secret scan and dependency audit | re-run; no file flagged beyond the 9 Dec scan; triage not repeated | private notes |
 | §105 workflows, §106 negatives | mapped to located tests; several have none | `E2E_AND_NEGATIVE_COVERAGE.md` |
+| §101 read latency, four products | no errors or deadlocks at 1, 10 and 25 concurrent; one product's tail grows with concurrency, passed to its owner privately | `PERFORMANCE_AND_CAPACITY_RESULTS.json` |
 | §107 manifest | observed commits, migrations, package hashes, CI runs; **not a candidate** | `IMMUTABLE_RELEASE_CANDIDATE_MANIFEST.json` |
 | Wave 7 plan | written, not started | `FINAL_REGRESSION_AND_RC_PLAN.md` |
 

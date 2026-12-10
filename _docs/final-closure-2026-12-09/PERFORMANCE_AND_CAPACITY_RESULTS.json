@@ -494,7 +494,162 @@
   "conditions": "8 delivery runs, 10% injected failures"
  },
  "notRun": [
-  "product API P50/P95/P99, throughput, locks and bottlenecks for any vertical (waits for final SHAs)",
+  "write and business-workload latency, throughput limits and bottleneck analysis on final commits",
   "standalone continuity under outage"
- ]
+ ],
+ "readLatencyBaseline_2026_12_10": {
+  "runs": [
+   "48562065132 (0b64b88)",
+   "48564185261 (d7fdc97), figures below"
+  ],
+  "harness": "e2e/perf/read-load.ts via the e2e workflow, only=perf",
+  "environment": "GitHub runner, AMD EPYC 9V74 80-Core Processor, 4 cores, 16 GB; five services, database and load generator on the same machine; small synthetic seed. A baseline, NOT capacity and NOT a deployed environment.",
+  "readRoutesMeasured": 26,
+  "products": [
+   "kiorex",
+   "clinic",
+   "pharmacy",
+   "lab"
+  ],
+  "notMeasured": [
+   "writes, booking, POS, claims, ingestion, AI",
+   "Dental, Radiology, Nurse",
+   "large data volumes",
+   "four candidate routes that did not answer 200 for the chosen test user"
+  ],
+  "levels": [
+   {
+    "concurrency": 1,
+    "deadlocks": 0,
+    "peak": {
+     "dbConnections": 29,
+     "waitingOnLock": 0,
+     "serviceRssMb": 1977,
+     "serviceCpuPct": 40
+    },
+    "products": {
+     "kiorex": {
+      "requests": 945,
+      "perSecond": 16,
+      "p50ms": 3,
+      "p95ms": 294,
+      "p99ms": 324,
+      "errors": 0
+     },
+     "clinic": {
+      "requests": 810,
+      "perSecond": 13,
+      "p50ms": 9,
+      "p95ms": 16,
+      "p99ms": 76,
+      "errors": 0
+     },
+     "pharmacy": {
+      "requests": 938,
+      "perSecond": 16,
+      "p50ms": 4,
+      "p95ms": 6,
+      "p99ms": 15,
+      "errors": 0
+     },
+     "lab": {
+      "requests": 804,
+      "perSecond": 13,
+      "p50ms": 5,
+      "p95ms": 9,
+      "p99ms": 14,
+      "errors": 0
+     }
+    }
+   },
+   {
+    "concurrency": 10,
+    "deadlocks": 0,
+    "peak": {
+     "dbConnections": 41,
+     "waitingOnLock": 0,
+     "serviceRssMb": 2333,
+     "serviceCpuPct": 69
+    },
+    "products": {
+     "kiorex": {
+      "requests": 2103,
+      "perSecond": 35,
+      "p50ms": 5,
+      "p95ms": 1709,
+      "p99ms": 1828,
+      "errors": 0
+     },
+     "clinic": {
+      "requests": 1792,
+      "perSecond": 30,
+      "p50ms": 16,
+      "p95ms": 37,
+      "p99ms": 67,
+      "errors": 0
+     },
+     "pharmacy": {
+      "requests": 2093,
+      "perSecond": 35,
+      "p50ms": 7,
+      "p95ms": 15,
+      "p99ms": 24,
+      "errors": 0
+     },
+     "lab": {
+      "requests": 1794,
+      "perSecond": 30,
+      "p50ms": 21,
+      "p95ms": 33,
+      "p99ms": 38,
+      "errors": 0
+     }
+    }
+   },
+   {
+    "concurrency": 25,
+    "deadlocks": 0,
+    "peak": {
+     "dbConnections": 41,
+     "waitingOnLock": 0,
+     "serviceRssMb": 2370,
+     "serviceCpuPct": 86
+    },
+    "products": {
+     "kiorex": {
+      "requests": 1968,
+      "perSecond": 32,
+      "p50ms": 9,
+      "p95ms": 4793,
+      "p99ms": 5090,
+      "errors": 0
+     },
+     "clinic": {
+      "requests": 1651,
+      "perSecond": 27,
+      "p50ms": 32,
+      "p95ms": 147,
+      "p99ms": 237,
+      "errors": 0
+     },
+     "pharmacy": {
+      "requests": 1967,
+      "perSecond": 32,
+      "p50ms": 11,
+      "p95ms": 38,
+      "p99ms": 59,
+      "errors": 0
+     },
+     "lab": {
+      "requests": 1707,
+      "perSecond": 28,
+      "p50ms": 53,
+      "p95ms": 92,
+      "p99ms": 109,
+      "errors": 0
+     }
+    }
+   }
+  ]
+ }
 }
