@@ -15,7 +15,7 @@ const sum = (rows, f) => rows.reduce((a, x) => a + f(x), 0);
 const pad = (p, i) => `${p}-${String(i).padStart(6, "0")}`;
 
 // A "problem" = { type, table, count, controls, inject(row,r), control(row,r), detect(row, db) }
-function apply(r, db, problems) {
+export function apply(r, db, problems) {
   const truth = [], controls = [], used = new Map();
   for (const p of problems) {
     const rows = db[p.table];
@@ -29,7 +29,7 @@ function apply(r, db, problems) {
   return { truth: truth.sort(), controls: controls.sort(), oracle: oracle.sort() };
 }
 
-const P = (type, table, count, controls, inject, control, detect, index) => ({ type, table, count, controls, inject, control, detect, index });
+export const P = (type, table, count, controls, inject, control, detect, index) => ({ type, table, count, controls, inject, control, detect, index });
 
 function clinic(r) {
   const db = { doctors: [], patients: [], encounters: [], results: [], invoices: [] };
