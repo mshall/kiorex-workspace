@@ -1,7 +1,7 @@
 # Template usage (founder requirement: every template visibly used)
 
 Per-file ledger: `LEDGER.tsv` in the private package repository (342 rows: owner, surface, page or route, status, reason). This is the per-template summary.
-**Nothing is marked integrated until the page has been checked on a running test site.** As of 10 Dec 2026 the private package exists and no template has yet been newly integrated from original source.
+**Nothing is marked integrated until the page has been checked on a running test site.** As of 10 Dec 2026 package 0.3.0 holds Ivory and Hand Atlas; no template is verified on a test site yet.
 
 | Template | Owner session | Surface | Status |
 | --- | --- | --- | --- |
@@ -13,8 +13,8 @@ Per-file ledger: `LEDGER.tsv` in the private package repository (342 rows: owner
 | Iris Vision | landing | public sites | PENDING (independent scene live) |
 | KnowSugar (with .fig) | landing | public sites | PENDING |
 | Twinlit Paper | design system | product dashboards | PENDING |
-| Ivory Dental | operations | Dental staff app | PENDING |
-| Hand Atlas | operations | anatomy reference (Radiology) or public anatomy section | PENDING |
+| Ivory Dental | operations | Dental staff app, command center | styling adapted and browser-tested; kiorly-dental PR 3; not yet verified on test |
+| Hand Atlas | operations (module), landing (page) | public anatomy section | viewer built and tested locally; page pending |
 | Sagitta | Health Twin sessions | Health Twin anatomy views | adapted in the private health twin package; live verification pending |
 | Sulcara | Health Twin sessions | Health Twin brain view | adapted in the private health twin package; live verification pending |
 
