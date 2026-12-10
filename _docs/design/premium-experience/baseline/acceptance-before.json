@@ -1,0 +1,132 @@
+{
+ "at": "2026-12-10T17:45:39.363Z",
+ "loadAverage": [
+  71,
+  89.2,
+  79.5
+ ],
+ "sites": {
+  "kiorex": {
+   "url": "https://test.kiorex.com/",
+   "robotsHeader": "noindex, nofollow",
+   "facts": {
+    "h1": 1,
+    "lang": "ar",
+    "canonical": "https://kiorex.com/ar",
+    "hreflang": [
+     "ar",
+     "en",
+     "x-default"
+    ],
+    "robots": "noindex, nofollow",
+    "description": true,
+    "jsonLd": 0,
+    "draftMarkers": 0
+   },
+   "externalHosts": [],
+   "pageErrors": [],
+   "robotsTxt": "User-agent: *\nDisallow: /\n",
+   "overflowByWidth": {
+    "320": 0,
+    "360": 0,
+    "375": 0,
+    "390": 0,
+    "430": 0,
+    "768": 0,
+    "1024": 0,
+    "1280": 0,
+    "1440": 0,
+    "1920": 0,
+    "2560": 0
+   },
+   "throttled": {
+    "lcpMs": 3932,
+    "cls": 0.014,
+    "blockingMs": 213,
+    "tapMs": 32
+   },
+   "noWebGL": {
+    "h1Visible": true,
+    "words": 1097,
+    "runningAnimations": 52,
+    "pageErrors": []
+   },
+   "reducedMotion": {
+    "h1Visible": true,
+    "words": 1097,
+    "runningAnimations": 0,
+    "pageErrors": []
+   },
+   "noJs": {
+    "words": 0,
+    "links": 0
+   },
+   "reload20": {
+    "heapMbBefore": 6,
+    "heapMbAfter": 6,
+    "canvases": 1
+   }
+  },
+  "kiorly": {
+   "url": "https://test.kiorly.com/",
+   "robotsHeader": "noindex, nofollow",
+   "facts": {
+    "h1": 1,
+    "lang": "ar",
+    "canonical": "https://test.kiorly.com/ar/",
+    "hreflang": [
+     "ar",
+     "en",
+     "x-default"
+    ],
+    "robots": "noindex,nofollow",
+    "description": true,
+    "jsonLd": 1,
+    "draftMarkers": 3
+   },
+   "externalHosts": [],
+   "pageErrors": [],
+   "robotsTxt": "User-agent: *\nDisallow: /\n",
+   "overflowByWidth": {
+    "320": 0,
+    "360": 0,
+    "375": 0,
+    "390": 0,
+    "430": 0,
+    "768": 0,
+    "1024": 0,
+    "1280": 0,
+    "1440": 0,
+    "1920": 0,
+    "2560": 0
+   },
+   "throttled": {
+    "lcpMs": 1132,
+    "cls": 0.037,
+    "blockingMs": 196,
+    "tapMs": 16
+   },
+   "noWebGL": {
+    "h1Visible": true,
+    "words": 2072,
+    "runningAnimations": 11,
+    "pageErrors": []
+   },
+   "reducedMotion": {
+    "h1Visible": true,
+    "words": 2072,
+    "runningAnimations": 0,
+    "pageErrors": []
+   },
+   "noJs": {
+    "words": 8,
+    "links": 2
+   },
+   "reload20": {
+    "heapMbBefore": 1,
+    "heapMbAfter": 1,
+    "canvases": 1
+   }
+  }
+ }
+}
