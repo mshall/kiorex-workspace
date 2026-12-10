@@ -1,0 +1,177 @@
+{
+ "as_of": "2026-12-10",
+ "families": [
+  {
+   "family": "Nacre",
+   "archive": "nacre.zip",
+   "sha256": "bed88e89dfb3eb409b127b16c3ffa4c81028b64c478216b2a0bc3037f4cdb188",
+   "third_party": [
+    "Shell model: CC BY 4.0 (Jackson.Charles, Sketchfab): APPROVED_FOR_USE with credit",
+    "Host Grotesk: OFL 1.1",
+    "three.js: MIT"
+   ],
+   "integration": "independent fallback shipped (_marketing/src/scenes/orb.ts)",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "Cell.core",
+   "archive": "cell-core.zip",
+   "sha256": "4324f79ef0e7c3298a4c144be7e36e593c7bbb3cc12be33e1f409d14377df5e6",
+   "third_party": [
+    "DM Sans, Instrument Serif: OFL 1.1"
+   ],
+   "integration": "independent fallback shipped (scenes/molecule.ts)",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "Tallyn CRM",
+   "archive": "tallyn-crm.zip",
+   "sha256": "a2c699328cb55ce798c22107982a8ea5ef859948ce3ca616be6eefc8155cd2c7",
+   "third_party": [
+    "Instrument Sans: OFL 1.1",
+    "Lenis: MIT"
+   ],
+   "integration": "independent fallback shipped (scenes/light.ts)",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "Haelith",
+   "archive": "haelith-landing.zip",
+   "sha256": "707549d7dfeb65175bd33faaecf769660fb48cc872cd4424c19d861e5d8458a7",
+   "third_party": [
+    "Lucide: ISC; some Feather: MIT",
+    "Outfit, Geist Mono: OFL",
+    "Light map: template licence"
+   ],
+   "integration": "independent fallback shipped (scenes/beam.ts)",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "Your Sphere",
+   "archive": "your-sphere.zip",
+   "sha256": "b527d2c4db397f6003b174013b602259c4909ef1b94c8b4bcdc579584588063c",
+   "third_party": [
+    "Host Grotesk: OFL 1.1",
+    "Hand model and maps: template licence"
+   ],
+   "integration": "independent fallback shipped (scenes/orbit.ts)",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "Iris Vision",
+   "archive": "iris-vision.zip",
+   "sha256": "e66c8fe4740018a12febe97c2a8d0167115c384fd612cc374a552de8e8a79060",
+   "third_party": [
+    "three.js r170: MIT",
+    "Geist: OFL"
+   ],
+   "integration": "independent fallback shipped (scenes/iris.ts)",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "KnowSugar",
+   "archive": "knowsugar.zip",
+   "sha256": "7ed6daa3453f9f44138843eee6eda23371f5abe615138cc0cdbb61756af4d1d4",
+   "third_party": [
+    "Instrument fonts: OFL",
+    "Images, logo, icons: template licence",
+    "Figma file not opened (no tooling)"
+   ],
+   "integration": "independent fallback shipped (scenes/grain.ts)",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "Twinlit Paper",
+   "archive": "twinlit-paper.zip",
+   "sha256": "f95360efd99c55a54dd3c11189fa7a6be656b2feee89efa23b410e0d0d7a3889",
+   "third_party": [
+    "Geist, Geist Mono, Inter: OFL",
+    "Lucide: ISC"
+   ],
+   "integration": "independent kit shipped (_brand/cards)",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "Ivory Dental",
+   "archive": "ivory-dental-paper.zip",
+   "sha256": "2216c8e4dbccb676a1c7349a8f7a23593be2e7a177a97f9371e440776fafbd70",
+   "third_party": [
+    "Geist: OFL",
+    "Tabler icons: MIT",
+    "Portrait photos: template licence, not to be used (no fictional patients)"
+   ],
+   "integration": "independent dental command center shipped",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "Sagitta",
+   "archive": "sagitta.zip",
+   "sha256": "f1bdb805519fb1bbe81159b5bff9262b25adce6df9283af04e5b45e44d6b9a2b",
+   "third_party": [
+    "anatomy.glb: BodyParts3D CC BY 4.0; file metadata says CC BY-SA 2.1 JP (unresolved)"
+   ],
+   "integration": "derived engine in private repo kiorex-health-twin; compiled bundle served to signed-in users on test and the live pilot",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "Sulcara",
+   "archive": "sulcara.zip",
+   "sha256": "d47aa432f2b79ee3a19df931b1298ebb19950e238a4b1ecdeeac1d21077d221e",
+   "third_party": [
+    "brain.bin: BodyParts3D CC BY 4.0",
+    "Solar icons: CC BY 4.0",
+    "webgl-noise, three bloom: MIT"
+   ],
+   "integration": "derived module in private repo kiorex-health-twin",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  },
+  {
+   "family": "Hand Atlas",
+   "archive": "hand-atlas.zip",
+   "sha256": "3a2fcb542a5ae5b5833dcade6ffd7c8ae7a684d3b8e6474c34362037ff260a49",
+   "third_party": [
+    "Phosphor: MIT",
+    "Geist, JetBrains Mono: OFL",
+    "Hand renders and avatar: AI-generated, not clinical anatomy"
+   ],
+   "integration": "wipe shader adapted in private engine; renders not shipped",
+   "template_terms": "uberdesigner.ai/license (2026-10-24), /terms (2026-11-26), read 2026-12-10",
+   "source_status": "PRIVATE_ONLY (conditional on founder evidence F1)",
+   "compiled_browser_status": "BROWSER_DISTRIBUTION_APPROVED (conditional on F1)",
+   "public_repo_status": "BLOCKED"
+  }
+ ]
+}
