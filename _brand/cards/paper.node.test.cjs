@@ -17,3 +17,13 @@ for (const [name, t] of [["light", light], ["dark", dark]]) {
   });
   test(`${name}: control borders are visible`, () => { for (const bg of ["background", "card", "popover"]) assert.ok(ratio(t.input, t[bg]) >= 3, `input on ${bg}: ${ratio(t.input, t[bg]).toFixed(2)}`); });
 }
+
+const vanilla = fs.readFileSync(path.join(__dirname, "paper-vanilla.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const vars = (sel) => Object.fromEntries([...vanilla.slice(vanilla.indexOf(sel)).split("}")[0].matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/g)].map((m) => [m[1], m[2]]));
+const hex = (a, b) => { const l = (h) => lum([1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)); const [x, y] = [l(a), l(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+for (const [name, sel] of [["light", ':root, :root[data-theme="light"]'], ["dark", ':root[data-theme="dark"]']]) {
+  test(`vanilla ${name}: text is readable on every surface`, () => {
+    const t = vars(sel);
+    for (const fg of ["text", "muted", "subtle"]) for (const bg of ["bg", "surface", "surface-2", "surface-3"]) assert.ok(hex(t[fg], t[bg]) >= 4.5, `${fg} on ${bg}: ${hex(t[fg], t[bg]).toFixed(2)}`);
+  });
+}

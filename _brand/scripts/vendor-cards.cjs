@@ -1,7 +1,7 @@
 // Copies the card kit into an app: node vendor-cards.cjs <react|dashboard|static> <dir> [--check]
 const fs = require("fs"), path = require("path");
 const src = path.join(__dirname, "..", "cards");
-const SETS = { react: { "cards.css": "cards.css", "Cards.tsx": "Cards.tsx", "paper.css": "paper.css" }, dashboard: { "cards.css": "cards.css", "paper.css": "paper.css", "Cards.tsx": "Cards.tsx", "dashboard-engine.ts": "dashboard-engine.ts", "Dashboard.tsx": "Dashboard.tsx", "tajawal.css": "tajawal.css", "../fonts/OFL-Tajawal.txt": "fonts/OFL-Tajawal.txt", "../fonts/tajawal-arabic-400.woff2": "fonts/tajawal-arabic-400.woff2", "../fonts/tajawal-arabic-500.woff2": "fonts/tajawal-arabic-500.woff2", "../fonts/tajawal-arabic-700.woff2": "fonts/tajawal-arabic-700.woff2" }, static: { "cards.css": "kiorly-cards.css", "cards.js": "kiorly-cards.js" } };
+const SETS = { react: { "cards.css": "cards.css", "Cards.tsx": "Cards.tsx", "paper.css": "paper.css" }, dashboard: { "cards.css": "cards.css", "paper.css": "paper.css", "Cards.tsx": "Cards.tsx", "dashboard-engine.ts": "dashboard-engine.ts", "Dashboard.tsx": "Dashboard.tsx", "tajawal.css": "tajawal.css", "../fonts/OFL-Tajawal.txt": "fonts/OFL-Tajawal.txt", "../fonts/tajawal-arabic-400.woff2": "fonts/tajawal-arabic-400.woff2", "../fonts/tajawal-arabic-500.woff2": "fonts/tajawal-arabic-500.woff2", "../fonts/tajawal-arabic-700.woff2": "fonts/tajawal-arabic-700.woff2" }, static: { "cards.css": "kiorly-cards.css", "paper-vanilla.css": "kiorly-paper.css", "cards.js": "kiorly-cards.js" } };
 const [kind, dir, flag] = process.argv.slice(2);
 if (!SETS[kind] || !dir) { console.error("usage: node vendor-cards.cjs <react|dashboard|static> <dir> [--check]"); process.exit(2); }
 let stale = 0;
