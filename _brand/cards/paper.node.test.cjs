@@ -1,0 +1,19 @@
+// Contrast of the paper surface layer: every text colour on every surface, both themes.
+const test = require("node:test"), assert = require("node:assert"), fs = require("fs"), path = require("path");
+const css = fs.readFileSync(path.join(__dirname, "paper.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const block = (sel) => Object.fromEntries([...css.slice(css.indexOf(sel + " {")).split("}")[0].matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+const hsl = (v) => { const [h, s, l] = v.split(/\s+/).map(parseFloat); const f = (n) => { const k = (n + h / 30) % 12; return l / 100 - (s / 100) * Math.min(l / 100, 1 - l / 100) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return [f(0), f(8), f(4)]; };
+const lum = (rgb) => rgb.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+const ratio = (a, b) => { const [x, y] = [lum(hsl(a)), lum(hsl(b))].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const light = block(":root"), dark = { ...light, ...block(':root[data-theme="dark"], .dark') };
+light.primary = "244 55% 41%"; light["primary-foreground"] = "0 0% 100%";
+for (const [name, t] of [["light", light], ["dark", dark]]) {
+  test(`${name}: text is readable on every surface`, () => {
+    for (const fg of ["foreground", "muted-foreground", "primary", "destructive", "success", "warning", "info"])
+      for (const bg of ["background", "card", "popover", "muted"]) assert.ok(ratio(t[fg], t[bg]) >= 4.5, `${fg} on ${bg}: ${ratio(t[fg], t[bg]).toFixed(2)}`);
+    assert.ok(ratio(t["accent-foreground"], t.accent) >= 4.5);
+    assert.ok(ratio(t["primary-foreground"], t.primary) >= 4.5);
+    for (const s of ["success", "warning", "info"]) assert.ok(ratio(t[s], t[`${s}-soft`]) >= 4.5, `${s} on its soft fill: ${ratio(t[s], t[`${s}-soft`]).toFixed(2)}`);
+  });
+  test(`${name}: control borders are visible`, () => { for (const bg of ["background", "card", "popover"]) assert.ok(ratio(t.input, t[bg]) >= 3, `input on ${bg}: ${ratio(t.input, t[bg]).toFixed(2)}`); });
+}

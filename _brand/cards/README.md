@@ -33,3 +33,7 @@ Board (`.kc-board`, `.kc-paper`, `.kc-span2`), Card (`--hero`, default, `--dense
 4. Implement `LayoutStore` on the product's authenticated API (additive table: person, tenant, product, dashboard, context, layout JSON, revision). The server takes person and tenant from the session and re-checks ids. `createMemoryStore` is for tests and previews only: do not offer saving without a real store.
 
 A new product registers its own widgets and template; the engine does not change (`dashboard.node.test.mjs` does exactly that with a fixture). Rationale: ADR-112.
+
+## Paper surfaces (paper.css)
+
+Import after `tokens.css` and `shadcn-bridge.css` in the same layer: `@import "../brand/cards/paper.css" layer(base);`. It overrides surface, text, border and shadow variables only, so every screen built on the shared primitives takes the paper look in light and dark. Vendored with the `react` and `dashboard` sets.
