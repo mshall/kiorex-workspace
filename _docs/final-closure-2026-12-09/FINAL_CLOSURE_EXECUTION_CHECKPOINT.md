@@ -32,7 +32,7 @@ Latent failures that CI never showed because the read token cannot clone the pri
 
 Skips after the fix (2 of 355, both legitimate): `evidence file (WRITE_EVIDENCE=1)` is an opt-in writer; `real Postgres` provider-host test needs `PG_TEST_URL` and was executed separately on a private database: 8/8 pass.
 
-EXTERNAL ACTION (human): grant `WORKSPACE_READ_TOKEN` read access to `mshall/kiorex-erx-core`. Until then CI keeps skipping the registry-dependent test files, so these checks only run on a laptop with every repo.
+EXTERNAL ACTION (human): create a read token for `mshall/kiorex-erx-core` and the secret `WORKSPACE_READ_TOKEN` (FA-01; corrected 10 Dec: no such secret exists yet). Until then CI keeps skipping the registry-dependent test files, so these checks only run on a laptop with every repo.
 
 ## A4 Staff app (`kiorly`)
 
@@ -153,3 +153,23 @@ run the full regression (five own-stack jobs are now in `e2e.yml`) on the releas
 | §107 release candidate | skeleton; no candidate chosen | IMMUTABLE_RELEASE_CANDIDATE_MANIFEST.json |
 | §130 go / no-go | skeleton; no row decided | FINAL_GO_NO_GO_MATRIX.md |
 | §8, §105 own-stack E2E suites | CI job per suite, merged to `main`; run 48554939785: all five passed (not release-candidate evidence) | `.github/workflows/e2e.yml` |
+
+## V4.3 waves 7 to 8 preparation, 10 Dec 2026
+
+Re-run on the heads of the day (synthetic data, local containers, a heavily loaded laptop, so no timing from it counts):
+
+| Work | Result | Evidence |
+|---|---|---|
+| §98 synthetic businesses | reproducible; oracle matches injection; no product loaded | `VIRTUAL_BUSINESS_SIMULATION_RESULTS.json` |
+| §100 injected problems | data for all 21 types; shared engine (10 rules) finds all, no control raised; **no product path measured** | `BUSINESS_PROBLEM_DETECTION_RESULTS.json` |
+| EMPI 10k and 100k | no wrong person verified (library 0.3.0); 1M not re-run | `platform/qualification/results/empi-*.json` |
+| Migrations and restore, six products | all migrations apply to an empty database; restored content identical | `DISASTER_RECOVERY_RESULTS.json` |
+| Outbox, inbox, audit chain | no lost or duplicated effect; R-QUAL-01 unchanged | `CONCURRENCY_TEST_RESULTS.json` |
+| Secret scan and dependency audit | re-run; no file flagged beyond the 9 Dec scan; triage not repeated | private notes |
+| §105 workflows, §106 negatives | mapped to located tests; several have none | `E2E_AND_NEGATIVE_COVERAGE.md` |
+| §107 manifest | observed commits, migrations, package hashes, CI runs; **not a candidate** | `IMMUTABLE_RELEASE_CANDIDATE_MANIFEST.json` |
+| Wave 7 plan | written, not started | `FINAL_REGRESSION_AND_RC_PLAN.md` |
+
+**Cannot be qualified now:** maturity scores (§103), anything deployed (wave 8 is not authorised), capacity (§101 beyond a read baseline), competitive
+position against verified evidence (§102 stays vendor-page claims), live providers, clinical, accounting, legal and external security review, real-world
+operation. The standing verdict stays **NO-GO**.

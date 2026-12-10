@@ -1,5 +1,5 @@
 {
- "status": "NOT SCORED. verifiedMaturity stays null until evidence is re-executed on a release candidate (rubric v1 scoring rules 1 to 3).",
+ "status": "NOT SCORED, and cannot be qualified yet (10 Dec 2026). The rubric counts only evidence this workstream re-executed or inspected on the exact commit: no release candidate exists, product sessions are still pushing, and the 329 capability items have not been mapped to tests. Scoring without that would give mostly L0 or borrowed claims. No scope can pass L3 without a deployment. verifiedMaturity stays null.",
  "rubric": "platform/qualification/rubric/rubric.v1.json (frozen)",
  "howToScore": "fill an evidence file keyed by capability id with {level, evidence}, then: node platform/qualification/rubric/score.mjs <evidence.json>",
  "verticals": {

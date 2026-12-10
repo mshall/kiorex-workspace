@@ -1,11 +1,11 @@
 {
- "status": "SKELETON: no release candidate has been chosen or built. null means not recorded; do not fill from memory.",
+ "status": "DRAFT OBSERVATION, not a release candidate: no release is chosen, built, tested as a set or approved. null means not recorded.",
  "preparedOn": "2026-12-10",
  "releaseId": null,
  "approvedBy": null,
  "repositoriesObserved": {
   "kiorex-platform": {
-   "sha": "78e129757324e4248c478a25679334da45aebb05",
+   "sha": "328cc61c18fe8856d7fde1109d31f654236bd25d",
    "branch": "main"
   },
   "kiorex-contracts": {
@@ -13,7 +13,7 @@
    "branch": "main"
   },
   "kiorex-account": {
-   "sha": "e16bf42224ec1f3951526e60dc51eca8850c8ce3",
+   "sha": "02525337ed5a25be8e737bfbe05fbdaa661619bd",
    "branch": "main"
   },
   "kiorex-patient-identity": {
@@ -29,29 +29,29 @@
    "branch": "main"
   },
   "kiorly-lab": {
-   "sha": "8371bcac244cd25eb558493bb426a8ca5f006b72",
+   "sha": "2414886130822acefd5f2164b43b27a0414b7e75",
    "branch": "main"
   },
   "kiorly-pharmacy": {
-   "sha": "88af8fe4785dcbbd4a501ffd9162cdf9d34461d5",
+   "sha": "3ae6ff536a2c40f9b8425ceea6b815592aae41ab",
    "branch": "main"
   },
   "kiorly-radiology": {
-   "sha": "4f181cc9ac6fee125ac92701808fd6b40fdbe61f",
+   "sha": "418dabf1ab43397cb7c2a38acf5f3eba5008f537",
    "branch": "main"
   },
   "kiorly-dental": {
-   "sha": "65166b48854f655f86c05d6b6db84aac44fe19b7",
+   "sha": "8100208b49b00781412862f64826fa412891bffc",
    "branch": "main"
   },
   "kiorly": {
-   "sha": "81813e85a23be3d508f836bfa79f4cf659aed56c",
+   "sha": "98a467d36368f9c516cf58d1984ab0946e3fa718",
    "branch": "main"
   },
   "clinics-management": {
    "sha": "f9d61ddb7322bcf845aa631b794e2f275d9b29f6",
    "branch": "main",
-   "note": "kiorex branch differs: d8eb5a5877c0d5b9101c56f9718e7d7b874c54be"
+   "kiorexSha": "d8eb5a5877c0d5b9101c56f9718e7d7b874c54be"
   }
  },
  "sharedPackagesObserved": {
@@ -62,17 +62,13 @@
      "version": "1.80.0",
      "sha256": "4f6cb2ff85655de34a708dc4447db1c2b04c9bb6d283bfca389a62e0465623da"
     },
-    "clinics-management:apps/api/package.json": {
-     "version": "1.79.0",
-     "sha256": "8065884fe54e276afc4e4273fd8dfae1f1deb92123160e59ed1444ce240bffff"
+    "kiorly-lab:apps/api/package.json": {
+     "version": "1.75.0",
+     "sha256": "80cb788dc0953a6bb99309091ad5150c9868a40f7a9cda0ebb7eea67e353f436"
     },
     "kiorly-pharmacy:apps/api/package.json": {
      "version": "1.76.0",
      "sha256": "20fa5797a0c10d6cf824915962f9c1e35fe0c20d069d1f267c3b9fb7540b3ec4"
-    },
-    "kiorly-lab:apps/api/package.json": {
-     "version": "1.75.0",
-     "sha256": "80cb788dc0953a6bb99309091ad5150c9868a40f7a9cda0ebb7eea67e353f436"
     },
     "kiorly-radiology:apps/api/package.json": {
      "version": "1.74.0",
@@ -81,6 +77,10 @@
     "kiorly-dental:apps/dental-api/package.json": {
      "version": "1.73.0",
      "sha256": "0f654399482acd9bc7f50059df3ec12d53fa2ada0bdb43be71b6e1200cb6a2e2"
+    },
+    "clinics-management:apps/api/package.json": {
+     "version": "1.79.0",
+     "sha256": "8065884fe54e276afc4e4273fd8dfae1f1deb92123160e59ed1444ce240bffff"
     }
    }
   },
@@ -91,15 +91,15 @@
      "version": "0.20.0",
      "sha256": "e3588b51a76fbafcb77a85b4d94f14dfb6f81fd596c781434c7713da436cba96"
     },
-    "clinics-management:apps/api/package.json": {
+    "kiorex-account:apps/dev-idp/package.json": {
+     "version": "0.10.1",
+     "sha256": "644b9532a77a1bd34fb25bb574db79c651e305e1923e0f59a56012dd57da4c2d"
+    },
+    "kiorly-lab:apps/api/package.json": {
      "version": "0.22.0",
      "sha256": "43c68440831dcacc56e2dbd9afd4e86b5a254bb2a13b962f3b89843c731e96f6"
     },
     "kiorly-pharmacy:apps/api/package.json": {
-     "version": "0.22.0",
-     "sha256": "43c68440831dcacc56e2dbd9afd4e86b5a254bb2a13b962f3b89843c731e96f6"
-    },
-    "kiorly-lab:apps/api/package.json": {
      "version": "0.22.0",
      "sha256": "43c68440831dcacc56e2dbd9afd4e86b5a254bb2a13b962f3b89843c731e96f6"
     },
@@ -119,9 +119,9 @@
      "version": "0.22.0",
      "sha256": "43c68440831dcacc56e2dbd9afd4e86b5a254bb2a13b962f3b89843c731e96f6"
     },
-    "kiorex-account:apps/dev-idp/package.json": {
-     "version": "0.10.1",
-     "sha256": "644b9532a77a1bd34fb25bb574db79c651e305e1923e0f59a56012dd57da4c2d"
+    "clinics-management:apps/api/package.json": {
+     "version": "0.22.0",
+     "sha256": "43c68440831dcacc56e2dbd9afd4e86b5a254bb2a13b962f3b89843c731e96f6"
     }
    }
   },
@@ -132,15 +132,11 @@
      "version": "0.3.0",
      "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3"
     },
-    "clinics-management:apps/api/package.json": {
+    "kiorly-lab:apps/api/package.json": {
      "version": "0.3.0",
      "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3"
     },
     "kiorly-pharmacy:apps/api/package.json": {
-     "version": "0.3.0",
-     "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3"
-    },
-    "kiorly-lab:apps/api/package.json": {
      "version": "0.3.0",
      "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3"
     },
@@ -149,6 +145,10 @@
      "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3"
     },
     "kiorly-dental:apps/dental-api/package.json": {
+     "version": "0.3.0",
+     "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3"
+    },
+    "clinics-management:apps/api/package.json": {
      "version": "0.3.0",
      "sha256": "531b537032255e22e8dd0c071865dbfcf439fba388ae470f50a095c5909389e3"
     }
@@ -161,15 +161,15 @@
      "version": "0.4.0",
      "sha256": "1a2ac100ab43909a3c736d368670b3dc8b62397533699094202c6dd97b67a61a"
     },
-    "clinics-management:apps/api/package.json": {
-     "version": "0.4.0",
-     "sha256": "1a2ac100ab43909a3c736d368670b3dc8b62397533699094202c6dd97b67a61a"
-    },
     "kiorly-pharmacy:apps/api/package.json": {
      "version": "0.4.0",
      "sha256": "1a2ac100ab43909a3c736d368670b3dc8b62397533699094202c6dd97b67a61a"
     },
     "kiorly-dental:apps/dental-api/package.json": {
+     "version": "0.4.0",
+     "sha256": "1a2ac100ab43909a3c736d368670b3dc8b62397533699094202c6dd97b67a61a"
+    },
+    "clinics-management:apps/api/package.json": {
      "version": "0.4.0",
      "sha256": "1a2ac100ab43909a3c736d368670b3dc8b62397533699094202c6dd97b67a61a"
     }
@@ -182,17 +182,13 @@
      "version": "1.2.0",
      "sha256": "0f46f5fb418a369b38df988280e19efdb80f8f1da12b931751840434be4ce685"
     },
-    "clinics-management:apps/api/package.json": {
+    "kiorly-lab:apps/api/package.json": {
      "version": "1.3.0",
      "sha256": "b037f4b6ca6b91acf6d2fc3f5a8766ee880d2ed118a0c5dc74bc05cfd8aff24c"
     },
     "kiorly-pharmacy:apps/api/package.json": {
      "version": "1.2.0",
      "sha256": "0f46f5fb418a369b38df988280e19efdb80f8f1da12b931751840434be4ce685"
-    },
-    "kiorly-lab:apps/api/package.json": {
-     "version": "1.3.0",
-     "sha256": "b037f4b6ca6b91acf6d2fc3f5a8766ee880d2ed118a0c5dc74bc05cfd8aff24c"
     },
     "kiorly-radiology:apps/api/package.json": {
      "version": "1.3.0",
@@ -201,16 +197,16 @@
     "kiorly-dental:apps/dental-api/package.json": {
      "version": "1.3.0",
      "sha256": "23900d28e2671ee6400e1acf06ac9e003e35d1fd1c202b5ecee3d536596f58d7"
+    },
+    "clinics-management:apps/api/package.json": {
+     "version": "1.3.0",
+     "sha256": "b037f4b6ca6b91acf6d2fc3f5a8766ee880d2ed118a0c5dc74bc05cfd8aff24c"
     }
    }
   },
   "@kiorly/vertical-framework": {
    "sourceVersion": "1.14.2",
    "pins": {
-    "clinics-management:apps/api/package.json": {
-     "version": "1.10.0",
-     "sha256": "05b159318a9de07624b84c058af35618dfe1de6c560b2555bde5d87d0d82bd97"
-    },
     "kiorly-pharmacy:apps/api/package.json": {
      "version": "1.4.0",
      "sha256": "ca901e61e77766df7de58db8bbbd34408b651fd89a0146d10883b0dfd218842f"
@@ -222,19 +218,23 @@
     "kiorly-dental:packages/dental-domain/package.json": {
      "version": "1.14.2",
      "sha256": "15bd088f9bf2c12533171bf290e5833d6ab641c5a6208357dd99ebf24856f0ed"
+    },
+    "clinics-management:apps/api/package.json": {
+     "version": "1.10.0",
+     "sha256": "05b159318a9de07624b84c058af35618dfe1de6c560b2555bde5d87d0d82bd97"
     }
    }
   },
   "@kiorly/commerce-kernel": {
    "sourceVersion": "0.1.3",
    "pins": {
-    "kiorly-pharmacy:apps/api/package.json": {
-     "version": "0.1.2",
-     "sha256": "deb826c29091d72d4e9bd304410bd95c2f73da6b269ec1b6446a8e72a6d7d38f"
-    },
     "kiorly-lab:apps/api/package.json": {
      "version": "0.1.0",
      "sha256": "3cecaf92c69c42fc61cb872deec731d259c5ea0bcbcd46f2e6111ac15af22889"
+    },
+    "kiorly-pharmacy:apps/api/package.json": {
+     "version": "0.1.2",
+     "sha256": "deb826c29091d72d4e9bd304410bd95c2f73da6b269ec1b6446a8e72a6d7d38f"
     },
     "kiorly-radiology:apps/api/package.json": {
      "version": "0.1.1",
@@ -257,7 +257,38 @@
   }
  },
  "containerImageDigests": null,
- "databaseMigrations": null,
+ "databaseMigrations": {
+  "kiorex-platform": {
+   "count": 131,
+   "last": "apps/api/prisma/migrations/20270602090000_empi_source_admin/migration.sql",
+   "contentSha256": "271fadca97637357b9ed8b6d7ca6a7e1df3369de7cdf48703ae77f54f6ec2b0e"
+  },
+  "kiorly-lab": {
+   "count": 71,
+   "last": "apps/api/prisma/migrations/20270520090000_fi_action_center/migration.sql",
+   "contentSha256": "f6d53ecc9befbdc17651d5ffb2c1b596da98e286e11e496771ee023be204dc6b"
+  },
+  "kiorly-pharmacy": {
+   "count": 71,
+   "last": "apps/api/prisma/migrations/20270520090000_v42_integrity_actions/migration.sql",
+   "contentSha256": "33d098b6f0480d41fc041f8a0d15106a4951cf2eeaeec87e571d5d4c552bb2ad"
+  },
+  "kiorly-radiology": {
+   "count": 42,
+   "last": "apps/api/migrations/042_patient_phone_optional.sql",
+   "contentSha256": "87b731e59d81f1ca8c0fa644b4da2fc22db71ee870e4240b11d72b5d94181735"
+  },
+  "kiorly-dental": {
+   "count": 18,
+   "last": "apps/dental-api/migrations/018_dob_precision.sql",
+   "contentSha256": "4e81528c5a660005764ff7118ad07afb5dd063b74ce431fc5a6a573a02c7d7c5"
+  },
+  "clinics-management": {
+   "count": 258,
+   "last": "apps/api/prisma/migrations/20270412090000_dashboard_layouts/migration.sql",
+   "contentSha256": "293ece8a38b86db5d06daf4c710294271be63f754ea85c5a6b00b2cfe1a8e967"
+  }
+ },
  "apiContractVersions": null,
  "eventContractVersions": null,
  "configurationVersions": null,
@@ -270,7 +301,159 @@
  "integrationModes": null,
  "evidence": {
   "tests": null,
-  "ci": null,
+  "ci": {
+   "note": "workflow runs found for each observed head; a repository with no entry had none",
+   "runs": {
+    "kiorex-platform": [
+     {
+      "workflow": "Deploy to kx-test",
+      "result": "success",
+      "run": 48561185599
+     },
+     {
+      "workflow": "Deploy to kx-test",
+      "result": "skipped",
+      "run": 48559858365
+     },
+     {
+      "workflow": "ci",
+      "result": "success",
+      "run": 48557636827
+     }
+    ],
+    "kiorex-contracts": [
+     {
+      "workflow": "ci",
+      "result": "success",
+      "run": 48308808157
+     }
+    ],
+    "kiorex-account": [
+     {
+      "workflow": "Deploy to kx-test",
+      "result": "success",
+      "run": 48550168862
+     },
+     {
+      "workflow": "ci",
+      "result": "success",
+      "run": 48548682444
+     }
+    ],
+    "kiorex-patient-identity": [
+     {
+      "workflow": "ci",
+      "result": "success",
+      "run": 48310435663
+     }
+    ],
+    "kiorex-pay-contract": [
+     {
+      "workflow": "security-scan",
+      "result": "success",
+      "run": 47834802383
+     },
+     {
+      "workflow": "security-scan",
+      "result": "success",
+      "run": 47348091746
+     },
+     {
+      "workflow": "ci",
+      "result": "success",
+      "run": 47347955782
+     }
+    ],
+    "kiorex-erx-core": [],
+    "kiorly-lab": [
+     {
+      "workflow": "Deploy to kx-test",
+      "result": "success",
+      "run": 48560763948
+     },
+     {
+      "workflow": "CI",
+      "result": "success",
+      "run": 48559464609
+     }
+    ],
+    "kiorly-pharmacy": [
+     {
+      "workflow": "Deploy to kx-test",
+      "result": "in_progress",
+      "run": 48562983475
+     },
+     {
+      "workflow": "Deploy to kx-test",
+      "result": "skipped",
+      "run": 48561092871
+     },
+     {
+      "workflow": "CI",
+      "result": "success",
+      "run": 48561030305
+     }
+    ],
+    "kiorly-radiology": [
+     {
+      "workflow": "Deploy to kx-test",
+      "result": "queued",
+      "run": 48562322414
+     },
+     {
+      "workflow": "ci",
+      "result": "success",
+      "run": 48561012123
+     },
+     {
+      "workflow": "kiorly-pay-compat",
+      "result": "success",
+      "run": 48561012253
+     },
+     {
+      "workflow": "checkout-integrity",
+      "result": "success",
+      "run": 48561012224
+     }
+    ],
+    "kiorly-dental": [
+     {
+      "workflow": "Deploy to kx-test",
+      "result": "success",
+      "run": 48553404283
+     },
+     {
+      "workflow": "kiorly-pay-compat",
+      "result": "success",
+      "run": 48552429651
+     },
+     {
+      "workflow": "checkout-integrity",
+      "result": "success",
+      "run": 48552429898
+     },
+     {
+      "workflow": "ci",
+      "result": "success",
+      "run": 48552429700
+     }
+    ],
+    "kiorly": [
+     {
+      "workflow": "CI",
+      "result": "success",
+      "run": 48562077108
+     }
+    ],
+    "clinics-management": [
+     {
+      "workflow": "Deploy to AWS",
+      "result": "success",
+      "run": 48533762259
+     }
+    ]
+   }
+  },
   "security": null,
   "recovery": null
  },

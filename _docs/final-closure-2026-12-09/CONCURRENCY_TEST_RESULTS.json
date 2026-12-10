@@ -72,5 +72,69 @@
  "notRun": [
   "product-level concurrency (identity, stock, reservation, claims) pending product sessions",
   "AI budget atomicity"
- ]
+ ],
+ "rerun_2026_12_10": {
+  "environment": "Same shared laptop as 9 Dec, load average about 57 to 80 on 18 cores during the run. Timings are NOT comparable and are not capacity; pass/fail content checks are unaffected.",
+  "outboxInbox": {
+   "events": 3000,
+   "committed": 2684,
+   "abortedTransactions": 316,
+   "outboxRows": 2684,
+   "orphanOutboxRowsFromAbortedTx": 0,
+   "committedWithoutOutboxRow": 0,
+   "appliedEffects": 2684,
+   "duplicatedEffects": 0,
+   "crossOrgEffects": 0,
+   "sentWithoutEffect": 0,
+   "deadOutbound": 0,
+   "deadInbound": 0,
+   "deliveries": 3262,
+   "duplicateDeliveriesAbsorbed": 272,
+   "enqueueMs": 1880,
+   "drainMs": 7504,
+   "eventsPerSecond": 358,
+   "crossOrgReplayReset": 0,
+   "ownOrgReplayReset": 5
+  },
+  "auditChainTamper": {
+   "untouched": {
+    "detected": false,
+    "reasons": []
+   },
+   "editRow": {
+    "detected": true,
+    "reasons": [
+     "HASH_MISMATCH"
+    ]
+   },
+   "deleteRow": {
+    "detected": true,
+    "reasons": [
+     "ROW_COUNT_MISMATCH"
+    ]
+   },
+   "insertBackdatedRow": {
+    "detected": true,
+    "reasons": [
+     "ROW_COUNT_MISMATCH"
+    ]
+   },
+   "deleteSealedCheckpointMiddle": {
+    "detected": true,
+    "reasons": [
+     "SEQ_GAP",
+     "CHECKPOINT_CHAIN_BROKEN",
+     "ROW_COUNT_MISMATCH"
+    ]
+   },
+   "truncateNewestCheckpointAndRows": {
+    "detected": false,
+    "reasons": []
+   }
+  },
+  "residualRisk": "R-QUAL-01 unchanged",
+  "notRun": [
+   "product-level concurrency (identity, stock, reservation, claims) on the final commits"
+  ]
+ }
 }

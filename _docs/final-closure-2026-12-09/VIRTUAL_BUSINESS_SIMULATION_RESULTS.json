@@ -127,5 +127,21 @@
     "sha256": "ce05374ac78c7f4f9656efbba13b0b1fe8f9a4c23059428c8a4dc699bf7a66b4"
    }
   }
+ },
+ "rerun_2026_12_10": {
+  "result": "same seed regenerates byte-identical datasets (every sha256 equal to the manifest above), twice",
+  "extraProblemTypes": {
+   "harness": "platform/qualification/sim/business-extra.mjs",
+   "seed": 20261210,
+   "injected": 180,
+   "normalControls": 180,
+   "oracleMatchesInjected": true
+  },
+  "identityPopulations": "results/empi-10000.json and empi-100000.json re-run 10 Dec; empi-1000000.json is from 9 Dec on library 0.2.3",
+  "notDone": [
+   "loading any business into a product database",
+   "calendar months of activity inside a product",
+   "18-provider rehearsal against running products"
+  ]
  }
 }

@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-10",
+ "scope": "shared detector engine only (platform/engines/fi-detectors.ts), 10 rules",
+ "harness": "platform/qualification/sim/longitudinal.mjs",
+ "seeds": {
+  "20261210": {
+   "ok": true,
+   "months": 12,
+   "injected": 480,
+   "found": 480,
+   "raised": 480,
+   "wrongAmount": 0
+  },
+  "1": {
+   "ok": true,
+   "months": 12,
+   "injected": 480,
+   "found": 480,
+   "raised": 480,
+   "wrongAmount": 0
+  },
+  "777": {
+   "ok": true,
+   "months": 12,
+   "injected": 480,
+   "found": 480,
+   "raised": 480,
+   "wrongAmount": 0
+  },
+  "424242": {
+   "ok": true,
+   "months": 12,
+   "injected": 480,
+   "found": 480,
+   "raised": 480,
+   "wrongAmount": 0
+  },
+  "99": {
+   "ok": true,
+   "months": 12,
+   "injected": 480,
+   "found": 480,
+   "raised": 480,
+   "wrongAmount": 0
+  }
+ },
+ "reading": "Every injected case was found with the stated amount and no near-boundary control was raised. The harness states the same rules the engine implements, so this shows the engine does what its rules say; it says nothing about whether the rules are the right ones, or about any product.",
+ "notQualified": [
+  "precision, recall and false positives through any product adapter or screen",
+  "recommendation appropriateness",
+  "authorisation, execution and outcome verification",
+  "11 of the 21 §100 problem types, which have no shared rule"
+ ]
+}

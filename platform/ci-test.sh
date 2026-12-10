@@ -23,7 +23,7 @@ done
   echo "Not cloned (token cannot read them): \`${missing//|/\`, \`}\`. Skipped test files that depend on them:"
   for f in ${skip[@]+"${skip[@]}"}; do echo "- \`$f\`"; done
   echo ""
-  echo "Ran ${#run[@]} of $(( ${#run[@]} + ${#skip[@]} )) test files. Founder action: grant WORKSPACE_READ_TOKEN read access to the missing repositories (_docs/final-closure-2026-12-09/FOUNDER_ACTIONS_REQUIRED.md)."
+  echo "Ran ${#run[@]} of $(( ${#run[@]} + ${#skip[@]} )) test files. Founder action: set the WORKSPACE_READ_TOKEN secret to a token that can read the missing repositories (_docs/final-closure-2026-12-09/FOUNDER_ACTIONS_REQUIRED.md)."
 } >> "${GITHUB_STEP_SUMMARY:-/dev/stderr}"
 node --test "${run[@]}" || echo "::error::governance tests failed in the partial run"
 for m in ${missing//|/ }; do echo "::error::mandatory repository $m could not be cloned: the governance gate fails"; done
