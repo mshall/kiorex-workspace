@@ -1,6 +1,6 @@
 # Kiorly Pharmacy: V4.2 FINAL qualification
 
-Date: 10 Dec 2026. Repo `kiorly-pharmacy`. Baseline `a21472e`. Build SHA: `21a9c5b` (feature commit `de9ffac`, delivery fix `21a9c5b`).
+Date: 10 Dec 2026. Repo `kiorly-pharmacy`. Baseline `a21472e`. Build SHA: `436a324` (feature commit `de9ffac`, delivery fix `21a9c5b`, insurance date fix `436a324`; `3022935` on top of `21a9c5b` is the card-kit session's Command Center restyle).
 Scope: master prompt section 34. Production is NO-GO. Launch-locked flags stay OFF. No real PHI, payments, claims or messages.
 
 ## Levels used here
@@ -23,6 +23,7 @@ Nothing is claimed at L4 or L5: no signed-in verification on kx-test was done in
 | The same supplier invoice (number and value) posted to payables once; a split delivery of equal value needs a reason and `po.approve` | L3 (screen field not browser-tested) | same file (parallel, case and space variants); `Receiving.tsx` |
 | Overselling and expired-lot prevention (existing guards, now proven in parallel) | L2 | same file |
 | Delivery runs built just before midnight stay nearest-first (the planner's day ends at 24:00; this existed before this pass and failed CI at 23:11 Cairo) | L2 | `delivery.core.ts`; `delivery.node.test.ts`. Runs with time windows keep the real start time (gap 12) |
+| Insurance claim batches, yearly plan limit and batch-file dates follow the Cairo calendar day (they used UTC midnight, so from 00:00 to 02:00 Cairo today's claims fell outside today's batch; this predates this pass) | L2 | `common/dates.ts` (`marketDayStart`); `dates.node.test.ts`; `wc-insurance.e2e.test.ts`, also run with market zones behind and ahead of UTC |
 | Counter customer create, update and import require a name, from the shared pharmacy policy | L2 | same file |
 
 ## Section 34 audit: what already existed
@@ -48,12 +49,12 @@ Found in code with their own tests in this repo; not rebuilt and not re-qualifie
 | Command | Result |
 |---|---|
 | `npm run typecheck`, `npm run lint` | pass |
-| `npm run test:unit -w api` / `npm run test -w web` | 490 pass / 121 pass, 0 fail |
-| `npm run test:e2e -w api` (private fresh database via `TEST_DATABASE_URL`) | 580 pass, 0 fail |
+| `npm run test:unit -w api` / `npm run test -w web` | 493 pass / 121 pass, 0 fail |
+| `npm run test:e2e -w api` (private fresh database via `TEST_DATABASE_URL`) | 581 pass, 0 fail |
 | `npx playwright test e2e/wc-screens.spec.ts` (seeded demo, ports 3140/5240) | 7 of 7 pass. CI browser suites also run locally: sign-in 31/31, Kiorex tab 18/18, security-policy build 2/2 |
 | `openapi:export`, Redocly lint, `docs:check`, production build, dev-test-user bundle check | pass |
-| GitHub CI | `de9ffac`: [failed](https://github.com/mshall/kiorly-pharmacy/actions/runs/48404511684) on the two midnight delivery tests. `21a9c5b`: [success](https://github.com/mshall/kiorly-pharmacy/actions/runs/48409855746) |
-| Deploy to kx-test | `de9ffac`: skipped. `21a9c5b`: [success](https://github.com/mshall/kiorly-pharmacy/actions/runs/48411494198) |
+| GitHub CI | `de9ffac`: [failed](https://github.com/mshall/kiorly-pharmacy/actions/runs/48404511684) on the two midnight delivery tests. `21a9c5b`: [success](https://github.com/mshall/kiorly-pharmacy/actions/runs/48409855746). `3022935`/`30229354`: failed on the insurance date bug (run 48415469236). `436a324`: [success](https://github.com/mshall/kiorly-pharmacy/actions/runs/48449999142) |
+| Deploy to kx-test | `de9ffac`: skipped. `21a9c5b`: [success](https://github.com/mshall/kiorly-pharmacy/actions/runs/48411494198). `436a324`: [success](https://github.com/mshall/kiorly-pharmacy/actions/runs/48451360437) |
 
 ## Gaps left (not VERIFIED_COMPLETE)
 
