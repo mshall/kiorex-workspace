@@ -93,8 +93,8 @@
       "defaultOn": true,
       "launchLocked": false,
       "approval": {
-        "status": "FOUNDER_CONFIRMATION_PENDING",
-        "evidence": "kiorly-radiology 70744e8 (4 Dec 2026) quotes a general founder instruction to make Radiology available like the other verticals; no entry in _docs/founder-approvals/DECISIONS.json (FOUNDER_ACTIONS_REQUIRED FA-02)"
+        "status": "FOUNDER_CONFIRMED_2026_12_10",
+        "evidence": "founder chat 10 Dec 2026, confirm all, flags as they stand (kiorly-radiology 70744e8); _docs/founder-approvals/ANSWERS_2026-12-10.md and DECISIONS.json FA-02"
       }
     },
     "radiology.enterprise_imaging": {
@@ -197,8 +197,8 @@
       "defaultOn": true,
       "launchLocked": false,
       "approval": {
-        "status": "FOUNDER_CONFIRMATION_PENDING",
-        "evidence": "kiorly-radiology 70744e8 (4 Dec 2026) quotes a general founder instruction to make Radiology available like the other verticals; no entry in _docs/founder-approvals/DECISIONS.json (FOUNDER_ACTIONS_REQUIRED FA-02)"
+        "status": "FOUNDER_CONFIRMED_2026_12_10",
+        "evidence": "founder chat 10 Dec 2026, confirm all, flags as they stand (kiorly-radiology 70744e8); _docs/founder-approvals/ANSWERS_2026-12-10.md and DECISIONS.json FA-02"
       }
     },
     "radiology.pacs.managed": {
@@ -269,8 +269,8 @@
       "defaultOn": true,
       "launchLocked": false,
       "approval": {
-        "status": "FOUNDER_CONFIRMATION_PENDING",
-        "evidence": "kiorly-radiology 70744e8 (4 Dec 2026) quotes a general founder instruction to make Radiology available like the other verticals; no entry in _docs/founder-approvals/DECISIONS.json (FOUNDER_ACTIONS_REQUIRED FA-02)"
+        "status": "FOUNDER_CONFIRMED_2026_12_10",
+        "evidence": "founder chat 10 Dec 2026, confirm all, flags as they stand (kiorly-radiology 70744e8); _docs/founder-approvals/ANSWERS_2026-12-10.md and DECISIONS.json FA-02"
       }
     },
     "radiology.referrer_portal": {
@@ -285,8 +285,8 @@
       "defaultOn": false,
       "launchLocked": false,
       "approval": {
-        "status": "FOUNDER_CONFIRMATION_PENDING",
-        "evidence": "kiorly-radiology 70744e8 (4 Dec 2026) quotes a general founder instruction to make Radiology available like the other verticals; no entry in _docs/founder-approvals/DECISIONS.json (FOUNDER_ACTIONS_REQUIRED FA-02)"
+        "status": "FOUNDER_CONFIRMED_2026_12_10",
+        "evidence": "founder chat 10 Dec 2026, confirm all, flags as they stand (kiorly-radiology 70744e8); _docs/founder-approvals/ANSWERS_2026-12-10.md and DECISIONS.json FA-02"
       }
     },
     "radiology.screening_programme": {

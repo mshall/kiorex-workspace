@@ -138,10 +138,10 @@ const KNOWN = {
   7: { currentStatus: "IMPLEMENTED_UNVERIFIED", testPath: "platform/test/", testCommand: "cd platform && npm test", actualResult: "CI, every repository cloned: 412 pass, 0 fail, 4 skipped (416)", ciEvidence: "run 48571420659 (104ff5c)", residualRisk: "To repeat on the release candidate commits; the read token expires" },
   8: { currentStatus: "PARTIAL", sourcePath: dir + "E2E_SKIP_CLASSIFICATION.md", ciEvidence: "run 48454925771 (56a94a1f): 547 passed, 68 skipped; run 48554939785 (8ccb99d): five own-stack jobs passed", residualRisk: "No full run (main step and own stacks together) on a release candidate; test/xp has no CI step" },
   9: { currentStatus: "PARTIAL", sourcePath: dir + "SHARED_PACKAGE_COMPATIBILITY_MATRIX.json", testCommand: "node platform/compat/package-matrix.mjs <checkouts> <out.json>", actualResult: "lockfile integrity matches and runtime imports present; consumer integration tests per version not run" },
-  10: { currentStatus: "EXTERNALLY_BLOCKED", externalDependency: "FA-02", sourcePath: dir + "FEATURE_GATE_GOVERNANCE_REPORT.md", testPath: "platform/test/feature-gates.test.ts" },
+  10: { currentStatus: "PARTIAL", residualRisk: "Catalogue lacks some declared flags; the drift guard covers Radiology only; runtime values unverified", sourcePath: dir + "FEATURE_GATE_GOVERNANCE_REPORT.md", testPath: "platform/test/feature-gates.test.ts" },
   11: { currentStatus: "PARTIAL", externalDependency: "FA-03", residualRisk: "main and kiorex differ; v42/acquisition-binding is in neither" },
-  32: { currentStatus: "EXTERNALLY_BLOCKED", externalDependency: "FA-04 finance-owner approval", sourcePath: ADR },
-  33: { currentStatus: "PARTIAL", externalDependency: "FA-04", sourcePath: dir + "INSURANCE_RCM_FINAL_QUALIFICATION.md" },
+  32: { currentStatus: "PARTIAL", sourcePath: ADR, residualRisk: "Model approved 10 Dec 2026; posting maps not recorded as implemented; amount limits and cut-over date open" },
+  33: { currentStatus: "PARTIAL", sourcePath: dir + "INSURANCE_RCM_FINAL_QUALIFICATION.md" },
   119: { currentStatus: "IMPLEMENTED_UNVERIFIED", sourcePath: dir + "FINAL_CLOSURE_EXECUTION_CHECKPOINT.md" },
   120: { currentStatus: "IMPLEMENTED_UNVERIFIED", sourcePath: dir + "CONSOLIDATED_REQUIREMENT_REGISTRY.json", testPath: "platform/test/requirement-registry.test.ts" },
 };

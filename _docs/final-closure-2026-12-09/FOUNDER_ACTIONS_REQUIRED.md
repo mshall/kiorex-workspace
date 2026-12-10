@@ -11,18 +11,15 @@ renew it before the date chosen when it was created, or the gate turns red again
 
 ## FA-02: confirm the Radiology gates that are ON or unlocked
 
-State: OPEN. The code has had these since `kiorly-radiology` 70744e8 (4 Dec 2026, general availability); there is no matching entry in
-`_docs/founder-approvals/DECISIONS.json`. Nothing was changed.
+State: **DONE**, 10 Dec 2026. The founder confirmed all four as they stand; no flag value changed. Recorded in `platform/registry/feature-gates.json`,
+`_docs/founder-approvals/DECISIONS.json` (FA-02) and `ANSWERS_2026-12-10.md`. Per-organisation runtime values were not inspected (UNVERIFIED).
 
-| Flag | Current | Question |
-|---|---|---|
-| `radiology.enabled` | ON by default, unlocked | confirm |
-| `radiology.queue` | ON by default, unlocked | confirm |
-| `radiology.pacs.dicomweb` | ON by default, unlocked (nothing reachable until a centre connects a PACS) | confirm |
-| `radiology.safety.rule_approval` | OFF, unlocked (a centre may switch it on) | confirm |
-
-Answer "confirm" or name the flags to lock again. The confirmation is then recorded in `platform/registry/feature-gates.json`
-(`approval.status`), which CI compares with the Radiology manifest on every run. Per-organisation runtime values were not inspected (UNVERIFIED).
+| Flag | Confirmed state |
+|---|---|
+| `radiology.enabled` | ON by default, unlocked |
+| `radiology.queue` | ON by default, unlocked |
+| `radiology.pacs.dicomweb` | ON by default, unlocked (nothing reachable until a centre connects a PACS) |
+| `radiology.safety.rule_approval` | OFF, unlocked (a centre may switch it on) |
 
 ## FA-03: approve one small push to the Clinic `main` branch (a push there deploys the live pilot)
 
@@ -36,5 +33,7 @@ trigger) is in **neither** `main` nor `kiorex`. Each needs your approval before 
 
 ## FA-04: approve the accounting model (ADR-113)
 
-State: OPEN. Draft: `_docs/adr/ADR-113-canonical-accounting-model.md` (management accounting only, nothing implemented). Answer its five questions
-with your finance owner or accountant, or say "approved as proposed". Until then claim-to-ledger reconciliation and the revenue definition stay open.
+State: **DONE**, 10 Dec 2026. Approved by the founder: `_docs/adr/ADR-113-canonical-accounting-model.md`, `DECISIONS.json` (ADR-113),
+`ANSWERS_2026-12-10.md`. Nothing is implemented yet.
+
+Still open, not blocking the posting maps: write-off and refund amount limits (until set, each needs a second person), and the cut-over date.

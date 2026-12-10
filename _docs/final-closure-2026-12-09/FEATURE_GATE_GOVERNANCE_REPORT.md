@@ -16,9 +16,9 @@ A manifest or catalogue default is not runtime activation and not a founder appr
 
 ## Radiology (FA-02)
 
-Guarded by `platform/registry/feature-gates.json` and `platform/test/feature-gates.test.ts` (passes). Still `FOUNDER_CONFIRMATION_PENDING`:
-`radiology.enabled`, `radiology.queue`, `radiology.pacs.dicomweb` (default ON, unlocked) and `radiology.safety.rule_approval` (OFF, unlocked).
-`radiology.financial_intelligence` is OFF and launch-locked.
+Guarded by `platform/registry/feature-gates.json` and `platform/test/feature-gates.test.ts` (passes). The founder confirmed on 10 Dec 2026, as they
+stand: `radiology.enabled`, `radiology.queue`, `radiology.pacs.dicomweb` (default ON, unlocked) and `radiology.safety.rule_approval` (OFF, unlocked).
+No flag value changed. `radiology.financial_intelligence` is OFF and launch-locked.
 
 ## Drift found
 

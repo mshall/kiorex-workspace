@@ -82,7 +82,7 @@ contracts `ca33cfb` 48308808157; patient-identity `d30fcc4f` 48310435663; pharma
 | Real product defect found by suite 32 | fixed: a send refused by the notification layer was logged SEND/OK (no duplicate was sent) | platform 141bda9f |
 | Missing mandatory repo | the governance gate FAILS (was: skip). Was red until FA-01, done 10 Dec | workspace 653264c |
 | Package compatibility | `SHARED_PACKAGE_COMPATIBILITY_MATRIX.json` (static: hashes, lockfile integrity, runtime imports). Consumers lag contracts/engines; pay-contract 1.3.0 differs between repos in `.d.ts` files only | workspace f032b33 |
-| Feature-gate drift | `platform/registry/feature-gates.json` + test (Radiology). Caught the new `radiology.financial_intelligence` (OFF, locked) the same day. FA-02 open | workspace 653264c, 73883f6 |
+| Feature-gate drift | `platform/registry/feature-gates.json` + test (Radiology). Caught the new `radiology.financial_intelligence` (OFF, locked) the same day. FA-02 done 10 Dec | workspace 653264c, 73883f6 |
 | Command-center import violation | fixed on Clinic `kiorex`; `main` waits for FA-03 | clinics-management c26bfc26 |
 
 Behaviour the e2e fixes now assume (founder should know): paid Solo includes the staff app; marketplace fees follow the seeded defaults
@@ -135,9 +135,9 @@ Master prompt V4.3 (founder copy, not committed: this repo is public). Other Wav
 | §7 architecture gate | passes in CI since FA-01 (10 Dec) | run 48571420659: 412 pass, 0 fail, 4 skipped |
 | §8 E2E skips | classified; the five suites that had no CI step now have one (run 48554939785, all five passed) | E2E_SKIP_CLASSIFICATION.md |
 | §9 packages | matrix regenerated; no pin changed | SHARED_PACKAGE_COMPATIBILITY_MATRIX.json |
-| §10 flags | drift reported; no flag changed (FA-02 open) | FEATURE_GATE_GOVERNANCE_REPORT.md |
+| §10 flags | drift reported; no flag changed (FA-02 confirmed 10 Dec) | FEATURE_GATE_GOVERNANCE_REPORT.md |
 | §11 branches | reported; nothing pushed to Clinic (FA-03 open) | FOUNDER_ACTIONS_REQUIRED.md |
-| §32 accounting | ADR-113 PROPOSED, awaiting approval (FA-04) | _docs/adr/ADR-113-canonical-accounting-model.md |
+| §32 accounting | ADR-113 accepted by the founder 10 Dec (FA-04 done); not implemented here | _docs/adr/ADR-113-canonical-accounting-model.md |
 | §120 registry | one registry, 214 rows, 110 not yet assessed | CONSOLIDATED_REQUIREMENT_REGISTRY.json (`node platform/registry/requirements-build.mjs`) |
 
 Next executable step: owning sessions classify their NOT_ASSESSED rows in `requirements-build.mjs`; contracts adds the flags missing from its catalogue;

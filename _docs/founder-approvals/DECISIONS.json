@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08T11:34:13.000Z",
+  "updatedAt": "2026-12-10T00:00:00.000Z",
   "source": "canvas:founder-approval-engineering-backlog",
   "sidecarKey": "founder-decisions-v1",
-  "note": "Synced from canvas 7 Dec 2026; nine needs_choice items answered by founder same day (R08,R09,G-XP-01,field-offline,FD-R05,review-markup,commission-link,new-market partial,enterprise-leads). Flags/live Pay/messaging not turned on where prerequisites remain. Founder answers 8 Dec 2026 in ANSWERS_2026-12-08.md (R08 flipped to disallow; enrolment draft approved; OB-19 audience; OB-37 founder+ops; pdf-font Noto; kiorly-finance holders). Open forks closed 8 Dec 2026 by founder “close any remaining open item”: FD-R05=F2; field-offline=O1; money-attribution binding=72h delisted=410; OB-19 alarms=no.",
+  "note": "Synced from canvas 7 Dec 2026; nine needs_choice items answered by founder same day (R08,R09,G-XP-01,field-offline,FD-R05,review-markup,commission-link,new-market partial,enterprise-leads). Flags/live Pay/messaging not turned on where prerequisites remain. Founder answers 8 Dec 2026 in ANSWERS_2026-12-08.md (R08 flipped to disallow; enrolment draft approved; OB-19 audience; OB-37 founder+ops; pdf-font Noto; kiorly-finance holders). Open forks closed 8 Dec 2026 by founder “close any remaining open item”: FD-R05=F2; field-offline=O1; money-attribution binding=72h delisted=410; OB-19 alarms=no. 10 Dec 2026: ADR-113 and FA-02 added from founder chat, see ANSWERS_2026-12-10.md.",
   "counts": {
-    "total": 110,
-    "approve": 89,
+    "total": 112,
+    "approve": 91,
     "approve_build_only": 0,
     "postpone": 0,
     "reject": 0,
@@ -1662,6 +1662,36 @@
       "execution": {
         "state": "recorded",
         "next": "Default costPerMarketDayMinor=1_000_000. Configure COST_CAP_ALERT_EMAILS and COST_CAP_ALERT_PHONES on each environment. Live messaging still needs hub REAL mode."
+      }
+    },
+    "ADR-113": {
+      "status": "approve",
+      "note": "Approved as the suggested answers; Dental delivery is procedure completed. Open: amount limits, cut-over date.",
+      "updatedAt": "2026-12-10T00:00:00.000Z",
+      "area": "Finance",
+      "title": "Canonical accounting model (management accounting)",
+      "what": "ADR-113 posting contract and its five questions (FA-04).",
+      "youDo": "Set write-off and refund amount limits, and the cut-over date.",
+      "doneWhen": "Each product has a posting map and the cut-over date is set.",
+      "engStateAtTriage": "Not a canvas item; answered in chat",
+      "execution": {
+        "state": "not_started",
+        "next": "Products map their records to the approved rules; the new view stays off until the cut-over date is chosen."
+      }
+    },
+    "FA-02": {
+      "status": "approve",
+      "note": "Confirm all.",
+      "updatedAt": "2026-12-10T00:00:00.000Z",
+      "area": "Radiology",
+      "title": "Confirm the Radiology gates as they stand",
+      "what": "radiology.enabled, queue and pacs.dicomweb ON and unlocked; safety.rule_approval OFF and unlocked.",
+      "youDo": "Nothing.",
+      "doneWhen": "Recorded in platform/registry/feature-gates.json.",
+      "engStateAtTriage": "Not a canvas item; answered in chat",
+      "execution": {
+        "state": "recorded",
+        "next": "No flag value changes. Per-organisation runtime values not inspected."
       }
     }
   }

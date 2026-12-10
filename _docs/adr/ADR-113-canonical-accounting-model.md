@@ -1,6 +1,6 @@
 # ADR-113: Canonical accounting model (management accounting)
 
-**Status: PROPOSED (10 Dec 2026). Awaiting founder and finance-owner approval (FA-04). Nothing here is implemented or changes any running behaviour.**
+**Status: ACCEPTED. Approved by the founder on 10 Dec 2026 (FA-04, [record](../founder-approvals/ANSWERS_2026-12-10.md)). No separate finance owner or accountant review is recorded. Nothing here is implemented or changes any running behaviour.**
 
 ## Context
 
@@ -12,7 +12,7 @@ definition. It creates **no new ledger**: it is a posting contract that each exi
 Limits: management accounting only. No statutory accounting, tax treatment or filing is decided or assumed here (providers file their own taxes,
 ADR-011). VAT is left out of the examples on purpose.
 
-## Decision (proposed)
+## Decision
 
 1. **Revenue is recognised when the service is delivered** (accrual), at the agreed price after agreed discounts. Money received is not revenue.
 2. **Collecting a receivable reduces the receivable.** It never creates revenue.
@@ -69,16 +69,23 @@ Dr Customer deposits 300 / Cr Patient receivable 300. Result: revenue 1,000 on t
   remittance arrives and receivables sit outside the books.
 - **Hybrid** (cash for self-pay, accrual for insured). Two definitions of one number; reports cannot be added up.
 
-## Consequences if approved
+## Consequences
 
 - Each product writes a posting map from its own records to these events; reports that now read collections as revenue are renamed or re-based.
 - No history is rewritten. A cut-over date is chosen; earlier periods keep their old definition and are labelled.
 - Claim-to-ledger reconciliation can then be defined: receivable opened = settled + adjusted + transferred + written off + still open.
 
-## Questions for the finance owner (FA-04)
+## Approved answers (10 Dec 2026)
 
-1. Accrual (recommended) or cash basis for management reports?
-2. When is a service "delivered" for each product (visit closed, report released, goods handed over)?
-3. May a payer shortfall ever be moved to the patient, and who approves it?
-4. Who may approve write-offs and refunds, and up to what amount?
-5. Cut-over date and whether past periods are restated (proposed: not restated).
+| Question | Decision |
+|---|---|
+| Accrual or cash basis for management reports | Accrual: revenue when the service is delivered |
+| When a service is delivered | Clinic: visit closed. Lab and Radiology: report released. Pharmacy: goods handed over. Dental: procedure marked completed |
+| May a payer shortfall be moved to the patient | Only where the contract allows, approved by a finance manager |
+| Who approves write-offs and refunds | One person requests and a different person approves. No amount limits are set |
+| Cut-over | The first day of a month after this is built. Past periods are not restated |
+
+## Open points
+
+- **Amount limits** for write-offs and refunds. Until limits are set, every write-off and refund needs the second person.
+- **Cut-over date.** Chosen once the posting maps are built.

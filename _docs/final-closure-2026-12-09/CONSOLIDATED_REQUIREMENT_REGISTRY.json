@@ -10,12 +10,12 @@
  ],
  "count": 214,
  "countsByStatus": {
-  "PARTIAL": 126,
+  "PARTIAL": 128,
   "IMPLEMENTED_UNVERIFIED": 67,
-  "EXTERNALLY_BLOCKED": 10,
   "MISSING": 7,
   "SHALLOW_IMPLEMENTATION": 1,
-  "DISCONNECTED": 3
+  "DISCONNECTED": 3,
+  "EXTERNALLY_BLOCKED": 8
  },
  "requirements": [
   {
@@ -171,7 +171,7 @@
    "priority": "P0",
    "acceptanceCriteria": "As V4.3 §10 (founder copy); evidence recorded in these fields",
    "baselineStatus": null,
-   "currentStatus": "EXTERNALLY_BLOCKED",
+   "currentStatus": "PARTIAL",
    "statusBasis": "ASSESSED_2026_12_10",
    "owner": null,
    "repository": null,
@@ -188,8 +188,8 @@
    "ciEvidence": null,
    "runtimeEvidence": null,
    "featureFlag": null,
-   "externalDependency": "FA-02",
-   "residualRisk": null,
+   "externalDependency": null,
+   "residualRisk": "Catalogue lacks some declared flags; the drift guard covers Radiology only; runtime values unverified",
    "releaseDecision": null
   },
   {
@@ -809,7 +809,7 @@
    "priority": "P0",
    "acceptanceCriteria": "As V4.3 §32 (founder copy); evidence recorded in these fields",
    "baselineStatus": null,
-   "currentStatus": "EXTERNALLY_BLOCKED",
+   "currentStatus": "PARTIAL",
    "statusBasis": "ASSESSED_2026_12_10",
    "owner": null,
    "repository": null,
@@ -826,8 +826,8 @@
    "ciEvidence": null,
    "runtimeEvidence": null,
    "featureFlag": null,
-   "externalDependency": "FA-04 finance-owner approval",
-   "residualRisk": null,
+   "externalDependency": null,
+   "residualRisk": "Model approved 10 Dec 2026; posting maps not recorded as implemented; amount limits and cut-over date open",
    "releaseDecision": null
   },
   {
@@ -855,7 +855,7 @@
    "ciEvidence": null,
    "runtimeEvidence": null,
    "featureFlag": null,
-   "externalDependency": "FA-04",
+   "externalDependency": null,
    "residualRisk": null,
    "releaseDecision": null
   },
