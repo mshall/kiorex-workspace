@@ -67,7 +67,8 @@ jobs:
       - name: e2e 01..49
         run: cd kiorex-v2/e2e && npx vitest run
       - name: 11-nurse-lab (own stack)
-        run: cd kiorex-v2/e2e && npm run test:nurse
+        # the isolated stacks (nurse, security) build the Clinic from a throw-away clone of its `kiorex` branch, never from the checkout itself
+        run: cd kiorex-v2/e2e && scripts/clinic-clone.sh && npm run test:nurse
       - name: 30-security (isolated production-mode stack)
         run: cd kiorex-v2/e2e && npm run test:security
       - name: booking widget against the real Passport popup
