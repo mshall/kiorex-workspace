@@ -54,7 +54,7 @@ d('39b. Corporate benefit in Kiorex Pay on the real private stack', () => {
   });
   it('ops: the payments connection check and the settings answer mock-safe, with references and no secret value', async () => {
     const chk = await kiorex(ops, 'GET', '/admin/payments/connection-check'); expect(chk.status).toBe(200);
-    expect(chk.body.mode).toBe('mock'); expect(chk.body.psps.map((x: any) => x.psp)).toEqual(['paymob', 'fawry', 'instapay', 'card', 'bank_ipn']) /* bank_ipn: the Kiorly Pay unified layer's bank / IPN adapter */;
+    expect(chk.body.mode).toBe('mock'); expect(chk.body.psps.map((x: any) => x.psp)).toEqual(['paymob', 'fawry', 'instapay', 'card', 'bank_ipn', 'stripe', 'kiorex_pay']) /* every PSP the platform declares (pay/psp-config.ts) */;
     expect(JSON.stringify(chk.body)).not.toMatch(/sk_(test|live)_|whsec_/); expect(chk.body.psps[0].webhook.url).toContain('/pay/webhooks/paymob');
     expect((await kiorex(ops, 'GET', '/admin/payments/test-scenarios')).body.length).toBeGreaterThanOrEqual(14);
     expect((await kiorex(p1, 'GET', '/admin/payments/connection-check')).status).toBe(403);

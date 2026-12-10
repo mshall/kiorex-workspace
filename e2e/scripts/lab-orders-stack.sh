@@ -35,8 +35,8 @@ for d in "${DBS[@]}"; do [ "$(psqlx "select 1 from pg_database where datname='$d
 
 # --- build to .e2e-dist (the shared dist/ of other agents' running servers is never touched)
 (cd "$CLINIC_DIR/apps/api" && DATABASE_URL="$(U kiorly_e2e12)" npx prisma generate >/dev/null && npx tsc -p tsconfig.build.json --outDir .e2e-dist && cp -R dist/assistant .e2e-dist/ 2>/dev/null || true) > "$LOGS/e2e12-build-clinic.log" 2>&1
-(cd "$ROOT/kiorex-platform/apps/api" && npx prisma generate >/dev/null && npx tsc -p tsconfig.build.json --outDir .e2e-dist) > "$LOGS/e2e12-build-kiorex.log" 2>&1
-(cd "$ROOT/kiorly-lab/apps/api" && npx prisma generate >/dev/null && npx tsc -p tsconfig.build.json --outDir .e2e-dist) > "$LOGS/e2e12-build-lab.log" 2>&1
+(cd "$ROOT/kiorex-platform/apps/api" && DATABASE_URL="$(U kiorex_e2e12)" npx prisma generate >/dev/null && npx tsc -p tsconfig.build.json --outDir .e2e-dist) > "$LOGS/e2e12-build-kiorex.log" 2>&1
+(cd "$ROOT/kiorly-lab/apps/api" && DATABASE_URL="$(U kiorly_lab_e2e12)" npx prisma generate >/dev/null && npx tsc -p tsconfig.build.json --outDir .e2e-dist) > "$LOGS/e2e12-build-lab.log" 2>&1
 
 # --- migrate + seed (idempotent). A failing migrate/seed is fatal and loud: print the log tail and exit non-zero (never continue with a half-seeded DB).
 seed_failed() { echo "!! $1 migrate/seed FAILED - last lines of $2:" >&2; tail -40 "$2" >&2; exit 1; }
