@@ -124,3 +124,21 @@ Qualification: `PROVIDER_ONBOARDING_QUALIFICATION.md`, `PATIENT_ACQUISITION_QUAL
 - CI run 48418519102 (d5a71fec): all jobs green except `api`: one failure, `dental-care.int.spec.ts` unlink returned 500 instead of 404; 10/10 passed in three local runs; cause UNVERIFIED (treat as intermittent until reproduced).
 - Later commits by other sessions are red for other reasons: run 48423378382 (40b34f2d) `api` fails KXM-AC-03 dependants and five imaging results proxy results; run 48424916661 (f82a6107) `secrets` fails.
 - Clinic fixes remain on branch `v42/acquisition-binding` (9e93678a, 868439f2), not merged: a merge to `main` deploys the live pilot and needs founder approval.
+
+## V4.3 Wave 1: gates stream (10 Dec 2026)
+
+Master prompt V4.3 (founder copy, not committed: this repo is public). Other Wave 1 streams (platform, finance, clinic) record their own results.
+
+| Requirement | State | Evidence |
+|---|---|---|
+| §6 CI | latest completed runs green on Platform 83ebf62f, Clinic f9d61ddb, Dental 33db2134, Radiology 4a103d46, Lab d4d678bb, Pharmacy abe0df06, contracts ca33cfb, identity d30fcc4; workspace `architecture` red (FA-01 only) | runs 48533384231, 48533762259, 48533998376, 48535334766 |
+| §7 architecture gate | EXTERNALLY_BLOCKED (FA-01) | local with all repos: 407 pass, 0 fail, 3 skipped |
+| §8 E2E skips | classified; five suites (31 tests) have no CI step | E2E_SKIP_CLASSIFICATION.md |
+| §9 packages | matrix regenerated; no pin changed | SHARED_PACKAGE_COMPATIBILITY_MATRIX.json |
+| §10 flags | drift reported; no flag changed (FA-02 open) | FEATURE_GATE_GOVERNANCE_REPORT.md |
+| §11 branches | reported; nothing pushed to Clinic (FA-03 open) | FOUNDER_ACTIONS_REQUIRED.md |
+| §32 accounting | ADR-113 PROPOSED, awaiting approval (FA-04) | _docs/adr/ADR-113-canonical-accounting-model.md |
+| §120 registry | one registry, 214 rows, 110 not yet assessed | CONSOLIDATED_REQUIREMENT_REGISTRY.json (`node platform/registry/requirements-build.mjs`) |
+
+Next executable step: owning sessions classify their NOT_ASSESSED rows in `requirements-build.mjs`; contracts adds the flags missing from its catalogue;
+add the five unrun E2E stacks to `e2e.yml` and run the full regression on the release candidate. No deployment was made by this stream.
