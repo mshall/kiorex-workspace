@@ -43,8 +43,8 @@ Contrast is checked by `_brand/cards/cards.node.test.cjs` in both themes (button
 | Area | State |
 |---|---|
 | Paper cards in platform web and Ops, Lab, Pharmacy, Radiology, Dental, Passport, staff app | on `main` (earlier card work) |
-| Clinic web cards | branch `cards/adopt` / `cards/adopt-kiorex`, **not merged** |
-| Dashboard engine and editor | BUILT, FIXTURE_TESTED; first use: Ops admin overview, kiorex-platform pull request 19 (**not merged** at 10 Dec) |
+| Clinic web cards | merged to `main` and `kiorex` (founder approved the live deploy, 10 Dec) |
+| Dashboard engine and editor | BUILT, FIXTURE_TESTED; first use: Ops admin overview, merged in kiorex-platform pull request 19 |
 | Layout preference storage | platform pull request 19 adds `DashboardLayout` for the Ops console; missing in every other product |
 | Tables, forms, dialogs, navigation, marketing pages in Paper | not started |
 | Route-level coverage matrix, roles, data adapters, performance and accessibility baselines, before screenshots, reference run | **not done** |
@@ -59,7 +59,7 @@ Contrast is checked by `_brand/cards/cards.node.test.cjs` in both themes (button
 ## Next
 
 1. Founder: confirm the template terms.
-2. Merge pull request 19 once its checks pass, then the next consumer.
+2. Next dashboard-engine consumer (pull request 19 is merged).
 3. Route matrix and baselines per product, then Phase D in the brief's order.
 
 ## Final step of the redesign: the top bar (founder, 10 Dec 2026)
@@ -69,4 +69,5 @@ Relayed by the coordinator session; the founder's words: "After the redesign ses
 - Applies to every product shell, as the **last** step: search field, organisation name and plan/package, theme switch, language switch, in EN and AR, light and dark, desktop and mobile.
 - Real organisation name and package from existing data; existing search behaviour. A product with no search backend is reported, not given a dead field.
 - Nothing else in the bar (notifications, account menu, sign-out, site or role switchers, urgent alerts) is deleted. First list per product what is there today and where it would go, and **ask the founder before moving or removing any of it**.
-- Status: PLANNED, not started.
+- Founder, 10 Dec: Theme and Language stay visible in the bar on all screen sizes (not behind a menu or drawer).
+- Status: Pharmacy, Lab and Clinic done and pushed; platform web and Ops already show theme and language. Still missing, by design not faked: no search field in platform web, Ops, Radiology, Dental; no plan/package in Radiology and Dental bars; patients have no organisation or package.
