@@ -1,0 +1,210 @@
+{
+ "programme": "Surgical Care & Medical Tourism 2.0",
+ "asOf": "2026-12-10",
+ "method": "code inventory of kiorex-platform main ca0cac39 and shared engines; IMPLEMENTED_UNVERIFIED means code and tests exist but were not re-run here",
+ "requirements": [
+  {
+   "id": "SMT-01",
+   "wave": 1,
+   "capability": "Canonical practitioner identity registry",
+   "status": "MISSING",
+   "notes": "Kiorex Provider rows are marketplace listing projections keyed by Kiorly listing id; no cross-product practitioner record or licence identifiers"
+  },
+  {
+   "id": "SMT-02",
+   "wave": 1,
+   "capability": "Canonical facility / branch identity registry",
+   "status": "MISSING",
+   "notes": "facilityRef on surgical rows is an opaque string; no facility record"
+  },
+  {
+   "id": "SMT-03",
+   "wave": 1,
+   "capability": "Duplicate provider resolution (candidates, merge, unmerge)",
+   "status": "MISSING",
+   "notes": ""
+  },
+  {
+   "id": "SMT-04",
+   "wave": 1,
+   "capability": "Practitioner-facility affiliation with counterparty approval and lifecycle",
+   "status": "MISSING",
+   "notes": ""
+  },
+  {
+   "id": "SMT-05",
+   "wave": 1,
+   "capability": "Procedure- and branch-specific clinical privileges registry",
+   "status": "PARTIAL",
+   "notes": "Per-case credential and privilege evidence verified by a second principal; shared evaluator in @kiorex/engines surgical-readiness; no standing registry"
+  },
+  {
+   "id": "SMT-06",
+   "wave": 1,
+   "capability": "Canonical eligibility evaluator with reason codes",
+   "status": "PARTIAL",
+   "notes": "Readiness is evaluated per case; discovery, package, quotation and booking do not consult a registry"
+  },
+  {
+   "id": "SMT-07",
+   "wave": 2,
+   "capability": "Procedure catalogue with maker-checker publish",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "notes": "surgical-care procedures routes; covered by platform integration tests, not re-run in this wave"
+  },
+  {
+   "id": "SMT-08",
+   "wave": 2,
+   "capability": "Surgeon-first / hospital-first / procedure-first discovery",
+   "status": "MISSING",
+   "notes": "No surgeon or hospital profile bound to eligibility"
+  },
+  {
+   "id": "SMT-09",
+   "wave": 2,
+   "capability": "Surgical case lifecycle and journey",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "notes": "SurgicalCase, assignment, assessment, discharge, follow-up routes"
+  },
+  {
+   "id": "SMT-10",
+   "wave": 2,
+   "capability": "Versioned quotations bound to acceptance",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "notes": "SurgicalQuotation quoteHash, revision, supersedes; fee components not split by responsible merchant"
+  },
+  {
+   "id": "SMT-11",
+   "wave": 2,
+   "capability": "Facility resource reservation without overlap",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "notes": "SurgicalFacilityHold, SurgicalFacilityResource"
+  },
+  {
+   "id": "SMT-12",
+   "wave": 2,
+   "capability": "Clinical readiness independent of payment and travel",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "notes": "assigned-clinician evidence and step-up"
+  },
+  {
+   "id": "SMT-13",
+   "wave": 3,
+   "capability": "Medical tourism company onboarding and verification",
+   "status": "MISSING",
+   "notes": "Travel partners are ops-granted scope rows only"
+  },
+  {
+   "id": "SMT-14",
+   "wave": 3,
+   "capability": "Agency commercial agreements, multi-agency",
+   "status": "MISSING",
+   "notes": ""
+  },
+  {
+   "id": "SMT-15",
+   "wave": 3,
+   "capability": "Agency packages, publication, comparison",
+   "status": "PARTIAL",
+   "notes": "SurgicalPackageTemplate is platform-ops authored; no agency owner or responsible party per component"
+  },
+  {
+   "id": "SMT-16",
+   "wave": 3,
+   "capability": "Agency standalone workspace and private CRM",
+   "status": "MISSING",
+   "notes": ""
+  },
+  {
+   "id": "SMT-17",
+   "wave": 4,
+   "capability": "Immutable acquisition attribution and correction",
+   "status": "MISSING",
+   "notes": "GrowthAttributionDecision is marketing attribution, not contractual"
+  },
+  {
+   "id": "SMT-18",
+   "wave": 4,
+   "capability": "Contractual fee entitlement and agreement snapshots",
+   "status": "PARTIAL",
+   "notes": "commissions and marketplace commission accrual exist for consultations; nothing for surgical or travel agreements"
+  },
+  {
+   "id": "SMT-19",
+   "wave": 4,
+   "capability": "Completion evidence from independent sources",
+   "status": "PARTIAL",
+   "notes": "clinical procedure phase only; no source provenance or confidence states"
+  },
+  {
+   "id": "SMT-20",
+   "wave": 4,
+   "capability": "Partner statements and reconciliation",
+   "status": "MISSING",
+   "notes": "generic ReconciliationRun and engines reconcile module to reuse"
+  },
+  {
+   "id": "SMT-21",
+   "wave": 4,
+   "capability": "Leakage detection rules and revenue-assurance workspace",
+   "status": "MISSING",
+   "notes": ""
+  },
+  {
+   "id": "SMT-22",
+   "wave": 4,
+   "capability": "Investigations and commercial disputes",
+   "status": "MISSING",
+   "notes": "ReliabilityDispute and PaymentDispute cover other domains"
+  },
+  {
+   "id": "SMT-23",
+   "wave": 4,
+   "capability": "Case payment ledger and allocation",
+   "status": "IMPLEMENTED_UNVERIFIED",
+   "notes": "SurgicalPaymentState and Entry; fixture payments only"
+  },
+  {
+   "id": "SMT-24",
+   "wave": 5,
+   "capability": "Itinerary, hotel, fleet, driver, coordinator management",
+   "status": "PARTIAL",
+   "notes": "SurgicalTravelReservation and disruptions only"
+  },
+  {
+   "id": "SMT-25",
+   "wave": 6,
+   "capability": "Hospital partner portal",
+   "status": "PARTIAL",
+   "notes": "SurgicalHospitalPortalPage and partner case list"
+  },
+  {
+   "id": "SMT-26",
+   "wave": 6,
+   "capability": "Surgeon workspace",
+   "status": "MISSING",
+   "notes": ""
+  },
+  {
+   "id": "SMT-27",
+   "wave": 6,
+   "capability": "Agency financial intelligence, action center, digital twin",
+   "status": "MISSING",
+   "notes": "shared engines exist; no agency adoption"
+  },
+  {
+   "id": "SMT-28",
+   "wave": 7,
+   "capability": "Synthetic ecosystem and leakage simulation",
+   "status": "MISSING",
+   "notes": ""
+  },
+  {
+   "id": "SMT-29",
+   "wave": 8,
+   "capability": "Release and deployment of V2",
+   "status": "MISSING",
+   "notes": "kiorex.surgical_care and kiorex.surgical_travel stay OFF (gate locked)"
+  }
+ ]
+}

@@ -23,9 +23,9 @@ const lumRatio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - 
 const mix = (over, under, a) => over.map((c, i) => c * a + under[i] * (1 - a));
 for (const [name, t] of [["light", light], ["dark", dark]]) {
   test(`${name}: primary text is readable on tinted rows and pills`, () => {
-    for (const bg of ["card", "popover", "background"]) for (const [tint, a] of [["danger-text", 0.14], ["primary", 0.1]]) {
-      const r = lumRatio(hsl(t.primary), mix(hsl(t[tint]), hsl(t[bg]), a));
-      assert.ok(r >= 4.5, `primary on ${tint}/${a} over ${bg}: ${r.toFixed(2)}`);
+    for (const bg of ["card", "popover", "background"]) for (const [fg, tint, a] of [["primary", "danger-text", 0.14], ["primary", "primary", 0.1], ["danger-text", "danger-text", 0.14]]) {
+      const r = lumRatio(hsl(t[fg]), mix(hsl(t[tint]), hsl(t[bg]), a));
+      assert.ok(r >= 4.5, `${fg} on ${tint}/${a} over ${bg}: ${r.toFixed(2)}`);
     }
   });
 }
