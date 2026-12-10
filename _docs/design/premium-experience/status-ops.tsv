@@ -1,1 +1,65 @@
 id	status	evidence (PR, commit, test, path)	note
+PX-001	PARTIAL	ledger.tsv; REPORT.md	tracked; open items remain with their owners
+PX-004	BUILT	PR map in REPORT.md	no flag, data, message, payment, production deploy or force push
+PX-005	BUILT	PR map in REPORT.md	no flag, data, message, payment, production deploy or force push
+PX-006	BUILT	rights/RIGHTS.md; vh.py reports no unsafe entries	
+PX-009	PARTIAL	ledger.tsv; REPORT.md	tracked; open items remain with their owners
+PX-010	PARTIAL	BASELINE.md; baseline/metrics.json	public and sign-in pages only; no video, screen reader or signed-in captures
+PX-011	PARTIAL	BASELINE.md deployment mapping	canonical repos taken from the handoff; legacy repos not re-audited
+PX-012	PARTIAL	BASELINE.md; baseline/metrics.json	public and sign-in pages only; no video, screen reader or signed-in captures
+PX-013	PARTIAL	BASELINE.md; baseline/metrics.json	public and sign-in pages only; no video, screen reader or signed-in captures
+PX-019	FIXTURE_TESTED	kiorly-dental PR 2	sticky header finding is a screenshot artefact; chart, figures and messages fixed
+PX-021	BUILT	rights/RIGHTS.md; vh.py reports no unsafe entries	
+PX-022	PARTIAL	BASELINE.md deployment mapping	canonical repos taken from the handoff; legacy repos not re-audited
+PX-023	PARTIAL	BASELINE.md; baseline/metrics.json	public and sign-in pages only; no video, screen reader or signed-in captures
+PX-024	BUILT	routes.tsv (603 screens), ledger.tsv	review coverage is 10 live pages of 603 inventoried screens
+PX-025	BUILT	rights/RIGHTS.md, LICENSE_MANIFEST.json	
+PX-026	BLOCKED	rights/RIGHTS.md F1-F3	founder and vendor
+PX-027	BUILT	rights/RIGHTS.md, LICENSE_MANIFEST.json	
+PX-028	PARTIAL	rights/check-vendor-source.sh (clean in nine public repos)	not yet in product CI; Clinic SBOM failed
+PX-029	BLOCKED	rights/RIGHTS.md permitted route	needs F1 and approval to create a private repository
+PX-030	BLOCKED	rights/RIGHTS.md permitted route	needs F1 and approval to create a private repository
+PX-032	BUILT	rights/RIGHTS.md; vh.py reports no unsafe entries	
+PX-041	PARTIAL	kiorly-dental PR 2; command center report	
+PX-042	PARTIAL	health-twin sessions	engine private; not re-verified here
+PX-075	PLANNED		waits for the landing event taxonomy
+PX-079	UNVERIFIED	OPERATIONAL_REVIEW.md	
+PX-080	PARTIAL	health-twin sessions	engine private; not re-verified here
+PX-082	UNVERIFIED	OPERATIONAL_REVIEW.md	
+PX-083	FIXTURE_TESTED	kiorly-dental web.e2e 3D teeth test	dental reviewer pending
+PX-089	PARTIAL	routes.tsv	per-route result not recorded
+PX-100	PARTIAL	OPERATIONAL_REVIEW.md	source review only
+PX-101	PARTIAL	OPERATIONAL_REVIEW.md	source review only
+PX-102	PARTIAL	OPERATIONAL_REVIEW.md	source review only
+PX-103	PARTIAL	kiorly-dental PR 2; command center report	
+PX-104	PARTIAL	OPERATIONAL_REVIEW.md	source review only
+PX-105	PARTIAL	OPERATIONAL_REVIEW.md	source review only
+PX-106	PARTIAL	OPERATIONAL_REVIEW.md	equipment downtime has no staff screen
+PX-107	PARTIAL	OPERATIONAL_REVIEW.md	source review only
+PX-108	PARTIAL	OPERATIONAL_REVIEW.md	source review only
+PX-109	PARTIAL	OPERATIONAL_REVIEW.md	source review only
+PX-112	PARTIAL	baseline/acceptance-before.json	before numbers only; no memory-after-mounts on 3D scenes beyond 20 reloads, no Lighthouse, no devices
+PX-115	PARTIAL	axe in capture; dental browser suite	no manual screen-reader pass
+PX-118	PARTIAL	acceptance run: no external hosts, test noindex; vendor-file check	no new negative authorization tests
+PX-119	PARTIAL	ledger.tsv; REPORT.md	tracked; open items remain with their owners
+PX-120	PARTIAL	BASELINE.md, ledger.tsv, rights/	no interaction videos
+PX-125	UNVERIFIED		only Dental web and Kiorly Home were exercised
+PX-126	PARTIAL	acceptance.mjs, capture.mjs	Chrome only; no Safari, Firefox or real phones
+PX-127	PARTIAL	REPORT.md	pull requests; test smoke after merge not yet done
+PX-128	PARTIAL	ledger.tsv; REPORT.md	tracked; open items remain with their owners
+PX-129	PARTIAL	ledger.tsv; REPORT.md	tracked; open items remain with their owners
+PX-131	PARTIAL	acceptance.mjs, capture.mjs	Chrome only; no Safari, Firefox or real phones
+PX-136	UNVERIFIED		only Dental web and Kiorly Home were exercised
+PX-137	UNVERIFIED		only Dental web and Kiorly Home were exercised
+PX-138	BUILT	SCORECARD.md	deliberately unscored; NOT_READY
+PX-139	BUILT	REPORT.md	
+PX-140	BUILT	REPORT.md	
+PX-141	BUILT	REPORT.md	
+PX-144	PARTIAL	BASELINE.md, baseline/, acceptance	after captures pending
+PX-145	PARTIAL	BASELINE.md, baseline/, acceptance	after captures pending
+PX-146	PARTIAL	BASELINE.md, baseline/, acceptance	after captures pending
+PX-147	BUILT	SCORECARD.md	deliberately unscored; NOT_READY
+PX-148	PARTIAL	REPORT.md	pull requests; test smoke after merge not yet done
+PX-149	BUILT	REPORT.md	
+PX-150	BUILT	REPORT.md	
+PX-151	PARTIAL	ledger.tsv; REPORT.md	tracked; open items remain with their owners

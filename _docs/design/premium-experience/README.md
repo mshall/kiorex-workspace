@@ -5,6 +5,8 @@ Incremental visual/UX assignment over the existing platform. Status words are th
 
 - `requirements.tsv`: every requirement of the founder's master prompt, with the prompt line numbers, gate, priority and one accountable owner.
 - `status-<owner>.tsv`: each owner reports only in their own file (`id`, `status`, `evidence`, `note`).
+- `REPORT.md` (start here), `SCORECARD.md`, `BASELINE.md`, `ledger.tsv`, `routes.tsv`, `OPERATIONAL_REVIEW.md`, `rights/`.
+- `capture.mjs` and `acceptance.mjs`: repeat the before measurements.
 - `check-coverage.mjs <path to the private prompt>`: fails if a prompt line has no requirement or a status names an unknown id.
 
 ## Owners
