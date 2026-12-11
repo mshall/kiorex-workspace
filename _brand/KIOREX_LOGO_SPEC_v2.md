@@ -4,7 +4,7 @@ Scope: **Kiorex only** (patient web, patient mobile app, Kiorex ops console, Kio
 Geometry below is to be used **verbatim**. The founder supplied the production SVG geometries; do not redraw or "improve" them.
 
 ## 1. Brand colour tokens
-- Primary Indigo (Patient / Clinical): `#3730A3` (dark mode lift: `#6366F1`)
+- Primary Indigo (Patient / Clinical): `#362FA2` (dark mode lift: `#6366F1`)
 - Secondary Ocean (Provider Network): `#0369A1` (dark mode lift: `#38BDF8`)
 - Coral Pulse (Vital Signal / Accent): `#E8735E`
 - Light Ground: `#F4F6FC`
@@ -14,7 +14,7 @@ Geometry below is to be used **verbatim**. The founder supplied the production S
 
 ## 2. Typography
 - Font family `"Plus Jakarta Sans"` (fallback `"Inter"`, sans-serif), weight 600 (SemiBold).
-- Wordmark: `KIORE` in Indigo (`#3730A3`, or `#F4F6FC` in dark mode) + `X` in Ocean (`#0369A1`, or `#38BDF8` in dark mode).
+- Wordmark: `KIORE` in Indigo (`#362FA2`, or `#F4F6FC` in dark mode) + `X` in Ocean (`#0369A1`, or `#38BDF8` in dark mode).
 - Tracking: `0.3em` (~8.5px at 27px font size) on desktop; tighten to `0.18em` on compact mobile headers (< 480px).
 
 ## 3. Component `<KiorexLogo />`
@@ -30,7 +30,7 @@ Critical responsive SVG rule:
 ## 4. Exact production SVG geometries
 
 ### A. Master lockup (`variant="full"`, `viewBox="0 0 440 130"`)
-Left Indigo bars (`fill="#3730A3"`, dark `#6366F1`):
+Left Indigo bars (`fill="#362FA2"`, dark `#6366F1`):
 ```
 <rect x="37" y="26" width="3.6" height="22" rx="1.8"/>
 <rect x="37" y="82" width="3.6" height="22" rx="1.8"/>
@@ -62,11 +62,11 @@ Vertical divider:
 ```
 Wordmark:
 ```
-<text x="172" y="74" fontFamily="'Plus Jakarta Sans', 'Inter', sans-serif" fontWeight="600" fontSize="27" letterSpacing="8.5" fill="#3730A3">KIORE<tspan fill="#0369A1">X</tspan></text>
+<text x="172" y="74" fontFamily="'Plus Jakarta Sans', 'Inter', sans-serif" fontWeight="600" fontSize="27" letterSpacing="8.5" fill="#362FA2">KIORE<tspan fill="#0369A1">X</tspan></text>
 ```
 
 ### B. Micro-scale favicon / icon (`size="sm"` or `<link rel="icon">`, `viewBox="0 0 32 32"`)
-Left Indigo bars (`fill="#3730A3"`):
+Left Indigo bars (`fill="#362FA2"`):
 ```
 <rect x="5" y="4" width="3.4" height="8" rx="1.7"/>
 <rect x="5" y="20" width="3.4" height="8" rx="1.7"/>
@@ -86,7 +86,7 @@ Right Ocean bars (`fill="#0369A1"`):
 ```
 
 ### C. App icon badge (`variant="badge"`, `viewBox="0 0 120 120"`)
-Background squircle: `<rect x="4" y="4" width="112" height="112" rx="26" fill="url(#kiorexAppGrad)"/>` where `#kiorexAppGrad` is a diagonal linear gradient from `#3730A3` (0%) to `#0369A1` (100%).
+Background squircle: `<rect x="4" y="4" width="112" height="112" rx="26" fill="url(#kiorexAppGrad)"/>` where `#kiorexAppGrad` is a diagonal linear gradient from `#362FA2` (0%) to `#0369A1` (100%).
 All 16 waveform bars in `#F4F6FC` (`rx="1.7"`, `(x, y, width, height)`):
 - Left: `(26,24,3.4,20)`, `(26,76,3.4,20)`, `(33.5,30.5,3.4,18)`, `(33.5,71.5,3.4,18)`, `(41,37,3.4,16)`, `(41,67,3.4,16)`, `(48.5,43.5,3.4,12.5)`, `(48.5,64,3.4,12.5)`
 - Right: `(68.1,43.5,3.4,12.5)`, `(68.1,64,3.4,12.5)`, `(75.6,37,3.4,16)`, `(75.6,67,3.4,16)`, `(83.1,30.5,3.4,18)`, `(83.1,71.5,3.4,18)`, `(90.6,24,3.4,20)`, `(90.6,76,3.4,20)`

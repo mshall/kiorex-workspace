@@ -19,7 +19,7 @@ function markBody({ bars = "#FFFFFF", pulse = "#E8735E", right, thick = 1 } = {}
     ? `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.r}" fill="${n.role === "indigo" ? bars : right || bars}"/>`
     : `<path d="${n.d}" fill="none" stroke="${pulse}" stroke-width="${+(n.sw * thick).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
 }
-const gradient = (accent, base = "#3730A3") => `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${base}"/><stop offset="1" stop-color="${accent}"/></linearGradient></defs>`;
+const gradient = (accent, base = "#362FA2") => `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${base}"/><stop offset="1" stop-color="${accent}"/></linearGradient></defs>`;
 /** 1024 square mark placed with `scale` (1 = ink 592 wide). */
 const placed = (scale, body) => `<g transform="translate(512 512) scale(${scale}) translate(-549.5 -440)">${body}</g>`;
 function iconTile(accent, name, { rx = 228, scale = 1.3, base } = {}) {

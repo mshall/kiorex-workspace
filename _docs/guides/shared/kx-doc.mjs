@@ -36,11 +36,11 @@ export async function stampPdf(browser, pdfBytes, runner, footer, buildDir) {
 @page{size:A4;margin:0}html,body{margin:0;background:transparent}*{box-sizing:border-box}
 .pg{position:relative;width:210mm;height:296.6mm;page-break-after:always;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif}
 .hd{position:absolute;left:16mm;right:16mm;top:11mm;height:9mm;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D5D9EC}
-.lg{display:flex;align-items:center;gap:2mm}.lg svg{height:6.4mm;width:auto}.lg i{font:600 8pt 'Plus Jakarta Sans';font-style:normal;letter-spacing:.3em;color:#3730A3}.lg em{font-style:normal;color:#0369A1}
+.lg{display:flex;align-items:center;gap:2mm}.lg svg{height:6.4mm;width:auto}.lg i{font:600 8pt 'Plus Jakarta Sans';font-style:normal;letter-spacing:.3em;color:#362FA2}.lg em{font-style:normal;color:#0369A1}
 .rt{font:600 7.6pt 'Plus Jakarta Sans';color:#475569}
 .ft{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;font:500 7.2pt 'Plus Jakarta Sans';color:#475569}
-.pn{font-weight:700;color:#3730A3;font-size:7.8pt}
-.prog{position:absolute;left:16mm;right:16mm;bottom:15mm;height:1.6px;background:#E3E5F3}.prog u{display:block;height:100%;background:linear-gradient(90deg,#3730A3,#0369A1);position:relative}
+.pn{font-weight:700;color:#362FA2;font-size:7.8pt}
+.prog{position:absolute;left:16mm;right:16mm;bottom:15mm;height:1.6px;background:#E3E5F3}.prog u{display:block;height:100%;background:linear-gradient(90deg,#362FA2,#0369A1);position:relative}
 .prog u:after{content:"";position:absolute;right:-1.5mm;top:-.7mm;width:2.6mm;height:3px;background:#E8735E;border-radius:2px}
 </style></head><body>${pgs}</body></html>`;
   const f = path.join(buildDir, 'overlay.html'); fs.mkdirSync(buildDir, { recursive: true }); fs.writeFileSync(f, html);

@@ -54,7 +54,7 @@ export function KiorexLogo({ variant = "full", theme = "auto", size, height, com
       accessible={!!label} accessibilityRole={label ? "image" : undefined} accessibilityLabel={label || undefined} importantForAccessibility={label ? "yes" : "no-hide-descendants"}
     >
       {m.gradient ? (
-        <Defs><LinearGradient id={gid} x1="0" y1="0" x2="1" y2="1"><Stop offset="0%" stopColor="#3730A3" /><Stop offset="100%" stopColor="#0369A1" /></LinearGradient></Defs>
+        <Defs><LinearGradient id={gid} x1="0" y1="0" x2="1" y2="1"><Stop offset="0%" stopColor="#362FA2" /><Stop offset="100%" stopColor="#0369A1" /></LinearGradient></Defs>
       ) : null}
       {m.shapes.map((s, i) => draw(s, i, gid))}
     </Svg>

@@ -117,7 +117,7 @@ function word(text, track) {
     const head = Buffer.alloc(6); head.writeUInt16LE(1, 2); head.writeUInt16LE(pngs.length, 4); let off = 6 + 16 * pngs.length; const dirs = [];
     pngs.forEach((b, i) => { const d = Buffer.alloc(16); d[0] = [16, 32, 48][i]; d[1] = [16, 32, 48][i]; d.writeUInt16LE(1, 4); d.writeUInt16LE(32, 6); d.writeUInt32LE(b.length, 8); d.writeUInt32LE(off, 12); off += b.length; dirs.push(d); });
     fs.writeFileSync(path.join(D, "favicon.ico"), Buffer.concat([head, ...dirs, ...pngs]));
-    fs.writeFileSync(path.join(D, "manifest.webmanifest"), JSON.stringify({ name: p.short, short_name: p.short, theme_color: "#3730A3", background_color: "#F4F6FC", display: "standalone",
+    fs.writeFileSync(path.join(D, "manifest.webmanifest"), JSON.stringify({ name: p.short, short_name: p.short, theme_color: "#362FA2", background_color: "#F4F6FC", display: "standalone",
       icons: [{ src: "pwa/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "pwa/icon-512.png", sizes: "512x512", type: "image/png" }] }, null, 1) + "\n");
     for (const fl of ["favicon.svg", "favicon-16.png", "favicon-32.png", "favicon-48.png", "favicon.ico", "apple-touch-icon.png", "manifest.webmanifest", "pwa/icon-192.png", "pwa/icon-512.png"]) written.push(`dist/products/${key}/${fl}`);
   }

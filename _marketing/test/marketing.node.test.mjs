@@ -20,7 +20,7 @@ test("the ecosystem layout takes any number of nodes: a future category needs co
 });
 
 test("colours and seeded demo data are deterministic", () => {
-  assert.deepEqual(parseColor("#3730A3", [0, 0, 0]), [55, 48, 163]);
+  assert.deepEqual(parseColor("#362FA2", [0, 0, 0]), [54, 47, 162]);
   assert.deepEqual(parseColor("rgb(3, 105, 161)", [0, 0, 0]), [3, 105, 161]);
   assert.deepEqual(parseColor("hsl(1 2% 3%)", [1, 2, 3]), [1, 2, 3]);
   const a = seeded(5), b = seeded(5);

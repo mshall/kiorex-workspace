@@ -44,7 +44,7 @@ describe("KiorexLogo (React Native) geometry parity with the founder spec", () =
     const pl = r.UNSAFE_getByType(Polyline);
     expect(pl.props.points).toBe(specPoints(A)); expect(num(pl.props.strokeWidth)).toBe(2.6); expect(pl.props.stroke).toBe("#E8735E");
     const line = r.UNSAFE_getByType(Line); expect([line.props.x1, line.props.y1, line.props.x2, line.props.y2, num(line.props.strokeWidth), num(line.props.opacity)].map(String)).toEqual(["144", "26", "144", "104", "1.3", "0.9"]);
-    const t = r.UNSAFE_getByType(SvgText); expect([t.props.x, t.props.y, t.props.fontSize, t.props.letterSpacing, t.props.fill].map(String)).toEqual(["172", "74", "27", "8.5", "#3730A3"]);
+    const t = r.UNSAFE_getByType(SvgText); expect([t.props.x, t.props.y, t.props.fontSize, t.props.letterSpacing, t.props.fill].map(String)).toEqual(["172", "74", "27", "8.5", "#362FA2"]);
     expect(String(t.props.fontWeight)).toBe("600"); expect(String(t.props.fontFamily)).toContain("PlusJakartaSans_600SemiBold");
     expect(tail(r).props.fill).toBe("#0369A1");
     expect(r.UNSAFE_getByType(Svg).props.viewBox).toBe("0 0 440 130");
@@ -60,7 +60,7 @@ describe("KiorexLogo (React Native) geometry parity with the founder spec", () =
     const r = render(<KiorexLogo variant="badge" height={120} />);
     const all = r.UNSAFE_getAllByType(Rect); expect(["x", "y", "width", "height", "rx"].map((k) => num(all[0].props[k]))).toEqual([4, 4, 112, 112, 26]);
     expect(rectsOf(r, 1)).toEqual(tuples(C)); expect(r.UNSAFE_getByType(Polyline).props.points).toBe(specPoints(C)); expect(num(r.UNSAFE_getByType(Polyline).props.strokeWidth)).toBe(3);
-    expect(r.UNSAFE_getAllByType(Stop).map((s) => s.props.stopColor)).toEqual(["#3730A3", "#0369A1"]);
+    expect(r.UNSAFE_getAllByType(Stop).map((s) => s.props.stopColor)).toEqual(["#362FA2", "#0369A1"]);
   });
 });
 
@@ -71,10 +71,10 @@ describe("responsive rule, theme, tracking, a11y (React Native)", () => {
   it("size sm is always micro", () => { expect(render(<KiorexLogo variant="full" size="sm" height={48} />).UNSAFE_getByType(Svg).props.viewBox).toBe("0 0 32 32"); });
   it("theme light, dark and auto (device colour scheme)", () => {
     const fill = (r: ReturnType<typeof render>) => r.UNSAFE_getAllByType(Rect)[0].props.fill;
-    expect(fill(render(<KiorexLogo variant="mark" theme="light" height={64} />))).toBe("#3730A3");
+    expect(fill(render(<KiorexLogo variant="mark" theme="light" height={64} />))).toBe("#362FA2");
     expect(fill(render(<KiorexLogo variant="mark" theme="dark" height={64} />))).toBe("#6366F1");
     scheme = "dark"; expect(fill(render(<KiorexLogo variant="mark" theme="auto" height={64} />))).toBe("#6366F1");
-    scheme = "light"; expect(fill(render(<KiorexLogo variant="mark" theme="auto" height={64} />))).toBe("#3730A3");
+    scheme = "light"; expect(fill(render(<KiorexLogo variant="mark" theme="auto" height={64} />))).toBe("#362FA2");
     const d = render(<KiorexLogo variant="full" theme="dark" height={64} />); expect(d.UNSAFE_getByType(SvgText).props.fill).toBe("#F4F6FC"); expect(tail(d).props.fill).toBe("#38BDF8");
   });
   it("monochrome pulse is 3.2 and everything uses the given colour source", () => {
