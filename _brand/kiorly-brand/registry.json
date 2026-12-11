@@ -1,0 +1,118 @@
+{
+  "$comment": "KIORLY canonical brand registry (founder-approved, 11 Dec 2026). Geometry lives in source/*.svg and is immutable. Product accents recolour ONLY the accent bars and the 'ly' wordmark. Edit here, then run: node scripts/generate.cjs",
+  "brand": {
+    "name": "Kiorly",
+    "arabicName": "كيورلي",
+    "businessName": "Kiorly for Business",
+    "businessArabicName": "كيورلي للأعمال",
+    "indigo": {
+      "light": "#3730A3",
+      "dark": "#6366F1"
+    },
+    "ocean": {
+      "light": "#0369A1",
+      "dark": "#38BDF8"
+    },
+    "coral": "#E8735E",
+    "wordmark": {
+      "light": "#3730A3",
+      "dark": "#F8FAFC"
+    }
+  },
+  "products": {
+    "core": {
+      "name": "Kiorly",
+      "nameAr": "كيورلي",
+      "label": null,
+      "light": "#0369A1",
+      "dark": "#38BDF8"
+    },
+    "business": {
+      "name": "Kiorly for Business",
+      "nameAr": "كيورلي للأعمال",
+      "label": "For Business",
+      "light": "#0369A1",
+      "dark": "#38BDF8"
+    },
+    "clinic": {
+      "name": "Kiorly Clinic",
+      "nameAr": "كيورلي للعيادات",
+      "label": "Clinic",
+      "light": "#0D9488",
+      "dark": "#2DD4BF"
+    },
+    "pharmacy": {
+      "name": "Kiorly Pharmacy",
+      "nameAr": "كيورلي للصيدليات",
+      "label": "Pharmacy",
+      "light": "#15803D",
+      "dark": "#4ADE80"
+    },
+    "laboratory": {
+      "name": "Kiorly Laboratory",
+      "nameAr": "كيورلي للمعامل",
+      "label": "Laboratory",
+      "light": "#7C3AED",
+      "dark": "#A78BFA"
+    },
+    "radiology": {
+      "name": "Kiorly Radiology",
+      "nameAr": "كيورلي للأشعة",
+      "label": "Radiology",
+      "light": "#0369A1",
+      "dark": "#38BDF8"
+    },
+    "dental": {
+      "name": "Kiorly Dental",
+      "nameAr": "كيورلي للأسنان",
+      "label": "Dental",
+      "light": "#0891B2",
+      "dark": "#22D3EE"
+    },
+    "nurse": {
+      "name": "Kiorly Nurse",
+      "nameAr": "كيورلي للتمريض",
+      "label": "Nurse",
+      "light": "#DB2777",
+      "dark": "#F472B6"
+    },
+    "surgical": {
+      "name": "Kiorly Surgical Care",
+      "nameAr": "كيورلي للجراحة",
+      "label": "Surgical Care",
+      "light": "#4338CA",
+      "dark": "#A5B4FC"
+    },
+    "medical-travel": {
+      "name": "Kiorly Medical Travel",
+      "nameAr": "كيورلي للسياحة العلاجية",
+      "label": "Medical Travel",
+      "light": "#0284C7",
+      "dark": "#7DD3FC"
+    }
+  },
+  "aliases": {
+    "lab": "laboratory",
+    "kiorly": "core",
+    "kiorly-business": "business"
+  },
+  "surfaces": {
+    "light": {
+      "bg": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "surface-secondary": "#F1F4F9",
+      "text": "#111827",
+      "text-muted": "#64748B",
+      "border": "#E2E8F0"
+    },
+    "dark": {
+      "bg": "#101322",
+      "surface": "#191D30",
+      "surface-secondary": "#22273D",
+      "text": "#F1F5F9",
+      "text-muted": "#A8B3CF",
+      "border": "#30364D"
+    }
+  },
+  "$arabicNote": "nameAr is founder-given for core, business; clinic and pharmacy come from the earlier approved lockups; the rest are proposals pending native Arabic review (descriptor text only, never part of the logo artwork)."
+}

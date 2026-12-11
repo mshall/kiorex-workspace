@@ -6,7 +6,7 @@ const themes = {
     wash: "rgba(20,20,22,0.05)", track: "rgba(20,20,22,0.07)", hairline: "rgba(20,20,22,0.12)", dotted: "rgba(20,20,22,0.16)",
     edge: "rgba(20,20,22,0.56)", glow: "0%",
     shadow: "0 0 0 1px rgba(20,20,22,.05), inset 0 1px 0 #fff, 0 28px 46px -30px rgba(40,34,20,.35), 0 2px 4px rgba(40,34,20,.04)",
-    primary: "#362FA2", "on-primary": "#ffffff",
+    primary: "#3730A3", "on-primary": "#ffffff",
     danger: "#b91c1c", warning: "#92400e", success: "#166534",
   },
   dark: {
@@ -24,7 +24,7 @@ const brand = (accent, text, dAccent, dText) => ({
   dark: { accent: dAccent, "accent-text": dText, chip: dText, "on-chip": "#141416" },
 });
 const brands = {
-  kiorex: brand("#362FA2", "#362FA2", "#a5a0f5", "#c7d2fe"),
+  kiorex: brand("#3730A3", "#3730A3", "#a5a0f5", "#c7d2fe"),
   clinic: brand("#0d9488", "#0f766e", "#2dd4bf", "#5eead4"),
   nurse: brand("#e11d48", "#be123c", "#fda4af", "#fecdd3"),
   pharmacy: brand("#15803d", "#15803d", "#4ade80", "#86efac"),

@@ -1,14 +1,13 @@
 {
- "name": "kiorex-brand",
+ "name": "kiorly-brand",
  "private": true,
- "version": "1.0.0",
+ "version": "2.0.0",
  "scripts": {
-  "build": "node scripts/build-tokens.cjs && node scripts/gen-wordmarks.cjs && node scripts/gen-assets.cjs && node scripts/gen-kiorex-v2.cjs",
-  "test": "node --test kiorly-guard.node.test.cjs kiorex-no-legacy.node.test.cjs cards/cards.node.test.cjs cards/dashboard.node.test.mjs cards/paper.node.test.cjs cards/command-filter.node.test.mjs cards/shell-vanilla.node.test.cjs"
+  "build": "node kiorly-brand/scripts/generate.cjs && node scripts/build-tokens.cjs",
+  "check": "node kiorly-brand/scripts/generate.cjs --check",
+  "test": "node --test kiorly-brand/kiorly-brand.node.test.cjs kiorly-brand/no-legacy.node.test.cjs cards/cards.node.test.cjs cards/dashboard.node.test.mjs cards/paper.node.test.cjs cards/command-filter.node.test.mjs cards/shell-vanilla.node.test.cjs"
  },
  "devDependencies": {
-  "harfbuzzjs": "^1.6.4",
-  "opentype.js": "^1.3.4",
   "sharp": "^0.33.0"
  }
 }
