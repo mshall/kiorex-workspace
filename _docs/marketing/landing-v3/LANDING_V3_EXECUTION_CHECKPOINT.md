@@ -1,0 +1,43 @@
+# Landing pages V3.0: execution checkpoint (11 Dec 2026)
+
+Labels: BUILT, FIXTURE_TESTED, DEPLOYED, UNVERIFIED. The programme text is kept outside the repositories.
+
+## Waves 0 to 2
+
+| Item | State | Evidence |
+| --- | --- | --- |
+| Template and asset inventory, rights register | BUILT | private repo `kiorly-premium-components`, `docs/` (PR 7) |
+| `business.test.kiorly.com` bucket, CDN, DNS | DEPLOYED (infra) | workspace PR 16; targeted OpenTofu apply: 9 added, 2 changed, 0 destroyed |
+| Business site published to that host | see "Live checks" | account PR 11 |
+| URL registry: `kiorly.business` and planned target hosts | BUILT | `_docs/registry/service-url-registry.yaml`, validator passes |
+| Nacre, Cell.core, Tallyn modules from the template source (`@kiorex/premium` 0.5.0) | FIXTURE_TESTED | local headless Chrome: light, dark, 360 px Arabic with reduced motion |
+| Nacre in the patient site's assistant chapter | see "Live checks" | marketplace PR 44 |
+
+## Reconciliation with Landing V2
+
+V2 (see `../LANDING_PAGES_V2_REPORT.md`) is merged and deployed to test. Its seven effects were written from scratch because source reuse was
+blocked. The founder has since attested the rights and a purchase receipt is on file, so V3 uses the original source through the private package.
+The `_marketing/` effects stay as the fallback when the package is absent, and are replaced chapter by chapter, not removed in bulk.
+Still open from V2: Safari, Firefox and real phones; live lead and plan checks; Arabic review by a native speaker; video comparison.
+
+## Domains and cutover
+
+Order: (1) `business.test` up; (2) plans, leads and sign-in checked there; (3) patient web moves to the `test.kiorly.com` apex; (4) the old
+patient test host is retired. Step 3 is not started: until step 2 passes, the business site is published to both the apex and `business.test`.
+Production DNS, the live Clinic pilot and any redirect from the old domain need the founder's own approval.
+
+**Passport issuer.** Target `account.kiorly.com`. The issuer is NOT changed by this work. A change needs a plan covering existing subjects,
+token validation, signing keys, clients, redirect and logout addresses, sessions, recovery and mobile sign-in, with no new user identities.
+
+**Mobile identifiers** are owned by the mobile programme (`com.kiorly.app`, `com.kiorly.business`). No store link is shown until the apps are
+published.
+
+## Not done
+
+Waves 3 to 9: patient and business information architecture and product pages, surgical and medical-travel pages, anatomy explorer, ecosystem
+graph, intelligence showcases, pricing, onboarding, SEO routes, content configuration, analytics, qualification and the go/no-go matrix.
+Public copy on the business site still carries the old name in places.
+
+## Live checks
+
+Not yet recorded.
