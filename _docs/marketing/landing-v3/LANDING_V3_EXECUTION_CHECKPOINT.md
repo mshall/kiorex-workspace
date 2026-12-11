@@ -11,7 +11,7 @@ Labels: BUILT, FIXTURE_TESTED, DEPLOYED, UNVERIFIED. The programme text is kept 
 | Business site published to that host | DEPLOYED | account PR 11 |
 | URL registry: `kiorly.business` and planned target hosts | BUILT | `_docs/registry/service-url-registry.yaml`, validator passes |
 | Nacre, Cell.core, Tallyn modules from the template source (`@kiorex/premium` 0.5.0) | FIXTURE_TESTED | local headless Chrome: light, dark, 360 px Arabic with reduced motion |
-| Nacre in the patient site's assistant chapter | see "Live checks" | marketplace PR 44 |
+| Nacre in the patient site's assistant chapter | DEPLOYED | marketplace PR 44 |
 
 ## Reconciliation with Landing V2
 
@@ -46,6 +46,7 @@ Public copy on the business site still carries the old name in places.
 | `test.kiorly.com` | still serves the business site, canonical now pointing at `business.test`; no errors |
 | lead and plans CORS | preflight and GET allowed for both origins; no lead was submitted |
 | `app.test.kiorly.com/signin` | 200 (sign-in itself not exercised) |
-| patient test site | loads without errors; the 0.5.0 package is not there until marketplace PR 44 merges and deploys |
+| patient test site | DEPLOYED: package 0.5.0, Nacre mounts at 1280 and 360 px with no errors or sideways scroll; new Kiorly header and footer marks (marketplace PR 46) |
+| shell model credit | DEPLOYED: package 0.5.1 (marketplace PR 47), credit seen under the Nacre scene at 1280 px; present in the page text at 360 px. It was missing with 0.5.0 |
 
 The business site stays on package 0.4.1; moving it to 0.5.0 and using the Tallyn module belongs to the business workstream.
