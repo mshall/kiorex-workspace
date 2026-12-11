@@ -34,7 +34,7 @@ jobs:
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab kiorly-radiology kiorly-dental kiorly kiorex-patient-identity kiorex-erx-core; do
             git clone --quiet --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r" || { echo "::warning::could not clone $r (the read token has no access to it)"; echo "$r" >> ../missing-repos.txt; }
           done
-          git clone --quiet --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/clinics-management.git" clinics-management || { echo "::warning::could not clone clinics-management"; echo clinics-management >> ../missing-repos.txt; }
+          git clone --quiet --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/kiorly-clinic.git" clinics-management || { echo "::warning::could not clone clinics-management"; echo clinics-management >> ../missing-repos.txt; }
           # the contract compatibility gate compares HEAD with the previous release tag, so contracts needs its tags
           git -C kiorex-contracts fetch --quiet --tags --unshallow || git -C kiorex-contracts fetch --quiet --tags
           if [ -s ../missing-repos.txt ]; then echo "Missing: $(paste -sd' ' ../missing-repos.txt)"; fi

@@ -55,7 +55,7 @@ jobs:
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab; do
             git clone --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r"
           done
-          git clone --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/clinics-management.git" clinics-management
+          git clone --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/kiorly-clinic.git" clinics-management
           # which commits this run actually tested: compare with IMMUTABLE_RELEASE_CANDIDATE_MANIFEST.json
           for r in . kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab clinics-management; do echo "TESTED $r $(git -C $r rev-parse HEAD)"; done
       - uses: actions/setup-node@v7
@@ -126,7 +126,7 @@ jobs:
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab; do
             git clone --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r"
           done
-          git clone --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/clinics-management.git" clinics-management
+          git clone --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/kiorly-clinic.git" clinics-management
           # which commits this run actually tested: compare with IMMUTABLE_RELEASE_CANDIDATE_MANIFEST.json
           for r in . kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab clinics-management; do echo "TESTED $r $(git -C $r rev-parse HEAD)"; done
       - uses: actions/setup-node@v7
@@ -206,7 +206,7 @@ jobs:
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab; do
             git clone --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r"
           done
-          git clone --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/clinics-management.git" clinics-management
+          git clone --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/kiorly-clinic.git" clinics-management
           # which commits this run actually tested: compare with IMMUTABLE_RELEASE_CANDIDATE_MANIFEST.json
           for r in . kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab clinics-management; do echo "TESTED $r $(git -C $r rev-parse HEAD)"; done
       - uses: actions/setup-node@v7
