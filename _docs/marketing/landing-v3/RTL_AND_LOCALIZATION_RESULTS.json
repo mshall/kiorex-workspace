@@ -1,0 +1,19 @@
+{
+ "site": "https://business.test.kiorly.com",
+ "qualifiedCommit": "mshall/kiorly-account fc05319c (after pull requests 12 to 17)",
+ "measuredAt": "2026-12-11T09:29:08.071Z",
+ "browser": "Google Chrome 159.0.8154.58",
+ "method": "qualification/landing/business-site.mjs",
+ "data": "synthetic only; the lead request was intercepted in the browser",
+ "arabicPageRuns": 144,
+ "checks": {
+  "languageAndDirectionCorrect": true,
+  "horizontalOverflowRuns": 0,
+  "hreflangArEnXDefault": true,
+  "formerBrandMentions": 0,
+  "untranslatedText": "none seen by the scan; the only long Latin string on an Arabic page is a template attribution credit"
+ },
+ "notRun": [
+  "native Arabic speaker review of the copy"
+ ]
+}
