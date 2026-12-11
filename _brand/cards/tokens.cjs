@@ -1,5 +1,5 @@
 // Card-kit colour tokens. Source of cards.css (build: node build.cjs). Brand rules stay in _brand/README.md.
-// Light is warm paper (founder card reference, 9 Dec 2026); dark is derived from the brand's neutral greys (#2A2A2A / #404040), not near-black.
+// Light is warm paper (founder card reference, 9 Dec 2026); dark is derived from the brand's neutral greys (#101322 / #22273D), not near-black.
 const themes = {
   light: {
     page: "#e7e5e0", tile: "#f8f7f4", ink: "#141416", muted: "#5c5951",
@@ -10,7 +10,7 @@ const themes = {
     danger: "#b91c1c", warning: "#92400e", success: "#166534",
   },
   dark: {
-    page: "#2a2a2a", tile: "#404040", ink: "#f4f3f0", muted: "#d0cfcb",
+    page: "#101322", tile: "#22273D", ink: "#f4f3f0", muted: "#d0cfcb",
     wash: "rgba(255,255,255,0.10)", track: "rgba(255,255,255,0.13)", hairline: "rgba(255,255,255,0.14)", dotted: "rgba(255,255,255,0.28)",
     edge: "rgba(244,243,240,0.62)", glow: "10%",
     shadow: "0 0 0 1px rgba(255,255,255,.07), inset 0 1px 0 rgba(255,255,255,.07), 0 28px 46px -30px rgba(0,0,0,.8), 0 2px 4px rgba(0,0,0,.25)",
