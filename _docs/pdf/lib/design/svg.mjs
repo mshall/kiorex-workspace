@@ -1,8 +1,8 @@
 // Kiorex document design system: inline SVG primitives.
-// Brand rules (_brand/KIOREX_LOGO_SPEC_v2.md): indigo #3730A3, ocean #0369A1, coral #E8735E only for lines, dividers and large
+// Brand rules (_brand/KIOREX_LOGO_SPEC_v2.md): indigo #362FA2, ocean #0369A1, coral #E8735E only for lines, dividers and large
 // highlights (never small text); Plus Jakarta Sans for titles, Inter for labels. The logo geometry is never drawn here.
 export const COL = {
-  indigo: '#3730A3', indigo9: '#221E62', indigoSoft: '#EEEDFA', indigoLine: '#B4B0E3',
+  indigo: '#362FA2', indigo9: '#221E62', indigoSoft: '#EEEDFA', indigoLine: '#B4B0E3',
   ocean: '#0369A1', oceanSoft: '#E4F1F8', oceanLine: '#9FCBE3',
   coral: '#E8735E', coralSoft: '#FDF0EC', coralLine: '#F2B3A6',
   ok: '#15803D', okSoft: '#E5F6EA', okLine: '#9AD4AE', warn: '#B45309', warnSoft: '#FEF4DC', warnLine: '#EBC477',

@@ -1,4 +1,4 @@
-// Shared print theme for the Kiorex guides (PDF). Tokens from _brand/tokens.json: indigo #3730A3, ocean #0369A1, coral #E8735E (graphics only), Plus Jakarta Sans, IBM Plex Sans Arabic.
+// Shared print theme for the Kiorex guides (PDF). Tokens from _brand/tokens.json: indigo #362FA2, ocean #0369A1, coral #E8735E (graphics only), Plus Jakarta Sans, IBM Plex Sans Arabic.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -15,7 +15,7 @@ export const fontFaces = `
 @font-face{font-family:'JetBrains Mono';font-weight:600;src:url('${F('_docs/pdf/fonts/jetbrains-mono-latin-600-normal.woff2')}')}
 `;
 export const css = fontFaces + `
-:root{--indigo:#3730A3;--ocean:#0369A1;--coral:#E8735E;--coral-text:#8F4944;--ground:#F4F6FC;--ink:#0F172A;--muted:#475569;--line:#D5D9EC;--i50:#EEF0FB;--o50:#E8F3F9;--c50:#FDF1EE;--g50:#E8F6EE;--green:#15803D;--amber:#B45309}
+:root{--indigo:#362FA2;--ocean:#0369A1;--coral:#E8735E;--coral-text:#8F4944;--ground:#F4F6FC;--ink:#0F172A;--muted:#475569;--line:#D5D9EC;--i50:#EEF0FB;--o50:#E8F3F9;--c50:#FDF1EE;--g50:#E8F6EE;--green:#15803D;--amber:#B45309}
 @page{size:A4;margin:25mm 16mm 21mm 16mm}
 @page cover{margin:0}
 *{box-sizing:border-box}
@@ -52,7 +52,7 @@ ol.steps li:after{content:"";position:absolute;left:3.1mm;top:6.4mm;bottom:.2mm;
 ol.steps li:last-child:after{display:none}
 table{width:100%;border-collapse:separate;border-spacing:0;margin:2.4mm 0 4.6mm;font-size:8.5pt;border:1px solid var(--line);border-radius:2mm;overflow:hidden}
 th{background:var(--indigo);color:#fff;text-align:left;padding:2mm 2.6mm;font-weight:600;font-size:8.2pt;letter-spacing:.02em}
-thead th:nth-child(odd){background:#3730A3} thead{background:linear-gradient(90deg,#3730A3,#0369A1)} thead th{background:transparent}
+thead th:nth-child(odd){background:#362FA2} thead{background:linear-gradient(90deg,#362FA2,#0369A1)} thead th{background:transparent}
 td{padding:1.5mm 2.5mm;vertical-align:top;border-top:1px solid var(--line)}
 tbody tr:first-child td{border-top:0}
 tbody tr:nth-child(even) td{background:#F6F7FD}
@@ -76,7 +76,7 @@ td:first-child code{white-space:nowrap;word-break:normal}
 .verdict{background:var(--i50);border:1px solid var(--line);border-radius:2.6mm;padding:3.4mm;margin:2mm 0 3mm;font-size:10.2pt}
 figure{margin:3mm auto 5mm;width:86%;break-inside:avoid}
 figure.narrow{width:54%}
-.shot{position:relative;border:1px solid var(--line);border-radius:2mm;box-shadow:0 1px 6px rgba(55,48,163,.14);background:#fff;overflow:hidden}
+.shot{position:relative;border:1px solid var(--line);border-radius:2mm;box-shadow:0 1px 6px rgba(54, 47, 162,.14);background:#fff;overflow:hidden}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .pair{display:flex;gap:4mm;margin:3mm 0 5mm}.pair figure{width:50%;margin:0}
 figcaption{font-size:7.9pt;color:var(--muted);margin-top:1.6mm;line-height:1.45}
@@ -87,7 +87,7 @@ blockquote{margin:3mm 0 4mm;padding:2.6mm 4mm;border-left:3px solid var(--ocean)
 blockquote p:last-child{margin:0}
 hr{border:0;border-top:1px solid var(--line);margin:5mm 0}
 /* cover */
-.cover{page:cover;height:297mm;width:210mm;position:relative;color:#fff;overflow:hidden;background:linear-gradient(140deg,#2E2784 0%,#3730A3 38%,#1E5AA8 72%,#0369A1 100%)}
+.cover{page:cover;height:297mm;width:210mm;position:relative;color:#fff;overflow:hidden;background:linear-gradient(140deg,#2E2784 0%,#362FA2 38%,#1E5AA8 72%,#0369A1 100%)}
 .cover .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:14mm 14mm}
 .cover .wm{position:absolute;right:-34mm;top:78mm;width:170mm;opacity:.1}
 .cover .glow{position:absolute;right:-40mm;bottom:-50mm;width:150mm;height:150mm;border-radius:50%;background:radial-gradient(circle,rgba(232,115,94,.35),transparent 65%)}

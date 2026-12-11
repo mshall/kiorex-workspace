@@ -39,13 +39,13 @@ async function build(prod, D, vb0) {
   let off = 6 + 16 * pngs.length; const dirs = [], sizes = [16, 32, 48];
   pngs.forEach((b, i) => { const d = Buffer.alloc(16); d[0] = sizes[i]; d[1] = sizes[i]; d.writeUInt16LE(1, 4); d.writeUInt16LE(32, 6); d.writeUInt32LE(b.length, 8); d.writeUInt32LE(off, 12); off += b.length; dirs.push(d); });
   fs.writeFileSync(o("favicon.ico"), Buffer.concat([head, ...dirs, ...pngs]));
-  fs.writeFileSync(o("manifest.webmanifest"), JSON.stringify({ name: A.name, short_name: A.name, theme_color: A.base || "#3730A3", background_color: "#F4F6FC", display: "standalone",
+  fs.writeFileSync(o("manifest.webmanifest"), JSON.stringify({ name: A.name, short_name: A.name, theme_color: A.base || "#362FA2", background_color: "#F4F6FC", display: "standalone",
     icons: [{ src: "pwa/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "pwa/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "pwa/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }, null, 2));
   // Expo
   await png(Buffer.from(iconTile(A.light, A.name, { rx: 0, base: A.base })), 1024, o("expo", "icon.png"));
   await png(bleed(0.62, false), 1024, o("expo", "adaptive-foreground.png"));
-  fs.writeFileSync(o("expo", "adaptive-background-color.txt"), `${A.base || "#3730A3"}\n`);
-  // The native splash sits on the flat Indigo ground (#3730A3, dark #0F1024) in BOTH themes, so the splash mark is the INVERSE tone (white + light accent + light coral). The earlier light-tone
+  fs.writeFileSync(o("expo", "adaptive-background-color.txt"), `${A.base || "#362FA2"}\n`);
+  // The native splash sits on the flat Indigo ground (#362FA2, dark #0F1024) in BOTH themes, so the splash mark is the INVERSE tone (white + light accent + light coral). The earlier light-tone
   // splash-icon.png (Indigo + Ocean strokes) was invisible on Indigo (patient app: "logo missing on the splash"). markOnly() (Indigo + accent) stays available for light grounds.
   const splashInverse = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">${placed(1.25, markBody({ right: A.dark, pulse: "#F08A75" }))}</svg>`);
   await png(splashInverse, 1024, o("expo", "splash-icon.png")); await png(splashInverse, 1024, o("expo", "splash-icon-dark.png"));
@@ -68,7 +68,7 @@ async function build(prod, D, vb0) {
   const vb = lockup.match(/viewBox="([^"]+)"/)[1].split(" ").map(Number);
   const lw = 880, lh = (lw * vb[3]) / vb[2];
   const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F6FC"/><stop offset="1" stop-color="#E4E8F7"/></linearGradient></defs>
-  <rect width="1200" height="630" fill="url(#g)"/><rect x="0" y="618" width="1200" height="12" fill="${A.base || "#3730A3"}"/><rect x="800" y="618" width="400" height="12" fill="${A.light}"/>
+  <rect width="1200" height="630" fill="url(#g)"/><rect x="0" y="618" width="1200" height="12" fill="${A.base || "#362FA2"}"/><rect x="800" y="618" width="400" height="12" fill="${A.light}"/>
   <svg x="${(1200 - lw) / 2}" y="${(630 - lh) / 2}" width="${lw}" height="${lh}" viewBox="${vb.join(" ")}">${lockup.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg></svg>`;
   fs.writeFileSync(o("og-image.svg"), og);
   await sharp(Buffer.from(og)).png().toFile(o("og-image.png"));

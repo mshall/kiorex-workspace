@@ -1,6 +1,6 @@
 // Tiny SVG generators for sequence diagrams and flow diagrams. Colours are the Kiorex palette (indigo, ocean; coral only for the highlight line).
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const IND = '#3730A3', OCE = '#0369A1', COR = '#E8735E', INK = '#1b1f3a', MUT = '#5a6180';
+const IND = '#362FA2', OCE = '#0369A1', COR = '#E8735E', INK = '#1b1f3a', MUT = '#5a6180';
 
 /** d = { actors: [name...], msgs: [[from, to, text, {dash, note}]...] } indexes into actors */
 export function seq(d) {

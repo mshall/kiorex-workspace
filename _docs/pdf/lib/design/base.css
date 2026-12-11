@@ -1,6 +1,6 @@
 /* Kiorex document PDF stylesheet. Family colours are injected as CSS variables on <body>. */
 :root{
-  --indigo:#3730A3; --indigo-900:#221E62; --indigo-950:#11102E; --ocean:#0369A1; --coral:#E8735E; --coral-600:#B75C50; --ground:#F4F6FC;
+  --indigo:#362FA2; --indigo-900:#221E62; --indigo-950:#11102E; --ocean:#0369A1; --coral:#E8735E; --coral-600:#B75C50; --ground:#F4F6FC;
   --n50:#F4F6FC; --n100:#EBEEF8; --n200:#DDE1EF; --n300:#C5CBDF; --n400:#9AA2BF; --n500:#6F7899; --n600:#535B7B; --n700:#3F4663; --n800:#2A2F4A; --n900:#1A1D36;
   --ok:#15803D; --ok-soft:#DCFCE7; --warn:#B45309; --warn-soft:#FEF3C7; --bad:#B91C1C; --bad-soft:#FEE2E2;
   --f-body:"Inter","Noto Sans Math","IBM Plex Sans Arabic","Apple Symbols","Arial Unicode MS",sans-serif;
@@ -153,7 +153,7 @@ td p{ margin:0 0 1mm } td ul{ margin:0 } td code.ic-code{ font-size:.82em }
 .pill{ display:inline-flex; align-items:center; gap:1.2mm; font:700 6.8pt/1 var(--f-body); padding:1.1mm 2.3mm 1.1mm 1.8mm; border-radius:20mm; letter-spacing:.02em; background:var(--n100); color:var(--n700) }
 .pill i{ width:1.6mm; height:1.6mm; border-radius:50%; background:currentColor; display:inline-block }
 .p-good{ background:var(--ok-soft); color:var(--ok) } .p-bad{ background:var(--bad-soft); color:var(--bad) } .p-warn{ background:var(--warn-soft); color:var(--warn) } .p-high{ background:#FFE4D6; color:#C2410C }
-.p-info{ background:#DBEEF9; color:#075985 } .p-plan{ background:#E4E2F7; color:#3730A3 } .p-prop{ background:#F3EFFD; color:#6D28D9 } .p-dead{ background:var(--n100); color:var(--n500); text-decoration:line-through }
+.p-info{ background:#DBEEF9; color:#075985 } .p-plan{ background:#E4E2F7; color:#362FA2 } .p-prop{ background:#F3EFFD; color:#6D28D9 } .p-dead{ background:var(--n100); color:var(--n500); text-decoration:line-through }
 .wide-page{ break-before:page; break-after:page }
 .wide-page .tablewrap{ margin:0 }
 
@@ -200,7 +200,7 @@ thead{ break-after:avoid } tbody tr:first-child{ break-before:avoid } tbody tr:n
 
 /* ---------- cover ---------- */
 .cover{ position:relative; width:210mm; height:296.5mm; overflow:hidden; color:var(--ink); background:linear-gradient(180deg,#FFFFFF 0%,#F4F6FC 100%); break-after:page }
-.cover .band{ position:absolute; top:0; right:0; bottom:0; width:58mm; background:linear-gradient(172deg,#11102E 0%,#221E62 58%,#3730A3 135%) }
+.cover .band{ position:absolute; top:0; right:0; bottom:0; width:58mm; background:linear-gradient(172deg,#11102E 0%,#221E62 58%,#362FA2 135%) }
 .cover .band::before{ content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.4px); background-size:5mm 5mm; -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,0) 70%); mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,0) 70%) }
 .cover .chev{ position:absolute; right:-44mm; top:92mm; width:150mm; opacity:.16; clip-path:inset(0 0 0 48mm) }
 .cover .chev svg{ width:100%; height:auto; display:block }
@@ -228,7 +228,7 @@ thead{ break-after:avoid } tbody tr:first-child{ break-before:avoid } tbody tr:n
 
 /* ---------- chapter divider ---------- */
 .divider{ position:relative; width:210mm; height:296.5mm; overflow:hidden; color:var(--ink); background:linear-gradient(180deg,#FFFFFF 0%,#F4F6FC 100%); break-before:page; break-after:page }
-.divider::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:16mm; background:linear-gradient(180deg,#11102E,#221E62 62%,#3730A3) }
+.divider::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:16mm; background:linear-gradient(180deg,#11102E,#221E62 62%,#362FA2) }
 .divider::after{ content:""; position:absolute; left:16mm; right:0; bottom:44mm; height:1.2mm; background:linear-gradient(90deg,var(--pulse),rgba(255,255,255,0)) }
 .divider .d-top{ position:absolute; left:32mm; top:20mm } .divider .d-eyebrow{ font:700 8pt/1 var(--f-body); letter-spacing:.22em; text-transform:uppercase; color:var(--acc-text) }
 .divider .d-num{ position:absolute; left:26mm; top:36mm; font:700 220pt/1 var(--f-head); letter-spacing:-.04em; color:var(--acc); opacity:.13 }
@@ -246,7 +246,7 @@ thead{ break-after:avoid } tbody tr:first-child{ break-before:avoid } tbody tr:n
 /* ---------- headings and text ---------- */
 .page-title{ color:var(--ink) }
 .banner{ border-image:linear-gradient(90deg,var(--acc),var(--n200) 70%) 1 }
-.banner .b-num{ background:linear-gradient(145deg,#11102E,#3730A3); box-shadow:var(--shadow) }
+.banner .b-num{ background:linear-gradient(145deg,#11102E,#362FA2); box-shadow:var(--shadow) }
 .banner h2,.chapter.nonum>h2,h3,.cap-name,.adrcard .atitle{ color:var(--ink) }
 h3{ border-left:1.4mm solid var(--acc); background:linear-gradient(90deg,var(--acc-soft),rgba(255,255,255,0) 70%); padding:1.2mm 0 1.2mm 3.2mm; border-radius:0 1.4mm 1.4mm 0 }
 h4{ color:var(--acc-text) }

@@ -43,7 +43,7 @@ PX-041	98	G5	P1	ops	Ivory Dental family: styling and microinteractions on real d
 PX-042	99	G3	P1	ops	Sagitta/Sulcara: keep the actual private renderer, generic vs patient boundaries, specialty registry; no invented anatomy
 PX-043	100	G3	P2	landing	Hand Atlas family: layer wipe/reveal/callouts on validated generic models; 2D images are not clinical anatomy
 PX-044	102	G3	P0	landing	Per reference: vendor and adapted captures, component -> destination -> licence -> fidelity -> test map, grade each effect (integrated/adapted/fallback/blocked/n.a.); no row done by name alone; all-in-one-viewport not required
-PX-045	106	G1	P0	cards	Primary light #3730A3 preserved; reconcile dark derivatives from tokens and contrast; logos, wordmarks, Arabic lockups and semantic states unchanged
+PX-045	106	G1	P0	cards	Primary light #362FA2 preserved; reconcile dark derivatives from tokens and contrast; logos, wordmarks, Arabic lockups and semantic states unchanged
 PX-046	106	G1	P0	cards	Light default on first visit with explicit dark retained; both themes fully designed, not inverted
 PX-047	110	G1	P0	cards	Semantic token mapping for all surface, text, state, chart and interaction roles across static, React and native consumers with aliases and migration map
 PX-048	110	G1	P1	cards	Spacing, type, radius and elevation scales; restrained shadows and effects; warm paper surfaces; no global resets that reach clinical or anatomy renderers

@@ -43,7 +43,7 @@ function shapeSvg(sh, gid) {
     case "text": return outline(sh).map((o) => `<path d="${o.d}" fill="${o.fill}"/>`).join("");
   }
 }
-const gradDef = (gid) => `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3730A3"/><stop offset="100%" stop-color="#0369A1"/></linearGradient></defs>`;
+const gradDef = (gid) => `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#362FA2"/><stop offset="100%" stop-color="#0369A1"/></linearGradient></defs>`;
 /** Serialises a model to a standalone SVG string. */
 function svg(m, { gid = GRAD, label = "KIOREX", viewBox = m.viewBox, extra = "", comment = "" } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="${label}">${comment ? `\n  <!-- ${comment} -->` : ""}${extra}${m.gradient ? "\n  " + gradDef(gid) : ""}\n  ${m.shapes.map((s) => shapeSvg(s, gid)).join("\n  ")}\n</svg>\n`;
@@ -107,18 +107,18 @@ const squircleIcon = M("badge", "light", 120);
   fs.writeFileSync(D("favicon.ico"), Buffer.concat([head, ...dirs, ...pngs]));
 
   // apple-touch-icon 180 (opaque full-bleed, iOS applies the corner mask), PWA icons (any = squircle badge on transparent, maskable = full-bleed with the safe-zone scale)
-  await png(fullBleedIcon(1), 180, 180, D("apple-touch-icon.png"), { flatten: "#3730A3" });
+  await png(fullBleedIcon(1), 180, 180, D("apple-touch-icon.png"), { flatten: "#362FA2" });
   const badgeSvg = fs.readFileSync(R("kiorex-badge.svg"));
-  for (const s of [192, 512]) { await png(badgeSvg, s, s, D("pwa", `icon-${s}.png`)); await png(fullBleedIcon(0.84), s, s, D("pwa", `maskable-${s}.png`), { flatten: "#3730A3" }); }
-  fs.writeFileSync(D("manifest.webmanifest"), JSON.stringify({ name: "Kiorex", short_name: "Kiorex", theme_color: "#3730A3", background_color: "#F4F6FC", display: "standalone", start_url: "/",
+  for (const s of [192, 512]) { await png(badgeSvg, s, s, D("pwa", `icon-${s}.png`)); await png(fullBleedIcon(0.84), s, s, D("pwa", `maskable-${s}.png`), { flatten: "#362FA2" }); }
+  fs.writeFileSync(D("manifest.webmanifest"), JSON.stringify({ name: "Kiorex", short_name: "Kiorex", theme_color: "#362FA2", background_color: "#F4F6FC", display: "standalone", start_url: "/",
     icons: [{ src: "pwa/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "pwa/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "pwa/maskable-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" }, { src: "pwa/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }, null, 2) + "\n");
 
   // Expo / native
-  await png(fullBleedIcon(1), 1024, 1024, D("expo", "icon.png"), { flatten: "#3730A3" }); // iOS app icon 1024, NO alpha
+  await png(fullBleedIcon(1), 1024, 1024, D("expo", "icon.png"), { flatten: "#362FA2" }); // iOS app icon 1024, NO alpha
   await png(sq(badgeContent(0.75)), 1024, 1024, D("expo", "adaptive-foreground.png"));
   await png(sq(badgeContent(0.75, "#FFFFFF")), 1024, 1024, D("expo", "adaptive-monochrome.png"));
-  await png(sq(gradRect()), 1024, 1024, D("expo", "adaptive-background.png"), { flatten: "#3730A3" });
-  fs.writeFileSync(D("expo", "adaptive-background-color.txt"), "#3730A3\n");
+  await png(sq(gradRect()), 1024, 1024, D("expo", "adaptive-background.png"), { flatten: "#362FA2" });
+  fs.writeFileSync(D("expo", "adaptive-background-color.txt"), "#362FA2\n");
   await png(favSvg, 48, 48, D("expo", "favicon.png"));
   // splash: the full lockup, inverse for the flat Indigo ground (Ground bars, Ocean-lift right bars, coral pulse, Ground wordmark), ink box centred in a transparent 1024 square.
   // The app's JS splash (AnimatedSplash) shows the same lockup at the same scale (imageWidth 240 => ink 178pt wide) so the hand-over from the native splash does not jump.
@@ -128,7 +128,7 @@ const squircleIcon = M("badge", "light", 120);
   await png(splash, 1024, 1024, D("expo", "splash-icon.png")); await png(splash, 1024, 1024, D("expo", "splash-icon-dark.png"));
   fs.writeFileSync(R("kiorex-logo-full-onbrand.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 130" role="img" aria-label="KIOREX">\n  <!-- ${NOTE} Inverse lockup for flat Indigo grounds (splash, brand panels). -->\n  ${onBrand("full")}\n</svg>\n`);
   // notification icon: white on transparent (Android uses alpha only). The 4-channel micro mark at 24dp keeps every bar >= 2.5px; the pulse is thickened (2.2 -> 3.2) so it stays visible.
-  const notifSvg = M("mark", "light", 24).shapes.map((s) => s.t === "polyline" ? { ...s, sw: 3.2 } : s).map((s) => shapeSvg(s).replace(/fill="#(3730A3|0369A1)"/g, 'fill="#FFFFFF"').replace(/stroke="#E8735E"/g, 'stroke="#FFFFFF"')).join("");
+  const notifSvg = M("mark", "light", 24).shapes.map((s) => s.t === "polyline" ? { ...s, sw: 3.2 } : s).map((s) => shapeSvg(s).replace(/fill="#(362FA2|0369A1)"/g, 'fill="#FFFFFF"').replace(/stroke="#E8735E"/g, 'stroke="#FFFFFF"')).join("");
   const notif = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${notifSvg}</svg>`;
   fs.writeFileSync(D("expo", "notification-icon.png"), await sharp(Buffer.from(notif), { density: 1200 }).resize(96, 96).png().toBuffer());
   for (const [d, s] of Object.entries({ mdpi: 24, hdpi: 36, xhdpi: 48, xxhdpi: 72, xxxhdpi: 96 })) { fs.mkdirSync(D("expo/notification-icons", `drawable-${d}`), { recursive: true }); await png(notif, s, s, D("expo/notification-icons", `drawable-${d}`, "notification_icon.png")); }
@@ -136,15 +136,15 @@ const squircleIcon = M("badge", "light", 120);
   // OG / social 1200x630 (light + dark), lockup optically centred on its ink box
   const og = (theme) => { const dark = theme === "dark"; const bg = dark ? "#0F172A" : "#F4F6FC", bg2 = dark ? "#0B1220" : "#E4E8F7"; const lw = 760, lh = (lw * INK.h) / INK.w;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="${bg2}"/></linearGradient></defs>
-  <rect width="1200" height="630" fill="url(#og)"/><rect x="0" y="618" width="1200" height="12" fill="${dark ? "#6366F1" : "#3730A3"}"/><rect x="800" y="618" width="400" height="12" fill="${dark ? "#38BDF8" : "#0369A1"}"/>
+  <rect width="1200" height="630" fill="url(#og)"/><rect x="0" y="618" width="1200" height="12" fill="${dark ? "#6366F1" : "#362FA2"}"/><rect x="800" y="618" width="400" height="12" fill="${dark ? "#38BDF8" : "#0369A1"}"/>
   ${lockupAt(theme, (1200 - lw) / 2, (618 - lh) / 2, lw)}</svg>`; };
   fs.writeFileSync(D("og-image.svg"), og("light")); fs.writeFileSync(D("og-image-dark.svg"), og("dark"));
   await png(og("light"), 1200, 630, D("og-image.png")); await png(og("dark"), 1200, 630, D("og-image-dark.png"));
 
   // store assets
-  await png(fullBleedIcon(1), 1024, 1024, D("store", "ios-icon-1024.png"), { flatten: "#3730A3" });
-  await png(fullBleedIcon(1), 512, 512, D("store", "play-icon-512.png"), { flatten: "#3730A3" });
-  const fg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3730A3"/><stop offset="1" stop-color="#0369A1"/></linearGradient></defs><rect width="1024" height="500" fill="url(#fg)"/>${lockupAt("dark", (1024 - 560) / 2, (500 - 560 * INK.h / INK.w) / 2, 560)}</svg>`.replace(/#6366F1/g, "#F4F6FC");
+  await png(fullBleedIcon(1), 1024, 1024, D("store", "ios-icon-1024.png"), { flatten: "#362FA2" });
+  await png(fullBleedIcon(1), 512, 512, D("store", "play-icon-512.png"), { flatten: "#362FA2" });
+  const fg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#362FA2"/><stop offset="1" stop-color="#0369A1"/></linearGradient></defs><rect width="1024" height="500" fill="url(#fg)"/>${lockupAt("dark", (1024 - 560) / 2, (500 - 560 * INK.h / INK.w) / 2, 560)}</svg>`.replace(/#6366F1/g, "#F4F6FC");
   await png(fg, 1024, 500, D("store", "play-feature-graphic-1024x500.png"));
 
   // email-safe PNGs (2x, transparent; inline <img width=...>)
