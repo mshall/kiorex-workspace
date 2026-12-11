@@ -2,9 +2,9 @@
  "programme": "UNIVERSAL_IDENTITY_FRAMEWORK_V1",
  "scenarios": 140,
  "totals": {
-  "PASS": 109,
-  "PASS_PARTIAL": 22,
-  "NOT_RUN": 9
+  "PASS": 112,
+  "PASS_PARTIAL": 20,
+  "NOT_RUN": 8
  },
  "method": "result computed from test runner reports; synthetic data; local PostgreSQL; evidence level FIXTURE_TESTED at most",
  "results": [
@@ -1369,9 +1369,14 @@
   {
    "id": "I-109",
    "scenario": "Identity correction preserves approved financial lineage",
-   "result": "NOT_RUN",
-   "note": "the case trace resolves the canonical id when it is read; no test merges an organisation that already has financial records",
-   "evidence": []
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-gaps-revenue.int.spec.ts",
+     "test": "qualification gaps: fees, disputes, amendments, agency payments, lineage [I-109] merging the facility identity keeps the approved fee and its parties, and the trace follows the survivor",
+     "status": "passed"
+    }
+   ]
   },
   {
    "id": "I-110",
@@ -1534,15 +1539,19 @@
   {
    "id": "I-123",
    "scenario": "Historical practitioner migration",
-   "result": "PASS_PARTIAL",
+   "result": "PASS",
    "evidence": [
+    {
+     "file": "q-gaps-identity.int.spec.ts",
+     "test": "qualification gaps: cross-market identity, practitioner migration [I-123] a historical practitioner batch is reported first, applied by two people on exact licences only, and can be rolled back",
+     "status": "passed"
+    },
     {
      "file": "identity-core.int.spec.ts",
      "test": "universal identity: indexes, duplicates, merge/unmerge, migration discovers and dry-runs without touching identities, applies only exact identifier matches, and rolls back",
      "status": "passed"
     }
-   ],
-   "note": "dry run and apply are asserted on organisations; no practitioner batch is migrated"
+   ]
   },
   {
    "id": "I-124",
@@ -1636,15 +1645,19 @@
   {
    "id": "I-131",
    "scenario": "Identity operation crash recovery",
-   "result": "PASS_PARTIAL",
+   "result": "PASS",
    "evidence": [
+    {
+     "file": "q-crash.int.spec.ts",
+     "test": "qualification: the process is killed in the middle of a write [I-131] identity merge: neither record changes after the kill, and the same proposal can still be approved",
+     "status": "passed"
+    },
     {
      "file": "q-identity.int.spec.ts",
      "test": "qualification: universal identity gaps [I-131][I-135] a crash in the audit write rolls the identity change back, and the retry succeeds",
      "status": "passed"
     }
-   ],
-   "note": "database failure inside the transaction, not a killed process"
+   ]
   },
   {
    "id": "I-132",

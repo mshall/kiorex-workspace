@@ -227,4 +227,13 @@ def main():
                    "results": rows}, open(os.path.join(out_dir, name), "w"), indent=1, ensure_ascii=False)
         print(name, totals)
 
+# Gap-closing tests (qual/signed-in-browsers). Later entries replace the earlier note for the same scenario.
+GR = lambda i: f("q-gaps-revenue", "[%s]" % i); GI = lambda i: f("q-gaps-identity", "[%s]" % i); CR = lambda i: f("q-crash", "[%s]" % i)
+S[50] = T(GR("S-050"), RA("layers 11, 12")); S[60] = T(GR("S-060"), QS(60)); S[69] = T(GR("S-069")); S[78] = T(GR("S-078"))
+S[88] = P("the checkout and its payer checks; merchant account routing at a real provider is not exercised", GR("S-088"))
+S[139] = P("the outage is injected in process; no real provider", GR("S-139"))
+S[109] = T(GI("S-109"), QS(109))
+for i in (130, 131, 132): S[i] = T(CR("S-%d" % i))
+I[109] = T(GR("I-109")); I[123] = T(GI("I-123"), IC("discovers and dry-runs")); I[131] = T(CR("I-131"), QI(131))
+
 main()

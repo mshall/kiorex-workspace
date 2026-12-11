@@ -31,7 +31,7 @@ surgical = {  # id: (status, remains, owner)
  "SMT-20": (B, "partner-facing screens", "revenue-assurance"),
  "SMT-21": (P, "rule based only; supplier price and overdue supplier payment rules; measured accuracy is on synthetic cohorts", "revenue-assurance"),
  "SMT-22": (B, "", "revenue-assurance"),
- "SMT-23": (P, "a Pay checkout for surgical fees exists but no test drives it; collections in tests are recorded by finance", "revenue-assurance"),
+ "SMT-23": (P, "the fee checkout is tested with a synthetic provider and an injected outage; no real provider or merchant account", "revenue-assurance"),
  "SMT-24": (P, "private operations are API level with free-text availability", "surgical-agency"),
  "SMT-25": (B, "deployed browser pass with the flags set", "surgical-agency"),
  "SMT-26": (P, "surgeon screens in the professional workspace", "professional-os"),

@@ -33,7 +33,7 @@ surgical = [
  ("Manual financial reconciliation", C, "real statements", "partner reporting agreement", "revenue-assurance"),
  ("Approved fixed service fees", N, "charging any fee", "approved fee schedule and signed agreement", "founder"),
  ("Percentage-based clinical transaction fees", N, "charging any percentage fee", "counsel opinion on medical referral and fee rules", "founder"),
- ("Kiorly Pay", N, "surgical fee checkout is built and untested; no real collection", "a test of the checkout; payment gate", "revenue-assurance"),
+ ("Kiorly Pay", C, "real collection; the checkout and a provider outage are tested with a synthetic provider only", "merchant account at a real provider; payment gate", "revenue-assurance"),
  ("Live PSP integration", N, "all live payments", "PSP contract, credentials, certification", "founder"),
  ("AI Revenue Assurance", N, "any model call; the advisor is a labelled mock", "AI gateway wiring and evaluation", "revenue-assurance"),
  ("Agency Financial Intelligence", C, "real figures", "agency data terms; deployed browser pass", "revenue-assurance"),
