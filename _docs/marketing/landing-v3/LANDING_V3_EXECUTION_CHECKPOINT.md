@@ -8,7 +8,7 @@ Labels: BUILT, FIXTURE_TESTED, DEPLOYED, UNVERIFIED. The programme text is kept 
 | --- | --- | --- |
 | Template and asset inventory, rights register | BUILT | private repo `kiorly-premium-components`, `docs/` (PR 7) |
 | `business.test.kiorly.com` bucket, CDN, DNS | DEPLOYED (infra) | workspace PR 16; targeted OpenTofu apply: 9 added, 2 changed, 0 destroyed |
-| Business site published to that host | see "Live checks" | account PR 11 |
+| Business site published to that host | DEPLOYED | account PR 11 |
 | URL registry: `kiorly.business` and planned target hosts | BUILT | `_docs/registry/service-url-registry.yaml`, validator passes |
 | Nacre, Cell.core, Tallyn modules from the template source (`@kiorex/premium` 0.5.0) | FIXTURE_TESTED | local headless Chrome: light, dark, 360 px Arabic with reduced motion |
 | Nacre in the patient site's assistant chapter | see "Live checks" | marketplace PR 44 |
@@ -38,6 +38,14 @@ Waves 3 to 9: patient and business information architecture and product pages, s
 graph, intelligence showcases, pricing, onboarding, SEO routes, content configuration, analytics, qualification and the go/no-go matrix.
 Public copy on the business site still carries the old name in places.
 
-## Live checks
+## Live checks (11 Dec 2026, headless Chrome and curl)
 
-Not yet recorded.
+| Host | Result |
+| --- | --- |
+| `business.test.kiorly.com` | DEPLOYED: `/`, `/en/`, `/ar/` 200, own canonical, noindex and disallow-all robots; plans and lead configuration load; no console or HTTP errors; premium 0.4.1 families load |
+| `test.kiorly.com` | still serves the business site, canonical now pointing at `business.test`; no errors |
+| lead and plans CORS | preflight and GET allowed for both origins; no lead was submitted |
+| `app.test.kiorly.com/signin` | 200 (sign-in itself not exercised) |
+| patient test site | loads without errors; the 0.5.0 package is not there until marketplace PR 44 merges and deploys |
+
+The business site stays on package 0.4.1; moving it to 0.5.0 and using the Tallyn module belongs to the business workstream.
