@@ -2,6 +2,13 @@
 
 11 Dec 2026. Independent qualification of the first-round implementation. All data synthetic, all flags OFF, no production change.
 
+## Update, 11 Dec (later the same day)
+
+- Merged into kiorly-marketplace after the measurements below: pull requests 32, 35, 37, 40 and 45. Pull request 38 (facility and branch choice) is still open.
+- Re-run on kiorly-marketplace `be5dac67`: the surgical, identity, medical-travel and revenue-assurance suites, 135 of 135 pass, including the scenario that failed below (S-131).
+- Not re-run: the full integration suite, the simulation and the performance measurements. The scenario counts, matrices and registries below were not regenerated and describe the earlier commits.
+- GO/NO-GO decisions are unchanged.
+
 ## Verdict
 
 - **No capability is GO.** Surgical: 19 conditional, 13 no-go. Identity: 19 conditional, 8 no-go. "Conditional" means local and kx-test use with synthetic data only.
