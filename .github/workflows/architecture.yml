@@ -51,3 +51,27 @@ jobs:
         run: |
           if grep -qE "kiorly-radiology|kiorly-dental" missing-repos.txt; then echo "::warning::KPI baseline skipped: it loads the Radiology and Dental manifests"; exit 0; fi
           cd kiorex-v2 && node platform/kpi/baseline.ts | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Unified Kiorly identity V1.0: generated SVG and raster assets must match the committed registry/manifest, and no tracked file in the
+  # workspace may carry the retired indigo or the old Kiorex logo files (product repos are covered by platform/test/brand-no-legacy.test.ts).
+  brand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - name: brand build dependencies (sharp, no scripts beyond its installer)
+        run: cd _brand && npm install --no-audit --no-fund --no-package-lock
+      - name: SVG, tokens and raster assets are up to date
+        run: |
+          cd _brand
+          # dist/ is gitignored: generate it, then require the committed derived files (registry.resolved.json, logo model) to be unchanged
+          node kiorly-brand/scripts/generate.cjs
+          node scripts/build-tokens.cjs
+          git diff --exit-code -- . ':!node_modules'
+          node kiorly-brand/scripts/gen-raster.cjs --check
+      - name: brand tests
+        run: cd _brand && npm test
+      - name: no retired indigo or old logo files in the workspace
+        run: node _brand/scripts/check-no-legacy-brand.cjs .

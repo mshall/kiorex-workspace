@@ -7,10 +7,10 @@ import { launch } from '../pdf/lib/pdf.mjs';
 
 export const here = path.dirname(fileURLToPath(import.meta.url));
 export const repo = path.resolve(here, '../..');
-export const P = { indigo: '362FA2', ocean: '0369A1', coral: 'E8735E', deep: '11102E', ground: 'F4F6FC', ink: '1A1D36', mute: '535B7B', white: 'FFFFFF', soft: 'E6E8F5', green: '15803D', amber: 'B45309', red: 'B91C1C' };
+export const P = { indigo: '3730A3', ocean: '0369A1', coral: 'E8735E', deep: '11102E', ground: 'F4F6FC', ink: '1A1D36', mute: '535B7B', white: 'FFFFFF', soft: 'E6E8F5', green: '15803D', amber: 'B45309', red: 'B91C1C' };
 export const F = { head: 'Cambria', body: 'Calibri' };
 
-const THEME = { primaryColor: '#F1F1F9', primaryTextColor: '#1A1D36', primaryBorderColor: '#362FA2', lineColor: '#535B7B', secondaryColor: '#EDF5F8', tertiaryColor: '#FDF5F4', noteBkgColor: '#FEF3C7', noteBorderColor: '#B45309', actorBkg: '#362FA2', actorTextColor: '#FFFFFF', actorBorder: '#221E62', signalColor: '#3F4663', fontSize: '24px', taskBkgColor: '#6C67BC', taskBorderColor: '#362FA2', activeTaskBkgColor: '#0369A1', doneTaskBkgColor: '#4F96BD', milestoneBkgColor: '#E8735E', sectionBkgColor: '#F1F1F9', altSectionBkgColor: '#FFFFFF', gridColor: '#CFD3E6' };
+const THEME = { primaryColor: '#F1F1F9', primaryTextColor: '#1A1D36', primaryBorderColor: '#3730A3', lineColor: '#535B7B', secondaryColor: '#EDF5F8', tertiaryColor: '#FDF5F4', noteBkgColor: '#FEF3C7', noteBorderColor: '#B45309', actorBkg: '#3730A3', actorTextColor: '#FFFFFF', actorBorder: '#221E62', signalColor: '#3F4663', fontSize: '24px', taskBkgColor: '#6C67BC', taskBorderColor: '#3730A3', activeTaskBkgColor: '#0369A1', doneTaskBkgColor: '#4F96BD', milestoneBkgColor: '#E8735E', sectionBkgColor: '#F1F1F9', altSectionBkgColor: '#FFFFFF', gridColor: '#CFD3E6' };
 
 // Pull a Mermaid block out of a handbook file by a distinctive substring.
 export function mermaidBlock(file, key) {

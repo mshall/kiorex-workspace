@@ -3,7 +3,7 @@
   "families": {
     "platform": {
       "label": "Platform",
-      "accent": "#362FA2",
+      "accent": "#3730A3",
       "accent2": "#6C67BC",
       "deep": "#11102E",
       "tint": "#F1F1F9",
@@ -57,7 +57,7 @@
       "tint": "#FDF5F4",
       "logo": "kiorex",
       "pulse": "#E8735E",
-      "base": "#362FA2",
+      "base": "#3730A3",
       "text": "#B75C50"
     }
   },

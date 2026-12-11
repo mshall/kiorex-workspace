@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/kiorex-logo-lockup.svg" alt="Kiorex" height="96">
+<img src="docs/assets/kiorly-logo.svg" alt="Kiorly" height="96">
 
 # Kiorex v2 workspace
 
@@ -263,7 +263,7 @@ Open founder and human decisions: **[handbook 09](_docs/handbook/09_Launch_Prepa
 Indigo `#3730A3`, Ocean `#0369A1`, Coral pulse `#E8735E`, Ground `#F4F6FC`. The Kiorex logo is the responsive 8-channel waveform: indigo bars on the left, ocean bars on the right and a coral ECG pulse through the centre (below 32px it becomes the 4-channel micro mark; founder spec 25 Nov 2026, `_brand/KIOREX_LOGO_SPEC_v2.md`). The Kiorly products keep their own chevron marks. Never redraw it: use the SVGs and components in [`_brand/`](_brand/README.md).
 
 <div align="center">
-<img src="docs/assets/kiorex-mark.svg" alt="Kiorex mark" height="56">&nbsp;&nbsp;&nbsp;<img src="docs/assets/kiorex-app-icon.svg" alt="Kiorex app icon (badge)" height="56">
+<img src="docs/assets/kiorly-icon.svg" alt="Kiorly icon" height="56">
 </div>
 
 ## Folder map

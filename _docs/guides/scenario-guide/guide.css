@@ -2,7 +2,7 @@
 @font-face{font-family:"Plus Jakarta Sans";font-weight:500;font-style:normal;font-display:swap;src:url(__FONT5__) format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-style:normal;font-display:swap;src:url(__FONT__) format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-style:normal;font-display:swap;src:url(__FONT7__) format("woff2")}
-:root{--indigo:#362FA2;--ocean:#0369A1;--coral:#E8735E;--ink:#1b1f3a;--muted:#4f5677;--line:#dfe2f1;--bg:#f6f7fc;--card:#fff;--soft:#eef0fb;--ok:#0b6b3a;--okbg:#e4f5ea;--warnbg:#fff4e0;--warn:#7a4a00;--bad:#8f2a14;--badbg:#fdeee9;--focus:#1d4ed8;color-scheme:light}
+:root{--indigo:#3730A3;--ocean:#0369A1;--coral:#E8735E;--ink:#1b1f3a;--muted:#4f5677;--line:#dfe2f1;--bg:#f6f7fc;--card:#fff;--soft:#eef0fb;--ok:#0b6b3a;--okbg:#e4f5ea;--warnbg:#fff4e0;--warn:#7a4a00;--bad:#8f2a14;--badbg:#fdeee9;--focus:#1d4ed8;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:150px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -81,9 +81,9 @@ pre{overflow-x:auto;background:var(--soft);border-radius:10px;padding:10px 12px;
 @media (max-width:1000px){.title span{display:none}.top{padding:6px 12px}.brand{gap:8px}.overall{font-size:.75rem}.srch input{min-height:44px}html{scroll-padding-top:150px}}
 
 /* ===== design pass 28 Nov 2026: Kiorex family look (tokens: indigo, ocean, coral as graphic only) ===== */
-:root{--coral-text:#8F4944;--shadow:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(54, 47, 162,.07)}
+:root{--coral-text:#8F4944;--shadow:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(55, 48, 163,.07)}
 h1,h2,h3,h4,.title b{font-weight:700}
-.top{border-bottom:0;box-shadow:0 1px 0 var(--line),0 4px 18px rgba(54, 47, 162,.08);background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+.top{border-bottom:0;box-shadow:0 1px 0 var(--line),0 4px 18px rgba(55, 48, 163,.08);background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,var(--indigo),var(--ocean) 70%,var(--coral))}
 .side{padding-top:18px}
 .navlist a{border-left:3px solid transparent;border-radius:0 8px 8px 0}.navlist a.on{border-left-color:var(--indigo);background:var(--soft);font-weight:600}
@@ -108,14 +108,14 @@ table.where{border-radius:10px}table.where th{background:#F1F2FB;color:var(--ind
 .callout.warn{border-left-color:#B45309}.callout.warn::before{content:"!";background:#B45309}
 .callout.bad{border-left-color:var(--coral);color:#4a1a12}.callout.bad::before{content:"!";background:#C2543F}
 .grp>h2{display:flex;align-items:center;border-bottom:0;padding:14px 18px;border-radius:14px;background:linear-gradient(120deg,#EEF0FB,#E8F3F9);color:var(--indigo);font-size:1.35rem}
-.gnum{background:var(--indigo);box-shadow:0 2px 8px rgba(54, 47, 162,.3);border-radius:10px;min-width:38px;height:38px;font-weight:700}
+.gnum{background:var(--indigo);box-shadow:0 2px 8px rgba(55, 48, 163,.3);border-radius:10px;min-width:38px;height:38px;font-weight:700}
 .scn{border-radius:16px;box-shadow:var(--shadow);border-left:5px solid var(--indigo)}
 .scn[data-ver=ran]{border-left-color:#15803D}.scn[data-ver=auto]{border-left-color:var(--ocean)}.scn[data-ver=docs]{border-left-color:#B45309}.scn[data-ver=blocked]{border-left-color:#C2543F}
 .scn summary{padding:14px 16px}.scn summary:hover{background:#F7F8FD}
 .sid{background:var(--indigo);color:#fff;border-radius:7px;padding:3px 9px}
 .pill{font-weight:700;letter-spacing:.02em}
 .sbody h4{display:flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.1em;color:var(--indigo)}.sbody h4::after{content:"";flex:1;height:1px;background:var(--line)}
-.steps>li::before{background:linear-gradient(135deg,var(--indigo),var(--ocean));box-shadow:0 1px 4px rgba(54, 47, 162,.35)}
+.steps>li::before{background:linear-gradient(135deg,var(--indigo),var(--ocean));box-shadow:0 1px 4px rgba(55, 48, 163,.35)}
 .btn{border-radius:12px;font-weight:600}.btn:hover{background:var(--indigo);color:#fff}
 .chip[aria-pressed=true]{background:linear-gradient(135deg,var(--indigo),var(--ocean));border-color:transparent}
 .foot{border-top:1px solid var(--line);margin-top:20px}
@@ -129,7 +129,7 @@ table.where{border-radius:10px}table.where th{background:#F1F2FB;color:var(--ind
  body{background:#fff;font-size:9pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .top,.side,.filters,.skip,.btn,#noRes,.sidebtns,.foot{display:none!important}
  .layout{display:block}main{padding:0}
- .pcover{display:block;page:cover;position:relative;width:210mm;height:297mm;color:#fff;overflow:hidden;background:linear-gradient(140deg,#2E2784,#362FA2 38%,#1E5AA8 72%,#0369A1);break-after:page}
+ .pcover{display:block;page:cover;position:relative;width:210mm;height:297mm;color:#fff;overflow:hidden;background:linear-gradient(140deg,#2E2784,#3730A3 38%,#1E5AA8 72%,#0369A1);break-after:page}
  .pc-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:14mm 14mm}
  .pc-logo{position:absolute;left:20mm;top:22mm}.pc-logo img{width:76mm;height:auto}
  .pc-eye{position:absolute;left:20mm;top:98mm;margin:0;font:700 9.5pt "Plus Jakarta Sans";letter-spacing:.32em;color:#C9CCF2}

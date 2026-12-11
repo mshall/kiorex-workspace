@@ -8,9 +8,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const req = createRequire(path.join(ROOT, '_docs/pdf/package.json'));
 const { PDFDocument } = req('pdf-lib');
 const { launch } = await import(path.join(ROOT, '_docs/pdf/lib/pdf.mjs'));
-const logoFull = fs.readFileSync(path.join(ROOT, '_brand/kiorex-logo-full-onbrand.svg'), 'utf8');
-const markOn = fs.readFileSync(path.join(ROOT, '_brand/kiorex-mark-onbrand.svg'), 'utf8');
-const mark = fs.readFileSync(path.join(ROOT, '_brand/kiorex-mark.svg'), 'utf8');
+const logoFull = fs.readFileSync(path.join(ROOT, '_brand/kiorly-brand/dist/svg/kiorly-logo-dark.svg'), 'utf8');
+const markOn = fs.readFileSync(path.join(ROOT, '_brand/kiorly-brand/dist/svg/kiorly-icon-dark.svg'), 'utf8');
+const mark = fs.readFileSync(path.join(ROOT, '_brand/kiorly-brand/dist/svg/kiorly-icon.svg'), 'utf8');
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').trim();
 
 function numberSections(html, n) {
@@ -31,16 +31,16 @@ document.querySelectorAll('table').forEach(t=>{if(t.querySelectorAll('tbody tr')
 export async function stampPdf(browser, pdfBytes, runner, footer, buildDir) {
   const src = await PDFDocument.load(pdfBytes); const total = src.getPageCount();
   const fonts = css.split('/* cover */')[0].match(/@font-face[^}]*}/g).join('\n');
-  const pgs = Array.from({ length: total }, (_, i) => i === 0 ? '<section class="pg"></section>' : `<section class="pg"><div class="hd"><span class="lg">${mark}<i>KIORE<em>X</em></i></span><span class="rt">${String(runner(i) || '').replace(/&/g, '&amp;')}</span></div><div class="ft"><span>${footer}</span><span class="pn">Page ${i + 1} of ${total}</span></div><div class="prog"><u style="width:${((i + 1) / total * 100).toFixed(1)}%"></u></div></section>`).join('');
+  const pgs = Array.from({ length: total }, (_, i) => i === 0 ? '<section class="pg"></section>' : `<section class="pg"><div class="hd"><span class="lg">${mark}<i>KIOR<em>LY</em></i></span><span class="rt">${String(runner(i) || '').replace(/&/g, '&amp;')}</span></div><div class="ft"><span>${footer}</span><span class="pn">Page ${i + 1} of ${total}</span></div><div class="prog"><u style="width:${((i + 1) / total * 100).toFixed(1)}%"></u></div></section>`).join('');
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>${fonts}
 @page{size:A4;margin:0}html,body{margin:0;background:transparent}*{box-sizing:border-box}
 .pg{position:relative;width:210mm;height:296.6mm;page-break-after:always;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif}
 .hd{position:absolute;left:16mm;right:16mm;top:11mm;height:9mm;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D5D9EC}
-.lg{display:flex;align-items:center;gap:2mm}.lg svg{height:6.4mm;width:auto}.lg i{font:600 8pt 'Plus Jakarta Sans';font-style:normal;letter-spacing:.3em;color:#362FA2}.lg em{font-style:normal;color:#0369A1}
+.lg{display:flex;align-items:center;gap:2mm}.lg svg{height:6.4mm;width:auto}.lg i{font:600 8pt 'Plus Jakarta Sans';font-style:normal;letter-spacing:.3em;color:#3730A3}.lg em{font-style:normal;color:#0369A1}
 .rt{font:600 7.6pt 'Plus Jakarta Sans';color:#475569}
 .ft{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;font:500 7.2pt 'Plus Jakarta Sans';color:#475569}
-.pn{font-weight:700;color:#362FA2;font-size:7.8pt}
-.prog{position:absolute;left:16mm;right:16mm;bottom:15mm;height:1.6px;background:#E3E5F3}.prog u{display:block;height:100%;background:linear-gradient(90deg,#362FA2,#0369A1);position:relative}
+.pn{font-weight:700;color:#3730A3;font-size:7.8pt}
+.prog{position:absolute;left:16mm;right:16mm;bottom:15mm;height:1.6px;background:#E3E5F3}.prog u{display:block;height:100%;background:linear-gradient(90deg,#3730A3,#0369A1);position:relative}
 .prog u:after{content:"";position:absolute;right:-1.5mm;top:-.7mm;width:2.6mm;height:3px;background:#E8735E;border-radius:2px}
 </style></head><body>${pgs}</body></html>`;
   const f = path.join(buildDir, 'overlay.html'); fs.mkdirSync(buildDir, { recursive: true }); fs.writeFileSync(f, html);
@@ -63,7 +63,7 @@ export async function buildDoc(o) {
     return { bytes: pdf, d: await PDFDocument.load(pdf) };
   };
   const cover = `<div class="cover"><div class="grid"></div><div class="wm">${markOn}</div><div class="glow"></div>
-<div class="logo">${logoFull}</div><div class="tagline">${o.tagline || 'KIOREX AND KIORLY'}</div>
+<div class="logo">${logoFull}</div><div class="tagline">${o.tagline || 'KIORLY'}</div>
 <div class="eyebrow">${o.eyebrow}</div><h1>${o.title}</h1><div class="tag">${o.subtitle}</div>
 <svg class="pulse" viewBox="0 0 800 40" width="100%" height="14mm" preserveAspectRatio="none"><polyline points="0,20 330,20 345,14 360,4 372,36 384,10 392,20 800,20" fill="none" stroke="#E8735E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div class="meta">${o.meta.map(([b, s]) => `<div><b>${b}</b>${s}</div>`).join('')}</div></div>`;

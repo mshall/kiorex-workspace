@@ -1,0 +1,80 @@
+{
+ "clinics-management": [
+  "apps/web/src/brand/brand-ar.node.test.ts"
+ ],
+ "kiorly-radiology": [
+  "packages/vertical-framework/src/brand-guard.ts",
+  "test/kiorly-ui-shared.test.ts"
+ ],
+ "kiorly-dental": [
+  "test/brand.test.ts"
+ ],
+ "kiorex-platform": [
+  "Docs/assets/booking-states.svg",
+  "Docs/assets/kiorex-logo-lockup.svg",
+  "Docs/assets/kiorex-mark.svg",
+  "Docs/assets/ops-mockup.svg",
+  "Docs/assets/platform-architecture.svg",
+  "apps/mobile/app/sign-in.tsx",
+  "apps/mobile/src/brand/kiorex-logo/geometry.ts",
+  "apps/web/src/brand/kiorex-logo/fonts.css",
+  "apps/web/src/brand/kiorex-logo/geometry.ts",
+  "apps/web/src/brand/kiorex-logo/kiorex-ui-fonts.css",
+  "apps/web/src/brand/patient-violet.css",
+  "apps/web/src/components/map/MapView.tsx",
+  "apps/web/src/marketing/runtime.ts"
+ ],
+ "kiorex-account": [
+  "Docs/assets/kiorex-logo-lockup.svg",
+  "Docs/assets/kiorex-mark.svg",
+  "Docs/assets/passport-architecture.svg",
+  "Docs/assets/signin-flow.svg",
+  "apps/dev-idp/assets/brand/favicon.svg",
+  "apps/dev-idp/assets/brand/kiorex-logo-full-dark.svg",
+  "apps/dev-idp/assets/brand/kiorex-logo-full.svg",
+  "apps/dev-idp/assets/brand/kiorex-mark.svg",
+  "apps/dev-idp/assets/brand/tokens.css",
+  "apps/dev-idp/test/flow.test.ts",
+  "apps/kiorly-home/e2e/home.spec.ts",
+  "apps/kiorly-home/public/brand/clinic-lockup-ar.svg",
+  "apps/kiorly-home/public/brand/clinic-lockup.svg",
+  "apps/kiorly-home/public/brand/favicon.svg",
+  "apps/kiorly-home/public/brand/kiorex-lockup.svg",
+  "apps/kiorly-home/public/brand/kiorex-mark-inverse.svg",
+  "apps/kiorly-home/public/brand/kiorex-mark.svg",
+  "apps/kiorly-home/public/brand/kiorly-lockup-ar.svg",
+  "apps/kiorly-home/public/brand/kiorly-lockup.svg",
+  "apps/kiorly-home/public/brand/kiorly-mark.svg",
+  "apps/kiorly-home/public/brand/lab-lockup-ar.svg",
+  "apps/kiorly-home/public/brand/lab-lockup.svg",
+  "apps/kiorly-home/public/brand/nurse-lockup.svg",
+  "apps/kiorly-home/public/brand/pharmacy-lockup-ar.svg",
+  "apps/kiorly-home/public/brand/pharmacy-lockup.svg",
+  "apps/kiorly-home/public/brand/tokens.css",
+  "apps/kiorly-home/src/styles.css",
+  "apps/kiorly-site/assets/vendor/kiorex-logo-full.svg",
+  "apps/kiorly-site/assets/vendor/kiorex-mark.svg",
+  "apps/kiorly-site/src/marketing/runtime.ts",
+  "apps/kiorly-site/test/site.test.ts",
+  "apps/passport-ui/public/favicon.svg",
+  "apps/passport-ui/public/kiorex-logo-full-dark.svg",
+  "apps/passport-ui/public/kiorex-logo-full-mono.svg",
+  "apps/passport-ui/public/kiorex-logo-full.svg",
+  "apps/passport-ui/public/kiorex-mark-dark.svg",
+  "apps/passport-ui/public/kiorex-mark-mono.svg",
+  "apps/passport-ui/public/kiorex-mark.svg",
+  "apps/passport-ui/src/brand/kiorex-logo/KiorexLogo.web.tsx",
+  "apps/passport-ui/src/brand/kiorex-logo/fonts.css",
+  "apps/passport-ui/src/brand/kiorex-logo/geometry.ts",
+  "apps/passport-ui/src/brand/kiorex-logo/index.ts",
+  "apps/passport-ui/src/brand/kiorex-logo/model.ts"
+ ],
+ "kiorly": [
+  "app/sign-in.tsx",
+  "src/__tests__/brand-header.test.tsx"
+ ],
+ "kiorex-contracts": [
+  "docs/assets/kiorex-logo-lockup.svg",
+  "docs/assets/kiorex-mark.svg"
+ ]
+}
