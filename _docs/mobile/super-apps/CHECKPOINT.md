@@ -72,3 +72,32 @@ One writer per path. B = business repo, P = patient `apps/mobile`.
 Shared files, changed only by the mobile lead on request: `app.json`, `app.config.ts`, `package.json` and lockfile, `vendor/`, `packages/mobile-foundation`, `app/_layout.tsx`, `app/(tabs)/_layout.tsx`, `src/i18n/locales/*.json`. New strings go in `src/i18n/modules/<area>.ts` (one line in the index). B `src/modules/registry.ts`: append your own tiles only.
 
 Suggested order on the shared build machine: M-identity, M-patient-care and M-biz-clinical first; then orders, diagnostics and surgical; intelligence after the platform professional and revenue PRs merge.
+
+## Waves 2-9: done in this pass (11 Dec)
+
+The split above was replaced by two feature packages (patient app, business app) and one qualification package.
+
+**Patient app** (`kiorly-marketplace` #48, #49): notifications, insurance cards, urgent care, surgery and medical travel, care follow-ups on home, Arabic first-launch reload, private Android recents. BUILT and FIXTURE_TESTED; the signed-in screens have only been seen with synthetic data in the web preview.
+No backend yet, so not built: caregiver access by phone or name; the patient's own payments, receipts and refunds list; an in-app AI assistant; insurance eligibility, authorisation and claims; one search across providers.
+
+**Business app** (`kiorly-business-mobile` #3 to #7): professional, surgeon, organisation, hospital, travel company and driver workspaces, switching and one practitioner calendar (see `Docs/WORKSPACES.md` there for each workspace and its missing backends), offline read copy protection, private Android recents, minimum-version block.
+
+**Both:** visible text says Kiorly; "by Kiorex" removed; store listing drafts (`Docs/STORE_LISTING.md`, `apps/mobile/STORE_LISTING.md`).
+
+### Qualification evidence (11 Dec, TEST variant, Release)
+
+FIXTURE_TESTED. Both apps built for iOS simulator and Android emulator, installed, and opened their sign-in screen right-to-left on first run. Android 15: the patient app's recent-apps card is blank after leaving it. Unit tests: patient 440 passed; business 738 passed, 2 skipped.
+
+UNVERIFIED: signing in on a device, any signed-in screen on a device, dark mode on a device, accessibility with a screen reader, physical devices, push delivery, universal links, signed store builds.
+
+### Go / no-go
+
+| Use | Verdict | Why |
+|---|---|---|
+| Internal demo with synthetic data | GO | Both apps build, open and pass unit tests |
+| TEST users on the test environment | NO-GO until sign-in is shown to work on a device | Not exercised in this pass |
+| Pilot with real patients or staff | NO-GO | Above, plus no push credentials and no pilot address for the new workspaces |
+| App Store or Google Play submission | NO-GO | No organisation accounts, signing, device testing, screenshots or approved listing |
+
+Founder actions: Apple and Google organisation accounts, register both app ids, Firebase apps per variant, team id and signing fingerprints, native Arabic review of the listing, approve any submission.
+Engineering follow-ups: signed-in device pass with TEST accounts, server `minAppVersion` for the product bootstraps, rename URL schemes, domains and Passport client ids with the platform.
