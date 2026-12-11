@@ -30,7 +30,7 @@
 #   code_scan                      strict_paths (zero hardcoded domains allowed) and report_paths (counted, listed in the docs)
 #
 schema_version: 1
-updated: 2026-11-27
+updated: 2026-12-11
 status: proposed
 
 domains:
@@ -131,7 +131,7 @@ services:
       OIDC_ISSUER: "{issuer}"
       CORS_ORIGINS: "{cors}"
       WIDGET_HOST: "{host:kiorex.widget}"
-      LEADS_PUBLIC_ORIGINS: "{url:kiorly.marketing}" # 28 Nov 2026: the public site posts join requests to /api/v1/public/leads and reads the plans from GET /api/v1/public/plans; CORS for those two routes only (apps/api/src/leads/leads-cors.ts, site-plans/site-plans-cors.ts), NOT added to the API-wide CORS_ORIGINS list
+      LEADS_PUBLIC_ORIGINS: "{url:kiorly.marketing},{url:kiorly.business}" # 28 Nov 2026: the public site posts join requests to /api/v1/public/leads and reads the plans from GET /api/v1/public/plans; CORS for those two routes only (apps/api/src/leads/leads-cors.ts, site-plans/site-plans-cors.ts), NOT added to the API-wide CORS_ORIGINS list
       KIORLY_BASE_URL: "{url:kiorly.clinics}/marketplace/v1" # 27 Nov 2026: the Clinic web host routes /marketplace/* to its API (signed partner API outside /api/v1), like pharmacies and labs; the gateway form stays planned
       KIORLY_PLANS_ADMIN_PHARMACY_URL: "{url:kiorly.pharmacies}" # 28 Nov 2026: host of the Pharmacy for the signed plan price route (Kiorly admin); the credential pair comes from the secret bag
       KIORLY_PLANS_ADMIN_LAB_URL: "{url:kiorly.labs}" # same for the Lab
@@ -265,6 +265,17 @@ services:
     envs: [dev, test, staging, pilot, prod]
     status: planned
     note: "Public marketing, plans, lead generation, provider onboarding: kiorex-account/apps/kiorly-site (static, S3 + CloudFront, directory index rewrite). Hosted on test (test.kiorly.com, noindex) since 27 Nov 2026; single-page index with the join form since 28 Nov 2026, posting to {url:kiorex.api}/api/v1/public/leads (route-scoped CORS from LEADS_PUBLIC_ORIGINS). Plans section live since 28 Nov 2026: the page reads {url:kiorex.api}/api/v1/public/plans at load (read-only GET, CORS from the same LEADS_PUBLIC_ORIGINS, optional PLANS_PUBLIC_ORIGINS); KIORLY_PLANS_ENDPOINT is emitted by `npm run env:emit -w @kiorex/kiorly-site -- --env <env>`."
+  - id: kiorly.business
+    domain: kiorly
+    label: business
+    kind: static
+    exposure: public
+    dns: public
+    repo: kiorex-account
+    core: true
+    envs: [dev, test, staging, pilot, prod]
+    status: planned
+    note: "11 Dec 2026 (Landing V3, founder programme): Kiorly for Business public site (kiorex-account/apps/kiorly-site), canonical business.kiorly.com. Hosted on test (business.test.kiorly.com, noindex). The kiorly.marketing apex serves the same build until the patient marketplace moves there (see planned_hosts)."
   - id: kiorly.app
     domain: kiorly
     label: app
@@ -543,3 +554,36 @@ superseded_hosts:
 code_scan:
   strict_paths: [_docs/registry/samples]
   report_paths: [kiorex-platform, kiorex-account, clinics-management, kiorly-pharmacy, kiorly-lab, kiorly]
+
+# 11 Dec 2026, founder programme "Landing Pages V3": the one-brand target hosts. NOT served and NOT generated yet: this list records the
+# destination so no second domain registry appears. Each entry moves into `services` only when its consumers are migrated and checked.
+# Order for the websites: (1) business.test, (2) leads, plans and sign-in checked there, (3) patient web on the kiorly.com apex of the environment,
+# (4) retire the kiorex.com host. Identity: one issuer per environment; moving it from passport.<env>.kiorex.com to account.<env>.kiorly.com keeps
+# every subject and signing key and switches all clients in one qualified cutover (never a second user store). Production DNS needs the founder.
+planned_hosts:
+  - label: ""
+    replaces: kiorex.marketplace
+    note: "patient marketplace on kiorly.com (www redirects); replaces kiorly.marketing on that apex"
+  - label: account
+    replaces: kiorex.passport
+    note: "Kiorly Passport issuer"
+  - label: ops
+    replaces: kiorly.admin
+    note: "Kiorly Control Center"
+  - label: api
+    replaces: kiorex.api
+    note: "public API gateway"
+  - label: webhooks
+    replaces: kiorex.webhooks
+  - label: book
+    replaces: kiorex.widget
+  - label: cdn
+    replaces: kiorex.cdn
+  - label: developers
+    replaces: kiorex.developers
+  - label: docs
+    replaces: kiorex.docs
+  - label: support
+    replaces: kiorex.support
+  - label: status
+    replaces: kiorex.status
