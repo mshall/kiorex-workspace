@@ -1,0 +1,12 @@
+#cloud-config
+package_update: true
+packages: [debian-keyring, debian-archive-keyring, apt-transport-https, curl, gnupg, unattended-upgrades]
+write_files:
+  - { path: /etc/caddy/Caddyfile.kiorly, encoding: b64, content: "${caddyfile}" }
+  - { path: /srv/patient/index.html, encoding: b64, content: "${patient}" }
+  - { path: /srv/business/index.html, encoding: b64, content: "${business}" }
+runcmd:
+  - curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+  - curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt > /etc/apt/sources.list.d/caddy-stable.list
+  - apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y -o Dpkg::Options::=--force-confold caddy
+  - cp /etc/caddy/Caddyfile.kiorly /etc/caddy/Caddyfile && systemctl reload caddy
