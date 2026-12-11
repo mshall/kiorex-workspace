@@ -11,11 +11,12 @@ const tools = process.env.KX_BRAND_TOOLS;
 const req = (name) => { if (tools) { try { return require(require.resolve(name, { paths: [tools] })); } catch {} } return need(name); };
 const esbuild = req("esbuild"), sharp = req("sharp"), opentype = req("opentype.js");
 const root = path.join(__dirname, "..");
+const { iconTile, microSvg } = require("./kiorly-icon.cjs");
 const out = (...p) => path.join(root, "dist", ...p);
 
 const PRODUCTS = {
-  radiology: { en: "RADIOLOGY", ar: "راديولوجي", name: "Kiorly Radiology by Kiorex", nameAr: "كيورلي راديولوجي من كيوريكس", short: "Kiorly Radiology", light: "#475569", dark: "#94A3B8" },
-  dental: { en: "DENTAL", ar: "للأسنان", name: "Kiorly Dental by Kiorex", nameAr: "كيورلي للأسنان من كيوريكس", short: "Kiorly Dental", light: "#0E7490", dark: "#22D3EE" },
+  radiology: { en: "RADIOLOGY", ar: "راديولوجي", name: "Kiorly Radiology", nameAr: "كيورلي راديولوجي", short: "Kiorly Radiology", light: "#475569", dark: "#94A3B8" },
+  dental: { en: "DENTAL", ar: "للأسنان", name: "Kiorly Dental", nameAr: "كيورلي للأسنان", short: "Kiorly Dental", light: "#0E7490", dark: "#22D3EE" },
 };
 
 function loadTs(file) {
@@ -65,17 +66,15 @@ function word(text, track) {
   const markNodes = () => buildScene("mark", "clinic").nodes.map((n) => (n.role === "clinic" ? { ...n, role: "acc" } : n));
   function enWords(pw, x, baseline) {
     const nodes = WORDS.KIORLY.letters.map((l) => ({ k: "glyph", d: l.d, role: l.role === "secondary" ? "acc" : "indigo", transform: `translate(${x} ${baseline})` }));
-    const s = 0.25, y = baseline + 80, gap = 330; // SUB_SCALE, line-2 offset and SUB_GAP of logo-scene.ts
+    const s = 0.42, y = baseline + 90; // SUB_SCALE and line-2 offset of logo-scene.ts
     pw.letters.forEach((l) => nodes.push({ k: "glyph", d: l.d, role: "acc", transform: `translate(${x} ${y}) scale(${s})` }));
-    const bx = x + (pw.width + gap) * s;
-    WORDS.BY_KIOREX.letters.forEach((l) => nodes.push({ k: "glyph", d: l.d, role: "sub", transform: `translate(${bx} ${y}) scale(${s})` }));
-    return { nodes, width: Math.max(WORDS.KIORLY.width, (pw.width + gap + WORDS.BY_KIOREX.width) * s) };
+    return { nodes, width: Math.max(WORDS.KIORLY.width, pw.width * s) };
   }
   function arWords(pw, right, baseline) {
-    const k = WORDS_AR.KIORLY, by = WORDS_AR.BY_KIOREX, s = 0.25, y2 = baseline + 160, gap = 36; // AR_SUB_SCALE, AR_LINE2_DROP, AR_SUB_GAP
+    const k = WORDS_AR.KIORLY, s = 0.4, y2 = baseline + 160; // AR_SUB_SCALE, AR_LINE2_DROP
     const place = (w, x, y, scale, role) => w.letters.map((l) => ({ k: "glyph", d: l.d, role: role(l.role), transform: scale ? `translate(${x} ${y}) scale(${scale})` : `translate(${x} ${y})` }));
-    const nodes = [...place(k, right - k.width, baseline, null, (r) => (r === "secondary" ? "acc" : "indigo")), ...place(pw, right - pw.width * s, y2, s, () => "acc"), ...place(by, right - pw.width * s - gap - by.width * s, y2, s, () => "sub")];
-    return { nodes, width: Math.max(k.width, (pw.width + by.width) * s + gap), line2Baseline: y2 };
+    const nodes = [...place(k, right - k.width, baseline, null, (r) => (r === "secondary" ? "acc" : "indigo")), ...place(pw, right - pw.width * s, y2, s, () => "acc")];
+    return { nodes, width: Math.max(k.width, pw.width * s), line2Baseline: y2 };
   }
   function scene(variant, lang, w) {
     if (variant === "mark") return { viewBox: [206, 206, 688, 468], nodes: markNodes() };
@@ -84,13 +83,13 @@ function word(text, track) {
       const ruleX = 216.5 - 180, right = ruleX - 185, W = Math.ceil(arWords(w.ar, 0, 0).width), x0 = right - W - 40;
       return { viewBox: [x0, 190, 882.5 + 26.5 - x0, 500], nodes: [...markNodes(), { k: "line", x1: ruleX, y1: 210, x2: ruleX, y2: 670, role: "coral", sw: 4 }, ...arWords(w.ar, right, 448).nodes] };
     }
-    if (variant === "wordmark") { const r = enWords(w.en, 0, 135); return { viewBox: [-2, -2, Math.ceil(r.width) + 4, 135 + 80 + 4], nodes: r.nodes }; }
+    if (variant === "wordmark") { const r = enWords(w.en, 0, 135); return { viewBox: [-2, -2, Math.ceil(r.width) + 4, 135 + 90 + 4], nodes: r.nodes }; }
     const x = 1247, r = enWords(w.en, x, 467.5);
     return { viewBox: [190, 190, Math.ceil(x + r.width - 190 + 100), 500], nodes: [...markNodes(), { k: "line", x1: 1062, y1: 210, x2: 1062, y2: 670, role: "coral", sw: 4 }, ...r.nodes] };
   }
   const svgOf = (sc, p, tone, label, lang) => {
     const c = pal(tone, p);
-    const body = sc.nodes.map((n) => n.k === "poly" ? `<polyline points="${n.points}" fill="none" stroke="${c[n.role]}" stroke-width="${n.sw}"/>`
+    const body = sc.nodes.map((n) => n.k === "rect" ? `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.r}" fill="${c[n.role]}"/>` : n.k === "poly" ? `<polyline points="${n.points}" fill="none" stroke="${c[n.role]}" stroke-width="${n.sw}"/>`
       : n.k === "pulse" ? `<path d="${n.d}" fill="none" stroke="${c[n.role]}" stroke-width="${n.sw}" stroke-linejoin="round" stroke-linecap="round"/>`
       : n.k === "line" ? `<line x1="${n.x1}" y1="${n.y1}" x2="${n.x2}" y2="${n.y2}" stroke="${c[n.role]}" stroke-width="${n.sw}"/>`
       : `<path fill="${c[n.role]}" d="${n.d}" transform="${n.transform}"/>`).join("\n  ");
@@ -107,13 +106,14 @@ function word(text, track) {
     }
     // favicon, app icon and PWA set: the same recipe as gen-assets.cjs build() (official app icon tile, accent swapped in)
     const D = out("products", key); fs.mkdirSync(path.join(D, "pwa"), { recursive: true });
-    const iconSvg = Buffer.from(fs.readFileSync(path.join(root, "kiorex-app-icon-legacy.svg"), "utf8").replace(/#0369A1/g, p.light).replace('aria-label="Kiorex app icon"', `aria-label="${p.short} app icon"`));
+    const iconSvg = Buffer.from(iconTile(p.light, p.short));
     const png = (svg, sz, file) => sharp(svg, { density: 384 }).resize(sz, sz).png().toFile(file);
-    fs.copyFileSync(out("svg", `${key}-mark.svg`), path.join(D, "favicon.svg"));
-    for (const sz of [16, 32, 48]) await png(iconSvg, sz, path.join(D, `favicon-${sz}.png`));
+    const small = Buffer.from(microSvg(p.light, p.short));
+    fs.writeFileSync(path.join(D, "favicon.svg"), small);
+    for (const sz of [16, 32, 48]) await png(small, sz, path.join(D, `favicon-${sz}.png`));
     await png(iconSvg, 180, path.join(D, "apple-touch-icon.png"));
     for (const sz of [192, 512]) await png(iconSvg, sz, path.join(D, "pwa", `icon-${sz}.png`));
-    const pngs = await Promise.all([16, 32, 48].map((sz) => sharp(iconSvg, { density: 384 }).resize(sz, sz).png().toBuffer()));
+    const pngs = await Promise.all([16, 32, 48].map((sz) => sharp(small, { density: 384 }).resize(sz, sz).png().toBuffer()));
     const head = Buffer.alloc(6); head.writeUInt16LE(1, 2); head.writeUInt16LE(pngs.length, 4); let off = 6 + 16 * pngs.length; const dirs = [];
     pngs.forEach((b, i) => { const d = Buffer.alloc(16); d[0] = [16, 32, 48][i]; d[1] = [16, 32, 48][i]; d.writeUInt16LE(1, 4); d.writeUInt16LE(32, 6); d.writeUInt32LE(b.length, 8); d.writeUInt32LE(off, 12); off += b.length; dirs.push(d); });
     fs.writeFileSync(path.join(D, "favicon.ico"), Buffer.concat([head, ...dirs, ...pngs]));

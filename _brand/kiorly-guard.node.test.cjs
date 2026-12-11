@@ -11,12 +11,11 @@ test("Kiorly brand assets are byte-identical to the recorded checksums", () => {
   const bad = [...new Set([...Object.keys(want), ...Object.keys(got)])].filter((k) => want[k] !== got[k]);
   assert.deepStrictEqual(bad, [], "Kiorly assets changed: " + bad.join(", "));
 });
-test("the Kiorly generators read the LEGACY Kiorex mark, never the new logo", () => {
-  const assets = fs.readFileSync(path.join(root, "scripts/gen-assets.cjs"), "utf8"), svgs = fs.readFileSync(path.join(root, "scripts/gen-svgs.cjs"), "utf8");
-  assert.match(assets, /kiorex-app-icon-legacy\.svg/); assert.match(assets, /kiorex-mark-legacy-mono\.svg/);
-  assert.doesNotMatch(assets, /kiorex-logo-full|kiorex-badge/);
-  assert.doesNotMatch(svgs, /kiorex-logo-full|kiorex-badge/);
-  for (const f of ["kiorex-mark-legacy.svg", "kiorex-app-icon-legacy.svg"]) assert.ok(fs.existsSync(path.join(root, f)), f + " missing");
+test("the Kiorly generators take their artwork from the shared scene, never from a hand copy", () => {
+  const assets = fs.readFileSync(path.join(root, "scripts/gen-assets.cjs"), "utf8"), icon = fs.readFileSync(path.join(root, "scripts/kiorly-icon.cjs"), "utf8");
+  assert.match(assets, /kiorly-icon\.cjs/);
+  assert.match(icon, /components\/shared\/logo-scene\.ts/);
+  assert.doesNotMatch(assets, /<polyline/, "no chevron geometry left in the generator");
 });
 test("the new Kiorex generator never writes into the Kiorly output folders", () => {
   const v2 = fs.readFileSync(path.join(root, "scripts/gen-kiorex-v2.cjs"), "utf8");
