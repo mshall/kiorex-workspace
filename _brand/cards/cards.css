@@ -25,8 +25,8 @@
   --kc-on-chip: #ffffff;
 }
 :root[data-theme="dark"], .dark, [data-theme="dark"] {
-  --kc-page: #2a2a2a;
-  --kc-tile: #404040;
+  --kc-page: #101322;
+  --kc-tile: #22273D;
   --kc-ink: #f4f3f0;
   --kc-muted: #d0cfcb;
   --kc-wash: rgba(255,255,255,0.10);
@@ -144,8 +144,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] {
-    --kc-page: #2a2a2a;
-    --kc-tile: #404040;
+    --kc-page: #101322;
+    --kc-tile: #22273D;
     --kc-ink: #f4f3f0;
     --kc-muted: #d0cfcb;
     --kc-wash: rgba(255,255,255,0.10);

@@ -56,8 +56,8 @@
   --kx-rose-800: #761A4C;
   --kx-rose-900: #4C143A;
   --kx-rose-950: #250F29;
-  --kx-font: "Jost", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --kx-font-ar: "IBM Plex Sans Arabic", "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --kx-font: "Jost", "Tajawal", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --kx-font-ar: "Tajawal", "IBM Plex Sans Arabic", "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
   --kx-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --kx-text-xs: 0.75rem;
   --kx-leading-xs: 1rem;

@@ -1,7 +1,7 @@
 // <KiorlyLogo /> (React / Next / SSR). One component for every product and theme; geometry from the founder SVGs, accent from the registry.
 // theme="auto" uses CSS variables (tokens.css) so SSR and hydration never flash the wrong variant. Explicit themes are inlined.
 import * as React from "react";
-import { buildLogo, colorOf, resolveProduct, wordmarkStroke, type KiorlyBrandProduct, type KiorlyLogoSize, type KiorlyLogoTheme, type KiorlyLogoVariant, type Piece } from "./model";
+import { buildLogo, resolveProduct, wordmarkStroke, type KiorlyBrandProduct, type KiorlyLogoSize, type KiorlyLogoTheme, type KiorlyLogoVariant, type Piece } from "./model";
 import { REGISTRY } from "./generated";
 
 export interface KiorlyLogoProps {

@@ -253,7 +253,7 @@ export const theme = {
   },
   "font": {
     "latin": "Jost",
-    "arabic": "IBM Plex Sans Arabic",
+    "arabic": "Tajawal",
     "weights": {
       "regular": 400,
       "medium": 500,
