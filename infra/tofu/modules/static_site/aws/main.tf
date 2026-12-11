@@ -64,6 +64,28 @@ resource "aws_cloudfront_function" "spa" {
   JS
 }
 
+# A retired host: page visits (no file extension, or .html) go to the new host with the same path and query. Files stay, so tabs already open keep working,
+# and /.well-known/ is never redirected (app link files are not followed through redirects). /api/* is a separate behaviour.
+resource "aws_cloudfront_function" "redirect" {
+  for_each = { for k, s in var.sites : k => s if s.redirect_host != "" }
+  name     = "${var.name_prefix}-redirect-${replace(each.key, ".", "-")}"
+  runtime  = "cloudfront-js-2.0"
+  publish  = true
+  code     = <<-JS
+    function handler(event) {
+      var r = event.request;
+      var page = r.uri.indexOf('.') === -1 || r.uri.slice(-5) === '.html';
+      if (!page || r.uri.indexOf('/.well-known/') === 0) { return r; }
+      var q = [];
+      for (var k in r.querystring) {
+        var v = r.querystring[k];
+        (v.multiValue || [v]).forEach(function (x) { q.push(x.value === '' ? k : k + '=' + x.value); });
+      }
+      return { statusCode: 302, statusDescription: 'Found', headers: { location: { value: 'https://${each.value.redirect_host}' + r.uri + (q.length ? '?' + q.join('&') : '') } } };
+    }
+  JS
+}
+
 # Multi-page static sites (kiorly-site): /ar/clinics/ and /ar/clinics become /ar/clinics/index.html. The code is the file the site ships (single source).
 locals {
   directory_sites = { for k, s in var.sites : k => s if s.rewrite == "directory" }
@@ -254,7 +276,7 @@ resource "aws_cloudfront_distribution" "site" {
     compress                   = true
     function_association {
       event_type   = "viewer-request"
-      function_arn = each.value.rewrite == "directory" ? aws_cloudfront_function.directory[0].arn : aws_cloudfront_function.spa.arn
+      function_arn = each.value.redirect_host != "" ? aws_cloudfront_function.redirect[each.key].arn : each.value.rewrite == "directory" ? aws_cloudfront_function.directory[0].arn : aws_cloudfront_function.spa.arn
     }
   }
 
