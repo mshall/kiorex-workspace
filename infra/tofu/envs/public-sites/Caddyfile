@@ -7,13 +7,14 @@
 		X-Content-Type-Options nosniff
 		X-Frame-Options DENY
 		Referrer-Policy strict-origin-when-cross-origin
-		Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+		# each page carries its own script and style policy (the real builds hash their inline scripts); these two cannot be set from a page
+		Content-Security-Policy "base-uri 'none'; frame-ancestors 'none'; object-src 'none'"
 		-Server
 	}
 	respond /robots.txt "User-agent: *
 Disallow: /
 " 200
-	try_files {path} /index.html
+	try_files {path} {path}/index.html /index.html
 	file_server
 }
 www.kiorly.com {

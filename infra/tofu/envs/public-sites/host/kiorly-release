@@ -1,0 +1,22 @@
+#!/bin/sh
+# On the host: fetches the published build of each site from the release bucket and switches to it. No credentials: the builds are public web files.
+# <site>/current in the bucket holds "<object key> <sha256>". A missing or bad answer leaves the running release untouched.
+set -eu
+base="$(cat /etc/kiorly/release-base)"
+for site in patient business; do
+  line="$(curl -fsS --max-time 20 "$base/$site/current" || true)"
+  key="${line%% *}"; sum="${line##* }"
+  case "$key" in "$site"/*.tar.gz) ;; *) continue ;; esac
+  id="$(basename "$key" .tar.gz)"
+  dir="/srv/releases/$site/$id"
+  [ "$(readlink "/srv/$site")" = "$dir" ] && continue
+  if [ ! -d "$dir" ]; then
+    tmp="$(mktemp -d)"
+    if curl -fsS --max-time 300 -o "$tmp/a.tar.gz" "$base/$key" && echo "$sum  $tmp/a.tar.gz" | sha256sum -c --status; then
+      mkdir "$tmp/x"; tar -xzf "$tmp/a.tar.gz" -C "$tmp/x" --no-same-owner
+      [ -f "$tmp/x/index.html" ] && mkdir -p "/srv/releases/$site" && chmod -R a+rX "$tmp/x" && mv "$tmp/x" "$dir"
+    fi
+    rm -rf "$tmp"
+  fi
+  [ -d "$dir" ] && ln -sfn "$dir" "/srv/$site.next" && mv -T "/srv/$site.next" "/srv/$site"
+done

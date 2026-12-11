@@ -1,0 +1,14 @@
+name: Public sites uptime
+# Off until the production host exists: set the repository variable PUBLIC_SITES_LIVE to "true" after the DNS records are in place.
+on:
+  schedule: [{ cron: '*/15 * * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: vars.PUBLIC_SITES_LIVE == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash infra/tofu/envs/public-sites/monitor.sh

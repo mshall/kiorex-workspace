@@ -9,13 +9,20 @@ Cost: a server, an EIP, a disk and traffic. This is more than static object host
 
 ## What the founder provides
 1. A Huawei Cloud account with billing, and confirmation that the Cairo region is available to it, with its region id.
-2. Deploy access: an IAM user for this stack only (ECS, VPC, EIP permissions) and its AK/SK, set as environment variables `HW_ACCESS_KEY` and `HW_SECRET_KEY` on the machine that runs OpenTofu. Never paste them into chat or a repository. A private OBS bucket for the state file (see envs/prod/backend.hcl.example).
-3. Approval of the monthly cost.
+2. Deploy access: an IAM user for this stack only (ECS, VPC, EIP, OBS, SMN, Cloud Eye and CBR permissions) and its AK/SK, set as environment variables `HW_ACCESS_KEY` and `HW_SECRET_KEY` on the machine that runs OpenTofu. Never paste them into chat or a repository. A private OBS bucket for the state file (see envs/prod/backend.hcl.example).
+3. Approval of the monthly cost (server, address, disk, bucket and the backup vault).
+   Also, at apply time: a bucket name (`release_bucket`) and the address for alarms (`alert_email`).
 4. After the apply, the DNS records at the registrar (Namecheap, Advanced DNS). `tofu output dns_records` prints them: `A @`, `A www`, `A business`, all to the same address. Remove any parking or redirect record on those three names. Leave MX and TXT as they are.
 
 ## Apply (not before 1 to 3)
     tofu init -backend-config=backend.hcl
-    tofu apply -var region=<cairo region id>
+    tofu apply -var region=<cairo region id> -var release_bucket=<name> -var alert_email=<address>
+
+## Releasing the real site builds
+The host starts with the two holding pages. `./release.sh publish patient|business <dist> <bucket> <region>` packs a build, uploads it and points `<site>/current` at it; the host checks every minute, verifies the checksum and switches. `./release.sh rollback ... <release-id> ...` goes back. A build that names a test or local host is refused. The patient web calls an API: publish it only when a production API exists.
+
+## Monitoring and backups
+Alarms (CPU, no incoming traffic) go to `alert_email`; confirm the subscription e-mail. `monitor.sh` checks both names from outside; the workflow `public-sites-uptime.yml` runs it every 15 minutes once the repository variable `PUBLIC_SITES_LIVE` is `true`. The server is backed up daily (7 kept, 100 GB vault, billed). Published builds stay in the versioned bucket.
 
 ## Not covered yet
-A release step for the real site builds, monitoring and backups of the host, and privacy and terms pages.
+Privacy and terms pages (indexing stays blocked until then).
