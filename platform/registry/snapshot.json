@@ -594,6 +594,7 @@
       "dental.view"
     ],
     "flags": [
+      "dental.agency_requests [locked]",
       "dental.ai [locked]",
       "dental.analytics [on]",
       "dental.comms_via_hub [locked]",
