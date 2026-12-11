@@ -1,0 +1,36 @@
+{
+ "site": "https://business.test.kiorly.com",
+ "qualifiedCommit": "mshall/kiorly-account fc05319c (after pull requests 12 to 17)",
+ "measuredAt": "2026-12-11T09:29:08.071Z",
+ "browser": "Google Chrome 159.0.8154.58",
+ "method": "qualification/landing/business-site.mjs",
+ "data": "synthetic only; the lead request was intercepted in the browser",
+ "tested": [
+  {
+   "browser": "Google Chrome 159.0.8154.58",
+   "viewports": [
+    "1280x800",
+    "360x740 (emulated)"
+   ],
+   "result": "see accessibility and E2E files"
+  }
+ ],
+ "notRun": [
+  {
+   "browser": "Safari/WebKit",
+   "reason": "not installed on the test machine; downloading browsers needs founder approval"
+  },
+  {
+   "browser": "Firefox",
+   "reason": "not installed on the test machine; downloading browsers needs founder approval"
+  },
+  {
+   "browser": "Edge",
+   "reason": "not installed on the test machine; downloading browsers needs founder approval"
+  },
+  {
+   "browser": "physical iOS and Android devices",
+   "reason": "no device testing in this round"
+  }
+ ]
+}
