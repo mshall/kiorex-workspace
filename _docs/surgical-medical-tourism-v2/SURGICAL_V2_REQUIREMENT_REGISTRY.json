@@ -1,210 +1,244 @@
 {
  "programme": "Surgical Care & Medical Tourism 2.0",
- "asOf": "2026-12-10",
- "method": "code inventory of kiorex-platform main ca0cac39 and shared engines; IMPLEMENTED_UNVERIFIED means code and tests exist but were not re-run here",
+ "asOf": "2026-12-11",
+ "method": "sibling hand-over notes, merged code on kiorly-marketplace main and independent qualification runs; BUILT means built and exercised by local fixture tests only",
  "requirements": [
   {
    "id": "SMT-01",
    "wave": 1,
    "capability": "Canonical practitioner identity registry",
-   "status": "MISSING",
-   "notes": "Kiorex Provider rows are marketplace listing projections keyed by Kiorly listing id; no cross-product practitioner record or licence identifiers"
+   "status": "BUILT",
+   "owner": "identity-core",
+   "remains": "real practitioner data; migration of existing listings"
   },
   {
    "id": "SMT-02",
    "wave": 1,
    "capability": "Canonical facility / branch identity registry",
-   "status": "MISSING",
-   "notes": "facilityRef on surgical rows is an opaque string; no facility record"
+   "status": "BUILT",
+   "owner": "identity-core",
+   "remains": "real facility and branch data"
   },
   {
    "id": "SMT-03",
    "wave": 1,
    "capability": "Duplicate provider resolution (candidates, merge, unmerge)",
-   "status": "MISSING",
-   "notes": ""
+   "status": "BUILT",
+   "owner": "identity-core",
+   "remains": "run on real data after approved migration"
   },
   {
    "id": "SMT-04",
    "wave": 1,
    "capability": "Practitioner-facility affiliation with counterparty approval and lifecycle",
-   "status": "MISSING",
-   "notes": ""
+   "status": "BUILT",
+   "owner": "surgical-agency",
+   "remains": "hospital-portal screen for affiliation decisions"
   },
   {
    "id": "SMT-05",
    "wave": 1,
    "capability": "Procedure- and branch-specific clinical privileges registry",
-   "status": "PARTIAL",
-   "notes": "Per-case credential and privilege evidence verified by a second principal; shared evaluator in @kiorex/engines surgical-readiness; no standing registry"
+   "status": "BUILT",
+   "owner": "identity-core",
+   "remains": "clinical governance approval of privilege categories"
   },
   {
    "id": "SMT-06",
    "wave": 1,
    "capability": "Canonical eligibility evaluator with reason codes",
-   "status": "PARTIAL",
-   "notes": "Readiness is evaluated per case; discovery, package, quotation and booking do not consult a registry"
+   "status": "BUILT",
+   "owner": "identity-access",
+   "remains": "products other than surgical do not call it yet"
   },
   {
    "id": "SMT-07",
    "wave": 2,
    "capability": "Procedure catalogue with maker-checker publish",
-   "status": "IMPLEMENTED_UNVERIFIED",
-   "notes": "surgical-care procedures routes; covered by platform integration tests, not re-run in this wave"
+   "status": "BUILT",
+   "owner": "surgical-agency",
+   "remains": "clinically approved catalogue content"
   },
   {
    "id": "SMT-08",
    "wave": 2,
    "capability": "Surgeon-first / hospital-first / procedure-first discovery",
-   "status": "MISSING",
-   "notes": "No surgeon or hospital profile bound to eligibility"
+   "status": "BUILT",
+   "owner": "surgical-agency",
+   "remains": "browser, RTL and accessibility checks"
   },
   {
    "id": "SMT-09",
    "wave": 2,
    "capability": "Surgical case lifecycle and journey",
-   "status": "IMPLEMENTED_UNVERIFIED",
-   "notes": "SurgicalCase, assignment, assessment, discharge, follow-up routes"
+   "status": "BUILT",
+   "owner": "surgical-agency",
+   "remains": "deployed journey run with synthetic accounts"
   },
   {
    "id": "SMT-10",
    "wave": 2,
    "capability": "Versioned quotations bound to acceptance",
-   "status": "IMPLEMENTED_UNVERIFIED",
-   "notes": "SurgicalQuotation quoteHash, revision, supersedes; fee components not split by responsible merchant"
+   "status": "PARTIAL",
+   "owner": "surgical-agency",
+   "remains": "no patient route to reject a quotation; fee components not split by responsible merchant"
   },
   {
    "id": "SMT-11",
    "wave": 2,
    "capability": "Facility resource reservation without overlap",
-   "status": "IMPLEMENTED_UNVERIFIED",
-   "notes": "SurgicalFacilityHold, SurgicalFacilityResource"
+   "status": "BUILT",
+   "owner": "surgical-agency",
+   "remains": ""
   },
   {
    "id": "SMT-12",
    "wave": 2,
    "capability": "Clinical readiness independent of payment and travel",
-   "status": "IMPLEMENTED_UNVERIFIED",
-   "notes": "assigned-clinician evidence and step-up"
+   "status": "BUILT",
+   "owner": "surgical-agency",
+   "remains": "clinical safety review"
   },
   {
    "id": "SMT-13",
    "wave": 3,
    "capability": "Medical tourism company onboarding and verification",
-   "status": "MISSING",
-   "notes": "Travel partners are ops-granted scope rows only"
+   "status": "BUILT",
+   "owner": "surgical-agency",
+   "remains": "real licence verification process"
   },
   {
    "id": "SMT-14",
    "wave": 3,
    "capability": "Agency commercial agreements, multi-agency",
-   "status": "MISSING",
-   "notes": ""
+   "status": "BUILT",
+   "owner": "surgical-agency",
+   "remains": "wider multi-party agreements; legal templates"
   },
   {
    "id": "SMT-15",
    "wave": 3,
    "capability": "Agency packages, publication, comparison",
-   "status": "PARTIAL",
-   "notes": "SurgicalPackageTemplate is platform-ops authored; no agency owner or responsible party per component"
+   "status": "BUILT",
+   "owner": "surgical-agency",
+   "remains": "browser checks; several screens fix market EG and currency EGP"
   },
   {
    "id": "SMT-16",
    "wave": 3,
    "capability": "Agency standalone workspace and private CRM",
-   "status": "MISSING",
-   "notes": ""
+   "status": "PARTIAL",
+   "owner": "surgical-agency",
+   "remains": "coordinator shift cover, supplier availability, white label, enterprise API; agency coordination of other verticals"
   },
   {
    "id": "SMT-17",
    "wave": 4,
    "capability": "Immutable acquisition attribution and correction",
-   "status": "MISSING",
-   "notes": "GrowthAttributionDecision is marketing attribution, not contractual"
+   "status": "BUILT",
+   "owner": "revenue-assurance",
+   "remains": "counsel-approved attribution window"
   },
   {
    "id": "SMT-18",
    "wave": 4,
    "capability": "Contractual fee entitlement and agreement snapshots",
-   "status": "PARTIAL",
-   "notes": "commissions and marketplace commission accrual exist for consultations; nothing for surgical or travel agreements"
+   "status": "BUILT",
+   "owner": "revenue-assurance",
+   "remains": "signed agreements and counsel review; direct patient payments to a hospital or agency are not recorded"
   },
   {
    "id": "SMT-19",
    "wave": 4,
    "capability": "Completion evidence from independent sources",
-   "status": "PARTIAL",
-   "notes": "clinical procedure phase only; no source provenance or confidence states"
+   "status": "BUILT",
+   "owner": "revenue-assurance",
+   "remains": "partner-facing screens"
   },
   {
    "id": "SMT-20",
    "wave": 4,
    "capability": "Partner statements and reconciliation",
-   "status": "MISSING",
-   "notes": "generic ReconciliationRun and engines reconcile module to reuse"
+   "status": "BUILT",
+   "owner": "revenue-assurance",
+   "remains": "partner-facing screens"
   },
   {
    "id": "SMT-21",
    "wave": 4,
    "capability": "Leakage detection rules and revenue-assurance workspace",
-   "status": "MISSING",
-   "notes": ""
+   "status": "PARTIAL",
+   "owner": "revenue-assurance",
+   "remains": "rule based only; supplier price and overdue supplier payment rules; measured accuracy is on synthetic cohorts"
   },
   {
    "id": "SMT-22",
    "wave": 4,
    "capability": "Investigations and commercial disputes",
-   "status": "MISSING",
-   "notes": "ReliabilityDispute and PaymentDispute cover other domains"
+   "status": "BUILT",
+   "owner": "revenue-assurance",
+   "remains": ""
   },
   {
    "id": "SMT-23",
    "wave": 4,
    "capability": "Case payment ledger and allocation",
-   "status": "IMPLEMENTED_UNVERIFIED",
-   "notes": "SurgicalPaymentState and Entry; fixture payments only"
+   "status": "PARTIAL",
+   "owner": "revenue-assurance",
+   "remains": "no Pay flow creates SURGICAL_FEE intents, so manual collections do not post to the ledger; fixture payments only"
   },
   {
    "id": "SMT-24",
    "wave": 5,
    "capability": "Itinerary, hotel, fleet, driver, coordinator management",
    "status": "PARTIAL",
-   "notes": "SurgicalTravelReservation and disruptions only"
+   "owner": "surgical-agency",
+   "remains": "private operations are API level with free-text availability"
   },
   {
    "id": "SMT-25",
    "wave": 6,
    "capability": "Hospital partner portal",
    "status": "PARTIAL",
-   "notes": "SurgicalHospitalPortalPage and partner case list"
+   "owner": "surgical-agency",
+   "remains": "affiliation decisions, service reviews, evidence and statement screens"
   },
   {
    "id": "SMT-26",
    "wave": 6,
    "capability": "Surgeon workspace",
-   "status": "MISSING",
-   "notes": ""
+   "status": "PARTIAL",
+   "owner": "professional-os",
+   "remains": "surgeon screens in the professional workspace"
   },
   {
    "id": "SMT-27",
    "wave": 6,
    "capability": "Agency financial intelligence, action center, digital twin",
-   "status": "MISSING",
-   "notes": "shared engines exist; no agency adoption"
+   "status": "PARTIAL",
+   "owner": "revenue-assurance",
+   "remains": "API only; agency portal screens; advisor is rule based"
   },
   {
    "id": "SMT-28",
    "wave": 7,
    "capability": "Synthetic ecosystem and leakage simulation",
-   "status": "MISSING",
-   "notes": ""
+   "status": "BUILT",
+   "owner": "qualification",
+   "remains": "synthetic only; see qualification results"
   },
   {
    "id": "SMT-29",
    "wave": 8,
    "capability": "Release and deployment of V2",
-   "status": "MISSING",
-   "notes": "kiorex.surgical_care and kiorex.surgical_travel stay OFF (gate locked)"
+   "status": "PARTIAL",
+   "owner": "release owner",
+   "remains": "code deployed to kx-test with flags off; deployed behaviour not exercised; no restricted production"
   }
- ]
+ ],
+ "statusMeaning": {
+  "BUILT": "built and exercised with synthetic fixtures",
+  "PARTIAL": "part of the capability is missing",
+  "NOT_BUILT": "not built"
+ }
 }

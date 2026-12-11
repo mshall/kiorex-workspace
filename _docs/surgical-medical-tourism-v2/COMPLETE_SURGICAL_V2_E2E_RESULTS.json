@@ -1,0 +1,1761 @@
+{
+ "programme": "SURGICAL_MEDICAL_TOURISM_V2",
+ "scenarios": 145,
+ "totals": {
+  "PASS": 117,
+  "NOT_RUN": 15,
+  "PASS_PARTIAL": 12,
+  "FAIL": 1
+ },
+ "method": "result computed from test runner reports; synthetic data; local PostgreSQL; evidence level FIXTURE_TESTED at most",
+ "results": [
+  {
+   "id": "S-001",
+   "scenario": "Patient discovers procedure",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel domestic: lists only eligible combinations; the facility alone confirms a booking and the case is bound to it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-002",
+   "scenario": "Patient discovers surgeon",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-002][S-003][S-004][S-005][S-006] surgeon and hospital discovery: one surgeon at two hospitals, one hospital with two surgeons, same surgeon compared",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-003",
+   "scenario": "Patient discovers hospital",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-002][S-003][S-004][S-005][S-006] surgeon and hospital discovery: one surgeon at two hospitals, one hospital with two surgeons, same surgeon compared",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-004",
+   "scenario": "Surgeon works at multiple hospitals",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-002][S-003][S-004][S-005][S-006] surgeon and hospital discovery: one surgeon at two hospitals, one hospital with two surgeons, same surgeon compared",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-005",
+   "scenario": "Hospital has multiple authorized surgeons",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-002][S-003][S-004][S-005][S-006] surgeon and hospital discovery: one surgeon at two hospitals, one hospital with two surgeons, same surgeon compared",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-006",
+   "scenario": "Patient compares the same surgeon at different hospitals",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-002][S-003][S-004][S-005][S-006] surgeon and hospital discovery: one surgeon at two hospitals, one hospital with two surgeons, same surgeon compared",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-007",
+   "scenario": "Different hospital-specific quotations",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-007] different hospital-specific prices for the same surgeon stay attached to their hospital",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-008",
+   "scenario": "Unauthorized surgeon-facility combination rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel domestic: lists only eligible combinations; the facility alone confirms a booking and the case is bound to it",
+     "status": "passed"
+    },
+    {
+     "file": "surgical-registry.int.spec.ts",
+     "test": "surgical provider registry needs every step: verified records, facility approval and a privilege at that site only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-009",
+   "scenario": "Wrong branch privilege rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-009] a privilege at the main site does not extend to a branch of it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-010",
+   "scenario": "Expired professional licence rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-010] an expired professional licence is rejected at eligibility, discovery and booking",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-011",
+   "scenario": "Expired affiliation rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-011][S-013] an expired affiliation and a facility without the capability are rejected",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-012",
+   "scenario": "Missing procedure-specific privilege rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-registry.int.spec.ts",
+     "test": "surgical provider registry needs every step: verified records, facility approval and a privilege at that site only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-013",
+   "scenario": "Facility without procedure capability rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-011][S-013] an expired affiliation and a facility without the capability are rejected",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-014",
+   "scenario": "Valid assessment and quotation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D3 quotation authority only the assigned coordinator/ops issue; medicalApprovalBy and caseId in the body are ignored; needs an authoritative assessment; expiry and template match are enforced",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-015",
+   "scenario": "Patient rejects quotation",
+   "result": "NOT_RUN",
+   "note": "not implemented: there is no route for a patient to reject a quotation (only accept, expire, or cancel the inquiry)",
+   "evidence": []
+  },
+  {
+   "id": "S-016",
+   "scenario": "Quotation amendment",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-v42.int.spec.ts",
+     "test": "surgical-care V4.2 closure amending an accepted quotation needs a reason and the patient’s acceptance; the old one stays in force until then and settlement is re-measured",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-017",
+   "scenario": "Authorized reservation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D4 facility hold integrity overlapping intervals on the same facility resource conflict without leaking the other case; adjacent/other-resource/other-facility succeed",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-018",
+   "scenario": "Concurrent reservation conflict",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D4 facility hold integrity parallel attempts for one slot: exactly one wins; retry of the winner is idempotent",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-019",
+   "scenario": "Facility reassignment",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-relationships.int.spec.ts",
+     "test": "identity relationships, credentials and claims refuses to publish a package, assign or reassign when the provider side is not eligible",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-020",
+   "scenario": "Clinician reassignment",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-v42.int.spec.ts",
+     "test": "surgical-care V4.2 closure clinical evidence registry reassignment invalidates the previous clinician’s evidence",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-021",
+   "scenario": "Medical readiness validation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D2 authoritative clinical evidence readiness needs authoritative evidence (not intake), consent, accepted quote and settled payment; legitimate path then succeeds; revoked consent re-blocks",
+     "status": "passed"
+    },
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-021][S-022][S-023][S-024] readiness, procedure completion, discharge, return home and follow-up run as one journey",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-022",
+   "scenario": "Procedure completion",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-021][S-022][S-023][S-024] readiness, procedure completion, discharge, return home and follow-up run as one journey",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-023",
+   "scenario": "Discharge",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-021][S-022][S-023][S-024] readiness, procedure completion, discharge, return home and follow-up run as one journey",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-024",
+   "scenario": "Follow-up",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-021][S-022][S-023][S-024] readiness, procedure completion, discharge, return home and follow-up run as one journey",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-025",
+   "scenario": "Final reconciliation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layer 7: statements keep only the partner own covered cases, balance, refuse duplicates and reconcile under a second person",
+     "status": "passed"
+    },
+    {
+     "file": "q-sim.int.spec.ts",
+     "test": "qualification: synthetic ecosystem and leakage simulation [S-025][S-050][S-100] runs the simulation and measures detection, fee, attribution and reconciliation accuracy",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-026",
+   "scenario": "Agency onboarding",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel agency: onboarding, counterparty agreements, publication rules, private comparison and accepted quotation",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-027",
+   "scenario": "Unverified agency publication rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel agency: onboarding, counterparty agreements, publication rules, private comparison and accepted quotation",
+     "status": "passed"
+    },
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-027][S-033] no publication without verification, and no package for a combination the surgeon is not privileged for",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-028",
+   "scenario": "Agency contracts with multiple surgeons",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-029",
+   "scenario": "Surgeon works with multiple agencies",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-030",
+   "scenario": "Agency contracts with multiple hospitals",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-031",
+   "scenario": "Hospital works with multiple agencies",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-032",
+   "scenario": "Hospital agreement legitimately covers practitioner services",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-032] a hospital agreement that covers practitioner services is enough for its surgeon",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-033",
+   "scenario": "Invalid agency-surgeon-facility combination rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-027][S-033] no publication without verification, and no package for a combination the surgeon is not privileged for",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-034",
+   "scenario": "Agency package creation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel agency: onboarding, counterparty agreements, publication rules, private comparison and accepted quotation",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-035",
+   "scenario": "Package publication",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel agency: onboarding, counterparty agreements, publication rules, private comparison and accepted quotation",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-036",
+   "scenario": "Patient compares multiple agencies",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-037",
+   "scenario": "Same surgeon offered by multiple agencies",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-038",
+   "scenario": "Same hospital offered by multiple agencies",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-039",
+   "scenario": "Private agency supplier rates remain confidential",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel agency: onboarding, counterparty agreements, publication rules, private comparison and accepted quotation",
+     "status": "passed"
+    },
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-040",
+   "scenario": "Patient selects agency package",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel agency: onboarding, counterparty agreements, publication rules, private comparison and accepted quotation",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-041",
+   "scenario": "Unselected quotations remain separate",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-041][S-112] unselected quotations stay separate and unaccepted, and the patient may change agency while an offer is open",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-042",
+   "scenario": "Agency itinerary preparation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-043",
+   "scenario": "Agency-owned vehicle assignment",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-044",
+   "scenario": "Agency-contracted transport supplier assignment",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-044][S-047] transport by a contracted supplier and an accommodation change",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-045",
+   "scenario": "Hotel booking reference recorded by agency",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-046",
+   "scenario": "Flight delay changes itinerary",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-047",
+   "scenario": "Accommodation change",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-044][S-047] transport by a contracted supplier and an accommodation change",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-048",
+   "scenario": "Medical readiness remains independent of travel",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel agency: onboarding, counterparty agreements, publication rules, private comparison and accepted quotation",
+     "status": "passed"
+    },
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D2 authoritative clinical evidence readiness needs authoritative evidence (not intake), consent, accepted quote and settled payment; legitimate path then succeeds; revoked consent re-blocks",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-049",
+   "scenario": "Approved return journey",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-021][S-022][S-023][S-024] readiness, procedure completion, discharge, return home and follow-up run as one journey",
+     "status": "passed"
+    }
+   ],
+   "note": "clinical return-home clearance is asserted; it is not tied to an approved travel return leg"
+  },
+  {
+   "id": "S-050",
+   "scenario": "Agency financial reconciliation",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 11, 12 and part 24: an agency sees only its own business; unknown stays unknown; actions need a verified outcome",
+     "status": "passed"
+    }
+   ],
+   "note": "agency command-center money figures only; there is no agency statement reconciliation flow under test"
+  },
+  {
+   "id": "S-051",
+   "scenario": "Kiorex-acquired patient receives valid attribution",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 51/54/55/57-61: attribution is recorded once, corrected only by a second person, and never rewritten or deleted",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-052",
+   "scenario": "Agency-direct customer receives agency attribution",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 52/53: an agency-direct customer keeps agency attribution and the platform cannot charge it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-053",
+   "scenario": "Private agency customer incurs no unauthorized marketplace fee",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 52/53: an agency-direct customer keeps agency attribution and the platform cannot charge it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-054",
+   "scenario": "Hospital-direct patient",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-054][S-055] hospital-direct and practitioner-direct patients carry no platform fee",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-055",
+   "scenario": "Practitioner-direct patient",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-054][S-055] hospital-direct and practitioner-direct patients carry no platform fee",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-056",
+   "scenario": "Existing patient exclusion",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 56/61: an existing patient is excluded on minimum evidence; an expired window owes nothing",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-057",
+   "scenario": "Attribution correction",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 51/54/55/57-61: attribution is recorded once, corrected only by a second person, and never rewritten or deleted",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-058",
+   "scenario": "Unauthorized attribution deletion rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 51/54/55/57-61: attribution is recorded once, corrected only by a second person, and never rewritten or deleted",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-059",
+   "scenario": "Unauthorized attribution reassignment rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 51/54/55/57-61: attribution is recorded once, corrected only by a second person, and never rewritten or deleted",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-060",
+   "scenario": "Attribution dispute",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-060][S-119] a partner can open an attribution dispute; partners and agencies cannot adjust or recover money",
+     "status": "passed"
+    },
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 10 and 77: investigations run in order with independent approval; disputes hold the fee; remedies need the contract",
+     "status": "passed"
+    }
+   ],
+   "note": "an ATTRIBUTION dispute is opened; its decision path is asserted only for a fee dispute"
+  },
+  {
+   "id": "S-061",
+   "scenario": "Attribution window expiry",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 56/61: an existing patient is excluded on minimum evidence; an expired window owes nothing",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-062",
+   "scenario": "Cancelled case preserves attribution history",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 62: a cancelled case keeps its attribution and money history",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-063",
+   "scenario": "Legitimate cancellation does not trigger a confirmed financial liability",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 63/66/67: cancellation, a patient report, a hotel stay or an admission never create a liability",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-064",
+   "scenario": "Hospital reports completion without a fee posting",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 64/65/68/69: detection raises explainable exceptions, conflicting reports open review, and a cleared condition closes itself",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-065",
+   "scenario": "Surgeon report conflicts with hospital report",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 64/65/68/69: detection raises explainable exceptions, conflicting reports open review, and a cleared condition closes itself",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-066",
+   "scenario": "Patient reports completion requiring verification",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 63/66/67: cancellation, a patient report, a hotel stay or an admission never create a liability",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-067",
+   "scenario": "Hotel stay does not establish surgery completion",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 63/66/67: cancellation, a patient report, a hotel stay or an admission never create a liability",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-068",
+   "scenario": "Confirmed invoice differs from quotation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layer 7: statements keep only the partner own covered cases, balance, refuse duplicates and reconcile under a second person",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-069",
+   "scenario": "Valid quotation amendment resolves discrepancy",
+   "result": "NOT_RUN",
+   "note": "not scripted: no test amends a quotation after a differing invoice and re-runs detection",
+   "evidence": []
+  },
+  {
+   "id": "S-070",
+   "scenario": "Approved fee calculation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 3/8/15: one fee per case and agreement, snapshot immutable, two-person invoice, no overcollection, idempotent replay, reversal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-071",
+   "scenario": "Unapproved percentage-based fee rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-071][S-072] a percentage fee without legal approval and a wrong agreement version are refused",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-072",
+   "scenario": "Wrong agreement version rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-071][S-072] a percentage fee without legal approval and a wrong agreement version are refused",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-073",
+   "scenario": "Fee applied only to eligible components",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 3/8/15: one fee per case and agreement, snapshot immutable, two-person invoice, no overcollection, idempotent replay, reversal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-074",
+   "scenario": "Duplicate fee event prevented",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 3/8/15: one fee per case and agreement, snapshot immutable, two-person invoice, no overcollection, idempotent replay, reversal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-075",
+   "scenario": "Partial payment",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 3/8/15: one fee per case and agreement, snapshot immutable, two-person invoice, no overcollection, idempotent replay, reversal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-076",
+   "scenario": "Full payment",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 3/8/15: one fee per case and agreement, snapshot immutable, two-person invoice, no overcollection, idempotent replay, reversal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-077",
+   "scenario": "Direct hospital payment",
+   "result": "NOT_RUN",
+   "note": "not implemented: no flow records or verifies a patient paying the hospital directly (only the platform fee collection is recorded)",
+   "evidence": []
+  },
+  {
+   "id": "S-078",
+   "scenario": "Direct agency payment",
+   "result": "NOT_RUN",
+   "note": "not implemented: no flow records or verifies a patient paying the agency directly",
+   "evidence": []
+  },
+  {
+   "id": "S-079",
+   "scenario": "Authorized deposit",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "surgical-care-v42.int.spec.ts",
+     "test": "surgical-care V4.2 closure Kiorly Pay lifecycle with ledger allocation pending and failed never settle; partial then balance settle; duplicates post once",
+     "status": "passed"
+    }
+   ],
+   "note": "deposit is exercised as a partial payment followed by the balance"
+  },
+  {
+   "id": "S-080",
+   "scenario": "Refund",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-v42.int.spec.ts",
+     "test": "surgical-care V4.2 closure Kiorly Pay lifecycle with ledger allocation partial refunds, dispute, won, and chargeback move the ledger by deltas only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-081",
+   "scenario": "Partial refund",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-v42.int.spec.ts",
+     "test": "surgical-care V4.2 closure Kiorly Pay lifecycle with ledger allocation partial refunds, dispute, won, and chargeback move the ledger by deltas only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-082",
+   "scenario": "Chargeback",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-v42.int.spec.ts",
+     "test": "surgical-care V4.2 closure Kiorly Pay lifecycle with ledger allocation partial refunds, dispute, won, and chargeback move the ledger by deltas only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-083",
+   "scenario": "Payment dispute",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-v42.int.spec.ts",
+     "test": "surgical-care V4.2 closure Kiorly Pay lifecycle with ledger allocation partial refunds, dispute, won, and chargeback move the ledger by deltas only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-084",
+   "scenario": "Financial reversal",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 3/8/15: one fee per case and agreement, snapshot immutable, two-person invoice, no overcollection, idempotent replay, reversal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-085",
+   "scenario": "Duplicate settlement",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-127][S-128] concurrent fee posting and settlement post once",
+     "status": "passed"
+    },
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D5 payment orchestration settlement happens only through Kiorly Pay subject events correlated to case, accepted quote, amount and currency; replays are idempotent",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-086",
+   "scenario": "Conflicting replay",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 3/8/15: one fee per case and agreement, snapshot immutable, two-person invoice, no overcollection, idempotent replay, reversal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-087",
+   "scenario": "Wrong currency",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D5 payment orchestration settlement happens only through Kiorly Pay subject events correlated to case, accepted quote, amount and currency; replays are idempotent",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-088",
+   "scenario": "Wrong merchant",
+   "result": "NOT_RUN",
+   "note": "surgical payment records carry no merchant field to assert; merchant checks belong to the Pay engine suites, not run here",
+   "evidence": []
+  },
+  {
+   "id": "S-089",
+   "scenario": "Overpayment",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 3/8/15: one fee per case and agreement, snapshot immutable, two-person invoice, no overcollection, idempotent replay, reversal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-090",
+   "scenario": "Missing settlement",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-sim.int.spec.ts",
+     "test": "qualification: synthetic ecosystem and leakage simulation [S-025][S-050][S-100] runs the simulation and measures detection, fee, attribution and reconciliation accuracy",
+     "status": "passed"
+    }
+   ],
+   "note": "an overdue unpaid fee is detected in the simulation; a missing bank or PSP settlement file has no import to test"
+  },
+  {
+   "id": "S-091",
+   "scenario": "Duplicate statement import",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layer 7: statements keep only the partner own covered cases, balance, refuse duplicates and reconcile under a second person",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-092",
+   "scenario": "Incorrect partner statement",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layer 7: statements keep only the partner own covered cases, balance, refuse duplicates and reconcile under a second person",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-093",
+   "scenario": "Investigation assignment",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 10 and 77: investigations run in order with independent approval; disputes hold the fee; remedies need the contract",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-094",
+   "scenario": "Partner explanation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 10 and 77: investigations run in order with independent approval; disputes hold the fee; remedies need the contract",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-095",
+   "scenario": "Confirmed financial discrepancy",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 10 and 77: investigations run in order with independent approval; disputes hold the fee; remedies need the contract",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-096",
+   "scenario": "Approved adjustment",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 3/8/15: one fee per case and agreement, snapshot immutable, two-person invoice, no overcollection, idempotent replay, reversal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-097",
+   "scenario": "Approved recovery",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 10 and 77: investigations run in order with independent approval; disputes hold the fee; remedies need the contract",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-098",
+   "scenario": "False-positive alert dismissed",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 64/65/68/69: detection raises explainable exceptions, conflicting reports open review, and a cleared condition closes itself",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-099",
+   "scenario": "Investigation reopened",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 10 and 77: investigations run in order with independent approval; disputes hold the fee; remedies need the contract",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-100",
+   "scenario": "Financial reconciliation completed",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layer 7: statements keep only the partner own covered cases, balance, refuse duplicates and reconcile under a second person",
+     "status": "passed"
+    },
+    {
+     "file": "q-sim.int.spec.ts",
+     "test": "qualification: synthetic ecosystem and leakage simulation [S-025][S-050][S-100] runs the simulation and measures detection, fee, attribution and reconciliation accuracy",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-101",
+   "scenario": "Cross-agency CRM access rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-102",
+   "scenario": "Cross-agency supplier rate access rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-103",
+   "scenario": "Cross-agency financial access rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 11, 12 and part 24: an agency sees only its own business; unknown stays unknown; actions need a verified outcome",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-104",
+   "scenario": "Unauthorized practitioner affiliation approval rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-registry.int.spec.ts",
+     "test": "surgical provider registry needs every step: verified records, facility approval and a privilege at that site only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-105",
+   "scenario": "Unauthorized clinical privilege approval rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-105] only the facility itself grants a privilege at its site",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-106",
+   "scenario": "Unauthorized patient record access rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D1 object-level authorization patient A cannot read, list or act on patient B’s case; guessed ids look like missing ones",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-107",
+   "scenario": "Unauthorized hotel access to clinical information rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D1 object-level authorization travel: partner sees only own scoped reservations; nested clinical keys are refused on write and stripped on read",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-108",
+   "scenario": "Unauthorized driver access to clinical information rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-109",
+   "scenario": "Unauthorized cross-market identity resolution rejected",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-109] a booking cannot cross markets",
+     "status": "passed"
+    }
+   ],
+   "note": "a cross-market booking is refused; cross-market identity resolution itself is not exercised"
+  },
+  {
+   "id": "S-110",
+   "scenario": "Unauthorized commercial surveillance rejected",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layer 7: statements keep only the partner own covered cases, balance, refuse duplicates and reconcile under a second person",
+     "status": "passed"
+    }
+   ],
+   "note": "a partner statement keeps only its own covered cases; there is no other surveillance surface to attack"
+  },
+  {
+   "id": "S-111",
+   "scenario": "Patient changes provider without care restriction",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-113][S-111] terminating an agency agreement leaves the accepted case and the patient’s own booking untouched",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-112",
+   "scenario": "Patient changes agency without care restriction",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-041][S-112] unselected quotations stay separate and unaccepted, and the patient may change agency while an offer is open",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-113",
+   "scenario": "Agency contract termination preserves ongoing care",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-113][S-111] terminating an agency agreement leaves the accepted case and the patient’s own booking untouched",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-114",
+   "scenario": "Revoked consent prevents further unauthorized data sharing",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D2 authoritative clinical evidence readiness needs authoritative evidence (not intake), consent, accepted quote and settled payment; legitimate path then succeeds; revoked consent re-blocks",
+     "status": "passed"
+    }
+   ],
+   "note": "revoked clinical consent re-blocks readiness; no separate data-sharing consumer exists to assert"
+  },
+  {
+   "id": "S-115",
+   "scenario": "Suspended practitioner cannot create new affected bookings",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-115][S-116] a suspended surgeon or a revoked affiliation takes no new booking",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-116",
+   "scenario": "Revoked facility privilege invalidates stale eligibility",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel agency: onboarding, counterparty agreements, publication rules, private comparison and accepted quotation",
+     "status": "passed"
+    },
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-115][S-116] a suspended surgeon or a revoked affiliation takes no new booking",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-117",
+   "scenario": "Forged actor identity rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D2 authoritative clinical evidence body actor / clinicianApproved spoofing is ignored; phase, discharge, return-home, follow-up derive the actor from the principal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-118",
+   "scenario": "Invalid MFA timestamp rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-118] a step-up claim that is stale or dated in the future is refused",
+     "status": "passed"
+    },
+    {
+     "file": "surgical-care-v42.int.spec.ts",
+     "test": "surgical-care V4.2 closure step-up from real token claims sensitive ops refuse a token without fresh MFA claims; a client MFA boolean is worthless",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-119",
+   "scenario": "Unauthorized financial recovery rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-060][S-119] a partner can open an attribution dispute; partners and agencies cannot adjust or recover money",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-120",
+   "scenario": "Audit record tampering detected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "audit-integrity.int.spec.ts",
+     "test": "G-P1-04 E48 audit integrity (shared auditChain) seal then verify is OK; an edit, a delete and a back-dated insert in a sealed range are each detected",
+     "status": "passed"
+    },
+    {
+     "file": "audit-integrity.int.spec.ts",
+     "test": "G-P1-04 E48 audit integrity (shared auditChain) a back-dated insert into a sealed range is detected; rows newer than the seal are unsealed, not verified",
+     "status": "passed"
+    },
+    {
+     "file": "audit-integrity.int.spec.ts",
+     "test": "G-P1-04 E48 audit integrity (shared auditChain) the endpoints: seal is super admin only and audited; verify is readable by ops",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-121",
+   "scenario": "Concurrent provider registration",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-121][S-123] concurrent provider registration and affiliation approval each succeed once",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-122",
+   "scenario": "Duplicate canonical practitioner prevention",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-registry.int.spec.ts",
+     "test": "surgical provider registry needs every step: verified records, facility approval and a privilege at that site only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-123",
+   "scenario": "Concurrent affiliation approval",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-121][S-123] concurrent provider registration and affiliation approval each succeed once",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-124",
+   "scenario": "Concurrent privilege revocation and booking",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-124] revocation racing bookings never leaves a booking accepted after the revocation",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-125",
+   "scenario": "Concurrent quotation acceptance",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-125] concurrent acceptance of one travel quotation opens one case",
+     "status": "passed"
+    },
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D3 quotation authority accept is atomic + idempotent under parallel requests; accepted quotes are immutable",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-126",
+   "scenario": "Concurrent reservation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D4 facility hold integrity parallel attempts for one slot: exactly one wins; retry of the winner is idempotent",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-127",
+   "scenario": "Concurrent fee posting",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-127][S-128] concurrent fee posting and settlement post once",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-128",
+   "scenario": "Concurrent settlement",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-127][S-128] concurrent fee posting and settlement post once",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-129",
+   "scenario": "Concurrent dispute resolution",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-129] concurrent dispute decisions apply once",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "S-130",
+   "scenario": "Process crash during attribution creation",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-130][S-132][S-143] a failure during attribution or fee posting leaves nothing half-written and recovery reconciles",
+     "status": "passed"
+    }
+   ],
+   "note": "the failure is a database error inside the transaction, not a killed process"
+  },
+  {
+   "id": "S-131",
+   "scenario": "Process crash during completion reporting",
+   "result": "FAIL",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-131] a failure during completion reporting leaves no evidence without its audit record",
+     "status": "failed"
+    }
+   ],
+   "note": "the failure is a database error inside the transaction, not a killed process"
+  },
+  {
+   "id": "S-132",
+   "scenario": "Process crash during financial posting",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-130][S-132][S-143] a failure during attribution or fee posting leaves nothing half-written and recovery reconciles",
+     "status": "passed"
+    }
+   ],
+   "note": "the failure is a database error inside the transaction, not a killed process"
+  },
+  {
+   "id": "S-133",
+   "scenario": "Event delivery failure",
+   "result": "NOT_RUN",
+   "note": "not applicable yet: surgical and revenue-assurance events are record-only, no consumer receives them",
+   "evidence": []
+  },
+  {
+   "id": "S-134",
+   "scenario": "Duplicate event delivery",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D5 payment orchestration settlement happens only through Kiorly Pay subject events correlated to case, accepted quote, amount and currency; replays are idempotent",
+     "status": "passed"
+    }
+   ],
+   "note": "duplicate Pay subject events are asserted; surgical domain events have no consumer"
+  },
+  {
+   "id": "S-135",
+   "scenario": "Delayed event delivery",
+   "result": "NOT_RUN",
+   "note": "no surgical event consumer exists to receive a delayed event",
+   "evidence": []
+  },
+  {
+   "id": "S-136",
+   "scenario": "Out-of-order event delivery",
+   "result": "NOT_RUN",
+   "note": "no surgical event consumer exists to receive events out of order",
+   "evidence": []
+  },
+  {
+   "id": "S-137",
+   "scenario": "EMPI outage",
+   "result": "NOT_RUN",
+   "note": "EMPI runs in the same process; there is no outage injection point",
+   "evidence": []
+  },
+  {
+   "id": "S-138",
+   "scenario": "Provider registry outage",
+   "result": "NOT_RUN",
+   "note": "the provider registry runs in the same process; there is no outage injection point",
+   "evidence": []
+  },
+  {
+   "id": "S-139",
+   "scenario": "Payment provider outage",
+   "result": "NOT_RUN",
+   "note": "no surgical flow creates a Pay intent, so there is no provider call to fail",
+   "evidence": []
+  },
+  {
+   "id": "S-140",
+   "scenario": "Messaging outage",
+   "result": "NOT_RUN",
+   "note": "surgical and travel flows send no messages",
+   "evidence": []
+  },
+  {
+   "id": "S-141",
+   "scenario": "Hospital integration outage",
+   "result": "NOT_RUN",
+   "note": "no hospital integration exists",
+   "evidence": []
+  },
+  {
+   "id": "S-142",
+   "scenario": "Agency integration outage",
+   "result": "NOT_RUN",
+   "note": "no agency integration exists",
+   "evidence": []
+  },
+  {
+   "id": "S-143",
+   "scenario": "Financial reconciliation after recovery",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-130][S-132][S-143] a failure during attribution or fee posting leaves nothing half-written and recovery reconciles",
+     "status": "passed"
+    }
+   ],
+   "note": "recovery after an injected transaction failure; no multi-system reconciliation"
+  },
+  {
+   "id": "S-144",
+   "scenario": "Deployment rollback",
+   "result": "NOT_RUN",
+   "note": "a rollback drill needs a deployment; not authorised in this pass (migrations are additive)",
+   "evidence": []
+  },
+  {
+   "id": "S-145",
+   "scenario": "Database restore",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "dr-restore",
+     "test": "restore of a dump of the loaded identity database matches row and migration counts",
+     "status": "passed"
+    }
+   ]
+  }
+ ]
+}

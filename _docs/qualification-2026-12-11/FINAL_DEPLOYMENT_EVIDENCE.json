@@ -1,0 +1,48 @@
+{
+ "checkedOn": "2026-12-11",
+ "environment": "kx-test (AWS eu-central-1)",
+ "method": "read-only: GitHub Actions run history, container list and image ids through SSM",
+ "platformDeployRun": 48679553425,
+ "platformRunningCommit": "c86b95b5",
+ "platformMainAtCheck": "b00f57a8",
+ "images": {
+  "platform-api": {
+   "tag": "c86b95b5",
+   "imageId": "sha256:68e9358c232107f71ab6ee93f660b8d3880022442554edfa4d7bf762ec5a73b7"
+  },
+  "platform-jobs": {
+   "tag": "c86b95b5",
+   "imageId": "sha256:68e9358c232107f71ab6ee93f660b8d3880022442554edfa4d7bf762ec5a73b7"
+  },
+  "passport": {
+   "tag": "a2d3ff60",
+   "imageId": "sha256:5fe2df4604e92664151229271e4a746b22bf23251abe5b618c09c8ed12dd6a51"
+  },
+  "pharmacy-api": {
+   "tag": "324600ca",
+   "imageId": "sha256:0c6b93730bfc6543769081c83b235a18d5b6de71683ffb758841c69aa83fe469"
+  },
+  "lab-api": {
+   "tag": "5d44678d",
+   "imageId": "sha256:6660069f99a7b91398e9ce56c1c20180c686f810a69f5f830e3875b3c31f7e4d"
+  },
+  "radiology-api": {
+   "tag": "c4f594c8",
+   "imageId": "sha256:c6510645f72d0391db59aa50fb67f808704cebc16c105039ab432d89c82be5dc"
+  },
+  "radiology-web": {
+   "tag": "c4f594c8",
+   "imageId": "sha256:5675339df086ea3163d5834522b9b55a5d58a880a6128c6fd5fcf7502d02b17e"
+  },
+  "dental-api": {
+   "tag": "394d2cec",
+   "imageId": "sha256:25443e16f6b5530be94c6a3b67adf52e4b8c1741ed430323253c2d80a5714344"
+  },
+  "dental-web": {
+   "tag": "394d2cec",
+   "imageId": "sha256:1d0a577eecc993505c7065db2b8ae5fbacaf061401123fa9123d8014a1daddfa"
+  }
+ },
+ "production": "no deployment by this programme or this qualification",
+ "clinicLivePilot": "not touched by this qualification"
+}

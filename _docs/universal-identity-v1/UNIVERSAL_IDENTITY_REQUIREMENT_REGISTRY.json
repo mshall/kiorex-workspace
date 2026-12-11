@@ -1,0 +1,228 @@
+{
+ "programme": "Universal Healthcare Identity Framework 1.0",
+ "asOf": "2026-12-11",
+ "method": "sibling hand-over notes, merged code on kiorly-marketplace main and independent qualification runs; BUILT means built and exercised by local fixture tests only",
+ "statusMeaning": {
+  "BUILT": "built and exercised with synthetic fixtures",
+  "PARTIAL": "part of the capability is missing",
+  "NOT_BUILT": "not built"
+ },
+ "requirements": [
+  {
+   "id": "UIF-01",
+   "part": 2,
+   "capability": "Universal person association (patient and professional capacities)",
+   "status": "PARTIAL",
+   "remains": "no explicit person link; capacities share one account subject and stay isolated",
+   "owner": "identity-core"
+  },
+  {
+   "id": "UIF-02",
+   "part": 3,
+   "capability": "Enterprise master provider index",
+   "status": "BUILT",
+   "remains": "real data migration",
+   "owner": "identity-core"
+  },
+  {
+   "id": "UIF-03",
+   "part": 4,
+   "capability": "Enterprise master organization index",
+   "status": "BUILT",
+   "remains": "real data migration; relationship rows do not validate organization ids",
+   "owner": "identity-core"
+  },
+  {
+   "id": "UIF-04",
+   "part": 5,
+   "capability": "Facilities, branches, hierarchies",
+   "status": "BUILT",
+   "remains": "transfers, mergers and closure flows",
+   "owner": "identity-core"
+  },
+  {
+   "id": "UIF-05",
+   "part": 6,
+   "capability": "Universal relationship network",
+   "status": "BUILT",
+   "remains": "no screens; delegated access is recorded but not enforced",
+   "owner": "identity-access"
+  },
+  {
+   "id": "UIF-06",
+   "part": 7,
+   "capability": "Passport account linking and sign-on",
+   "status": "PARTIAL",
+   "remains": "practitioner claiming only; no organization confirmation, dispute flow or claim screen",
+   "owner": "identity-access"
+  },
+  {
+   "id": "UIF-07",
+   "part": 8,
+   "capability": "Membership and contextual authorization",
+   "status": "PARTIAL",
+   "remains": "only surgical enforces credential checks; products do not call the decision API",
+   "owner": "identity-access"
+  },
+  {
+   "id": "UIF-08",
+   "part": 8,
+   "capability": "Workspace switching",
+   "status": "PARTIAL",
+   "remains": "no facility or branch choice",
+   "owner": "identity-access"
+  },
+  {
+   "id": "UIF-09",
+   "part": 9,
+   "capability": "Professional home and task inbox",
+   "status": "BUILT",
+   "remains": "product feeds not all connected",
+   "owner": "professional-os"
+  },
+  {
+   "id": "UIF-10",
+   "part": 10,
+   "capability": "Universal practitioner calendar",
+   "status": "PARTIAL",
+   "remains": "no external calendar connectors; surgery reservations and product adapters only partly connected",
+   "owner": "professional-os"
+  },
+  {
+   "id": "UIF-11",
+   "part": 11,
+   "capability": "Organization workspace",
+   "status": "PARTIAL",
+   "remains": "memberships, subscriptions and contracts not on the organization home",
+   "owner": "professional-os"
+  },
+  {
+   "id": "UIF-12",
+   "part": 12,
+   "capability": "Medical tourism company across products",
+   "status": "PARTIAL",
+   "remains": "no agency coordination of the six verticals and no product entitlement revoke",
+   "owner": "surgical-agency"
+  },
+  {
+   "id": "UIF-13",
+   "part": 13,
+   "capability": "Universal workforce identity",
+   "status": "BUILT",
+   "remains": "product adoption",
+   "owner": "identity-core"
+  },
+  {
+   "id": "UIF-14",
+   "part": 14,
+   "capability": "Credential lifecycle and privileges",
+   "status": "BUILT",
+   "remains": "renewal is a new submission; no expiry reminders",
+   "owner": "identity-access"
+  },
+  {
+   "id": "UIF-15",
+   "part": 15,
+   "capability": "Unified marketplace profile",
+   "status": "BUILT",
+   "remains": "launch locked",
+   "owner": "professional-os"
+  },
+  {
+   "id": "UIF-16",
+   "part": 16,
+   "capability": "Reputation and reviews",
+   "status": "PARTIAL",
+   "remains": "facility and agency reviews not built",
+   "owner": "professional-os"
+  },
+  {
+   "id": "UIF-17",
+   "part": 17,
+   "capability": "Professional financial intelligence",
+   "status": "PARTIAL",
+   "remains": "empty until source domains report earnings; no telemedicine feed",
+   "owner": "professional-os"
+  },
+  {
+   "id": "UIF-18",
+   "part": 18,
+   "capability": "Organization financial intelligence",
+   "status": "PARTIAL",
+   "remains": "no group consolidation",
+   "owner": "professional-os"
+  },
+  {
+   "id": "UIF-19",
+   "part": 19,
+   "capability": "Identity-linked revenue assurance",
+   "status": "PARTIAL",
+   "remains": "revenue assurance uses opaque organization references",
+   "owner": "revenue-assurance"
+  },
+  {
+   "id": "UIF-20",
+   "part": 20,
+   "capability": "Identity migration framework",
+   "status": "PARTIAL",
+   "remains": "dry run only; apply is disabled and was never run on real data",
+   "owner": "identity-core"
+  },
+  {
+   "id": "UIF-21",
+   "part": 21,
+   "capability": "Identity governance and resolution",
+   "status": "BUILT",
+   "remains": "operator screens not browser checked",
+   "owner": "identity-core"
+  },
+  {
+   "id": "UIF-22",
+   "part": 22,
+   "capability": "Data ownership and privacy",
+   "status": "PARTIAL",
+   "remains": "consent and purpose are not part of the authorization decision",
+   "owner": "identity-access"
+  },
+  {
+   "id": "UIF-23",
+   "part": 23,
+   "capability": "Shared engine ownership",
+   "status": "BUILT",
+   "remains": "no new engine or ledger added",
+   "owner": "all"
+  },
+  {
+   "id": "UIF-24",
+   "part": 24,
+   "capability": "APIs and events",
+   "status": "PARTIAL",
+   "remains": "identity events are recorded without a published consumer contract",
+   "owner": "identity-access"
+  },
+  {
+   "id": "UIF-25",
+   "part": 25,
+   "capability": "Security architecture",
+   "status": "PARTIAL",
+   "remains": "independent penetration test not done",
+   "owner": "release owner"
+  },
+  {
+   "id": "UIF-26",
+   "part": 26,
+   "capability": "UI/UX, Arabic and accessibility",
+   "status": "PARTIAL",
+   "remains": "no live browser, RTL or accessibility pass on the new screens",
+   "owner": "all"
+  },
+  {
+   "id": "UIF-27",
+   "part": 30,
+   "capability": "Cross-product identity adoption",
+   "status": "PARTIAL",
+   "remains": "resolver clients in product repositories are not yet all merged or configured; never run against a live registry",
+   "owner": "product-adoption"
+  }
+ ]
+}

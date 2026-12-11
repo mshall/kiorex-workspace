@@ -1,0 +1,268 @@
+{
+ "note": "Measured on one shared developer machine under other load, API in the test process, local PostgreSQL in a container. Not a capacity claim.",
+ "host": {
+  "cpus": 18,
+  "memoryGb": 64,
+  "loadAverage": [
+   136,
+   136,
+   127
+  ],
+  "node": "v24.15.0"
+ },
+ "scale": {
+  "practitioners": 100000,
+  "workforce": 100000,
+  "organizations": 10000,
+  "facilities": 25000,
+  "hospitals": 1000,
+  "agencies": 500,
+  "affiliations": 150000,
+  "relationships": 200000
+ },
+ "patientIdentities": "not loaded into this database; matching at 1,000,000 identities is measured separately by qualification/sim/empi.mjs",
+ "loadSeconds": 11,
+ "measurements": {
+  "identityLookup": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 81.6,
+   "p95Ms": 274,
+   "p99Ms": 358.3,
+   "throughputPerSec": 198.3,
+   "errorRate": 0,
+   "apiCpuCores": 1.07,
+   "maxActiveDbSessions": 9,
+   "maxLockWaits": 0
+  },
+  "organizationResolution": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 2997.2,
+   "p95Ms": 6461.6,
+   "p99Ms": 7625.2,
+   "throughputPerSec": 6.1,
+   "errorRate": 0,
+   "apiCpuCores": 1.04,
+   "maxActiveDbSessions": 8,
+   "maxLockWaits": 0
+  },
+  "practitionerResolution": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 33282.2,
+   "p95Ms": 39763.6,
+   "p99Ms": 42172.3,
+   "throughputPerSec": 0.6,
+   "errorRate": 0.13333333333333333,
+   "errorStatuses": {
+    "500": 40
+   },
+   "apiCpuCores": 1.09,
+   "maxActiveDbSessions": 8,
+   "maxLockWaits": 0
+  },
+  "membershipLookup": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 41.8,
+   "p95Ms": 90.1,
+   "p99Ms": 109,
+   "throughputPerSec": 432.1,
+   "errorRate": 0,
+   "apiCpuCores": 1.36,
+   "maxActiveDbSessions": 2,
+   "maxLockWaits": 0
+  },
+  "relationshipGraphOfOrganization": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 47.8,
+   "p95Ms": 55.7,
+   "p99Ms": 58.5,
+   "throughputPerSec": 413.3,
+   "errorRate": 0,
+   "apiCpuCores": 1.07,
+   "maxActiveDbSessions": 1,
+   "maxLockWaits": 0
+  },
+  "authorizationEvaluation": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 48.9,
+   "p95Ms": 66.4,
+   "p99Ms": 72.9,
+   "throughputPerSec": 399,
+   "errorRate": 0,
+   "apiCpuCores": 1.07,
+   "maxActiveDbSessions": 3,
+   "maxLockWaits": 0
+  },
+  "eligibilityEvaluation": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 45.7,
+   "p95Ms": 52.8,
+   "p99Ms": 55.5,
+   "throughputPerSec": 436.5,
+   "errorRate": 0,
+   "apiCpuCores": 1.06,
+   "maxActiveDbSessions": 3,
+   "maxLockWaits": 0
+  },
+  "professionalHome": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 100.2,
+   "p95Ms": 136.6,
+   "p99Ms": 144.1,
+   "throughputPerSec": 193.7,
+   "errorRate": 0,
+   "apiCpuCores": 1.1,
+   "maxActiveDbSessions": 3,
+   "maxLockWaits": 0
+  },
+  "professionalFinance": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 48.4,
+   "p95Ms": 53.2,
+   "p99Ms": 54.3,
+   "throughputPerSec": 412.6,
+   "errorRate": 0,
+   "apiCpuCores": 1.04,
+   "maxActiveDbSessions": 2,
+   "maxLockWaits": 0
+  },
+  "publicProfileSearch": {
+   "requests": 100,
+   "concurrency": 10,
+   "p50Ms": 19.6,
+   "p95Ms": 30.9,
+   "p99Ms": 32.5,
+   "throughputPerSec": 482.7,
+   "errorRate": 0,
+   "apiCpuCores": 1.1,
+   "maxActiveDbSessions": 1,
+   "maxLockWaits": 0
+  },
+  "availabilityOwnCalendar": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 70.3,
+   "p95Ms": 78.4,
+   "p99Ms": 81.2,
+   "throughputPerSec": 283,
+   "errorRate": 0,
+   "apiCpuCores": 1.05,
+   "maxActiveDbSessions": 1,
+   "maxLockWaits": 0
+  },
+  "schedulingHoldDistinctSlots": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 101.6,
+   "p95Ms": 113.4,
+   "p99Ms": 130.3,
+   "throughputPerSec": 194.7,
+   "errorRate": 0,
+   "apiCpuCores": 1.05,
+   "maxActiveDbSessions": 3,
+   "maxLockWaits": 0
+  },
+  "schedulingContentionOneSlot": {
+   "requests": 200,
+   "concurrency": 40,
+   "p50Ms": 290.4,
+   "p95Ms": 363.5,
+   "p99Ms": 483.7,
+   "throughputPerSec": 127.4,
+   "errorRate": 0,
+   "apiCpuCores": 0.74,
+   "maxActiveDbSessions": 10,
+   "maxLockWaits": 8
+  },
+  "organizationCreation": {
+   "requests": 200,
+   "concurrency": 20,
+   "p50Ms": 84.9,
+   "p95Ms": 95.4,
+   "p99Ms": 112.2,
+   "throughputPerSec": 239,
+   "errorRate": 0,
+   "apiCpuCores": 1.06,
+   "maxActiveDbSessions": 3,
+   "maxLockWaits": 0
+  },
+  "practitionerCreation": {
+   "requests": 200,
+   "concurrency": 20,
+   "p50Ms": 63.7,
+   "p95Ms": 74.6,
+   "p99Ms": 82.5,
+   "throughputPerSec": 315.3,
+   "errorRate": 0,
+   "apiCpuCores": 1.05,
+   "maxActiveDbSessions": 5,
+   "maxLockWaits": 0
+  }
+ },
+ "duplicateScanOrganizations": {
+  "status": 201,
+  "ms": 215,
+  "body": {
+   "entityType": "ORGANIZATION",
+   "pairs": 0,
+   "created": 0
+  }
+ },
+ "database": {
+  "bytes": 251573939,
+  "auditBytes": 475136,
+  "auditRows": 1261,
+  "cacheHitPercent": 99.83,
+  "deadlocks": 0,
+  "outboxRows": 204
+ },
+ "notMeasured": [
+  "event propagation and queue latency: identity events are record-only, no consumer",
+  "API memory per request",
+  "multi-node behaviour"
+ ],
+ "afterResolverFix": {
+  "note": "same harness on the fix branch of D-QUAL-12 (head 082997b0); not merged when measured",
+  "practitionerResolution": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 76.3,
+   "p95Ms": 90.9,
+   "p99Ms": 97.3,
+   "throughputPerSec": 259.9,
+   "errorRate": 0,
+   "apiCpuCores": 1.18,
+   "maxActiveDbSessions": 4,
+   "maxLockWaits": 0
+  },
+  "organizationResolution": {
+   "requests": 300,
+   "concurrency": 20,
+   "p50Ms": 84.3,
+   "p95Ms": 88.2,
+   "p99Ms": 99.9,
+   "throughputPerSec": 237.6,
+   "errorRate": 0,
+   "apiCpuCores": 1.11,
+   "maxActiveDbSessions": 2,
+   "maxLockWaits": 0
+  }
+ },
+ "backupRestoreDrill": {
+  "dumpSeconds": 1.86,
+  "restoreSeconds": 9.953,
+  "dumpBytes": 8031119,
+  "countsPractitionerRelationshipAuditMigrations": {
+   "source": "100200|200000|1261|140",
+   "restored": "100200|200000|1261|140"
+  }
+ }
+}

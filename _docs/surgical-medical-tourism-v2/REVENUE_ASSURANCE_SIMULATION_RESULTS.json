@@ -1,0 +1,190 @@
+{
+  "note": "Synthetic data, one developer machine under shared load. Not a capacity claim and not evidence about real partners.",
+  "scale": {
+    "surgeons": 20,
+    "hospitals": 10,
+    "branches": 10,
+    "agencies": 10,
+    "patients": 1000,
+    "domesticCases": 500,
+    "travelCasesAccepted": 500
+  },
+  "cohorts": {
+    "normal_collected": 180,
+    "completed_without_fee": 40,
+    "legitimate_cancellation": 30,
+    "clinically_not_completed": 20,
+    "existing_patient_excluded": 20,
+    "hospital_direct_private": 30,
+    "overdue_settlement": 30,
+    "conflicting_reports": 30,
+    "changed_hospital": 20,
+    "incorrect_invoice": 30,
+    "repeated_attribution_dispute": 20,
+    "missing_attribution": 20,
+    "unobservable_off_platform": 30
+  },
+  "detection": {
+    "perRule": {
+      "COMPLETION_WITHOUT_FEE": {
+        "expected": 40,
+        "tp": 40,
+        "fp": 0,
+        "fn": 0
+      },
+      "OVERDUE_OBLIGATION": {
+        "expected": 30,
+        "tp": 30,
+        "fp": 0,
+        "fn": 0
+      },
+      "CONFLICTING_REPORTS": {
+        "expected": 30,
+        "tp": 30,
+        "fp": 0,
+        "fn": 0
+      },
+      "FACILITY_CHANGED": {
+        "expected": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "INVOICE_DIFFERS_FROM_QUOTE": {
+        "expected": 30,
+        "tp": 24,
+        "fp": 0,
+        "fn": 6
+      },
+      "REPEATED_ATTRIBUTION_DISPUTES": {
+        "expected": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      },
+      "MISSING_ATTRIBUTION": {
+        "expected": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "truePositives": 184,
+    "falsePositives": 0,
+    "falseNegatives": 6,
+    "precision": 1,
+    "recallWithinObservableScope": 0.968421052631579,
+    "unobservableCasesNotDetectable": 30,
+    "alertsFromUnscoredRules": {
+      "MISSING_PARTNER_REPORT": 138
+    },
+    "scan": {
+      "casesScanned": 500,
+      "raised": 322,
+      "cleared": 0,
+      "ms": 6652,
+      "secondRunRaised": 0
+    }
+  },
+  "accuracy": {
+    "feeCalculation": "240/240",
+    "attribution": "480/480",
+    "statementsAccepted": 8,
+    "duplicateStatementImportsRefused": 8,
+    "reconciliationMatched": 192,
+    "reconciliationUnmatchedLedger": 0
+  },
+  "money": {
+    "currency": "EGP",
+    "estimatedExposureMinor": 365750,
+    "confirmedRecoveryMinor": 0,
+    "note": "no investigation was run in bulk, so nothing is claimed as recovered"
+  },
+  "latency": {
+    "caseCreation": {
+      "n": 500,
+      "p50Ms": 8,
+      "p95Ms": 11.3,
+      "p99Ms": 16
+    },
+    "quotationAccept": {
+      "n": 500,
+      "p50Ms": 14.8,
+      "p95Ms": 19.6,
+      "p99Ms": 24.8
+    },
+    "attributionCreation": {
+      "n": 480,
+      "p50Ms": 15.4,
+      "p95Ms": 19.5,
+      "p99Ms": 23.7
+    },
+    "feePosting": {
+      "n": 240,
+      "p50Ms": 26.6,
+      "p95Ms": 32.5,
+      "p99Ms": 37.8
+    },
+    "statementImport": {
+      "n": 8,
+      "p50Ms": 19.9,
+      "p95Ms": 24.4,
+      "p99Ms": 24.4
+    },
+    "reconciliation": {
+      "n": 8,
+      "p50Ms": 38,
+      "p95Ms": 41.7,
+      "p99Ms": 41.7
+    },
+    "travelQuotation": {
+      "n": 500,
+      "p50Ms": 17,
+      "p95Ms": 22,
+      "p99Ms": 30
+    },
+    "travelAccept": {
+      "n": 500,
+      "p50Ms": 24.9,
+      "p95Ms": 32,
+      "p99Ms": 56.2
+    },
+    "providerSearch": {
+      "n": 50,
+      "p50Ms": 3.4,
+      "p95Ms": 3.9,
+      "p99Ms": 6.5
+    },
+    "eligibility": {
+      "n": 50,
+      "p50Ms": 3.9,
+      "p95Ms": 4.9,
+      "p99Ms": 5
+    },
+    "procedureDiscovery": {
+      "n": 50,
+      "p50Ms": 9.8,
+      "p95Ms": 11.5,
+      "p99Ms": 14.8
+    },
+    "packageList": {
+      "n": 50,
+      "p50Ms": 3.3,
+      "p95Ms": 4.2,
+      "p99Ms": 14.9
+    },
+    "dashboard": {
+      "n": 1,
+      "p50Ms": 110,
+      "p95Ms": 110,
+      "p99Ms": 110
+    }
+  },
+  "database": {
+    "bytes": 38442675,
+    "auditBytes": 2564096,
+    "auditRows": 7322,
+    "connectionsAtEnd": 10
+  },
+  "wallClockSeconds": 138
+}

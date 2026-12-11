@@ -1,0 +1,30 @@
+{
+ "qualifiedCommit": "kiorly-marketplace b00f57a8 (performance measured on b11d344d), kiorly-account 51ef2d97",
+ "where": "one developer laptop, local PostgreSQL 17 in a container",
+ "runs": {
+  "existingPlatformSuites": {
+   "numTotalTests": 250,
+   "numPassedTests": 250,
+   "numFailedTests": 0,
+   "numPendingTests": 0
+  },
+  "newScenarioSuites": {
+   "numTotalTests": 44,
+   "numPassedTests": 43,
+   "numFailedTests": 1,
+   "numPendingTests": 0
+  },
+  "revenueSimulation": {
+   "numTotalTests": 1,
+   "numPassedTests": 1,
+   "numFailedTests": 0,
+   "numPendingTests": 0
+  },
+  "accountWorkspaceSuites": {
+   "numTotalTests": 19,
+   "numPassedTests": 19,
+   "numFailedTests": 0,
+   "numPendingTests": 0
+  }
+ }
+}

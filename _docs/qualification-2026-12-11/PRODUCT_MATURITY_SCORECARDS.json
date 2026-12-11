@@ -1,0 +1,184 @@
+{
+ "asOf": "2026-12-11",
+ "scale": {
+  "L0": "missing",
+  "L1": "foundation",
+  "L2": "partial",
+  "L3": "functional and focused-test verified",
+  "L4": "integrated and release-qualified",
+  "L5": "verified real-world operation"
+ },
+ "numericScore": "not assigned: UX, integration and operational dimensions were not measured, so a weighted score would be invented. The 90/100 and L4 targets are not met.",
+ "surgical": [
+  {
+   "capability": "Unified Practitioner Identity",
+   "level": "L3"
+  },
+  {
+   "capability": "Unified Facility Identity",
+   "level": "L3"
+  },
+  {
+   "capability": "Provider Relationship Registry",
+   "level": "L3"
+  },
+  {
+   "capability": "Clinical Privileges",
+   "level": "L3"
+  },
+  {
+   "capability": "Domestic Surgical Marketplace",
+   "level": "L3"
+  },
+  {
+   "capability": "Medical Tourism Marketplace",
+   "level": "L3"
+  },
+  {
+   "capability": "Hospital Partner Portal",
+   "level": "L2"
+  },
+  {
+   "capability": "Agency Partner Portal",
+   "level": "L2"
+  },
+  {
+   "capability": "Agency Standalone SaaS",
+   "level": "L2"
+  },
+  {
+   "capability": "Agency Operational Management",
+   "level": "L2"
+  },
+  {
+   "capability": "Package Builder",
+   "level": "L3"
+  },
+  {
+   "capability": "Financial Intelligence",
+   "level": "L2"
+  },
+  {
+   "capability": "Revenue Assurance",
+   "level": "L3"
+  },
+  {
+   "capability": "Auditing",
+   "level": "L3"
+  },
+  {
+   "capability": "Commercial Disputes",
+   "level": "L3"
+  },
+  {
+   "capability": "Surgical Clinical Safety",
+   "level": "L3"
+  },
+  {
+   "capability": "Cross-product Integration",
+   "level": "L2"
+  },
+  {
+   "capability": "Deployment Readiness",
+   "level": "L2"
+  }
+ ],
+ "identity": [
+  {
+   "capability": "Universal Person Association",
+   "level": "L2"
+  },
+  {
+   "capability": "Enterprise Master Patient Index",
+   "level": "L3"
+  },
+  {
+   "capability": "Enterprise Master Provider Index",
+   "level": "L3"
+  },
+  {
+   "capability": "Enterprise Master Organization Index",
+   "level": "L3"
+  },
+  {
+   "capability": "Universal Facility Identity",
+   "level": "L3"
+  },
+  {
+   "capability": "Universal Branch Identity",
+   "level": "L3"
+  },
+  {
+   "capability": "Universal Workforce Identity",
+   "level": "L3"
+  },
+  {
+   "capability": "Medical Tourism Organization Identity",
+   "level": "L3"
+  },
+  {
+   "capability": "Passport Integration",
+   "level": "L2"
+  },
+  {
+   "capability": "Contextual Authorization",
+   "level": "L2"
+  },
+  {
+   "capability": "Relationship Registry",
+   "level": "L3"
+  },
+  {
+   "capability": "Credential Registry",
+   "level": "L3"
+  },
+  {
+   "capability": "Clinical Privileges",
+   "level": "L3"
+  },
+  {
+   "capability": "Workspace Switching",
+   "level": "L2"
+  },
+  {
+   "capability": "Unified Practitioner Calendar",
+   "level": "L2"
+  },
+  {
+   "capability": "Professional Home",
+   "level": "L3"
+  },
+  {
+   "capability": "Organization Home",
+   "level": "L2"
+  },
+  {
+   "capability": "Financial Intelligence Integration",
+   "level": "L2"
+  },
+  {
+   "capability": "Marketplace Profiles",
+   "level": "L3"
+  },
+  {
+   "capability": "Reputation",
+   "level": "L1"
+  },
+  {
+   "capability": "Identity Migration",
+   "level": "L2"
+  },
+  {
+   "capability": "Identity Governance",
+   "level": "L3"
+  },
+  {
+   "capability": "Cross-product Adoption",
+   "level": "L2"
+  },
+  {
+   "capability": "Deployment Readiness",
+   "level": "L2"
+  }
+ ]
+}
