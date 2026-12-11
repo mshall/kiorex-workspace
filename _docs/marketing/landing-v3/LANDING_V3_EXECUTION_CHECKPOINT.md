@@ -50,3 +50,22 @@ Public copy on the business site still carries the old name in places.
 | shell model credit | DEPLOYED: package 0.5.1 (marketplace PR 47), credit seen under the Nacre scene at 1280 px; present in the page text at 360 px. It was missing with 0.5.0 |
 
 The business site stays on package 0.4.1; moving it to 0.5.0 and using the Tallyn module belongs to the business workstream.
+
+## Patient side, Waves 3, 4 and 6 (11 Dec 2026)
+
+Marketplace PRs 50 and 53, build `ad82d66f` on the patient test site.
+
+| Item | Label | Evidence |
+| --- | --- | --- |
+| 23 information pages plus home, Arabic and English, 1280 and 360 px | DEPLOYED | 96 loads: rendered, correct direction, no sideways scroll, no old name, no console errors. One earlier run saw 502 responses for a short window right after the deploy; the re-run was clean |
+| Surgery journey, body-area explorer, cell field on the home hero | DEPLOYED | exercised on the test site in headless Chrome |
+| Travel journey, package comparison, passport timeline, family boundaries, assistant demo, connected journey | FIXTURE_TESTED | unit tests and local screenshots; their pages load on test, the controls were not all exercised there |
+| Signed-in behaviour of /pharmacy, /dental, /telemedicine | FIXTURE_TESTED | not exercised on test |
+
+Not done
+- Privacy and terms pages: need counsel-approved text.
+- 3D anatomy with rotation, zoom and layers: needs a licensed model and anatomical review. What is live is a plain outline.
+- Prerendering and indexing of the new pages, sitemap entries and `/{lang}/{country}` market routes.
+- The server-rendered public pages still say Kiorex; they move with the domain change.
+- Live AI, store links, interest registration, payments: not enabled.
+- Native Arabic and English editorial review of the new copy.
