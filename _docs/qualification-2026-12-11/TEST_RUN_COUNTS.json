@@ -1,20 +1,26 @@
 {
- "qualifiedCommit": "kiorly-marketplace b00f57a8 (performance measured on b11d344d), kiorly-account 51ef2d97",
+ "qualifiedCommit": "kiorly-marketplace fbc68cae (API and packages identical to later main d74e3882), kiorly-account ad149abe",
  "where": "one developer laptop, local PostgreSQL 17 in a container",
  "runs": {
-  "existingPlatformSuites": {
-   "numTotalTests": 250,
-   "numPassedTests": 250,
+  "platformIntegrationSuiteAll": {
+   "numTotalTests": 2302,
+   "numPassedTests": 2298,
+   "numFailedTests": 0,
+   "numPendingTests": 4
+  },
+  "addedCoordinationScenarios": {
+   "numTotalTests": 9,
+   "numPassedTests": 9,
    "numFailedTests": 0,
    "numPendingTests": 0
   },
-  "newScenarioSuites": {
-   "numTotalTests": 44,
-   "numPassedTests": 43,
-   "numFailedTests": 1,
+  "revenueSimulation": {
+   "numTotalTests": 1,
+   "numPassedTests": 1,
+   "numFailedTests": 0,
    "numPendingTests": 0
   },
-  "revenueSimulation": {
+  "scaleMeasurement": {
    "numTotalTests": 1,
    "numPassedTests": 1,
    "numFailedTests": 0,
@@ -25,6 +31,12 @@
    "numPassedTests": 19,
    "numFailedTests": 0,
    "numPendingTests": 0
+  },
+  "patientWebUnit": {
+   "numTotalTests": 561,
+   "numPassedTests": 559,
+   "numFailedTests": 0,
+   "numPendingTests": 2
   }
  }
 }

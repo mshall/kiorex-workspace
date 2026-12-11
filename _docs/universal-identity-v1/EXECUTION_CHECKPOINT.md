@@ -7,4 +7,4 @@
 - Release decisions: [GO/NO-GO](FINAL_GO_NO_GO_MATRIX.md)
 - Report: [qualification 11 Dec](../qualification-2026-12-11/README.md)
 
-Next: merge the open fix pull requests, run scenarios on kx-test, build the agency coordination API once it has an owner.
+Next: run the scenarios on kx-test with gates set by an authorised person; product clients for agency requests; real external calendar connector.

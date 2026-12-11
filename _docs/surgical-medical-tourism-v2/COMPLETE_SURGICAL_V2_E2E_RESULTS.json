@@ -2,10 +2,9 @@
  "programme": "SURGICAL_MEDICAL_TOURISM_V2",
  "scenarios": 145,
  "totals": {
-  "PASS": 117,
-  "NOT_RUN": 15,
-  "PASS_PARTIAL": 12,
-  "FAIL": 1
+  "PASS": 119,
+  "PASS_PARTIAL": 13,
+  "NOT_RUN": 13
  },
  "method": "result computed from test runner reports; synthetic data; local PostgreSQL; evidence level FIXTURE_TESTED at most",
  "results": [
@@ -185,9 +184,14 @@
   {
    "id": "S-015",
    "scenario": "Patient rejects quotation",
-   "result": "NOT_RUN",
-   "note": "not implemented: there is no route for a patient to reject a quotation (only accept, expire, or cancel the inquiry)",
-   "evidence": []
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel agency: onboarding, counterparty agreements, publication rules, private comparison and accepted quotation",
+     "status": "passed"
+    }
+   ]
   },
   {
    "id": "S-016",
@@ -952,15 +956,20 @@
   {
    "id": "S-077",
    "scenario": "Direct hospital payment",
-   "result": "NOT_RUN",
-   "note": "not implemented: no flow records or verifies a patient paying the hospital directly (only the platform fee collection is recorded)",
-   "evidence": []
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance S-077/078: a direct payment is reported by the partner, answered by the patient and verified by a second person, with no ledger posting",
+     "status": "passed"
+    }
+   ]
   },
   {
    "id": "S-078",
    "scenario": "Direct agency payment",
    "result": "NOT_RUN",
-   "note": "not implemented: no flow records or verifies a patient paying the agency directly",
+   "note": "the direct-payment flow is built and tested for the hospital as payee; no test records a payment to an agency",
    "evidence": []
   },
   {
@@ -1081,7 +1090,7 @@
    "id": "S-088",
    "scenario": "Wrong merchant",
    "result": "NOT_RUN",
-   "note": "surgical payment records carry no merchant field to assert; merchant checks belong to the Pay engine suites, not run here",
+   "note": "surgical fees can now be paid through a Kiorly Pay checkout; no test drives it, so merchant checks are not asserted",
    "evidence": []
   },
   {
@@ -1626,12 +1635,12 @@
   {
    "id": "S-131",
    "scenario": "Process crash during completion reporting",
-   "result": "FAIL",
+   "result": "PASS_PARTIAL",
    "evidence": [
     {
      "file": "q-surgical.int.spec.ts",
      "test": "qualification: surgical V2 gaps [S-131] a failure during completion reporting leaves no evidence without its audit record",
-     "status": "failed"
+     "status": "passed"
     }
    ],
    "note": "the failure is a database error inside the transaction, not a killed process"
@@ -1701,7 +1710,7 @@
    "id": "S-139",
    "scenario": "Payment provider outage",
    "result": "NOT_RUN",
-   "note": "no surgical flow creates a Pay intent, so there is no provider call to fail",
+   "note": "the fee checkout that calls the payment provider is built but no test drives it, with or without an outage",
    "evidence": []
   },
   {

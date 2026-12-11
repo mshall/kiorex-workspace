@@ -17,7 +17,7 @@
 
 ## Founder actions
 
-1. Decide who owns the agency coordination API across the six medical products (not built, no owner).
+1. Decide when Lab, Pharmacy and Radiology get screens to answer agency requests (the platform API exists).
 2. Commission the counsel opinion on referral and percentage fees.
 3. Name clinical governance and identity stewards.
 4. Decide whether flag gates may be set on kx-test so deployed scenarios can be run.

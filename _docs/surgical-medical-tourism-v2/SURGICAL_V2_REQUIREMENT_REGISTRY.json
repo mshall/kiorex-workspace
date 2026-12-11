@@ -81,7 +81,7 @@
    "capability": "Versioned quotations bound to acceptance",
    "status": "PARTIAL",
    "owner": "surgical-agency",
-   "remains": "no patient route to reject a quotation; fee components not split by responsible merchant"
+   "remains": "fee components not split by responsible merchant"
   },
   {
    "id": "SMT-11",
@@ -127,9 +127,9 @@
    "id": "SMT-16",
    "wave": 3,
    "capability": "Agency standalone workspace and private CRM",
-   "status": "PARTIAL",
+   "status": "BUILT",
    "owner": "surgical-agency",
-   "remains": "coordinator shift cover, supplier availability, white label, enterprise API; agency coordination of other verticals"
+   "remains": "Lab, Pharmacy and Radiology products have no screen or client for agency requests; real supplier data"
   },
   {
    "id": "SMT-17",
@@ -145,7 +145,7 @@
    "capability": "Contractual fee entitlement and agreement snapshots",
    "status": "BUILT",
    "owner": "revenue-assurance",
-   "remains": "signed agreements and counsel review; direct patient payments to a hospital or agency are not recorded"
+   "remains": "signed agreements and counsel review; direct payment to an agency is not covered by a test"
   },
   {
    "id": "SMT-19",
@@ -185,7 +185,7 @@
    "capability": "Case payment ledger and allocation",
    "status": "PARTIAL",
    "owner": "revenue-assurance",
-   "remains": "no Pay flow creates SURGICAL_FEE intents, so manual collections do not post to the ledger; fixture payments only"
+   "remains": "a Pay checkout for surgical fees exists but no test drives it; collections in tests are recorded by finance"
   },
   {
    "id": "SMT-24",
@@ -199,9 +199,9 @@
    "id": "SMT-25",
    "wave": 6,
    "capability": "Hospital partner portal",
-   "status": "PARTIAL",
+   "status": "BUILT",
    "owner": "surgical-agency",
-   "remains": "affiliation decisions, service reviews, evidence and statement screens"
+   "remains": "deployed browser pass with the flags set"
   },
   {
    "id": "SMT-26",
@@ -217,7 +217,7 @@
    "capability": "Agency financial intelligence, action center, digital twin",
    "status": "PARTIAL",
    "owner": "revenue-assurance",
-   "remains": "API only; agency portal screens; advisor is rule based"
+   "remains": "advisor is a labelled deterministic mock; no model is called"
   },
   {
    "id": "SMT-28",

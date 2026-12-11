@@ -1,6 +1,6 @@
 # Universal Healthcare Identity Framework 1.0: GO / NO-GO
 
-11 Dec 2026. 19 CONDITIONAL GO, 8 NO-GO, 0 GO.
+11 Dec 2026 (final re-run). 21 CONDITIONAL GO, 6 NO-GO, 0 GO.
 
 ## What every CONDITIONAL GO below means
 
@@ -16,22 +16,22 @@ No row is an unconditional GO. No capability has release-qualified (L4) evidence
 | Canonical practitioner identity | CONDITIONAL GO | migration apply | migration approval; real data quality review | identity-core |
 | Canonical organization identity | CONDITIONAL GO | migration apply | migration approval | identity-core |
 | Canonical facility identity | CONDITIONAL GO | transfers between operators beyond correction | migration approval | identity-core |
-| Canonical branch identity | CONDITIONAL GO | facility or branch choice in the switcher | migration approval | identity-core |
+| Canonical branch identity | CONDITIONAL GO | branch switching not checked in a deployed browser | migration approval | identity-core |
 | Canonical workforce identity | CONDITIONAL GO | product adoption | product mappings | identity-core |
 | Medical tourism organization identity | CONDITIONAL GO | cross-vertical use | licensing review | identity-core |
-| Account linking | CONDITIONAL GO | organization claiming and disputes (not built) | claim screens and messaging | identity-access |
+| Account linking | CONDITIONAL GO | real claims | deployed claim and dispute run | identity-access |
 | Single Sign-On | CONDITIONAL GO | new relying products | deployed sign-in regression | identity-access |
-| Multiple organization memberships | CONDITIONAL GO | products do not consume them yet | product adoption | identity-access |
-| Workspace switching | CONDITIONAL GO | facility and branch choice (not built) | product adoption | identity-access |
+| Multiple organization memberships | CONDITIONAL GO | enforcement inside products | product adoption | identity-access |
+| Workspace switching | CONDITIONAL GO | a deployed branch switch | browser pass on kx-test with the flag on | identity-access |
 | Professional credential reuse | CONDITIONAL GO | reuse across products | verification procedure and source | identity-access |
 | Clinical privilege enforcement | CONDITIONAL GO | enforcement outside surgical care | clinical governance approval | identity-core |
-| Universal Practitioner Calendar | CONDITIONAL GO | external calendars | product adapters switched on in test | professional-os |
+| Universal Practitioner Calendar | CONDITIONAL GO | real external calendars (mock only) | a real connector; product adapters on in test | professional-os |
 | Cross-product booking conflict prevention | NO-GO | any promise of real-time cross-product availability | every booking channel connected and unknown sources handled | professional-os |
 | Professional financial aggregation | NO-GO | showing earnings as complete | source domains must report earnings | professional-os |
 | Organization financial aggregation | NO-GO | consolidated or group figures | group consolidation and reconciliation | professional-os |
-| Agency cross-product integration | NO-GO | all: not built | coordination API with an owner | unassigned |
+| Agency cross-product integration | CONDITIONAL GO | live coordination between deployed products | clients for Lab, Pharmacy, Radiology; deployed run | surgical-agency |
 | Unified Marketplace profiles | CONDITIONAL GO | public publication | profile consent and moderation | professional-os |
-| Reputation | NO-GO | facility and agency reputation | build and moderation policy | professional-os |
+| Reputation | CONDITIONAL GO | public publication of real reviews; agency replies | moderation policy | professional-os |
 | Identity migration | CONDITIONAL GO | apply (dry run only) | approval, backup, rehearsal on a copy | identity-core |
 | Identity Governance Center | CONDITIONAL GO | merge on real records | named stewards and procedure | identity-core |
 | Standalone operation | CONDITIONAL GO | none beyond the common safeguards | deployed product regression with identity unconfigured | product-adoption |

@@ -52,8 +52,8 @@
    "id": "UIF-06",
    "part": 7,
    "capability": "Passport account linking and sign-on",
-   "status": "PARTIAL",
-   "remains": "practitioner claiming only; no organization confirmation, dispute flow or claim screen",
+   "status": "BUILT",
+   "remains": "deployed claim and dispute run",
    "owner": "identity-access"
   },
   {
@@ -61,7 +61,7 @@
    "part": 8,
    "capability": "Membership and contextual authorization",
    "status": "PARTIAL",
-   "remains": "only surgical enforces credential checks; products do not call the decision API",
+   "remains": "only surgical enforces credential checks; other products only observe or do not call the decision API",
    "owner": "identity-access"
   },
   {
@@ -69,7 +69,7 @@
    "part": 8,
    "capability": "Workspace switching",
    "status": "PARTIAL",
-   "remains": "no facility or branch choice",
+   "remains": "facility and branch choice is offered by the contexts API and a list on /identity; not checked in a browser against a deployed system",
    "owner": "identity-access"
   },
   {
@@ -85,15 +85,15 @@
    "part": 10,
    "capability": "Universal practitioner calendar",
    "status": "PARTIAL",
-   "remains": "no external calendar connectors; surgery reservations and product adapters only partly connected",
+   "remains": "external calendars are a mock only; product adapters are off by default",
    "owner": "professional-os"
   },
   {
    "id": "UIF-11",
    "part": 11,
    "capability": "Organization workspace",
-   "status": "PARTIAL",
-   "remains": "memberships, subscriptions and contracts not on the organization home",
+   "status": "BUILT",
+   "remains": "deployed browser pass",
    "owner": "professional-os"
   },
   {
@@ -101,7 +101,7 @@
    "part": 12,
    "capability": "Medical tourism company across products",
    "status": "PARTIAL",
-   "remains": "no agency coordination of the six verticals and no product entitlement revoke",
+   "remains": "Lab, Pharmacy and Radiology have no client for agency requests; no run across deployed products",
    "owner": "surgical-agency"
   },
   {
@@ -117,7 +117,7 @@
    "part": 14,
    "capability": "Credential lifecycle and privileges",
    "status": "BUILT",
-   "remains": "renewal is a new submission; no expiry reminders",
+   "remains": "real verification sources",
    "owner": "identity-access"
   },
   {
@@ -133,7 +133,7 @@
    "part": 16,
    "capability": "Reputation and reviews",
    "status": "PARTIAL",
-   "remains": "facility and agency reviews not built",
+   "remains": "agency replies to reviews not built",
    "owner": "professional-os"
   },
   {
@@ -149,7 +149,7 @@
    "part": 18,
    "capability": "Organization financial intelligence",
    "status": "PARTIAL",
-   "remains": "no group consolidation",
+   "remains": "plain per-currency group sum; no intercompany elimination or conversion",
    "owner": "professional-os"
   },
   {
@@ -157,7 +157,7 @@
    "part": 19,
    "capability": "Identity-linked revenue assurance",
    "status": "PARTIAL",
-   "remains": "revenue assurance uses opaque organization references",
+   "remains": "canonical id is resolved when a case is traced; correction lineage is not covered by a test",
    "owner": "revenue-assurance"
   },
   {
@@ -221,7 +221,7 @@
    "part": 30,
    "capability": "Cross-product identity adoption",
    "status": "PARTIAL",
-   "remains": "resolver clients in product repositories are not yet all merged or configured; never run against a live registry",
+   "remains": "never run against a live registry with product keys",
    "owner": "product-adoption"
   }
  ]

@@ -2,9 +2,9 @@
  "programme": "UNIVERSAL_IDENTITY_FRAMEWORK_V1",
  "scenarios": 140,
  "totals": {
-  "PASS": 105,
-  "PASS_PARTIAL": 14,
-  "NOT_RUN": 21
+  "PASS": 109,
+  "PASS_PARTIAL": 22,
+  "NOT_RUN": 9
  },
  "method": "result computed from test runner reports; synthetic data; local PostgreSQL; evidence level FIXTURE_TESTED at most",
  "results": [
@@ -603,44 +603,80 @@
   {
    "id": "I-049",
    "scenario": "Agency coordinates Clinic services",
-   "result": "NOT_RUN",
-   "note": "not implemented: no agency-to-Clinic coordination API; an itinerary item can only name a responsible party",
-   "evidence": []
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-coordination.int.spec.ts",
+     "test": "qualification: coordination, consolidation, reviews [I-049] an agency coordinates CLINIC: only the named organisation sees the request, only after the patient agrees",
+     "status": "passed"
+    }
+   ],
+   "note": "platform API asserted; the product's own client was not run against it"
   },
   {
    "id": "I-050",
    "scenario": "Agency coordinates Lab services",
-   "result": "NOT_RUN",
-   "note": "not implemented: no agency-to-Lab coordination API; an itinerary item can only name a responsible party",
-   "evidence": []
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-coordination.int.spec.ts",
+     "test": "qualification: coordination, consolidation, reviews [I-050] an agency coordinates LAB: only the named organisation sees the request, only after the patient agrees",
+     "status": "passed"
+    }
+   ],
+   "note": "platform API asserted; this product has no client for it yet"
   },
   {
    "id": "I-051",
    "scenario": "Agency coordinates Radiology services",
-   "result": "NOT_RUN",
-   "note": "not implemented: no agency-to-Radiology coordination API; an itinerary item can only name a responsible party",
-   "evidence": []
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-coordination.int.spec.ts",
+     "test": "qualification: coordination, consolidation, reviews [I-051] an agency coordinates RADIOLOGY: only the named organisation sees the request, only after the patient agrees",
+     "status": "passed"
+    }
+   ],
+   "note": "platform API asserted; this product has no client for it yet"
   },
   {
    "id": "I-052",
    "scenario": "Agency coordinates Pharmacy fulfilment",
-   "result": "NOT_RUN",
-   "note": "not implemented: no agency-to-Pharmacy coordination API; an itinerary item can only name a responsible party",
-   "evidence": []
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-coordination.int.spec.ts",
+     "test": "qualification: coordination, consolidation, reviews [I-052] an agency coordinates PHARMACY: only the named organisation sees the request, only after the patient agrees",
+     "status": "passed"
+    }
+   ],
+   "note": "platform API asserted; this product has no client for it yet"
   },
   {
    "id": "I-053",
    "scenario": "Agency coordinates Nurse services",
-   "result": "NOT_RUN",
-   "note": "not implemented: no agency-to-Nurse coordination API; an itinerary item can only name a responsible party",
-   "evidence": []
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-coordination.int.spec.ts",
+     "test": "qualification: coordination, consolidation, reviews [I-053] an agency coordinates NURSE: only the named organisation sees the request, only after the patient agrees",
+     "status": "passed"
+    }
+   ],
+   "note": "platform API asserted; the product's own client was not run against it"
   },
   {
    "id": "I-054",
    "scenario": "Agency coordinates Dental services",
-   "result": "NOT_RUN",
-   "note": "not implemented: no agency-to-Dental coordination API; an itinerary item can only name a responsible party",
-   "evidence": []
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-coordination.int.spec.ts",
+     "test": "qualification: coordination, consolidation, reviews [I-054] an agency coordinates DENTAL: only the named organisation sees the request, only after the patient agrees",
+     "status": "passed"
+    }
+   ],
+   "note": "platform API asserted; the product's own client was not run against it"
   },
   {
    "id": "I-055",
@@ -711,9 +747,14 @@
   {
    "id": "I-060",
    "scenario": "Agency product entitlement revoked without deleting its identity",
-   "result": "NOT_RUN",
-   "note": "not implemented: agency product entitlement and its revocation (only whole-agency suspension exists)",
-   "evidence": []
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel-round2.int.spec.ts",
+     "test": "medical travel round 2 a provider sees a coordination request only after the patient agrees, and only its own; entitlement can be withdrawn",
+     "status": "passed"
+    }
+   ]
   },
   {
    "id": "I-061",
@@ -796,9 +837,15 @@
   {
    "id": "I-067",
    "scenario": "Branch switching",
-   "result": "NOT_RUN",
-   "note": "not implemented: the switcher has no facility or branch choice",
-   "evidence": []
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "identity-relationships.int.spec.ts",
+     "test": "identity relationships, credentials and claims offers only the organisations, facilities and branches the caller may work in",
+     "status": "passed"
+    }
+   ],
+   "note": "the contexts API offers facility and branch choices; no browser switch with a branch choice was exercised"
   },
   {
    "id": "I-068",
@@ -1081,9 +1128,15 @@
   {
    "id": "I-089",
    "scenario": "External calendar busy block",
-   "result": "NOT_RUN",
-   "note": "not implemented: external calendar connectors",
-   "evidence": []
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "professional-round2.int.spec.ts",
+     "test": "professional operating system, round 2 a mock external calendar imports busy time, drops what was removed, and a failing one makes surgery fail closed",
+     "status": "passed"
+    }
+   ],
+   "note": "a mock calendar only; no real external connector"
   },
   {
    "id": "I-090",
@@ -1200,7 +1253,7 @@
    "id": "I-099",
    "scenario": "Telemedicine earnings",
    "result": "NOT_RUN",
-   "note": "not implemented: telemedicine does not report earnings to the professional view",
+   "note": "an earnings feed for products now exists; no telemedicine source writes to it",
    "evidence": []
   },
   {
@@ -1258,12 +1311,12 @@
    "result": "PASS_PARTIAL",
    "evidence": [
     {
-     "file": "q-identity.int.spec.ts",
-     "test": "qualification: universal identity gaps [I-096][I-097][I-098][I-099][I-100][I-103][I-104] personal earnings from several sources, once each, per currency, apart from organisation views",
+     "file": "q-coordination.int.spec.ts",
+     "test": "qualification: coordination, consolidation, reviews [I-104] consolidated figures add the organisation and its facility per currency and leave others out",
      "status": "passed"
     }
    ],
-   "note": "single-organisation view only; consolidation across a group's organisations is not implemented"
+   "note": "per-currency sum over an organisation and its facilities; no currency conversion or intercompany elimination"
   },
   {
    "id": "I-105",
@@ -1317,7 +1370,7 @@
    "id": "I-109",
    "scenario": "Identity correction preserves approved financial lineage",
    "result": "NOT_RUN",
-   "note": "not implemented: revenue assurance stores opaque organisation references, so an identity correction has no lineage to preserve or check",
+   "note": "the case trace resolves the canonical id when it is read; no test merges an organisation that already has financial records",
    "evidence": []
   },
   {
@@ -1433,23 +1486,38 @@
   {
    "id": "I-119",
    "scenario": "Facility-specific review",
-   "result": "NOT_RUN",
-   "note": "not implemented: facility reviews",
-   "evidence": []
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional-round2.int.spec.ts",
+     "test": "professional operating system, round 2 a patient reviews the hospital of their completed surgery once, and only theirs",
+     "status": "passed"
+    }
+   ]
   },
   {
    "id": "I-120",
    "scenario": "Agency service review",
-   "result": "NOT_RUN",
-   "note": "not implemented: agency service reviews",
-   "evidence": []
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-coordination.int.spec.ts",
+     "test": "qualification: coordination, consolidation, reviews [I-120] a patient reviews the travel agency of their completed trip once, and nobody else can",
+     "status": "passed"
+    }
+   ]
   },
   {
    "id": "I-121",
    "scenario": "Duplicate review prevention",
-   "result": "NOT_RUN",
-   "note": "not scripted: duplicate-review prevention belongs to the marketplace review suite, not run in this pass",
-   "evidence": []
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-coordination.int.spec.ts",
+     "test": "qualification: coordination, consolidation, reviews [I-121] a second review of the same completed service does not add a second review",
+     "status": "passed"
+    }
+   ]
   },
   {
    "id": "I-122",
