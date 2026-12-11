@@ -1,7 +1,7 @@
 {
  "site": "https://business.test.kiorly.com",
- "qualifiedCommit": "mshall/kiorly-account fc05319c (after pull requests 12 to 17)",
- "measuredAt": "2026-12-11T09:29:08.071Z",
+ "qualifiedCommit": "mshall/kiorly-account 21fa4203 (after pull request 18)",
+ "measuredAt": "2026-12-11T10:09:41.012Z",
  "browser": "Google Chrome 159.0.8154.58",
  "method": "lab, cold cache, median of 3; mobile-throttled = 360px, 4x CPU, 150 ms latency, 1.6 Mbit/s",
  "data": "synthetic only; the lead request was intercepted in the browser",
@@ -13,17 +13,17 @@
   {
    "path": "/ar/",
    "profile": "mobile-throttled",
-   "lcpMs": 1268,
-   "cls": 0.541,
-   "blockingMs": 91,
+   "lcpMs": 1512,
+   "cls": 0.032,
+   "blockingMs": 142,
    "transferKB": 464,
    "requests": 20
   },
   {
    "path": "/ar/",
    "profile": "desktop",
-   "lcpMs": 300,
-   "cls": 0.425,
+   "lcpMs": 164,
+   "cls": 0.004,
    "blockingMs": 0,
    "transferKB": 473,
    "requests": 22
@@ -31,8 +31,8 @@
   {
    "path": "/ar/join/",
    "profile": "mobile-throttled",
-   "lcpMs": 2096,
-   "cls": 0.064,
+   "lcpMs": 1668,
+   "cls": 0.068,
    "blockingMs": 0,
    "transferKB": 251,
    "requests": 13
@@ -40,8 +40,8 @@
   {
    "path": "/ar/join/",
    "profile": "desktop",
-   "lcpMs": 228,
-   "cls": 0.006,
+   "lcpMs": 176,
+   "cls": 0.007,
    "blockingMs": 0,
    "transferKB": 251,
    "requests": 13
@@ -49,26 +49,26 @@
   {
    "path": "/ar/pricing/",
    "profile": "mobile-throttled",
-   "lcpMs": 1356,
+   "lcpMs": 1680,
    "cls": 0.004,
    "blockingMs": 0,
-   "transferKB": 255,
+   "transferKB": 256,
    "requests": 14
   },
   {
    "path": "/ar/pricing/",
    "profile": "desktop",
-   "lcpMs": 220,
+   "lcpMs": 212,
    "cls": 0.006,
    "blockingMs": 0,
-   "transferKB": 255,
+   "transferKB": 256,
    "requests": 14
   },
   {
    "path": "/en/",
    "profile": "mobile-throttled",
-   "lcpMs": 788,
-   "cls": 0.413,
+   "lcpMs": 844,
+   "cls": 0.014,
    "blockingMs": 0,
    "transferKB": 388,
    "requests": 19
@@ -76,8 +76,8 @@
   {
    "path": "/en/",
    "profile": "desktop",
-   "lcpMs": 240,
-   "cls": 0.398,
+   "lcpMs": 244,
+   "cls": 0.008,
    "blockingMs": 0,
    "transferKB": 397,
    "requests": 21
@@ -85,8 +85,8 @@
   {
    "path": "/en/join/",
    "profile": "mobile-throttled",
-   "lcpMs": 668,
-   "cls": 0.001,
+   "lcpMs": 740,
+   "cls": 0,
    "blockingMs": 0,
    "transferKB": 189,
    "requests": 13
@@ -94,8 +94,8 @@
   {
    "path": "/en/join/",
    "profile": "desktop",
-   "lcpMs": 208,
-   "cls": 0.161,
+   "lcpMs": 196,
+   "cls": 0.024,
    "blockingMs": 0,
    "transferKB": 189,
    "requests": 13
@@ -103,71 +103,26 @@
   {
    "path": "/en/pricing/",
    "profile": "mobile-throttled",
-   "lcpMs": 664,
+   "lcpMs": 736,
+   "cls": 0,
+   "blockingMs": 0,
+   "transferKB": 193,
+   "requests": 14
+  },
+  {
+   "path": "/en/pricing/",
+   "profile": "desktop",
+   "lcpMs": 188,
    "cls": 0.001,
    "blockingMs": 0,
    "transferKB": 193,
    "requests": 14
-  },
-  {
-   "path": "/en/pricing/",
-   "profile": "desktop",
-   "lcpMs": 216,
-   "cls": 0.004,
-   "blockingMs": 0,
-   "transferKB": 193,
-   "requests": 14
   }
  ],
- "overBudget": [
-  {
-   "path": "/ar/",
-   "profile": "mobile-throttled",
-   "lcpMs": 1268,
-   "cls": 0.541,
-   "blockingMs": 91,
-   "transferKB": 464,
-   "requests": 20
-  },
-  {
-   "path": "/ar/",
-   "profile": "desktop",
-   "lcpMs": 300,
-   "cls": 0.425,
-   "blockingMs": 0,
-   "transferKB": 473,
-   "requests": 22
-  },
-  {
-   "path": "/en/",
-   "profile": "mobile-throttled",
-   "lcpMs": 788,
-   "cls": 0.413,
-   "blockingMs": 0,
-   "transferKB": 388,
-   "requests": 19
-  },
-  {
-   "path": "/en/",
-   "profile": "desktop",
-   "lcpMs": 240,
-   "cls": 0.398,
-   "blockingMs": 0,
-   "transferKB": 397,
-   "requests": 21
-  },
-  {
-   "path": "/en/join/",
-   "profile": "desktop",
-   "lcpMs": 208,
-   "cls": 0.161,
-   "blockingMs": 0,
-   "transferKB": 189,
-   "requests": 13
-  }
- ],
+ "overBudget": [],
  "notMeasured": [
   "INP and field P75 data",
   "Lighthouse on the deployed host"
- ]
+ ],
+ "firstMeasurement": "at fc05319c the home pages measured CLS 0.40 to 0.54 and English registration on desktop 0.16; fixed in kiorly-account pull request 18"
 }

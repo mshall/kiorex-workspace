@@ -1,32 +1,13 @@
 {
  "site": "https://business.test.kiorly.com",
- "qualifiedCommit": "mshall/kiorly-account fc05319c (after pull requests 12 to 17)",
- "measuredAt": "2026-12-11T09:29:08.071Z",
+ "qualifiedCommit": "mshall/kiorly-account 21fa4203 (after pull request 18)",
+ "measuredAt": "2026-12-11T10:09:41.012Z",
  "browser": "Google Chrome 159.0.8154.58",
  "method": "qualification/landing/business-site.mjs",
  "data": "synthetic only; the lead request was intercepted in the browser",
  "scope": "72 pages x 1280 and 360 px x light and dark = 288 runs, axe WCAG 2.0/2.1/2.2 A and AA",
- "runsWithoutViolations": 286,
- "violations": [
-  {
-   "page": "/en/",
-   "width": 1280,
-   "theme": "dark",
-   "id": "color-contrast",
-   "impact": "serious",
-   "nodes": 1,
-   "first": ".irv-note"
-  },
-  {
-   "page": "/en/",
-   "width": 360,
-   "theme": "dark",
-   "id": "color-contrast",
-   "impact": "serious",
-   "nodes": 1,
-   "first": ".irv-note"
-  }
- ],
+ "runsWithoutViolations": 288,
+ "violations": [],
  "smallTargetsUnder24px": 0,
  "keyboard": [
   {

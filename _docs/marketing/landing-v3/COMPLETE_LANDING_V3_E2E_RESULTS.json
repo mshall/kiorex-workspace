@@ -1,16 +1,16 @@
 {
  "site": "https://business.test.kiorly.com",
- "qualifiedCommit": "mshall/kiorly-account fc05319c (after pull requests 12 to 17)",
- "measuredAt": "2026-12-11T09:29:08.071Z",
+ "qualifiedCommit": "mshall/kiorly-account 21fa4203 (after pull request 18)",
+ "measuredAt": "2026-12-11T10:09:41.012Z",
  "browser": "Google Chrome 159.0.8154.58",
  "method": "qualification/landing/business-site.mjs",
  "data": "synthetic only; the lead request was intercepted in the browser",
  "surface": "business website; the patient website is not yet qualified",
  "existingSuite": {
-  "passed": 51,
+  "passed": 54,
   "failed": 0,
   "skipped": 0,
-  "where": "local build of kiorly-account da9c3f1 (before pull requests 16 and 17), Chrome"
+  "where": "local build of kiorly-account 21fa4203, Chrome"
  },
  "deployedPages": {
   "pages": 72,
