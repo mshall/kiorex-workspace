@@ -1,8 +1,8 @@
 {
  "surface": "patient web, signed out",
- "site": "https://test.kiorex.com",
- "qualifiedCommit": "mshall/kiorly-marketplace ad82d66f",
- "measuredAt": "2026-12-11T11:20:01.829Z",
+ "site": "https://test.kiorly.com",
+ "qualifiedCommit": "mshall/kiorly-marketplace d74e3882",
+ "measuredAt": "2026-12-11T14:19:03.187Z",
  "browser": "Google Chrome 159.0.8154.58",
  "method": "qualification/landing/patient-site.mjs and lighthouse-pages.mjs; optional cookies rejected; no form submitted, no credential typed",
  "pages": {
@@ -26,15 +26,10 @@
   "brokenLinks": 0
  },
  "accessibility": {
-  "axeCleanRuns": 96,
-  "violationsByRule": {
-   "target-size": 96
-  },
-  "defects": [
-   "header theme button 16px wide at 360px",
-   "home search input and area select have no visible keyboard focus"
-  ],
-  "keyboardScope": "first 25 tab stops of both home pages"
+  "axeCleanRuns": 192,
+  "violationsByRule": {},
+  "defects": [],
+  "keyboardScope": "first 25 tab stops of both home pages: every one visible with a focus ring"
  },
  "interactions": {
   "blocksExercised": [
@@ -53,13 +48,13 @@
  "motion": [
   {
    "path": "/ar/",
-   "cellCore": 2,
+   "cellCore": 1,
    "nacre": 1,
    "errors": []
   },
   {
    "path": "/en/",
-   "cellCore": 2,
+   "cellCore": 1,
    "nacre": 1,
    "errors": []
   }
@@ -74,112 +69,123 @@
    {
     "path": "/ar/",
     "factor": "mobile",
-    "performance": 86,
+    "performance": 100,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 4228,
+    "lcpMs": 914,
     "cls": 0,
-    "blockingMs": 22,
-    "transferKB": 687
+    "blockingMs": 11,
+    "transferKB": 694
    },
    {
     "path": "/en/",
     "factor": "mobile",
-    "performance": 92,
+    "performance": 100,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 3326,
+    "lcpMs": 914,
     "cls": 0,
-    "blockingMs": 19,
-    "transferKB": 506
+    "blockingMs": 13,
+    "transferKB": 513
    },
    {
     "path": "/ar/surgery",
     "factor": "mobile",
-    "performance": 87,
+    "performance": 99,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 3918,
+    "lcpMs": 921,
     "cls": 0.067,
-    "blockingMs": 25,
-    "transferKB": 630
+    "blockingMs": 12,
+    "transferKB": 638
    },
    {
     "path": "/ar/anatomy",
     "factor": "mobile",
-    "performance": 86,
+    "performance": 99,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 3920,
-    "cls": 0.092,
-    "blockingMs": 24,
-    "transferKB": 630
+    "lcpMs": 918,
+    "cls": 0.067,
+    "blockingMs": 9,
+    "transferKB": 638
    },
    {
     "path": "/ar/health-passport",
     "factor": "mobile",
-    "performance": 87,
+    "performance": 95,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 3916,
-    "cls": 0.078,
-    "blockingMs": 44,
-    "transferKB": 630
+    "lcpMs": 919,
+    "cls": 0.131,
+    "blockingMs": 16,
+    "transferKB": 638
+   },
+   {
+    "path": "/en/health-passport",
+    "factor": "mobile",
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 918,
+    "cls": 0.107,
+    "blockingMs": 19,
+    "transferKB": 502
    },
    {
     "path": "/ar/medical-tourism",
     "factor": "mobile",
-    "performance": 87,
+    "performance": 99,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 3917,
-    "cls": 0.067,
-    "blockingMs": 25,
-    "transferKB": 630
+    "lcpMs": 918,
+    "cls": 0.064,
+    "blockingMs": 29,
+    "transferKB": 638
    },
    {
     "path": "/en/assistant",
     "factor": "mobile",
-    "performance": 81,
+    "performance": 93,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 4066,
-    "cls": 0.064,
-    "blockingMs": 284,
-    "transferKB": 764
+    "lcpMs": 918,
+    "cls": 0.067,
+    "blockingMs": 278,
+    "transferKB": 771
    },
    {
     "path": "/ar/doctors",
     "factor": "mobile",
-    "performance": 85,
+    "performance": 99,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 4219,
+    "lcpMs": 920,
     "cls": 0.067,
-    "blockingMs": 21,
-    "transferKB": 689
+    "blockingMs": 28,
+    "transferKB": 697
    },
    {
     "path": "/ar/",
     "factor": "desktop",
-    "performance": 82,
+    "performance": 100,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 814,
-    "cls": 0.319,
+    "lcpMs": 253,
+    "cls": 0,
     "blockingMs": 0,
-    "transferKB": 701
+    "transferKB": 694
    },
    {
     "path": "/en/",
     "factor": "desktop",
-    "performance": 84,
+    "performance": 100,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 705,
-    "cls": 0.314,
+    "lcpMs": 255,
+    "cls": 0,
     "blockingMs": 0,
-    "transferKB": 567
+    "transferKB": 559
    },
    {
     "path": "/ar/surgery",
@@ -187,10 +193,10 @@
     "performance": 100,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 778,
-    "cls": 0.028,
+    "lcpMs": 260,
+    "cls": 0.027,
     "blockingMs": 0,
-    "transferKB": 689
+    "transferKB": 697
    },
    {
     "path": "/ar/anatomy",
@@ -198,10 +204,10 @@
     "performance": 100,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 779,
+    "lcpMs": 261,
     "cls": 0.027,
     "blockingMs": 0,
-    "transferKB": 689
+    "transferKB": 697
    },
    {
     "path": "/ar/health-passport",
@@ -209,10 +215,21 @@
     "performance": 99,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 776,
-    "cls": 0.072,
+    "lcpMs": 778,
+    "cls": 0.067,
     "blockingMs": 0,
-    "transferKB": 689
+    "transferKB": 697
+   },
+   {
+    "path": "/en/health-passport",
+    "factor": "desktop",
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 259,
+    "cls": 0.089,
+    "blockingMs": 0,
+    "transferKB": 562
    },
    {
     "path": "/ar/medical-tourism",
@@ -220,10 +237,10 @@
     "performance": 100,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 780,
+    "lcpMs": 258,
     "cls": 0.027,
     "blockingMs": 0,
-    "transferKB": 689
+    "transferKB": 697
    },
    {
     "path": "/en/assistant",
@@ -231,10 +248,10 @@
     "performance": 99,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 718,
-    "cls": 0.064,
-    "blockingMs": 2,
-    "transferKB": 823
+    "lcpMs": 259,
+    "cls": 0.065,
+    "blockingMs": 1,
+    "transferKB": 831
    },
    {
     "path": "/ar/doctors",
@@ -242,10 +259,10 @@
     "performance": 100,
     "accessibility": 100,
     "bestPractices": 96,
-    "lcpMs": 778,
+    "lcpMs": 257,
     "cls": 0.027,
     "blockingMs": 0,
-    "transferKB": 689
+    "transferKB": 697
    }
   ],
   "overBudget": [
@@ -359,11 +376,15 @@
     "blockingMs": 0,
     "transferKB": 567
    }
+  ],
+  "over": [
+   "/ar/health-passport mobile cls 0.131",
+   "/en/health-passport mobile cls 0.107"
   ]
  },
  "unitTests": {
-  "suite": "apps/web vitest at ad82d66f",
-  "passed": 555,
+  "suite": "apps/web unit tests at fbc68cae",
+  "passed": 559,
   "skipped": 2,
   "failed": 0
  },
@@ -383,6 +404,15 @@
   {
    "item": "screen reader, native Arabic review, security checks, INP and field data",
    "reason": "not performed"
+  },
+  {
+   "item": "sign-in with a one-time code on test.kiorly.com",
+   "reason": "entering a code on a hosted environment needs the founder's own approval"
+  },
+  {
+   "item": "throttled-phone timing (the web owner's harness)",
+   "reason": "not reproduced here; only Lighthouse lab figures"
   }
- ]
+ ],
+ "note": "A first pass overlapped a kx-test deployment and logged a script error on every page; the pass recorded here ran afterwards and had none."
 }
