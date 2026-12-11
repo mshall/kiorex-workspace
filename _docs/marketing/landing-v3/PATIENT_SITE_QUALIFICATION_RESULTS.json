@@ -1,0 +1,388 @@
+{
+ "surface": "patient web, signed out",
+ "site": "https://test.kiorex.com",
+ "qualifiedCommit": "mshall/kiorly-marketplace ad82d66f",
+ "measuredAt": "2026-12-11T11:20:01.829Z",
+ "browser": "Google Chrome 159.0.8154.58",
+ "method": "qualification/landing/patient-site.mjs and lighthouse-pages.mjs; optional cookies rejected; no form submitted, no credential typed",
+ "pages": {
+  "routes": 48,
+  "runs": 192,
+  "viewports": [
+   1280,
+   360
+  ],
+  "themes": [
+   "light",
+   "dark"
+  ],
+  "http200": 192,
+  "consoleErrorRuns": 0,
+  "horizontalOverflowRuns": 0,
+  "formerBrandRuns": 0,
+  "directionAndLanguageCorrect": true,
+  "noindex": true,
+  "internalLinksChecked": 64,
+  "brokenLinks": 0
+ },
+ "accessibility": {
+  "axeCleanRuns": 96,
+  "violationsByRule": {
+   "target-size": 96
+  },
+  "defects": [
+   "header theme button 16px wide at 360px",
+   "home search input and area select have no visible keyboard focus"
+  ],
+  "keyboardScope": "first 25 tab stops of both home pages"
+ },
+ "interactions": {
+  "blocksExercised": [
+   "anatomy",
+   "journey-care",
+   "journey-surgery",
+   "journey-travel",
+   "page"
+  ],
+  "staticBlocksWithoutControls": [
+   "compare-demo",
+   "passport-demo"
+  ],
+  "runsWithErrors": 0
+ },
+ "motion": [
+  {
+   "path": "/ar/",
+   "cellCore": 2,
+   "nacre": 1,
+   "errors": []
+  },
+  {
+   "path": "/en/",
+   "cellCore": 2,
+   "nacre": 1,
+   "errors": []
+  }
+ ],
+ "performance": {
+  "tool": "Lighthouse, lab, median of 3",
+  "budgets": {
+   "lcpMs": 2500,
+   "cls": 0.1
+  },
+  "results": [
+   {
+    "path": "/ar/",
+    "factor": "mobile",
+    "performance": 86,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 4228,
+    "cls": 0,
+    "blockingMs": 22,
+    "transferKB": 687
+   },
+   {
+    "path": "/en/",
+    "factor": "mobile",
+    "performance": 92,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 3326,
+    "cls": 0,
+    "blockingMs": 19,
+    "transferKB": 506
+   },
+   {
+    "path": "/ar/surgery",
+    "factor": "mobile",
+    "performance": 87,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 3918,
+    "cls": 0.067,
+    "blockingMs": 25,
+    "transferKB": 630
+   },
+   {
+    "path": "/ar/anatomy",
+    "factor": "mobile",
+    "performance": 86,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 3920,
+    "cls": 0.092,
+    "blockingMs": 24,
+    "transferKB": 630
+   },
+   {
+    "path": "/ar/health-passport",
+    "factor": "mobile",
+    "performance": 87,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 3916,
+    "cls": 0.078,
+    "blockingMs": 44,
+    "transferKB": 630
+   },
+   {
+    "path": "/ar/medical-tourism",
+    "factor": "mobile",
+    "performance": 87,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 3917,
+    "cls": 0.067,
+    "blockingMs": 25,
+    "transferKB": 630
+   },
+   {
+    "path": "/en/assistant",
+    "factor": "mobile",
+    "performance": 81,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 4066,
+    "cls": 0.064,
+    "blockingMs": 284,
+    "transferKB": 764
+   },
+   {
+    "path": "/ar/doctors",
+    "factor": "mobile",
+    "performance": 85,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 4219,
+    "cls": 0.067,
+    "blockingMs": 21,
+    "transferKB": 689
+   },
+   {
+    "path": "/ar/",
+    "factor": "desktop",
+    "performance": 82,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 814,
+    "cls": 0.319,
+    "blockingMs": 0,
+    "transferKB": 701
+   },
+   {
+    "path": "/en/",
+    "factor": "desktop",
+    "performance": 84,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 705,
+    "cls": 0.314,
+    "blockingMs": 0,
+    "transferKB": 567
+   },
+   {
+    "path": "/ar/surgery",
+    "factor": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 778,
+    "cls": 0.028,
+    "blockingMs": 0,
+    "transferKB": 689
+   },
+   {
+    "path": "/ar/anatomy",
+    "factor": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 779,
+    "cls": 0.027,
+    "blockingMs": 0,
+    "transferKB": 689
+   },
+   {
+    "path": "/ar/health-passport",
+    "factor": "desktop",
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 776,
+    "cls": 0.072,
+    "blockingMs": 0,
+    "transferKB": 689
+   },
+   {
+    "path": "/ar/medical-tourism",
+    "factor": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 780,
+    "cls": 0.027,
+    "blockingMs": 0,
+    "transferKB": 689
+   },
+   {
+    "path": "/en/assistant",
+    "factor": "desktop",
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 718,
+    "cls": 0.064,
+    "blockingMs": 2,
+    "transferKB": 823
+   },
+   {
+    "path": "/ar/doctors",
+    "factor": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 778,
+    "cls": 0.027,
+    "blockingMs": 0,
+    "transferKB": 689
+   }
+  ],
+  "overBudget": [
+   {
+    "path": "/ar/",
+    "factor": "mobile",
+    "performance": 86,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 4228,
+    "cls": 0,
+    "blockingMs": 22,
+    "transferKB": 687
+   },
+   {
+    "path": "/en/",
+    "factor": "mobile",
+    "performance": 92,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 3326,
+    "cls": 0,
+    "blockingMs": 19,
+    "transferKB": 506
+   },
+   {
+    "path": "/ar/surgery",
+    "factor": "mobile",
+    "performance": 87,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 3918,
+    "cls": 0.067,
+    "blockingMs": 25,
+    "transferKB": 630
+   },
+   {
+    "path": "/ar/anatomy",
+    "factor": "mobile",
+    "performance": 86,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 3920,
+    "cls": 0.092,
+    "blockingMs": 24,
+    "transferKB": 630
+   },
+   {
+    "path": "/ar/health-passport",
+    "factor": "mobile",
+    "performance": 87,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 3916,
+    "cls": 0.078,
+    "blockingMs": 44,
+    "transferKB": 630
+   },
+   {
+    "path": "/ar/medical-tourism",
+    "factor": "mobile",
+    "performance": 87,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 3917,
+    "cls": 0.067,
+    "blockingMs": 25,
+    "transferKB": 630
+   },
+   {
+    "path": "/en/assistant",
+    "factor": "mobile",
+    "performance": 81,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 4066,
+    "cls": 0.064,
+    "blockingMs": 284,
+    "transferKB": 764
+   },
+   {
+    "path": "/ar/doctors",
+    "factor": "mobile",
+    "performance": 85,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 4219,
+    "cls": 0.067,
+    "blockingMs": 21,
+    "transferKB": 689
+   },
+   {
+    "path": "/ar/",
+    "factor": "desktop",
+    "performance": 82,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 814,
+    "cls": 0.319,
+    "blockingMs": 0,
+    "transferKB": 701
+   },
+   {
+    "path": "/en/",
+    "factor": "desktop",
+    "performance": 84,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcpMs": 705,
+    "cls": 0.314,
+    "blockingMs": 0,
+    "transferKB": 567
+   }
+  ]
+ },
+ "unitTests": {
+  "suite": "apps/web vitest at ad82d66f",
+  "passed": 555,
+  "skipped": 2,
+  "failed": 0
+ },
+ "notRun": [
+  {
+   "item": "signed-in /pharmacy, /dental, /telemedicine on the test host",
+   "reason": "signing in means typing a password on a hosted environment, which needs the founder's own approval; covered only by unit tests"
+  },
+  {
+   "item": "local browser journeys for the verticals",
+   "reason": "the stack needs the pharmacy and lab services and the shared development database"
+  },
+  {
+   "item": "Safari/WebKit, Firefox, Edge, physical devices",
+   "reason": "not installed or not available; downloading browsers needs approval"
+  },
+  {
+   "item": "screen reader, native Arabic review, security checks, INP and field data",
+   "reason": "not performed"
+  }
+ ]
+}
