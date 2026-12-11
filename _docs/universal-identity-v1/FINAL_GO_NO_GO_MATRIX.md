@@ -39,3 +39,13 @@ No row is an unconditional GO. No capability has release-qualified (L4) evidence
 | Test deployment | CONDITIONAL GO | behaviour behind flags is not exercised there | run the scenarios on kx-test | release owner |
 | Restricted production | NO-GO | all | production gate approval and the rows above | founder |
 | General commercial activation | NO-GO | all | restricted production evidence | founder |
+
+## Addendum, 11 Dec 2026: engineering work on NO-GO rows (decisions not re-assessed)
+
+The decisions above are unchanged. They need a re-run on the new mains and, for any screen, a deployed kx-test browser pass in English and Arabic.
+
+| Row | What changed | Still blocking |
+|---|---|---|
+| Professional financial aggregation | Clinic reports approved and paid doctor statements as earnings, off unless `KIOREX_PRO_EARNINGS_ORGS` lists the organisation (kiorly-clinic PRs 123 and 124, not merged). | merge and configuration; no other product records practitioner pay (Dental, Nurse, Radiology, Lab, Pharmacy); no telemedicine, surgeon-fee or agency-payment records. Figures are not complete. |
+| Organization financial aggregation | Group view includes branches and money filed under mapped product organisation ids, breaks down by member and names the reporting sources (kiorly-marketplace PR 66). | currency conversion and intercompany elimination need a finance owner's rule; completeness depends on the row above |
+| Cross-product booking conflict prevention | Clinic recurring series, waitlist autofill, public reschedule and home-visit assignment, and Dental online booking confirm, now ask the shared calendar first (kiorly-clinic PRs 123/124, kiorly-dental PR 13). | external calendars are a mock; imports are only reported afterwards; Nurse private-duty shifts and any booking made outside these products are not connected; an unreachable platform does not block a booking (by design) |

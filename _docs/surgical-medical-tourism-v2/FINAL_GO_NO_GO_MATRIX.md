@@ -44,3 +44,11 @@ No row is an unconditional GO. No capability has release-qualified (L4) evidence
 | Test deployment | CONDITIONAL GO | behaviour behind flags is not exercised there | run the scenarios on kx-test | release owner |
 | Restricted production | NO-GO | all | everything above plus production gate approval | founder |
 | General commercial launch | NO-GO | all | restricted pilot evidence first | founder |
+
+## Addendum, 11 Dec 2026: engineering work on NO-GO rows (decisions not re-assessed)
+
+The decisions above are unchanged. They need a re-run on the new mains and, for any screen, a deployed kx-test browser pass in English and Arabic.
+
+| Row | What is true now | Still blocking |
+|---|---|---|
+| Surgeon Portal | The row is out of date: the screens are on kiorly-marketplace main (`/pro/surgeon`: tasks, cases, schedule, quotations, disputes, earnings, sites and privileges; web test in `professional.test.tsx`). Proposed: CONDITIONAL GO after the re-run. | deployed browser, Arabic and RTL pass |
