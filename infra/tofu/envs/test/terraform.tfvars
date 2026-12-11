@@ -16,6 +16,7 @@ services = {
   "kiorly.pharmacies"  = { type = "static", with_api = true, api_paths = ["/marketplace/*"] } # signed Kiorex partner API (outside /api/v1 by contract)
   "kiorly.labs"        = { type = "static", with_api = true, api_paths = ["/marketplace/*"] }
   "kiorly.marketing"   = { type = "static", with_api = false, rewrite = "directory" }       # apps/kiorly-site (multi-page, no API); test.kiorly.com
+  "kiorly.business"    = { type = "static", with_api = false, rewrite = "directory" }       # Landing V3: the same site on business.test.kiorly.com
   "kiorly.admin"       = { type = "static", with_api = true, api_service = "kiorex.admin" } # the same Ops console build as kiorex.admin, Kiorly edition by host; /api/* to the Kiorex API
   "kiorly.app"         = { type = "static", with_api = false, idp_proxy = true }            # apps/kiorly-home (ADR-038): SPA fallback to /index.html for /signin and /signin/<product>; /idp/* proxied to Passport (workspaces call has no CORS); product APIs directly (CORS)
   # 3 Dec 2026 (founder approval): Radiology and Dental on kx-test. Type api: the web container serves /app/ and proxies its own API, so every path
