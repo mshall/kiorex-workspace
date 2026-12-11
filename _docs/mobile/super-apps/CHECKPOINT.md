@@ -37,11 +37,11 @@ The Staff App is the same codebase as Kiorly for Business, so consolidation is a
 
 ## Wave 1: done in this pass
 
-Identifiers, names, variants and environment isolation; environment ribbon icons; business icon on the waveform mark with the business accent (founder: the former Kiorex logo is now Kiorly's, recoloured per product); programme tab structure; app-switcher privacy cover (iOS); patient update-required screen; app-link files and the URL registry carry the new ids.
+Identifiers, names, variants and environment isolation; environment ribbon icons; Kiorly waveform icons and splash (business accent amber, patient violet); programme tab structure; app-switcher privacy cover (iOS); patient update-required screen; app-link files and the URL registry carry the new ids.
 
 ## Open after Wave 1
 
-- Brand: splash, in-app logo and wordmarks still say Kiorex / show the chevrons. The brand kit and web products need regenerating for the new logo (separate workstream).
+- Brand: icons, splash and the patient violet primary use the brand kit's per-product set; in-app header and About lockups still draw the old KIOREX wordmark, and the "by Kiorex" line remains on the business splash and About (ADR-037).
 - URL schemes, domains and Passport client ids still carry old names: needs a coordinated Passport and backend change.
 - Android recents snapshot is not covered; RN modals draw above the iOS cover.
 - Business app has no minimum-version gate and no biometric requirement change.
