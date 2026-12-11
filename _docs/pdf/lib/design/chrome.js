@@ -1,5 +1,5 @@
 /* Running header and footer, injected after Paged.js has laid out the pages (browser side).
-   Header: Kiorex micro mark (verbatim from _brand/kiorex-micro.svg), document id and title, current chapter.
+   Header: Kiorly icon (founder SVG, _brand/kiorly-brand/dist/svg/kiorly-icon.svg), document id and title, current chapter.
    Footer: confidentiality, document id and revision, page x of y. The cover and chapter dividers carry none. */
 window.kxChrome = function kxChrome(cfg) {
   const pages = [...document.querySelectorAll('.pagedjs_page')];
@@ -23,7 +23,7 @@ window.kxChrome = function kxChrome(cfg) {
     const wide = pg.classList.contains('pagedjs_wide_page');
     const el = document.createElement('div'); el.className = 'kx-run' + (wide ? ' wide' : '');
     el.innerHTML = `<div class="kx-head"><span class="kx-mark">${cfg.mark}</span><span class="kx-doc"><b>${esc(cfg.code)}</b><i></i>${esc(cfg.title)}</span><span class="kx-sec">${esc(sec)}</span></div>`
-      + `<div class="kx-foot"><span class="kx-conf">Kiorex &nbsp;·&nbsp; Confidential</span><span class="kx-rev">${esc(cfg.code)} &nbsp;·&nbsp; ${esc(cfg.rev)}</span><span class="kx-pg">Page <b>${i + 1}</b> of ${N}</span></div>`;
+      + `<div class="kx-foot"><span class="kx-conf">Kiorly &nbsp;·&nbsp; Confidential</span><span class="kx-rev">${esc(cfg.code)} &nbsp;·&nbsp; ${esc(cfg.rev)}</span><span class="kx-pg">Page <b>${i + 1}</b> of ${N}</span></div>`;
     sheet.appendChild(el);
   });
   return N;

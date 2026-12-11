@@ -30,12 +30,13 @@ function mix(a, b, t) {
 
 export function buildHtml({ doc, fam, parsed, brandDir, fontsDir, css, js, built, srcRel }) {
   const m = parsed.meta;
-  const read = (f) => fs.readFileSync(path.join(brandDir, 'dist/svg', f), 'utf8').replace(/<\?xml[^>]*\?>/, '');
-  // Kiorex-family covers (platform, business) use the NEW 8-channel KIOREX logo (founder spec 25 Nov 2026); the Kiorly families keep their lockups and the legacy chevron watermark (unchanged).
-  const readRoot = (f) => fs.readFileSync(path.join(brandDir, f), 'utf8').replace(/<\?xml[^>]*\?>/, '');
-  const kiorex = fam.logo === 'kiorex';
-  const lockup = kiorex ? readRoot('kiorex-logo-full.svg') : read(`${fam.logo}-lockup.svg`);
-  const mark = kiorex ? readRoot('kiorex-mark-onbrand.svg') : read('kiorex-mark-legacy-inverse.svg');
+  const read = (f) => fs.readFileSync(path.join(brandDir, 'kiorly-brand/dist/svg', f), 'utf8').replace(/<\?xml[^>]*\?>/, '');
+  // Unified Kiorly identity (founder-approved 11 Dec 2026): the generated product logo/icon from _brand/kiorly-brand/dist/svg (run `npm run build` in _brand first).
+  const PID = { kiorex: 'core', kiorly: 'core', lab: 'laboratory' };
+  const pid = PID[fam.logo] || fam.logo;
+  const pre = pid === 'core' ? 'kiorly' : `kiorly-${pid}`;
+  const lockup = read(`${pre}-logo.svg`);
+  const mark = read('kiorly-icon.svg');
   const rev = m.revisionLabel || doc.revision || 'Rev 2.3';
   const status = m.status || 'Reference';
   const subtitle = doc.subtitle || m.kv.subtitle || '';
@@ -59,12 +60,12 @@ export function buildHtml({ doc, fam, parsed, brandDir, fontsDir, css, js, built
   const ex = [m.extraction && `<b>Extraction note.</b> ${esc(m.extraction)}`, m.revisionNote && `<b>Revision note.</b> ${esc(m.revisionNote)}`].filter(Boolean).join('<br><br>');
 
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(code + ' ' + title)}</title>
-<meta name="author" content="Kiorex"><meta name="description" content="${esc(subtitle)}">
+<meta name="author" content="Kiorly"><meta name="description" content="${esc(subtitle)}">
 <style>${fontFaces(fontsDir)}</style><style>${css}</style></head>
 <body style="${familyVars(fam)};--mark:url('data:image/svg+xml;base64,${Buffer.from(mark).toString('base64')}')">
 <section class="cover" id="cover">
   <div class="orb"></div><div class="band"></div>
-  <div class="chev">${mark}</div><div class="bandtxt">KIOREX</div>
+  <div class="chev">${mark}</div><div class="bandtxt">KIORLY</div>
   <div class="top"><div class="lockup">${lockup}</div><div class="fam">${esc(fam.label)}</div></div>
   <div class="mid">
     <div class="eyebrow">${esc(eyebrow)}</div>
@@ -78,7 +79,7 @@ export function buildHtml({ doc, fam, parsed, brandDir, fontsDir, css, js, built
     <div><div class="k">Status</div><div class="v"><span class="chip"><i></i>${esc(status)}</span></div></div>
     <div><div class="k">Audience</div><div class="v" style="font-size:8.4pt">${esc((m.kv.audience || doc.group || '').slice(0, 70))}</div></div>
   </div>
-  <div class="foot"><span>Kiorex v2 · Reference Edition</span><span>Confidential · ${esc(code)}</span></div>
+  <div class="foot"><span>Kiorly · Reference Edition</span><span>Confidential · ${esc(code)}</span></div>
 </section>
 <section class="control">
   <div class="hidden-strings"><span class="str-doctitle">${esc(code + '  ·  ' + title)}</span><span class="str-conf">${esc(conf)}</span><span class="str-code">${esc(code + '  ·  ' + rev)}</span></div>

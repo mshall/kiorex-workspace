@@ -3,9 +3,10 @@
  "private": true,
  "version": "2.0.0",
  "scripts": {
-  "build": "node kiorly-brand/scripts/generate.cjs && node scripts/build-tokens.cjs",
-  "check": "node kiorly-brand/scripts/generate.cjs --check",
-  "test": "node --test kiorly-brand/kiorly-brand.node.test.cjs kiorly-brand/no-legacy.node.test.cjs cards/cards.node.test.cjs cards/dashboard.node.test.mjs cards/paper.node.test.cjs cards/command-filter.node.test.mjs cards/shell-vanilla.node.test.cjs"
+  "build": "node kiorly-brand/scripts/generate.cjs && node scripts/build-tokens.cjs && node kiorly-brand/scripts/gen-raster.cjs",
+  "check": "node kiorly-brand/scripts/generate.cjs --check && node kiorly-brand/scripts/gen-raster.cjs --check && node scripts/check-no-legacy-brand.cjs ..",
+  "test": "node --test kiorly-brand/kiorly-brand.node.test.cjs kiorly-brand/no-legacy.node.test.cjs cards/cards.node.test.cjs cards/dashboard.node.test.mjs cards/paper.node.test.cjs cards/command-filter.node.test.mjs cards/shell-vanilla.node.test.cjs",
+  "launcher": "node kiorly-brand/scripts/launcher-treatments.cjs"
  },
  "devDependencies": {
   "sharp": "^0.33.0"

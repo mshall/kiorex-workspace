@@ -38,7 +38,7 @@ fs.mkdirSync(opt.out, { recursive: true });
 const tmp = path.join(opt.out, '.tmp'); fs.mkdirSync(tmp, { recursive: true });
 
 const css = designCss();
-const micro = fs.readFileSync(path.join(repo, '_brand/kiorex-micro.svg'), 'utf8').replace(/<\?xml[^>]*\?>/, '').trim();
+const micro = fs.readFileSync(path.join(repo, '_brand/kiorly-brand/dist/svg/kiorly-icon.svg'), 'utf8').replace(/<\?xml[^>]*\?>/, '').trim();
 const js = fs.readFileSync(path.join(here, 'assets/enhance.js'), 'utf8');
 const md = makeMd();
 const d0 = new Date(); const built = `${d0.getFullYear()}-${String(d0.getMonth() + 1).padStart(2, '0')}-${String(d0.getDate()).padStart(2, '0')}`;
