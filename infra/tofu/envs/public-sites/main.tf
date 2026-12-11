@@ -85,8 +85,10 @@ resource "huaweicloud_compute_instance" "web" {
     caddyfile = base64encode(file("${path.module}/Caddyfile"))
     patient   = base64encode(file("${path.module}/site/patient.html"))
     business  = base64encode(file("${path.module}/site/business.html"))
+    puller    = base64encode(file("${path.module}/host/kiorly-release"))
+    base      = base64encode("https://${var.release_bucket}.obs.${var.region}.myhuaweicloud.com")
   })
-  # the pages travel in user_data: a text change replaces the host (the address stays), until the real site builds get their own release step
+  # the holding pages travel in user_data; real builds arrive through release.sh without touching the host
   lifecycle { ignore_changes = [image_id] }
 }
 
