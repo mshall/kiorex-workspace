@@ -1,0 +1,29 @@
+# TLS certificates are obtained and renewed by Caddy (Let's Encrypt) once the DNS A records point here.
+(public) {
+	header {
+		# stays until the privacy policy and terms are published
+		X-Robots-Tag "noindex, nofollow"
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+		-Server
+	}
+	respond /robots.txt "User-agent: *
+Disallow: /
+" 200
+	try_files {path} /index.html
+	file_server
+}
+www.kiorly.com {
+	redir https://kiorly.com{uri} permanent
+}
+kiorly.com {
+	root * /srv/patient
+	import public
+}
+business.kiorly.com {
+	root * /srv/business
+	import public
+}
