@@ -7,11 +7,11 @@
 <title>Kiorex Test Flow Guide</title>
 <style>
 :root{
-  --indigo:#362FA2;--indigo-50:#F1F1F9;--indigo-100:#DCDBEF;--indigo-200:#C7C5E5;--indigo-900:#221E62;
+  --indigo:#3730A3;--indigo-50:#F1F1F9;--indigo-100:#DCDBEF;--indigo-200:#C7C5E5;--indigo-900:#221E62;
   --ocean:#0369A1;--ocean-50:#EDF5F8;--ocean-100:#CFE2ED;--ocean-800:#064974;
   --coral:#E8735E;--coral-50:#FDF5F4;--coral-100:#F9DED8;--coral-700:#8F4944;
   --ground:#F4F6FC;--card:#fff;--ink:#16163A;--ink2:#4B4F6B;--line:#DEE1F0;--line2:#EBEDF7;
-  --clinic:#0F766E;--lab:#362FA2;--pharm:#15803D;--ok:#15803D;--warn:#B45309;--bad:#B91C1C;
+  --clinic:#0F766E;--lab:#3730A3;--pharm:#15803D;--ok:#15803D;--warn:#B45309;--bad:#B91C1C;
   --font:"Jost","Avenir Next","Avenir","Segoe UI","Helvetica Neue",system-ui,-apple-system,"IBM Plex Sans Arabic","Noto Sans Arabic",sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --side:312px;
@@ -230,18 +230,49 @@ footer{color:var(--ink2);font-size:.82rem;border-top:1px solid var(--line);paddi
 <header class="top">
   <button class="burger" id="burger" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
   <div class="brand">
-    <svg class="lockup" xmlns="http://www.w3.org/2000/svg" viewBox="190 190 2030 500" role="img" aria-label="Kiorex">
-  <polyline points="373,237 505,440 373,643" fill="none" stroke="#362FA2" stroke-width="38" stroke-linejoin="miter"/>
-  <polyline points="720,237 588,440 720,643" fill="none" stroke="#0369A1" stroke-width="38" stroke-linejoin="miter"/>
-  <path d="M222 440 H510 L525 428 L540 466 L557 392 L574 460 L588 441 H877" fill="none" stroke="#E8735E" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
-  <line x1="1062" y1="210" x2="1062" y2="670" stroke="#E8735E" stroke-width="4"/>
-  <g transform="translate(1149 129.5)">
-    <path fill="#362FA2" d="M121.34 243L98 243L98 378L121.34 378L121.34 243ZM199.06 243L171.48 243L114.59 306.84L173.79 378L201.95 378L141.97 306.26L199.06 243Z"/>
-    <path fill="#362FA2" d="M298.14 243L275 243L275 378L298.14 378L298.14 243Z"/>
-    <path fill="#362FA2" d="M404.11 310.50L404.11 310.50Q404.11 296.61 410.09 285.72Q416.06 274.82 426.38 268.65Q436.70 262.48 450.01 262.48L450.01 262.48Q463.70 262.48 474.02 268.65Q484.34 274.82 490.12 285.72Q495.91 296.61 495.91 310.50L495.91 310.50Q495.91 324.39 490.02 335.19Q484.14 345.99 473.83 352.25Q463.51 358.52 450.01 358.52L450.01 358.52Q436.70 358.52 426.38 352.25Q416.06 345.99 410.09 335.19Q404.11 324.39 404.11 310.50ZM380 310.50L380 310.50Q380 325.54 385.21 338.46Q390.41 351.39 399.86 360.84Q409.31 370.29 422.14 375.59Q434.96 380.89 450.01 380.89L450.01 380.89Q465.44 380.89 478.16 375.59Q490.89 370.29 500.34 360.84Q509.79 351.39 515 338.46Q520.21 325.54 520.21 310.50L520.21 310.50Q520.21 295.26 515 282.54Q509.79 269.81 500.25 260.45Q490.70 251.10 477.97 245.80Q465.24 240.49 450.01 240.49L450.01 240.49Q435.16 240.49 422.33 245.80Q409.51 251.10 399.96 260.45Q390.41 269.81 385.21 282.54Q380 295.26 380 310.50Z"/>
-    <path fill="#362FA2" d="M650.46 313.59L625.96 313.59L668.78 378L696.36 378L650.46 313.59ZM620.76 243L598 243L598 378L620.76 378L620.76 243ZM611.50 243L611.50 262.67L638.69 262.67Q646.60 262.67 652.39 265.37Q658.17 268.07 661.45 273.09Q664.73 278.10 664.73 285.43L664.73 285.43Q664.73 292.56 661.45 297.68Q658.17 302.79 652.39 305.39Q646.60 307.99 638.69 307.99L638.69 307.99L611.50 307.99L611.50 326.89L639.66 326.89Q654.51 326.89 665.31 321.69Q676.11 316.48 682.18 307.03Q688.26 297.58 688.26 284.85L688.26 284.85Q688.26 272.12 682.18 262.77Q676.11 253.41 665.31 248.21Q654.51 243 639.66 243L639.66 243L611.50 243Z"/>
-    <path fill="#362FA2" d="M784.08 357.94L784.08 378L852.16 378L852.16 357.94L784.08 357.94ZM784.08 243L784.08 263.06L852.16 263.06L852.16 243L784.08 243ZM784.08 295.84L784.08 315.51L848.30 315.51L848.30 295.84L784.08 295.84ZM792.37 243L770 243L770 378L792.37 378L792.37 243Z"/>
-    <path fill="#0369A1" d="M1037.28 243L1009.51 243L983.66 288.51L958.40 243L930.82 243L970.94 307.80L926 378L953.58 378L983.47 326.12L1012.40 378L1040.17 378L996.39 307.80L1037.28 243Z"/>
+    <svg class="lockup" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 274 92" role="img" aria-label="Kiorly">
+  <!-- Left 4-Channel Biometric K-Bars -->
+  <g fill="#3730A3">
+    <rect x="22" y="12" width="4.4" height="26" rx="2.2"/>
+    <rect x="22" y="54" width="4.4" height="26" rx="2.2"/>
+    <rect x="31" y="20" width="4.4" height="18" rx="2.2"/>
+    <rect x="31" y="54" width="4.4" height="18" rx="2.2"/>
+  </g>
+  <g fill="#0369A1">
+    <rect x="40" y="16" width="4.4" height="20" rx="2.2"/>
+    <rect x="40" y="56" width="4.4" height="20" rx="2.2"/>
+    <rect x="49" y="12" width="4.4" height="17" rx="2.2"/>
+    <rect x="49" y="63" width="4.4" height="17" rx="2.2"/>
+  </g>
+
+  <!-- Coral Center Line with End-Tip ECG Pulse -->
+  <polyline
+    points="12,46 47,46 50,43.5 53,37.5 56.5,54.5 60,41.5 62.5,46 67,46"
+    fill="none"
+    stroke="#E8735E"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Rounded Coral Divider -->
+  <line x1="84" y1="14" x2="84" y2="78" stroke="#E8735E" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Rounded Vector Wordmark: kior (Indigo) -->
+  <g fill="none" stroke="#3730A3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 23 V60 M125 37 L110 48.5 L126 60"/>
+    <path d="M143 37 V60"/>
+    <circle cx="170" cy="48.5" r="11.5"/>
+    <path d="M198 37 V60 M198 44 C199 38.5 205 36.5 210 38.5"/>
+  </g>
+
+  <!-- Warm Coral "i" Dot -->
+  <circle cx="143" cy="25" r="3.5" fill="#E8735E"/>
+
+  <!-- Rounded Vector Wordmark: ly (Ocean) -->
+  <g fill="none" stroke="#0369A1" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M225 23 V60"/>
+    <path d="M239 37 L249.5 59 M260 37 L246 69 C243.5 73.5 239.5 75 235.5 74"/>
   </g>
 </svg>
     <div class="ttl">Test Flow Guide<small>Whole system &middot; web + mobile</small></div>
