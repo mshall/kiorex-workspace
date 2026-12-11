@@ -491,11 +491,11 @@ oidc_clients:
 
 native_clients:
   - id: kiorex
-    bundle_id: com.kiorex.app
+    bundle_id: com.kiorly.app
     schemes: [kiorex]
     redirect_paths: ["kiorex://auth/callback"]
   - id: kiorly
-    bundle_id: com.kiorly.app
+    bundle_id: com.kiorly.business
     schemes: [kiorly]
     redirect_paths: ["kiorly://auth/callback"]
     note: "Non-production builds should use a distinct bundle id suffix (.test) and scheme (kiorly-test) so builds install side by side and a test build cannot claim production links."
