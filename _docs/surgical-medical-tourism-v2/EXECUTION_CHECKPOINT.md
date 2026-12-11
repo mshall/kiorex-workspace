@@ -1,5 +1,7 @@
 # Surgical Care & Medical Tourism 2.0: execution checkpoint
 
+**Update 11 Dec 2026:** waves 1 to 6 have first-round code and wave 7 qualification has run; wave 8 (release) has not passed. Current status is in the [requirement registry](SURGICAL_V2_REQUIREMENT_REGISTRY.json), [results](COMPLETE_SURGICAL_V2_E2E_RESULTS.json), [GO/NO-GO](FINAL_GO_NO_GO_MATRIX.md) and [report](../qualification-2026-12-11/README.md). The wave 0 table below is history.
+
 Wave 0 (reconciliation), 10 Dec 2026. Extends Surgical Care V1 (`_docs/surgical-care-2026-12-08/`) and its 9 Dec closure; nothing is rebuilt.
 
 Counts: IMPLEMENTED_UNVERIFIED 6, MISSING 16, PARTIAL 7

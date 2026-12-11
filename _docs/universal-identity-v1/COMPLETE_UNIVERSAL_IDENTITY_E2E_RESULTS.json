@@ -1,0 +1,1681 @@
+{
+ "programme": "UNIVERSAL_IDENTITY_FRAMEWORK_V1",
+ "scenarios": 140,
+ "totals": {
+  "PASS": 105,
+  "PASS_PARTIAL": 14,
+  "NOT_RUN": 21
+ },
+ "method": "result computed from test runner reports; synthetic data; local PostgreSQL; evidence level FIXTURE_TESTED at most",
+ "results": [
+  {
+   "id": "I-001",
+   "scenario": "Doctor creates a verified professional identity",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration needs a second person to verify and indexes branches, facilities and workers",
+     "status": "passed"
+    },
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-001][I-002][I-003][I-004] one verified doctor identity owns two clinics and works at a third without a second identity",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-002",
+   "scenario": "Doctor owns one clinic",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-001][I-002][I-003][I-004] one verified doctor identity owns two clinics and works at a third without a second identity",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-003",
+   "scenario": "Doctor owns multiple clinics",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-001][I-002][I-003][I-004] one verified doctor identity owns two clinics and works at a third without a second identity",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-004",
+   "scenario": "Doctor works at another independent clinic",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-001][I-002][I-003][I-004] one verified doctor identity owns two clinics and works at a third without a second identity",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-005",
+   "scenario": "Doctor works at multiple hospitals",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-005][I-006][I-023][I-024] two hospitals with different privileges; termination and expiry end only that site",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-006",
+   "scenario": "Doctor has different privileges at different hospitals",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-005][I-006][I-023][I-024] two hospitals with different privileges; termination and expiry end only that site",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-007",
+   "scenario": "Doctor contracts with multiple agencies",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-008",
+   "scenario": "Doctor participates in Kiorex Marketplace",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system marketplace booking is refused when the practitioner is committed elsewhere, and holds the time otherwise",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-009",
+   "scenario": "Doctor uses telemedicine",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-077][I-078][I-079][I-081][I-082][I-085][I-086] appointments, surgery and telemedicine share one calendar across organisations",
+     "status": "passed"
+    }
+   ],
+   "note": "telemedicine commitments share the calendar; the telemedicine session itself is not part of this identity test"
+  },
+  {
+   "id": "I-010",
+   "scenario": "Doctor refers patients to laboratory and radiology services",
+   "result": "NOT_RUN",
+   "note": "referral to laboratory and radiology is a product-repository flow; not exercised against canonical identity",
+   "evidence": []
+  },
+  {
+   "id": "I-011",
+   "scenario": "Doctor issues authorized prescriptions",
+   "result": "NOT_RUN",
+   "note": "prescription authority lives in the product repositories and eRx; not exercised against canonical identity",
+   "evidence": []
+  },
+  {
+   "id": "I-012",
+   "scenario": "Doctor also becomes a patient",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-012][I-013][I-076] the doctor is also a patient and neither role reads the other’s records",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-013",
+   "scenario": "Personal patient records remain isolated",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-012][I-013][I-076] the doctor is also a patient and neither role reads the other’s records",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-014",
+   "scenario": "Doctor changes telephone number",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-014][I-015][I-016] a new phone keeps the identity; a licence change and a second-country licence stay on one record",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-015",
+   "scenario": "Doctor changes professional registration",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-014][I-015][I-016] a new phone keeps the identity; a licence change and a second-country licence stay on one record",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-016",
+   "scenario": "Doctor obtains a licence in another country",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-014][I-015][I-016] a new phone keeps the identity; a licence change and a second-country licence stay on one record",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-017",
+   "scenario": "Duplicate practitioner detected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-017][I-018][I-019] a duplicate practitioner is raised, an incorrect pairing can be dismissed and is not raised again",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-018",
+   "scenario": "Incorrect duplicate rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-017][I-018][I-019] a duplicate practitioner is raised, an incorrect pairing can be dismissed and is not raised again",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-019",
+   "scenario": "Verified practitioner records linked",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-017][I-018][I-019] a duplicate practitioner is raised, an incorrect pairing can be dismissed and is not raised again",
+     "status": "passed"
+    },
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration a merged practitioner stops being eligible and gets no new affiliation; the account follows the survivor",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-020",
+   "scenario": "Practitioner merge",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-020][I-021][I-025] practitioner merge and unmerge keep the surgical history on the account",
+     "status": "passed"
+    },
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration a merged practitioner stops being eligible and gets no new affiliation; the account follows the survivor",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-021",
+   "scenario": "Practitioner unmerge",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-020][I-021][I-025] practitioner merge and unmerge keep the surgical history on the account",
+     "status": "passed"
+    },
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration merges only with a second reviewer of the exact content, and unmerge restores what moved",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-022",
+   "scenario": "Credential revocation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-relationships.int.spec.ts",
+     "test": "identity relationships, credentials and claims never trusts a submitted credential, lists affected cases on revocation, and cannot be restored",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-023",
+   "scenario": "Hospital affiliation termination",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-005][I-006][I-023][I-024] two hospitals with different privileges; termination and expiry end only that site",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-024",
+   "scenario": "Clinical privilege expiry",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-005][I-006][I-023][I-024] two hospitals with different privileges; termination and expiry end only that site",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-025",
+   "scenario": "Existing clinical history preserved",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-020][I-021][I-025] practitioner merge and unmerge keep the surgical history on the account",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-026",
+   "scenario": "Clinic creates canonical organization identity",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration needs a second person to verify and indexes branches, facilities and workers",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-027",
+   "scenario": "Organization enables another Kiorly product",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-041][I-044] a medical tourism company is one canonical organisation however many products map to it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-028",
+   "scenario": "Healthcare group operates multiple branches",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-028][I-029][I-030][I-031][I-033][I-034] branches, several legal entities under one owner, unrelated owners and shared brands stay distinct",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-029",
+   "scenario": "Healthcare group owns multiple legal entities",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-028][I-029][I-030][I-031][I-033][I-034] branches, several legal entities under one owner, unrelated owners and shared brands stay distinct",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-030",
+   "scenario": "Same owner controls unrelated organizations",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-028][I-029][I-030][I-031][I-033][I-034] branches, several legal entities under one owner, unrelated owners and shared brands stay distinct",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-031",
+   "scenario": "Same brand belongs to different legal entities",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-028][I-029][I-030][I-031][I-033][I-034] branches, several legal entities under one owner, unrelated owners and shared brands stay distinct",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-032",
+   "scenario": "Legal organization name changes",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration renames a legal entity by correction without a new identity, and refuses uncorrectable fields",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-033",
+   "scenario": "Organization adds a new facility",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-028][I-029][I-030][I-031][I-033][I-034] branches, several legal entities under one owner, unrelated owners and shared brands stay distinct",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-034",
+   "scenario": "Organization transfers an operational branch",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-028][I-029][I-030][I-031][I-033][I-034] branches, several legal entities under one owner, unrelated owners and shared brands stay distinct",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-035",
+   "scenario": "Duplicate organization candidate",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration raises candidates from names and identifiers but never from a shared brand, and keeps distinct legal entities apart",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-036",
+   "scenario": "Incorrect organization merge rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration raises candidates from names and identifiers but never from a shared brand, and keeps distinct legal entities apart",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-037",
+   "scenario": "Organization identity correction",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration renames a legal entity by correction without a new identity, and refuses uncorrectable fields",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-038",
+   "scenario": "Organization merge and unmerge",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration merges only with a second reviewer of the exact content, and unmerge restores what moved",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-039",
+   "scenario": "Product tenant mapping",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration merges only with a second reviewer of the exact content, and unmerge restores what moved",
+     "status": "passed"
+    },
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-041][I-044] a medical tourism company is one canonical organisation however many products map to it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-040",
+   "scenario": "Organization representative changes",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-040] a representative change takes effect at once",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-041",
+   "scenario": "Agency creates canonical organization identity",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-041][I-044] a medical tourism company is one canonical organisation however many products map to it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-042",
+   "scenario": "Agency subscribes to standalone management",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-043",
+   "scenario": "Agency joins Kiorex Marketplace",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel agency: onboarding, counterparty agreements, publication rules, private comparison and accepted quotation",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-044",
+   "scenario": "Existing agency identity reused during product enablement",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-041][I-044] a medical tourism company is one canonical organisation however many products map to it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-045",
+   "scenario": "Agency contracts with multiple doctors",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-046",
+   "scenario": "Agency contracts with multiple hospitals",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-047",
+   "scenario": "Doctor contracts with multiple agencies",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-048",
+   "scenario": "Hospital contracts with multiple agencies",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-049",
+   "scenario": "Agency coordinates Clinic services",
+   "result": "NOT_RUN",
+   "note": "not implemented: no agency-to-Clinic coordination API; an itinerary item can only name a responsible party",
+   "evidence": []
+  },
+  {
+   "id": "I-050",
+   "scenario": "Agency coordinates Lab services",
+   "result": "NOT_RUN",
+   "note": "not implemented: no agency-to-Lab coordination API; an itinerary item can only name a responsible party",
+   "evidence": []
+  },
+  {
+   "id": "I-051",
+   "scenario": "Agency coordinates Radiology services",
+   "result": "NOT_RUN",
+   "note": "not implemented: no agency-to-Radiology coordination API; an itinerary item can only name a responsible party",
+   "evidence": []
+  },
+  {
+   "id": "I-052",
+   "scenario": "Agency coordinates Pharmacy fulfilment",
+   "result": "NOT_RUN",
+   "note": "not implemented: no agency-to-Pharmacy coordination API; an itinerary item can only name a responsible party",
+   "evidence": []
+  },
+  {
+   "id": "I-053",
+   "scenario": "Agency coordinates Nurse services",
+   "result": "NOT_RUN",
+   "note": "not implemented: no agency-to-Nurse coordination API; an itinerary item can only name a responsible party",
+   "evidence": []
+  },
+  {
+   "id": "I-054",
+   "scenario": "Agency coordinates Dental services",
+   "result": "NOT_RUN",
+   "note": "not implemented: no agency-to-Dental coordination API; an itinerary item can only name a responsible party",
+   "evidence": []
+  },
+  {
+   "id": "I-055",
+   "scenario": "Agency accesses authorized Surgical Care cases",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 11, 12 and part 24: an agency sees only its own business; unknown stays unknown; actions need a verified outcome",
+     "status": "passed"
+    }
+   ],
+   "note": "the agency sees its own cases in the command center; clinical case access by an agency is not offered"
+  },
+  {
+   "id": "I-056",
+   "scenario": "Agency-private CRM remains isolated",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-057",
+   "scenario": "Agency-private hotel rates remain isolated",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-058",
+   "scenario": "Agency-private fleet information remains isolated",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-059",
+   "scenario": "Agency financial information remains isolated",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 11, 12 and part 24: an agency sees only its own business; unknown stays unknown; actions need a verified outcome",
+     "status": "passed"
+    },
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-060",
+   "scenario": "Agency product entitlement revoked without deleting its identity",
+   "result": "NOT_RUN",
+   "note": "not implemented: agency product entitlement and its revocation (only whole-agency suspension exists)",
+   "evidence": []
+  },
+  {
+   "id": "I-061",
+   "scenario": "One Passport account accesses authorized products",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "workspace workspaces.test.ts",
+     "test": "ADR-038 GET /api/workspaces derives product, edition, role and URL from memberships; Nurse is an edition of Clinic",
+     "status": "passed"
+    }
+   ],
+   "note": "workspaces are derived from memberships in unit/integration tests with a dev identity provider; no browser sign-in"
+  },
+  {
+   "id": "I-062",
+   "scenario": "Account claiming",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-relationships.int.spec.ts",
+     "test": "identity relationships, credentials and claims claims a professional record once, by the intended person, with a second reviewer",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-063",
+   "scenario": "Verified linking of existing practitioner accounts",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-relationships.int.spec.ts",
+     "test": "identity relationships, credentials and claims claims a professional record once, by the intended person, with a second reviewer",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-064",
+   "scenario": "Wrong account claiming rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-relationships.int.spec.ts",
+     "test": "identity relationships, credentials and claims claims a professional record once, by the intended person, with a second reviewer",
+     "status": "passed"
+    },
+    {
+     "file": "identity-relationships.int.spec.ts",
+     "test": "identity relationships, credentials and claims rejects an expired or revoked claim link",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-065",
+   "scenario": "Workspace switching",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "workspace workspace-context.test.ts",
+     "test": "workspace switching gives each selection its own context with the role of that organisation only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-066",
+   "scenario": "Role switching",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "workspace workspace-context.test.ts",
+     "test": "workspace switching gives each selection its own context with the role of that organisation only",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-067",
+   "scenario": "Branch switching",
+   "result": "NOT_RUN",
+   "note": "not implemented: the switcher has no facility or branch choice",
+   "evidence": []
+  },
+  {
+   "id": "I-068",
+   "scenario": "Rapid workspace switching",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "workspace scope.test.ts",
+     "test": "workspace scope rapid switching back to the same workspace still discards the older answer",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-069",
+   "scenario": "Stale API response rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "workspace scope.test.ts",
+     "test": "workspace scope throws away an answer that arrives after a switch, even if the request ignored the abort",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-070",
+   "scenario": "Cache isolation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "workspace scope.test.ts",
+     "test": "workspace scope partitions storage per account and workspace, also between two tabs, and resets listeners",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-071",
+   "scenario": "Concurrent browser tabs",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "workspace scope.test.ts",
+     "test": "workspace scope partitions storage per account and workspace, also between two tabs, and resets listeners",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-072",
+   "scenario": "Revoked membership",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-072][I-073][I-074][I-075] revoked membership, revoked session, expired token and a foreign organisation are all refused",
+     "status": "passed"
+    },
+    {
+     "file": "identity-relationships.int.spec.ts",
+     "test": "identity relationships, credentials and claims stops a revoked or suspended membership on the very next request, with a still-valid token and a stale approval",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-073",
+   "scenario": "Revoked session",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-072][I-073][I-074][I-075] revoked membership, revoked session, expired token and a foreign organisation are all refused",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-074",
+   "scenario": "Expired authentication",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-072][I-073][I-074][I-075] revoked membership, revoked session, expired token and a foreign organisation are all refused",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-075",
+   "scenario": "Unauthorized organization access rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-072][I-073][I-074][I-075] revoked membership, revoked session, expired token and a foreign organisation are all refused",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-076",
+   "scenario": "Personal patient mode separated from professional mode",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-012][I-013][I-076] the doctor is also a patient and neither role reads the other’s records",
+     "status": "passed"
+    },
+    {
+     "file": "workspace workspace-context.test.ts",
+     "test": "workspace switching gives anyone a personal patient context with no organisation, private to them",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-077",
+   "scenario": "Doctor appointment at Clinic A",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-077][I-078][I-079][I-081][I-082][I-085][I-086] appointments, surgery and telemedicine share one calendar across organisations",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-078",
+   "scenario": "Same doctor appointment at Clinic B",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-077][I-078][I-079][I-081][I-082][I-085][I-086] appointments, surgery and telemedicine share one calendar across organisations",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-079",
+   "scenario": "Surgery reservation at Hospital A",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-077][I-078][I-079][I-081][I-082][I-085][I-086] appointments, surgery and telemedicine share one calendar across organisations",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-080",
+   "scenario": "Concurrent cross-clinic booking",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-080] concurrent cross-clinic bookings of one slot: exactly one wins",
+     "status": "passed"
+    },
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system twelve concurrent bookings of one slot from two hospitals and a product: exactly one wins",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-081",
+   "scenario": "Concurrent clinic and hospital booking",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-077][I-078][I-079][I-081][I-082][I-085][I-086] appointments, surgery and telemedicine share one calendar across organisations",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-082",
+   "scenario": "Concurrent surgery and telemedicine booking",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-077][I-078][I-079][I-081][I-082][I-085][I-086] appointments, surgery and telemedicine share one calendar across organisations",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-083",
+   "scenario": "Availability hold",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system retries are one hold; a failed reschedule keeps the old time; cancel and expiry free it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-084",
+   "scenario": "Hold expiration",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system retries are one hold; a failed reschedule keeps the old time; cancel and expiry free it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-085",
+   "scenario": "Cancellation releases availability",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-077][I-078][I-079][I-081][I-082][I-085][I-086] appointments, surgery and telemedicine share one calendar across organisations",
+     "status": "passed"
+    },
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system retries are one hold; a failed reschedule keeps the old time; cancel and expiry free it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-086",
+   "scenario": "Rescheduling",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-077][I-078][I-079][I-081][I-082][I-085][I-086] appointments, surgery and telemedicine share one calendar across organisations",
+     "status": "passed"
+    },
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system retries are one hold; a failed reschedule keeps the old time; cancel and expiry free it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-087",
+   "scenario": "Travel buffer between facilities",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system keeps travel time between facilities and preparation buffers",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-088",
+   "scenario": "Timezone differences",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system keeps travel time between facilities and preparation buffers",
+     "status": "passed"
+    }
+   ],
+   "note": "instants are stored and compared in UTC; local-time presentation and daylight changes are not exercised"
+  },
+  {
+   "id": "I-089",
+   "scenario": "External calendar busy block",
+   "result": "NOT_RUN",
+   "note": "not implemented: external calendar connectors",
+   "evidence": []
+  },
+  {
+   "id": "I-090",
+   "scenario": "Cross-organization free/busy privacy",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system shows another organisation busy time only, never what it is or who it is for",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-091",
+   "scenario": "Registry outage",
+   "result": "NOT_RUN",
+   "note": "the registry runs in the same process; there is no outage injection point",
+   "evidence": []
+  },
+  {
+   "id": "I-092",
+   "scenario": "Scheduling service outage",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system a product writes only its own sources for linked records, and a silent source makes surgery fail closed",
+     "status": "passed"
+    }
+   ],
+   "note": "a silent product source makes surgery fail closed; the scheduling service itself is not taken down"
+  },
+  {
+   "id": "I-093",
+   "scenario": "Standalone booking during outage",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system a product writes only its own sources for linked records, and a silent source makes surgery fail closed",
+     "status": "passed"
+    }
+   ],
+   "note": "a booking made while disconnected is recorded afterwards; the standalone product's own booking is not exercised"
+  },
+  {
+   "id": "I-094",
+   "scenario": "Post-recovery reconciliation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system a product writes only its own sources for linked records, and a silent source makes surgery fail closed",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-095",
+   "scenario": "Unknown external availability represented accurately",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system a product writes only its own sources for linked records, and a silent source makes surgery fail closed",
+     "status": "passed"
+    },
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system shows another organisation busy time only, never what it is or who it is for",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-096",
+   "scenario": "Practitioner personal earnings from multiple clinics",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-096][I-097][I-098][I-099][I-100][I-103][I-104] personal earnings from several sources, once each, per currency, apart from organisation views",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-097",
+   "scenario": "Hospital compensation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-096][I-097][I-098][I-099][I-100][I-103][I-104] personal earnings from several sources, once each, per currency, apart from organisation views",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-098",
+   "scenario": "Agency-contracted practitioner payment",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-096][I-097][I-098][I-099][I-100][I-103][I-104] personal earnings from several sources, once each, per currency, apart from organisation views",
+     "status": "passed"
+    }
+   ],
+   "note": "the ledger accepts an agency-sourced earning; no agency domain writes one yet"
+  },
+  {
+   "id": "I-099",
+   "scenario": "Telemedicine earnings",
+   "result": "NOT_RUN",
+   "note": "not implemented: telemedicine does not report earnings to the professional view",
+   "evidence": []
+  },
+  {
+   "id": "I-100",
+   "scenario": "Duplicate personal income prevented",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-096][I-097][I-098][I-099][I-100][I-103][I-104] personal earnings from several sources, once each, per currency, apart from organisation views",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-101",
+   "scenario": "Clinic revenue not incorrectly counted as personal income",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system keeps personal and organisation money apart",
+     "status": "passed"
+    }
+   ],
+   "note": "organisation views show only that organisation's entries; clinic revenue is never written as personal income by any source today"
+  },
+  {
+   "id": "I-102",
+   "scenario": "Unauthorized employer financial access rejected",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system keeps personal and organisation money apart",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-103",
+   "scenario": "Mixed currencies handled correctly",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-096][I-097][I-098][I-099][I-100][I-103][I-104] personal earnings from several sources, once each, per currency, apart from organisation views",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-104",
+   "scenario": "Organization consolidated reporting",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-096][I-097][I-098][I-099][I-100][I-103][I-104] personal earnings from several sources, once each, per currency, apart from organisation views",
+     "status": "passed"
+    }
+   ],
+   "note": "single-organisation view only; consolidation across a group's organisations is not implemented"
+  },
+  {
+   "id": "I-105",
+   "scenario": "Agency financial reporting",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 11, 12 and part 24: an agency sees only its own business; unknown stays unknown; actions need a verified outcome",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-106",
+   "scenario": "Cross-product case attribution",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 51/54/55/57-61: attribution is recorded once, corrected only by a second person, and never rewritten or deleted",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-107",
+   "scenario": "Duplicate fee entitlement prevented",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-127][S-128] concurrent fee posting and settlement post once",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-108",
+   "scenario": "Agency-private customer excluded from unauthorized marketplace fees",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance 52/53: an agency-direct customer keeps agency attribution and the platform cannot charge it",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-109",
+   "scenario": "Identity correction preserves approved financial lineage",
+   "result": "NOT_RUN",
+   "note": "not implemented: revenue assurance stores opaque organisation references, so an identity correction has no lineage to preserve or check",
+   "evidence": []
+  },
+  {
+   "id": "I-110",
+   "scenario": "Attribution dispute",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-060][S-119] a partner can open an attribution dispute; partners and agencies cannot adjust or recover money",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-111",
+   "scenario": "Financial reversal",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layers 3/8/15: one fee per case and agreement, snapshot immutable, two-person invoice, no overcollection, idempotent replay, reversal",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-112",
+   "scenario": "Reconciliation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "revenue-assurance.int.spec.ts",
+     "test": "revenue assurance layer 7: statements keep only the partner own covered cases, balance, refuse duplicates and reconcile under a second person",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-113",
+   "scenario": "Wrong organization payment rejected",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "surgical-care-closure.int.spec.ts",
+     "test": "surgical-care closure (D1–D5) D5 payment orchestration settlement happens only through Kiorly Pay subject events correlated to case, accepted quote, amount and currency; replays are idempotent",
+     "status": "passed"
+    }
+   ],
+   "note": "a payment for the wrong case, amount or currency is refused; there is no wrong-organisation field to send"
+  },
+  {
+   "id": "I-114",
+   "scenario": "Unobservable off-platform activity remains explicitly unknown",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-sim.int.spec.ts",
+     "test": "qualification: synthetic ecosystem and leakage simulation [S-025][S-050][S-100] runs the simulation and measures detection, fee, attribution and reconciliation accuracy",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-115",
+   "scenario": "One canonical practitioner profile",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system publishes one profile per practitioner with source-attributed reviews and no self-review",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-116",
+   "scenario": "Multiple facility-specific offers",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system publishes one profile per practitioner with source-attributed reviews and no self-review",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-117",
+   "scenario": "Multiple agency-specific offers",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-028][S-029][S-030][S-031][S-036][S-037][S-038] many-to-many agencies, surgeons and hospitals; patients compare the same surgeon and hospital across agencies",
+     "status": "passed"
+    }
+   ],
+   "note": "several agencies offer one surgeon; offers are not shown on the professional profile"
+  },
+  {
+   "id": "I-118",
+   "scenario": "Verified practitioner review",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system publishes one profile per practitioner with source-attributed reviews and no self-review",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-119",
+   "scenario": "Facility-specific review",
+   "result": "NOT_RUN",
+   "note": "not implemented: facility reviews",
+   "evidence": []
+  },
+  {
+   "id": "I-120",
+   "scenario": "Agency service review",
+   "result": "NOT_RUN",
+   "note": "not implemented: agency service reviews",
+   "evidence": []
+  },
+  {
+   "id": "I-121",
+   "scenario": "Duplicate review prevention",
+   "result": "NOT_RUN",
+   "note": "not scripted: duplicate-review prevention belongs to the marketplace review suite, not run in this pass",
+   "evidence": []
+  },
+  {
+   "id": "I-122",
+   "scenario": "Review privacy",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "professional.int.spec.ts",
+     "test": "professional operating system publishes one profile per practitioner with source-attributed reviews and no self-review",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-123",
+   "scenario": "Historical practitioner migration",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration discovers and dry-runs without touching identities, applies only exact identifier matches, and rolls back",
+     "status": "passed"
+    }
+   ],
+   "note": "dry run and apply are asserted on organisations; no practitioner batch is migrated"
+  },
+  {
+   "id": "I-124",
+   "scenario": "Historical organization migration",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration discovers and dry-runs without touching identities, applies only exact identifier matches, and rolls back",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-125",
+   "scenario": "Local identifier preservation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration discovers and dry-runs without touching identities, applies only exact identifier matches, and rolls back",
+     "status": "passed"
+    },
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration merges only with a second reviewer of the exact content, and unmerge restores what moved",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-126",
+   "scenario": "Ambiguous mapping review",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration discovers and dry-runs without touching identities, applies only exact identifier matches, and rolls back",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-127",
+   "scenario": "Migration rollback",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration discovers and dry-runs without touching identities, applies only exact identifier matches, and rolls back",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-128",
+   "scenario": "Concurrent identity creation",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-128] concurrent identity creation yields one record",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-129",
+   "scenario": "Concurrent relationship approval",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-129] concurrent relationship approval applies once",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-130",
+   "scenario": "Concurrent privilege revocation and booking",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-surgical.int.spec.ts",
+     "test": "qualification: surgical V2 gaps [S-124] revocation racing bookings never leaves a booking accepted after the revocation",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-131",
+   "scenario": "Identity operation crash recovery",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-131][I-135] a crash in the audit write rolls the identity change back, and the retry succeeds",
+     "status": "passed"
+    }
+   ],
+   "note": "database failure inside the transaction, not a killed process"
+  },
+  {
+   "id": "I-132",
+   "scenario": "Duplicate event delivery",
+   "result": "NOT_RUN",
+   "note": "identity events are record-only: no consumer receives them",
+   "evidence": []
+  },
+  {
+   "id": "I-133",
+   "scenario": "Out-of-order identity correction",
+   "result": "NOT_RUN",
+   "note": "identity events are record-only: no consumer receives them",
+   "evidence": []
+  },
+  {
+   "id": "I-134",
+   "scenario": "Revoked membership replay prevention",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-134] replaying an old approval after revocation grants nothing",
+     "status": "passed"
+    },
+    {
+     "file": "identity-relationships.int.spec.ts",
+     "test": "identity relationships, credentials and claims stops a revoked or suspended membership on the very next request, with a still-valid token and a stale approval",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-135",
+   "scenario": "Audit failure recovery",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-131][I-135] a crash in the audit write rolls the identity change back, and the retry succeeds",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-136",
+   "scenario": "Database restore",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "dr-restore",
+     "test": "restore of a dump of the loaded identity database matches row and migration counts",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-137",
+   "scenario": "Deployment rollback",
+   "result": "NOT_RUN",
+   "note": "a rollback drill needs a deployment; not authorised in this pass",
+   "evidence": []
+  },
+  {
+   "id": "I-138",
+   "scenario": "Cross-region unauthorized access rejection",
+   "result": "NOT_RUN",
+   "note": "not implemented: one region; there is no residency boundary to attack",
+   "evidence": []
+  },
+  {
+   "id": "I-139",
+   "scenario": "Cross-agency data access rejection",
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-identity.int.spec.ts",
+     "test": "qualification: universal identity gaps [I-139] one agency’s representative cannot read another’s relationships or credentials",
+     "status": "passed"
+    },
+    {
+     "file": "medical-travel.int.spec.ts",
+     "test": "medical travel isolation, standalone operation, roles, dispatch conflicts and driver view",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "id": "I-140",
+   "scenario": "New product integration using existing canonical identities",
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "identity-core.int.spec.ts",
+     "test": "universal identity: indexes, duplicates, merge/unmerge, migration answers a product resolver on exact keys only, for that product, with ids and status",
+     "status": "passed"
+    }
+   ],
+   "note": "an exact-key resolver answers a product; no new product was integrated end to end"
+  }
+ ]
+}

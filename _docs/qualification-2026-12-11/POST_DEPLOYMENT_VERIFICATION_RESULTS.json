@@ -1,0 +1,38 @@
+{
+ "checkedOn": "2026-12-11",
+ "results": [
+  {
+   "check": "application containers healthy",
+   "result": "PASS"
+  },
+  {
+   "check": "platform database migrations equal the repository at c86b95b5 (140 of 140)",
+   "result": "PASS",
+   "when": "earlier in this qualification"
+  },
+  {
+   "check": "protected API routes refuse anonymous calls (401)",
+   "result": "PASS",
+   "when": "earlier in this qualification"
+  },
+  {
+   "check": "public professional directory answers 403 FEATURE_DISABLED while its flag is off",
+   "result": "PASS",
+   "when": "earlier in this qualification"
+  },
+  {
+   "check": "no flag gate evidence for surgical, identity, professional or revenue flags",
+   "result": "PASS",
+   "when": "earlier in this qualification"
+  },
+  {
+   "check": "deployed scenario regression behind the flags",
+   "result": "NOT_RUN",
+   "reason": "flags are off; setting gates on kx-test was not authorised"
+  },
+  {
+   "check": "rollback drill",
+   "result": "NOT_RUN"
+  }
+ ]
+}

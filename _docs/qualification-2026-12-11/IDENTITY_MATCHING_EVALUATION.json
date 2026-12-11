@@ -1,0 +1,325 @@
+{
+ "scope": "patient matching library on synthetic names; no practitioner or organisation name matching was measured",
+ "runs": [
+  {
+   "harness": "empi",
+   "seed": 20261209,
+   "population": 10000,
+   "queries": 5200,
+   "library": "@kiorex/patient-identity 0.3.1",
+   "machine": "Apple M5 Pro, 18 cores, node v24.15.0 (single thread, laptop, NOT production capacity)",
+   "critical_verifiedWrongPerson": 0,
+   "reviewSurface": {
+    "recall": 0.9964,
+    "precision": 0.7709,
+    "falsePositiveRate": 0.3454,
+    "unintendedReviewRate": 0.0181,
+    "reviewIsCorrectFor": [
+     "namesakeSameDob",
+     "nidTypedWrong"
+    ],
+    "note": "positive = true person surfaced (verified, possible or conflict); negative surfaced = a human review was raised for a different person"
+   },
+   "byScenario": {
+    "exactNid": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 400,
+     "possible": 0,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "nidSpellingVariant": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 400,
+     "possible": 0,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "noNidArabicOnly": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 0,
+     "possible": 400,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "noNidTranslit": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 0,
+     "possible": 400,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "noNidTypo": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 0,
+     "possible": 390,
+     "conflict": 0,
+     "none": 10,
+     "verifiedWrongPerson": 0
+    },
+    "noNidNewPhone": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 0,
+     "possible": 400,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "noNidDobTransposed": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 0,
+     "possible": 400,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "stranger": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 0,
+     "none": 400,
+     "verifiedWrongPerson": 0
+    },
+    "twin": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 29,
+     "none": 371,
+     "verifiedWrongPerson": 0
+    },
+    "siblingSharedPhone": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 0,
+     "none": 400,
+     "verifiedWrongPerson": 0
+    },
+    "recycledPhone": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 0,
+     "none": 400,
+     "verifiedWrongPerson": 0
+    },
+    "namesakeSameDob": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 400,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "nidTypedWrong": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 400,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    }
+   },
+   "timing": {
+    "generateMs": 23,
+    "queryP50ms": 0.041,
+    "queryP95ms": 0.123,
+    "queryP99ms": 0.22,
+    "comparisonsPerSecond": 26034,
+    "meanCandidates": 1.4
+   }
+  },
+  {
+   "harness": "empi",
+   "seed": 20261209,
+   "population": 1000000,
+   "queries": 5200,
+   "library": "@kiorex/patient-identity 0.3.1",
+   "machine": "Apple M5 Pro, 18 cores, node v24.15.0 (single thread, laptop, NOT production capacity)",
+   "critical_verifiedWrongPerson": 0,
+   "reviewSurface": {
+    "recall": 0.9964,
+    "precision": 0.7665,
+    "falsePositiveRate": 0.3542,
+    "unintendedReviewRate": 0.0313,
+    "reviewIsCorrectFor": [
+     "namesakeSameDob",
+     "nidTypedWrong"
+    ],
+    "note": "positive = true person surfaced (verified, possible or conflict); negative surfaced = a human review was raised for a different person"
+   },
+   "byScenario": {
+    "exactNid": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 400,
+     "possible": 0,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "nidSpellingVariant": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 400,
+     "possible": 0,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "noNidArabicOnly": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 0,
+     "possible": 400,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "noNidTranslit": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 0,
+     "possible": 400,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "noNidTypo": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 0,
+     "possible": 390,
+     "conflict": 0,
+     "none": 10,
+     "verifiedWrongPerson": 0
+    },
+    "noNidNewPhone": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 0,
+     "possible": 400,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "noNidDobTransposed": {
+     "positive": true,
+     "n": 400,
+     "blockedTrue": 400,
+     "verified": 0,
+     "possible": 400,
+     "conflict": 0,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "stranger": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 5,
+     "none": 395,
+     "verifiedWrongPerson": 0
+    },
+    "twin": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 37,
+     "none": 363,
+     "verifiedWrongPerson": 0
+    },
+    "siblingSharedPhone": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 4,
+     "none": 396,
+     "verifiedWrongPerson": 0
+    },
+    "recycledPhone": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 4,
+     "none": 396,
+     "verifiedWrongPerson": 0
+    },
+    "namesakeSameDob": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 400,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    },
+    "nidTypedWrong": {
+     "positive": false,
+     "n": 400,
+     "blockedTrue": 0,
+     "verified": 0,
+     "possible": 0,
+     "conflict": 400,
+     "none": 0,
+     "verifiedWrongPerson": 0
+    }
+   },
+   "timing": {
+    "generateMs": 3589,
+    "queryP50ms": 1.167,
+    "queryP95ms": 1.967,
+    "queryP99ms": 4.84,
+    "comparisonsPerSecond": 31469,
+    "meanCandidates": 40.2
+   }
+  }
+ ]
+}
