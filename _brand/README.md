@@ -2,6 +2,9 @@
 
 Single source of truth for logo, tokens and generated assets. **Kiorex uses the new waveform logo system (next section); everything below the next section describes the Kiorly family marks and the shared token kit.** Palette: Indigo `#3730A3`, Ocean `#0369A1`, Coral pulse `#E8735E` (graphic only), Ground `#F4F6FC`. Nurse edition keeps Nurse Rose `#E11D48` as its only accent. Each Kiorly product has its OWN accent (below). **Never redraw the logo** — use the components/SVGs here.
 
+## Kiorly logo = waveform (founder, 11 Dec 2026)
+The Kiorly mark is the Kiorex waveform (founder geometry) with the right-hand bars and the final Y / ي in the product accent. Kiorly for patients is violet (`#6D28D9` left bars and letters, `#A855F7` accent). Business app accent: amber `#B45309`. "by Kiorex" left the lockups. This replaces every chevron description below.
+
 ## Type and numerals (founder decisions, 28 Nov 2026)
 - **Kiorex surfaces** (patient web incl. the public SSR pages, Kiorex ops console, Passport screens, booking widget wordmark) use **Plus Jakarta Sans** (Latin; weights 400/500/600/700) with **IBM Plex Sans Arabic** as the Arabic companion (Plus Jakarta Sans has no Arabic). Self-hosted woff2 subsets (`_brand/fonts/plus-jakarta-sans-*.woff2` 12 KB each, `ibm-plex-sans-arabic-*.woff2` 43-46 KB each, loaded only when Arabic glyphs are on the page), `font-display: swap`, no Google Fonts request, CSS in `_brand/kiorex-logo/kiorex-ui-fonts.css` (the Ops console adds `src/styles/edition-fonts.css`).
 - **Kiorly surfaces** (Clinic, Pharmacy, Lab, Nurse, the staff app, Kiorly Home, Kiorly site) keep **Jost + IBM Plex Sans Arabic** per this kit. The ONE exception inside a shared build: the Ops console serves two editions; `lib/edition.ts` sets `<html data-edition>` and `html[data-edition="kiorly"]` switches `--kx-font` back to Jost for the Kiorly admin.
