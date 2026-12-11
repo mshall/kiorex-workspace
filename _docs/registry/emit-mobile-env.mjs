@@ -20,7 +20,7 @@ const arg = (n) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? pr
 
 const LOCAL = {
   kiorex: { EXPO_PUBLIC_API_URL: "http://localhost:4000/api/v1", EXPO_PUBLIC_OIDC_ISSUER: "http://localhost:4400", EXPO_PUBLIC_OIDC_CLIENT_ID: "kiorex-mobile" },
-  kiorly: { EXPO_PUBLIC_CLINIC_API: "http://localhost:3010/api/v1", EXPO_PUBLIC_PHARMACY_API: "http://localhost:3100/api/v1", EXPO_PUBLIC_LAB_API: "http://localhost:3200/api/v1", EXPO_PUBLIC_PASSPORT_ISSUER: "http://localhost:4400", EXPO_PUBLIC_PASSPORT_CLIENT_ID: "kiorly" },
+  kiorly: { EXPO_PUBLIC_CLINIC_API: "http://localhost:3010/api/v1", EXPO_PUBLIC_PHARMACY_API: "http://localhost:3100/api/v1", EXPO_PUBLIC_LAB_API: "http://localhost:3200/api/v1", EXPO_PUBLIC_PASSPORT_ISSUER: "http://localhost:4400", EXPO_PUBLIC_PASSPORT_CLIENT_ID: "kiorly", EXPO_PUBLIC_PLATFORM_API: "http://localhost:4000/api/v1" },
 };
 
 export function profile(reg, app, env) {
@@ -41,6 +41,8 @@ export function profile(reg, app, env) {
   return {
     ...common, EXPO_PUBLIC_CLINIC_API: `${h("kiorly.clinics")}/api/v1`, EXPO_PUBLIC_PHARMACY_API: `${h("kiorly.pharmacies")}/api/v1`, EXPO_PUBLIC_LAB_API: `${h("kiorly.labs")}/api/v1`,
     EXPO_PUBLIC_PASSPORT_ISSUER: issuer, EXPO_PUBLIC_PASSPORT_CLIENT_ID: "kiorly", STAFF_LINK_HOST: linkHost,
+    // Platform API for the Business app's professional/hospital/travel workspaces. Test only until the founder opens pilot and production: unset there, the app says "not available".
+    ...(env === "test" ? { EXPO_PUBLIC_PLATFORM_API: `${h("kiorex.api")}/api/v1` } : {}),
   };
 }
 
