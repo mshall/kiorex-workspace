@@ -66,8 +66,10 @@ jobs:
       - name: SVG, tokens and raster assets are up to date
         run: |
           cd _brand
-          node kiorly-brand/scripts/generate.cjs --check
+          # dist/ is gitignored: generate it, then require the committed derived files (registry.resolved.json, logo model) to be unchanged
           node kiorly-brand/scripts/generate.cjs
+          node scripts/build-tokens.cjs
+          git diff --exit-code -- . ':!node_modules'
           node kiorly-brand/scripts/gen-raster.cjs --check
       - name: brand tests
         run: cd _brand && npm test
