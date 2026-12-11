@@ -1,0 +1,236 @@
+{
+  "brand": {
+    "name": "Kiorly",
+    "arabicName": "كيورلي",
+    "businessName": "Kiorly for Business",
+    "businessArabicName": "كيورلي للأعمال",
+    "indigo": {
+      "light": "#3730A3",
+      "dark": "#6366F1"
+    },
+    "ocean": {
+      "light": "#0369A1",
+      "dark": "#38BDF8"
+    },
+    "coral": "#E8735E",
+    "wordmark": {
+      "light": "#3730A3",
+      "dark": "#F8FAFC"
+    }
+  },
+  "surfaces": {
+    "light": {
+      "bg": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "surface-secondary": "#F1F4F9",
+      "text": "#111827",
+      "text-muted": "#64748B",
+      "border": "#E2E8F0"
+    },
+    "dark": {
+      "bg": "#101322",
+      "surface": "#191D30",
+      "surface-secondary": "#22273D",
+      "text": "#F1F5F9",
+      "text-muted": "#A8B3CF",
+      "border": "#30364D"
+    }
+  },
+  "aliases": {
+    "lab": "laboratory",
+    "kiorly": "core",
+    "kiorly-business": "business"
+  },
+  "products": {
+    "core": {
+      "name": "Kiorly",
+      "nameAr": "كيورلي",
+      "label": null,
+      "light": "#0369A1",
+      "dark": "#38BDF8",
+      "accent": {
+        "light": "#0369A1",
+        "dark": "#38BDF8"
+      },
+      "accentText": {
+        "light": "#0369A1",
+        "dark": "#38BDF8"
+      },
+      "accentSoft": {
+        "light": "#E6F0F6",
+        "dark": "#173249"
+      }
+    },
+    "business": {
+      "name": "Kiorly for Business",
+      "nameAr": "كيورلي للأعمال",
+      "label": "For Business",
+      "light": "#0369A1",
+      "dark": "#38BDF8",
+      "accent": {
+        "light": "#0369A1",
+        "dark": "#38BDF8"
+      },
+      "accentText": {
+        "light": "#0369A1",
+        "dark": "#38BDF8"
+      },
+      "accentSoft": {
+        "light": "#E6F0F6",
+        "dark": "#173249"
+      }
+    },
+    "clinic": {
+      "name": "Kiorly Clinic",
+      "nameAr": "كيورلي للعيادات",
+      "label": "Clinic",
+      "light": "#0D9488",
+      "dark": "#2DD4BF",
+      "accent": {
+        "light": "#0D9488",
+        "dark": "#2DD4BF"
+      },
+      "accentText": {
+        "light": "#0B7F75",
+        "dark": "#2DD4BF"
+      },
+      "accentSoft": {
+        "light": "#E7F4F3",
+        "dark": "#15363E"
+      }
+    },
+    "pharmacy": {
+      "name": "Kiorly Pharmacy",
+      "nameAr": "كيورلي للصيدليات",
+      "label": "Pharmacy",
+      "light": "#15803D",
+      "dark": "#4ADE80",
+      "accent": {
+        "light": "#15803D",
+        "dark": "#4ADE80"
+      },
+      "accentText": {
+        "light": "#15803D",
+        "dark": "#4ADE80"
+      },
+      "accentSoft": {
+        "light": "#E8F2EC",
+        "dark": "#1A3833"
+      }
+    },
+    "laboratory": {
+      "name": "Kiorly Laboratory",
+      "nameAr": "كيورلي للمعامل",
+      "label": "Laboratory",
+      "light": "#7C3AED",
+      "dark": "#A78BFA",
+      "accent": {
+        "light": "#7C3AED",
+        "dark": "#A78BFA"
+      },
+      "accentText": {
+        "light": "#7C3AED",
+        "dark": "#A78BFA"
+      },
+      "accentSoft": {
+        "light": "#F2EBFD",
+        "dark": "#2B2949"
+      }
+    },
+    "radiology": {
+      "name": "Kiorly Radiology",
+      "nameAr": "كيورلي للأشعة",
+      "label": "Radiology",
+      "light": "#0369A1",
+      "dark": "#38BDF8",
+      "accent": {
+        "light": "#0369A1",
+        "dark": "#38BDF8"
+      },
+      "accentText": {
+        "light": "#0369A1",
+        "dark": "#38BDF8"
+      },
+      "accentSoft": {
+        "light": "#E6F0F6",
+        "dark": "#173249"
+      }
+    },
+    "dental": {
+      "name": "Kiorly Dental",
+      "nameAr": "كيورلي للأسنان",
+      "label": "Dental",
+      "light": "#0891B2",
+      "dark": "#22D3EE",
+      "accent": {
+        "light": "#0891B2",
+        "dark": "#22D3EE"
+      },
+      "accentText": {
+        "light": "#077D99",
+        "dark": "#22D3EE"
+      },
+      "accentSoft": {
+        "light": "#E6F4F7",
+        "dark": "#133647"
+      }
+    },
+    "nurse": {
+      "name": "Kiorly Nurse",
+      "nameAr": "كيورلي للتمريض",
+      "label": "Nurse",
+      "light": "#DB2777",
+      "dark": "#F472B6",
+      "accent": {
+        "light": "#DB2777",
+        "dark": "#F472B6"
+      },
+      "accentText": {
+        "light": "#D72675",
+        "dark": "#F472B6"
+      },
+      "accentSoft": {
+        "light": "#FBE9F1",
+        "dark": "#39243D"
+      }
+    },
+    "surgical": {
+      "name": "Kiorly Surgical Care",
+      "nameAr": "كيورلي للجراحة",
+      "label": "Surgical Care",
+      "light": "#4338CA",
+      "dark": "#A5B4FC",
+      "accent": {
+        "light": "#4338CA",
+        "dark": "#A5B4FC"
+      },
+      "accentText": {
+        "light": "#4338CA",
+        "dark": "#A5B4FC"
+      },
+      "accentSoft": {
+        "light": "#ECEBFA",
+        "dark": "#2B3049"
+      }
+    },
+    "medical-travel": {
+      "name": "Kiorly Medical Travel",
+      "nameAr": "كيورلي للسياحة العلاجية",
+      "label": "Medical Travel",
+      "light": "#0284C7",
+      "dark": "#7DD3FC",
+      "accent": {
+        "light": "#0284C7",
+        "dark": "#7DD3FC"
+      },
+      "accentText": {
+        "light": "#0279B7",
+        "dark": "#7DD3FC"
+      },
+      "accentSoft": {
+        "light": "#E6F3F9",
+        "dark": "#243649"
+      }
+    }
+  }
+}

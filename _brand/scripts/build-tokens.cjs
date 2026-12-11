@@ -2,6 +2,10 @@
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const T = JSON.parse(fs.readFileSync(path.join(root, "tokens.json"), "utf8"));
+// Product accents come from the ONE brand registry (kiorly-brand/registry.json -> registry.resolved.json), never from tokens.json.
+const REG = JSON.parse(fs.readFileSync(path.join(root, "kiorly-brand/registry.resolved.json"), "utf8"));
+T.products = Object.fromEntries(Object.entries(REG.products).map(([k, v]) => [k, { graphic: v.accent.light, text: v.accentText.light, dark: v.accentText.dark, darkGraphic: v.accent.dark, soft: v.accentSoft.light, softDark: v.accentSoft.dark }]));
+for (const [alias, to] of Object.entries(REG.aliases)) if (T.products[to] && !T.products[alias] && !/-/.test(alias)) T.products[alias] = T.products[to]; // e.g. lab -> laboratory (compat)
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 const hex2 = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const toHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("").toUpperCase();
@@ -27,7 +31,7 @@ const kebab = (s) => s;
 const themeVars = (th, el, sem, elev) => {
   let s = Object.entries(th).map(([k, v]) => `  --kx-${k}: ${v};`).join("\n");
   s += "\n" + Object.entries(T.products).filter(([k]) => k[0] !== "$").map(([k, v]) => el === "dark"
-    ? `  --kx-product-${k}: ${v.dark};\n  --kx-product-${k}-text: ${v.dark};` : `  --kx-product-${k}: ${v.graphic};\n  --kx-product-${k}-text: ${v.text};`).join("\n");
+    ? `  --kx-product-${k}: ${v.darkGraphic};\n  --kx-product-${k}-text: ${v.dark};` : `  --kx-product-${k}: ${v.graphic};\n  --kx-product-${k}-text: ${v.text};`).join("\n");
   s += "\n" + Object.entries(T.semantic).map(([k, v]) => el === "dark"
     ? `  --kx-${k}: ${v.textDark};\n  --kx-${k}-soft: ${v.softDark};` : `  --kx-${k}: ${v.base};\n  --kx-${k}-soft: ${v.soft};`).join("\n");
   s += "\n" + Object.entries(elev).map(([k, v]) => `  --kx-shadow-${k}: ${v};`).join("\n");
@@ -49,15 +53,44 @@ const staticVars = [
   `  --kx-nurse-rose: ${T.brand.nurseRose};`,
   // Kiorex logo system v2 (25 Nov 2026): explicit brand colours (graphic use). Coral is NEVER for small text or critical clinical alerts on light grounds (WCAG), see brandRules in tokens.json.
   `  --kx-brand-indigo: ${T.brand.indigo};`, `  --kx-brand-indigo-lift: ${T.brand.indigoLift};`, `  --kx-brand-ocean: ${T.brand.ocean};`, `  --kx-brand-ocean-lift: ${T.brand.oceanLift};`,
-  `  --kx-brand-coral: ${T.brand.coral};`, `  --kx-brand-ground: ${T.brand.ground};`, `  --kx-brand-dark-surface: ${T.brand.darkSurface};`, `  --kx-brand-ink: ${T.brand.ink};`, `  --kx-brand-coral-text: ${T.brand.coralText};`,
+  `  --kx-brand-wordmark-dark: ${T.brand.wordmarkDark};`, `  --kx-brand-coral: ${T.brand.coral};`, `  --kx-brand-ground: ${T.brand.ground};`, `  --kx-brand-dark-surface: ${T.brand.darkSurface};`, `  --kx-brand-ink: ${T.brand.ink};`, `  --kx-brand-coral-text: ${T.brand.coralText};`,
   // legacy aliases kept so existing consumers of the v1 tokens.css keep working
   `  --kx-ink: var(--kx-primary);`, `  --kx-ink-2: var(--kx-secondary);`, `  --kx-pulse: var(--kx-accent);`, `  --kx-ground: var(--kx-bg);`,
   `  --kx-text-muted-legacy: var(--kx-text-muted);`, `  --kx-radius: var(--kx-radius-md);`,
 ].join("\n");
+// --kiorly-* namespace (canonical) aliasing the --kx-* tokens (kept for existing consumers), the dynamic per-product accent context and the logo variables.
+const kxNames = [...Object.keys(L), ...Object.keys(T.semantic).flatMap((k) => [k, k + "-soft"]), ...Object.keys(T.elevation.light).map((k) => "shadow-" + k)];
+const kiorlyAliases = kxNames.map((k) => `  --kiorly-${k}: var(--kx-${k});`).join("\n") + `
+  --kiorly-brand-indigo: var(--kx-brand-indigo);
+  --kiorly-brand-ocean: var(--kx-brand-ocean);
+  --kiorly-brand-coral: var(--kx-brand-coral);
+  --kiorly-primary-action: var(--kx-primary);
+  --kiorly-background: var(--kx-bg);
+  --kiorly-surface-secondary: var(--kx-bg-subtle);
+  --kiorly-text-muted: var(--kx-text-muted);
+  --kiorly-danger: var(--kx-danger);`;
+const ctxIds = Object.keys(REG.products);
+const prodCtx = (mode) => ctxIds.map((id) => { const v = REG.products[id]; const t = mode === "dark" ? v.accentText.dark : v.accentText.light, a = mode === "dark" ? v.accent.dark : v.accent.light, so = mode === "dark" ? v.accentSoft.dark : v.accentSoft.light;
+  const sel = mode === "dark" ? [`:root[data-theme="dark"] [data-kiorly-product="${id}"]`, `:root[data-theme="dark"][data-kiorly-product="${id}"]`, `.dark [data-kiorly-product="${id}"]`, `.dark[data-kiorly-product="${id}"]`].join(",\n") : `[data-kiorly-product="${id}"]`;
+  return `${sel} { --kiorly-product-accent: ${a}; --kiorly-product-accent-text: ${t}; --kiorly-product-accent-soft: ${so}; --kl-accent: ${a}; }`; }).join("\n");
+const autoDark = ctxIds.map((id) => { const v = REG.products[id]; return `  :root[data-theme="auto"] [data-kiorly-product="${id}"], :root[data-theme="auto"][data-kiorly-product="${id}"] { --kiorly-product-accent: ${v.accent.dark}; --kiorly-product-accent-text: ${v.accentText.dark}; --kiorly-product-accent-soft: ${v.accentSoft.dark}; --kl-accent: ${v.accent.dark}; }`; }).join("\n");
+const kiorlyBlock = `/* Kiorly product accent context: set data-kiorly-product="clinic|pharmacy|laboratory|..." on the workspace root. Presentation only: it never grants access. */
+:root { --kiorly-product-accent: ${REG.products.core.accent.light}; --kiorly-product-accent-text: ${REG.products.core.accentText.light}; --kiorly-product-accent-soft: ${REG.products.core.accentSoft.light}; }
+${prodCtx("light")}
+${prodCtx("dark")}
+@media (prefers-color-scheme: dark) {
+${autoDark}
+}
+/* Logo colours: <KiorlyLogo theme="auto"> reads these so SSR and hydration never flash the wrong variant. */
+.kiorly-logo { --kl-primary: ${REG.brand.indigo.light}; --kl-wordmark: ${REG.brand.wordmark.light}; --kl-coral: ${REG.brand.coral}; --kl-accent: var(--kl-accent-light, ${REG.products.core.accent.light}); }
+:root[data-theme="dark"] .kiorly-logo, .dark .kiorly-logo, .kiorly-logo[data-kl-theme="dark"] { --kl-primary: ${REG.brand.indigo.dark}; --kl-wordmark: ${REG.brand.wordmark.dark}; --kl-accent: var(--kl-accent-dark, ${REG.products.core.accent.dark}); }
+@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .kiorly-logo { --kl-primary: ${REG.brand.indigo.dark}; --kl-wordmark: ${REG.brand.wordmark.dark}; --kl-accent: var(--kl-accent-dark, ${REG.products.core.accent.dark}); } }
+.kiorly-logo-animated .kl-pulse { stroke-dasharray: 1000; animation: kx-pulse-draw var(--kx-dur-pulse) var(--kx-ease-standard) both; }`;
 const css = `/* GENERATED from tokens.json by scripts/build-tokens.cjs — do not edit. */
 :root {
   color-scheme: light;
 ${staticVars}
+${kiorlyAliases}
 ${themeVars(L, "light", 0, T.elevation.light)}
 }
 :root[data-theme="dark"], .dark {
@@ -70,6 +103,7 @@ ${themeVars(D, "dark", 0, T.elevation.dark)}
 ${themeVars(D, "dark", 0, T.elevation.dark).replace(/^/gm, "  ")}
   }
 }
+${kiorlyBlock}
 /* Arabic: switch family, add line-height for tall Arabic glyphs */
 :root[lang="ar"], [dir="rtl"] { --kx-font: var(--kx-font-ar); }
 :root[lang="ar"] body, [dir="rtl"] body { line-height: ${ty.arabicLineHeight}; letter-spacing: 0; }

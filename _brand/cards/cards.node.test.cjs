@@ -78,6 +78,6 @@ test("count-up: final value at once under reduced motion; animates to the exact 
 
 test("the light primary is the existing brand primary, unchanged", () => {
   const brandTokens = require("../tokens.json");
-  assert.equal(themes.light.primary.toUpperCase(), "#362FA2");
-  assert.match(JSON.stringify(brandTokens), /"primary":"#362FA2"/);
+  assert.equal(themes.light.primary.toUpperCase(), "#3730A3");
+  assert.match(JSON.stringify(brandTokens), /"primary":\s*"#3730A3"/);
 });
