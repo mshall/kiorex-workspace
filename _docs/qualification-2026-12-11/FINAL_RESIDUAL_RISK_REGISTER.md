@@ -5,7 +5,7 @@
 | # | Risk | Level | Mitigation or condition |
 |---|---|---|---|
 | R1 | Behaviour behind the launch flags has not been exercised on any deployed environment | High | run the scenarios on kx-test before any pilot |
-| R2 | New screens have no live browser, Arabic RTL or accessibility pass | High | UX qualification before real users |
+| R2 | New signed-in screens have no independent browser, Arabic RTL or accessibility pass on a deployed system | High | UX qualification before real users |
 | R3 | Cross-product booking conflicts are only known for connected channels; unconnected channels can double-book | High | do not promise real-time cross-product availability |
 | R4 | A given-name typo with no national ID can still miss a true duplicate patient (10 of 400 typo cases at 1,000,000 identities, was 17) | Medium | human duplicate review; matcher follow-up |
 | R5 | Performance measured on one overloaded laptop with the API in the test process | Medium | load test on a production-like environment |

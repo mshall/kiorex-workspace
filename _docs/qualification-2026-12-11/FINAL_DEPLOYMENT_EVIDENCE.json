@@ -1,48 +1,81 @@
 {
  "checkedOn": "2026-12-11",
  "environment": "kx-test (AWS eu-central-1)",
- "method": "read-only: GitHub Actions run history, container list and image ids through SSM",
- "platformDeployRun": 48679553425,
- "platformRunningCommit": "c86b95b5",
- "platformMainAtCheck": "b00f57a8",
+ "method": "read-only: container list, image ids and database queries through SSM; anonymous requests; GitHub Actions run history",
  "images": {
-  "platform-api": {
-   "tag": "c86b95b5",
-   "imageId": "sha256:68e9358c232107f71ab6ee93f660b8d3880022442554edfa4d7bf762ec5a73b7"
-  },
-  "platform-jobs": {
-   "tag": "c86b95b5",
-   "imageId": "sha256:68e9358c232107f71ab6ee93f660b8d3880022442554edfa4d7bf762ec5a73b7"
-  },
-  "passport": {
-   "tag": "a2d3ff60",
-   "imageId": "sha256:5fe2df4604e92664151229271e4a746b22bf23251abe5b618c09c8ed12dd6a51"
+  "lab-api": {
+   "runningTag": "7c8d4abf",
+   "imageId": "sha256:f4f9066a57108ff1bd9c7bafd7b6bbc587ce34df258c511b8077251f4d86188a",
+   "mainAtCheck": "7c8d4abf",
+   "matches": "yes"
   },
   "pharmacy-api": {
-   "tag": "324600ca",
-   "imageId": "sha256:0c6b93730bfc6543769081c83b235a18d5b6de71683ffb758841c69aa83fe469"
-  },
-  "lab-api": {
-   "tag": "5d44678d",
-   "imageId": "sha256:6660069f99a7b91398e9ce56c1c20180c686f810a69f5f830e3875b3c31f7e4d"
-  },
-  "radiology-api": {
-   "tag": "c4f594c8",
-   "imageId": "sha256:c6510645f72d0391db59aa50fb67f808704cebc16c105039ab432d89c82be5dc"
-  },
-  "radiology-web": {
-   "tag": "c4f594c8",
-   "imageId": "sha256:5675339df086ea3163d5834522b9b55a5d58a880a6128c6fd5fcf7502d02b17e"
-  },
-  "dental-api": {
-   "tag": "394d2cec",
-   "imageId": "sha256:25443e16f6b5530be94c6a3b67adf52e4b8c1741ed430323253c2d80a5714344"
+   "runningTag": "3c41036d",
+   "imageId": "sha256:3f27fb5db5c49b640755b08595d6b54ae55dcd2302a396ffbba2d04c0eedaa82",
+   "mainAtCheck": "3c41036d",
+   "matches": "yes"
   },
   "dental-web": {
-   "tag": "394d2cec",
-   "imageId": "sha256:1d0a577eecc993505c7065db2b8ae5fbacaf061401123fa9123d8014a1daddfa"
+   "runningTag": "17175d9e",
+   "imageId": "sha256:9a1dacefe11181e41a30a326531ae6716bdbb0ee3fbb5f1c719a17d3de1210e1",
+   "mainAtCheck": "17175d9e",
+   "matches": "yes"
+  },
+  "dental-api": {
+   "runningTag": "17175d9e",
+   "imageId": "sha256:7bf6a40f8232001d511959d18b99f6384650f205b11f79061cff60a8aaeb437c",
+   "mainAtCheck": "17175d9e",
+   "matches": "yes"
+  },
+  "passport": {
+   "runningTag": "ad149abe",
+   "imageId": "sha256:d8629898d88c6161dcf1363fc6a27b4118e4d9b9e2dec48a8d401baf79f62a77",
+   "mainAtCheck": "ad149abe",
+   "matches": "yes"
+  },
+  "radiology-web": {
+   "runningTag": "d5530fb1",
+   "imageId": "sha256:0ef5b596f8987ecbf6de42eadf09909ebcc00683892d08b163fc04ebd86e9704",
+   "mainAtCheck": "d5530fb1",
+   "matches": "yes"
+  },
+  "radiology-api": {
+   "runningTag": "d5530fb1",
+   "imageId": "sha256:2a2685587c7c92ca11cb5aa5234d257d5079a7d262dbdac0befeb1d9a7bd503f",
+   "mainAtCheck": "d5530fb1",
+   "matches": "yes"
+  },
+  "platform-jobs": {
+   "runningTag": "cf5bdf15",
+   "imageId": "sha256:268b65ec78564ff1efc7ad37c3857ab044ae9cbcff06d38514531191c0a0aa39",
+   "mainAtCheck": "d74e3882",
+   "matches": "server code identical; main differs elsewhere"
+  },
+  "platform-api": {
+   "runningTag": "cf5bdf15",
+   "imageId": "sha256:268b65ec78564ff1efc7ad37c3857ab044ae9cbcff06d38514531191c0a0aa39",
+   "mainAtCheck": "d74e3882",
+   "matches": "server code identical; main differs elsewhere"
   }
  },
- "production": "no deployment by this programme or this qualification",
- "clinicLivePilot": "not touched by this qualification"
+ "platformMigrations": {
+  "repository": 148,
+  "database": "DB platform migrations=148 latest=20270910000000_medical_travel_round3 gates=0"
+ },
+ "otherDatabases": [
+  "DB passport migrations= latest= gates=",
+  "DB pharmacy migrations=77 latest=20270601150000_patient_registration gates=",
+  "DB lab migrations=76 latest=20270601160000_patient_registration gates=",
+  "DB radiology migrations= latest= gates=",
+  "DB dental migrations= latest= gates="
+ ],
+ "anonymousRequests": [
+  "/api/v1/health/ready 200",
+  "/api/v1/me/profile 401",
+  "/api/v1/identity/contexts 401",
+  "/api/v1/professional/public/practitioners 403"
+ ],
+ "note": "main branches moved during the check; the tags above are what ran at the time",
+ "production": "no deployment by this qualification",
+ "clinicLivePilot": "deploys from its own main by GitHub Actions; not part of kx-test and not touched by this qualification"
 }

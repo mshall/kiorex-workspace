@@ -1,11 +1,11 @@
 {
  "status": "OBSERVED CANDIDATE, NOT APPROVED. The set was not built and tested together as one release.",
- "preparedOn": "2026-12-11",
+ "preparedOn": "2026-12-11 (final re-run)",
  "releaseId": null,
  "approvedBy": null,
  "repositories": {
   "kiorex-platform": {
-   "sha": "b00f57a8b941c88031531ac3806a185fc6003c4f",
+   "sha": "d74e38820efb587bd7608649dbf158dbe66b6638",
    "branch": "main",
    "github": "mshall/kiorly-marketplace"
   },
@@ -15,7 +15,7 @@
    "github": "mshall/kiorly-contracts"
   },
   "kiorex-account": {
-   "sha": "2cffb8abd81d7ec8a0d2047be11429c08764679a",
+   "sha": "ad149abe4c106f5ed741d57203529a86dbce0b12",
    "branch": "main",
    "github": "mshall/kiorly-account"
   },
@@ -35,32 +35,32 @@
    "github": "mshall/kiorly-erx-core"
   },
   "kiorly-lab": {
-   "sha": "5d44678dcb5f4fd0ca17528dc2a8928a0e741154",
+   "sha": "7c8d4abf97acea823d71c9166dc8289d22b3a8ec",
    "branch": "main",
    "github": "mshall/kiorly-lab"
   },
   "kiorly-pharmacy": {
-   "sha": "324600ca3f7a9769649d81240b986d081571f525",
+   "sha": "3c41036d2aa77c5569e7a85545ff059dcd3e1372",
    "branch": "main",
    "github": "mshall/kiorly-pharmacy"
   },
   "kiorly-radiology": {
-   "sha": "c4f594c89736d0c389427abf8910786409ae3041",
+   "sha": "d5530fb1e8691360742d9086b1ed5c18aa24a77c",
    "branch": "main",
    "github": "mshall/kiorly-radiology"
   },
   "kiorly-dental": {
-   "sha": "394d2cecd59deb500b0f9ba6e2525c43cb89c218",
+   "sha": "17175d9eca6f30a7642f75157600a4b42eabbb2a",
    "branch": "main",
    "github": "mshall/kiorly-dental"
   },
   "kiorly": {
-   "sha": "137e021d19daac1b14c2b2952febd7a542c84ddf",
+   "sha": "e0cb7e0b51cbf70203dd9df076f662e9b0b93bac",
    "branch": "main",
    "github": "mshall/kiorly-business-mobile"
   },
   "clinics-management": {
-   "sha": "9d818ac6808157a029b3be776f0e23a7fedd1d2e",
+   "sha": "2e9cf7032b34b4c46bd79133d1f00a1b825003cc",
    "branch": "main",
    "kiorexSha": "9d818ac6808157a029b3be776f0e23a7fedd1d2e",
    "github": "mshall/kiorly-clinic"
@@ -269,247 +269,51 @@
   }
  },
  "databaseMigrations": {
-  "kiorex-platform": {
-   "count": 141,
-   "last": "apps/api/prisma/migrations/20270801000000_professional_os/migration.sql",
-   "contentSha256": "a8cb807437e609c43b74ed227cc851a3cc37ef7b29690205c0346c5e4fe7b19d"
-  },
-  "kiorly-lab": {
-   "count": 76,
-   "last": "apps/api/prisma/migrations/20270601160000_patient_registration/migration.sql",
-   "contentSha256": "d1070c6c4ad5fa71489b2e21b70ff09fd24cbe20462cb35649009a8891ea5d59"
-  },
-  "kiorly-pharmacy": {
-   "count": 77,
-   "last": "apps/api/prisma/migrations/20270601150000_patient_registration/migration.sql",
-   "contentSha256": "506f691c112983fffcfa9e0d61dc55d5b19eaa07817ee218f9656dec06e3f955"
-  },
-  "kiorly-radiology": {
-   "count": 47,
-   "last": "apps/api/migrations/047_patient_registration.sql",
-   "contentSha256": "9bc2b5c498c91f4141b13283d9bfbc61bf81a62939905d6c5339a7bc79864888"
-  },
-  "kiorly-dental": {
-   "count": 19,
-   "last": "apps/dental-api/migrations/019_money_approvals.sql",
-   "contentSha256": "276d0b7ebb99291b44c9f998c215a162ca704adcfdeba34a2dbc6dc0f9faae63"
-  },
-  "clinics-management": {
-   "count": 263,
-   "last": "apps/api/prisma/migrations/20270415090000_service_direct_cost/migration.sql",
-   "contentSha256": "a898eb8927499720318d4cb97c5d332e1707f1df7631b84e951210ad20943198"
-  }
+  "kiorly-marketplace": 148
  },
- "ci": {
-  "mshall/kiorly-marketplace": [
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "skipped",
-    "run": 48694102375
-   },
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "skipped",
-    "run": 48694062451
-   },
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "skipped",
-    "run": 48692054679
-   },
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "skipped",
-    "run": 48691951829
-   },
-   {
-    "workflow": "ci",
-    "result": "queued",
-    "run": 48691496762
-   }
-  ],
-  "mshall/kiorly-contracts": [
-   {
-    "workflow": "ci",
-    "result": "success",
-    "run": 48692245403
-   }
-  ],
-  "mshall/kiorly-account": [
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "queued",
-    "run": 48695477309
-   },
-   {
-    "workflow": "ci",
-    "result": "queued",
-    "run": 48694730662
-   }
-  ],
-  "mshall/kiorly-patient-identity": [
-   {
-    "workflow": "ci",
-    "result": "success",
-    "run": 48580959008
-   }
-  ],
-  "mshall/kiorly-pay-contract": [
-   {
-    "workflow": "security-scan",
-    "result": "success",
-    "run": 47834802383
-   },
-   {
-    "workflow": "security-scan",
-    "result": "success",
-    "run": 47348091746
-   },
-   {
-    "workflow": "ci",
-    "result": "success",
-    "run": 47347955782
-   }
-  ],
-  "mshall/kiorly-erx-core": [],
-  "mshall/kiorly-lab": [
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "success",
-    "run": 48694031399
-   },
-   {
-    "workflow": "CI",
-    "result": "success",
-    "run": 48692032615
-   }
-  ],
-  "mshall/kiorly-pharmacy": [
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "success",
-    "run": 48693377366
-   },
-   {
-    "workflow": "CI",
-    "result": "success",
-    "run": 48692022063
-   }
-  ],
-  "mshall/kiorly-radiology": [
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "success",
-    "run": 48693054949
-   },
-   {
-    "workflow": "checkout-integrity",
-    "result": "success",
-    "run": 48691506452
-   },
-   {
-    "workflow": "kiorly-pay-compat",
-    "result": "success",
-    "run": 48691506571
-   },
-   {
-    "workflow": "ci",
-    "result": "success",
-    "run": 48691506619
-   }
-  ],
-  "mshall/kiorly-dental": [
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "skipped",
-    "run": 48695080352
-   },
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "success",
-    "run": 48693317627
-   },
-   {
-    "workflow": "Deploy to kx-test",
-    "result": "success",
-    "run": 48693058287
-   },
-   {
-    "workflow": "kiorly-pay-compat",
-    "result": "success",
-    "run": 48692041909
-   },
-   {
-    "workflow": "checkout-integrity",
-    "result": "success",
-    "run": 48692041721
-   },
-   {
-    "workflow": "ci",
-    "result": "success",
-    "run": 48692041723
-   }
-  ],
-  "mshall/kiorly-business-mobile": [
-   {
-    "workflow": "CI",
-    "result": "success",
-    "run": 48580418208
-   }
-  ],
-  "mshall/kiorly-clinic": [
-   {
-    "workflow": "Deploy to AWS",
-    "result": "in_progress",
-    "run": 48691525158
-   }
-  ]
- },
+ "ci": "see GitHub Actions for each commit; main branches were still receiving merges when this was prepared",
  "kxTestImages": {
-  "platform-api": {
-   "tag": "c86b95b5",
-   "imageId": "sha256:68e9358c232107f71ab6ee93f660b8d3880022442554edfa4d7bf762ec5a73b7"
-  },
-  "platform-jobs": {
-   "tag": "c86b95b5",
-   "imageId": "sha256:68e9358c232107f71ab6ee93f660b8d3880022442554edfa4d7bf762ec5a73b7"
-  },
-  "passport": {
-   "tag": "a2d3ff60",
-   "imageId": "sha256:5fe2df4604e92664151229271e4a746b22bf23251abe5b618c09c8ed12dd6a51"
+  "lab-api": {
+   "tag": "7c8d4abf",
+   "imageId": "sha256:f4f9066a57108ff1bd9c7bafd7b6bbc587ce34df258c511b8077251f4d86188a"
   },
   "pharmacy-api": {
-   "tag": "324600ca",
-   "imageId": "sha256:0c6b93730bfc6543769081c83b235a18d5b6de71683ffb758841c69aa83fe469"
-  },
-  "lab-api": {
-   "tag": "5d44678d",
-   "imageId": "sha256:6660069f99a7b91398e9ce56c1c20180c686f810a69f5f830e3875b3c31f7e4d"
-  },
-  "radiology-api": {
-   "tag": "c4f594c8",
-   "imageId": "sha256:c6510645f72d0391db59aa50fb67f808704cebc16c105039ab432d89c82be5dc"
-  },
-  "radiology-web": {
-   "tag": "c4f594c8",
-   "imageId": "sha256:5675339df086ea3163d5834522b9b55a5d58a880a6128c6fd5fcf7502d02b17e"
-  },
-  "dental-api": {
-   "tag": "394d2cec",
-   "imageId": "sha256:25443e16f6b5530be94c6a3b67adf52e4b8c1741ed430323253c2d80a5714344"
+   "tag": "3c41036d",
+   "imageId": "sha256:3f27fb5db5c49b640755b08595d6b54ae55dcd2302a396ffbba2d04c0eedaa82"
   },
   "dental-web": {
-   "tag": "394d2cec",
-   "imageId": "sha256:1d0a577eecc993505c7065db2b8ae5fbacaf061401123fa9123d8014a1daddfa"
+   "tag": "17175d9e",
+   "imageId": "sha256:9a1dacefe11181e41a30a326531ae6716bdbb0ee3fbb5f1c719a17d3de1210e1"
+  },
+  "dental-api": {
+   "tag": "17175d9e",
+   "imageId": "sha256:7bf6a40f8232001d511959d18b99f6384650f205b11f79061cff60a8aaeb437c"
+  },
+  "passport": {
+   "tag": "ad149abe",
+   "imageId": "sha256:d8629898d88c6161dcf1363fc6a27b4118e4d9b9e2dec48a8d401baf79f62a77"
+  },
+  "radiology-web": {
+   "tag": "d5530fb1",
+   "imageId": "sha256:0ef5b596f8987ecbf6de42eadf09909ebcc00683892d08b163fc04ebd86e9704"
+  },
+  "radiology-api": {
+   "tag": "d5530fb1",
+   "imageId": "sha256:2a2685587c7c92ca11cb5aa5234d257d5079a7d262dbdac0befeb1d9a7bd503f"
+  },
+  "platform-jobs": {
+   "tag": "cf5bdf15",
+   "imageId": "sha256:268b65ec78564ff1efc7ad37c3857ab044ae9cbcff06d38514531191c0a0aa39"
+  },
+  "platform-api": {
+   "tag": "cf5bdf15",
+   "imageId": "sha256:268b65ec78564ff1efc7ad37c3857ab044ae9cbcff06d38514531191c0a0aa39"
   }
  },
  "flags": "surgical, travel, revenue assurance, identity and professional flags OFF (no gate evidence rows)",
  "testEvidence": "TEST_RUN_COUNTS.json",
  "openChangesNotIncluded": [
-  "kiorly-marketplace PR 32",
-  "kiorly-marketplace PR 35",
-  "kiorly-marketplace PR 37",
-  "kiorly-marketplace PR 38"
+  "kiorly-marketplace PR 62 (tests only)"
  ],
  "knownIntegrityWarning": "@kiorex/pay-contract 1.3.0 is vendored with two different tarballs across repositories"
 }

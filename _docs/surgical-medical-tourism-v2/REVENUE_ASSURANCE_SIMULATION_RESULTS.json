@@ -82,7 +82,7 @@
       "casesScanned": 500,
       "raised": 322,
       "cleared": 0,
-      "ms": 6652,
+      "ms": 5331,
       "secondRunRaised": 0
     }
   },
@@ -103,88 +103,88 @@
   "latency": {
     "caseCreation": {
       "n": 500,
-      "p50Ms": 8,
-      "p95Ms": 11.3,
-      "p99Ms": 16
+      "p50Ms": 6.9,
+      "p95Ms": 9.3,
+      "p99Ms": 11.7
     },
     "quotationAccept": {
       "n": 500,
-      "p50Ms": 14.8,
-      "p95Ms": 19.6,
-      "p99Ms": 24.8
+      "p50Ms": 12.3,
+      "p95Ms": 16,
+      "p99Ms": 18.8
     },
     "attributionCreation": {
       "n": 480,
-      "p50Ms": 15.4,
-      "p95Ms": 19.5,
-      "p99Ms": 23.7
+      "p50Ms": 13,
+      "p95Ms": 16.4,
+      "p99Ms": 18.8
     },
     "feePosting": {
       "n": 240,
-      "p50Ms": 26.6,
-      "p95Ms": 32.5,
-      "p99Ms": 37.8
+      "p50Ms": 21.1,
+      "p95Ms": 28.5,
+      "p99Ms": 33.9
     },
     "statementImport": {
       "n": 8,
-      "p50Ms": 19.9,
-      "p95Ms": 24.4,
-      "p99Ms": 24.4
+      "p50Ms": 18.7,
+      "p95Ms": 22.6,
+      "p99Ms": 22.6
     },
     "reconciliation": {
       "n": 8,
-      "p50Ms": 38,
-      "p95Ms": 41.7,
-      "p99Ms": 41.7
+      "p50Ms": 33.1,
+      "p95Ms": 39,
+      "p99Ms": 39
     },
     "travelQuotation": {
       "n": 500,
-      "p50Ms": 17,
-      "p95Ms": 22,
-      "p99Ms": 30
+      "p50Ms": 16.2,
+      "p95Ms": 19.4,
+      "p99Ms": 22.9
     },
     "travelAccept": {
       "n": 500,
-      "p50Ms": 24.9,
-      "p95Ms": 32,
-      "p99Ms": 56.2
+      "p50Ms": 22.6,
+      "p95Ms": 27.1,
+      "p99Ms": 29.3
     },
     "providerSearch": {
       "n": 50,
-      "p50Ms": 3.4,
-      "p95Ms": 3.9,
-      "p99Ms": 6.5
+      "p50Ms": 3,
+      "p95Ms": 3.7,
+      "p99Ms": 4.8
     },
     "eligibility": {
       "n": 50,
-      "p50Ms": 3.9,
-      "p95Ms": 4.9,
+      "p50Ms": 3.4,
+      "p95Ms": 4.2,
       "p99Ms": 5
     },
     "procedureDiscovery": {
       "n": 50,
-      "p50Ms": 9.8,
-      "p95Ms": 11.5,
-      "p99Ms": 14.8
+      "p50Ms": 8.8,
+      "p95Ms": 11.3,
+      "p99Ms": 12.4
     },
     "packageList": {
       "n": 50,
-      "p50Ms": 3.3,
-      "p95Ms": 4.2,
-      "p99Ms": 14.9
+      "p50Ms": 2.9,
+      "p95Ms": 3.5,
+      "p99Ms": 7.3
     },
     "dashboard": {
       "n": 1,
-      "p50Ms": 110,
-      "p95Ms": 110,
-      "p99Ms": 110
+      "p50Ms": 90.6,
+      "p95Ms": 90.6,
+      "p99Ms": 90.6
     }
   },
   "database": {
-    "bytes": 38442675,
-    "auditBytes": 2564096,
-    "auditRows": 7322,
+    "bytes": 39499443,
+    "auditBytes": 2654208,
+    "auditRows": 7598,
     "connectionsAtEnd": 10
   },
-  "wallClockSeconds": 138
+  "wallClockSeconds": 114
 }

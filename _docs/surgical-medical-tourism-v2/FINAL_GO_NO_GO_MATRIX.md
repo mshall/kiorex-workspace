@@ -1,6 +1,6 @@
 # Surgical Care & Medical Tourism 2.0: GO / NO-GO
 
-11 Dec 2026. 19 CONDITIONAL GO, 13 NO-GO, 0 GO.
+11 Dec 2026 (final re-run). 20 CONDITIONAL GO, 12 NO-GO, 0 GO.
 
 ## What every CONDITIONAL GO below means
 
@@ -16,27 +16,27 @@ No row is an unconditional GO. No capability has release-qualified (L4) evidence
 | Hospital affiliation management | CONDITIONAL GO | hospital-portal decision screen (API only) | hospital agreements | surgical-agency |
 | Clinical privileges | CONDITIONAL GO | real privilege grants | clinical governance approval of categories | identity-core |
 | Domestic surgical discovery | CONDITIONAL GO | public listing of real providers | verified provider data; browser and Arabic checks | surgical-agency |
-| Domestic surgical booking | CONDITIONAL GO | real bookings and payments; quotation rejection is missing | clinical safety review | surgical-agency |
-| Hospital Partner Portal | CONDITIONAL GO | evidence, statement and affiliation screens | partner onboarding and terms | surgical-agency |
+| Domestic surgical booking | CONDITIONAL GO | real bookings and payments | clinical safety review | surgical-agency |
+| Hospital Partner Portal | CONDITIONAL GO | real partners | partner onboarding and terms; deployed browser pass | surgical-agency |
 | Surgeon Portal | NO-GO | all of it: surgeon screens are not built | build the screens | professional-os |
 | Agency onboarding | CONDITIONAL GO | real licence acceptance | tourism licensing review | surgical-agency |
 | Agency Standalone SaaS | CONDITIONAL GO | private operations are API level | agency terms; data processing agreement | surgical-agency |
-| Agency Connected SaaS | CONDITIONAL GO | cross-vertical coordination (not built) | agency and provider agreements | surgical-agency |
-| Agency white-label | NO-GO | not built | build; branding and domain approval | surgical-agency |
+| Agency Connected SaaS | CONDITIONAL GO | real coordination; Lab, Pharmacy and Radiology have no client | agency and provider agreements | surgical-agency |
+| Agency white-label | CONDITIONAL GO | custom domains and public use of a branded page | branding and domain approval; deployed browser pass | surgical-agency |
 | Medical tourism package publication | CONDITIONAL GO | public publication of real packages | legal review of package terms | surgical-agency |
 | Domestic agency-managed concierge | NO-GO | real concierge service | agency licence, agreements, support cover | release owner |
 | International medical tourism | NO-GO | all international sales and travel | counsel, licensing, cross-border data and payment approvals | founder |
-| Agency private supplier management | CONDITIONAL GO | supplier availability calendars | agency data terms | surgical-agency |
+| Agency private supplier management | CONDITIONAL GO | real suppliers | agency data terms | surgical-agency |
 | Agency fleet management software | CONDITIONAL GO | live location; real drivers | agency data terms | surgical-agency |
 | Revenue Assurance | CONDITIONAL GO | enforcement against a real partner | signed agreements; counsel | revenue-assurance |
 | Acquisition attribution | CONDITIONAL GO | use against a real partner | approved attribution window | revenue-assurance |
 | Manual financial reconciliation | CONDITIONAL GO | real statements | partner reporting agreement | revenue-assurance |
 | Approved fixed service fees | NO-GO | charging any fee | approved fee schedule and signed agreement | founder |
 | Percentage-based clinical transaction fees | NO-GO | charging any percentage fee | counsel opinion on medical referral and fee rules | founder |
-| Kiorly Pay | NO-GO | surgical fee collection: no flow creates the payment intent | build the intent; payment gate | revenue-assurance |
+| Kiorly Pay | NO-GO | surgical fee checkout is built and untested; no real collection | a test of the checkout; payment gate | revenue-assurance |
 | Live PSP integration | NO-GO | all live payments | PSP contract, credentials, certification | founder |
-| AI Revenue Assurance | NO-GO | not built (rules only) | AI gateway wiring and evaluation | revenue-assurance |
-| Agency Financial Intelligence | CONDITIONAL GO | API only | portal screens | revenue-assurance |
+| AI Revenue Assurance | NO-GO | any model call; the advisor is a labelled mock | AI gateway wiring and evaluation | revenue-assurance |
+| Agency Financial Intelligence | CONDITIONAL GO | real figures | agency data terms; deployed browser pass | revenue-assurance |
 | Commercial dispute resolution | CONDITIONAL GO | binding outcomes with partners | dispute terms in agreements | revenue-assurance |
 | Synthetic surgical pilot | CONDITIONAL GO | any real person or partner | kx-test flag gates set for the pilot window | release owner |
 | Real domestic surgical pilot | NO-GO | all | partners, clinical safety sign-off, privacy review, legal | founder |

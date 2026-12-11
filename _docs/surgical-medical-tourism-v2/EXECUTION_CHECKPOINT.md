@@ -56,3 +56,7 @@ Counts: IMPLEMENTED_UNVERIFIED 6, MISSING 16, PARTIAL 7
 ## Next
 
 Wave 1: additive registry tables (practitioner, facility, affiliation, privilege), the eligibility evaluator with reason codes, enforcement at package publish, quotation and reservation; all behind the existing OFF flag.
+
+## Final re-run, 11 Dec
+
+Fix and gap pull requests are merged; the whole platform integration suite passes. See the [report](../qualification-2026-12-11/README.md).
