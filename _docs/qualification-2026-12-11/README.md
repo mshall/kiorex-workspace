@@ -4,7 +4,7 @@
 
 ## Verdict
 
-- **No capability is GO.** Surgical: 20 conditional, 12 no-go. Identity: 21 conditional, 6 no-go. "Conditional" means local and kx-test use with synthetic data only.
+- **No capability is GO.** Surgical: 21 conditional, 11 no-go. Identity: 21 conditional, 6 no-go. "Conditional" means local and kx-test use with synthetic data only.
 - **Real patients, real partners, restricted production and commercial launch: NO-GO.**
 - Evidence level is FIXTURE_TESTED. Code is on kx-test with the flags off; its behaviour there is **UNVERIFIED**.
 - Maturity: nothing reaches L4; no weighted score is claimed.
@@ -15,6 +15,9 @@
 |---|---|---|---|
 | Whole platform integration suite | 2298 | 0 | 4 |
 | Added coordination, consolidation and review scenarios | 9 | 0 | 0 |
+| Scenario gaps (fee checkout, outage, direct agency payment, quotation amendment, merges, cross-market, practitioner batch) | 9 | 0 | 0 |
+| Process killed mid-operation (real SIGKILL, restart, state checked) | 4 | 0 | 0 |
+| Signed-in browser journeys, Chromium (local) | 44 | 0 | 0 |
 | Synthetic revenue simulation and scale measurement | 2 | 0 | 0 |
 | Account workspace suites | 19 | 0 | 0 |
 | Patient web unit tests | 559 | 0 | 2 |
@@ -23,8 +26,8 @@ Commits: [test counts](TEST_RUN_COUNTS.json).
 
 | Mandatory scenarios | Pass | Pass (part only) | Fail | Not run |
 |---|---|---|---|---|
-| Surgical (145) | 119 | 13 | 0 | 13 |
-| Identity (140) | 109 | 22 | 0 | 9 |
+| Surgical (145) | 127 | 9 | 0 | 9 |
+| Identity (140) | 112 | 20 | 0 | 8 |
 
 Every scenario has a result and a reason where not run: [surgical](../surgical-medical-tourism-v2/COMPLETE_SURGICAL_V2_E2E_RESULTS.json), [identity](../universal-identity-v1/COMPLETE_UNIVERSAL_IDENTITY_E2E_RESULTS.json).
 
@@ -42,7 +45,27 @@ Every scenario has a result and a reason where not run: [surgical](../surgical-m
 
 ## Still not covered
 
-Surgeon portal screens; real external calendar connectors; telemedicine earnings; intercompany consolidation; a live AI advisor; event delivery to consumers; multi-region residency; a test of the surgical fee checkout; a direct agency payment test.
+Surgeon portal screens; real external calendar connectors; telemedicine earnings; intercompany consolidation; a live AI advisor; event delivery to consumers (none exists); multi-region residency; a deployed rollback (only a local drill); agency-request screens inside Lab, Pharmacy and Radiology.
+
+## What needs outside parties or founder decisions
+
+Engineering cannot close these alone; each is listed with who or what is needed.
+
+| Item | Needs |
+|---|---|
+| Telemedicine earnings share; agency paying a practitioner (I-098, I-099) | commercial terms and counsel |
+| Agency offers on a public profile (I-117) | policy decision |
+| Bank or payment provider settlement file format (S-090) | the provider's real format |
+| Event consumers for programme events (S-133, S-135, S-136, I-132, I-133) | no consumer exists yet; a product decision on who subscribes |
+| Outage injection for identity matching and the registry (S-137, S-138, I-091, I-092) | a deployed environment with separate processes |
+| Messages, hospital and agency systems (S-140 to S-142) | real partner integrations and the single communication layer in a deployed environment |
+| Second region and residency (I-138) | a second environment; Huawei Egypt decision |
+| Real external calendar (I-089) | provider developer accounts and consent screens |
+| Foreign exchange and intercompany rules (I-104) | finance and counsel |
+| Deployed rollback (S-144, I-137) | a deployment window, not authorised here |
+| Real devices, screen readers, native Arabic review, real lead creation | people and devices |
+
+Remaining engineering, not done in this pass: agency-request screens inside Lab, Pharmacy and Radiology (three other repositories; Dental has the template); product-repository flows (I-010, I-011); tying return travel to clearance (S-049). Payment and vertical journeys crash in Firefox and one journey logs a cancelled request in WebKit: a visible non-blocking CI job tracks them.
 
 ## Measured results
 

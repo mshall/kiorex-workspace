@@ -185,7 +185,7 @@
    "capability": "Case payment ledger and allocation",
    "status": "PARTIAL",
    "owner": "revenue-assurance",
-   "remains": "a Pay checkout for surgical fees exists but no test drives it; collections in tests are recorded by finance"
+   "remains": "the fee checkout is tested with a synthetic provider and an injected outage; no real provider or merchant account"
   },
   {
    "id": "SMT-24",

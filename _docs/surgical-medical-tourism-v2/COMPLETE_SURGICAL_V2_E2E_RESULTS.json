@@ -2,9 +2,9 @@
  "programme": "SURGICAL_MEDICAL_TOURISM_V2",
  "scenarios": 145,
  "totals": {
-  "PASS": 119,
-  "PASS_PARTIAL": 13,
-  "NOT_RUN": 13
+  "PASS": 127,
+  "PASS_PARTIAL": 9,
+  "NOT_RUN": 9
  },
  "method": "result computed from test runner reports; synthetic data; local PostgreSQL; evidence level FIXTURE_TESTED at most",
  "results": [
@@ -630,15 +630,19 @@
   {
    "id": "S-050",
    "scenario": "Agency financial reconciliation",
-   "result": "PASS_PARTIAL",
+   "result": "PASS",
    "evidence": [
+    {
+     "file": "q-gaps-revenue.int.spec.ts",
+     "test": "qualification gaps: fees, disputes, amendments, agency payments, lineage [S-050] an agency statement is limited to its own cases, balances, matches the fee it owes and is reconciled by a second person",
+     "status": "passed"
+    },
     {
      "file": "revenue-assurance.int.spec.ts",
      "test": "revenue assurance layers 11, 12 and part 24: an agency sees only its own business; unknown stays unknown; actions need a verified outcome",
      "status": "passed"
     }
-   ],
-   "note": "agency command-center money figures only; there is no agency statement reconciliation flow under test"
+   ]
   },
   {
    "id": "S-051",
@@ -751,20 +755,19 @@
   {
    "id": "S-060",
    "scenario": "Attribution dispute",
-   "result": "PASS_PARTIAL",
+   "result": "PASS",
    "evidence": [
+    {
+     "file": "q-gaps-revenue.int.spec.ts",
+     "test": "qualification gaps: fees, disputes, amendments, agency payments, lineage [S-060] an attribution dispute holds the fee until a second person decides it, and leaves the attribution history as it was",
+     "status": "passed"
+    },
     {
      "file": "q-surgical.int.spec.ts",
      "test": "qualification: surgical V2 gaps [S-060][S-119] a partner can open an attribution dispute; partners and agencies cannot adjust or recover money",
      "status": "passed"
-    },
-    {
-     "file": "revenue-assurance.int.spec.ts",
-     "test": "revenue assurance layers 10 and 77: investigations run in order with independent approval; disputes hold the fee; remedies need the contract",
-     "status": "passed"
     }
-   ],
-   "note": "an ATTRIBUTION dispute is opened; its decision path is asserted only for a fee dispute"
+   ]
   },
   {
    "id": "S-061",
@@ -865,9 +868,14 @@
   {
    "id": "S-069",
    "scenario": "Valid quotation amendment resolves discrepancy",
-   "result": "NOT_RUN",
-   "note": "not scripted: no test amends a quotation after a differing invoice and re-runs detection",
-   "evidence": []
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-gaps-revenue.int.spec.ts",
+     "test": "qualification gaps: fees, disputes, amendments, agency payments, lineage [S-069] an accepted amended quotation clears the invoice discrepancy",
+     "status": "passed"
+    }
+   ]
   },
   {
    "id": "S-070",
@@ -968,9 +976,14 @@
   {
    "id": "S-078",
    "scenario": "Direct agency payment",
-   "result": "NOT_RUN",
-   "note": "the direct-payment flow is built and tested for the hospital as payee; no test records a payment to an agency",
-   "evidence": []
+   "result": "PASS",
+   "evidence": [
+    {
+     "file": "q-gaps-revenue.int.spec.ts",
+     "test": "qualification gaps: fees, disputes, amendments, agency payments, lineage [S-078] an agency reports a payment made to it, the patient confirms and finance verifies, with no ledger posting",
+     "status": "passed"
+    }
+   ]
   },
   {
    "id": "S-079",
@@ -1089,9 +1102,15 @@
   {
    "id": "S-088",
    "scenario": "Wrong merchant",
-   "result": "NOT_RUN",
-   "note": "surgical fees can now be paid through a Kiorly Pay checkout; no test drives it, so merchant checks are not asserted",
-   "evidence": []
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-gaps-revenue.int.spec.ts",
+     "test": "qualification gaps: fees, disputes, amendments, agency payments, lineage [S-088] only the party that owes a fee can pay it, and only for the open amount",
+     "status": "passed"
+    }
+   ],
+   "note": "the checkout and its payer checks; merchant account routing at a real provider is not exercised"
   },
   {
    "id": "S-089",
@@ -1342,15 +1361,19 @@
   {
    "id": "S-109",
    "scenario": "Unauthorized cross-market identity resolution rejected",
-   "result": "PASS_PARTIAL",
+   "result": "PASS",
    "evidence": [
+    {
+     "file": "q-gaps-identity.int.spec.ts",
+     "test": "qualification gaps: cross-market identity, practitioner migration [S-109] an identifier resolves only inside its own market, and only for a permitted caller",
+     "status": "passed"
+    },
     {
      "file": "q-surgical.int.spec.ts",
      "test": "qualification: surgical V2 gaps [S-109] a booking cannot cross markets",
      "status": "passed"
     }
-   ],
-   "note": "a cross-market booking is refused; cross-market identity resolution itself is not exercised"
+   ]
   },
   {
    "id": "S-110",
@@ -1622,41 +1645,38 @@
   {
    "id": "S-130",
    "scenario": "Process crash during attribution creation",
-   "result": "PASS_PARTIAL",
+   "result": "PASS",
    "evidence": [
     {
-     "file": "q-surgical.int.spec.ts",
-     "test": "qualification: surgical V2 gaps [S-130][S-132][S-143] a failure during attribution or fee posting leaves nothing half-written and recovery reconciles",
+     "file": "q-crash.int.spec.ts",
+     "test": "qualification: the process is killed in the middle of a write [S-130] attribution: nothing remains after the kill and the retry records it once",
      "status": "passed"
     }
-   ],
-   "note": "the failure is a database error inside the transaction, not a killed process"
+   ]
   },
   {
    "id": "S-131",
    "scenario": "Process crash during completion reporting",
-   "result": "PASS_PARTIAL",
+   "result": "PASS",
    "evidence": [
     {
-     "file": "q-surgical.int.spec.ts",
-     "test": "qualification: surgical V2 gaps [S-131] a failure during completion reporting leaves no evidence without its audit record",
+     "file": "q-crash.int.spec.ts",
+     "test": "qualification: the process is killed in the middle of a write [S-131] completion report: nothing remains after the kill and the retry records it once",
      "status": "passed"
     }
-   ],
-   "note": "the failure is a database error inside the transaction, not a killed process"
+   ]
   },
   {
    "id": "S-132",
    "scenario": "Process crash during financial posting",
-   "result": "PASS_PARTIAL",
+   "result": "PASS",
    "evidence": [
     {
-     "file": "q-surgical.int.spec.ts",
-     "test": "qualification: surgical V2 gaps [S-130][S-132][S-143] a failure during attribution or fee posting leaves nothing half-written and recovery reconciles",
+     "file": "q-crash.int.spec.ts",
+     "test": "qualification: the process is killed in the middle of a write [S-132] fee posting: no fee, no event after the kill; the retry posts exactly one",
      "status": "passed"
     }
-   ],
-   "note": "the failure is a database error inside the transaction, not a killed process"
+   ]
   },
   {
    "id": "S-133",
@@ -1709,9 +1729,15 @@
   {
    "id": "S-139",
    "scenario": "Payment provider outage",
-   "result": "NOT_RUN",
-   "note": "the fee checkout that calls the payment provider is built but no test drives it, with or without an outage",
-   "evidence": []
+   "result": "PASS_PARTIAL",
+   "evidence": [
+    {
+     "file": "q-gaps-revenue.int.spec.ts",
+     "test": "qualification gaps: fees, disputes, amendments, agency payments, lineage [S-139] a payment provider outage leaves the fee open and a retry works",
+     "status": "passed"
+    }
+   ],
+   "note": "the outage is injected in process; no real provider"
   },
   {
    "id": "S-140",

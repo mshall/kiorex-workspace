@@ -1,5 +1,5 @@
 {
- "qualifiedCommit": "kiorly-marketplace fbc68cae (API and packages identical to later main d74e3882), kiorly-account ad149abe",
+ "qualifiedCommit": "kiorly-marketplace fbc68cae (API and packages identical to later main d74e3882), kiorly-account ad149abe; gap tests at kiorly-marketplace b02e5f33",
  "where": "one developer laptop, local PostgreSQL 17 in a container",
  "runs": {
   "platformIntegrationSuiteAll": {
@@ -37,6 +37,23 @@
    "numPassedTests": 559,
    "numFailedTests": 0,
    "numPendingTests": 2
+  },
+  "scenarioGapTests": {
+   "numTotalTests": 9,
+   "numPassedTests": 9,
+   "numFailedTests": 0,
+   "numPendingTests": 0
+  },
+  "crashTests": {
+   "numTotalTests": 4,
+   "numPassedTests": 4,
+   "numFailedTests": 0,
+   "numPendingTests": 0
+  },
+  "signedInBrowserJourneys": {
+   "note": "44 journeys (audit, booking, medical travel, pay, verticals, programme screens; English and Arabic, desktop and phone): all pass locally in Chromium; in CI (kiorly-marketplace PR 69) the stable set passes in Firefox and WebKit; the payment and vertical journeys fail in Firefox (page crash) and the nurse journey in WebKit (cancelled analytics request) and are kept as a visible non-blocking job",
+   "passedLocalChromium": 44,
+   "failedLocalChromium": 0
   }
  }
 }
