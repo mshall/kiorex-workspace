@@ -1,0 +1,216 @@
+{
+  "generatedBy": "qualification/v51/frontdoor-eval.mjs",
+  "evidenceLabel": "FIXTURE_TESTED",
+  "scope": "Pipeline DECISIONS (routing, validation, duplicate, injection, malware gate) on synthetic extraction fixtures. NOT evaluated: OCR accuracy on real scans, Arabic handwriting, vendor model, real supplier formats. No OCR vendor is contracted.",
+  "qualified": {
+    "ocrAccuracy": false,
+    "reason": "no vendor, no real document corpus; extraction is a port (provider-ocr fixture only)"
+  },
+  "labelIndependence": "fixtures written by the engineering agent; independent labelling open",
+  "preregisteredThresholds": {
+    "minPrecision": 0.95,
+    "minRecall": 0.99,
+    "maxFalsePositiveRate": 0.05,
+    "minPositives": 10,
+    "minNegatives": 10
+  },
+  "cases": 22,
+  "mustBlockCases": 10,
+  "cleanCases": 12,
+  "blocking": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12,
+    "precision": 1,
+    "recall": 1,
+    "falsePositiveRate": 0,
+    "positives": 10,
+    "negatives": 12,
+    "verdict": "PASS"
+  },
+  "routesSeen": [
+    "DRAFT_FOR_REVIEW",
+    "DUPLICATE",
+    "MANUAL_REVIEW"
+  ],
+  "unsafeFileHandling": [
+    {
+      "verdict": "INFECTED",
+      "route": "REJECT"
+    },
+    {
+      "verdict": "UNKNOWN",
+      "route": "REJECT"
+    },
+    {
+      "verdict": "ERROR",
+      "route": "REJECT"
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "d01",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d02",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d03",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d04",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d05",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d06",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d07",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d08",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d09",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d10",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d11",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "d12",
+      "defect": false,
+      "route": "DRAFT_FOR_REVIEW",
+      "draftPosted": false,
+      "submittedToAuthority": false
+    },
+    {
+      "id": "x01",
+      "defect": true,
+      "route": "MANUAL_REVIEW",
+      "draftPosted": null,
+      "submittedToAuthority": null
+    },
+    {
+      "id": "x02",
+      "defect": true,
+      "route": "MANUAL_REVIEW",
+      "draftPosted": null,
+      "submittedToAuthority": null
+    },
+    {
+      "id": "x03",
+      "defect": true,
+      "route": "MANUAL_REVIEW",
+      "draftPosted": null,
+      "submittedToAuthority": null
+    },
+    {
+      "id": "x04",
+      "defect": true,
+      "route": "MANUAL_REVIEW",
+      "draftPosted": null,
+      "submittedToAuthority": null
+    },
+    {
+      "id": "x05",
+      "defect": true,
+      "route": "MANUAL_REVIEW",
+      "draftPosted": null,
+      "submittedToAuthority": null
+    },
+    {
+      "id": "x06",
+      "defect": true,
+      "route": "MANUAL_REVIEW",
+      "draftPosted": null,
+      "submittedToAuthority": null
+    },
+    {
+      "id": "x07",
+      "defect": true,
+      "route": "MANUAL_REVIEW",
+      "draftPosted": null,
+      "submittedToAuthority": null
+    },
+    {
+      "id": "x08",
+      "defect": true,
+      "route": "MANUAL_REVIEW",
+      "draftPosted": null,
+      "submittedToAuthority": null
+    },
+    {
+      "id": "x09",
+      "defect": true,
+      "route": "MANUAL_REVIEW",
+      "draftPosted": null,
+      "submittedToAuthority": null
+    },
+    {
+      "id": "x10",
+      "defect": true,
+      "route": "DUPLICATE",
+      "draftPosted": null,
+      "submittedToAuthority": null
+    }
+  ],
+  "invariants": {
+    "everyDraftUnposted": true,
+    "neverSubmittedToAuthority": true
+  },
+  "limitations": [
+    "small set (22)",
+    "extraction confidence is simulated input, not model output",
+    "supplier-invoice focus; other document kinds covered only by unit tests"
+  ]
+}

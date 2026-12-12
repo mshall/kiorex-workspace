@@ -1,0 +1,95 @@
+{
+  "generatedBy": "v51 front-door session",
+  "date": "2026-12-12",
+  "evidenceLabelLegend": "BUILT = engine and tests; NOT_WIRED = no screen or API calls it",
+  "rule": "Complex workflow authoring stays on desktop; mobile gets registration, check-in, booking confirmation, approvals, exception review, briefings and handover.",
+  "apps": {
+    "web": "kiorly-account, kiorly-marketplace and product web apps",
+    "kiorly_patient": "com.kiorly.app",
+    "kiorly_business": "com.kiorly.business"
+  },
+  "capabilities": [
+    {
+      "capability": "AI Receptionist (administrative)",
+      "engine": "receptionist.ts",
+      "state": "BUILT",
+      "web": "NOT_WIRED",
+      "kiorly_patient": "NOT_WIRED",
+      "kiorly_business": "NOT_WIRED",
+      "liveChannel": "NONE"
+    },
+    {
+      "capability": "Voice receptionist",
+      "engine": "receptionist.ts (voice guard only)",
+      "state": "BUILT",
+      "web": "NOT_WIRED",
+      "kiorly_patient": "NOT_WIRED",
+      "kiorly_business": "NOT_APPLICABLE",
+      "liveChannel": "NONE"
+    },
+    {
+      "capability": "Zero-touch registration",
+      "engine": "zero-touch-registration.ts",
+      "state": "BUILT",
+      "web": "NOT_WIRED",
+      "kiorly_patient": "NOT_WIRED",
+      "kiorly_business": "NOT_APPLICABLE",
+      "liveChannel": "NONE"
+    },
+    {
+      "capability": "Digital check-in",
+      "engine": "zero-touch-registration.ts",
+      "state": "BUILT",
+      "web": "NOT_WIRED",
+      "kiorly_patient": "NOT_WIRED",
+      "kiorly_business": "NOT_APPLICABLE",
+      "liveChannel": "NONE"
+    },
+    {
+      "capability": "Document intelligence",
+      "engine": "document-intelligence.ts",
+      "state": "BUILT",
+      "web": "NOT_WIRED",
+      "kiorly_patient": "NOT_APPLICABLE",
+      "kiorly_business": "NOT_WIRED",
+      "liveChannel": "NONE"
+    },
+    {
+      "capability": "Customer journey messages",
+      "engine": "cx-automation.ts",
+      "state": "BUILT",
+      "web": "NOT_WIRED",
+      "kiorly_patient": "NOT_WIRED",
+      "kiorly_business": "NOT_APPLICABLE",
+      "liveChannel": "NONE"
+    },
+    {
+      "capability": "Complaint workflow",
+      "engine": "cx-automation.ts",
+      "state": "BUILT",
+      "web": "NOT_WIRED",
+      "kiorly_patient": "NOT_APPLICABLE",
+      "kiorly_business": "NOT_WIRED",
+      "liveChannel": "NONE"
+    },
+    {
+      "capability": "Executive briefings",
+      "engine": "executive-briefing.ts",
+      "state": "BUILT",
+      "web": "NOT_WIRED",
+      "kiorly_patient": "NOT_APPLICABLE",
+      "kiorly_business": "NOT_WIRED",
+      "liveChannel": "NONE"
+    },
+    {
+      "capability": "Approvals and exception review",
+      "engine": "autopilot.ts (V5.0, other session)",
+      "state": "BUILT",
+      "web": "NOT_WIRED",
+      "kiorly_patient": "NOT_APPLICABLE",
+      "kiorly_business": "NOT_WIRED",
+      "liveChannel": "NONE"
+    }
+  ],
+  "summary": "No capability is reachable from a screen yet. This matrix will be updated as each is wired; it makes no adoption claim."
+}
