@@ -1,0 +1,13 @@
+[
+{"repo":"clinics-management","sha":"273053dd","migrationFiles":266,"migrationError":"","tables":328,"bulkRows":200000,"dbBytes":50435763,"dumpMs":942,"restoreMs":5193,"restoreExit":0,"contentIdentical":true}
+,
+{"repo":"kiorex-platform","sha":"925e2540","migrationFiles":149,"migrationError":"","tables":402,"bulkRows":200000,"dbBytes":52491955,"dumpMs":1114,"restoreMs":7352,"restoreExit":0,"contentIdentical":true}
+,
+{"repo":"kiorly-pharmacy","sha":"fdd2c20","migrationFiles":79,"migrationError":"","tables":167,"bulkRows":200000,"dbBytes":40588979,"dumpMs":766,"restoreMs":2709,"restoreExit":0,"contentIdentical":true}
+,
+{"repo":"kiorly-lab","sha":"b66a0e8","migrationFiles":77,"migrationError":"","tables":200,"bulkRows":200000,"dbBytes":42104499,"dumpMs":902,"restoreMs":2914,"restoreExit":0,"contentIdentical":true}
+,
+{"repo":"kiorly-radiology","sha":"f0977ac","migrationFiles":47,"migrationError":"","tables":108,"bulkRows":200000,"dbBytes":37271219,"dumpMs":811,"restoreMs":2226,"restoreExit":0,"contentIdentical":true}
+,
+{"repo":"kiorly-dental","sha":"fbb74a9","migrationFiles":19,"migrationError":"","tables":65,"bulkRows":200000,"dbBytes":35632819,"dumpMs":903,"restoreMs":1657,"restoreExit":0,"contentIdentical":true}
+]

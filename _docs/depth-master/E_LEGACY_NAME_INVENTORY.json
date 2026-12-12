@@ -1,0 +1,6126 @@
+{
+  "evidence": "BUILT: static `git grep` at HEAD of each checkout; counts are token hits, not files. Runtime and deployed-state usage is UNVERIFIED.",
+  "generated": "2026-12-12",
+  "repos": {
+    "workspace": {
+      "ref": "HEAD",
+      "sha": "c61e92d68d6647c57c92907ba0539c7dee3fd974",
+      "classes": {
+        "infra-name": 290,
+        "env": 486,
+        "domain": 287,
+        "repo-ref": 12590,
+        "other": 1067,
+        "brand-text": 2646,
+        "doc": 6389,
+        "code-identifier": 261,
+        "historical": 2667,
+        "lockfile": 8,
+        "flag-or-contract-id": 836,
+        "db": 3,
+        "header": 11,
+        "bundle-id": 1,
+        "package": 698
+      },
+      "files": {
+        "infra-name": 57,
+        "env": 88,
+        "domain": 29,
+        "repo-ref": 143,
+        "other": 149,
+        "brand-text": 231,
+        "doc": 272,
+        "code-identifier": 54,
+        "historical": 203,
+        "lockfile": 4,
+        "flag-or-contract-id": 113,
+        "db": 1,
+        "header": 9,
+        "bundle-id": 1,
+        "package": 44
+      },
+      "topTokens": {
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 2209
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 728
+          },
+          {
+            "token": "kiorex",
+            "hits": 409
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 158
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 144
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 143
+          },
+          {
+            "token": "kiorex-ops",
+            "hits": 121
+          },
+          {
+            "token": "kiorex-web",
+            "hits": 93
+          },
+          {
+            "token": "kiorex-workspace",
+            "hits": 84
+          },
+          {
+            "token": "kiorex-mobile",
+            "hits": 77
+          },
+          {
+            "token": "Kiorex.",
+            "hits": 44
+          },
+          {
+            "token": "kiorex.com",
+            "hits": 42
+          }
+        ],
+        "brand-text": [
+          {
+            "token": "kiorex",
+            "hits": 1519
+          },
+          {
+            "token": "Kiorex",
+            "hits": 1079
+          },
+          {
+            "token": "Kiorex-internal",
+            "hits": 14
+          },
+          {
+            "token": "Kiorex-held",
+            "hits": 8
+          },
+          {
+            "token": "Kiorex-owned",
+            "hits": 4
+          },
+          {
+            "token": "Kiorex-booking",
+            "hits": 3
+          },
+          {
+            "token": "Kiorex-generated",
+            "hits": 3
+          },
+          {
+            "token": "kiorex.",
+            "hits": 3
+          },
+          {
+            "token": "Kiorex-",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex.",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-order",
+            "hits": 1
+          },
+          {
+            "token": "Kiorex-only",
+            "hits": 1
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-platform",
+            "hits": 1257
+          },
+          {
+            "token": "kiorex-v2/kiorly-pharmacy/apps/api/dist-reg/generated/prisma/models.d.ts",
+            "hits": 197
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 189
+          },
+          {
+            "token": "kiorex-v2/kiorly-pharmacy/apps/api/dist-reg/modules/inventory/inventory.controller.d.ts",
+            "hits": 161
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 131
+          },
+          {
+            "token": "kiorex-v2/kiorly-pharmacy/apps/api/dist-reg/subscription/subscription.service.d.ts",
+            "hits": 75
+          },
+          {
+            "token": "kiorex-v2/kiorly-pharmacy/apps/api/dist-reg/modules/marketplace/kiorex-front-door.service.d.ts",
+            "hits": 73
+          },
+          {
+            "token": "kiorex-v2/kiorly-pharmacy/apps/api/dist-reg/modules/marketplace/kiorex-front-door.controller.d.ts",
+            "hits": 71
+          },
+          {
+            "token": "kiorex-v2/kiorly-pharmacy/apps/api/dist-reg/modules/mobile/mobile.controller.d.ts",
+            "hits": 71
+          },
+          {
+            "token": "kiorex-v2/kiorex-platform/apps/mobile/app/",
+            "hits": 45
+          },
+          {
+            "token": "kiorex-v2/kiorly-pharmacy/apps/api/dist-reg/subscription/subscription.controller.d.ts",
+            "hits": 39
+          },
+          {
+            "token": "kiorex-patient-identity",
+            "hits": 33
+          }
+        ],
+        "historical": [
+          {
+            "token": "Kiorex",
+            "hits": 1079
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 235
+          },
+          {
+            "token": "kiorex",
+            "hits": 150
+          },
+          {
+            "token": "kiorex-workspace",
+            "hits": 85
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 63
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 50
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 49
+          },
+          {
+            "token": "kiorex-patient-identity",
+            "hits": 48
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 43
+          },
+          {
+            "token": "kiorex.com",
+            "hits": 32
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 30
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 17
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "kiorex_platform",
+            "hits": 628
+          },
+          {
+            "token": "kiorex.pharmacy_orders",
+            "hits": 35
+          },
+          {
+            "token": "kiorex.lab_bookings",
+            "hits": 26
+          },
+          {
+            "token": "kiorex_account",
+            "hits": 25
+          },
+          {
+            "token": "clinic.kiorex_listing",
+            "hits": 12
+          },
+          {
+            "token": "kiorex.marketplace",
+            "hits": 10
+          },
+          {
+            "token": "kiorex_e2e12",
+            "hits": 10
+          },
+          {
+            "token": "kiorex_e2e11",
+            "hits": 8
+          },
+          {
+            "token": "kiorex_e2e_rxr",
+            "hits": 8
+          },
+          {
+            "token": "kiorex_e2e40",
+            "hits": 7
+          },
+          {
+            "token": "lab.kiorex_bookings",
+            "hits": 7
+          },
+          {
+            "token": "kiorex_e2e_a3",
+            "hits": 6
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/engines",
+            "hits": 429
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 102
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 55
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 43
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 30
+          },
+          {
+            "token": "@kiorex/pay-contract/client",
+            "hits": 7
+          },
+          {
+            "token": "@kiorex/engines/testkit",
+            "hits": 6
+          },
+          {
+            "token": "@kiorex/api",
+            "hits": 5
+          },
+          {
+            "token": "@kiorex/dev-idp",
+            "hits": 3
+          },
+          {
+            "token": "@kiorex/backchannel",
+            "hits": 3
+          },
+          {
+            "token": "@kiorex/otp-sender",
+            "hits": 3
+          },
+          {
+            "token": "@kiorex/engines-testkit",
+            "hits": 2
+          }
+        ],
+        "other": [
+          {
+            "token": "KIOREX",
+            "hits": 142
+          },
+          {
+            "token": "P_KIOREX",
+            "hits": 89
+          },
+          {
+            "token": "_kiorex_platform",
+            "hits": 49
+          },
+          {
+            "token": "/kiorex-orders/",
+            "hits": 49
+          },
+          {
+            "token": "ops-kiorex",
+            "hits": 18
+          },
+          {
+            "token": "/kiorex-orders",
+            "hits": 16
+          },
+          {
+            "token": "TAG-kiorex.pid",
+            "hits": 16
+          },
+          {
+            "token": "/kiorex-connect",
+            "hits": 16
+          },
+          {
+            "token": "apps/api/src/kiorex/commission-charge.service.ts",
+            "hits": 16
+          },
+          {
+            "token": "P_KIOREX/api/v1/webhooks/kiorly",
+            "hits": 14
+          },
+          {
+            "token": "owner.na@demo.kiorex.test",
+            "hits": 12
+          },
+          {
+            "token": "@kiorex",
+            "hits": 11
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_API",
+            "hits": 80
+          },
+          {
+            "token": "KIOREX_PORT",
+            "hits": 57
+          },
+          {
+            "token": "E2E_KIOREX_URL",
+            "hits": 27
+          },
+          {
+            "token": "KIOREX_OIDC_ISSUER",
+            "hits": 23
+          },
+          {
+            "token": "KIOREX_OUTBOX_WEBHOOK_URL",
+            "hits": 17
+          },
+          {
+            "token": "KIOREX_OUTBOX_WEBHOOK_SECRET",
+            "hits": 17
+          },
+          {
+            "token": "KIOREX_CONTROL_PLANE_URL",
+            "hits": 16
+          },
+          {
+            "token": "KIOREX_FLAGS_PRODUCT_KEY",
+            "hits": 16
+          },
+          {
+            "token": "KIOREX_FLAGS_SECRET",
+            "hits": 16
+          },
+          {
+            "token": "KIOREX_BASE_URL",
+            "hits": 15
+          },
+          {
+            "token": "KIOREX_MODE",
+            "hits": 15
+          },
+          {
+            "token": "KIOREX_PRODUCT_KEY",
+            "hits": 13
+          }
+        ],
+        "domain": [
+          {
+            "token": "//test.kiorex.com",
+            "hits": 24
+          },
+          {
+            "token": "//admin.test.kiorex.com",
+            "hits": 24
+          },
+          {
+            "token": "//passport.test.kiorex.com",
+            "hits": 12
+          },
+          {
+            "token": "test.kiorex.com",
+            "hits": 7
+          },
+          {
+            "token": "//test.kiorex.com/",
+            "hits": 4
+          },
+          {
+            "token": "kiorex.comms_ingress",
+            "hits": 4
+          },
+          {
+            "token": "//api.test.kiorex.com/api/v1/health/ready",
+            "hits": 3
+          },
+          {
+            "token": "//admin.test.kiorex.com/",
+            "hits": 3
+          },
+          {
+            "token": "//test.kiorex.com/signin",
+            "hits": 2
+          },
+          {
+            "token": "//test.kiorex.com/search",
+            "hits": 2
+          },
+          {
+            "token": "//passport.test.kiorex.com/",
+            "hits": 2
+          },
+          {
+            "token": "//passport.test.kiorex.com/.well-known/openid-configuration",
+            "hits": 2
+          }
+        ],
+        "infra-name": [
+          {
+            "token": "/kiorex/prod/k",
+            "hits": 24
+          },
+          {
+            "token": "/kiorex/connect",
+            "hits": 18
+          },
+          {
+            "token": "kiorex-v2",
+            "hits": 15
+          },
+          {
+            "token": "kiorex",
+            "hits": 15
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 13
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 12
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 11
+          },
+          {
+            "token": "Kiorex",
+            "hits": 10
+          },
+          {
+            "token": "/kiorex/prod/stripe-secret-key",
+            "hits": 10
+          },
+          {
+            "token": "Kiorex/",
+            "hits": 9
+          },
+          {
+            "token": "kiorex.admin",
+            "hits": 9
+          },
+          {
+            "token": "/kiorex/prod/hmac",
+            "hits": 8
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexBaseUrl",
+            "hits": 20
+          },
+          {
+            "token": "kiorexWebhook",
+            "hits": 17
+          },
+          {
+            "token": "KiorexCommissionRate",
+            "hits": 12
+          },
+          {
+            "token": "alreadyLinkedToKiorex",
+            "hits": 9
+          },
+          {
+            "token": "KiorexCommissionCharge",
+            "hits": 8
+          },
+          {
+            "token": "KiorexIdentityLink",
+            "hits": 7
+          },
+          {
+            "token": "kiorexPayInvariants",
+            "hits": 7
+          },
+          {
+            "token": "KiorexOrder",
+            "hits": 7
+          },
+          {
+            "token": "kiorexCancellationPolicy",
+            "hits": 6
+          },
+          {
+            "token": "KiorexRiskRecords",
+            "hits": 6
+          },
+          {
+            "token": "KiorexTest/1.0",
+            "hits": 6
+          },
+          {
+            "token": "hadExistingKiorexAccount",
+            "hits": 5
+          }
+        ],
+        "header": [
+          {
+            "token": "x-kiorex-product-key",
+            "hits": 5
+          },
+          {
+            "token": "X-Kiorex-Product-Key",
+            "hits": 2
+          },
+          {
+            "token": "X-Kiorex-Enrolment",
+            "hits": 1
+          },
+          {
+            "token": "x-kiorex-market",
+            "hits": 1
+          },
+          {
+            "token": "X-Kiorex-Contract-Version",
+            "hits": 1
+          },
+          {
+            "token": "x-kiorex-/i.test",
+            "hits": 1
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "kiorex-decks",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-docs-pdf",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-e2e",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-workspace",
+            "hits": 2
+          }
+        ],
+        "db": [
+          {
+            "token": "w9_kiorex_platform",
+            "hits": 2
+          },
+          {
+            "token": "-w9_kiorex_platform",
+            "hits": 1
+          }
+        ],
+        "bundle-id": [
+          {
+            "token": "com.kiorex.app",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorex-platform": {
+      "ref": "HEAD",
+      "sha": "925e2540354f145ce70ddda0de4f5d8fea444771",
+      "classes": {
+        "brand-text": 1396,
+        "package": 362,
+        "infra-name": 315,
+        "env": 316,
+        "domain": 368,
+        "flag-or-contract-id": 1347,
+        "code-identifier": 300,
+        "other": 532,
+        "doc": 875,
+        "historical": 13,
+        "repo-ref": 353,
+        "header": 124,
+        "db": 120,
+        "bundle-id": 10,
+        "lockfile": 22
+      },
+      "files": {
+        "brand-text": 532,
+        "package": 270,
+        "infra-name": 52,
+        "env": 153,
+        "domain": 98,
+        "flag-or-contract-id": 354,
+        "code-identifier": 65,
+        "other": 249,
+        "doc": 47,
+        "historical": 6,
+        "repo-ref": 191,
+        "header": 39,
+        "db": 32,
+        "bundle-id": 5,
+        "lockfile": 2
+      },
+      "topTokens": {
+        "brand-text": [
+          {
+            "token": "Kiorex",
+            "hits": 826
+          },
+          {
+            "token": "kiorex",
+            "hits": 503
+          },
+          {
+            "token": "Kiorex-owned",
+            "hits": 13
+          },
+          {
+            "token": "Kiorex.",
+            "hits": 13
+          },
+          {
+            "token": "Kiorex-only",
+            "hits": 8
+          },
+          {
+            "token": "Kiorex-held",
+            "hits": 6
+          },
+          {
+            "token": "Kiorex-curated",
+            "hits": 4
+          },
+          {
+            "token": "Kiorex-side",
+            "hits": 4
+          },
+          {
+            "token": "Kiorex-acquired",
+            "hits": 3
+          },
+          {
+            "token": "Kiorex-internal",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-issued",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-sourced",
+            "hits": 2
+          }
+        ],
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 338
+          },
+          {
+            "token": "kiorex",
+            "hits": 31
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 27
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 20
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 14
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 12
+          },
+          {
+            "token": "/kiorex/",
+            "hits": 10
+          },
+          {
+            "token": "kiorexPatientRef",
+            "hits": 8
+          },
+          {
+            "token": "kiorex-ops",
+            "hits": 7
+          },
+          {
+            "token": "kiorex.lab_bookings",
+            "hits": 7
+          },
+          {
+            "token": "kiorex.com",
+            "hits": 7
+          },
+          {
+            "token": "kiorex.telemedicine",
+            "hits": 6
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/contracts",
+            "hits": 179
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 91
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 23
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 22
+          },
+          {
+            "token": "@kiorex/contracts/notify",
+            "hits": 14
+          },
+          {
+            "token": "@kiorex/pay-contract/psp-vendors",
+            "hits": 9
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 6
+          },
+          {
+            "token": "@kiorex/contracts/package.json",
+            "hits": 3
+          },
+          {
+            "token": "@kiorex/premium",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/health-twin/contracts",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/pay-contract/client",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract.",
+            "hits": 1
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexStatus",
+            "hits": 145
+          },
+          {
+            "token": "kiorexPatientRef",
+            "hits": 72
+          },
+          {
+            "token": "kiorexAgreementRef",
+            "hits": 12
+          },
+          {
+            "token": "kiorexUserRef",
+            "hits": 10
+          },
+          {
+            "token": "kiorexOnly",
+            "hits": 5
+          },
+          {
+            "token": "kiorexRevenueEffectMinor",
+            "hits": 5
+          },
+          {
+            "token": "KiorexSA",
+            "hits": 5
+          },
+          {
+            "token": "this.assertKiorexOwned",
+            "hits": 5
+          },
+          {
+            "token": "kiorexRevenueMinor",
+            "hits": 4
+          },
+          {
+            "token": "kiorexBookingsBefore",
+            "hits": 4
+          },
+          {
+            "token": "channelIsKiorex",
+            "hits": 4
+          },
+          {
+            "token": "kiorexHandled",
+            "hits": 4
+          }
+        ],
+        "other": [
+          {
+            "token": "KIOREX",
+            "hits": 127
+          },
+          {
+            "token": "//kiorex.test",
+            "hits": 11
+          },
+          {
+            "token": "KIOREXPAY_WEBHOOK_SECRET",
+            "hits": 8
+          },
+          {
+            "token": "kiorex-bookings",
+            "hits": 8
+          },
+          {
+            "token": "kiorex-default",
+            "hits": 8
+          },
+          {
+            "token": "kiorex-ses-events",
+            "hits": 8
+          },
+          {
+            "token": "KIOREXPAY_API_KEY",
+            "hits": 7
+          },
+          {
+            "token": "KIOREXPAY_API_URL",
+            "hits": 6
+          },
+          {
+            "token": "kiorex-reminders",
+            "hits": 6
+          },
+          {
+            "token": "/api/v1/webhooks/kiorex",
+            "hits": 6
+          },
+          {
+            "token": "kiorex-widget",
+            "hits": 6
+          },
+          {
+            "token": "5433/kiorex_platform",
+            "hits": 5
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_MARKETPLACE",
+            "hits": 98
+          },
+          {
+            "token": "KIOREX_VAULT",
+            "hits": 26
+          },
+          {
+            "token": "KIOREX_API_URL",
+            "hits": 21
+          },
+          {
+            "token": "KIOREX_BOOKING",
+            "hits": 15
+          },
+          {
+            "token": "KIOREX_OPS",
+            "hits": 13
+          },
+          {
+            "token": "KIOREX_ENV",
+            "hits": 12
+          },
+          {
+            "token": "KIOREX_TELEMEDICINE",
+            "hits": 11
+          },
+          {
+            "token": "process.env.KIOREX_ENV",
+            "hits": 10
+          },
+          {
+            "token": "KIOREX_APP",
+            "hits": 10
+          },
+          {
+            "token": "KIOREX_PROVIDER",
+            "hits": 9
+          },
+          {
+            "token": "process.env.KIOREX_API_URL",
+            "hits": 9
+          },
+          {
+            "token": "KIOREX_ORDER",
+            "hits": 8
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "kiorex.home_visits",
+            "hits": 90
+          },
+          {
+            "token": "kiorex.marketplace",
+            "hits": 75
+          },
+          {
+            "token": "kiorex.pharmacy_orders",
+            "hits": 68
+          },
+          {
+            "token": "kiorex.lab_bookings",
+            "hits": 68
+          },
+          {
+            "token": "kiorex.telemedicine",
+            "hits": 56
+          },
+          {
+            "token": "kiorex.record_vault",
+            "hits": 54
+          },
+          {
+            "token": "kiorex.reviews",
+            "hits": 44
+          },
+          {
+            "token": "kiorex.pay_deposits",
+            "hits": 42
+          },
+          {
+            "token": "kiorex_pay",
+            "hits": 41
+          },
+          {
+            "token": "kiorex.surgical_care",
+            "hits": 35
+          },
+          {
+            "token": "kiorex.radiology_bookings",
+            "hits": 34
+          },
+          {
+            "token": "kiorex.patient_reliability",
+            "hits": 33
+          }
+        ],
+        "db": [
+          {
+            "token": "Kiorex",
+            "hits": 71
+          },
+          {
+            "token": "kiorex_pay",
+            "hits": 6
+          },
+          {
+            "token": "KIOREX",
+            "hits": 5
+          },
+          {
+            "token": "kiorex",
+            "hits": 3
+          },
+          {
+            "token": "kiorex.lab_identity_events",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.ledger_demo_purge",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.patient_feedback",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.patient_reliability",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-only",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.provider_applicant_portal",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.provider_success",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.resolution_center",
+            "hits": 2
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-marketplace",
+            "hits": 64
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 34
+          },
+          {
+            "token": "kiorex-api",
+            "hits": 33
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 32
+          },
+          {
+            "token": "kiorex-ops",
+            "hits": 29
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 23
+          },
+          {
+            "token": "kiorex-mobile",
+            "hits": 17
+          },
+          {
+            "token": "../../../kiorex-account/node_modules/axe-core/axe.min.js",
+            "hits": 17
+          },
+          {
+            "token": "kiorex-web",
+            "hits": 13
+          },
+          {
+            "token": "/kiorex-platform/",
+            "hits": 5
+          },
+          {
+            "token": "kiorex-pay-contract",
+            "hits": 5
+          },
+          {
+            "token": "../api/openapi/kiorex-api.v1.openapi.json",
+            "hits": 4
+          }
+        ],
+        "infra-name": [
+          {
+            "token": "kiorex-platform",
+            "hits": 62
+          },
+          {
+            "token": "Kiorex",
+            "hits": 25
+          },
+          {
+            "token": "/kiorex/prod/stripe-secret-key",
+            "hits": 20
+          },
+          {
+            "token": "kiorex-platform/package-lock.json",
+            "hits": 7
+          },
+          {
+            "token": "/kiorex/test/paymob-api-key",
+            "hits": 7
+          },
+          {
+            "token": "/kiorex/test/paymob-secret-key",
+            "hits": 7
+          },
+          {
+            "token": "/kiorex/dev/a",
+            "hits": 6
+          },
+          {
+            "token": "/kiorex/",
+            "hits": 6
+          },
+          {
+            "token": "kiorex_platform",
+            "hits": 5
+          },
+          {
+            "token": "/kiorex/prod/whatsapp_token",
+            "hits": 5
+          },
+          {
+            "token": "local.is_kiorex_platform",
+            "hits": 5
+          },
+          {
+            "token": "kiorex_platform_test",
+            "hits": 4
+          }
+        ],
+        "header": [
+          {
+            "token": "x-kiorex-market",
+            "hits": 49
+          },
+          {
+            "token": "X-Kiorex-Assist",
+            "hits": 19
+          },
+          {
+            "token": "X-Kiorex-Market",
+            "hits": 14
+          },
+          {
+            "token": "X-Kiorex-Product-Key",
+            "hits": 12
+          },
+          {
+            "token": "x-kiorex-signature",
+            "hits": 7
+          },
+          {
+            "token": "x-kiorex-enrolment",
+            "hits": 6
+          },
+          {
+            "token": "x-kiorex-assist",
+            "hits": 5
+          },
+          {
+            "token": "x-kiorex-product-key",
+            "hits": 4
+          },
+          {
+            "token": "x-kiorex-branch-id",
+            "hits": 2
+          },
+          {
+            "token": "x-kiorex-app-links",
+            "hits": 2
+          },
+          {
+            "token": "X-Kiorex-Signature",
+            "hits": 1
+          },
+          {
+            "token": "X-Kiorex-App-Links",
+            "hits": 1
+          }
+        ],
+        "domain": [
+          {
+            "token": "//kiorex.com",
+            "hits": 31
+          },
+          {
+            "token": "kiorex.com",
+            "hits": 30
+          },
+          {
+            "token": "kiorex.comms_ingress",
+            "hits": 22
+          },
+          {
+            "token": "//book.kiorex.com",
+            "hits": 15
+          },
+          {
+            "token": "//kiorex.com/",
+            "hits": 11
+          },
+          {
+            "token": "no-reply@kiorex.com",
+            "hits": 9
+          },
+          {
+            "token": "//kiorex.com/r/AB12CD34",
+            "hits": 9
+          },
+          {
+            "token": "kiorex.comms_web_push",
+            "hits": 8
+          },
+          {
+            "token": "book.kiorex.com",
+            "hits": 7
+          },
+          {
+            "token": "//kiorex.com/ar/eg/invite/7K3M9QPX",
+            "hits": 7
+          },
+          {
+            "token": "test.kiorex.com",
+            "hits": 6
+          },
+          {
+            "token": "www.kiorex.com",
+            "hits": 6
+          }
+        ],
+        "historical": [
+          {
+            "token": "Kiorex",
+            "hits": 12
+          },
+          {
+            "token": "kiorex-platform/apps/api/src/growth/experiments/",
+            "hits": 1
+          }
+        ],
+        "bundle-id": [
+          {
+            "token": "com.kiorex.app",
+            "hits": 10
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "@kiorex/mobile",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-contracts-1.83.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.23.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-erx-core-0.4.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-patient-identity-0.3.2.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.2.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/contracts",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "clinics-management": {
+      "ref": "HEAD",
+      "sha": "366b513c10fa52d7fdaef60e08c512e754ebda21",
+      "classes": {
+        "brand-text": 1268,
+        "other": 1784,
+        "repo-ref": 120,
+        "env": 947,
+        "infra-name": 134,
+        "doc": 1332,
+        "historical": 15,
+        "package": 198,
+        "domain": 120,
+        "code-identifier": 1385,
+        "flag-or-contract-id": 204,
+        "db": 389,
+        "header": 8,
+        "lockfile": 20
+      },
+      "files": {
+        "brand-text": 453,
+        "other": 458,
+        "repo-ref": 71,
+        "env": 238,
+        "infra-name": 45,
+        "doc": 97,
+        "historical": 2,
+        "package": 139,
+        "domain": 97,
+        "code-identifier": 238,
+        "flag-or-contract-id": 71,
+        "db": 45,
+        "header": 6,
+        "lockfile": 1
+      },
+      "topTokens": {
+        "brand-text": [
+          {
+            "token": "Kiorex",
+            "hits": 983
+          },
+          {
+            "token": "kiorex",
+            "hits": 237
+          },
+          {
+            "token": "Kiorex.",
+            "hits": 17
+          },
+          {
+            "token": "Kiorex-sourced",
+            "hits": 8
+          },
+          {
+            "token": "Kiorex-verified",
+            "hits": 4
+          },
+          {
+            "token": "Kiorex-originated",
+            "hits": 3
+          },
+          {
+            "token": "Kiorex-bookable",
+            "hits": 3
+          },
+          {
+            "token": "Kiorex/Kiorly",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-hosted",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-channel",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex/Passport",
+            "hits": 1
+          },
+          {
+            "token": "Kiorex-listed",
+            "hits": 1
+          }
+        ],
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 668
+          },
+          {
+            "token": "kiorex",
+            "hits": 31
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 19
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 18
+          },
+          {
+            "token": "Kiorex.",
+            "hits": 14
+          },
+          {
+            "token": "KIOREX_PAY",
+            "hits": 13
+          },
+          {
+            "token": "KIOREX_MARKETPLACE",
+            "hits": 11
+          },
+          {
+            "token": "KIOREX",
+            "hits": 10
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 8
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 8
+          },
+          {
+            "token": "KIOREX_OUTBOX_WEBHOOK_SECRET",
+            "hits": 8
+          },
+          {
+            "token": "KIOREX_CONNECTOR.md",
+            "hits": 8
+          }
+        ],
+        "other": [
+          {
+            "token": "KIOREX",
+            "hits": 180
+          },
+          {
+            "token": "/kiorex",
+            "hits": 49
+          },
+          {
+            "token": "prisma.kiorexCommissionCharge.findUniqueOrThrow",
+            "hits": 24
+          },
+          {
+            "token": "waiting_kiorex",
+            "hits": 22
+          },
+          {
+            "token": "connect_kiorex",
+            "hits": 22
+          },
+          {
+            "token": "KIOREX-",
+            "hits": 17
+          },
+          {
+            "token": "prisma.kiorexCommissionRate.create",
+            "hits": 16
+          },
+          {
+            "token": "this.prisma.kiorexCommissionCharge.findMany",
+            "hits": 15
+          },
+          {
+            "token": "owner.na@demo.kiorex.test",
+            "hits": 12
+          },
+          {
+            "token": "../kiorex/commission-charge.service",
+            "hits": 12
+          },
+          {
+            "token": "kiorex-commissions-panel",
+            "hits": 12
+          },
+          {
+            "token": "prisma.kiorexCommissionCharge.count",
+            "hits": 11
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexStatus",
+            "hits": 145
+          },
+          {
+            "token": "KiorexCommissionCharge",
+            "hits": 19
+          },
+          {
+            "token": "kiorexConnect",
+            "hits": 17
+          },
+          {
+            "token": "linkedToKiorex",
+            "hits": 15
+          },
+          {
+            "token": "KiorexModule",
+            "hits": 15
+          },
+          {
+            "token": "kiorexConnectStatus",
+            "hits": 15
+          },
+          {
+            "token": "kiorexExcludedFromMarketplace",
+            "hits": 14
+          },
+          {
+            "token": "kiorexPatientCount",
+            "hits": 14
+          },
+          {
+            "token": "kiorexOnly",
+            "hits": 12
+          },
+          {
+            "token": "verifiedByKiorex",
+            "hits": 11
+          },
+          {
+            "token": "ensureKiorexDevIntegration",
+            "hits": 11
+          },
+          {
+            "token": "notifyKiorexBooking",
+            "hits": 11
+          }
+        ],
+        "db": [
+          {
+            "token": "Kiorex",
+            "hits": 109
+          },
+          {
+            "token": "KiorexCommissionCharge",
+            "hits": 29
+          },
+          {
+            "token": "KiorexCommissionDecision",
+            "hits": 23
+          },
+          {
+            "token": "KiorexCommissionRate",
+            "hits": 9
+          },
+          {
+            "token": "KIOREX",
+            "hits": 7
+          },
+          {
+            "token": "KiorexRating",
+            "hits": 7
+          },
+          {
+            "token": "KiorexReview",
+            "hits": 7
+          },
+          {
+            "token": "KiorexImportBatch",
+            "hits": 7
+          },
+          {
+            "token": "KiorexImportItem",
+            "hits": 7
+          },
+          {
+            "token": "KiorexProfileViewDaily",
+            "hits": 6
+          },
+          {
+            "token": "KiorexIdentityLink",
+            "hits": 6
+          },
+          {
+            "token": "KiorexImportOrg",
+            "hits": 6
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/engines",
+            "hits": 82
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 41
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 28
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 13
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 12
+          },
+          {
+            "token": "@kiorex/health-twin/contracts",
+            "hits": 5
+          },
+          {
+            "token": "@kiorex/pay-contract/psp-vendors",
+            "hits": 4
+          },
+          {
+            "token": "@kiorex/contracts/package.json",
+            "hits": 3
+          },
+          {
+            "token": "@kiorex/pay-contract/client",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/engines/package.json",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/contracts/openapi/kiorex-provider-onboarding.v1.openapi.json",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/health-twin/assets/sagitta-classic-v1.nowasm.manifest.json",
+            "hits": 1
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_PAY",
+            "hits": 70
+          },
+          {
+            "token": "BookingSource.KIOREX_MARKETPLACE",
+            "hits": 65
+          },
+          {
+            "token": "KIOREX_MARKETPLACE",
+            "hits": 51
+          },
+          {
+            "token": "KIOREX_WHATSAPP",
+            "hits": 49
+          },
+          {
+            "token": "KIOREX_FEES",
+            "hits": 33
+          },
+          {
+            "token": "KIOREX_OIDC_ISSUER",
+            "hits": 24
+          },
+          {
+            "token": "BookingSource.KIOREX_WHATSAPP",
+            "hits": 19
+          },
+          {
+            "token": "KIOREX_LEAD_SIGNING_SECRET",
+            "hits": 18
+          },
+          {
+            "token": "KIOREX_OUTBOX_WEBHOOK_SECRET",
+            "hits": 17
+          },
+          {
+            "token": "KiorlyLineType.KIOREX_COMMISSION",
+            "hits": 17
+          },
+          {
+            "token": "process.env.KIOREX_OUTBOX_WEBHOOK_SECRET",
+            "hits": 17
+          },
+          {
+            "token": "KIOREX_OIDC_CLIENT_SECRET",
+            "hits": 16
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-contracts",
+            "hits": 40
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 31
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 5
+          },
+          {
+            "token": "kiorex-api",
+            "hits": 3
+          },
+          {
+            "token": "./kiorex-marketplace-gate",
+            "hits": 3
+          },
+          {
+            "token": "kiorex-workspace",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-platform/apps/api/prisma/demo",
+            "hits": 2
+          },
+          {
+            "token": "vendor/kiorex-contracts-",
+            "hits": 2
+          },
+          {
+            "token": "../../../../../kiorex-contracts/events",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-account/packages/unified-login/unified-sign-in.tsx.",
+            "hits": 2
+          },
+          {
+            "token": "/Users/shall/Documents/Peraonal/Work/kiorex-v2/",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2",
+            "hits": 1
+          }
+        ],
+        "infra-name": [
+          {
+            "token": "Kiorex",
+            "hits": 26
+          },
+          {
+            "token": "/kiorex/growth",
+            "hits": 18
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 13
+          },
+          {
+            "token": "/kiorex/connect",
+            "hits": 12
+          },
+          {
+            "token": "kiorex",
+            "hits": 6
+          },
+          {
+            "token": "alias/kiorex-tofu-state",
+            "hits": 4
+          },
+          {
+            "token": "aws-kiorex-profile",
+            "hits": 3
+          },
+          {
+            "token": "/kiorex/booking-link",
+            "hits": 3
+          },
+          {
+            "token": "/kiorex/commission-decisions",
+            "hits": 2
+          },
+          {
+            "token": "/kiorex/commission-statement",
+            "hits": 2
+          },
+          {
+            "token": "/kiorex/overview",
+            "hits": 2
+          },
+          {
+            "token": "/kiorex/settings",
+            "hits": 2
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "clinic.kiorex_listing",
+            "hits": 17
+          },
+          {
+            "token": "kiorex_profile",
+            "hits": 15
+          },
+          {
+            "token": "kiorex_progress",
+            "hits": 10
+          },
+          {
+            "token": "kiorex.depositPaid",
+            "hits": 9
+          },
+          {
+            "token": "kiorex_booking",
+            "hits": 9
+          },
+          {
+            "token": "kiorex.homeCard",
+            "hits": 9
+          },
+          {
+            "token": "push.kiorex_booking_skipped_no_vapid",
+            "hits": 7
+          },
+          {
+            "token": "kiorex.passport.failed",
+            "hits": 7
+          },
+          {
+            "token": "kiorex.marketplace",
+            "hits": 6
+          },
+          {
+            "token": "kiorex_marketplace_fees",
+            "hits": 6
+          },
+          {
+            "token": "kiorex.depositLinkPaid",
+            "hits": 3
+          },
+          {
+            "token": "kiorex.listing.billing_resumed",
+            "hits": 3
+          }
+        ],
+        "historical": [
+          {
+            "token": "Kiorex",
+            "hits": 12
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.telemedicine",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 1
+          }
+        ],
+        "domain": [
+          {
+            "token": "kiorex.commission_dispute.resolved",
+            "hits": 5
+          },
+          {
+            "token": "kiorex.comms_ingress",
+            "hits": 3
+          },
+          {
+            "token": "kiorex.commission_dispute.opened",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.commission_charge.dispute_approved",
+            "hits": 2
+          },
+          {
+            "token": "//book.kiorex.com",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.commission_charge.created",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.commission_charge.adjusted",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.commission_decision.override",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.commission_dispute.owner_notified",
+            "hits": 2
+          },
+          {
+            "token": "//contracts.kiorex.com/events/APPOINTMENT_CONFIRMED.schema.json",
+            "hits": 1
+          },
+          {
+            "token": "//contracts.kiorex.com/events/APPOINTMENT_RESCHEDULED.schema.json",
+            "hits": 1
+          },
+          {
+            "token": "//contracts.kiorex.com/events/AssessmentScored.schema.json",
+            "hits": 1
+          }
+        ],
+        "header": [
+          {
+            "token": "X-Kiorex-Product-Key",
+            "hits": 4
+          },
+          {
+            "token": "X-Kiorex-Enrolment",
+            "hits": 4
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-contracts-1.85.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-erx-core-0.5.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-patient-identity-0.3.2.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.3.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "vendor/kiorex-contracts-1.85.0.tgz",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorly-pharmacy": {
+      "ref": "HEAD",
+      "sha": "fdd2c207b6a2043b9198bf820c868e2490198aed",
+      "classes": {
+        "brand-text": 436,
+        "env": 314,
+        "repo-ref": 46,
+        "other": 570,
+        "infra-name": 50,
+        "domain": 19,
+        "doc": 491,
+        "code-identifier": 434,
+        "header": 37,
+        "package": 242,
+        "db": 113,
+        "flag-or-contract-id": 101,
+        "lockfile": 20
+      },
+      "files": {
+        "brand-text": 183,
+        "env": 92,
+        "repo-ref": 29,
+        "other": 131,
+        "infra-name": 17,
+        "domain": 9,
+        "doc": 22,
+        "code-identifier": 82,
+        "header": 27,
+        "package": 168,
+        "db": 14,
+        "flag-or-contract-id": 37,
+        "lockfile": 1
+      },
+      "topTokens": {
+        "brand-text": [
+          {
+            "token": "Kiorex",
+            "hits": 364
+          },
+          {
+            "token": "kiorex",
+            "hits": 51
+          },
+          {
+            "token": "Kiorex.",
+            "hits": 9
+          },
+          {
+            "token": "Kiorex-hosted",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-connected",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-held",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-orders",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-side",
+            "hits": 1
+          },
+          {
+            "token": "Kiorex-prepaid",
+            "hits": 1
+          },
+          {
+            "token": "Kiorex/Kiorly",
+            "hits": 1
+          },
+          {
+            "token": "Kiorex-verified",
+            "hits": 1
+          }
+        ],
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 255
+          },
+          {
+            "token": "pharmacy.kiorex_orders",
+            "hits": 22
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 17
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 12
+          },
+          {
+            "token": "Kiorex.",
+            "hits": 9
+          },
+          {
+            "token": "KIOREX_MODE",
+            "hits": 7
+          },
+          {
+            "token": "kiorex",
+            "hits": 6
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 6
+          },
+          {
+            "token": "/kiorex-orders/",
+            "hits": 5
+          },
+          {
+            "token": "kiorex.pharmacy_orders",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_FLAGS_URL",
+            "hits": 4
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 4
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/engines",
+            "hits": 105
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 103
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 9
+          },
+          {
+            "token": "@kiorex/engines/testkit",
+            "hits": 9
+          },
+          {
+            "token": "@kiorex/pay-contract/client",
+            "hits": 7
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 5
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/contracts/package.json",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/contracts/events/index.json",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/contracts/events/",
+            "hits": 1
+          }
+        ],
+        "db": [
+          {
+            "token": "Kiorex",
+            "hits": 46
+          },
+          {
+            "token": "KiorexOrder",
+            "hits": 11
+          },
+          {
+            "token": "KiorexOrderStatus",
+            "hits": 5
+          },
+          {
+            "token": "KIOREX",
+            "hits": 5
+          },
+          {
+            "token": "KiorexOrderLine",
+            "hits": 5
+          },
+          {
+            "token": "KiorexCommissionRateView",
+            "hits": 5
+          },
+          {
+            "token": "KiorexRxToken",
+            "hits": 4
+          },
+          {
+            "token": "kiorexPassportRef",
+            "hits": 4
+          },
+          {
+            "token": "kiorexOrderRef",
+            "hits": 2
+          },
+          {
+            "token": "kiorexOrderId",
+            "hits": 2
+          },
+          {
+            "token": "kiorexBaseUrl",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex/Kiorly",
+            "hits": 2
+          }
+        ],
+        "other": [
+          {
+            "token": "/api/v1/kiorex-orders/",
+            "hits": 39
+          },
+          {
+            "token": "KIOREX",
+            "hits": 31
+          },
+          {
+            "token": "t.prisma.kiorexOrder.findFirstOrThrow",
+            "hits": 24
+          },
+          {
+            "token": "kiorex-connect",
+            "hits": 22
+          },
+          {
+            "token": "/api/v1/webhooks/kiorex",
+            "hits": 20
+          },
+          {
+            "token": "waiting_kiorex",
+            "hits": 17
+          },
+          {
+            "token": "/api/v1/kiorex-orders/settings/",
+            "hits": 16
+          },
+          {
+            "token": "/kiorex-connect",
+            "hits": 15
+          },
+          {
+            "token": "kiorex-orders",
+            "hits": 13
+          },
+          {
+            "token": "connect_kiorex",
+            "hits": 12
+          },
+          {
+            "token": "/api/v1/kiorex-orders",
+            "hits": 10
+          },
+          {
+            "token": "kiorex-home",
+            "hits": 9
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "pharmacy.kiorex_orders",
+            "hits": 36
+          },
+          {
+            "token": "kiorex_orders",
+            "hits": 11
+          },
+          {
+            "token": "kiorex.order.cancel",
+            "hits": 9
+          },
+          {
+            "token": "kiorex.erx",
+            "hits": 9
+          },
+          {
+            "token": "kiorex.order",
+            "hits": 5
+          },
+          {
+            "token": "kiorex.listen",
+            "hits": 4
+          },
+          {
+            "token": "kiorex.address",
+            "hits": 4
+          },
+          {
+            "token": "kiorex.close",
+            "hits": 4
+          },
+          {
+            "token": "rx.kiorex_recheck_withdrawn",
+            "hits": 2
+          },
+          {
+            "token": "kiorex_listing.paused",
+            "hits": 2
+          },
+          {
+            "token": "kiorex_listing.resumed",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.reference-feed.v1",
+            "hits": 2
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_LEAD_SIGNING_SECRET",
+            "hits": 19
+          },
+          {
+            "token": "KIOREX_PREPAID",
+            "hits": 13
+          },
+          {
+            "token": "process.env.KIOREX_MODE",
+            "hits": 13
+          },
+          {
+            "token": "KIOREX_UPLOAD",
+            "hits": 11
+          },
+          {
+            "token": "KIOREX_MODE",
+            "hits": 9
+          },
+          {
+            "token": "process.env.KIOREX_PRODUCT_SECRET",
+            "hits": 9
+          },
+          {
+            "token": "KIOREX_NOT_CONNECTED",
+            "hits": 9
+          },
+          {
+            "token": "process.env.KIOREX_PLANS_ADMIN_CLIENT_KEY",
+            "hits": 9
+          },
+          {
+            "token": "KIOREX_UNREACHABLE",
+            "hits": 8
+          },
+          {
+            "token": "KIOREX_ORDER_FEE_RATE",
+            "hits": 7
+          },
+          {
+            "token": "KIOREX_REFERENCE_FEED_URL",
+            "hits": 7
+          },
+          {
+            "token": "KIOREX_ORDER",
+            "hits": 6
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexBaseUrl",
+            "hits": 19
+          },
+          {
+            "token": "kiorexPatientRef",
+            "hits": 19
+          },
+          {
+            "token": "KiorexOrder",
+            "hits": 18
+          },
+          {
+            "token": "kiorexConnect",
+            "hits": 12
+          },
+          {
+            "token": "linkedToKiorex",
+            "hits": 10
+          },
+          {
+            "token": "kiorexPassportRef",
+            "hits": 8
+          },
+          {
+            "token": "kiorexOrders",
+            "hits": 7
+          },
+          {
+            "token": "kiorexConnect.step.",
+            "hits": 7
+          },
+          {
+            "token": "kiorexOrderRef",
+            "hits": 6
+          },
+          {
+            "token": "kiorexOrderId",
+            "hits": 5
+          },
+          {
+            "token": "kiorexOrders30d",
+            "hits": 5
+          },
+          {
+            "token": "KiorexOrderLine",
+            "hits": 4
+          }
+        ],
+        "infra-name": [
+          {
+            "token": "Kiorex",
+            "hits": 17
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 10
+          },
+          {
+            "token": "alias/kiorex-tofu-state",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-account/config/idp.json",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-platform/scripts/setup-partner-lead-secret.sh",
+            "hits": 2
+          },
+          {
+            "token": "/kiorex-platform/staging/partner-lead-signing.",
+            "hits": 2
+          },
+          {
+            "token": "local.is_kiorex_platform",
+            "hits": 2
+          },
+          {
+            "token": "/kiorly-pharmacy/staging/kiorex-lead-signing",
+            "hits": 2
+          },
+          {
+            "token": "playwright.kiorex-tab.config.ts",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-tofu-state-prod-euc1",
+            "hits": 1
+          },
+          {
+            "token": "/kiorly-pharmacy/prod/kiorex-lead-signing.",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-tofu-state-staging-euc1",
+            "hits": 1
+          }
+        ],
+        "header": [
+          {
+            "token": "x-kiorex-branch-id",
+            "hits": 14
+          },
+          {
+            "token": "x-kiorex-product-key",
+            "hits": 9
+          },
+          {
+            "token": "x-kiorex-signature",
+            "hits": 5
+          },
+          {
+            "token": "X-Kiorex-Product-Key",
+            "hits": 3
+          },
+          {
+            "token": "X-Kiorex-Enrolment",
+            "hits": 2
+          },
+          {
+            "token": "X-Kiorex-Signature",
+            "hits": 2
+          },
+          {
+            "token": "X-Kiorex-Org-Id",
+            "hits": 1
+          },
+          {
+            "token": "X-Kiorex-Branch-Id",
+            "hits": 1
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-api",
+            "hits": 10
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 9
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 8
+          },
+          {
+            "token": "kiorex-account/config/seed-users.json",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-contracts-",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-account/packages/unified-login/unified-sign-in.tsx.",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-api-origin",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-erx-core-0.4.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-patient-identity-0.3.2.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.2.0.tgz",
+            "hits": 1
+          }
+        ],
+        "domain": [
+          {
+            "token": "shall@kiorex.com",
+            "hits": 7
+          },
+          {
+            "token": "kiorex.commission_statement.printed",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.commission_statement.exported",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.comms",
+            "hits": 2
+          },
+          {
+            "token": "//schemas.kiorex.com/event/subject.deleted",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.comms_ingress",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.commission_rate.received",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.commission_statement.viewed",
+            "hits": 1
+          },
+          {
+            "token": "//account.kiorex.com",
+            "hits": 1
+          },
+          {
+            "token": "//account.staging.kiorex.com",
+            "hits": 1
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-erx-core-0.4.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-patient-identity-0.3.2.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.2.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorly-lab": {
+      "ref": "HEAD",
+      "sha": "b66a0e81a0fbb1741c4b0688f40383ac2fb410f2",
+      "classes": {
+        "brand-text": 343,
+        "env": 474,
+        "repo-ref": 55,
+        "other": 336,
+        "infra-name": 51,
+        "domain": 24,
+        "doc": 399,
+        "code-identifier": 366,
+        "header": 17,
+        "package": 195,
+        "db": 64,
+        "flag-or-contract-id": 51,
+        "lockfile": 16
+      },
+      "files": {
+        "brand-text": 165,
+        "env": 124,
+        "repo-ref": 39,
+        "other": 97,
+        "infra-name": 17,
+        "domain": 13,
+        "doc": 21,
+        "code-identifier": 67,
+        "header": 10,
+        "package": 137,
+        "db": 13,
+        "flag-or-contract-id": 25,
+        "lockfile": 1
+      },
+      "topTokens": {
+        "brand-text": [
+          {
+            "token": "Kiorex",
+            "hits": 288
+          },
+          {
+            "token": "kiorex",
+            "hits": 35
+          },
+          {
+            "token": "Kiorex.",
+            "hits": 10
+          },
+          {
+            "token": "Kiorex-sourced",
+            "hits": 3
+          },
+          {
+            "token": "Kiorex-hosted",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-connected",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex/Clinic",
+            "hits": 1
+          },
+          {
+            "token": "Kiorex-owned",
+            "hits": 1
+          },
+          {
+            "token": "Kiorex-",
+            "hits": 1
+          }
+        ],
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 209
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 18
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 12
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 10
+          },
+          {
+            "token": "KIOREX_BOOKING",
+            "hits": 8
+          },
+          {
+            "token": "lab.kiorex_bookings",
+            "hits": 8
+          },
+          {
+            "token": "KIOREX_MODE",
+            "hits": 5
+          },
+          {
+            "token": "kiorex.lab_bookings",
+            "hits": 5
+          },
+          {
+            "token": "kl_dev_kiorex",
+            "hits": 3
+          },
+          {
+            "token": "Kiorex-side",
+            "hits": 3
+          },
+          {
+            "token": "kiorexBaseUrl",
+            "hits": 3
+          },
+          {
+            "token": "KIOREX_OIDC_ISSUER",
+            "hits": 3
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/engines",
+            "hits": 88
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 75
+          },
+          {
+            "token": "@kiorex/engines/testkit",
+            "hits": 10
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 8
+          },
+          {
+            "token": "@kiorex/pay-contract/client",
+            "hits": 7
+          },
+          {
+            "token": "@kiorex/contracts/package.json",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/contracts/",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/contracts/flags/catalogue.json",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/contracts/flags/safety-never-flags.json",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/contracts/openapi/kiorly-lab.v1.openapi.json",
+            "hits": 1
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_BOOKING",
+            "hits": 86
+          },
+          {
+            "token": "KIOREX_VAULT",
+            "hits": 73
+          },
+          {
+            "token": "KIOREX_LEAD_SIGNING_SECRET",
+            "hits": 19
+          },
+          {
+            "token": "process.env.KIOREX_PRODUCT_SECRET",
+            "hits": 15
+          },
+          {
+            "token": "process.env.KIOREX_PRODUCT_KEY",
+            "hits": 13
+          },
+          {
+            "token": "process.env.KIOREX_MODE",
+            "hits": 12
+          },
+          {
+            "token": "process.env.KIOREX_OIDC_ISSUER",
+            "hits": 11
+          },
+          {
+            "token": "KIOREX_OIDC_ISSUER",
+            "hits": 9
+          },
+          {
+            "token": "KIOREX_MODE",
+            "hits": 9
+          },
+          {
+            "token": "KIOREX_NOT_CONNECTED",
+            "hits": 9
+          },
+          {
+            "token": "process.env.KIOREX_PLANS_ADMIN_CLIENT_KEY",
+            "hits": 9
+          },
+          {
+            "token": "process.env.KIOREX_FLAGS_URL",
+            "hits": 7
+          }
+        ],
+        "db": [
+          {
+            "token": "Kiorex",
+            "hits": 35
+          },
+          {
+            "token": "KiorexCommissionRateView",
+            "hits": 5
+          },
+          {
+            "token": "kiorexIntakeKeyEnc",
+            "hits": 4
+          },
+          {
+            "token": "kiorexPassportRef",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX",
+            "hits": 2
+          },
+          {
+            "token": "kiorexBaseUrl",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 1
+          },
+          {
+            "token": "KiorexConnect",
+            "hits": 1
+          },
+          {
+            "token": "kiorex_connect.state",
+            "hits": 1
+          },
+          {
+            "token": "KiorexCommissionRateView_pkey",
+            "hits": 1
+          },
+          {
+            "token": "KiorexCommissionRateView_orgId_key",
+            "hits": 1
+          },
+          {
+            "token": "KiorexCommissionRateView_orgId_fkey",
+            "hits": 1
+          }
+        ],
+        "other": [
+          {
+            "token": "KIOREX",
+            "hits": 34
+          },
+          {
+            "token": "kiorex-connect",
+            "hits": 19
+          },
+          {
+            "token": "waiting_kiorex",
+            "hits": 15
+          },
+          {
+            "token": "connect_kiorex",
+            "hits": 13
+          },
+          {
+            "token": "/kiorex-connect",
+            "hits": 13
+          },
+          {
+            "token": "kiorex-home",
+            "hits": 9
+          },
+          {
+            "token": "r.kiorexPatientRef",
+            "hits": 7
+          },
+          {
+            "token": "p.kiorexPassportRef",
+            "hits": 7
+          },
+          {
+            "token": "kiorex-home-card",
+            "hits": 6
+          },
+          {
+            "token": "./kiorex-connect.service",
+            "hits": 5
+          },
+          {
+            "token": "./kiorex-connect.core",
+            "hits": 5
+          },
+          {
+            "token": "//kiorex.test",
+            "hits": 5
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexPatientRef",
+            "hits": 22
+          },
+          {
+            "token": "kiorexBaseUrl",
+            "hits": 14
+          },
+          {
+            "token": "linkedToKiorex",
+            "hits": 10
+          },
+          {
+            "token": "KiorexConnect",
+            "hits": 8
+          },
+          {
+            "token": "kiorexPassportRef",
+            "hits": 8
+          },
+          {
+            "token": "kiorexConnect",
+            "hits": 7
+          },
+          {
+            "token": "kiorexConnect.step.",
+            "hits": 7
+          },
+          {
+            "token": "kiorexSink",
+            "hits": 6
+          },
+          {
+            "token": "kiorexIntakeKeyEnc",
+            "hits": 5
+          },
+          {
+            "token": "kiorexOrders30d",
+            "hits": 5
+          },
+          {
+            "token": "liveOnKiorex",
+            "hits": 4
+          },
+          {
+            "token": "KiorexListing",
+            "hits": 4
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-contracts",
+            "hits": 20
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 10
+          },
+          {
+            "token": "kiorex-api",
+            "hits": 9
+          },
+          {
+            "token": "kiorex-account/packages/unified-login/unified-sign-in.tsx.",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-api-origin",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-patient-identity-0.3.2.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.3.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-web",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-platform/apps/api/src/common/demo-data.ts",
+            "hits": 1
+          }
+        ],
+        "infra-name": [
+          {
+            "token": "Kiorex",
+            "hits": 18
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 10
+          },
+          {
+            "token": "alias/kiorex-tofu-state",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-account/config/idp.json",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-platform/scripts/setup-partner-lead-secret.sh",
+            "hits": 2
+          },
+          {
+            "token": "/kiorex-platform/staging/partner-lead-signing.",
+            "hits": 2
+          },
+          {
+            "token": "local.is_kiorex_platform",
+            "hits": 2
+          },
+          {
+            "token": "/kiorly-lab/staging/kiorex-lead-signing",
+            "hits": 2
+          },
+          {
+            "token": "playwright.kiorex-tab.config.ts",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-tofu-state-prod-euc1",
+            "hits": 1
+          },
+          {
+            "token": "/kiorly-lab/prod/kiorex-lead-signing.",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-tofu-state-staging-euc1",
+            "hits": 1
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "lab.kiorex_bookings",
+            "hits": 11
+          },
+          {
+            "token": "kiorex_connect.state",
+            "hits": 8
+          },
+          {
+            "token": "kiorex_bookings",
+            "hits": 7
+          },
+          {
+            "token": "kiorex_listing.paused",
+            "hits": 4
+          },
+          {
+            "token": "kiorex_listing.resumed",
+            "hits": 3
+          },
+          {
+            "token": "kiorex.total",
+            "hits": 3
+          },
+          {
+            "token": "report.kiorex_delivery_held",
+            "hits": 2
+          },
+          {
+            "token": "report.kiorex_delivery_resolved",
+            "hits": 2
+          },
+          {
+            "token": "kiorex_booking",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.reference-feed.v1",
+            "hits": 2
+          },
+          {
+            "token": "kiorex_connect.credentials_rotated",
+            "hits": 1
+          },
+          {
+            "token": "kiorex_connect.requested",
+            "hits": 1
+          }
+        ],
+        "header": [
+          {
+            "token": "x-kiorex-product-key",
+            "hits": 8
+          },
+          {
+            "token": "x-kiorex-signature",
+            "hits": 3
+          },
+          {
+            "token": "X-Kiorex-Product-Key",
+            "hits": 2
+          },
+          {
+            "token": "X-Kiorex-Enrolment",
+            "hits": 2
+          },
+          {
+            "token": "X-Kiorex-Signature",
+            "hits": 2
+          }
+        ],
+        "domain": [
+          {
+            "token": "shall@kiorex.com",
+            "hits": 7
+          },
+          {
+            "token": "kiorex.comms_ingress",
+            "hits": 6
+          },
+          {
+            "token": "kiorex.commission_statement.printed",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.commission_statement.exported",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.completed",
+            "hits": 2
+          },
+          {
+            "token": "//schemas.kiorex.com/event/subject.deleted",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.commission_rate.received",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.commission_statement.viewed",
+            "hits": 1
+          },
+          {
+            "token": "//account.kiorex.com",
+            "hits": 1
+          },
+          {
+            "token": "//account.staging.kiorex.com",
+            "hits": 1
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-patient-identity-0.3.2.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.3.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/engines",
+            "hits": 1
+          },
+          {
+            "token": "vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorly-radiology": {
+      "ref": "HEAD",
+      "sha": "f0977ac5dbdc4fac82f6b06747a14bc8ffa73daa",
+      "classes": {
+        "brand-text": 261,
+        "env": 142,
+        "package": 163,
+        "other": 139,
+        "doc": 33,
+        "db": 23,
+        "repo-ref": 35,
+        "flag-or-contract-id": 44,
+        "code-identifier": 63,
+        "header": 3,
+        "lockfile": 18,
+        "domain": 1
+      },
+      "files": {
+        "brand-text": 87,
+        "env": 33,
+        "package": 93,
+        "other": 46,
+        "doc": 3,
+        "db": 9,
+        "repo-ref": 24,
+        "flag-or-contract-id": 20,
+        "code-identifier": 21,
+        "header": 2,
+        "lockfile": 1,
+        "domain": 1
+      },
+      "topTokens": {
+        "brand-text": [
+          {
+            "token": "Kiorex",
+            "hits": 157
+          },
+          {
+            "token": "kiorex",
+            "hits": 104
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/engines",
+            "hits": 81
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 55
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 10
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 6
+          },
+          {
+            "token": "@kiorex/pay-contract/client",
+            "hits": 3
+          },
+          {
+            "token": "@kiorex/contracts/flags/catalogue.json",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/contracts/package.json",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/engines/testkit",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/contracts/openapi/kiorly-radiology-partner.v1.openapi.json",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract/package.json",
+            "hits": 1
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "kiorex_passport_ref",
+            "hits": 27
+          },
+          {
+            "token": "row.kiorex_passport_ref",
+            "hits": 4
+          },
+          {
+            "token": "kiorex_connect",
+            "hits": 3
+          },
+          {
+            "token": "kiorex_source_ref",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.partner-handshake.v1",
+            "hits": 2
+          },
+          {
+            "token": "p.kiorex_passport_ref",
+            "hits": 1
+          },
+          {
+            "token": "b.kiorex_source_ref",
+            "hits": 1
+          },
+          {
+            "token": "kiorex_review",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.reference-feed.v1",
+            "hits": 1
+          },
+          {
+            "token": "kiorex_platform",
+            "hits": 1
+          },
+          {
+            "token": "kiorex_account/.test",
+            "hits": 1
+          }
+        ],
+        "other": [
+          {
+            "token": "KIOREX",
+            "hits": 26
+          },
+          {
+            "token": "g.kiorexPatientRef",
+            "hits": 6
+          },
+          {
+            "token": "./kiorex-passport.client.ts",
+            "hits": 4
+          },
+          {
+            "token": "i.kiorexPatientRef",
+            "hits": 4
+          },
+          {
+            "token": ".kiorex_passport_ref",
+            "hits": 3
+          },
+          {
+            "token": "/api/v1/webhooks/kiorex/communications",
+            "hits": 3
+          },
+          {
+            "token": "waiting_kiorex",
+            "hits": 3
+          },
+          {
+            "token": "o.kiorex",
+            "hits": 3
+          },
+          {
+            "token": ".kiorexPatientRef",
+            "hits": 3
+          },
+          {
+            "token": "i.kiorex",
+            "hits": 3
+          },
+          {
+            "token": "w.app.kiorexConnectGet",
+            "hits": 3
+          },
+          {
+            "token": "k.kiorexPatientRef",
+            "hits": 3
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexPatientRef",
+            "hits": 26
+          },
+          {
+            "token": "kiorexReachable",
+            "hits": 7
+          },
+          {
+            "token": "liveOnKiorex",
+            "hits": 4
+          },
+          {
+            "token": "KiorexConnectivity",
+            "hits": 4
+          },
+          {
+            "token": "kiorexReviews",
+            "hits": 3
+          },
+          {
+            "token": "byKiorexCaps",
+            "hits": 3
+          },
+          {
+            "token": "byKiorex",
+            "hits": 2
+          },
+          {
+            "token": "r.hardKiorexDependency",
+            "hits": 2
+          },
+          {
+            "token": "hardKiorexDependency",
+            "hits": 2
+          },
+          {
+            "token": "KiorexReview",
+            "hits": 2
+          },
+          {
+            "token": "f.liveOnKiorex",
+            "hits": 1
+          },
+          {
+            "token": "kiorexConnectGet",
+            "hits": 1
+          }
+        ],
+        "db": [
+          {
+            "token": "Kiorex",
+            "hits": 12
+          },
+          {
+            "token": "kiorex_passport_ref",
+            "hits": 3
+          },
+          {
+            "token": "kiorex_source_ref",
+            "hits": 3
+          },
+          {
+            "token": "kiorex",
+            "hits": 2
+          },
+          {
+            "token": "KIOREX",
+            "hits": 1
+          },
+          {
+            "token": "kiorexPatientRef",
+            "hits": 1
+          },
+          {
+            "token": "bookings_kiorex_source_ref",
+            "hits": 1
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_APP",
+            "hits": 12
+          },
+          {
+            "token": "KIOREX_PASSPORT_MODE",
+            "hits": 8
+          },
+          {
+            "token": "KIOREX_PAY_URL",
+            "hits": 7
+          },
+          {
+            "token": "env.KIOREX_PAY_URL",
+            "hits": 6
+          },
+          {
+            "token": "env.RM_KIOREX_CLIENT_KEY",
+            "hits": 6
+          },
+          {
+            "token": "RM_KIOREX_CLIENT_KEY",
+            "hits": 5
+          },
+          {
+            "token": "KIOREX_IDENTITY_URL",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_IDENTITY_PRODUCT_SECRET",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_UNAVAILABLE",
+            "hits": 4
+          },
+          {
+            "token": "env.KIOREX_IDENTITY_PRODUCT_SECRET",
+            "hits": 4
+          },
+          {
+            "token": "env.KIOREX_PAY_PRODUCT_KEY",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_API_URL",
+            "hits": 3
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-platform",
+            "hits": 12
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 6
+          },
+          {
+            "token": "../../../../kiorex-platform/node_modules/axe-core/axe.min.js",
+            "hits": 4
+          },
+          {
+            "token": "kiorex-platform-service",
+            "hits": 2
+          },
+          {
+            "token": "../../vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-patient-identity-0.3.2.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.3.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-marketplace",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-webhook-secret-0123456789abc",
+            "hits": 1
+          },
+          {
+            "token": "vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-contracts/flags/catalogue.json",
+            "hits": 1
+          }
+        ],
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 9
+          },
+          {
+            "token": "kiorex-v2/_docs/handbook/02_Architecture_and_Diagrams.md",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-handoff",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-v2/_docs/radiology/",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 2
+          },
+          {
+            "token": "mshall/kiorex-workspace",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 1
+          },
+          {
+            "token": "apps/api/src/kiorex-passport.client.ts",
+            "hits": 1
+          },
+          {
+            "token": "KIOREX_PASSPORT_MODE",
+            "hits": 1
+          },
+          {
+            "token": "KIOREX_BASE_URL",
+            "hits": 1
+          },
+          {
+            "token": "KIOREX_PARTNER_CLIENT_KEY",
+            "hits": 1
+          }
+        ],
+        "header": [
+          {
+            "token": "x-kiorex-product-key",
+            "hits": 2
+          },
+          {
+            "token": "X-Kiorex-Product-Key",
+            "hits": 1
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "@kiorex/engines",
+            "hits": 2
+          },
+          {
+            "token": "vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-patient-identity-0.3.2.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.3.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/engines",
+            "hits": 1
+          }
+        ],
+        "domain": [
+          {
+            "token": "//api.test.kiorex.com",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorly-dental": {
+      "ref": "HEAD",
+      "sha": "fbb74a942714eecf1446cb4b4d7706a0c6b5f606",
+      "classes": {
+        "brand-text": 165,
+        "env": 133,
+        "repo-ref": 27,
+        "package": 161,
+        "doc": 21,
+        "db": 7,
+        "code-identifier": 52,
+        "other": 101,
+        "flag-or-contract-id": 31,
+        "header": 2,
+        "lockfile": 22
+      },
+      "files": {
+        "brand-text": 62,
+        "env": 29,
+        "repo-ref": 13,
+        "package": 87,
+        "doc": 5,
+        "db": 5,
+        "code-identifier": 25,
+        "other": 33,
+        "flag-or-contract-id": 18,
+        "header": 2,
+        "lockfile": 1
+      },
+      "topTokens": {
+        "brand-text": [
+          {
+            "token": "Kiorex",
+            "hits": 100
+          },
+          {
+            "token": "kiorex",
+            "hits": 59
+          },
+          {
+            "token": "Kiorex-curated",
+            "hits": 4
+          },
+          {
+            "token": "Kiorex-Connect",
+            "hits": 2
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/engines",
+            "hits": 78
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 42
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 10
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 10
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 8
+          },
+          {
+            "token": "@kiorex/pay-contract/client",
+            "hits": 6
+          },
+          {
+            "token": "@kiorex/engines/testkit",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/contracts/package.json",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/contracts/notify",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/premium",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract/package.json",
+            "hits": 1
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexUserRef",
+            "hits": 22
+          },
+          {
+            "token": "kiorexReachable",
+            "hits": 7
+          },
+          {
+            "token": "kiorexReviews",
+            "hits": 4
+          },
+          {
+            "token": "liveOnKiorex",
+            "hits": 4
+          },
+          {
+            "token": "kiorexWebhook",
+            "hits": 2
+          },
+          {
+            "token": "byKiorexCaps",
+            "hits": 2
+          },
+          {
+            "token": "f.liveOnKiorex",
+            "hits": 1
+          },
+          {
+            "token": "kiorexConnectGet",
+            "hits": 1
+          },
+          {
+            "token": "kiorexConnectAcceptTerms",
+            "hits": 1
+          },
+          {
+            "token": "kiorexConnectSetPayout",
+            "hits": 1
+          },
+          {
+            "token": "kiorexConnectMarkLicence",
+            "hits": 1
+          },
+          {
+            "token": "kiorexConnectRequest",
+            "hits": 1
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "kiorex_user_ref",
+            "hits": 18
+          },
+          {
+            "token": "kiorex_connect",
+            "hits": 2
+          },
+          {
+            "token": "patient_links.kiorex_user_ref",
+            "hits": 1
+          },
+          {
+            "token": "kiorex_review",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.vertical_events",
+            "hits": 1
+          },
+          {
+            "token": "l.kiorex_user_ref",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.listen",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.address",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.close",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.slice",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.reference-feed.v1",
+            "hits": 1
+          },
+          {
+            "token": "kiorex_platform",
+            "hits": 1
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-platform",
+            "hits": 10
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 5
+          },
+          {
+            "token": "kiorex-api",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-erx-core-0.4.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-patient-identity-0.3.2.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.3.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../../../../kiorex-platform/node_modules/axe-core/axe.min.js",
+            "hits": 1
+          },
+          {
+            "token": "../../../../kiorex-platform/node_modules/axe-core/axe.min.js",
+            "hits": 1
+          },
+          {
+            "token": "vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-engines",
+            "hits": 1
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_COMMS_URL",
+            "hits": 9
+          },
+          {
+            "token": "KIOREX_COMMS_PRODUCT_KEY",
+            "hits": 8
+          },
+          {
+            "token": "KD_KIOREX_CLIENT_KEY",
+            "hits": 8
+          },
+          {
+            "token": "env.KD_KIOREX_CLIENT_KEY",
+            "hits": 5
+          },
+          {
+            "token": "KIOREX_PAY_URL",
+            "hits": 4
+          },
+          {
+            "token": "KD_KIOREX_WEBHOOK_URL",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_IDENTITY_URL",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_IDENTITY_PRODUCT_SECRET",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_VERTICAL",
+            "hits": 4
+          },
+          {
+            "token": "env.KIOREX_IDENTITY_PRODUCT_SECRET",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_MARKETPLACE",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_APP",
+            "hits": 4
+          }
+        ],
+        "other": [
+          {
+            "token": "i.kiorexUserRef",
+            "hits": 9
+          },
+          {
+            "token": "kiorex-connect",
+            "hits": 5
+          },
+          {
+            "token": ".kiorexWebhook",
+            "hits": 5
+          },
+          {
+            "token": "/api/v1/webhooks/kiorex/communications",
+            "hits": 4
+          },
+          {
+            "token": "/v1/kiorex-connect/terms",
+            "hits": 4
+          },
+          {
+            "token": "/v1/kiorex-connect/payout",
+            "hits": 4
+          },
+          {
+            "token": "i.kiorex",
+            "hits": 3
+          },
+          {
+            "token": "x.org.kiorex",
+            "hits": 3
+          },
+          {
+            "token": "o.kiorex",
+            "hits": 3
+          },
+          {
+            "token": "/v1/kiorex-connect",
+            "hits": 3
+          },
+          {
+            "token": "/v1/kiorex-connect/licence",
+            "hits": 3
+          },
+          {
+            "token": "waiting_kiorex",
+            "hits": 3
+          }
+        ],
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 7
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 3
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-handoff",
+            "hits": 2
+          },
+          {
+            "token": "mshall/kiorex-workspace",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/dental/",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/dental/DENTAL_STATUS.md",
+            "hits": 1
+          }
+        ],
+        "db": [
+          {
+            "token": "kiorex",
+            "hits": 2
+          },
+          {
+            "token": "kiorex_user_ref",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-curated",
+            "hits": 1
+          }
+        ],
+        "header": [
+          {
+            "token": "x-kiorex-product-key",
+            "hits": 2
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "@kiorex/engines",
+            "hits": 2
+          },
+          {
+            "token": "vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-contracts-1.84.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.25.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-erx-core-0.4.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-patient-identity-0.3.2.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.3.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/contracts",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorex-account": {
+      "ref": "HEAD",
+      "sha": "379aac65203f2df5501957aff4cac6785cf8bfb0",
+      "classes": {
+        "infra-name": 95,
+        "package": 51,
+        "domain": 41,
+        "doc": 211,
+        "brand-text": 125,
+        "other": 121,
+        "repo-ref": 166,
+        "code-identifier": 12,
+        "env": 29,
+        "header": 1,
+        "flag-or-contract-id": 13,
+        "lockfile": 22
+      },
+      "files": {
+        "infra-name": 28,
+        "package": 37,
+        "domain": 16,
+        "doc": 17,
+        "brand-text": 53,
+        "other": 52,
+        "repo-ref": 41,
+        "code-identifier": 8,
+        "env": 11,
+        "header": 1,
+        "flag-or-contract-id": 9,
+        "lockfile": 1
+      },
+      "topTokens": {
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 64
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 16
+          },
+          {
+            "token": "@kiorex/kiorly-home",
+            "hits": 10
+          },
+          {
+            "token": "kiorex-passport-web",
+            "hits": 7
+          },
+          {
+            "token": "kiorex-api",
+            "hits": 7
+          },
+          {
+            "token": "kiorex_account",
+            "hits": 5
+          },
+          {
+            "token": "kiorex",
+            "hits": 5
+          },
+          {
+            "token": "account.kiorex.com",
+            "hits": 5
+          },
+          {
+            "token": "@kiorex/kiorly-site",
+            "hits": 4
+          },
+          {
+            "token": "kiorex-mobile",
+            "hits": 3
+          },
+          {
+            "token": "kiorex.com",
+            "hits": 3
+          },
+          {
+            "token": "kiorex-web",
+            "hits": 3
+          }
+        ],
+        "brand-text": [
+          {
+            "token": "kiorex",
+            "hits": 63
+          },
+          {
+            "token": "Kiorex",
+            "hits": 59
+          },
+          {
+            "token": "Kiorex.",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-specific",
+            "hits": 1
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-web",
+            "hits": 61
+          },
+          {
+            "token": "kiorex-ops",
+            "hits": 33
+          },
+          {
+            "token": "kiorex-mobile",
+            "hits": 15
+          },
+          {
+            "token": "kiorex-api",
+            "hits": 12
+          },
+          {
+            "token": "kiorex-platform-service",
+            "hits": 9
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 6
+          },
+          {
+            "token": "kiorex-account-staging",
+            "hits": 4
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 3
+          },
+          {
+            "token": "ff_kiorex-account_dev",
+            "hits": 3
+          },
+          {
+            "token": "kiorex-ops-kiorly",
+            "hits": 3
+          },
+          {
+            "token": "client.kiorex-web",
+            "hits": 2
+          },
+          {
+            "token": "client.kiorex-ops",
+            "hits": 2
+          }
+        ],
+        "infra-name": [
+          {
+            "token": "kiorex-account",
+            "hits": 18
+          },
+          {
+            "token": "Kiorex",
+            "hits": 15
+          },
+          {
+            "token": "kiorex-ops",
+            "hits": 8
+          },
+          {
+            "token": "kiorex-api",
+            "hits": 7
+          },
+          {
+            "token": "kiorex",
+            "hits": 5
+          },
+          {
+            "token": "alias/kiorex-tofu-state",
+            "hits": 4
+          },
+          {
+            "token": "kiorex_account",
+            "hits": 3
+          },
+          {
+            "token": "5433/kiorex_account",
+            "hits": 3
+          },
+          {
+            "token": "/frankfurt/kiorex-account",
+            "hits": 2
+          },
+          {
+            "token": "/kiorex/prod/passport-kiorex-platform-service",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-tofu-state-prod-euc1",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-account-prod",
+            "hits": 2
+          }
+        ],
+        "other": [
+          {
+            "token": "kiorex-passport-web",
+            "hits": 17
+          },
+          {
+            "token": "5433/kiorex_account",
+            "hits": 8
+          },
+          {
+            "token": "KIOREX",
+            "hits": 8
+          },
+          {
+            "token": "kiorex-widget",
+            "hits": 8
+          },
+          {
+            "token": "owner.na@demo.kiorex.test",
+            "hits": 8
+          },
+          {
+            "token": "cfg.kiorexWebUrl",
+            "hits": 4
+          },
+          {
+            "token": "//gw.test.example.org/clinics/api/v1/auth/kiorex/backchannel-logout",
+            "hits": 4
+          },
+          {
+            "token": "/.well-known/kiorex-mfa-policy",
+            "hits": 3
+          },
+          {
+            "token": "5174/auth/kiorex/callback",
+            "hits": 3
+          },
+          {
+            "token": "kiorex-passport-identity-rollback",
+            "hits": 3
+          },
+          {
+            "token": "//clinic.test.example.org/auth/kiorex/callback",
+            "hits": 3
+          },
+          {
+            "token": "//clinic.dev.example.com/auth/kiorex/callback",
+            "hits": 2
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/otp-sender",
+            "hits": 15
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 12
+          },
+          {
+            "token": "@kiorex/kiorly-site",
+            "hits": 7
+          },
+          {
+            "token": "@kiorex/kiorly-home",
+            "hits": 5
+          },
+          {
+            "token": "@kiorex/backchannel",
+            "hits": 4
+          },
+          {
+            "token": "@kiorex/dev-idp",
+            "hits": 3
+          },
+          {
+            "token": "@kiorex/passport-ui",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/premium",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/workspace-context",
+            "hits": 1
+          }
+        ],
+        "domain": [
+          {
+            "token": "account.kiorex.com",
+            "hits": 7
+          },
+          {
+            "token": "//account.kiorex.com",
+            "hits": 4
+          },
+          {
+            "token": "kiorex.com",
+            "hits": 3
+          },
+          {
+            "token": "account.kiorex.com.",
+            "hits": 2
+          },
+          {
+            "token": "//account.staging.kiorex.com",
+            "hits": 2
+          },
+          {
+            "token": "//kiorex.com",
+            "hits": 2
+          },
+          {
+            "token": "//book.kiorex.com",
+            "hits": 2
+          },
+          {
+            "token": "//kiorex.com/",
+            "hits": 2
+          },
+          {
+            "token": "api.kiorex.com",
+            "hits": 2
+          },
+          {
+            "token": "//passport.test.kiorex.com/.well-known/openid-configuration",
+            "hits": 1
+          },
+          {
+            "token": "//kiorex.com/.well-known/apple-app-site-association",
+            "hits": 1
+          },
+          {
+            "token": "//www.staging.kiorex.com",
+            "hits": 1
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_COMMS_URL",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_COMMS_SECRET_REF",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_ENV",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_COMMS_PRODUCT_KEY",
+            "hits": 2
+          },
+          {
+            "token": "process.env.KX_SECRET_PASSPORT_KIOREX_PLATFORM_SERVICE",
+            "hits": 2
+          },
+          {
+            "token": "KX_SECRET_PASSPORT_KIOREX_PLATFORM_SERVICE",
+            "hits": 2
+          },
+          {
+            "token": "KIOREX_URL",
+            "hits": 2
+          },
+          {
+            "token": "env.KIOREX_ENV",
+            "hits": 2
+          },
+          {
+            "token": "env.KIOREX_COMMS_URL",
+            "hits": 1
+          },
+          {
+            "token": "env.KIOREX_COMMS_PRODUCT_KEY",
+            "hits": 1
+          },
+          {
+            "token": "env.KIOREX_COMMS_SECRET_REF",
+            "hits": 1
+          },
+          {
+            "token": "env.KIOREX_COMMS_ORG_ID",
+            "hits": 1
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "kiorex.api",
+            "hits": 4
+          },
+          {
+            "token": "kiorex.seo-settings.v1",
+            "hits": 3
+          },
+          {
+            "token": "kiorex_otp_ar_v1",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.marketplace",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.provider_applicant_portal",
+            "hits": 1
+          },
+          {
+            "token": "kiorex_account",
+            "hits": 1
+          },
+          {
+            "token": "kiorex.admin",
+            "hits": 1
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexWebUrl",
+            "hits": 3
+          },
+          {
+            "token": "app.openKiorex",
+            "hits": 3
+          },
+          {
+            "token": "fam.actAs.openKiorex",
+            "hits": 3
+          },
+          {
+            "token": "byKiorex",
+            "hits": 2
+          },
+          {
+            "token": "t.byKiorex",
+            "hits": 1
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "kiorex-account",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/backchannel",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/otp-sender",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/dev-idp",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-engines-0.10.1.tgz",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/kiorly-home",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/kiorly-site",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/passport-ui",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/backchannel",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/dev-idp",
+            "hits": 1
+          },
+          {
+            "token": "node_modules/@kiorex/engines",
+            "hits": 1
+          }
+        ],
+        "header": [
+          {
+            "token": "x-kiorex-product-key",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorly": {
+      "ref": "HEAD",
+      "sha": "456d059c23f91786347eb24dac6a9c621ce4d86e",
+      "classes": {
+        "doc": 46,
+        "repo-ref": 7,
+        "other": 49,
+        "code-identifier": 9,
+        "domain": 8,
+        "env": 12,
+        "brand-text": 7,
+        "flag-or-contract-id": 6
+      },
+      "files": {
+        "doc": 10,
+        "repo-ref": 7,
+        "other": 21,
+        "code-identifier": 7,
+        "domain": 4,
+        "env": 7,
+        "brand-text": 3,
+        "flag-or-contract-id": 3
+      },
+      "topTokens": {
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 11
+          },
+          {
+            "token": "nadia.na@demo.kiorex.test",
+            "hits": 4
+          },
+          {
+            "token": "kiorex",
+            "hits": 3
+          },
+          {
+            "token": "kiorex-handoff",
+            "hits": 2
+          },
+          {
+            "token": "nurse.basic@demo.kiorex.test",
+            "hits": 2
+          },
+          {
+            "token": "owner.basic@demo.kiorex.test",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-v2/",
+            "hits": 2
+          },
+          {
+            "token": "mshall/kiorex-workspace",
+            "hits": 1
+          },
+          {
+            "token": "nurse.na@demo.kiorex.test",
+            "hits": 1
+          },
+          {
+            "token": "callcenter.na@demo.kiorex.test",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-platform/apps/mobile",
+            "hits": 1
+          },
+          {
+            "token": "KiorexLogo",
+            "hits": 1
+          }
+        ],
+        "other": [
+          {
+            "token": "/billing/kiorex-commissions/access",
+            "hits": 9
+          },
+          {
+            "token": "/billing/kiorex-commissions/statement",
+            "hits": 6
+          },
+          {
+            "token": "/billing/kiorex-commissions/rate",
+            "hits": 5
+          },
+          {
+            "token": "5173/kiorex/growth",
+            "hits": 5
+          },
+          {
+            "token": "owner.basic@demo.kiorex.test",
+            "hits": 4
+          },
+          {
+            "token": "g.profile.kiorexUrl",
+            "hits": 4
+          },
+          {
+            "token": "nurse.basic@demo.kiorex.test",
+            "hits": 4
+          },
+          {
+            "token": "nadia.na@demo.kiorex.test",
+            "hits": 3
+          },
+          {
+            "token": "/kiorex-orders/",
+            "hits": 2
+          },
+          {
+            "token": "o.profile.kiorexUrl",
+            "hits": 1
+          },
+          {
+            "token": "/kiorex-orders",
+            "hits": 1
+          },
+          {
+            "token": ".na@demo.kiorex.test",
+            "hits": 1
+          }
+        ],
+        "brand-text": [
+          {
+            "token": "kiorex",
+            "hits": 6
+          },
+          {
+            "token": "Kiorex",
+            "hits": 1
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_FEES",
+            "hits": 5
+          },
+          {
+            "token": "KIOREX_NOT_CONNECTED",
+            "hits": 2
+          },
+          {
+            "token": "KIOREX_PREPAID",
+            "hits": 2
+          },
+          {
+            "token": "KIOREX_API",
+            "hits": 2
+          },
+          {
+            "token": "process.env.EXPO_PUBLIC_KIOREX_API",
+            "hits": 1
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "kiorex.staff_onboarding",
+            "hits": 5
+          },
+          {
+            "token": "kiorex.professional_workspace",
+            "hits": 1
+          }
+        ],
+        "domain": [
+          {
+            "token": "//passport.kiorex.com",
+            "hits": 4
+          },
+          {
+            "token": "//passport.test.kiorex.com",
+            "hits": 2
+          },
+          {
+            "token": "//api.test.kiorex.com/api/v1",
+            "hits": 2
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexUrl",
+            "hits": 4
+          },
+          {
+            "token": "fromKiorex",
+            "hits": 2
+          },
+          {
+            "token": "KiorexOrders",
+            "hits": 1
+          },
+          {
+            "token": "kiorexOnly",
+            "hits": 1
+          },
+          {
+            "token": ".perf.fromKiorex",
+            "hits": 1
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-account",
+            "hits": 3
+          },
+          {
+            "token": "kiorex-api",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-mobile",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-web",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorex-patient-identity": {
+      "ref": "HEAD",
+      "sha": "bb3a3e2165864d395ae881bb31318fd473aca8b0",
+      "classes": {
+        "infra-name": 1,
+        "doc": 12,
+        "package": 4,
+        "lockfile": 2,
+        "brand-text": 10,
+        "code-identifier": 2,
+        "env": 13,
+        "other": 1
+      },
+      "files": {
+        "infra-name": 1,
+        "doc": 3,
+        "package": 3,
+        "lockfile": 1,
+        "brand-text": 7,
+        "code-identifier": 1,
+        "env": 1,
+        "other": 1
+      },
+      "topTokens": {
+        "brand-text": [
+          {
+            "token": "kiorex",
+            "hits": 7
+          },
+          {
+            "token": "Kiorex",
+            "hits": 3
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_FHIR_BASE",
+            "hits": 7
+          },
+          {
+            "token": "KIOREX_MATCH_OUTCOME_URL",
+            "hits": 2
+          },
+          {
+            "token": "KIOREX_APPROX_AGE_URL",
+            "hits": 2
+          },
+          {
+            "token": "KIOREX_MOBILE_VERIFIED_URL",
+            "hits": 2
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 3
+          },
+          {
+            "token": "@kiorex/patient-identity.",
+            "hits": 1
+          }
+        ],
+        "doc": [
+          {
+            "token": "kiorex-handoff",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 2
+          },
+          {
+            "token": "mshall/kiorex-workspace",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-identity-ml-eval",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/handbook/02_Architecture_and_Diagrams.md",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/LLM_HANDOFF.md",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/LAUNCH_PREPARATION_GUIDE.md",
+            "hits": 1
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 2
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexPatientRef",
+            "hits": 2
+          }
+        ],
+        "infra-name": [
+          {
+            "token": "kiorex-patient-identity-tarball",
+            "hits": 1
+          }
+        ],
+        "other": [
+          {
+            "token": "//kiorex.health/fhir",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorex-erx-core": {
+      "ref": "HEAD",
+      "sha": "5ff8a68a943e8691c19e474555b7d246abdffbbc",
+      "classes": {
+        "doc": 12,
+        "lockfile": 2,
+        "package": 1,
+        "brand-text": 5,
+        "repo-ref": 1
+      },
+      "files": {
+        "doc": 2,
+        "lockfile": 1,
+        "package": 1,
+        "brand-text": 4,
+        "repo-ref": 1
+      },
+      "topTokens": {
+        "brand-text": [
+          {
+            "token": "Kiorex",
+            "hits": 5
+          }
+        ],
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 3
+          },
+          {
+            "token": "kiorex-handoff",
+            "hits": 2
+          },
+          {
+            "token": "mshall/kiorex-workspace",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 1
+          },
+          {
+            "token": "mshall/kiorex-erx-core",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/handbook/02_Architecture_and_Diagrams.md",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/LLM_HANDOFF.md",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/LAUNCH_PREPARATION_GUIDE.md",
+            "hits": 1
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 2
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/erx-core",
+            "hits": 1
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-platform",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorex-health-twin": {
+      "ref": "HEAD",
+      "sha": "83c3e777da81fec68b3037e5de094c19bb8ac576",
+      "classes": {
+        "doc": 32,
+        "package": 7,
+        "repo-ref": 1,
+        "lockfile": 2,
+        "other": 2
+      },
+      "files": {
+        "doc": 10,
+        "package": 4,
+        "repo-ref": 1,
+        "lockfile": 1,
+        "other": 2
+      },
+      "topTokens": {
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 10
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 4
+          },
+          {
+            "token": "@kiorex/health-twin",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/health-twin/react",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/health-twin/twin",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-health-twin",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/health-twin/server",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/health-twin/styles.css",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/health-twin/assets/sagitta-classic-v1.manifest.json",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/health-twin/core",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/health-twin/vite",
+            "hits": 1
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/health-twin",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/health-twin/contracts",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/health-twin/core",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/health-twin/assets/sagitta-classic-v1.manifest.json",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/health-twin/assets/sagitta-classic-v1.glb",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 1
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "@kiorex/health-twin",
+            "hits": 2
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "../../kiorex-health-twin-0.4.2.tgz",
+            "hits": 1
+          }
+        ],
+        "other": [
+          {
+            "token": "./adapters/kiorex",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorex-contracts": {
+      "ref": "HEAD",
+      "sha": "02077eba00e9b3f710033f7bef0489abce8c02df",
+      "classes": {
+        "infra-name": 1,
+        "doc": 233,
+        "historical": 228,
+        "brand-text": 1630,
+        "package": 56,
+        "domain": 515,
+        "env": 337,
+        "other": 322,
+        "code-identifier": 106,
+        "repo-ref": 146,
+        "flag-or-contract-id": 527,
+        "header": 70,
+        "lockfile": 2
+      },
+      "files": {
+        "infra-name": 1,
+        "doc": 13,
+        "historical": 1,
+        "brand-text": 208,
+        "package": 22,
+        "domain": 253,
+        "env": 74,
+        "other": 166,
+        "code-identifier": 25,
+        "repo-ref": 43,
+        "flag-or-contract-id": 46,
+        "header": 25,
+        "lockfile": 1
+      },
+      "topTokens": {
+        "brand-text": [
+          {
+            "token": "Kiorex",
+            "hits": 999
+          },
+          {
+            "token": "kiorex",
+            "hits": 568
+          },
+          {
+            "token": "Kiorex.",
+            "hits": 25
+          },
+          {
+            "token": "Kiorex-channel",
+            "hits": 6
+          },
+          {
+            "token": "Kiorex-sourced",
+            "hits": 6
+          },
+          {
+            "token": "Kiorex-held",
+            "hits": 5
+          },
+          {
+            "token": "Kiorex-internal",
+            "hits": 5
+          },
+          {
+            "token": "Kiorex-hosted.",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-side",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-to-partner",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-produced",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex-to-Kiorly",
+            "hits": 2
+          }
+        ],
+        "other": [
+          {
+            "token": "KIOREX",
+            "hits": 215
+          },
+          {
+            "token": "nurse.individual_kiorex_listing",
+            "hits": 14
+          },
+          {
+            "token": "kiorex-control-plane",
+            "hits": 11
+          },
+          {
+            "token": "openapi/kiorex-growth.v1.openapi.json",
+            "hits": 9
+          },
+          {
+            "token": "/feature-flags/kiorex/changed",
+            "hits": 8
+          },
+          {
+            "token": "/api/v1/feature-flags/kiorex/changed",
+            "hits": 5
+          },
+          {
+            "token": "openapi/kiorex-communications.v1.openapi.json",
+            "hits": 5
+          },
+          {
+            "token": "openapi/kiorex-provider-onboarding.v1.openapi.json",
+            "hits": 5
+          },
+          {
+            "token": "kiorex-growth",
+            "hits": 5
+          },
+          {
+            "token": "openapi/kiorex-reference-catalogue.v1.openapi.json",
+            "hits": 4
+          },
+          {
+            "token": "kiorex-partner-intake",
+            "hits": 4
+          },
+          {
+            "token": "consumer/kiorex-consumer-contract.json",
+            "hits": 4
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_MARKETPLACE",
+            "hits": 111
+          },
+          {
+            "token": "KIOREX_WHATSAPP",
+            "hits": 68
+          },
+          {
+            "token": "KIOREX_BOOKING",
+            "hits": 42
+          },
+          {
+            "token": "KIOREX_VAULT",
+            "hits": 32
+          },
+          {
+            "token": "KIOREX_APP",
+            "hits": 12
+          },
+          {
+            "token": "KIOREX_OPS",
+            "hits": 12
+          },
+          {
+            "token": "KIOREX_RECORD_SHARE_HMAC_SECRET.",
+            "hits": 7
+          },
+          {
+            "token": "KIOREX_TELEMEDICINE",
+            "hits": 5
+          },
+          {
+            "token": "KIOREX_CURATED",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX_OUTBOX_WEBHOOK_URL",
+            "hits": 2
+          },
+          {
+            "token": "FLAGS.KIOREX_MARKETPLACE",
+            "hits": 2
+          },
+          {
+            "token": "CLINIC_KIOREX_LISTING",
+            "hits": 1
+          }
+        ],
+        "historical": [
+          {
+            "token": "Kiorex",
+            "hits": 97
+          },
+          {
+            "token": "kiorex",
+            "hits": 25
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 7
+          },
+          {
+            "token": "kiorexPatientRef",
+            "hits": 4
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 4
+          },
+          {
+            "token": "kiorex.home_visits",
+            "hits": 4
+          },
+          {
+            "token": "KIOREX",
+            "hits": 4
+          },
+          {
+            "token": "kiorex.comms_ingress",
+            "hits": 3
+          },
+          {
+            "token": "@kiorex/contracts/growth-config/",
+            "hits": 3
+          },
+          {
+            "token": "kiorex.surgical_care",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.review_ai_moderation",
+            "hits": 2
+          },
+          {
+            "token": "kiorex.patient_feedback",
+            "hits": 2
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "kiorex.marketplace",
+            "hits": 73
+          },
+          {
+            "token": "kiorex.home_visits",
+            "hits": 29
+          },
+          {
+            "token": "kiorex.telemedicine",
+            "hits": 26
+          },
+          {
+            "token": "pharmacy.kiorex_orders",
+            "hits": 20
+          },
+          {
+            "token": "clinic.kiorex_listing",
+            "hits": 19
+          },
+          {
+            "token": "lab.kiorex_bookings",
+            "hits": 18
+          },
+          {
+            "token": "kiorex.whatsapp_ai_assistant",
+            "hits": 18
+          },
+          {
+            "token": "kiorex.patient_reliability",
+            "hits": 16
+          },
+          {
+            "token": "kiorex.pharmacy_orders",
+            "hits": 14
+          },
+          {
+            "token": "kiorex.ai_navigation",
+            "hits": 14
+          },
+          {
+            "token": "kiorex.category.physiotherapy",
+            "hits": 14
+          },
+          {
+            "token": "kiorex.record_vault",
+            "hits": 13
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-account",
+            "hits": 68
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 19
+          },
+          {
+            "token": "kiorex-ops-maker",
+            "hits": 16
+          },
+          {
+            "token": "kiorex-ops-checker",
+            "hits": 16
+          },
+          {
+            "token": "openapi/kiorex-webhooks.v1.openapi.json",
+            "hits": 9
+          },
+          {
+            "token": "kiorex-platform.",
+            "hits": 6
+          },
+          {
+            "token": "kiorex-webhooks",
+            "hits": 6
+          },
+          {
+            "token": "kiorex-platform/apps/api/prisma/demo.",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-platform/apps/api/prisma/demo",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-account/config/seed-users.json",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 1
+          },
+          {
+            "token": "//github.com/mshall/kiorex-contracts.git",
+            "hits": 1
+          }
+        ],
+        "doc": [
+          {
+            "token": "Kiorex",
+            "hits": 48
+          },
+          {
+            "token": "kiorex",
+            "hits": 39
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 14
+          },
+          {
+            "token": "kiorex-contracts",
+            "hits": 13
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 10
+          },
+          {
+            "token": "kiorex-account",
+            "hits": 8
+          },
+          {
+            "token": "kiorex.marketplace",
+            "hits": 8
+          },
+          {
+            "token": "@kiorex/contracts/notify",
+            "hits": 5
+          },
+          {
+            "token": "kiorex.home_visits",
+            "hits": 4
+          },
+          {
+            "token": "FLAGS.KIOREX_MARKETPLACE",
+            "hits": 3
+          },
+          {
+            "token": "kiorex-handoff",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-account/config/seed-users.json",
+            "hits": 2
+          }
+        ],
+        "header": [
+          {
+            "token": "X-Kiorex-Product-Key",
+            "hits": 36
+          },
+          {
+            "token": "X-Kiorex-Contract-Version",
+            "hits": 12
+          },
+          {
+            "token": "X-Kiorex-Enrolment",
+            "hits": 10
+          },
+          {
+            "token": "X-Kiorex-Psp-Signature",
+            "hits": 4
+          },
+          {
+            "token": "X-Kiorex-Psp-Timestamp",
+            "hits": 4
+          },
+          {
+            "token": "X-Kiorex-Org-Id",
+            "hits": 3
+          },
+          {
+            "token": "X-Kiorex-Product-Key.",
+            "hits": 1
+          }
+        ],
+        "package": [
+          {
+            "token": "@kiorex/contracts",
+            "hits": 33
+          },
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 10
+          },
+          {
+            "token": "@kiorex/engines",
+            "hits": 5
+          },
+          {
+            "token": "@kiorex/contracts.",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/pay-contract/client.",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/contracts/notify",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/patient-identity",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract/client",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/engines.",
+            "hits": 1
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexStatus",
+            "hits": 28
+          },
+          {
+            "token": "kiorexPatientRef",
+            "hits": 23
+          },
+          {
+            "token": "kiorexReviewId",
+            "hits": 18
+          },
+          {
+            "token": "KiorexReview",
+            "hits": 14
+          },
+          {
+            "token": "kiorexRef",
+            "hits": 9
+          },
+          {
+            "token": "KiorexEventEnvelope",
+            "hits": 3
+          },
+          {
+            "token": "kiorexReceiveOutboxEvent",
+            "hits": 3
+          },
+          {
+            "token": "kiorexVerifyFamilyGrant",
+            "hits": 2
+          },
+          {
+            "token": "kiorexOutboxEvent",
+            "hits": 2
+          },
+          {
+            "token": "kiorexReliabilityIndicator",
+            "hits": 1
+          },
+          {
+            "token": "kiorexReliabilityExcuse",
+            "hits": 1
+          },
+          {
+            "token": "kiorexReliabilityGrantBadge",
+            "hits": 1
+          }
+        ],
+        "domain": [
+          {
+            "token": "kiorex.comms_ingress",
+            "hits": 26
+          },
+          {
+            "token": "//kiorex.com",
+            "hits": 11
+          },
+          {
+            "token": "kiorex.comms_web_push",
+            "hits": 9
+          },
+          {
+            "token": "//book.kiorex.com",
+            "hits": 6
+          },
+          {
+            "token": "//contracts.kiorex.com/events/envelope.schema.json",
+            "hits": 3
+          },
+          {
+            "token": "ops@kiorex.com",
+            "hits": 3
+          },
+          {
+            "token": "//contracts.kiorex.com/events/",
+            "hits": 3
+          },
+          {
+            "token": "//contracts.kiorex.com/types/provider-domain.schema.json",
+            "hits": 3
+          },
+          {
+            "token": "//contracts.kiorex.com/schemas/provider-policy-pack.schema.json",
+            "hits": 3
+          },
+          {
+            "token": "//contracts.kiorex.com/types/provider-policy-layers.schema.json",
+            "hits": 3
+          },
+          {
+            "token": "//contracts.kiorex.com/events/APPOINTMENT_CONFIRMED.schema.json",
+            "hits": 2
+          },
+          {
+            "token": "//contracts.kiorex.com/events/APPOINTMENT_RESCHEDULED.schema.json",
+            "hits": 2
+          }
+        ],
+        "lockfile": [
+          {
+            "token": "@kiorex/contracts",
+            "hits": 2
+          }
+        ],
+        "infra-name": [
+          {
+            "token": "@kiorex",
+            "hits": 1
+          }
+        ]
+      }
+    },
+    "kiorex-pay-contract": {
+      "ref": "HEAD",
+      "sha": "2fe9244405e04d2e1be04e2793a50e975c9cac6c",
+      "classes": {
+        "doc": 22,
+        "historical": 9,
+        "package": 30,
+        "repo-ref": 28,
+        "domain": 3,
+        "header": 4,
+        "brand-text": 11,
+        "other": 16,
+        "code-identifier": 5,
+        "env": 1,
+        "infra-name": 1,
+        "flag-or-contract-id": 5
+      },
+      "files": {
+        "doc": 4,
+        "historical": 1,
+        "package": 18,
+        "repo-ref": 15,
+        "domain": 3,
+        "header": 3,
+        "brand-text": 5,
+        "other": 6,
+        "code-identifier": 2,
+        "env": 1,
+        "infra-name": 1,
+        "flag-or-contract-id": 2
+      },
+      "topTokens": {
+        "package": [
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 18
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 4
+          },
+          {
+            "token": "@kiorex/pay-contract.",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/pay-contract/src/psp-vendors",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/pay-contract/sdk",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/pay-contract/client",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract/testkit",
+            "hits": 1
+          }
+        ],
+        "repo-ref": [
+          {
+            "token": "kiorex-platform",
+            "hits": 14
+          },
+          {
+            "token": "kiorex-pay-contract-",
+            "hits": 2
+          },
+          {
+            "token": "../vendor/kiorex-pay-contract-1.0.0.tgz",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-v2",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-platform/apps/api/package.json",
+            "hits": 1
+          },
+          {
+            "token": "...kiorex-pay-contract-X.Y.Z.tgz",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-pay-contract",
+            "hits": 1
+          },
+          {
+            "token": "/kiorex-pay-contract-",
+            "hits": 1
+          },
+          {
+            "token": "../kiorex-platform",
+            "hits": 1
+          },
+          {
+            "token": "//github.com/mshall/kiorex-pay-contract/blob/main/docs/PROVIDER_ONBOARDING.md",
+            "hits": 1
+          },
+          {
+            "token": "../../vendor/kiorex-pay-contract-1.0.0.tgz",
+            "hits": 1
+          },
+          {
+            "token": "../vendor/kiorex-pay-contract-",
+            "hits": 1
+          }
+        ],
+        "brand-text": [
+          {
+            "token": "Kiorex",
+            "hits": 11
+          }
+        ],
+        "other": [
+          {
+            "token": "//api.kiorex.test",
+            "hits": 6
+          },
+          {
+            "token": "@kiorex",
+            "hits": 5
+          },
+          {
+            "token": "kiorex-payment",
+            "hits": 2
+          },
+          {
+            "token": "//api.kiorex.example",
+            "hits": 1
+          },
+          {
+            "token": ".kiorex_payment_id",
+            "hits": 1
+          },
+          {
+            "token": "//api.kiorex.test/",
+            "hits": 1
+          }
+        ],
+        "code-identifier": [
+          {
+            "token": "kiorexPatientRef",
+            "hits": 5
+          }
+        ],
+        "historical": [
+          {
+            "token": "@kiorex/contracts",
+            "hits": 4
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 3
+          },
+          {
+            "token": "kiorexPatientRef",
+            "hits": 2
+          }
+        ],
+        "flag-or-contract-id": [
+          {
+            "token": "kiorex_payment_id",
+            "hits": 4
+          },
+          {
+            "token": "kiorex_refund_id",
+            "hits": 1
+          }
+        ],
+        "doc": [
+          {
+            "token": "@kiorex/pay-contract",
+            "hits": 3
+          },
+          {
+            "token": "kiorex-handoff",
+            "hits": 2
+          },
+          {
+            "token": "Kiorex",
+            "hits": 2
+          },
+          {
+            "token": "kiorex-platform",
+            "hits": 2
+          },
+          {
+            "token": "@kiorex/contracts",
+            "hits": 2
+          },
+          {
+            "token": "mshall/kiorex-workspace",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-platform/Docs/CONTRACTS_DISTRIBUTION.md",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/handbook/02_Architecture_and_Diagrams.md",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/LLM_HANDOFF.md",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-v2/_docs/LAUNCH_PREPARATION_GUIDE.md",
+            "hits": 1
+          },
+          {
+            "token": "@kiorex/pay-contract/testkit",
+            "hits": 1
+          },
+          {
+            "token": "kiorex-pay-contract/src/psp-vendors/",
+            "hits": 1
+          }
+        ],
+        "domain": [
+          {
+            "token": "//kiorex.com/schemas/kiorly-pay/provider-manifest.v1.json",
+            "hits": 2
+          },
+          {
+            "token": "noreply@kiorex.com",
+            "hits": 1
+          }
+        ],
+        "header": [
+          {
+            "token": "X-Kiorex-Product-Key",
+            "hits": 2
+          },
+          {
+            "token": "x-kiorex-product-key",
+            "hits": 2
+          }
+        ],
+        "env": [
+          {
+            "token": "KIOREX_LEDGER",
+            "hits": 1
+          }
+        ],
+        "infra-name": [
+          {
+            "token": "/kiorex/",
+            "hits": 1
+          }
+        ]
+      }
+    }
+  }
+}
