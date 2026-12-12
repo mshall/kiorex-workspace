@@ -1,4 +1,4 @@
-# V5 final executive readiness report (second version, 12 Dec 2026)
+# V5 final executive readiness report (third version, 12 Dec 2026)
 
 Status: INCOMPLETE BY DESIGN. Sibling workstreams are still working; this version records what this workstream can stand behind. It will be regenerated when their reports land.
 
@@ -9,7 +9,7 @@ Status: INCOMPLETE BY DESIGN. Sibling workstreams are still working; this versio
 - A first-pass patient-experience status by code survey, not by behaviour test.
 
 ## What the vertical reports say (12 Dec 2026, source-sampled, not audits)
-Across the eight product reports (Clinic 12 rows, Nurse 11, Pharmacy 17, Dental 12, Laboratory 14, Radiology 14, Surgical 10, Medical Travel 12) no requirement is classed VERIFIED_COMPLETE. Most are IMPLEMENTED_UNVERIFIED or PARTIAL, with a handful MISSING (diabetes and endocrinology specialty pack, several Nurse items, surgeon screens, implant traceability, outcome registry). Business Autopilot has a tested framework but no registered domain playbook and no execution adapter. Shared services (Provider Success, Integration Hub, quality, migration, Egyptian tax) were still in an open PR when this was written.
+Across the eight product reports (Clinic 12 rows, Nurse 11, Pharmacy 17, Dental 12, Laboratory 14, Radiology 14, Surgical 10, Medical Travel 12) no requirement is classed VERIFIED_COMPLETE. Most are IMPLEMENTED_UNVERIFIED or PARTIAL, with a handful MISSING (diabetes and endocrinology specialty pack, several Nurse items, surgeon screens, implant traceability, outcome registry). Business Autopilot has a tested framework but no registered domain playbook and no execution adapter. Shared services: eight engines (ROI, benchmark gated OFF, quality CAPA, integration hub, migration import, customer health, multi-branch twin, AI evaluation) have 43 synthetic-fixture tests passing and are not wired to any product or screen. Egyptian tax integration is DISCOVERED only, every integration adapter is DISCOVERED and every device compatibility row is UNVERIFIED, so no integration or compatibility claim is supportable.
 
 Readout: the products are a solid base to run on the test environment with synthetic data. None is demonstrated as a competitive, independently valuable system yet, and nothing in V5 so far supports a launch or pilot claim.
 
