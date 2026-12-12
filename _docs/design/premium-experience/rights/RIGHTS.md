@@ -18,6 +18,9 @@ Sources: https://uberdesigner.ai/license (updated 24 Oct 2026) and https://uberd
 ## Founder attestation (10 Dec 2026): FOUNDER_ATTESTED
 Relayed in writing by the coordinating session: the founder states that he bought these templates, holds full permission to use, modify and upload them, takes full responsibility for the rights, and requires all of them to be used. **No purchase terms or receipt are on file** (he can add them later), so this is an owner attestation, not vendor verification. It replaces the earlier hold on using template source. Third-party fonts, photos and models inside the templates keep their own licences.
 
+### Reaffirmed 12 Dec 2026 (FOUNDER_ATTESTED)
+Source: the founder's own message in the coordinator chat on 12 Dec 2026, in Arabic, recorded by the coordinating session at his request. Meaning: he bought the templates (including Sagitta and Sulcara), holds full ownership and intellectual-property rights, and orders all of them to be used, on his personal responsibility. Still no receipt on file; still an owner attestation, not vendor verification. It does not change third-party licences (BodyParts3D credit stays) or the private route.
+
 ## Still worth getting (not blocking)
 - **F1.** The receipt showing the plan that was active when each archive was downloaded, kept privately.
 - **F2.** Written answer from support@uberdesigner.ai on collaborator access, one shared engine used by several of our products, and AI coding agents. The published terms do not cover these.
