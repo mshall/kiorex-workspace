@@ -5,7 +5,7 @@
     {"id": "lab-hl7v2", "category": "laboratory analyzer / LIS", "protocol": "HL7 v2", "state": "DISCOVERED"},
     {"id": "rad-dicom", "category": "imaging modality / PACS", "protocol": "DICOM", "state": "DISCOVERED"},
     {"id": "pay-gateway", "category": "payment gateway", "protocol": "provider API (mock only)", "state": "DISCOVERED"},
-    {"id": "eg-eta-einvoice", "category": "tax e-invoicing / e-receipt", "protocol": "ETA SDK", "state": "DISCOVERED", "see": "EGYPT_TAX_INTEGRATION_STATUS.md"},
+    {"id": "eg-eta-einvoice", "category": "tax e-invoicing / e-receipt", "protocol": "ETA SDK", "state": "PROHIBITED_BY_FOUNDER_POLICY", "retired": "2026-12-12", "see": "../v51/PROVIDER_TAX_RESPONSIBILITY_BOUNDARY.md"},
     {"id": "msg-whatsapp", "category": "messaging", "protocol": "via MessagingHub only (ADR-101)", "state": "DISCOVERED"},
     {"id": "wearable-fhir", "category": "wearable / remote monitoring", "protocol": "FHIR / vendor API", "state": "DISCOVERED"}
   ]

@@ -1,6 +1,7 @@
 // E06 Entitlement and Feature Flag: the pure evaluation of a flag against the control-plane snapshot (ADR-023, ADR-024, ADR-025).
 // Effective = global AND market AND org AND every dependency; a launch-locked flag is OFF until its gate is satisfied; a missing snapshot falls back to the code
 // definitions (ON, launch-locked OFF); safety controls are never flags. Snapshot fetch, persistence and the route guard stay in the product.
+import { isProhibited } from "./tax-boundary.ts";
 export type Switch = "ON" | "OFF";
 export interface SnapshotFlag { key: string; class?: string; scopes?: string[]; dependsOn?: string[]; launchLocked?: boolean; gateSatisfied?: boolean; values?: { global?: Switch; markets?: Record<string, Switch>; orgs?: Record<string, Switch> }; expiresAt?: string }
 export interface FlagSnapshot { product: string; version: number | string; generatedAt: string; flags: SnapshotFlag[]; signature?: string }
@@ -41,6 +42,7 @@ function layers(key: string, v: SnapshotFlag["values"], ctx: FlagContext): FlagD
 
 export function evaluate(snapshot: FlagSnapshot | null | undefined, definitions: readonly FlagDefinition[], key: string, ctx: FlagContext = {}, opts: GateOptions = {}, path: readonly string[] = []): FlagDecision {
   if (isSafetyControlKey(key, opts.safetyKeys)) throw new SafetyControlNotAFlagError(key);
+  if (isProhibited("FEATURE_FLAG", key)) return { key, enabled: false, scope: "launch-locked" }; // V5.1 Part 16: no snapshot, org value or admin can turn a tax-submission capability on
   if (path.includes(key)) return { key, enabled: false, scope: "dependency" }; // a dependency cycle fails closed
   const def = definitions.find((f) => f.key === key);
   if (!def) throw new Error(`Unknown flag key "${key}"`);

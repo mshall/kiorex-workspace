@@ -1,12 +1,14 @@
 // E42 AI Orchestration: agent registry, approved-model gating, PHI guard, prompt-injection screening and an evaluation harness.
 // Clinical AI stays disabled by default (manifest rule). This is the reference contract; product gateways call `authorize` before any model call.
 export type Risk = "LOW" | "CLINICAL";
-export interface Agent { id: string; purpose: string; risk: Risk; models: string[]; allowPhi: boolean; enabledTenants: string[]; humanReview: boolean }
+import { assertNotProhibited } from "./tax-boundary.ts";
+export interface Agent { id: string; purpose: string; /** Typed tools the agent may call; none may be a tax-submission capability (V5.1 Part 3). */ tools?: string[]; risk: Risk; models: string[]; allowPhi: boolean; enabledTenants: string[]; humanReview: boolean }
 export interface Request { agentId: string; tenantId: string; model: string; input: string; containsPhi: boolean }
 export type Verdict = { ok: true } | { ok: false; reason: string };
 export class AgentRegistry {
   private agents = new Map<string, Agent>();
   register(a: Agent): void {
+    assertNotProhibited("AGENT_TOOL", a.id, a.purpose, ...(a.tools ?? []));
     if (a.risk === "CLINICAL" && !a.humanReview) throw new Error("a clinical agent must require human review");
     if (a.allowPhi && a.models.length === 0) throw new Error("a PHI agent needs an approved model list");
     this.agents.set(a.id, a);

@@ -1,3 +1,5 @@
+> **SUPERSEDED 12 Dec 2026 (V5.1 Part 3).** This note described an ETA integration as a possible future adapter and left the "integrator" question open. That is withdrawn: submitting to a tax authority for a provider is **PROHIBITED_BY_FOUNDER_POLICY**, not a feature awaiting credentials. The facts below are kept as history only. Current position: `../v51/PROVIDER_TAX_RESPONSIBILITY_BOUNDARY.md`. "Next steps" below are cancelled.
+
 # Egypt tax integration status (V5 Part 17), 12 Dec 2026
 
 Evidence label: **DISCOVERED / DOCUMENTED (partial)**. Nothing is implemented, no submission was made, no credentials were used. ADR-011 stands: Kiorly is not a tax authority and does not file taxes for providers.

@@ -13,8 +13,10 @@ export const REQUIRED_EVIDENCE: Record<Exclude<Lifecycle, "DISCOVERED">, string>
 export interface Evidence { kind: string; ref: string }
 export interface AdapterRecord { id: string; category: string; vendor: string; protocol: string; version: string; state: Lifecycle; evidence: Partial<Record<Lifecycle, Evidence>> }
 
-export type AdvanceResult = { ok: true; adapter: AdapterRecord } | { ok: false; code: "SKIPPED_STEP" | "MISSING_EVIDENCE" | "WRONG_EVIDENCE_KIND" | "ALREADY_THERE" };
+import { findViolations } from "./tax-boundary.ts";
+export type AdvanceResult = { ok: true; adapter: AdapterRecord } | { ok: false; code: "PROHIBITED_BY_FOUNDER_POLICY" | "SKIPPED_STEP" | "MISSING_EVIDENCE" | "WRONG_EVIDENCE_KIND" | "ALREADY_THERE" };
 export function advance(a: AdapterRecord, to: Lifecycle, evidence: Evidence | undefined): AdvanceResult {
+  if ([a.id, a.category, a.vendor, a.protocol].some((x) => findViolations(x, "ADAPTER").length)) return { ok: false, code: "PROHIBITED_BY_FOUNDER_POLICY" };
   const from = LIFECYCLE.indexOf(a.state), target = LIFECYCLE.indexOf(to);
   if (target <= from) return { ok: false, code: "ALREADY_THERE" };
   if (target !== from + 1) return { ok: false, code: "SKIPPED_STEP" };

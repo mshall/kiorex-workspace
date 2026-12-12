@@ -4,7 +4,7 @@ Evidence is limited to what this workstream inspected. Items not inspected are m
 
 | Area | Status | Basis |
 |---|---|---|
-| ETA e-invoicing / e-receipt | DISCOVERED | `EGYPT_TAX_INTEGRATION_STATUS.md`; phase dates unconfirmed |
+| ETA e-invoicing / e-receipt | PROHIBITED_BY_FOUNDER_POLICY (retired 12 Dec 2026; providers file their own taxes) | `../v51/PROVIDER_TAX_RESPONSIBILITY_BOUNDARY.md`; Kiorly offers records, VAT lines and accountant exports only |
 | WhatsApp and SMS | Via MessagingHub only (ADR-101), providers mock | Architecture decision; no live provider claimed |
 | Arabic and RTL in product UIs | UNVERIFIED here | Owned by product and experience sessions |
 | EGP money and cash-heavy workflows | Engine support: integer minor units, one currency per report | `fi-roi`, `fi-twin-multi`, `migration-import` tests |

@@ -1,0 +1,91 @@
+{
+ "generatedAt": "2026-12-12",
+ "kind": "FINANCIAL_AUTOMATION_INTEGRITY_RESULTS",
+ "evidenceLabel": "FIXTURE_TESTED (pure engines, in-memory data)",
+ "controls": [
+  {
+   "control": "integer minor units only",
+   "evidence": "closeCash flags non-integer inputs; exports use minor units"
+  },
+  {
+   "control": "no mixed-currency export",
+   "evidence": "accounting package refuses mixed currency; bank matching never crosses currency"
+  },
+  {
+   "control": "fuzzy bank match is never final",
+   "evidence": "matchBank candidate kinds need confirmCandidate by a different person"
+  },
+  {
+   "control": "count not invented",
+   "evidence": "closeCash AWAITING_COUNT until a human count with counter identity"
+  },
+  {
+   "control": "maker-checker on cash difference, bank candidate, period close",
+   "evidence": "reviewer/approver must differ"
+  },
+  {
+   "control": "material unresolved items block period finalisation",
+   "evidence": "prepareClose canFinalise false"
+  },
+  {
+   "control": "no fabricated clinical codes",
+   "evidence": "scrubClaim read-only; claim object unchanged"
+  },
+  {
+   "control": "export gap visibility",
+   "evidence": "missing document numbers listed; complete=false"
+  }
+ ],
+ "cases": [
+  {
+   "name": "accounting package: CSV, Excel, JSON and PDF spec from the same rows, with metadata, completeness and an audit entry; it is labelled not a submission",
+   "result": "PASS"
+  },
+  {
+   "name": "accounting package: reception and nursing roles cannot export; mixed currency is refused",
+   "result": "PASS"
+  },
+  {
+   "name": "cash close: expected from movements; a count is never invented; a difference needs a different reviewer",
+   "result": "PASS"
+  },
+  {
+   "name": "bank matching: only an exact match is final; near and grouped matches are candidates needing a second person",
+   "result": "PASS"
+  },
+  {
+   "name": "bank matching never matches across currencies or to already-settled receipts",
+   "result": "PASS"
+  },
+  {
+   "name": "period close: unresolved material items block finalisation; approver must differ from preparer; receivables are informational",
+   "result": "PASS"
+  },
+  {
+   "name": "a clean claim passes and the scrubber is read-only",
+   "result": "PASS"
+  },
+  {
+   "name": "scrubbing finds identity, coverage, code, document, currency, total and pre-authorisation problems, and never invents a code",
+   "result": "PASS"
+  },
+  {
+   "name": "a likely duplicate is flagged but does not block on its own",
+   "result": "PASS"
+  },
+  {
+   "name": "denials are classified for a person; clinical or coding denials need a clinician; no clinical document may be altered",
+   "result": "PASS"
+  }
+ ],
+ "totals": {
+  "cases": 10,
+  "fail": 0
+ },
+ "notTested": [
+  "real bank statement files",
+  "real payer submissions",
+  "concurrent writers (engines are pure; concurrency belongs to the product store)",
+  "money movement (none is implemented)"
+ ]
+}

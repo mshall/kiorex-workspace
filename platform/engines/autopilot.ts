@@ -1,6 +1,7 @@
 // V5 Business Autopilot (Part 12): governed playbooks, automation levels A0-A4, execution adapters, safety controls and outcome measurement.
 // It does NOT add a second state machine. Every step goes through fi-action-center `applyCommand`; this file decides whether a step is allowed and performs
 // (through an adapter) the real domain operation that the state machine only records. A recommendation is not an execution; an execution is not a verified outcome.
+import { findViolations } from "./tax-boundary.ts";
 import { applyCommand, type ActionItem, type ActionEvent, type Actor, type Measurement, ActionError } from "./fi-action-center.ts";
 import type { SourceRef } from "./fi-metrics.ts";
 import { hashKey, MemoryIdempotency, type IdempotencyStore } from "./provider-idempotency.ts";
@@ -35,6 +36,7 @@ export type PlaybookIssue = { code: string; detail: string };
 export function validatePlaybook(p: Playbook): PlaybookIssue[] {
   const e: PlaybookIssue[] = [];
   const bad = (code: string, detail: string) => e.push({ code, detail });
+  for (const v of [...findViolations(p.id, "ACTION_ID"), ...findViolations(p.trigger.ruleId, "ACTION_ID"), ...(p.executionAdapterId ? findViolations(p.executionAdapterId, "ADAPTER") : []), ...findViolations(p.recommendedAction, "ACTION_ID"), ...p.requiredPermissions.flatMap((x) => findViolations(x, "ACTION_ID"))]) bad("TAX_BOUNDARY", `${v.capability}: ${v.why}`);
   if (!p.id.trim() || !Number.isInteger(p.version) || p.version < 1) bad("ID_VERSION", "id and positive integer version are required");
   if (!p.trigger.ruleId.trim()) bad("TRIGGER", "a trigger rule id is required");
   if (!p.requiredEvidence.length) bad("EVIDENCE", "a playbook must name its required evidence");
