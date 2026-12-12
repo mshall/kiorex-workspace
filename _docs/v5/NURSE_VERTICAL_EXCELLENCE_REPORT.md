@@ -1,0 +1,24 @@
+# Kiorly Nurse: V5 Part 9 reconciliation (Wave 0)
+
+Dated 12 Dec 2026. Repository `mshall/kiorly-clinic` at `8724911e` (Nurse is an edition of the Clinic codebase: `apps/api/src/nurse`, `home-visits`, `packages/field-visit`). Same method and limits as the Clinic report: source-sampled, not an independent audit, no live data touched.
+
+| V5 section | Requirement | Class | What exists (source) | Gap |
+|---|---|---|---|---|
+| §89 | Care plan management | IMPLEMENTED_UNVERIFIED | `nurse/care-plan*.ts`, `visit-plan*.ts`, `home-visits/home-visit-booking.service.ts` | Revision authority and escalation criteria not re-verified |
+| §90 | Credential-aware assignment | PARTIAL | `nurse/shift-overlap.contract.ts` (shift as hard constraint), `scope-of-practice` module, gender restriction in `home-visits/home-visit-rules.ts` | No check that the licence is valid on the visit date or covers required skills in the assignment path |
+| §91 | Electronic visit verification | PARTIAL | `home-visits/home-visit-safety.*` (timer, SOS, unsafe abort), `visit-record.service.ts` | Check-in and check-out with location evidence and exception reporting not found as one flow |
+| §92 | Emergency staff replacement | MISSING | keyword search found nothing | **BUILT this pass:** `nurse/replacement-candidates.ts` (pure ranking with hard eligibility rules, 8 tests, PR `mshall/kiorly-clinic#133`). Not wired to a service, no coordinator screen |
+| §93 | Route optimization | SCAFFOLD_ONLY | `home-visits/maps/mock-route-maps.adapter.ts` (mock and an unwired real adapter) | No optimizer; no infeasibility report |
+| §94 | Field workforce experience | PARTIAL | `packages/field-visit`, nurse routes, mobile modules | Offline scope for notes, vitals and signing to be re-qualified on device (UNVERIFIED) |
+| §95 | Family Care Portal | PARTIAL | `nurse/family-update.service.ts` | Authorisation model for non-patient viewers not verified |
+| §96 | Workforce and credential governance | PARTIAL | `hr`, `clinician-verification`, `scope-of-practice` | Expiry reminders and competency not found for nursing |
+| §97 | Incident management | IMPLEMENTED_UNVERIFIED | `nurse/incidents.service.ts` (no flag, Nurse edition only) | Corrective action and handover tracking not confirmed |
+| §98 | Visit profitability | PARTIAL | `nurse/nurse-metrics.service.ts` | Travel, consumables and equipment cost allocation not verified |
+| §99 | Dispatch center | MISSING | none as one workspace | Compose from existing visit, shift and incident data |
+
+## Counts
+VERIFIED_COMPLETE 0, IMPLEMENTED_UNVERIFIED 2, PARTIAL 6, SCAFFOLD_ONLY 1, MISSING 2, BUILT this pass 1 (replacement ranking, not wired).
+
+## Not done and why
+- No route optimizer, dispatch screen, EVV flow or credential gate was built; these touch the assignment path and need the existing transaction and advisory-lock tests to be extended, which a pure module cannot honestly claim.
+- Real maps, devices and offline sync remain UNVERIFIED. Nothing was enabled; the live pilot was not touched.
