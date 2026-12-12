@@ -171,8 +171,10 @@ export async function runPlaybook(item: ActionItem, playbook: Playbook, actor: A
 export async function compensatePlaybook(item: ActionItem, playbook: Playbook, effect: ExecutionResult, actor: Actor, reason: string, now: string, deps: Pick<RunDeps, "adapters">) {
   const adapter = playbook.executionAdapterId ? deps.adapters.get(playbook.executionAdapterId) : undefined;
   if (!adapter?.compensate || !playbook.compensation) throw new ActionError("REASON_REQUIRED", "no compensation defined");
+  // The state machine is pure: apply first so an unauthorised or invalid compensation throws BEFORE the adapter undoes anything.
+  const result = applyCommand(item, { type: "compensate", reason, compensation: playbook.compensation }, actor, now);
   await adapter.compensate({ item, playbook, idempotencyKey: idempotencyKeyFor(item, playbook), now }, effect);
-  return applyCommand(item, { type: "compensate", reason, compensation: playbook.compensation }, actor, now);
+  return result;
 }
 
 /** A4: the standing policy stands in for per-item approval. The recommender is the system, the approver is the policy, the assignee is the autopilot actor. Still goes through the state machine. */

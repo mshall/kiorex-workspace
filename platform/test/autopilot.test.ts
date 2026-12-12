@@ -5,6 +5,7 @@ import * as A from "../engines/fi-action-center.ts";
 import * as P from "../engines/autopilot.ts";
 import { MemoryIdempotency } from "../engines/provider-idempotency.ts";
 import type { Finding } from "../engines/fi-detectors.ts";
+import { ownedTaskAdapter, type OwnedTaskPort } from "../engines/autopilot-adapters.ts";
 
 const finding: Finding = {
   ar: { facts: [], possibleCauses: [], recommendedActions: [] }, ruleId: "STOCKOUT", ruleVersion: 1, dedupeKey: "STOCKOUT:org1:sku9", category: "operational", severity: "P1", ownerRole: "pharmacist",
@@ -127,4 +128,28 @@ test("measurement: no early claims, value from sources, verification still needs
   assert.equal(it.status, "VERIFIED"); assert.equal(it.realisedMinor, 50_000);
   const dup = { ...it, id: "a9" };
   assert.deepEqual(P.dedupeVerifiedValue([it, dup], "EGP"), { totalMinor: 50_000, counted: 1, skippedDuplicates: 1 });
+});
+
+test("owned-task adapter: real task created once per key, EXECUTED with the task as evidence, measured after the window, verified by another person, compensated by cancelling the task", async () => {
+  const tasks = new Map<string, { id: string; open: boolean }>();
+  const port: OwnedTaskPort = {
+    async createTask(i) { const ex = tasks.get(i.idempotencyKey); if (ex) return { taskId: ex.id }; const t = { id: `t${tasks.size + 1}`, open: true }; tasks.set(i.idempotencyKey, t); return { taskId: t.id }; },
+    async cancelTask(id) { for (const t of tasks.values()) if (t.id === id) t.open = false; },
+  };
+  const pb: P.Playbook = { ...base, id: "surgical.quotation.expiring", executionAdapterId: "task.chase" };
+  const d: P.RunDeps = { adapters: new Map([["task.chase", ownedTaskAdapter("task.chase", port, { ownerRole: "coordinator", dueInHours: 24 })]]), switches: new P.AutopilotSwitches(), idem: new MemoryIdempotency() };
+  const run = await P.runPlaybook(assigned(), pb, worker, NOW, d); assert.ok(run.ok); if (!run.ok) return;
+  assert.equal(tasks.size, 1); assert.equal(run.item.status, "EXECUTED"); assert.deepEqual(run.item.evidence.at(-1), { sourceType: "task", sourceId: "t1" });
+  const dup = await P.runPlaybook(assigned(), pb, worker, NOW, d); assert.ok(!dup.ok && dup.code === "DUPLICATE"); assert.equal(tasks.size, 1);
+  const m = P.buildMeasurement(pb, { executedAt: NOW, now: "2026-12-20T00:00:00Z", baselineMinor: 90_000, observedMinor: 60_000, currency: "EGP", sources: [{ sourceType: "quotation_ledger", sourceId: "w50" }] })!;
+  let it = A.applyCommand(run.item, { type: "measure", measurement: m }, worker, NOW).item;
+  it = A.applyCommand(it, { type: "verify" }, { id: "auditor", orgRef: "org1", permissions: ["fi.action.verify"] }, NOW).item;
+  assert.equal(it.status, "VERIFIED"); assert.equal(it.realisedMinor, 30_000);
+  const run2 = await P.runPlaybook(assigned(), { ...pb, id: "surgical.quotation.expiring2" }, worker, NOW, { ...d, adapters: new Map([["task.chase", ownedTaskAdapter("task.chase", port, { ownerRole: "coordinator", dueInHours: 24 })]]), idem: new MemoryIdempotency() });
+  assert.ok(run2.ok); if (!run2.ok) return;
+  const eff = { effectRef: { sourceType: "task", sourceId: "t2" }, summary: "" };
+  await assert.rejects(P.compensatePlaybook(run2.item, pb, eff, worker, "wrong target", NOW, d), /FORBIDDEN/);
+  assert.ok([...tasks.values()].find((t) => t.id === "t2")!.open, "unauthorised compensation must not undo the effect");
+  const c = await P.compensatePlaybook(run2.item, pb, eff, boss, "wrong target", NOW, d);
+  assert.equal(c.item.status, "COMPENSATED"); assert.ok([...tasks.values()].some((t) => t.id === "t2" && !t.open));
 });
