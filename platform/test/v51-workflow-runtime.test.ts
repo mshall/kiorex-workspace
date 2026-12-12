@@ -110,7 +110,7 @@ test("8 changed parameters need a new approval: an approval for other parameters
 test("9 unauthorized action is rejected, and an action that is not in the registry cannot be registered or run", async () => {
   const r = rig(); r.rt.register(poFlow());
   assert.throws(() => r.rt.register(wf({ id: "wf.bad", start: "a", steps: steps({ id: "a", kind: "action", actionId: "nope.action", params: {}, next: "end" }, { id: "end", kind: "end" }) })), /UNKNOWN_ACTION/);
-  assert.throws(() => new DomainActionRegistry().require("nope.action"), (e: unknown) => e instanceof ActionRegistryError && e.code === "UNKNOWN_ACTION");
+  assert.throws(() => new DomainActionRegistry().mustGet("nope.action"), (e: unknown) => e instanceof ActionRegistryError && e.code === "UNKNOWN_ACTION");
   r.revoked.add("maker"); const id = go(r); await r.rt.advance(id, "t1"); await approveNow(r, id);
   assert.equal(r.rt.get(id, "t1")!.failure, "STALE_OR_MISSING_AUTHORIZATION"); assert.equal(r.calls["pharmacy.po.draft"], undefined);
 });
@@ -243,7 +243,7 @@ test("30 standalone operation: events raised while automation is down are buffer
 // ---- policy, registry and tax boundary ----------------------------------------------------------------------------------------------------------------------
 test("A0-A5 / R0-R4: A5 grants no more than its underlying authority; customers cannot lower a mandatory tier; R4 never executes", () => {
   assert.equal(authorityOf("A5", "A3"), "A3"); assert.throws(() => authorityOf("A5"), /A5_NEEDS_UNDERLYING/); assert.throws(() => authorityOf("A5", "A2"), /A5_NEEDS_UNDERLYING/);
-  assert.deepEqual(validateLevel("A5", "R3", "A3"), []); assert.ok(validateLevel("A5", "R3", "A4").length); assert.ok(validateLevel("A3", "R4").length); assert.deepEqual(validateLevel("A2", "R4"), []);
+  assert.deepEqual(validateLevel("A5", "R3", "A3"), []); assert.ok(validateLevel("A5", "R3", "A4").length); assert.deepEqual(validateLevel("A3", "R4"), []); assert.ok(validateLevel("A3", "R4", undefined, true).length); assert.ok(validateLevel("A4", "R4").length); assert.deepEqual(validateLevel("A2", "R4", undefined, true), []);
   assert.equal(effectiveTier("R3", "R1"), "R3"); assert.equal(effectiveTier("R1", "R3"), "R3"); assert.equal(RISK_TIER_OF.CLINICAL, "R4");
   for (const id of ["clinic.diagnosis.finalize", "pharmacy.prescribe.issue", "clinic.clinical-sign.apply", "identity.merge.high-risk"]) assert.ok(requiresHumanDecision(id), id);
 });
@@ -255,7 +255,7 @@ test("action registry: required declarations, write needs idempotency, consequen
   assert.ok(codes({ id: "finance.refund.issue", risk: "R3", requiresApproval: false }).includes("R2_PLUS_NEEDS_APPROVAL"));
   assert.ok(codes({ id: "finance.refund.issue", risk: "R3", requiresApproval: true, compensation: null }).includes("CONSEQUENTIAL_NEEDS_COMPENSATION"));
   assert.ok(codes({ id: "clinic.diagnosis.finalize", risk: "R2", requiresApproval: true }).includes("MANDATORY_HUMAN_TIER"));
-  assert.ok(codes({ id: "clinic.note.draft", risk: "R4", maxAuthority: "A3", requiresApproval: true }).includes("AUTHORITY_ABOVE_TIER_CAP"));
+  assert.ok(codes({ id: "clinic.note.draft", risk: "R4", clinical: true, maxAuthority: "A3", requiresApproval: true }).includes("AUTHORITY_ABOVE_TIER_CAP"));
   for (const bad of ["ops.shell.run", "db.raw-sql.query", "net.arbitrary-http.request", "ops.script.eval"]) assert.ok(codes({ id: bad }).includes("FORBIDDEN_CAPABILITY"), bad);
   assert.ok(validateInput({ a: { type: "id", required: true } }, { a: "ok", extra: 1 }).some((x) => x.startsWith("UNKNOWN_FIELD")));
   assert.ok(validateInput({ a: { type: "money_minor", required: true } }, { a: 1.5 }).length);
@@ -265,7 +265,7 @@ test("provider tax boundary: submission, filing, payment, portal and signing act
   for (const id of ["finance.eta.submit-invoice", "finance.e-receipt.transmit", "tax.return.file", "finance.vat.pay", "tax.portal.login", "finance.fiscal.sign", "zatca.invoice.submit", "finance.tax-declaration.submit"]) {
     assert.ok(isProhibitedProviderTaxAction(id), id);
     assert.throws(() => new DomainActionRegistry().register(act({ id })), (e: unknown) => e instanceof ActionRegistryError && e.code === "PROHIBITED_PROVIDER_TAX_ACTION");
-    assert.throws(() => new DomainActionRegistry().require(id), /PROHIBITED_PROVIDER_TAX_ACTION/);
+    assert.throws(() => new DomainActionRegistry().mustGet(id), /PROHIBITED_PROVIDER_TAX_ACTION/);
   }
   for (const id of ["finance.accounting.export", "finance.tax.summary.export", "finance.tax.calculate", "finance.fiscal-reference.record", "finance.invoice.internal.create"]) assert.ok(!isProhibitedProviderTaxAction(id), id);
   const r = rig(); assert.throws(() => r.rt.register(wf({ id: "wf.taxfile", start: "a", steps: steps({ id: "a", kind: "action", actionId: "tax.return.file", params: {}, next: "end" }, { id: "end", kind: "end" }) })), /PROHIBITED_PROVIDER_TAX_ACTION/);

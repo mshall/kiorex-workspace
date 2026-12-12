@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { DomainActionRegistry, validateInput, isProhibitedProviderTaxAction, tierAtLeast, type DomainAction } from "./automation-policy.ts";
 import { CostLedger, type CostKind } from "./automation-finops.ts";
 import { MemoryIdempotency, type IdempotencyStore } from "./provider-idempotency.ts";
+import { withTimeout } from "./autopilot.ts";
 
 export type Cond = { path: string; op: "eq" | "neq" | "gt" | "lt" | "exists"; value?: unknown };
 export type StepDef =
@@ -62,7 +63,6 @@ const getPath = (o: Record<string, unknown>, path: string): unknown => path.spli
 const evalCond = (c: Cond, data: Record<string, unknown>) => { const v = getPath(data, c.path); return c.op === "exists" ? v !== undefined : c.op === "eq" ? v === c.value : c.op === "neq" ? v !== c.value : c.op === "gt" ? Number(v) > Number(c.value) : Number(v) < Number(c.value); };
 const resolveParams = (p: Record<string, unknown>, data: Record<string, unknown>): Record<string, unknown> =>
   Object.fromEntries(Object.entries(p).map(([k, v]) => [k, typeof v === "string" && v.startsWith("$data.") ? getPath(data, v.slice(6)) : v]));
-const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T> => new Promise((res, rej) => { const t = setTimeout(() => rej(new Error("TIMEOUT")), ms); p.then((v) => { clearTimeout(t); res(v); }, (e) => { clearTimeout(t); rej(e); }); });
 
 export type StartResult = { ok: true; exec: Execution } | { ok: false; code: "KILL_SWITCH" | "NOT_ACTIVE" | "DUPLICATE_TRIGGER" | "COOLDOWN" | "LOOP_DETECTED" | "TENANT_CONCURRENCY" | "UNKNOWN_WORKFLOW" | "PROHIBITED" | "INVALID_DEFINITION" | "TENANT_MISMATCH"; detail: string };
 
@@ -167,7 +167,7 @@ export class WorkflowRuntime {
   private fail(e: Execution, why: string): Execution { e.status = "FAILED"; e.failure = why; this.store.put(e); this.emit(e, "workflow.failed", "system", e.cursor, { why, escalate: true }); return e; }
 
   private async runAction(e: Execution, w: WorkflowDefinition, s: Extract<StepDef, { kind: "action" }>): Promise<Execution | null> {
-    const action = this.d.actions.require(s.actionId);             // throws for unknown and for prohibited provider-tax ids, even if a stored definition contained one
+    const action = this.d.actions.mustGet(s.actionId);             // throws for unknown and for prohibited provider-tax ids, even if a stored definition contained one
     const params = resolveParams(s.params, e.data);
     const bad = validateInput(action.input, params); if (bad.length) return this.fail(e, `INVALID_INPUT ${bad.join(",")}`);
     if (!(await this.d.authorize({ actorId: e.startedBy, tenant: e.tenant, product: e.product, action }))) return this.fail(e, "STALE_OR_MISSING_AUTHORIZATION");
