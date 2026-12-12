@@ -33,7 +33,7 @@ export function planRecovery(i: Incident, done: RecoveryStep[] = []): RecoveryPl
 }
 /** An incident is RESOLVED only when every authoritative check holds; anything less stays open with the missing checks named. */
 export function verifyRecovery(v: Verification, transportSucceeded: boolean): { resolved: boolean; missing: string[] } {
-  const missing = (Object.keys(v) as Array<keyof Verification>).filter((k) => !v[k]);
+  const missing: string[] = (Object.keys(v) as Array<keyof Verification>).filter((k) => !v[k]);
   if (transportSucceeded && missing.length) missing.push("transport success alone is not resolution");
   return { resolved: missing.length === 0, missing };
 }
