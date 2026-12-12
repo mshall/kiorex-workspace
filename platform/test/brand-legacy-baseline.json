@@ -1,7 +1,4 @@
 {
- "clinics-management": [
-  "apps/web/src/brand/brand-ar.node.test.ts"
- ],
  "kiorly": [
   "app/sign-in.tsx",
   "src/__tests__/brand-header.test.tsx"
