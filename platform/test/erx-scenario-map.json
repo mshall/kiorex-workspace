@@ -1,0 +1,616 @@
+{
+ "generatedFor": "WP11",
+ "note": "proofs are test locations; this map claims no legal approval, clinical validation, regulator eligibility, external integration or production enablement",
+ "scenarios": [
+  {
+   "n": 1,
+   "title": "Doctor creates an ordinary prescription",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "clinic",
+     "file": "apps/api/src/clinical/erx-p0.integration.test.ts",
+     "marker": ""
+    }
+   ],
+   "limit": "Clinic CI only; not re-run by this suite"
+  },
+  {
+   "n": 2,
+   "title": "Clinical safety alert is triggered",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/safety-rules-unified.test.ts",
+     "marker": "scenario 2 base"
+    },
+    {
+     "repo": "clinic",
+     "file": "apps/api/src/clinical/cl02-rx-safety.integration.test.ts",
+     "marker": ""
+    }
+   ],
+   "limit": "Rules are UNREVIEWED synthetic until Gate C"
+  },
+  {
+   "n": 3,
+   "title": "Doctor resolves or overrides an eligible alert",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/safety-rules-unified.test.ts",
+     "marker": "scenario 3"
+    },
+    {
+     "repo": "clinic",
+     "file": "apps/api/src/clinical/cl02-rx-safety.integration.test.ts",
+     "marker": ""
+    }
+   ],
+   "limit": "Override evidence is built; clinical content not validated"
+  },
+  {
+   "n": 4,
+   "title": "Doctor digitally signs the prescription",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/erx-scenarios-e2e.test.ts",
+     "marker": "scenario 4"
+    },
+    {
+     "repo": "erx-core",
+     "file": "test/signing-session.test.ts",
+     "marker": "a confirmed session with matching evidence reaches SIGNED"
+    },
+    {
+     "repo": "clinic",
+     "file": "apps/api/src/clinical/erx-signing.integration.test.ts",
+     "marker": ""
+    }
+   ],
+   "limit": "Mock provider only. No real certificate, no real provider, no legal validity claim"
+  },
+  {
+   "n": 5,
+   "title": "Patient receives and views the prescription",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "platform",
+     "file": "apps/web/src/__tests__/rx-wallet.test.tsx",
+     "marker": ""
+    }
+   ],
+   "limit": "Wallet screen flagged OFF; no push or SMS delivery is verified"
+  },
+  {
+   "n": 6,
+   "title": "Pharmacist verifies the prescription",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-wp5-workstation.e2e.test.ts",
+     "marker": "scenarios 6 and 7"
+    },
+    {
+     "repo": "platform",
+     "file": "apps/api/src/rx-verify/rx-verify.unit.spec.ts",
+     "marker": "scenario 35"
+    }
+   ],
+   "limit": "Closed-network sandbox; verification panel is never GREEN by design"
+  },
+  {
+   "n": 7,
+   "title": "Pharmacist dispenses the full authorized quantity",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-wp5-workstation.e2e.test.ts",
+     "marker": "scenarios 6 and 7"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 8,
+   "title": "Pharmacist partially dispenses",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-entitlement-ledger.e2e.test.ts",
+     "marker": "scenarios 8 and 9"
+    },
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-wp5-workstation.e2e.test.ts",
+     "marker": "scenarios 8 and 9"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 9,
+   "title": "Another eligible pharmacy dispenses the remainder",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-entitlement-ledger.e2e.test.ts",
+     "marker": "scenarios 8 and 9"
+    },
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-wp5-workstation.e2e.test.ts",
+     "marker": "scenarios 8 and 9"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 10,
+   "title": "Two pharmacies attempt concurrent dispensing",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-entitlement-ledger.e2e.test.ts",
+     "marker": "scenario 10: 12 pharmacies"
+    },
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-wp5-workstation.e2e.test.ts",
+     "marker": "scenario 10: two pharmacies"
+    }
+   ],
+   "limit": "Real database in Pharmacy CI"
+  },
+  {
+   "n": 11,
+   "title": "Doctor revokes an unfulfilled prescription",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "erx-core",
+     "file": "test/machines.test.ts",
+     "marker": "scenario 11"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 12,
+   "title": "Doctor replaces a signed prescription",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "erx-core",
+     "file": "test/machines.test.ts",
+     "marker": "scenario 12"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 13,
+   "title": "Revoked prescription presented for dispensing",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "erx-core",
+     "file": "test/machines.test.ts",
+     "marker": "scenario 13"
+    },
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-wp5-workstation.e2e.test.ts",
+     "marker": "a cancelled prescription (issuer revoked)"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 14,
+   "title": "Prescription expires before dispensing",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "erx-core",
+     "file": "test/machines.test.ts",
+     "marker": "scenario 14"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 15,
+   "title": "Signed content modified maliciously",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "erx-core",
+     "file": "test/rxv2.test.ts",
+     "marker": "scenario 15"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 16,
+   "title": "Structured data differs from signed document",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "erx-core",
+     "file": "test/rxv2.test.ts",
+     "marker": "scenario 16"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 17,
+   "title": "Signing certificate expires",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/digital-trust-engine.test.ts",
+     "marker": "scenario 17"
+    }
+   ],
+   "limit": "Mock certificate chain; no real PKI"
+  },
+  {
+   "n": 18,
+   "title": "Signing certificate is revoked",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/digital-trust-engine.test.ts",
+     "marker": "scenario 18"
+    }
+   ],
+   "limit": "Mock revocation; no real OCSP or CRL"
+  },
+  {
+   "n": 19,
+   "title": "Signing provider becomes unavailable",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/digital-trust-engine.test.ts",
+     "marker": "scenario 19"
+    },
+    {
+     "repo": "erx-core",
+     "file": "test/signing-session.test.ts",
+     "marker": "scenario 19"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 20,
+   "title": "Provider callback is forged",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/digital-trust-engine.test.ts",
+     "marker": "scenarios 20 and 21"
+    }
+   ],
+   "limit": "Mock HMAC scheme; a real provider scheme is unknown (X-register)"
+  },
+  {
+   "n": 21,
+   "title": "Provider callback delivered repeatedly",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/digital-trust-engine.test.ts",
+     "marker": "scenarios 20 and 21"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 22,
+   "title": "Patient declines pharmacy data sharing",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/country-policy.test.ts",
+     "marker": "CONSENT_REQUIRED"
+    },
+    {
+     "repo": "workspace",
+     "file": "platform/test/erx-scenarios-e2e.test.ts",
+     "marker": "scenario 22"
+    }
+   ],
+   "limit": "Consent capture UI in Pharmacy intake is existing; policy default is UNVERIFIED"
+  },
+  {
+   "n": 23,
+   "title": "Pharmacist attempts unauthorized substitution",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-wp5-workstation.e2e.test.ts",
+     "marker": "substitution policy ON (scenario 23)"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 24,
+   "title": "Controlled medication blocked by regulatory policy",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/country-policy.test.ts",
+     "marker": "scenario 24"
+    },
+    {
+     "repo": "workspace",
+     "file": "platform/test/safety-rules-unified.test.ts",
+     "marker": "scenario 24"
+    }
+   ],
+   "limit": "Controlled class list is a fixture; regulator list needed (founder item)"
+  },
+  {
+   "n": 25,
+   "title": "Cross-tenant access attempted",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "clinic",
+     "file": "apps/api/src/e03-tenant-isolation.integration.test.ts",
+     "marker": ""
+    },
+    {
+     "repo": "workspace",
+     "file": "platform/test/erx-scenarios-e2e.test.ts",
+     "marker": "scenario 25"
+    }
+   ],
+   "limit": "Structural tenancy test guards the shared ledger tables"
+  },
+  {
+   "n": 26,
+   "title": "Cross-country unauthorized access attempted",
+   "status": "PARTIAL",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/erx-scenarios-e2e.test.ts",
+     "marker": "scenario 26"
+    }
+   ],
+   "limit": "Policy and residency engines refuse; no live multi-country deployment exists to test against"
+  },
+  {
+   "n": 27,
+   "title": "Unauthorized administrator attempts clinical modification",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/digital-trust-engine.test.ts",
+     "marker": "ADMIN_ACTOR_REFUSED"
+    },
+    {
+     "repo": "erx-core",
+     "file": "test/machines.test.ts",
+     "marker": "admins, ops and AI own no event at all"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 28,
+   "title": "Payment succeeds but medication cannot be dispensed",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-wp5-workstation.e2e.test.ts",
+     "marker": "scenario 28"
+    }
+   ],
+   "limit": "Payment is mock; refund path is the existing Pay flow"
+  },
+  {
+   "n": 29,
+   "title": "Medication delivery legally disabled",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/country-policy.test.ts",
+     "marker": "scenario 29"
+    },
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-wp5-workstation.e2e.test.ts",
+     "marker": "delivery gate ON (scenario 29)"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 30,
+   "title": "National integration unavailable",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/national-gateway.test.ts",
+     "marker": "scenario 30"
+    }
+   ],
+   "limit": "No national API is assumed to exist; mock only"
+  },
+  {
+   "n": 31,
+   "title": "Sandbox config accidentally selected in production",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/digital-trust-engine.test.ts",
+     "marker": "scenario 31"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 32,
+   "title": "AI attempts an unauthorized clinical action",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/erx-ai-guard.test.ts",
+     "marker": "scenario 32"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 33,
+   "title": "Professional licence becomes invalid",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/digital-trust-engine.test.ts",
+     "marker": "LICENSE_NOT_ACTIVE"
+    },
+    {
+     "repo": "erx-core",
+     "file": "test/machines.test.ts",
+     "marker": "scenario 33"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 34,
+   "title": "Patient uses a pharmacy outside the Kiorly network",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-wp5-workstation.e2e.test.ts",
+     "marker": "names the network limit"
+    }
+   ],
+   "limit": "The panel states the limit; no cross-network check exists or is claimed"
+  },
+  {
+   "n": 35,
+   "title": "Verification meets an unknown regulatory policy",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/country-policy.test.ts",
+     "marker": "scenario 35"
+    },
+    {
+     "repo": "platform",
+     "file": "apps/api/src/rx-verify/rx-verify.unit.spec.ts",
+     "marker": "scenario 35"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 36,
+   "title": "Signing succeeds but the response is lost",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/digital-trust-engine.test.ts",
+     "marker": "scenario 36"
+    },
+    {
+     "repo": "erx-core",
+     "file": "test/signing-session.test.ts",
+     "marker": "scenario 36"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 37,
+   "title": "Dispensing succeeds but event publication is unavailable",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-entitlement-ledger.e2e.test.ts",
+     "marker": "scenario 37"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 38,
+   "title": "Dispensing correction after fulfilment",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "pharmacy",
+     "file": "apps/api/test/erx-entitlement-ledger.e2e.test.ts",
+     "marker": "scenario 38"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 39,
+   "title": "Approved policy changes while a prescription is active",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/country-policy.test.ts",
+     "marker": "scenario 39"
+    }
+   ],
+   "limit": ""
+  },
+  {
+   "n": 40,
+   "title": "Old signed prescription verifies after provider migration",
+   "status": "GREEN",
+   "proofs": [
+    {
+     "repo": "workspace",
+     "file": "platform/test/digital-trust-engine.test.ts",
+     "marker": "scenario 40"
+    }
+   ],
+   "limit": "Mock providers only; a real migration is untested"
+  }
+ ]
+}
