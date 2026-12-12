@@ -36,11 +36,14 @@ test("every prohibited capability has a rule and each rule catches a representat
 });
 
 test("legitimate finance identifiers are not blocked (exports, calculations, reports, external references)", () => {
-  for (const ok of ["accounting_export", "tax_summary_export", "tax_breakdown_report", "record_external_fiscal_reference", "vat_summary_report", "calculate_vat_line", "invoice.create", "payment.reconcile", "fiscal_year_close", "metadata_sync", "beta_feature", "export_sales_csv", "send_payment_reminder", "report_daily_sales"]) {
+  for (const ok of ["accounting_export", "tax_summary_export", "tax_breakdown_report", "record_external_fiscal_reference", "vat_summary_report", "calculate_vat_line", "invoice.create", "payment.reconcile", "fiscal_year_close", "metadata_sync", "beta_feature", "export_sales_csv", "send_payment_reminder", "report_daily_sales", "finance.accounting.export", "finance.tax.summary.export", "finance.tax.calculate", "finance.fiscal-reference.record", "finance.invoice.internal.create"]) {
     assert.deepEqual(findViolations(ok, "ACTION_ID"), [], ok);
   }
 });
 
+test("dotted action ids: submit, file, pay and sign verbs after tax or fiscal are blocked", () => {
+  for (const id of ["finance.tax.submit", "finance.vat.file", "finance.tax.pay", "finance.fiscal.sign", "finance.tax.return.file"]) assert.ok(isProhibited("ACTION_ID", id), id);
+});
 test("assertNotProhibited throws for every channel and cannot be overridden", () => {
   for (const ch of ["ACTION_ID", "AGENT_TOOL", "ADAPTER", "SCHEDULED_JOB", "FEATURE_FLAG", "WORKFLOW_NODE", "HTTP_HOST", "INTEGRATION_CATEGORY", "CREDENTIAL_KIND"] as const) {
     assert.throws(() => assertNotProhibited(ch, "eta_submit_einvoice"), TaxBoundaryError);
