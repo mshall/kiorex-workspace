@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-12T02:07:51.866Z",
-  "sourceSha": "b20249167987db30803d09b52fd0622f5690d953",
+  "asOf": "2026-12-12T02:08:49.903Z",
+  "sourceSha": "3d2e63e39418c90eb4eb160001dfdc91195f5c9c",
   "command": "node --test test/v51-workflow-runtime.test.ts test/v51-automation-governance.test.ts test/autopilot.test.ts",
   "scope": "in-memory fixtures; no database, network or real provider",
   "limitations": [
