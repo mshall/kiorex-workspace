@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "date": "2026-12-12",
+  "status": "NOT_MEASURED",
+  "reason": "No approved pilot baselines and no deployed automation exist. Engine behaviour is FIXTURE_TESTED only (platform/test/v51-backoffice.test.ts).",
+  "straightThroughRateBps": null,
+  "netMinutesReleased": null,
+  "verifiedCashSavingMinor": null,
+  "fixtureNote": "Fixture numbers inside the tests are not results and must not be quoted to customers."
+}
