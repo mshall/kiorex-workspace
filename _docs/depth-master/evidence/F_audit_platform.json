@@ -1,0 +1,1044 @@
+{
+ "base": "http://localhost:5181",
+ "runs": 84,
+ "runsWithProblems": 0,
+ "date": "2026-12-12",
+ "rows": [
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "light",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "light",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "light",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "15 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "light",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "14 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "light",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "15 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "14 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "15 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "14 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "15 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "14 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "15 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "14 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "16 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "15 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "14 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "14 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "light",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "light",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "light",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "12 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "light",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "11 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "light",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "12 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "11 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "17 below-fold blocks await scroll reveal",
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "12 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "11 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "12 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "11 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "reduced-motion",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "12 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "11 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 390,
+   "problems": [],
+   "advisories": [
+    "13 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 430,
+   "problems": [],
+   "advisories": [
+    "12 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "11 of 58 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 1024,
+   "problems": [],
+   "advisories": [
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en",
+   "mode": "animations-killed",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "11 of 62 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  }
+ ]
+}
