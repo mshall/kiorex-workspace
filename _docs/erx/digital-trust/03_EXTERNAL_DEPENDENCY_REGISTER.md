@@ -6,8 +6,8 @@ Categories follow spec section 56: **D** missing provider documentation, **S** m
 
 | ID | Cat | Dependency | Blocks | Owner | Status | Safe work done meanwhile |
 |---|---|---|---|---|---|---|
-| X-01 | D | Official technical documentation of Fixed Egypt / FEDIS (signing, remote signing, certificate enrolment, timestamp, healthcare integration) | DT-03 to DT-06, DT-09; Gate E | Founder / partnerships | OPEN | `DigitalTrustProvider` port, mock, partner package (WP10) |
-| X-02 | D | Same for Egypt Trust, El Delta Trust, MCDR (or currently licensed entity), other ITIDA-licensed trust service providers | provider choice | Founder | OPEN | provider comparison template |
+| X-01 | D | Official technical documentation of Fixed Egypt / FEDIS (signing, remote signing, certificate enrolment, timestamp, healthcare integration) | DT-03 to DT-06, DT-09; Gate E | Founder / partnerships | OPEN | `DigitalTrustProvider` port, mock, partner package `partners/01_FIXED_EGYPT_FEDIS.md` (draft, not sent) |
+| X-02 | D | Same for Egypt Trust, El Delta Trust, MCDR (or currently licensed entity), other ITIDA-licensed trust service providers | provider choice | Founder | OPEN | criteria table `partners/00_PROVIDER_COMPARISON.md`, partner packages 02 and 03 (drafts, not sent) |
 | X-03 | A | ITIDA list of currently licensed trust service providers and which certificate classes are accepted for health documents | Gate D | Counsel | OPEN | policy field `acceptedCertificatePolicies` empty = deny |
 | X-04 | S | Sandbox credentials per selected provider | `SANDBOX_CONFIGURED`, `SANDBOX_VERIFIED` | Founder | OPEN | mock provider |
 | X-05 | C | Commercial agreement, pricing per signature, SLA | `COMMERCIALLY_APPROVED`, Gate E | Founder | OPEN | cost fields in router |
@@ -28,5 +28,18 @@ Categories follow spec section 56: **D** missing provider documentation, **S** m
 | X-20 | O | Doctor onboarding: identity verification and certificate enrolment process agreed with the chosen provider | DT-06, Gate E | Founder + provider | OPEN | enrolment states modelled |
 | X-21 | A | Saudi (SFDA, NPHIES, trust providers) and UAE (MOHAP, DHA, Riayati/Malaffi, trust providers) requirements | later markets | Founder | OPEN | `KSA`, `UAE` policy skeletons marked `UNVERIFIED` |
 | X-22 | O | Decision: which public verification host and path (`kiorly.com/verify/prescription/{token}`) and who runs it | QR-02 | Founder | OPEN | route built host-agnostic |
+| X-23 | O | Decision: library or vendor for real X.509 chain validation, PAdES/CAdES, OCSP/CRL and RFC 3161 (ADR open in `trust-engine/ADR-library-decision.md`) | any real provider adapter | Founder + engineering | OPEN | pure engine with mock validators |
+| X-24 | A | Legal view on what a certificate from each candidate provider means per jurisdiction (engine classification is not a legal conclusion) | Gate D, mode B | Counsel | OPEN | `legalValidity: NOT_ASSESSED` |
+| X-25 | K | Decision: which step-up authentication proves the doctor at signing (Passport step-up, privileged MFA pool); Clinic accepts a `stepUpVerified` input only | DT-06 wiring, Gate B | Founder + identity lead | OPEN | session requires a step-up flag; mock |
+| X-26 | A | Counsel to supply official sources and validate the 15 rows of the Egypt regulatory matrix (all `officialSource: null`) | Gate D, policy `legalValidation` | Counsel | OPEN | matrix rows UNVERIFIED; `decidePolicy` fails closed |
+| X-27 | O | Egypt dataset carrying `medicationClass` from authorised EDA data (unknown class is a hard deny in the engine; Clinic raises an UNKNOWN alert until then) | CS-01, Gate C | Founder / pharmacy lead | OPEN | alert evidence rows, UNKNOWN never shown as clear |
+| X-28 | V | Validation of the proposed e-Rx SLOs (17 metrics, 6 SLOs) by a load test | Gate A | Engineering | OPEN | SLOs marked PROPOSED, UNVERIFIED |
+| X-29 | K | Provider key custody review and supply-chain vendor review for any SDK or library adopted | Gate B | Security lead | OPEN | no SDK adopted |
+| X-30 | O | Decision: how Clinic and Pharmacy consume the workspace engines (mirror, or published package; Clinic cannot import the workspace) and publishing of contracts and erx-core releases (vendored tarballs today) | wiring of policy, router and AI guard into products | Engineering lead | OPEN | engines are pure libraries; products use vendored tarballs |
+| X-31 | O | Founder approval of each partner package text and of the channel before anything is sent; nobody has been contacted | Gate E | Founder | OPEN | seven packages drafted in `partners/` |
+| X-32 | O | Identify what "FEDIS" and Fixed Egypt refer to, from an official source | X-01 | Founder | OPEN | package states the identity is UNVERIFIED |
+| X-33 | O | Names and contacts for incident roles, support, on-call per pilot; RTO and RPO decisions; backup and restore drill evidence | Gate F | Founder / operations | OPEN | runbook templates |
+| X-34 | O | Arabic translation and review of patient, doctor and pharmacist guides; matching screens (WP6) | Gate F | Founder / product | OPEN | English drafts marked PLANNED |
+| X-35 | A | Rules on notification of data breaches and on registration with the data protection authority for health data | Gate B/D | Counsel / DPO | OPEN | incident guide has no notification claims |
 
 Rule: a row moves to CLOSED only with evidence (document, agreement, written determination). The register never records an approval it has not seen.

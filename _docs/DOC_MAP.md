@@ -8,6 +8,10 @@ Written 1 Dec 2026 with the documentation consolidation. Paths are relative to t
 - Engine folders (`lab`, `radiology`, `dental`, `erx`, `identity`, `environments`, `mobile`) now hold one engine or architecture document, one status document, plus runbooks or manuals.
 - Unchanged on purpose: `adr/` (all ADR files), `rev23/` (KX volumes and PAY volumes), `phase0/` (owned by the Phase 0 programme), `LLM_HANDOFF.md`, `LAUNCH_PREPARATION_GUIDE.md`, `registry/`, `test-flow/` (evidence screenshots), `telehealth/`, `security/`, `pdf/` generator, `scripts/adr-new.sh`.
 
+## Added 12 Dec 2026: Digital Trust programme documents
+
+New folder `_docs/erx/digital-trust/` (programme README, matrix, backlog, dependency register, gates, documentation index) with subfolders `architecture/`, `partners/`, `runbooks/`, `guides/`, `trust-engine/`, `compliance/`, `events/`, `security/`. Nothing was moved or removed; `_docs/erx/ERX_STATUS.md` and `ERX_SIGNING_RUNBOOK.md` point to it.
+
 ## Merged into a new document (old file to target)
 
 | Old file | New location |
