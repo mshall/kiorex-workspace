@@ -1,15 +1,15 @@
 {
   "workspace": {
-    "infra-name": 290,
-    "env": 486,
-    "domain": 287,
-    "brand-text": 2646,
+    "infra-name": 291,
+    "env": 488,
+    "domain": 289,
+    "brand-text": 2648,
     "code-identifier": 261,
-    "flag-or-contract-id": 836,
+    "flag-or-contract-id": 838,
     "db": 3,
-    "header": 11,
-    "bundle-id": 1,
-    "package": 698
+    "header": 15,
+    "bundle-id": 2,
+    "package": 704
   },
   "kiorex-platform": {
     "brand-text": 1396,
