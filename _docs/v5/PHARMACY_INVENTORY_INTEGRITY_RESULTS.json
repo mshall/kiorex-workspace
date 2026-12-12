@@ -1,0 +1,19 @@
+{
+  "dated": "2026-12-12",
+  "repo": "mshall/kiorly-pharmacy",
+  "label": "UNVERIFIED_AGAINST_DATABASE",
+  "ran": [
+    { "what": "API unit suite (node tests, no database)", "tests": 549, "pass": 548, "fail": 0, "note": "one test skipped upstream; includes ledger, lot-guard and inventory-analytics pure tests" }
+  ],
+  "notRun": [
+    "Atomic stock-and-money update under concurrent dispensing (needs the private database and API port 3100)",
+    "Negative-stock exception workflow",
+    "Cycle count variance and adjustment approval end to end",
+    "Recall quarantine within five minutes across branches"
+  ],
+  "knownDesign": [
+    "Stock ledger is append-only; a database trigger blocks edits (source: stock ledger migration)",
+    "FEFO lot selection and lot-guard refuse expired, quarantined or recalled lots"
+  ],
+  "claim": "No inventory integrity result is claimed beyond the pure unit tests above. The database integration suite runs in CI (typecheck + tests job, green on 12 Dec 2026 for the PR 18 and PR 19 merges); its individual results were not read into this file."
+}

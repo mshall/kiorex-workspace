@@ -1,0 +1,15 @@
+{
+  "dated": "2026-12-12",
+  "repo": "mshall/kiorly-dental",
+  "label": "SOURCE_SAMPLED",
+  "specialties": [
+    { "specialty": "general", "source": "dental-domain procedures, treatment-plan, odontogram", "class": "IMPLEMENTED_UNVERIFIED" },
+    { "specialty": "periodontics", "source": "dental-domain perio.ts", "class": "PARTIAL", "gap": "specialist validation of the charting model; no automatic diagnosis" },
+    { "specialty": "orthodontics", "source": "specialty-records.ts, specialties.ts", "class": "PARTIAL", "gap": "appliance and adjustment history depth" },
+    { "specialty": "implantology", "source": "specialty-records.ts, materials.ts batches", "class": "PARTIAL", "gap": "component serial traceability depth" },
+    { "specialty": "prosthodontics", "source": "lab-work-orders.ts", "class": "IMPLEMENTED_UNVERIFIED", "gap": "remake and warranty" },
+    { "specialty": "endodontics", "source": "procedures.ts codes only", "class": "UNVERIFIED", "gap": "no specialty record type found" },
+    { "specialty": "paediatric", "source": "primary dentition in numbering.ts", "class": "UNVERIFIED" }
+  ],
+  "clinicalRules": "Any rule needing clinical review stays OFF; none were switched on in this pass."
+}
