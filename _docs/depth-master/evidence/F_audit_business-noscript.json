@@ -1,0 +1,158 @@
+{
+ "base": "http://127.0.0.1:5496",
+ "runs": 12,
+ "runsWithProblems": 3,
+ "date": "2026-12-12",
+ "rows": [
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "2 of 69 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "2 of 69 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "8 of 111 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "2 of 69 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "2 of 69 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "8 of 111 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 320,
+   "problems": [],
+   "advisories": [
+    "3 of 69 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 768,
+   "problems": [],
+   "advisories": [
+    "3 of 69 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "12 of 111 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 320,
+   "problems": [
+    "axe color-contrast (serious) x2 button[data-kxm-node=\"clinic\"] > span"
+   ],
+   "advisories": [
+    "3 of 69 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 768,
+   "problems": [
+    "axe color-contrast (serious) x2 button[data-kxm-node=\"clinic\"] > span"
+   ],
+   "advisories": [
+    "3 of 69 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [
+    "axe color-contrast (serious) x2 button[data-kxm-node=\"clinic\"] > span"
+   ],
+   "advisories": [
+    "12 of 111 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  }
+ ]
+}
