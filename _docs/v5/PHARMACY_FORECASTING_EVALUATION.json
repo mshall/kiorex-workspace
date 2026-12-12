@@ -1,0 +1,12 @@
+{
+  "dated": "2026-12-12",
+  "repo": "mshall/kiorly-pharmacy",
+  "label": "NOT_EVALUATED_ON_REAL_HISTORY",
+  "exists": [
+    "modules/forecasting (moving average over 28 days, flag pharmacy.forecasting plus Pro entitlement)",
+    "modules/intelligence/forecast.core.ts and forecast-eval.service.ts (evaluation service)"
+  ],
+  "metricsReported": null,
+  "reason": "No real or realistic sales history was available in this pass. The evaluation service needs a branch with history; fixtures prove behaviour of the code, not forecast accuracy. No accuracy, bias or stockout-reduction figure is claimed.",
+  "next": "Run forecast-eval on the pilot branch history once the owner approves read access, report MAPE and bias by SKU class, and compare against the min/max baseline."
+}
