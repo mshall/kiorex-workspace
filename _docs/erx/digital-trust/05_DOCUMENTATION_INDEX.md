@@ -48,5 +48,7 @@ None of these organisations has approved, partnered with or been contacted by Ki
 | Professional licensing authorities | `partners/06_PROFESSIONAL_LICENSING_AUTHORITIES.md` |
 | Personal data protection authority | `partners/07_PERSONAL_DATA_PROTECTION_AUTHORITY.md` |
 
+| WP11 scenario results (40 mandatory scenarios) | `06_WP11_SCENARIO_RESULTS.md` |
+
 ## Later waves
 Pharmacy and UX documents (WP4, WP5, WP6, WP8, WP11) will add pages here when they land; update this table in the same PR.
