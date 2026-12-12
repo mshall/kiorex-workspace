@@ -150,7 +150,6 @@
    "apps/api/src/clinical/rx-print.ts: clinical -> billing-platform/bilingual-pdf (not a public surface of billing-platform)",
    "apps/api/src/clinical/rx-share.controller.ts: clinical -> scope-of-practice/scope-of-practice-public (not a public surface of scope-of-practice)",
    "apps/api/src/clinical/rx-share.controller.ts: clinical -> user-nav-tabs/nav-tab-module-roles (not a public surface of user-nav-tabs)",
-   "apps/api/src/clinical/rx-share.service.ts: clinical -> billing-platform/bilingual-pdf (not a public surface of billing-platform)",
    "apps/api/src/clinical/rx-share.service.ts: clinical -> messaging/outbox-event-types (not a public surface of messaging)",
    "apps/api/src/clinical/specialty-packs.service.ts: clinical -> entitlements/plans-matrix (not a public surface of entitlements)",
    "apps/api/src/clinician-verification/clinician-verification.service.ts: clinician-verification -> scope-of-practice/profession-pack (not a public surface of scope-of-practice)",
