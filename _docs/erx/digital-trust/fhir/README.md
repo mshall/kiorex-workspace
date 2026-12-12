@@ -58,7 +58,7 @@ Licensing flags: ATC, ICD, SNOMED CT are `LICENSED_NEEDS_AGREEMENT` (dependency 
 | Item | Label | Note |
 |---|---|---|
 | Clinic hook | NEEDS follow-up | the Clinic `fhir` module is not touched in this wave. Needed: a Clinic function that builds the `RxV2` view (`projectRx` plus facility and prescriber) and calls a copy or the published form of `buildErxBundle`, behind a flag (suggest `ERX_FHIR_EXPORT`, default OFF), plus a route-policy entry and a `$validate`-style endpoint returning the validator report. The engines live in the workspace, so Clinic needs them through `@kiorex/engines` (legacy package name, migration debt) or a published package. |
-| rx.v2 dependency | UNVERIFIED | types are a structural copy of kiorly-erx-core 0.5.0 (PR kiorly-erx-core#1 not necessarily merged). Replace with an import when it is a workspace dependency; the structural test pins the fields read. |
+| rx.v2 dependency | UNVERIFIED | types are a structural copy of kiorly-erx-core 0.5.0 (PR kiorly-erx-core#1 not necessarily merged). Replace with an import when it is a workspace dependency; there is no automatic drift check yet. |
 | Official HL7 validator / IG | NEEDS_HUMAN | not run (Java tool and licensed IG packages are not in the repo). Add to CI when decided. |
 | Terminology licences | NEEDS_HUMAN | X-16. |
 | Status mapping for dispensing detail | UNVERIFIED | per-line dispensing state is not in the 15-state aggregate; MedicationRequest status uses the aggregate for every line. WP5 supplies per-line state if needed. |

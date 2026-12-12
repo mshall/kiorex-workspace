@@ -1,7 +1,7 @@
 // WP8 (FH-01) FHIR for e-Prescription: shared types and constants. Pure, no I/O (engine rule E1).
 // Declared version: FHIR R4 (4.0.1), the ONLY supported version (see _docs/erx/digital-trust/fhir/README.md). No R5/R4B/STU3 output or input.
 // Input type: a structural copy of `rx.v2` as published by kiorly-erx-core 0.5.0 (RxV2Content, RxStatus). The workspace has no npm dependency on that package,
-// so the shape is restated here; a structural-compatibility test pins the field names the mappers read. Replace by an import when the package is a workspace dependency.
+// so the shape is restated here; there is no automatic drift check yet. Replace by an import when the package is a workspace dependency.
 export const FHIR_VERSION = "4.0.1" as const;
 export const FHIR_BASE = "https://kiorly.com/fhir"; // same namespace base as the Clinic export mapper (apps/api/src/fhir, HOST_DEFAULTS.fhirNamespaceBase)
 export const EXTENSION_PROFILE_VERSION = "1.0.0" as const;
