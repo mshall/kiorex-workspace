@@ -2,9 +2,5 @@
  "kiorly": [
   "app/sign-in.tsx",
   "src/__tests__/brand-header.test.tsx"
- ],
- "kiorex-contracts": [
-  "docs/assets/kiorex-logo-lockup.svg",
-  "docs/assets/kiorex-mark.svg"
  ]
 }
