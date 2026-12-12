@@ -1,0 +1,148 @@
+{
+ "title": "Nurse assignment and route evaluation (V5 Part 9 §90, §92, §91)",
+ "date": "2026-12-12",
+ "evidenceLabel": "FIXTURE_TESTED",
+ "honesty": "Synthetic fixtures only: seven hand-written scenarios run through the shipped adapter (kiorly-clinic apps/api/src/nurse/replacement-suggest.ts over @kiorex/engines 0.25.0 workforcePlan.replacement). No real staff, patient or live data. This evaluates eligibility and ordering rules, not real-world dispatch quality. Not an independent audit.",
+ "product": "Kiorly Nurse (edition of Kiorly Clinic)",
+ "code": {
+  "repo": "mshall/kiorly-clinic",
+  "prs": [
+   138,
+   141,
+   147
+  ],
+  "mainCommit": "6a05b45",
+  "flags": [
+   "nurse.replacement_suggestions",
+   "nurse.payroll_draft"
+  ],
+  "flagState": "registered, launch-locked, default OFF; not enabled anywhere"
+ },
+ "replacementScenarios": [
+  {
+   "scenario": "usual clinician available",
+   "expected": "usual first",
+   "offered": [
+    "usual",
+    "other"
+   ],
+   "excluded": [],
+   "escalate": false,
+   "autoAssign": false,
+   "matchesExpectation": true
+  },
+  {
+   "scenario": "licence expired on visit day",
+   "expected": "a excluded, b offered",
+   "offered": [
+    "b"
+   ],
+   "excluded": [
+    {
+     "staffId": "a",
+     "reason": "no currently valid PROFESSIONAL_LICENCE"
+    }
+   ],
+   "escalate": false,
+   "autoAssign": false,
+   "matchesExpectation": true
+  },
+  {
+   "scenario": "no credential record",
+   "expected": "escalate",
+   "offered": [],
+   "excluded": [
+    {
+     "staffId": "a",
+     "reason": "no currently valid PROFESSIONAL_LICENCE"
+    }
+   ],
+   "escalate": true,
+   "autoAssign": false,
+   "matchesExpectation": true
+  },
+  {
+   "scenario": "not available at the time",
+   "expected": "escalate",
+   "offered": [],
+   "excluded": [
+    {
+     "staffId": "a",
+     "reason": "not available at that time"
+    }
+   ],
+   "escalate": true,
+   "autoAssign": false,
+   "matchesExpectation": true
+  },
+  {
+   "scenario": "overlapping booking",
+   "expected": "a excluded, b offered",
+   "offered": [
+    "b"
+   ],
+   "excluded": [
+    {
+     "staffId": "a",
+     "reason": "has another booking at that time"
+    }
+   ],
+   "escalate": false,
+   "autoAssign": false,
+   "matchesExpectation": true
+  },
+  {
+   "scenario": "gender restriction, unknown gender",
+   "expected": "a excluded, b offered",
+   "offered": [
+    "b"
+   ],
+   "excluded": [
+    {
+     "staffId": "a",
+     "reason": "gender restriction on this visit"
+    }
+   ],
+   "escalate": false,
+   "autoAssign": false,
+   "matchesExpectation": true
+  },
+  {
+   "scenario": "only absent person on roster",
+   "expected": "escalate",
+   "offered": [],
+   "excluded": [],
+   "escalate": true,
+   "autoAssign": false,
+   "matchesExpectation": true
+  }
+ ],
+ "safetyProperties": [
+  "never auto-assigns (autoAssign is false in every result)",
+  "an expired, unverified or missing credential excludes the person; unknown never means eligible",
+  "gender unknown is treated as restricted when a gender is required",
+  "no safe candidate returns escalate=true rather than filling with an unqualified person"
+ ],
+ "notEvaluated": [
+  {
+   "item": "route optimisation / travel time ranking",
+   "status": "SCAFFOLD_ONLY",
+   "note": "Only a mock route-maps adapter exists; no optimiser. Travel time is reported as not considered in every response."
+  },
+  {
+   "item": "leave days and weekly workload in the live path",
+   "status": "MISSING",
+   "note": "The engine supports them; the Clinic service does not feed them yet (listed in notConsidered in each response)."
+  },
+  {
+   "item": "database query paths of the new service",
+   "status": "UNVERIFIED",
+   "note": "Types checked and CI unit tests pass; no integration test against a database yet."
+  },
+  {
+   "item": "clinical safety review of eligibility rules and nursing coordinator pilot",
+   "status": "NEEDS_HUMAN",
+   "note": "This is the launch gate recorded on both flags."
+  }
+ ]
+}
