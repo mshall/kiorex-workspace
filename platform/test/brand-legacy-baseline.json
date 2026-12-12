@@ -9,21 +9,6 @@
  "kiorly-dental": [
   "test/brand.test.ts"
  ],
- "kiorex-platform": [
-  "Docs/assets/booking-states.svg",
-  "Docs/assets/kiorex-logo-lockup.svg",
-  "Docs/assets/kiorex-mark.svg",
-  "Docs/assets/ops-mockup.svg",
-  "Docs/assets/platform-architecture.svg",
-  "apps/mobile/app/sign-in.tsx",
-  "apps/mobile/src/brand/kiorex-logo/geometry.ts",
-  "apps/web/src/brand/kiorex-logo/fonts.css",
-  "apps/web/src/brand/kiorex-logo/geometry.ts",
-  "apps/web/src/brand/kiorex-logo/kiorex-ui-fonts.css",
-  "apps/web/src/brand/patient-violet.css",
-  "apps/web/src/components/map/MapView.tsx",
-  "apps/web/src/marketing/runtime.ts"
- ],
  "kiorly": [
   "app/sign-in.tsx",
   "src/__tests__/brand-header.test.tsx"
