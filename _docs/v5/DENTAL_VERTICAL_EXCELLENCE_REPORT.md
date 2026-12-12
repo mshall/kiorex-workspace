@@ -7,7 +7,7 @@ Dated 12 Dec 2026. Repository `mshall/kiorly-dental` at `d4f2948` plus origin/ma
 | §74 | Advanced odontogram | IMPLEMENTED_UNVERIFIED | `dental-domain/src/odontogram.ts`, `numbering.ts`, `charts.ts` | Clinical symbol review and adult plus primary dentition re-check not done here |
 | §75 | Periodontal charting | PARTIAL | `dental-domain/src/perio.ts` | Specialist validation of the charting model required before any rule is on; no automatic diagnosis |
 | §76 | Clinical Command Center | IMPLEMENTED_UNVERIFIED | `docs/clinical-command-center.md`, `command-center.ts`, web `today.js` | Role-specific views asserted by doc; not re-run |
-| §77 | Treatment presentation | PARTIAL | `quotation.ts` (versioned, digest, priced; acceptance is money only) | A patient-readable presentation with approved alternatives and stages is missing |
+| §77 | Treatment presentation | PARTIAL | `quotation.ts` (versioned, digest, priced; acceptance is money only) | A patient-readable presentation was missing. **BUILT this pass:** `dental-domain/src/presentation.ts` (pure, 5 tests, same PR `mshall/kiorly-dental#20`): blocks when a clinician explanation is missing, never adds alternatives, carries the notices that acceptance is not consent. Not wired to the API or screen |
 | §78 | Treatment plan intelligence | IMPLEMENTED_UNVERIFIED | `treatment-plan.ts`, `plan-pipeline.ts`, follow-up of stalled accepted plans | Conversion-pressure guard not specified |
 | §79 | Orthodontic workflows | PARTIAL | `specialty-records.ts`, `specialties.ts` | Appliance and adjustment history depth unverified |
 | §80 | Implant workflows | PARTIAL | `specialty-records.ts`, `materials.ts` (batch) | Component serial traceability depth unverified |
@@ -19,7 +19,7 @@ Dated 12 Dec 2026. Repository `mshall/kiorly-dental` at `d4f2948` plus origin/ma
 | §86 | Digital Smile Design | NOT_APPLICABLE for now | P2, external | Stay disabled |
 
 ## Counts (12 rows)
-IMPLEMENTED_UNVERIFIED 6, PARTIAL 4, MISSING 1, NOT_APPLICABLE 1, VERIFIED_COMPLETE 0. Built this pass: economics core. Root typecheck clean; `test:unit` domain 60/60, arch 27 pass (2 skipped upstream); all private ledger rows for Ivory handled in `kiorly-premium-components`.
+IMPLEMENTED_UNVERIFIED 6, PARTIAL 4, MISSING 1, NOT_APPLICABLE 1, VERIFIED_COMPLETE 0. Built this pass: economics core and presentation builder (11 new tests; domain 65/65). Root typecheck clean; `test:unit` domain 60/60, arch 27 pass (2 skipped upstream); all private ledger rows for Ivory handled in `kiorly-premium-components`.
 
 ## Rules the new code follows
 - Revenue for a procedure is the newest ACCEPTED quotation line only; an issued, declined or superseded line supports none; planned work counts for nothing.
@@ -28,6 +28,6 @@ IMPLEMENTED_UNVERIFIED 6, PARTIAL 4, MISSING 1, NOT_APPLICABLE 1, VERIFIED_COMPL
 
 ## Not done (next, in order)
 1. Wire the economics core into `fi.ts` and the Financial Command Center with configured chair cost per minute and a compensation rule.
-2. Treatment presentation builder from clinician-approved options.
+2. Wire the presentation builder into a route and the plan screen.
 3. Lab partner portal on the shared organization identity.
 4. Specialist review of perio, ortho and implant records before any rule is turned on; clinical flags stay OFF.
