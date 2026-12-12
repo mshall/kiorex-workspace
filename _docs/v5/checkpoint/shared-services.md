@@ -6,3 +6,5 @@
 - Part 20 (Financial Intelligence depth): extended through `fi-roi` and `fi-twin-multi`; deeper cash-flow, supplier and branch metrics are not started.
 - Not started: device/supplier compatibility registry, product wiring and UI, qualification result JSON files, Egypt market readiness matrix.
 - Local limits: worktree lacks sibling product repos, so the fitness and D1 duplicate-function tests only run in CI.
+- Update 12 Dec: PR 52 merged. Added adapter registry (all DISCOVERED), device matrix (all UNVERIFIED), Egypt readiness matrix, fixture test results. Qualification result files for Parts 13, 14, 22 remain not produced (need real data).
+- Product wiring is not done: it belongs in each product repo's PR and needs that product's flag and gate decisions.

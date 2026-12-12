@@ -1,0 +1,12 @@
+{
+  "generated": "2026-12-12",
+  "note": "Protocol and category entries only. No vendor is named or claimed. Every entry is DISCOVERED: no vendor document, sandbox or partner confirmation exists. publicLabel for all: PLANNED.",
+  "adapters": [
+    {"id": "lab-hl7v2", "category": "laboratory analyzer / LIS", "protocol": "HL7 v2", "state": "DISCOVERED"},
+    {"id": "rad-dicom", "category": "imaging modality / PACS", "protocol": "DICOM", "state": "DISCOVERED"},
+    {"id": "pay-gateway", "category": "payment gateway", "protocol": "provider API (mock only)", "state": "DISCOVERED"},
+    {"id": "eg-eta-einvoice", "category": "tax e-invoicing / e-receipt", "protocol": "ETA SDK", "state": "DISCOVERED", "see": "EGYPT_TAX_INTEGRATION_STATUS.md"},
+    {"id": "msg-whatsapp", "category": "messaging", "protocol": "via MessagingHub only (ADR-101)", "state": "DISCOVERED"},
+    {"id": "wearable-fhir", "category": "wearable / remote monitoring", "protocol": "FHIR / vendor API", "state": "DISCOVERED"}
+  ]
+}
