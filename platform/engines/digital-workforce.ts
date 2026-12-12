@@ -43,7 +43,7 @@ export class DigitalWorkforce {
     if (a.dataClasses.includes("CLINICAL") && !a.allowPhi) issues.push("CLINICAL_DATA_NEEDS_PHI_APPROVED_MODELS");
     if (issues.length) throw new Error(`AGENT_INVALID ${a.id}: ${issues.join(";")}`);
     this.agents.set(a.id, Object.freeze({ ...a }));
-    const m: ModelAgent = { id: a.id, purpose: a.purpose, risk: a.dataClasses.includes("CLINICAL") ? "CLINICAL" : "LOW", models: a.models, allowPhi: a.allowPhi, enabledTenants: a.tenants, humanReview: a.dataClasses.includes("CLINICAL") };
+    const m: ModelAgent = { id: a.id, purpose: a.purpose, tools: a.tools, risk: a.dataClasses.includes("CLINICAL") ? "CLINICAL" : "LOW", models: a.models, allowPhi: a.allowPhi, enabledTenants: a.tenants, humanReview: a.dataClasses.includes("CLINICAL") };
     this.gate.register(m);
   }
   get(id: string) { return this.agents.get(id); }
