@@ -11,6 +11,7 @@ Lead session: "e-Prescription / Digital Trust programme". This folder is the pro
 | `03_EXTERNAL_DEPENDENCY_REGISTER.md` | Living register of everything only a human, vendor, regulator, counsel or clinician can supply |
 | `05_DOCUMENTATION_INDEX.md` | Spec section 53 documents and section 54 partner packages: where each lives and its status |
 | `architecture/`, `partners/`, `runbooks/`, `guides/` | WP10: diagrams, ERD, API index; provider comparison and seven partner packages (drafts, nobody contacted); readiness, deployment, operations, incident and recovery runbooks; onboarding, sandbox and activation guides |
+| `06_WP11_SCENARIO_RESULTS.md` | WP11: the 40 mandatory scenarios (section 49), test per scenario, result, gaps |
 | `04_RELEASE_GATES_AND_ROLLOUT.md` | Gates A to F (section 50), Egypt phases 1 to 6 (section 51), operating modes A to E (section 29), regulatory launch matrix (section 56) |
 | `05_SCENARIO_MAP.md` | WP11: the 40 mandatory end-to-end scenarios (section 49), status and proof location for each; source `platform/test/erx-scenario-map.json` |
 
