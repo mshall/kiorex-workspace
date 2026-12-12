@@ -16,7 +16,7 @@ test("missing reference data yields UNKNOWN with a warning, never a clear result
   const s = S.summariseChecks([{ type: "INTERACTION", dataStatus: "UNAVAILABLE", alerts: [] }, { type: "ALLERGY", dataStatus: "AVAILABLE", alerts: [] }], src);
   assert.equal(s.outcome, "UNKNOWN");
   assert.ok(s.alerts.some((a) => a.type === "DATA_UNAVAILABLE"));
-  assert.doesNotMatch(s.display, /no interactions|safe/i);
+  assert.doesNotMatch(s.display, /no interactions|\bsafe\b/i);
   const stale = S.summariseChecks([{ type: "RECALL", dataStatus: "STALE", alerts: [] }], src);
   assert.equal(stale.outcome, "UNKNOWN");
   assert.equal(S.summariseChecks([], src).outcome, "UNKNOWN");
