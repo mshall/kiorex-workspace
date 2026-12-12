@@ -2,13 +2,6 @@
  "clinics-management": [
   "apps/web/src/brand/brand-ar.node.test.ts"
  ],
- "kiorly-radiology": [
-  "packages/vertical-framework/src/brand-guard.ts",
-  "test/kiorly-ui-shared.test.ts"
- ],
- "kiorly-dental": [
-  "test/brand.test.ts"
- ],
  "kiorly": [
   "app/sign-in.tsx",
   "src/__tests__/brand-header.test.tsx"
