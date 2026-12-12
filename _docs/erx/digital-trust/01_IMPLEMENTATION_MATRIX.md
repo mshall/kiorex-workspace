@@ -135,7 +135,7 @@ Gap letters: **F** functional, **S** security, **C** clinical safety, **R** comp
 | OBS-01 | 46 | OpenTelemetry, SLOs, metrics | ENH | Engines `slo.ts`, `request-stats.ts`; Platform `rx-relay/rx-metrics.*`; `platform/observability` | Metrics for relay | F: no tracing, no signing latency/provider metrics | Metric names + SLO definitions as code | SLO config test | WP9 |
 | TST-01 | 48, 49 | Test coverage and 40 end-to-end scenarios | INC | `e2e/test/xp/` harness (cross-product), Clinic/Pharmacy suites cited above | Partial coverage of ~10 of 40 | F: ~30 scenarios have no test | Scenario matrix file mapping 1..40 to test ids; implement missing | `npm run test:e2e:rx-scenarios` lists 40 green or documented-blocked | WP11 |
 | ANA-01 | 52 | Privacy-preserving analytics | ENH | Platform analytics (k=10 floor) | BUILT | F: Rx KPIs absent; must never rank clinicians by volume/revenue | KPI list + k-anonymity rule + prohibited-metric test | Test refuses per-clinician revenue ranking | WP9 |
-| DOC-02 | 53, 54 | Documentation set and partner packages | INC | `_docs/handbook`, `_docs/erx`, Pay docs | Partial | 35 documents listed; partner packages absent | See WP10 | Index complete, no claim of approval | WP10 |
+| DOC-02 | 53, 54 | Documentation set and partner packages | INC | `_docs/handbook`, `_docs/erx`, Pay docs | Partial | 35 documents listed; partner packages absent | See WP10 | Index complete, no claim of approval | WP10 (12 Dec: index `05_DOCUMENTATION_INDEX.md`, 7 partner packages, runbooks and guides written; clinical safety controls, PIA inputs and UX/pharmacy docs PLANNED) |
 
 ## 2. Class totals (this audit)
 
