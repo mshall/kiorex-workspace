@@ -9,6 +9,8 @@ Lead session: "e-Prescription / Digital Trust programme". This folder is the pro
 | `01_IMPLEMENTATION_MATRIX.md` | Spec section 3 audit: every capability classified, with repo, files, gaps, change required, acceptance criteria and work package |
 | `02_BACKLOG_AND_WORK_PACKAGES.md` | Backlog turned into 11 file-disjoint work packages, order, interfaces between them, status |
 | `03_EXTERNAL_DEPENDENCY_REGISTER.md` | Living register of everything only a human, vendor, regulator, counsel or clinician can supply |
+| `05_DOCUMENTATION_INDEX.md` | Spec section 53 documents and section 54 partner packages: where each lives and its status |
+| `architecture/`, `partners/`, `runbooks/`, `guides/` | WP10: diagrams, ERD, API index; provider comparison and seven partner packages (drafts, nobody contacted); readiness, deployment, operations, incident and recovery runbooks; onboarding, sandbox and activation guides |
 | `04_RELEASE_GATES_AND_ROLLOUT.md` | Gates A to F (section 50), Egypt phases 1 to 6 (section 51), operating modes A to E (section 29), regulatory launch matrix (section 56) |
 
 ## Evidence labels (used everywhere in this folder)

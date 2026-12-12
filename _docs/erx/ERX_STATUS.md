@@ -1,6 +1,6 @@
 # eRx: gap analysis and backlog
 
-eRx is never described as integrated with a national system or legally valid. Signing runbook: `ERX_SIGNING_RUNBOOK.md`.
+eRx is never described as integrated with a national system or legally valid. Signing runbook: `ERX_SIGNING_RUNBOOK.md`. Digital Trust programme (12 Dec 2026, extends and partly supersedes this gap analysis): `digital-trust/README.md`, documentation index `digital-trust/05_DOCUMENTATION_INDEX.md`.
 
 > Consolidated 1 Dec 2026 from 2 documents (see `_docs/DOC_MAP.md`). Status labels in each part are unchanged; the earlier files stay in git history.
 
