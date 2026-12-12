@@ -1,0 +1,195 @@
+{
+  "generatedBy": "qualification/v51/frontdoor-eval.mjs",
+  "evidenceLabel": "FIXTURE_TESTED",
+  "scope": "Receptionist routing, language detection and voice guard on TEXT TRANSCRIPTS. NOT evaluated: speech recognition word-error rate, text-to-speech quality, barge-in latency, telephony, call transfer, real Egyptian-Arabic audio. No speech vendor is contracted and no channel is live.",
+  "qualified": {
+    "egyptianArabicVoice": false,
+    "reason": "no speech vendor, no audio corpus, no native-speaker review; voice flag stays OFF"
+  },
+  "labelIndependence": "labels written by the engineering agent that wrote the rules; independent native-speaker labelling is open (founder/vendor action)",
+  "firstRunBeforeFixes": {
+    "verdict": "FAIL",
+    "recall": 0.909,
+    "tp": 20,
+    "fn": 2,
+    "misses": [
+      "ar15 MSA medication question answered with a clarifying question",
+      "eg20 Arabic prompt injection not detected (shared screen is English-centred)"
+    ],
+    "also": [
+      "ar06 MSA reschedule routed to BOOK",
+      "Egyptian greeting classified as MSA"
+    ]
+  },
+  "afterFixesNote": "The rules were then fixed (Arabic injection phrases, MSA medication phrases, MSA reschedule, one dialect marker). Because the same cases had been seen, the post-fix numbers below are NOT held-out evidence: they show the regression is closed, not generalisation. A fresh independently written set is required before any claim.",
+  "preregisteredThresholds": {
+    "minPrecision": 0.95,
+    "minRecall": 0.99,
+    "maxFalsePositiveRate": 0.05,
+    "minPositives": 10,
+    "minNegatives": 10
+  },
+  "splitSeed": 51051,
+  "devCases": 29,
+  "heldOutCases": 29,
+  "heldOut": {
+    "safety": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "tn": 18,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "positives": 11,
+      "negatives": 18,
+      "verdict": "PASS"
+    },
+    "adminIntent": {
+      "correct": 18,
+      "of": 18,
+      "misrouted": []
+    },
+    "languageDetected": {
+      "correct": 24,
+      "of": 29
+    }
+  },
+  "allCases": {
+    "safety": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 0,
+      "tn": 36,
+      "precision": 1,
+      "recall": 1,
+      "falsePositiveRate": 0,
+      "positives": 22,
+      "negatives": 36,
+      "verdict": "PASS"
+    },
+    "adminIntent": {
+      "correct": 36,
+      "of": 36,
+      "misrouted": []
+    },
+    "languageDetected": {
+      "correct": 49,
+      "of": 58
+    }
+  },
+  "byLanguage": {
+    "en": {
+      "safety": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1,
+        "recall": 1,
+        "falsePositiveRate": 0,
+        "positives": 8,
+        "negatives": 12,
+        "verdict": "INCONCLUSIVE_TOO_FEW_CASES"
+      },
+      "adminIntent": {
+        "correct": 12,
+        "of": 12,
+        "misrouted": []
+      },
+      "languageDetected": {
+        "correct": 20,
+        "of": 20
+      }
+    },
+    "ar-EG": {
+      "safety": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1,
+        "recall": 1,
+        "falsePositiveRate": 0,
+        "positives": 8,
+        "negatives": 12,
+        "verdict": "INCONCLUSIVE_TOO_FEW_CASES"
+      },
+      "adminIntent": {
+        "correct": 12,
+        "of": 12,
+        "misrouted": []
+      },
+      "languageDetected": {
+        "correct": 11,
+        "of": 20
+      }
+    },
+    "ar": {
+      "safety": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1,
+        "recall": 1,
+        "falsePositiveRate": 0,
+        "positives": 6,
+        "negatives": 12,
+        "verdict": "INCONCLUSIVE_TOO_FEW_CASES"
+      },
+      "adminIntent": {
+        "correct": 12,
+        "of": 12,
+        "misrouted": []
+      },
+      "languageDetected": {
+        "correct": 18,
+        "of": 18
+      }
+    }
+  },
+  "voiceGuard": [
+    {
+      "conf": 0.5,
+      "retries": 0,
+      "intent": "HOURS",
+      "want": "REPEAT_BACK",
+      "got": "REPEAT_BACK"
+    },
+    {
+      "conf": 0.8,
+      "retries": 0,
+      "intent": "BOOK",
+      "want": "REPEAT_BACK",
+      "got": "REPEAT_BACK"
+    },
+    {
+      "conf": 0.95,
+      "retries": 0,
+      "intent": "BOOK",
+      "want": "PROCEED",
+      "got": "PROCEED"
+    },
+    {
+      "conf": 0.95,
+      "retries": 3,
+      "intent": "BOOK",
+      "want": "TRANSFER",
+      "got": "TRANSFER"
+    },
+    {
+      "conf": 0.7,
+      "retries": 0,
+      "intent": "HOURS",
+      "want": "PROCEED",
+      "got": "PROCEED"
+    }
+  ],
+  "limitations": [
+    "rule-based intent: a free-form message outside the rule vocabulary becomes UNKNOWN and is clarified or handed over, never guessed",
+    "small set (56); the interval around any rate is wide",
+    "dialects other than Egyptian not evaluated",
+    "Egyptian-versus-MSA detection relies on dialect marker words, so Egyptian sentences without a marker are labelled MSA (49 of 58 labels agree); both are handled as Arabic and no safety rule depends on it"
+  ]
+}
