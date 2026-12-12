@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "date": "2026-12-12",
+  "status": "PROPOSED_NOT_RUN",
+  "note": "Profiles come from V5 Part 232. They are proposed qualification workloads, not proven production capacity and not customer volumes. No profile has been generated or run by this file. Seeds are fixed so every session builds the same dataset. Generation must use synthetic names and identifiers only; no real patient, provider or payment data.",
+  "harness": "qualification/v5/eval.mjs",
+  "rules": {
+    "negativeControls": "every labelled set includes cases with no defect; the share is recorded per profile",
+    "split": "development and held-out halves from eval.split(); tuning only on development; the held-out half is final evidence and is scored once per release candidate",
+    "thresholdsFrozenBefore": "evaluation; use eval.preregister(); an owner records the thresholds in the product report before running",
+    "inconclusive": "too few labelled cases or an undefined ratio is INCONCLUSIVE, never PASS",
+    "timezone": "Africa/Cairo business dates; no fixed UTC offset"
+  },
+  "profiles": [
+    { "id": "clinic", "owner": "v5-clinic-nurse", "scale": { "patients": 10000, "practitioners": 10, "specialties": "multiple" }, "seed": 520001 },
+    { "id": "pharmacy", "owner": "v5-pharm-dental", "scale": { "skus": 30000, "branches": 5, "suppliers": "multiple" }, "seed": 520002 },
+    { "id": "laboratory", "owner": "v5-lab-rad", "scale": { "dailyOrders": 1000, "branches": 3, "analyzers": "multiple" }, "seed": 520003 },
+    { "id": "radiology", "owner": "v5-lab-rad", "scale": { "dailyExaminations": 300, "branches": 3, "modalities": "multiple" }, "seed": 520004 },
+    { "id": "dental", "owner": "v5-pharm-dental", "scale": { "patients": 5000, "chairs": 8, "treatmentTypes": "multiple" }, "seed": 520005 },
+    { "id": "nurse", "owner": "v5-clinic-nurse", "scale": { "fieldStaff": 100, "dailyVisits": 300 }, "seed": 520006 },
+    { "id": "surgical", "owner": "v5-surg-travel-auto", "scale": { "cases": 100, "surgeons": "multiple", "hospitals": "multiple" }, "seed": 520007 },
+    { "id": "medical-travel", "owner": "v5-surg-travel-auto", "scale": { "activeCases": 100, "agencies": "multiple", "suppliers": "multiple" }, "seed": 520008 },
+    { "id": "identity", "owner": "identity workstream (existing)", "scale": { "profiles": [10000, 100000, 1000000] }, "seed": 520009 }
+  ],
+  "defectCatalogue": [
+    "revenue leakage", "duplicate financial transactions", "expiring inventory", "stockouts", "dead stock", "supplier overcharging",
+    "delayed laboratory samples", "analyzer failures", "QC exceptions", "critical results not acknowledged", "unmatched imaging studies",
+    "equipment downtime", "unscheduled dental treatments", "sterilization failures", "nursing staffing shortages", "missed visits",
+    "surgical reconciliation discrepancies", "medical travel itinerary conflicts", "unprofitable packages", "unauthorized identity associations"
+  ],
+  "acceptanceThresholds": {
+    "status": "NOT_SET",
+    "note": "Each product owner must register minPrecision, minRecall, maxFalsePositiveRate, minPositives and minNegatives for each detector in its own report BEFORE the first held-out run. This file deliberately sets none: a number chosen by the coordinator without the product owner's domain judgement would be invented."
+  },
+  "optimiserHardConstraints": {
+    "rule": "clinically ineligible, uncredentialed or incompatible assignments are violations, not costs; zero observed violations in the mandatory adversarial scenarios",
+    "tool": "checkAssignment() in qualification/v5/eval.mjs"
+  }
+}

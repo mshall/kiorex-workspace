@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "date": "2026-12-12",
+  "status": "NO_NUMERIC_SCORE_ASSIGNED",
+  "reason": "The V4.3 rubric weights eight dimensions (domain depth 20, workflow completeness 15, safety and financial integrity 15, UI/UX 15, integration 10, reliability 10, automation 10, Egypt readiness 5). UX, integration, reliability and automation have not been measured for the V5 scope, and the 11 Dec 2026 scorecards assigned no numeric score for the same reason. A weighted number built now would be invented. The 90/100 and L4 targets are not met and are not claimed.",
+  "scale": { "L0": "missing", "L1": "foundation", "L2": "partial", "L3": "functional and focused-test verified", "L4": "integrated and release-qualified", "L5": "verified real-world operation" },
+  "baselineSource": "_docs/qualification-2026-12-11/PRODUCT_MATURITY_SCORECARDS.json (levels not raised since: no release or deployed-behaviour evidence added)",
+  "products": [
+    { "product": "Clinic", "dimensionsMeasured": [], "level": "see baseline", "v5Evidence": "pending: v5-clinic-nurse report", "numericScore": null },
+    { "product": "Pharmacy", "dimensionsMeasured": [], "level": "see baseline", "v5Evidence": "pending: v5-pharm-dental report", "numericScore": null },
+    { "product": "Laboratory", "dimensionsMeasured": [], "level": "see baseline", "v5Evidence": "pending: v5-lab-rad report", "numericScore": null },
+    { "product": "Radiology", "dimensionsMeasured": [], "level": "see baseline", "v5Evidence": "pending: v5-lab-rad report", "numericScore": null },
+    { "product": "Dental", "dimensionsMeasured": [], "level": "see baseline", "v5Evidence": "pending: v5-pharm-dental report", "numericScore": null },
+    { "product": "Nurse", "dimensionsMeasured": [], "level": "see baseline", "v5Evidence": "pending: v5-clinic-nurse report", "numericScore": null },
+    { "product": "Surgical Care", "dimensionsMeasured": [], "level": "L2 to L3 by capability (baseline)", "v5Evidence": "pending: v5-surg-travel-auto report", "numericScore": null },
+    { "product": "Medical Travel", "dimensionsMeasured": [], "level": "L2 to L3 by capability (baseline)", "v5Evidence": "pending: v5-surg-travel-auto report", "numericScore": null }
+  ],
+  "rules": [
+    "A score is awarded only by an independent reviewer from evidence; no session scores its own work.",
+    "Critical clinical, identity, security or financial defects are not averaged away.",
+    "Evidence coverage is reported separately from the score.",
+    "Competitor comparisons use CURRENT_COMPETITOR_ANALYSIS.md evidence classes only."
+  ]
+}

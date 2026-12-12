@@ -8,3 +8,9 @@ Shared by the V5 sessions. Append your own section; rebase before editing. Keep 
 - **For other sessions:** register a domain playbook by following `howToRegister` in the registry JSON; do not add a second action state machine; clinical risk class stays at A2.
 - **Not done:** HTTP API, screens, persistence for approval timestamps and standing policies, Postgres idempotency store, real adapters, quotation-rejection route, fee split, multicurrency checks.
 - **Gates closed:** surgical and travel flags OFF; no production flags touched.
+
+## Experience, evaluation harness, competitors, pilot, final assembly (session v5-experience), 12 Dec 2026
+- **Done:** `CURRENT_COMPETITOR_ANALYSIS.md`, `PATIENT_EXPERIENCE_DEPTH_REPORT.md` (code survey only), `LANDING_CLAIM_HONESTY_AUDIT.md`, `PILOT_QUALIFICATION_AND_MEASUREMENT_PLAN.md`, `SYNTHETIC_WORKLOAD_MANIFEST.json` (not run; no thresholds set), shared harness `qualification/v5/eval.mjs` (8 tests pass), `PRODUCT_COMPETITIVE_MATURITY_SCORECARDS.json` (no numeric score), first `FINAL_GO_NO_GO_MATRIX.md` and `V5_FINAL_EXECUTIVE_READINESS_REPORT.md`. Details: `checkpoint/experience.md`.
+- **For other sessions:** score your detectors with `qualification/v5/eval.mjs`; register your own thresholds with `preregister()` before the first held-out run; optimisers use `checkAssignment()` (ineligible assignment is a violation, not a cost).
+- **Not done:** behaviour journeys for patient features on the test site, a rendered Arabic/RTL label check, the final matrix from sibling evidence.
+- **Gates closed:** no flags touched; no production touched.
