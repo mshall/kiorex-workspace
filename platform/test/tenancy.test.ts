@@ -24,7 +24,9 @@ const GLOBAL: Record<string, string[]> = {
     "Cohort", "OtpChallenge", "CreditReconcileRun", "KiorlyInvoiceNumberSequence", "KiorlyPaymentWebhookEvent", "KiorexFlagSnapshot", "KiorexFlagAuditEvent", "KiorexLogoutTokenSeen", "KiorexOidcTransaction", "HandoffCode", "RateLimitBucket", "MarketplaceNonce", "SocialContentTemplate", "SubscriptionPolicyChange",
     // market-level audit; WhatsApp account-level rows. FINDING: WhatsAppContactWindow stores a phone number with no tenant column (platform WhatsApp account level): review whether it can be linked to one tenant.
     "ClinicalInstrumentLicence" /* platform-level licence clearance per instrument code, written only by a platform super admin with an evidence ref; no tenant or patient data: reviewed global */, "ErxSigningKey" /* ADR-066: public JWKs only (no PHI, no private material), published via platform JWKS: reviewed global */, "MarketAuditEvent", "MarketChangeRequest", "WhatsAppContactWindow", "WhatsAppChannelEvent"],
-  pharmacy: ["Tenant", "PassportRevocation", "LogoutTokenSeen", "SubstitutionGroup", "FlagSnapshotCache", "ProviderWebhookEvent", "HandoffCode", "RateLimitBucket", "PlanPrice", "DemoMarker", "ReferenceCatalogueState", "ReferenceDrug"],
+  pharmacy: ["Tenant", "PassportRevocation", "LogoutTokenSeen", "SubstitutionGroup", "FlagSnapshotCache", "ProviderWebhookEvent", "HandoffCode", "RateLimitBucket", "PlanPrice", "DemoMarker", "ReferenceCatalogueState", "ReferenceDrug",
+    // e-Rx dispensing entitlement ledger (WP5, 12 Dec 2026): ONE record per prescription shared by every pharmacy on Kiorly Pharmacy (a per-tenant copy would let two pharmacies dispense the same quantity). Reservation and journal rows carry the acting pharmacy tenantId; all access goes through the entitlement service only.
+    "DispensingEntitlement", "DispensingEntitlementLine", "EntitlementReservation", "EntitlementJournal"],
   lab: ["Tenant", "PasswordResetToken", "PassportRevocation", "LogoutTokenSeen", "FlagSnapshotCache", "ProviderWebhookEvent", "HandoffCode", "RateLimitBucket", "PlanPrice", "DemoMarker", "ReferenceCatalogueState", "ReferenceLabTest"],
 };
 function parse(src: string) {
