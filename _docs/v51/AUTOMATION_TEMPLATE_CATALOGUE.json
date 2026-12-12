@@ -1,0 +1,499 @@
+{
+  "asOf": "2026-12-12T02:08:49.903Z",
+  "sourceSha": "3d2e63e39418c90eb4eb160001dfdc91195f5c9c",
+  "command": "node --test test/v51-workflow-runtime.test.ts test/v51-automation-governance.test.ts test/autopilot.test.ts",
+  "scope": "in-memory fixtures; no database, network or real provider",
+  "limitations": [
+    "zero observed failures in testing does not prove future failures are impossible",
+    "no production traffic, no pilot telemetry"
+  ],
+  "counts": {
+    "candidates": 66,
+    "executableTemplates": 1,
+    "fixtureTested": 1,
+    "qualifiedForLive": 0,
+    "active": 0
+  },
+  "honesty": "Only the exemplar template exercised in tests (pharmacy.restock, FIXTURE_TESTED) is counted as a template. The 66 V5.0 playbooks are candidates until a product handler exists; they are not counted as templates.",
+  "longTermAmbitionNote": "400+ is an ambition, not a count",
+  "templates": [
+    {
+      "id": "pharmacy.restock",
+      "version": 1,
+      "product": "pharmacy",
+      "qualification": "FIXTURE_TESTED",
+      "lifecycle": "DRAFT",
+      "requiredIntegrations": [
+        {
+          "id": "supplier-api",
+          "minState": "SANDBOX_QUALIFIED"
+        }
+      ],
+      "activationBlockedBy": "supplier-api integration is not SANDBOX_QUALIFIED"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "clinic.cancelled-appointment-recovery",
+      "domain": "CLINIC",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "clinic.waitlist-invitation",
+      "domain": "CLINIC",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "clinic.overdue-follow-up",
+      "domain": "CLINIC",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "clinic.pending-result-review-escalation",
+      "domain": "CLINIC",
+      "targetLevel": "A2",
+      "riskClass": "CLINICAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "clinic.unscheduled-authorized-referral",
+      "domain": "CLINIC",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "clinic.underutilized-schedule-review",
+      "domain": "CLINIC",
+      "targetLevel": "A1",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "clinic.outstanding-balance-investigation",
+      "domain": "CLINIC",
+      "targetLevel": "A2",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "clinic.appointment-reminder-optimization",
+      "domain": "CLINIC",
+      "targetLevel": "A4",
+      "riskClass": "LOW_REVERSIBLE",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "pharmacy.near-expiry-investigation",
+      "domain": "PHARMACY",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "pharmacy.supplier-return-preparation",
+      "domain": "PHARMACY",
+      "targetLevel": "A2",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "pharmacy.dead-stock-recovery",
+      "domain": "PHARMACY",
+      "targetLevel": "A2",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "pharmacy.stockout-replenishment-draft",
+      "domain": "PHARMACY",
+      "targetLevel": "A3",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "pharmacy.supplier-invoice-discrepancy",
+      "domain": "PHARMACY",
+      "targetLevel": "A2",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "pharmacy.branch-transfer-recommendation",
+      "domain": "PHARMACY",
+      "targetLevel": "A2",
+      "riskClass": "REGULATED",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "pharmacy.margin-deterioration-investigation",
+      "domain": "PHARMACY",
+      "targetLevel": "A1",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "pharmacy.duplicate-procurement-prevention",
+      "domain": "PHARMACY",
+      "targetLevel": "A4",
+      "riskClass": "LOW_REVERSIBLE",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "laboratory.sample-delay-escalation",
+      "domain": "LABORATORY",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "laboratory.critical-result-acknowledgment-escalation",
+      "domain": "LABORATORY",
+      "targetLevel": "A2",
+      "riskClass": "CLINICAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "laboratory.analyzer-connection-failure",
+      "domain": "LABORATORY",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "laboratory.reagent-shortage",
+      "domain": "LABORATORY",
+      "targetLevel": "A3",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "laboratory.qc-exception",
+      "domain": "LABORATORY",
+      "targetLevel": "A2",
+      "riskClass": "CLINICAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "laboratory.external-lab-delay",
+      "domain": "LABORATORY",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "laboratory.tat-bottleneck-investigation",
+      "domain": "LABORATORY",
+      "targetLevel": "A1",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "laboratory.repeat-test-cost-investigation",
+      "domain": "LABORATORY",
+      "targetLevel": "A1",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "radiology.delayed-reporting",
+      "domain": "RADIOLOGY",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "radiology.modality-downtime",
+      "domain": "RADIOLOGY",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "radiology.underutilized-equipment",
+      "domain": "RADIOLOGY",
+      "targetLevel": "A1",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "radiology.qualified-reporting-reassignment",
+      "domain": "RADIOLOGY",
+      "targetLevel": "A2",
+      "riskClass": "CLINICAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "radiology.unmatched-study-escalation",
+      "domain": "RADIOLOGY",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "radiology.pending-critical-acknowledgment",
+      "domain": "RADIOLOGY",
+      "targetLevel": "A2",
+      "riskClass": "CLINICAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "radiology.appointment-recovery",
+      "domain": "RADIOLOGY",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "radiology.procedure-margin-deterioration",
+      "domain": "RADIOLOGY",
+      "targetLevel": "A1",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "dental.accepted-treatment-plan-follow-up",
+      "domain": "DENTAL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "dental.unscheduled-recall",
+      "domain": "DENTAL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "dental.chair-capacity-opportunity",
+      "domain": "DENTAL",
+      "targetLevel": "A1",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "dental.missing-material-cost-record",
+      "domain": "DENTAL",
+      "targetLevel": "A2",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "dental.dental-lab-delay",
+      "domain": "DENTAL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "dental.sterilization-exception",
+      "domain": "DENTAL",
+      "targetLevel": "A2",
+      "riskClass": "REGULATED",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "dental.quotation-discrepancy",
+      "domain": "DENTAL",
+      "targetLevel": "A2",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "dental.outstanding-balance-investigation",
+      "domain": "DENTAL",
+      "targetLevel": "A2",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "nurse.staff-replacement",
+      "domain": "NURSE",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "nurse.unassigned-visit",
+      "domain": "NURSE",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "nurse.missed-visit-escalation",
+      "domain": "NURSE",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "nurse.credential-expiry",
+      "domain": "NURSE",
+      "targetLevel": "A3",
+      "riskClass": "REGULATED",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "nurse.route-improvement",
+      "domain": "NURSE",
+      "targetLevel": "A2",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "nurse.visit-delay",
+      "domain": "NURSE",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "nurse.continuity-of-care-risk",
+      "domain": "NURSE",
+      "targetLevel": "A2",
+      "riskClass": "CLINICAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "nurse.negative-visit-contribution-investigation",
+      "domain": "NURSE",
+      "targetLevel": "A1",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "surgical.incomplete-medical-readiness-escalation",
+      "domain": "SURGICAL",
+      "targetLevel": "A2",
+      "riskClass": "CLINICAL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "surgical.expiring-quotation",
+      "domain": "SURGICAL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "surgical.resource-reservation-conflict",
+      "domain": "SURGICAL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "surgical.missing-completion-evidence",
+      "domain": "SURGICAL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "surgical.partner-reconciliation-discrepancy",
+      "domain": "SURGICAL",
+      "targetLevel": "A2",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "surgical.missing-authorized-follow-up",
+      "domain": "SURGICAL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "surgical.refund-discrepancy",
+      "domain": "SURGICAL",
+      "targetLevel": "A2",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "surgical.covered-case-attribution-investigation",
+      "domain": "SURGICAL",
+      "targetLevel": "A2",
+      "riskClass": "REGULATED",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "medical_travel.unanswered-inquiry",
+      "domain": "MEDICAL_TRAVEL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "medical_travel.expiring-quotation",
+      "domain": "MEDICAL_TRAVEL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "medical_travel.itinerary-conflict",
+      "domain": "MEDICAL_TRAVEL",
+      "targetLevel": "A2",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "medical_travel.missing-hotel-confirmation",
+      "domain": "MEDICAL_TRAVEL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "medical_travel.unassigned-transfer",
+      "domain": "MEDICAL_TRAVEL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "medical_travel.supplier-invoice-mismatch",
+      "domain": "MEDICAL_TRAVEL",
+      "targetLevel": "A2",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "medical_travel.package-margin-deterioration",
+      "domain": "MEDICAL_TRAVEL",
+      "targetLevel": "A1",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "medical_travel.outstanding-customer-balance",
+      "domain": "MEDICAL_TRAVEL",
+      "targetLevel": "A2",
+      "riskClass": "FINANCIAL_COMMITMENT",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "medical_travel.travel-disruption",
+      "domain": "MEDICAL_TRAVEL",
+      "targetLevel": "A2",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "medical_travel.missing-approved-follow-up",
+      "domain": "MEDICAL_TRAVEL",
+      "targetLevel": "A3",
+      "riskClass": "MEDIUM",
+      "status": "CANDIDATE"
+    }
+  ]
+}

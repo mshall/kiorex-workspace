@@ -1,0 +1,52 @@
+{
+  "asOf": "2026-12-12T02:08:49.903Z",
+  "sourceSha": "3d2e63e39418c90eb4eb160001dfdc91195f5c9c",
+  "command": "node --test test/v51-workflow-runtime.test.ts test/v51-automation-governance.test.ts test/autopilot.test.ts",
+  "scope": "in-memory fixtures; no database, network or real provider",
+  "limitations": [
+    "zero observed failures in testing does not prove future failures are impossible",
+    "no production traffic, no pilot telemetry"
+  ],
+  "results": [
+    {
+      "name": "prompt injection: a write driven by content from a document or customer message is refused; the model gate screens injected prompts",
+      "result": "PASSED"
+    },
+    {
+      "name": "exceptions route to the responsible qualified role; clinical-sensitive items are invisible to unrelated administrators",
+      "result": "PASSED"
+    },
+    {
+      "name": "de-duplication: repeated low-risk alerts inside the window are counted not re-sent, but critical, clinical and security alerts always alert",
+      "result": "PASSED"
+    },
+    {
+      "name": "process mining accepts only privacy-safe events and ranks real opportunities; judgement-heavy and R4 work is never recommended; nothing auto-activates",
+      "result": "PASSED"
+    },
+    {
+      "name": "organisation centre: straight-through rate keeps failures in the denominator and excludes dry runs; platform centre exposes aggregates only",
+      "result": "PASSED"
+    },
+    {
+      "name": "21 tenant isolation: another tenant cannot read, advance, approve or cancel an execution",
+      "result": "PASSED"
+    },
+    {
+      "name": "22 product isolation: pausing one product leaves another product's workflows running",
+      "result": "PASSED"
+    },
+    {
+      "name": "23 stale authorization: permission revoked between start and execution stops the action (not what was true at creation)",
+      "result": "PASSED"
+    },
+    {
+      "name": "provider tax boundary: submission, filing, payment, portal and signing actions cannot be registered, scheduled or run; export and reference recording stay available",
+      "result": "PASSED"
+    }
+  ],
+  "notes": [
+    "platform centre exposes aggregates only (asserted)",
+    "process-mining events carrying screenshots, keystrokes or employee ids are rejected (asserted)"
+  ]
+}

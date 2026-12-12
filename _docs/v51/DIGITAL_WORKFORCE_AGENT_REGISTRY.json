@@ -1,0 +1,141 @@
+{
+  "asOf": "2026-12-12T02:08:49.903Z",
+  "sourceSha": "3d2e63e39418c90eb4eb160001dfdc91195f5c9c",
+  "command": "node --test test/v51-workflow-runtime.test.ts test/v51-automation-governance.test.ts test/autopilot.test.ts",
+  "scope": "in-memory fixtures; no database, network or real provider",
+  "limitations": [
+    "zero observed failures in testing does not prove future failures are impossible",
+    "no production traffic, no pilot telemetry"
+  ],
+  "rule": "logical responsibilities, not separately deployed agents; ACTIVE needs a passing evaluation",
+  "agents": [
+    {
+      "id": "reception",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "contact-center",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "registration-assistant",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "document-intelligence",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "procurement",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "inventory",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "finance",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "reconciliation",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "insurance",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "workforce",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "scheduling",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "quality",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "customer-success",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "integration-health",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "revenue-assurance",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    },
+    {
+      "id": "operations-supervisor",
+      "status": "DRAFT",
+      "activeTools": [],
+      "evaluation": null,
+      "maxAuthorityUntilEvaluated": "A1",
+      "note": "registered when its product pack provides typed tools and an evaluation set"
+    }
+  ]
+}

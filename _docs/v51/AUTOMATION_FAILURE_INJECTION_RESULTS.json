@@ -1,0 +1,91 @@
+{
+  "asOf": "2026-12-12T02:08:49.903Z",
+  "sourceSha": "3d2e63e39418c90eb4eb160001dfdc91195f5c9c",
+  "command": "node --test test/v51-workflow-runtime.test.ts test/v51-automation-governance.test.ts test/autopilot.test.ts",
+  "scope": "in-memory fixtures; no database, network or real provider",
+  "limitations": [
+    "zero observed failures in testing does not prove future failures are impossible",
+    "no production traffic, no pilot telemetry"
+  ],
+  "injected": [
+    "duplicate trigger",
+    "worker crash after a committed effect",
+    "handler failure",
+    "handler timeout (unknown outcome)",
+    "revoked authorization mid-run",
+    "budget exhaustion",
+    "expired approval",
+    "changed approval parameters",
+    "prohibited tax action in a definition",
+    "concurrent reservations against one cap",
+    "automation outage buffering"
+  ],
+  "results": [
+    {
+      "name": "7 approval expiry: an approval that arrives after its window is refused and the run fails with an escalation event",
+      "result": "PASSED"
+    },
+    {
+      "name": "8 changed parameters need a new approval: an approval for other parameters is refused",
+      "result": "PASSED"
+    },
+    {
+      "name": "9 unauthorized action is rejected, and an action that is not in the registry cannot be registered or run",
+      "result": "PASSED"
+    },
+    {
+      "name": "10 duplicate trigger suppression: the same event id starts one execution",
+      "result": "PASSED"
+    },
+    {
+      "name": "11 concurrent execution: parallel advance of the same run joins one run; different runs do not interfere; effect once",
+      "result": "PASSED"
+    },
+    {
+      "name": "12 crash recovery: a new runtime over the same store resumes from the persisted cursor and does not repeat the committed effect",
+      "result": "PASSED"
+    },
+    {
+      "name": "13 safe retry: a handler failure does not leave a stuck idempotency lock, and the run can be started again as a new execution",
+      "result": "PASSED"
+    },
+    {
+      "name": "14 unknown external outcome: a timeout is NOT retried; it is held, escalated and reconciled against the authoritative system first",
+      "result": "PASSED"
+    },
+    {
+      "name": "18 global kill switch blocks new starts and stops in-flight runs at the next boundary; an unknown-outcome run is kept",
+      "result": "PASSED"
+    },
+    {
+      "name": "19 loop prevention: a workflow-caused event re-entering the same workflow, or exceeding the causation depth, is refused",
+      "result": "PASSED"
+    },
+    {
+      "name": "20 execution budgets: step, duration and cost limits stop a run with an escalation",
+      "result": "PASSED"
+    },
+    {
+      "name": "23 stale authorization: permission revoked between start and execution stops the action (not what was true at creation)",
+      "result": "PASSED"
+    },
+    {
+      "name": "30 standalone operation: events raised while automation is down are buffered once, replayed in order, and never duplicated",
+      "result": "PASSED"
+    },
+    {
+      "name": "provider tax boundary: submission, filing, payment, portal and signing actions cannot be registered, scheduled or run; export and reference recording stay available",
+      "result": "PASSED"
+    },
+    {
+      "name": "cost ledger: concurrent reservations never exceed a hard cap; settle replaces the estimate; platform-defect cost is shown but not billed",
+      "result": "PASSED"
+    }
+  ],
+  "notSimulated": [
+    "database interruption",
+    "AI provider outage",
+    "queue overload",
+    "out-of-order delivery across brokers"
+  ]
+}

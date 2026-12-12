@@ -1,0 +1,25 @@
+{
+  "asOf": "2026-12-12T02:08:49.903Z",
+  "sourceSha": "3d2e63e39418c90eb4eb160001dfdc91195f5c9c",
+  "command": "node --test test/v51-workflow-runtime.test.ts test/v51-automation-governance.test.ts test/autopilot.test.ts",
+  "scope": "in-memory fixtures; no database, network or real provider",
+  "limitations": [
+    "zero observed failures in testing does not prove future failures are impossible",
+    "no production traffic, no pilot telemetry"
+  ],
+  "results": [
+    {
+      "name": "self-healing: the approved recovery per failure, no blind payment retry, bounded attempts, prohibited recovery refused, resolution needs authoritative verification",
+      "result": "PASSED"
+    },
+    {
+      "name": "13 safe retry: a handler failure does not leave a stuck idempotency lock, and the run can be started again as a new execution",
+      "result": "PASSED"
+    },
+    {
+      "name": "14 unknown external outcome: a timeout is NOT retried; it is held, escalated and reconciled against the authoritative system first",
+      "result": "PASSED"
+    }
+  ],
+  "note": "recovery plans and verification rules are tested; no real integration was disconnected or restarted"
+}

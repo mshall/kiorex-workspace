@@ -113,7 +113,7 @@ export interface RunDeps {
 export const idempotencyKeyFor = (item: ActionItem, p: Playbook, target = ""): string =>
   hashKey(item.orgRef, "autopilot", `${p.id}@${p.version}`, p.idempotencyScope === "ACTION_AND_TARGET" ? `${item.id}|${target}` : item.id);
 
-const withTimeout = <T,>(pr: Promise<T>, ms: number): Promise<T> =>
+export const withTimeout = <T,>(pr: Promise<T>, ms: number): Promise<T> =>
   new Promise((res, rej) => { const t = setTimeout(() => rej(new Error("TIMEOUT")), ms); pr.then((v) => { clearTimeout(t); res(v); }, (e) => { clearTimeout(t); rej(e); }); });
 
 /**

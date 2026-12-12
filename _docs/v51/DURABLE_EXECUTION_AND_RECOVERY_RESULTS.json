@@ -1,0 +1,204 @@
+{
+  "asOf": "2026-12-12T02:08:49.903Z",
+  "sourceSha": "3d2e63e39418c90eb4eb160001dfdc91195f5c9c",
+  "command": "node --test test/v51-workflow-runtime.test.ts test/v51-automation-governance.test.ts test/autopilot.test.ts",
+  "scope": "in-memory fixtures; no database, network or real provider",
+  "limitations": [
+    "zero observed failures in testing does not prove future failures are impossible",
+    "no production traffic, no pilot telemetry"
+  ],
+  "summary": {
+    "passed": 57,
+    "failed": 0,
+    "skipped": 0
+  },
+  "scenarios": [
+    {
+      "name": "24 agent tool permission enforcement: only registered, approved, valid, tenant-scoped, permission-checked tools run",
+      "result": "PASSED",
+      "scenario": 24
+    },
+    {
+      "name": "1 event-triggered workflow runs to the approval wait, then to completion with real effects and a verification read",
+      "result": "PASSED",
+      "scenario": 1
+    },
+    {
+      "name": "2 scheduled workflow: a timer wait resumes only after its time and tick() is idempotent",
+      "result": "PASSED",
+      "scenario": 2
+    },
+    {
+      "name": "3 timezone-aware scheduling: 09:00 Africa/Cairo follows the zone's own offset across its DST change",
+      "result": "PASSED",
+      "scenario": 3
+    },
+    {
+      "name": "4 version pinning: publishing v2 does not change an execution that started on v1",
+      "result": "PASSED",
+      "scenario": 4
+    },
+    {
+      "name": "5 conditional branching picks the path from execution data",
+      "result": "PASSED",
+      "scenario": 5
+    },
+    {
+      "name": "6 an approval-required action cannot run without a person's approval, and the starter cannot approve their own run",
+      "result": "PASSED",
+      "scenario": 6
+    },
+    {
+      "name": "7 approval expiry: an approval that arrives after its window is refused and the run fails with an escalation event",
+      "result": "PASSED",
+      "scenario": 7
+    },
+    {
+      "name": "8 changed parameters need a new approval: an approval for other parameters is refused",
+      "result": "PASSED",
+      "scenario": 8
+    },
+    {
+      "name": "9 unauthorized action is rejected, and an action that is not in the registry cannot be registered or run",
+      "result": "PASSED",
+      "scenario": 9
+    },
+    {
+      "name": "10 duplicate trigger suppression: the same event id starts one execution",
+      "result": "PASSED",
+      "scenario": 10
+    },
+    {
+      "name": "11 concurrent execution: parallel advance of the same run joins one run; different runs do not interfere; effect once",
+      "result": "PASSED",
+      "scenario": 11
+    },
+    {
+      "name": "12 crash recovery: a new runtime over the same store resumes from the persisted cursor and does not repeat the committed effect",
+      "result": "PASSED",
+      "scenario": 12
+    },
+    {
+      "name": "13 safe retry: a handler failure does not leave a stuck idempotency lock, and the run can be started again as a new execution",
+      "result": "PASSED",
+      "scenario": 13
+    },
+    {
+      "name": "14 unknown external outcome: a timeout is NOT retried; it is held, escalated and reconciled against the authoritative system first",
+      "result": "PASSED",
+      "scenario": 14
+    },
+    {
+      "name": "15 compensation: effects are undone in reverse order through their handlers",
+      "result": "PASSED",
+      "scenario": 15
+    },
+    {
+      "name": "16 cancellation of a waiting run compensates what already ran and runs nothing more",
+      "result": "PASSED",
+      "scenario": 16
+    },
+    {
+      "name": "17 pause: a paused run does not advance until resumed",
+      "result": "PASSED",
+      "scenario": 17
+    },
+    {
+      "name": "18 global kill switch blocks new starts and stops in-flight runs at the next boundary; an unknown-outcome run is kept",
+      "result": "PASSED",
+      "scenario": 18
+    },
+    {
+      "name": "19 loop prevention: a workflow-caused event re-entering the same workflow, or exceeding the causation depth, is refused",
+      "result": "PASSED",
+      "scenario": 19
+    },
+    {
+      "name": "20 execution budgets: step, duration and cost limits stop a run with an escalation",
+      "result": "PASSED",
+      "scenario": 20
+    },
+    {
+      "name": "21 tenant isolation: another tenant cannot read, advance, approve or cancel an execution",
+      "result": "PASSED",
+      "scenario": 21
+    },
+    {
+      "name": "22 product isolation: pausing one product leaves another product's workflows running",
+      "result": "PASSED",
+      "scenario": 22
+    },
+    {
+      "name": "23 stale authorization: permission revoked between start and execution stops the action (not what was true at creation)",
+      "result": "PASSED",
+      "scenario": 23
+    },
+    {
+      "name": "25 real domain execution + 26 outcome verification: the effect reference comes from the handler and a read-only verification step runs after it",
+      "result": "PASSED",
+      "scenario": 25
+    },
+    {
+      "name": "27 failed workflow escalates: every failure emits an escalation-flagged audit event",
+      "result": "PASSED",
+      "scenario": 27
+    },
+    {
+      "name": "28 audit completeness: start, approval, execution and completion are all recorded with workflow version and actor",
+      "result": "PASSED",
+      "scenario": 28
+    },
+    {
+      "name": "29 dry run: no handler is called, nothing is charged, approvals are listed as required, and the intended steps are returned",
+      "result": "PASSED",
+      "scenario": 29
+    },
+    {
+      "name": "30 standalone operation: events raised while automation is down are buffered once, replayed in order, and never duplicated",
+      "result": "PASSED",
+      "scenario": 30
+    }
+  ],
+  "recovery": [
+    {
+      "name": "registry validates: A3 needs adapter, approval, measurement, compensation; clinical never above A2; A4 only low-risk with policy",
+      "result": "PASSED"
+    },
+    {
+      "name": "blocked: not approved, wrong actor, no permission, kill switch, below A3, expired approval, failed precondition",
+      "result": "PASSED"
+    },
+    {
+      "name": "compensation undoes the effect through the adapter and records COMPENSATED (value withdrawn)",
+      "result": "PASSED"
+    },
+    {
+      "name": "12 crash recovery: a new runtime over the same store resumes from the persisted cursor and does not repeat the committed effect",
+      "result": "PASSED"
+    },
+    {
+      "name": "13 safe retry: a handler failure does not leave a stuck idempotency lock, and the run can be started again as a new execution",
+      "result": "PASSED"
+    },
+    {
+      "name": "14 unknown external outcome: a timeout is NOT retried; it is held, escalated and reconciled against the authoritative system first",
+      "result": "PASSED"
+    },
+    {
+      "name": "15 compensation: effects are undone in reverse order through their handlers",
+      "result": "PASSED"
+    },
+    {
+      "name": "16 cancellation of a waiting run compensates what already ran and runs nothing more",
+      "result": "PASSED"
+    },
+    {
+      "name": "18 global kill switch blocks new starts and stops in-flight runs at the next boundary; an unknown-outcome run is kept",
+      "result": "PASSED"
+    },
+    {
+      "name": "action registry: required declarations, write needs idempotency, consequential needs approval and compensation, no shell/sql/http",
+      "result": "PASSED"
+    }
+  ]
+}

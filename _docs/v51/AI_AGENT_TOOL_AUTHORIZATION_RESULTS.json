@@ -1,0 +1,35 @@
+{
+  "asOf": "2026-12-12T02:08:49.903Z",
+  "sourceSha": "3d2e63e39418c90eb4eb160001dfdc91195f5c9c",
+  "command": "node --test test/v51-workflow-runtime.test.ts test/v51-automation-governance.test.ts test/autopilot.test.ts",
+  "scope": "in-memory fixtures; no database, network or real provider",
+  "limitations": [
+    "zero observed failures in testing does not prove future failures are impossible",
+    "no production traffic, no pilot telemetry"
+  ],
+  "summary": {
+    "cases": 5
+  },
+  "results": [
+    {
+      "name": "24 agent tool permission enforcement: only registered, approved, valid, tenant-scoped, permission-checked tools run",
+      "result": "PASSED"
+    },
+    {
+      "name": "approval for a consequential tool is checked server-side against the exact arguments; a free-text claim of approval is nothing",
+      "result": "PASSED"
+    },
+    {
+      "name": "prompt injection: a write driven by content from a document or customer message is refused; the model gate screens injected prompts",
+      "result": "PASSED"
+    },
+    {
+      "name": "registration rules: no tax tool, no tool above the agent's risk, no active agent without a passing evaluation, clinical data needs PHI-approved models",
+      "result": "PASSED"
+    },
+    {
+      "name": "multi-agent: delegation only narrows (intersection of tools, lower risk and authority); depth, per-run calls and budget are capped; a paused agent stops",
+      "result": "PASSED"
+    }
+  ]
+}
