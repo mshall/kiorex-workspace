@@ -1,0 +1,15 @@
+{
+  "asOf": "2026-12-12",
+  "rule": "No price is stored here. Prices and entitlements come from the authoritative pricing and entitlement configuration; this matrix only names the entitlement keys automation checks.",
+  "entitlements": [
+    { "key": "automation.core", "gates": ["workflow runtime for included templates"], "priceSource": "pricing configuration" },
+    { "key": "automation.advanced", "gates": ["advanced packs"], "priceSource": "pricing configuration" },
+    { "key": "automation.receptionist", "gates": ["AI receptionist"], "priceSource": "pricing configuration" },
+    { "key": "automation.voice", "gates": ["voice AI minutes"], "priceSource": "pricing configuration" },
+    { "key": "automation.documents", "gates": ["document intelligence pages"], "priceSource": "pricing configuration" },
+    { "key": "automation.studio", "gates": ["controlled configuration beyond defaults"], "priceSource": "pricing configuration" },
+    { "key": "automation.managed", "gates": ["managed automation services"], "priceSource": "pricing configuration" }
+  ],
+  "meteredCostKinds": ["AI_TOKENS", "VOICE_MINUTES", "OCR_PAGES", "WHATSAPP", "SMS", "EMAIL", "EXTERNAL_API", "COMPUTE", "STORAGE", "RETRY", "HUMAN_EXCEPTION"],
+  "policies": { "repeatedFailuresFromPlatformDefect": "recorded non-billable (CostLedger.settle billable:false); billing policy needs founder/finance approval before charging", "hardCaps": "per tenant, product, workflow, agent, day, month", "wiredToBilling": false }
+}

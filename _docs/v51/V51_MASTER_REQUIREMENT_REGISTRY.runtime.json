@@ -1,0 +1,271 @@
+{
+  "asOf": "2026-12-12",
+  "scope": "runtime session (Parts 5,6,10,11,12,17,18,31,32,33,34)",
+  "note": "IMPLEMENTED_UNVERIFIED = engine code with fixture tests, not deployed or wired to a product",
+  "requirements": [
+    {
+      "id": "V51-P5-01",
+      "requirement": "Reuse existing engines, no competing runtime",
+      "implementation": "workflow-runtime.ts reuses autopilot/idempotency/ai-orchestration",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P5-02",
+      "requirement": "Durable workflows: timers, approval waits, cancel, timeout, retry, compensation, recovery, versioning",
+      "implementation": "workflow-runtime.ts",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P5-03",
+      "requirement": "Workflow definition declares risk, approval, timeout, idempotency, compensation",
+      "implementation": "validateDefinition",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P5-04",
+      "requirement": "Executions pinned to definition version",
+      "implementation": "scenario 4",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P5-05",
+      "requirement": "Versioned domain events, transactional outbox/inbox",
+      "implementation": "outbox-runner.ts, event-inbox.ts exist; workflow wiring not done",
+      "classification": "PARTIAL",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P5-06",
+      "requirement": "Idempotency, concurrency control, bounded retry, circuit breaker, dead letter, safe replay",
+      "implementation": "idempotency+breaker reused; dead-letter queue not built",
+      "classification": "PARTIAL",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P5-07",
+      "requirement": "Unknown-outcome reconciliation",
+      "implementation": "reconcileUnknown; handlers need reconcile",
+      "classification": "PARTIAL",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P5-08",
+      "requirement": "Loop prevention: causation, depth, steps, duration, cooldown, tenant concurrency",
+      "implementation": "scenario 19,20",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P5-09",
+      "requirement": "Standalone operation during automation outage",
+      "implementation": "EventBuffer scenario 30",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P6-01",
+      "requirement": "A0-A5 with A5 not granting extra authority",
+      "implementation": "automation-policy.ts",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P6-02",
+      "requirement": "R0-R4 classification; customer cannot lower",
+      "implementation": "effectiveTier",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P6-03",
+      "requirement": "Mandatory human authority actions pinned to R4",
+      "implementation": "requiresHumanDecision",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P10-01",
+      "requirement": "Visual Workflow Automation Studio",
+      "implementation": "engine rules only; no UI",
+      "classification": "PARTIAL",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P10-02",
+      "requirement": "Action catalogue with declared contract; no shell/SQL/HTTP",
+      "implementation": "DomainActionRegistry",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P10-03",
+      "requirement": "Bounded customer configuration; policy fields locked",
+      "implementation": "validateConfig",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P10-04",
+      "requirement": "Dry run with no side effects",
+      "implementation": "scenario 29",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P10-05",
+      "requirement": "Publication lifecycle with versioning, rollback",
+      "implementation": "TemplateCatalogue.move; rollback not built",
+      "classification": "PARTIAL",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P11-01",
+      "requirement": "Process event model without surveillance data",
+      "implementation": "acceptEvents",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P11-02",
+      "requirement": "Discovery, scoring, conformance, suggested packs not auto-activated",
+      "implementation": "process-mining.ts",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P12-01",
+      "requirement": "Exception taxonomy, lifecycle, routing, de-duplication, exception-first workspace",
+      "implementation": "exception-center.ts",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P12-02",
+      "requirement": "Reuse Business Action Center",
+      "implementation": "actionRef link; no duplicate state machine",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P17-01",
+      "requirement": "Agent registration fields, typed tool contracts, server-side validation",
+      "implementation": "digital-workforce.ts",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P17-02",
+      "requirement": "Agents cannot raise own authority via delegation; no tax tool",
+      "implementation": "delegate, register",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P17-03",
+      "requirement": "Execution evidence per tool call",
+      "implementation": "evidence[]",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P17-04",
+      "requirement": "Logical roles reused, not new services",
+      "implementation": "LOGICAL_AGENT_ROLES, all DRAFT",
+      "classification": "PARTIAL",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P18-01",
+      "requirement": "Safe recovery per failure kind; verification; prohibited recovery refused",
+      "implementation": "self-healing.ts",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P18-02",
+      "requirement": "Operational controls: global/tenant/product/workflow/integration pause, kill switch",
+      "implementation": "Switches",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P31-01",
+      "requirement": "Organization Automation Center",
+      "implementation": "orgCenter read model; no UI",
+      "classification": "PARTIAL",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P32-01",
+      "requirement": "Platform Automation Center with aggregate-only telemetry",
+      "implementation": "platformCenter read model; no UI",
+      "classification": "PARTIAL",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P33-01",
+      "requirement": "Template catalogue, lifecycle, install grants nothing",
+      "implementation": "TemplateCatalogue",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P33-02",
+      "requirement": "Third-party marketplace (P2)",
+      "implementation": "not started",
+      "classification": "MISSING",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P34-01",
+      "requirement": "Cost accounting with atomic reservation, hard caps, estimated vs actual",
+      "implementation": "automation-finops.ts",
+      "classification": "IMPLEMENTED_UNVERIFIED",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    },
+    {
+      "id": "V51-P34-02",
+      "requirement": "Pricing from authoritative configuration, usage transparency UI",
+      "implementation": "matrix only; no UI",
+      "classification": "PARTIAL",
+      "owner": "v51-runtime",
+      "targetLevel": "engine in platform/engines"
+    }
+  ]
+}

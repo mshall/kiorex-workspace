@@ -1,0 +1,21 @@
+{
+  "asOf": "2026-12-12T02:07:03.558Z",
+  "sourceSha": "e3ddc6a4f3a71b0f3170208a3bb4a06708e7b35e",
+  "command": "node --test test/v51-workflow-runtime.test.ts test/v51-automation-governance.test.ts test/autopilot.test.ts",
+  "scope": "in-memory fixtures; no database, network or real provider",
+  "limitations": [
+    "zero observed failures in testing does not prove future failures are impossible",
+    "no production traffic, no pilot telemetry"
+  ],
+  "kind": "in-memory micro-benchmark, one process, JSON-serialising store, no network or database",
+  "executions": 2000,
+  "tenants": 20,
+  "totalMs": 2816,
+  "executionsPerSecond": 710,
+  "latencyMs": {
+    "p50": 1.428,
+    "p95": 2.664,
+    "p99": 2.945
+  },
+  "caveat": "Not a production capacity figure. A persistent store, real handlers and network latency will dominate. Re-measure on AWS test with the database-backed store."
+}

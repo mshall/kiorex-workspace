@@ -1,0 +1,72 @@
+{
+  "asOf": "2026-12-12",
+  "rule": "one authoritative owner per shared capability",
+  "capabilities": [
+    {
+      "capability": "workflow runtime",
+      "artifact": "workflow-runtime.ts",
+      "owner": "v51-runtime",
+      "repository": "kiorly-workspace"
+    },
+    {
+      "capability": "action registry and levels",
+      "artifact": "automation-policy.ts",
+      "owner": "v51-runtime",
+      "repository": "kiorly-workspace"
+    },
+    {
+      "capability": "cost ledger",
+      "artifact": "automation-finops.ts",
+      "owner": "v51-runtime",
+      "repository": "kiorly-workspace"
+    },
+    {
+      "capability": "agent gateway",
+      "artifact": "digital-workforce.ts",
+      "owner": "v51-runtime",
+      "repository": "kiorly-workspace"
+    },
+    {
+      "capability": "exception center",
+      "artifact": "exception-center.ts",
+      "owner": "v51-runtime",
+      "repository": "kiorly-workspace"
+    },
+    {
+      "capability": "process mining",
+      "artifact": "process-mining.ts",
+      "owner": "v51-runtime",
+      "repository": "kiorly-workspace"
+    },
+    {
+      "capability": "self-healing",
+      "artifact": "self-healing.ts",
+      "owner": "v51-runtime",
+      "repository": "kiorly-workspace"
+    },
+    {
+      "capability": "studio and centres",
+      "artifact": "automation-studio.ts",
+      "owner": "v51-runtime",
+      "repository": "kiorly-workspace"
+    },
+    {
+      "capability": "provider tax boundary enforcement (product level, exports, fitness check)",
+      "artifact": "uses isProhibitedProviderTaxAction",
+      "owner": "v51-tax-finance",
+      "repository": "all repos"
+    },
+    {
+      "capability": "receptionist, registration, documents",
+      "artifact": "consumes workflow-runtime and agent gateway",
+      "owner": "v51-frontdoor",
+      "repository": "marketplace/products"
+    },
+    {
+      "capability": "procurement, workforce, quality, ROI, vertical packs",
+      "artifact": "provide product handlers",
+      "owner": "v51-backoffice and V5 vertical sessions",
+      "repository": "products"
+    }
+  ]
+}
