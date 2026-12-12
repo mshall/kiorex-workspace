@@ -30,7 +30,7 @@ export class TemplateCatalogue {
   constructor(integrationState: (id: string) => Qualification) { this.integrationState = integrationState; }
   add(x: AutomationTemplate): void {
     if (this.t.has(`${x.id}@${x.version}`)) throw new Error("TEMPLATE_DUPLICATE");
-    if (x.executableActions.some(isProhibitedProviderTaxAction)) throw new Error("PROHIBITED_PROVIDER_TAX_ACTION");
+    if (x.executableActions.some((a) => isProhibitedProviderTaxAction(a, "ACTION_ID"))) throw new Error("PROHIBITED_PROVIDER_TAX_ACTION");
     if (!x.executableActions.length) throw new Error("EMPTY_TEMPLATE: a template with no executable action is not a template");
     this.t.set(`${x.id}@${x.version}`, { ...x, lifecycle: "DRAFT", reviews: [], publishedBy: null });
   }

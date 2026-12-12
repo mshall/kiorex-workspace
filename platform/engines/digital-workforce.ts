@@ -33,7 +33,7 @@ export class DigitalWorkforce {
     const issues: string[] = [];
     if (!a.purpose.trim()) issues.push("PURPOSE");
     for (const t of a.tools) {
-      if (isProhibitedProviderTaxAction(t)) issues.push(`PROHIBITED_PROVIDER_TAX_TOOL ${t}`);
+      if (isProhibitedProviderTaxAction(t, "AGENT_TOOL")) issues.push(`PROHIBITED_PROVIDER_TAX_TOOL ${t}`);
       const d = this.actions.get(t); if (!d) { issues.push(`UNKNOWN_TOOL ${t}`); continue; }
       if (tierAtLeast(d.risk, "R2") && !tierAtLeast(a.maxRisk, d.risk)) issues.push(`TOOL_ABOVE_AGENT_RISK ${t}`);
       if (d.clinical && a.maxAuthority !== "A0" && a.maxAuthority !== "A1" && a.maxAuthority !== "A2") issues.push(`CLINICAL_TOOL_NEEDS_A2_OR_LESS ${t}`);
@@ -59,7 +59,7 @@ export class DigitalWorkforce {
       this.evidence.push({ at: this.now(), agentId: c.agentId, version: this.agents.get(c.agentId)?.version ?? 0, tenant: c.tenant, actor: c.actor?.id ?? "none", actionId: c.actionId, decision: "DENIED", code, argsHash: JSON.stringify(Object.keys(c.args).sort()), approvalId: c.approvalId ?? null, costMicros: 0 });
       return { ok: false, code, detail };
     };
-    if (isProhibitedProviderTaxAction(c.actionId)) return deny("PROHIBITED_PROVIDER_TAX_ACTION", c.actionId);
+    if (isProhibitedProviderTaxAction(c.actionId, "AGENT_TOOL")) return deny("PROHIBITED_PROVIDER_TAX_ACTION", c.actionId);
     const a = this.agents.get(c.agentId); if (!a) return deny("UNKNOWN_AGENT", c.agentId);
     if (a.status !== "ACTIVE") return deny("AGENT_NOT_ACTIVE", a.status);
     if (!a.tenants.includes(c.tenant)) return deny("TENANT_NOT_ENABLED", c.tenant);

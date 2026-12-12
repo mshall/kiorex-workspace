@@ -82,7 +82,7 @@ export class WorkflowRuntime {
       const nexts = s.kind === "branch" ? [s.then, s.else] : s.kind === "end" ? [] : [s.next];
       for (const n of nexts) if (!w.steps[n]) e.push(`DANGLING ${s.id}->${n}`);
       if (s.kind === "action") {
-        if (isProhibitedProviderTaxAction(s.actionId)) e.push(`PROHIBITED_PROVIDER_TAX_ACTION ${s.actionId}`);
+        if (isProhibitedProviderTaxAction(s.actionId, "WORKFLOW_NODE")) e.push(`PROHIBITED_PROVIDER_TAX_ACTION ${s.actionId}`);
         const a = this.d.actions.get(s.actionId); if (!a) e.push(`UNKNOWN_ACTION ${s.actionId}`);
         else if (tierAtLeast(a.risk, w.riskTier) && a.risk !== w.riskTier) e.push(`WORKFLOW_TIER_BELOW_ACTION ${s.actionId}`);
         else if (a.requiresApproval && !Object.values(w.steps).some((x) => x.kind === "wait_approval" && x.actionStepId === s.id)) e.push(`APPROVAL_STEP_MISSING ${s.id}`);

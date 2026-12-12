@@ -3,7 +3,7 @@
 // A5 (closed-loop) is an operational-maturity label: it never grants more authority than the underlying A3 or A4 execution policy.
 // The provider tax-submission prohibition (Part 3) is enforced here at registration time and again at call time by the runtime and the agent gateway.
 import { LEVEL_CAP, type AutomationLevel, type RiskClass } from "./autopilot.ts";
-import { findViolations } from "./tax-boundary.ts";
+import { isProhibited, type BoundaryChannel } from "./tax-boundary.ts";
 
 export type Level = AutomationLevel | "A5";
 export const LEVELS: readonly Level[] = ["A0", "A1", "A2", "A3", "A4", "A5"];
@@ -41,12 +41,11 @@ const MANDATORY_HUMAN = /(diagnos|prescrib|treatment[-_.]?decision|clinical[-_.]
 export const requiresHumanDecision = (actionId: string) => MANDATORY_HUMAN.test(actionId);
 
 // ---- Provider tax boundary (Part 3, 8, 16): ONE authority, `tax-boundary.ts` (V5.1 tax-boundary session). This file adds no second deny-list; it asks that guard at registration and at every call. -------------
-/** The only tax-related ids that exist: internal preparation, export and recording an externally obtained reference. Exact ids, never patterns. */
+/** Documentation of the tax-adjacent ids that exist (internal preparation, export, recording an external reference). This is NOT an allow-list: every id still goes through the guard, and a test asserts these pass it. */
 export const PERMITTED_TAX_ADJACENT_ACTIONS: ReadonlySet<string> = new Set([
   "finance.accounting.export", "finance.tax.summary.export", "finance.tax.calculate", "finance.fiscal-reference.record", "finance.invoice.internal.create",
 ]);
-export const isProhibitedProviderTaxAction = (idOrDescription: string): boolean =>
-  !PERMITTED_TAX_ADJACENT_ACTIONS.has(idOrDescription) && findViolations(idOrDescription, "ACTION_ID").length > 0;
+export const isProhibitedProviderTaxAction = (idOrDescription: string, channel: BoundaryChannel = "ACTION_ID"): boolean => isProhibited(channel, idOrDescription);
 /** Capabilities a provider user must never reach, whatever the tax angle (Part 52: no shell, no raw SQL, no arbitrary outbound HTTP, no executable code). */
 const FORBIDDEN_CAPABILITY = /(^|[.:_-])(shell|exec|eval|raw[-_.]?sql|sql[-_.]?query|arbitrary[-_.]?http|http[-_.]?request|fetch[-_.]?url|run[-_.]?code|script)([.:_-]|$)/i;
 
