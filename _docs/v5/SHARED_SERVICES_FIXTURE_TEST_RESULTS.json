@@ -1,0 +1,6 @@
+{
+  "generated": "2026-12-12",
+  "evidenceLabel": "FIXTURE_TESTED",
+  "note": "Counts from `node --test` on the merged engines (PR 52 CI green: brand, fitness). Synthetic fixtures only. These are not provider-ROI qualification results, benchmark statistical qualification or AI domain evaluation results; those need real data or recorded model outputs and are NOT produced.",
+  "tests": {"fi-roi": 7, "benchmark": 6, "quality-capa": 6, "integration-hub": 4, "migration-import": 4, "customer-health": 5, "fi-twin-multi": 6, "ai-eval": 5, "total": 43, "failed": 0}
+}
