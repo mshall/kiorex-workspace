@@ -9,7 +9,7 @@
     "Clinical risk class stays at A2 (draft/escalate to a qualified person); Autopilot never executes a clinical decision."
   ],
   "counts": {
-    "planned": 66,
+    "planned": 71,
     "withExistingDetector": 11,
     "registered": 0,
     "withAdapter": 0
@@ -938,6 +938,86 @@
       "registered": false,
       "status": "PLANNED",
       "ownerSession": "v5-surg-travel-auto"
+    },
+    {
+      "id": "procurement.reorder-draft",
+      "domain": "PHARMACY",
+      "vSpecPart": 13,
+      "triggerRuleId": "NEW:STOCK_BELOW_COVER",
+      "detectorExists": false,
+      "targetLevel": "A2",
+      "riskClass": "MEDIUM",
+      "levelAllowedByCap": true,
+      "executionAdapter": "NOT_BUILT",
+      "registered": false,
+      "status": "PLANNED",
+      "ownerSession": "v51-backoffice",
+      "v51": true,
+      "note": "Engine decision exists (platform/engines); recommends or prepares a draft only, approval required, no execution."
+    },
+    {
+      "id": "procurement.three-way-match-review",
+      "domain": "PHARMACY",
+      "vSpecPart": 13,
+      "triggerRuleId": "NEW:INVOICE_MATCH_EXCEPTION",
+      "detectorExists": false,
+      "targetLevel": "A2",
+      "riskClass": "HIGH",
+      "levelAllowedByCap": true,
+      "executionAdapter": "NOT_BUILT",
+      "registered": false,
+      "status": "PLANNED",
+      "ownerSession": "v51-backoffice",
+      "v51": true,
+      "note": "Engine decision exists (platform/engines); recommends or prepares a draft only, approval required, no execution."
+    },
+    {
+      "id": "workforce.replacement-proposal",
+      "domain": "NURSE",
+      "vSpecPart": 16,
+      "triggerRuleId": "NEW:ASSIGNMENT_LOST",
+      "detectorExists": false,
+      "targetLevel": "A2",
+      "riskClass": "HIGH",
+      "levelAllowedByCap": true,
+      "executionAdapter": "NOT_BUILT",
+      "registered": false,
+      "status": "PLANNED",
+      "ownerSession": "v51-backoffice",
+      "v51": true,
+      "note": "Engine decision exists (platform/engines); recommends or prepares a draft only, approval required, no execution."
+    },
+    {
+      "id": "quality.finding-to-capa",
+      "domain": "QUALITY",
+      "vSpecPart": 20,
+      "triggerRuleId": "NEW:QUALITY_FINDING_OPEN",
+      "detectorExists": false,
+      "targetLevel": "A2",
+      "riskClass": "MEDIUM",
+      "levelAllowedByCap": true,
+      "executionAdapter": "NOT_BUILT",
+      "registered": false,
+      "status": "PLANNED",
+      "ownerSession": "v51-backoffice",
+      "v51": true,
+      "note": "Engine decision exists (platform/engines); recommends or prepares a draft only, approval required, no execution."
+    },
+    {
+      "id": "ops.subscription-overage-notice",
+      "domain": "INTERNAL_OPS",
+      "vSpecPart": 30,
+      "triggerRuleId": "NEW:USAGE_OVER_INCLUDED",
+      "detectorExists": false,
+      "targetLevel": "A2",
+      "riskClass": "LOW",
+      "levelAllowedByCap": true,
+      "executionAdapter": "NOT_BUILT",
+      "registered": false,
+      "status": "PLANNED",
+      "ownerSession": "v51-backoffice",
+      "v51": true,
+      "note": "Engine decision exists (platform/engines); recommends or prepares a draft only, approval required, no execution."
     }
   ]
 }
