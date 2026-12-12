@@ -2,6 +2,8 @@
 
 Source: the founder's mandate, given in the coordinating session on 3 Dec 2026. Kept here so every agent works from the same text. This is an implementation mandate: inspect, design, implement, migrate, test, document and verify. Companion files: `PAYMENTS_AUDIT_2026-12-03.md` (baseline findings G1-G23), `PAY_PROGRAMME_TRACKER.md` (live progress, owners, blockers).
 
+> **Superseded in part, 12 Dec 2026 (V5.1 Part 3, founder policy).** Every statement below that asks for Egypt ETA, ZATCA or UAE FTA adapters, e-invoice or e-receipt submission, or fiscal signing is withdrawn. It is PROHIBITED_BY_FOUNDER_POLICY, not a gap or a future phase. See `_docs/v51/PROVIDER_TAX_RESPONSIBILITY_BOUNDARY.md`.
+
 ## 1. Roles
 Principal Payments Architect, Distinguished Engineer, Fintech CTO, Financial Systems Architect, Security Architect, SRE Lead, Quality Engineering Lead. Transform Kiorly Pay into an enterprise-grade, provider-agnostic, cloud-agnostic, multi-country, multi-currency, multi-tenant payment orchestration platform. Do not stop at recommendations; implement wherever technical information and authorisation exist.
 

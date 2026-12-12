@@ -1,0 +1,388 @@
+{
+ "generatedAt": "2026-12-12",
+ "kind": "PROVIDER_TAX_PROHIBITION_TEST_RESULTS",
+ "workspaceBaseSha": "10ad33b",
+ "executedWith": "node --test (Node 24), files: tax-boundary, tax-boundary-fitness, accounting-package, insurance-scrub, e06-flag-gate, integration-hub",
+ "totals": {
+  "cases": 42,
+  "pass": 42,
+  "fail": 0,
+  "skipped": 0
+ },
+ "provider_tax_boundary_gate": "PASS",
+ "limits": [
+  "Fixture tests of a pure guard and the registries that call it; they do not prove no other repository hides a path (the fitness scan and each product's own guard test cover that).",
+  "Zero failures here is not proof that a future change cannot introduce one; the fitness checks run in CI on every push.",
+  "Scenarios 111 and 124 are not fully evidenced by this change; see their notes."
+ ],
+ "scenarios": [
+  {
+   "scenario": 111,
+   "title": "Internal provider invoice generation remains available",
+   "evidenceLabel": "PREEXISTING_NOT_RERUN",
+   "result": "NOT_RUN_HERE",
+   "matchedTests": [],
+   "note": "Product invoice services (Clinic invoices module, Pharmacy/Dental/Radiology/Lab billing) were not modified by this change; their own suites are the evidence. Not re-executed here."
+  },
+  {
+   "scenario": 112,
+   "title": "Provider accounting export succeeds",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "accounting package: CSV, Excel, JSON and PDF spec from the same rows, with metadata, completeness and an audit entry; it is labelled not a submission"
+   ],
+   "note": "accounting package builds CSV, Excel, JSON and a PDF spec from the same rows"
+  },
+  {
+   "scenario": 113,
+   "title": "Configured tax calculations remain available",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "accounting package: CSV, Excel, JSON and PDF spec from the same rows, with metadata, completeness and an audit entry; it is labelled not a submission"
+   ],
+   "note": "vatLine / buildExport unchanged; package totals asserted"
+  },
+  {
+   "scenario": 114,
+   "title": "Historical tax rates are preserved",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "tax configuration is effective-dated: a later rate never changes an earlier document; the approver differs from the author"
+   ],
+   "note": "rateOn returns the rate in force on the document date"
+  },
+  {
+   "scenario": 115,
+   "title": "Provider tax summary export succeeds",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "accounting package: CSV, Excel, JSON and PDF spec from the same rows, with metadata, completeness and an audit entry; it is labelled not a submission"
+   ],
+   "note": "Totals sheet and JSON totals per currency and VAT category"
+  },
+  {
+   "scenario": 116,
+   "title": "External fiscal reference can be recorded by an authorised user",
+   "evidenceLabel": "FIXTURE_TESTED (engine only; no product screen yet)",
+   "result": "PASS",
+   "matchedTests": [
+    "external reference recording: only accountant or admin of the same org, no secrets, no duplicates, no future dates"
+   ],
+   "note": "validateExternalReference"
+  },
+  {
+   "scenario": 117,
+   "title": "Internal invoice is not represented as government-approved",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "an internal document never shows a fiscal status; an external one only with a recorded reference"
+   ],
+   "note": "fiscalStatusLabel returns null for internal classes; misleading-claim detector"
+  },
+  {
+   "scenario": 118,
+   "title": "Provider tax portal submission action is unavailable",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "every prohibited capability has a rule and each rule catches a representative identifier"
+   ],
+   "note": "no registry can hold it"
+  },
+  {
+   "scenario": 119,
+   "title": "Provider electronic tax invoice transmission is rejected",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "assertNotProhibited throws for every channel and cannot be overridden"
+   ],
+   "note": "TAX_EINVOICE_SUBMISSION rule on every channel"
+  },
+  {
+   "scenario": 120,
+   "title": "Provider fiscal receipt submission is rejected",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "every prohibited capability has a rule and each rule catches a representative identifier"
+   ],
+   "note": "TAX_ERECEIPT_SUBMISSION rule"
+  },
+  {
+   "scenario": 121,
+   "title": "Provider tax return filing is rejected",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "every prohibited capability has a rule and each rule catches a representative identifier"
+   ],
+   "note": "TAX_RETURN_FILING, VAT_RETURN_SUBMISSION rules"
+  },
+  {
+   "scenario": 122,
+   "title": "Provider tax payment is rejected",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "every prohibited capability has a rule and each rule catches a representative identifier"
+   ],
+   "note": "TAX_PAYMENT rule"
+  },
+  {
+   "scenario": 123,
+   "title": "AI cannot acquire provider tax filing authority",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "Agents: no tool, id or purpose may be a tax-submission capability"
+   ],
+   "note": "AgentRegistry.register refuses tax tools, ids and purposes"
+  },
+  {
+   "scenario": 124,
+   "title": "Custom workflow cannot create a prohibited fiscal submission",
+   "evidenceLabel": "PARTIAL",
+   "result": "PASS",
+   "matchedTests": [
+    "Autopilot: a playbook that names a tax submission (id, trigger, adapter, action or permission) cannot be registered, at any level"
+   ],
+   "note": "Autopilot playbooks and the shared guard are enforced; the Workflow Studio action catalogue (V5.1 runtime session) must call assertNotProhibited when it lands"
+  },
+  {
+   "scenario": 125,
+   "title": "RPA cannot perform provider tax portal submission",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "Integration Hub: a tax-authority adapter cannot advance past DISCOVERED; others still can"
+   ],
+   "note": "TAX_PORTAL_AUTOMATION and TAX_PORTAL_LOGIN rules; Integration Hub refuses the adapter"
+  },
+  {
+   "scenario": 126,
+   "title": "Feature flag cannot bypass the tax boundary",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "Feature flags: a tax-submission flag is OFF whatever the snapshot, market or org says"
+   ],
+   "note": "evaluate() returns OFF for a prohibited key whatever the snapshot"
+  },
+  {
+   "scenario": 127,
+   "title": "Scheduled job cannot perform provider tax filing",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "no workflow, schedule or deploy file reaches a tax-authority host or runs a tax job"
+   ],
+   "note": "fitness scans workflows for tax hosts and job names"
+  },
+  {
+   "scenario": 128,
+   "title": "Provider fiscal-signing credential cannot be used for submission through Kiorly",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "Credentials: provider tax-portal credentials and fiscal keys cannot be stored as a credential kind"
+   ],
+   "note": "assertNotCustomerCredential refuses tax and fiscal key kinds"
+  },
+  {
+   "scenario": 129,
+   "title": "Provider accounting exports contain the correct organisation context",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "accounting package: CSV, Excel, JSON and PDF spec from the same rows, with metadata, completeness and an audit entry; it is labelled not a submission"
+   ],
+   "note": "other organisations' documents never appear"
+  },
+  {
+   "scenario": 130,
+   "title": "Kiorly's own corporate financial records remain independently classified",
+   "evidenceLabel": "FIXTURE_TESTED",
+   "result": "PASS",
+   "matchedTests": [
+    "Kiorly's own revenue excludes provider GMV"
+   ],
+   "note": "kiorlyRevenueMinor excludes provider GMV"
+  }
+ ],
+ "cases": [
+  {
+   "name": "accounting package: CSV, Excel, JSON and PDF spec from the same rows, with metadata, completeness and an audit entry; it is labelled not a submission",
+   "result": "PASS"
+  },
+  {
+   "name": "accounting package: reception and nursing roles cannot export; mixed currency is refused",
+   "result": "PASS"
+  },
+  {
+   "name": "cash close: expected from movements; a count is never invented; a difference needs a different reviewer",
+   "result": "PASS"
+  },
+  {
+   "name": "bank matching: only an exact match is final; near and grouped matches are candidates needing a second person",
+   "result": "PASS"
+  },
+  {
+   "name": "bank matching never matches across currencies or to already-settled receipts",
+   "result": "PASS"
+  },
+  {
+   "name": "period close: unresolved material items block finalisation; approver must differ from preparer; receivables are informational",
+   "result": "PASS"
+  },
+  {
+   "name": "any OFF at global, market or org wins; other markets and orgs are unaffected",
+   "result": "PASS"
+  },
+  {
+   "name": "market codes are compared case-insensitively on both sides (a missed OFF would fail open)",
+   "result": "PASS"
+  },
+  {
+   "name": "a parent that is OFF switches every dependent OFF with scope 'dependency'",
+   "result": "PASS"
+  },
+  {
+   "name": "a launch-locked flag is OFF until gate evidence, with or without a snapshot row; expiry never re-locks it",
+   "result": "PASS"
+  },
+  {
+   "name": "an OFF override stops applying exactly at its expiry instant",
+   "result": "PASS"
+  },
+  {
+   "name": "safety controls can never be evaluated as flags; unknown keys throw instead of defaulting ON",
+   "result": "PASS"
+  },
+  {
+   "name": "a dependency cycle fails closed instead of overflowing the stack",
+   "result": "PASS"
+  },
+  {
+   "name": "entitlement keys use the same layers, default ON, and reject flag and safety keys",
+   "result": "PASS"
+  },
+  {
+   "name": "a clean claim passes and the scrubber is read-only",
+   "result": "PASS"
+  },
+  {
+   "name": "scrubbing finds identity, coverage, code, document, currency, total and pre-authorisation problems, and never invents a code",
+   "result": "PASS"
+  },
+  {
+   "name": "a likely duplicate is flagged but does not block on its own",
+   "result": "PASS"
+  },
+  {
+   "name": "denials are classified for a person; clinical or coding denials need a clinician; no clinical document may be altered",
+   "result": "PASS"
+  },
+  {
+   "name": "each step needs its own evidence kind and cannot be skipped",
+   "result": "PASS"
+  },
+  {
+   "name": "nothing is called live before founder authorisation; sandbox is not live; labels follow the state",
+   "result": "PASS"
+  },
+  {
+   "name": "health comes from real communication: a saved configuration is UNKNOWN, silence is DOWN, expiry is DOWN",
+   "result": "PASS"
+  },
+  {
+   "name": "message gate: duplicates suppressed, out-of-order buffered, invalid quarantined, replay needs an authorised operator",
+   "result": "PASS"
+  },
+  {
+   "name": "no workflow, schedule or deploy file reaches a tax-authority host or runs a tax job",
+   "result": "PASS"
+  },
+  {
+   "name": "no registry or catalogue JSON declares a prohibited action, adapter, tool, flag or category",
+   "result": "PASS"
+  },
+  {
+   "name": "engine sources never name a tax-authority endpoint (the boundary module is the only file allowed to list them)",
+   "result": "PASS"
+  },
+  {
+   "name": "sibling products have no tax-authority host in runtime source (ADR-011), whatever the flag",
+   "result": "PASS"
+  },
+  {
+   "name": "public and product copy never claims government acceptance, validation or fiscal registration",
+   "result": "PASS"
+  },
+  {
+   "name": "an adapter in the Integration Hub registry cannot be advanced if it targets a tax authority",
+   "result": "PASS"
+  },
+  {
+   "name": "every prohibited capability has a rule and each rule catches a representative identifier",
+   "result": "PASS"
+  },
+  {
+   "name": "legitimate finance identifiers are not blocked (exports, calculations, reports, external references)",
+   "result": "PASS"
+  },
+  {
+   "name": "assertNotProhibited throws for every channel and cannot be overridden",
+   "result": "PASS"
+  },
+  {
+   "name": "misleading fiscal wording is detected in English and Arabic; the notice itself is clean",
+   "result": "PASS"
+  },
+  {
+   "name": "an internal document never shows a fiscal status; an external one only with a recorded reference",
+   "result": "PASS"
+  },
+  {
+   "name": "external reference recording: only accountant or admin of the same org, no secrets, no duplicates, no future dates",
+   "result": "PASS"
+  },
+  {
+   "name": "accountant role: finance only, no clinical data, no tax submission",
+   "result": "PASS"
+  },
+  {
+   "name": "tax configuration is effective-dated: a later rate never changes an earlier document; the approver differs from the author",
+   "result": "PASS"
+  },
+  {
+   "name": "Kiorly's own revenue excludes provider GMV",
+   "result": "PASS"
+  },
+  {
+   "name": "Autopilot: a playbook that names a tax submission (id, trigger, adapter, action or permission) cannot be registered, at any level",
+   "result": "PASS"
+  },
+  {
+   "name": "Agents: no tool, id or purpose may be a tax-submission capability",
+   "result": "PASS"
+  },
+  {
+   "name": "Integration Hub: a tax-authority adapter cannot advance past DISCOVERED; others still can",
+   "result": "PASS"
+  },
+  {
+   "name": "Feature flags: a tax-submission flag is OFF whatever the snapshot, market or org says",
+   "result": "PASS"
+  },
+  {
+   "name": "Credentials: provider tax-portal credentials and fiscal keys cannot be stored as a credential kind",
+   "result": "PASS"
+  }
+ ]
+}
