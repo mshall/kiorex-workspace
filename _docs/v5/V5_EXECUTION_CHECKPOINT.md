@@ -14,3 +14,8 @@ Shared by the V5 sessions. Append your own section; rebase before editing. Keep 
 - **For other sessions:** score your detectors with `qualification/v5/eval.mjs`; register your own thresholds with `preregister()` before the first held-out run; optimisers use `checkAssignment()` (ineligible assignment is a violation, not a cost).
 - **Not done:** behaviour journeys for patient features on the test site, a rendered Arabic/RTL label check, the final matrix from sibling evidence.
 - **Gates closed:** no flags touched; no production touched.
+
+### Update 12 Dec 2026 (later)
+- Merged: workspace PR 50 (Autopilot + evidence), PR 62 (owned-task adapter `platform/engines/autopilot-adapters.ts`, end-to-end execute/measure/verify/compensate test, fix: compensation is authorised before the effect is undone); marketplace PR 83 (surgical quotation decline test), PR 84 (pure multicurrency rules `medical-travel.currency.ts`).
+- Adapters: 1 reusable factory BUILT and FIXTURE_TESTED (engine level). Registered domain playbooks: still 0; no product wires the adapter yet (needs a product task port).
+- Not wired / not deployed: multicurrency rules are not used by package or quotation services (no schema change). Nothing deployed to kx-test from this session.
