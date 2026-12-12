@@ -1,0 +1,23 @@
+{
+  "asOf": "2026-12-12",
+  "method": "Read of platform/engines and the 9 Dec Business Action Center qualification; no deployed behaviour exercised.",
+  "layers": {
+    "stateMachine": { "file": "platform/engines/fi-action-center.ts", "status": "FIXTURE_TESTED" },
+    "store": { "file": "platform/engines/fi-action-store.ts", "status": "FIXTURE_TESTED (real Postgres in test)" },
+    "autopilotFramework": { "file": "platform/engines/autopilot.ts", "status": "BUILT, FIXTURE_TESTED (this change)" },
+    "httpApi": { "status": "MISSING" },
+    "screens": { "status": "MISSING" },
+    "messagingEscalation": { "status": "MISSING (escalation is a counter only)" }
+  },
+  "products": [
+    { "product": "clinic", "detectorRules": ["UNBILLED_SERVICE", "PRICE_MISMATCH", "DISCOUNT_EXCESS", "UNMATCHED_COLLECTION", "REFUND_DUPLICATE", "CLAIM_LATE", "RESOURCE_UNDERUSED"], "playbooks": 0, "adapters": 0, "route": "NONE", "status": "SCAFFOLD_ONLY" },
+    { "product": "pharmacy", "detectorRules": ["SUPPLIER_PRICE_RISE", "INVENTORY_LOSS"], "playbooks": 0, "adapters": 0, "route": "NONE", "status": "SCAFFOLD_ONLY" },
+    { "product": "laboratory", "detectorRules": [], "playbooks": 0, "adapters": 0, "route": "NONE", "status": "MISSING" },
+    { "product": "radiology", "detectorRules": ["RESOURCE_UNDERUSED"], "playbooks": 0, "adapters": 0, "route": "NONE", "status": "SCAFFOLD_ONLY" },
+    { "product": "dental", "detectorRules": ["UNBILLED_SERVICE"], "playbooks": 0, "adapters": 0, "route": "NONE", "status": "SCAFFOLD_ONLY" },
+    { "product": "nurse", "detectorRules": [], "playbooks": 0, "adapters": 0, "route": "NONE", "status": "MISSING" },
+    { "product": "surgical", "detectorRules": ["revenue-assurance rule set (separate, in marketplace)"], "playbooks": 0, "adapters": 0, "route": "API only", "status": "PARTIAL" },
+    { "product": "medical_travel", "detectorRules": ["revenue-assurance rule set (separate, in marketplace)"], "playbooks": 0, "adapters": 0, "route": "API only", "status": "PARTIAL" }
+  ],
+  "rule": "A product moves to IMPLEMENTED_UNVERIFIED only when it registers a validated playbook, ships an adapter that performs the real domain effect, and has a test showing the item reaches EXECUTED with that effect as evidence."
+}
