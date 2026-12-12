@@ -1,4 +1,4 @@
-# V5 final GO/NO-GO matrix (first version, 12 Dec 2026)
+# V5 final GO/NO-GO matrix (second version, 12 Dec 2026)
 
 Assembled by v5-experience. A row says NOT YET ASSESSED when no V5 sibling evidence exists for it; that is not a hidden GO. Rows carrying a status come from `_docs/qualification-2026-12-11/` and `qualification/programmes/gonogo.py` (earlier programme), which still stand because no deployed-behaviour evidence has been added since.
 
@@ -11,16 +11,17 @@ Meaning of CONDITIONAL GO: kx-test with synthetic data only, flags set only ther
 | General commercial launch | NO-GO | Restricted pilot evidence comes first | all |
 | Live payments | NO-GO | No PSP contract or credentials | all live payments |
 | Live insurance | NO-GO | No payer contract or live integration evidence | all |
-| Kiorly Clinic | NOT YET ASSESSED | awaiting v5-clinic-nurse | |
-| Clinic Specialty Packs | NOT YET ASSESSED | awaiting v5-clinic-nurse; unreviewed clinical rules must stay OFF | |
-| Kiorly Pharmacy / procurement / forecasting | NOT YET ASSESSED | awaiting v5-pharm-dental | |
-| Kiorly Laboratory / analyzers / QMS | NOT YET ASSESSED | awaiting v5-lab-rad | no analyzer compatibility claimed without evidence |
-| Kiorly Radiology / PACS / teleradiology | NOT YET ASSESSED | awaiting v5-lab-rad | no DICOM conformance claimed |
-| Kiorly Dental / advanced workflows | NOT YET ASSESSED | awaiting v5-pharm-dental | |
-| Kiorly Nurse / field / offline | NOT YET ASSESSED | awaiting v5-clinic-nurse | offline scope stays notes, vitals, signing |
-| Surgical Care / hospital partners | CONDITIONAL GO (earlier programme) | surgical GO/NO-GO of 11 Dec; Surgeon Portal screens NO-GO | real bookings, fees, partners |
+| Kiorly Clinic | CONDITIONAL GO (kx-test, synthetic data only) | Wave 0 report: 12 requirement rows, 0 verified complete, 3 implemented-unverified, 7 partial, 2 missing; source-sampled, not an audit | real clinical use; live pilot untouched |
+| Clinic Specialty Packs | NO-GO beyond reviewed templates | 11 launch specialties have reviewed form templates; no governed versioned framework, no growth charts or body mapping, diabetes and endocrinology missing | any unreviewed clinical rule stays OFF |
+| Kiorly Pharmacy / procurement / forecasting | CONDITIONAL GO (kx-test, synthetic) for the core; NO-GO for forecasting | 17 rows: 0 verified complete, 7 implemented-unverified, 8 partial, 1 missing | real dispensing, real supplier orders |
+| Kiorly Laboratory / analyzers / QMS | CONDITIONAL GO (kx-test, synthetic) | 14 rows: 0 verified complete, 7 implemented-unverified, 7 partial | no analyzer compatibility claimed; autoverification OFF |
+| Kiorly Radiology / PACS / teleradiology | CONDITIONAL GO (kx-test, synthetic); NO-GO teleradiology and imaging AI | 14 rows: 0 verified complete, 8 implemented-unverified, 4 partial, 2 missing | no DICOM conformance claimed |
+| Kiorly Dental / advanced workflows | CONDITIONAL GO (kx-test, synthetic) | 12 rows: 0 verified complete, 6 implemented-unverified, 5 partial, 1 missing; odontogram symbols need clinical review | real treatment records |
+| Kiorly Nurse / field / offline | NO-GO for field use; CONDITIONAL GO for office scheduling on kx-test | 11 rows: 0 verified complete, 2 implemented-unverified, 6 partial, 1 scaffold only, 2 missing | offline scope stays notes, vitals, signing |
+| Surgical Care / hospital partners | CONDITIONAL GO (kx-test, synthetic) | V5 report: 10 rows, 0 verified complete, 4 implemented-unverified, 4 partial, 2 missing; Surgeon Portal screens NO-GO; fee split, implant traceability and outcome registry not built | real bookings, fees, partners |
 | Medical Travel / Medical Tourism marketplace | CONDITIONAL GO for agency software; NO-GO for international and concierge (earlier programme) | same file | licensing, counsel |
-| Business Autopilot / Provider Success / ROI | NOT YET ASSESSED | awaiting v5-surg-travel-auto and v5-shared-services | ROI claims need verified baselines |
+| Business Autopilot | NO-GO for customer use; framework only | engine and 9 tests exist; registry lists 66 planned playbooks, 11 with an existing detector, 0 registered, 0 execution adapters | any automated action beyond recommend |
+| Provider Success / ROI | NOT YET ASSESSED | shared-services PR not merged when this was written | ROI claims need verified baselines |
 | Benchmark Intelligence | NO-GO | real cross-organization benchmarking needs privacy, competition and statistical gates (Part 158) | all real activation |
 | Integration Hub / Quality and Compliance / Migration / Egyptian tax | NOT YET ASSESSED | awaiting v5-shared-services | no fiscal submissions |
 | Financial Intelligence / Business Digital Twin | NOT YET ASSESSED | awaiting v5-shared-services | |
