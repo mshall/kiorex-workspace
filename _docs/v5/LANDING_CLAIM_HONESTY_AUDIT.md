@@ -12,4 +12,11 @@
 | Any V5 capability (Autopilot, Provider ROI, Benchmark Intelligence, forecasting, tax e-invoicing, integrations catalogue) | Not claimed on the pages scanned | Keep it that way: add copy only after the capability has qualified evidence, and then label it Pilot or Preview, never Available |
 | Percentages, savings and customer outcomes | None found in the scanned lines | Keep it that way: no customer ROI or testimonial copy without real, consented evidence |
 
-Open: a rendered, bilingual check of the labels (RTL included) was not done in this pass.
+## Rendered check, 12 Dec 2026 (built-in browser, public pages only, no sign-in)
+
+| Page | Result |
+|---|---|
+| business.test.kiorly.com/en and /ar | `dir=rtl`, `lang=ar` on Arabic; no horizontal overflow; "Preview build: copy under review" banner present in both languages; the example workspace is labelled "Demo data" / "بيانات تجريبية" with "Demo patient A/B/C"; the assistant draft is labelled an example for the user to review |
+| test.kiorly.com (patient) | Arabic by default, `dir=rtl`; top banner says Kiorly is not yet available in Egypt and booking is paused until launch; hero carries a pilot-phase note; the body illustration is labelled as an illustration, not anatomy or the user's data |
+
+Not covered: English patient page, mobile widths, screen-reader pass, the surgical preview chapter (flag off), and the FAQ sentence flagged above (not found on the rendered Arabic home page text; wording decision still stands for the source copy). Arabic wording is draft pending native review, as the source files state.
