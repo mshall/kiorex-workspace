@@ -25,3 +25,8 @@ VERIFIED_COMPLETE 0, IMPLEMENTED_UNVERIFIED 2, PARTIAL 6, SCAFFOLD_ONLY 1, MISSI
 
 ## Why wiring was not done in this pass
 Exposing the ranking needs a service method, an endpoint, a feature flag entry, a regenerated `apps/api/openapi/openapi.json` (CI drift check), and tests against a database. Each CI round trip on the Clinic repo takes about 16 minutes. I chose to record this as the next step rather than push an unverified endpoint into the repo that deploys the live pilot.
+
+## Update 12 Dec 2026 (evening)
+- Shared engine adopted: the local ranking module was removed; `replacement-suggest.ts` is a thin adapter over `workforcePlan.replacement` (@kiorex/engines 0.25.0). kiorly-clinic PRs 138, 141, 147 merged (main `6a05b45`, kiorex identical).
+- §90 and §92 now BUILT behind flags: `GET /nurse/workforce/visits/:visitId/replacements` (`nurse.replacement_suggestions`) and `GET /nurse/workforce/payroll-draft` (`nurse.payroll_draft`). Both launch-locked, default OFF, proposal/draft only. Evidence: `NURSE_ASSIGNMENT_AND_ROUTE_EVALUATION.json` (FIXTURE_TESTED). Database query paths UNVERIFIED (no integration test yet). Still not in the live assignment transaction path.
+- Still open: route optimiser (SCAFFOLD_ONLY), dispatch view, leave and workload inputs, qualityMonitor credential-expiry findings, visit verification (EVV) flow.
